@@ -47,7 +47,17 @@ async function resolveAsset(name,el){
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const q=norm(name), matches=data.assets.filter(a=>[a.name,a.ticker,a.isin].some(v=>norm(v).includes(q))).slice(0,20);
  el.replaceChildren();const h=document.createElement('h3');h.textContent='Correspondances dans le registre';el.append(h);
- if(!matches.length){el.append('Aucune correspondance dans le registre privé. Importez un registre autorisé ci-dessous.');return}
+ if(!matches.length){await wikiLookup(name,el);return}
  for(const a of matches){const b=document.createElement('button');b.textContent=a.name+' — '+a.ticker+' ('+a.market+')';b.onclick=()=>{el.replaceChildren();const p=document.createElement('p');p.textContent='Identité sélectionnée : '+a.name+' · '+a.ticker+' · '+a.market+'. Cours et fondamentaux non disponibles.';el.append(p);const link=document.createElement('a');link.href='https://www.sec.gov/edgar/browse/?CIK='+encodeURIComponent(a.cik);link.textContent='Consulter les publications SEC';link.target='_blank';link.rel='noopener noreferrer';if(a.cik)el.append(link)};el.append(b)}
  }catch(e){el.textContent='Registre indisponible : '+e.message}
+}
+
+async function wikiLookup(name,el){
+ const url=new URL('https://www.wikidata.org/w/api.php');
+ url.search=new URLSearchParams({action:'wbsearchentities',search:name,language:'fr',uselang:'fr',format:'json',origin:'*',limit:'8'});
+ const res=await fetch(url,{signal:AbortSignal.timeout(10000),headers:{'Api-User-Agent':'ORION/1.0 (https://github.com/Zanymonkey/Orion)'}});
+ if(!res.ok)throw Error('Wikidata HTTP '+res.status);
+ const d=await res.json();el.replaceChildren();const h=document.createElement('h3');h.textContent='Wikidata — identités possibles, cotation non vérifiée';el.append(h);
+ for(const x of d.search||[]){if(!/^Q[0-9]+$/.test(x.id))continue;const a=document.createElement('a');a.href='https://www.wikidata.org/wiki/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.label+' — '+(x.description||'Description indisponible');const p=document.createElement('p');p.append(a);el.append(p)}
+ if(!d.search?.length)el.append('Aucun résultat.');
 }
