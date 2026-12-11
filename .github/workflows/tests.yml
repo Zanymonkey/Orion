@@ -2,6 +2,8 @@ name: Analytics tests
 on:
   push:
     paths:
+      - backtest.py
+      - test_backtest.py
       - strategy.py
       - test_strategy.py
       - analytics.py
