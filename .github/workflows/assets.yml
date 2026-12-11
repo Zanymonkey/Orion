@@ -1,23 +1,9 @@
-name: Asset registry
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '43 5 * * 1'
+name: Asset registry (disabled public export)
+on: workflow_dispatch
 permissions:
-  contents: write
+  contents: read
 jobs:
-  registry:
-    if: ${{ vars.SEC_CONTACT != '' }}
+  notice:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 asset_registry.py
-        env:
-          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
-      - run: |
-          git config user.name "ORION bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/assets.json
-          git diff --cached --quiet || git commit -m "Refresh SEC asset registry"
-          git push
+      - run: echo 'Public export disabled. Use authorized private collection instead.'
