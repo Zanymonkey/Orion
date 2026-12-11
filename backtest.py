@@ -43,5 +43,21 @@ def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
         drawdown=max(drawdown,1-v/peak)
     return dict(return_fraction=equity[-1]/capital-1,max_drawdown=drawdown,trades=trades,
                 benchmark_fraction=bars[-1]["close"]/bars[60]["open"]*(1-fee)/(1+fee)-1,
-                open_position=position is not None,observations=len(bars)-60,
+                open_position=position is not None,observations=len(bars)-60, equity=equity,
                 limitations="Single asset, fixed fees, no spread or liquidity model, conservative stop-first intraday ordering")
+
+def metrics(equity, periods_per_year=252, annual_risk_free=0):
+    import math
+    import statistics
+    if len(equity)<3 or any(not math.isfinite(x) or x<=0 for x in equity) or periods_per_year<=0 or annual_risk_free<=-1:
+        raise ValueError("Invalid equity history")
+    returns=[b/a-1 for a,b in zip(equity,equity[1:])]
+    rf=(1+annual_risk_free)**(1/periods_per_year)-1
+    excess=[x-rf for x in returns]
+    vol=statistics.stdev(returns)
+    downside=math.sqrt(sum(min(x,0)**2 for x in excess)/len(excess))
+    return dict(annualized_return=(equity[-1]/equity[0])**(periods_per_year/len(returns))-1,
+                annualized_volatility=vol*math.sqrt(periods_per_year),
+                sharpe=statistics.mean(excess)/vol*math.sqrt(periods_per_year) if vol else None,
+                sortino=statistics.mean(excess)/downside*math.sqrt(periods_per_year) if downside else None,
+                observations=len(returns), annual_risk_free=annual_risk_free)
