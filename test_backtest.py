@@ -14,3 +14,34 @@ class BacktestTests(unittest.TestCase):
     def test_short(self):
         with self.assertRaises(ValueError):
             backtest(self.bars()[:20])
+
+    def scenario(self):
+        b=self.bars()[:62]
+        for i in range(60):
+            c=100+i*.1
+            b[i].update(open=c,high=c+1,low=c-1,close=c)
+        b[0]["high"]=150
+        return b
+    def test_stop_first(self):
+        b=self.scenario()
+        b[60].update(open=105.9,high=125,low=98,close=110)
+        b[61].update(open=110,high=111,low=109,close=110)
+        r=backtest(b)
+        self.assertEqual(len(r["trades"]),1)
+        self.assertLess(r["trades"][0]["pnl"],0)
+        self.assertGreater(r["max_drawdown"],0)
+    def test_target_and_fees(self):
+        b=self.scenario()
+        b[60].update(open=105.9,high=125,low=105,close=120)
+        b[61].update(open=120,high=121,low=119,close=120)
+        a=backtest(b,fee=0)
+        z=backtest(b,fee=.001)
+        self.assertGreater(a["return_fraction"],0)
+        self.assertLess(z["return_fraction"],a["return_fraction"])
+    def test_gap_stop(self):
+        b=self.scenario()
+        b[60].update(open=105.9,high=107,low=104,close=106)
+        b[61].update(open=90,high=92,low=89,close=91)
+        r=backtest(b,fee=0)
+        self.assertEqual(len(r["trades"]),1)
+        self.assertAlmostEqual(r["trades"][0]["pnl"],14*(90-105.9))
