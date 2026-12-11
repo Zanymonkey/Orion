@@ -2,6 +2,8 @@ name: Analytics tests
 on:
   push:
     paths:
+      - strategy.py
+      - test_strategy.py
       - analytics.py
       - test_analytics.py
       - .github/workflows/tests.yml
@@ -14,4 +16,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest -v test_analytics
+      - run: python3 -m unittest discover -v
