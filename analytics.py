@@ -1,0 +1,44 @@
+"""Deterministic technical indicators; no network or investment orders."""
+import math
+
+def validate(bars):
+    if not bars:
+        raise ValueError("No price history")
+    previous = ""
+    for b in bars:
+        date = b["date"]
+        if not isinstance(date, str) or date <= previous:
+            raise ValueError("Dates must be unique and ascending")
+        previous = date
+        o,h,l,c = (b[k] for k in ("open","high","low","close"))
+        if not all(math.isfinite(x) and x > 0 for x in (o,h,l,c)) or l > min(o,c) or h < max(o,c):
+            raise ValueError("Invalid OHLC")
+    return bars
+
+def indicators(bars, period=14):
+    validate(bars)
+    if period < 2 or len(bars) < period+1:
+        raise ValueError("Insufficient history")
+    closes = [b["close"] for b in bars]
+    tr = [max(b["high"]-b["low"],abs(b["high"]-p["close"]),abs(b["low"]-p["close"])) for p,b in zip(bars,bars[1:])]
+    changes = [b-a for a,b in zip(closes,closes[1:])]
+    def wilder(values):
+        x = sum(values[:period])/period
+        for v in values[period:]:
+            x = (x*(period-1)+v)/period
+        return x
+    gain = wilder([max(0,x) for x in changes])
+    loss = wilder([max(0,-x) for x in changes])
+    rsi = 50 if gain == loss == 0 else 100 if loss == 0 else 100-100/(1+gain/loss)
+    return {"as_of":bars[-1]["date"],"close":closes[-1],"atr":wilder(tr),"rsi":rsi,
+            "sma20":sum(closes[-20:])/20 if len(closes)>=20 else None,
+            "sma50":sum(closes[-50:])/50 if len(closes)>=50 else None,
+            "sma200":sum(closes[-200:])/200 if len(closes)>=200 else None}
+
+def long_plan(entry, stop, targets, capital, risk_fraction):
+    if not all(math.isfinite(x) for x in [entry,stop,capital,risk_fraction,*targets]) or not (0<stop<entry and capital>0 and 0<risk_fraction<=1 and targets and all(t>entry for t in targets)):
+        raise ValueError("Invalid long plan")
+    risk = entry-stop
+    return {"risk_per_unit":risk,"reward_risk":[(t-entry)/risk for t in targets],
+            "max_units":min(math.floor(capital*risk_fraction/risk),math.floor(capital/entry)),
+            "limitations":"Excludes fees, slippage and gaps; stop execution not guaranteed"}
