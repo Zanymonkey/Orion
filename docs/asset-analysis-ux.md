@@ -1,0 +1,6 @@
+# Analyse unifiée des actifs
+Deux entrées: bouton Analyser sur chaque signal Radar/widget, ou recherche libre par nom, ticker, ISIN (actions, ETF, obligations, matières premières). Résoudre l'identité et demander une sélection uniquement en cas d'ambiguïté. Ne pas demander à l'utilisateur les données financières ou niveaux techniques disponibles automatiquement.
+
+Fiche unique à volets: Synthèse, Fondamentaux adaptés à la classe d'actif, Graphique, Stratégie (entrée, SL, TP multiples, ratios, horizon), Risques et Sources/Audit. Afficher données horodatées, provenance, méthode, scénarios, invalidation et limites. Pas de score ou prix inventé; si données insuffisantes, expliquer et ne pas calculer les niveaux. Actions: surveiller, actualiser, enregistrer un achat confirmé, ouvrir la source. Un achat active le suivi selon docs/portfolio-monitoring.md. Respecter confidentialité et gratuité. Aucun ordre automatique.
+
+Tests: recherche ambiguë, actif inconnu, classes d'actifs différentes, données périmées, ouverture directe depuis signal, absence de données, navigation mobile. Statut: spécification uniquement; résolution des actifs, collecte des cours et moteur d'analyse à implémenter.
