@@ -1,0 +1,16 @@
+name: Real data validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - validate_real.py
+      - .github/workflows/real-validation.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 validate_real.py
