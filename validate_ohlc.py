@@ -8,10 +8,10 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import urlencode
 from backtest import backtest, metrics
 
-def main():
+def validate_asset(asset):
     end=datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)
     start=end-timedelta(days=290)
-    url="https://api.exchange.coinbase.com/products/BTC-USD/candles?"+urlencode({"granularity":86400,"start":start.isoformat(),"end":end.isoformat()})
+    url="https://api.exchange.coinbase.com/products/"+asset+"/candles?"+urlencode({"granularity":86400,"start":start.isoformat(),"end":end.isoformat()})
     req=urllib.request.Request(url,headers={"User-Agent":"ORION research validation","Accept":"application/json"})
     with urllib.request.urlopen(req,timeout=30) as response:
         raw=json.loads(response.read(2_000_000))
@@ -24,7 +24,8 @@ def main():
     result=backtest(bars)
     m=metrics(result["equity"],periods_per_year=365)
     assert m["observations"]==result["observations"]
-    print(json.dumps({"status":"ohlc_backtest_executed","observations":len(bars),"asset":"BTC-USD","closed_trades":len(result["trades"]),"limitations":"One asset, short window, not out-of-sample validation"}))
+    print(json.dumps({"status":"ohlc_backtest_executed","observations":len(bars),"asset":asset,"closed_trades":len(result["trades"]),"limitations":"One asset, short window, not out-of-sample validation"}))
 
 if __name__=="__main__":
-    main()
+    for asset in ("BTC-USD","ETH-USD","SOL-USD"):
+        validate_asset(asset)
