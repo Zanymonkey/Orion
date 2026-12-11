@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - validate_ohlc.py
       - validate_real.py
       - .github/workflows/real-validation.yml
 permissions:
@@ -14,3 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 validate_real.py
+  ohlc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 validate_ohlc.py
