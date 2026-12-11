@@ -1,0 +1,303 @@
+{
+  "checked_at": "2026-12-11T16:52:46.674727+00:00",
+  "sources": {
+    "Federal Reserve": {
+      "ok": true,
+      "entries": 20
+    },
+    "ECB": {
+      "ok": true,
+      "entries": 15
+    },
+    "SEC filings": {
+      "ok": false,
+      "error": "HTTPError"
+    },
+    "GlobeNewswire": {
+      "ok": false,
+      "error": "HTTPError"
+    }
+  },
+  "items": [
+    {
+      "id": "0a82cc59f42bc87cd5bee579299a5f1f524cb237cd504717f15d67fd72e871b1",
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-11T16:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "9ce4ebd9066d7f81c2ed4da7a5bdcfec3238eada3398964062a42574b5a67700",
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-10T16:45:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "2b86f50090df35e4cdd62fd10a517a096bd8161ac2753a05c7ded145a488ff4d",
+      "title": "Frank Elderson: Interview with Milano Finanza",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+      "source": "ECB",
+      "published": "2026-12-10T07:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "8855bc9babf29b29ce20c7e5e0f1e1142ec6d5921773bb1a23cccfa6b6b0a864",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-09T19:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "0d243129797917448a461496d031b46ab46e23785afc639fa02bd0845e369b04",
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-09T19:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "94000af7f011c1db0f0d1f1977989b2d285c0bf377d4314b61bf955deaccf173",
+      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+      "source": "ECB",
+      "published": "2026-12-09T17:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "7547f1ebafbfe7805bb337ba94187c13d8510c3dc7b59ac2f4c63a0c99cbe5ca",
+      "title": "Philip R. Lane: Interview with Le Monde",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+      "source": "ECB",
+      "published": "2026-12-08T07:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "f2cef3cdd1efe5a09058d2903685962cd25edfb185f035123852e87d01caa0c0",
+      "title": "Federal Reserve Board announces approval of application by First Bancorp",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-04T21:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "a6ea598a526f28dc243a4d3ea49bec415b49e00cc1cb3f2119a1f0b793614dbb",
+      "title": "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+      "source": "ECB",
+      "published": "2026-12-04T13:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "0483f1ea5f674776204ff17a6d180e34da974eb49ec0a746474d8e8451fdb6db",
+      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+      "source": "ECB",
+      "published": "2026-12-04T08:15:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "8b8076f20ed9f649536913c19952bc535a791b0841035c610f3f982f8053389d",
+      "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+      "source": "ECB",
+      "published": "2026-12-02T17:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "01a5c416ba7047a46d097dfceb46a767875bf81a341fd467c5720eabed750c5e",
+      "title": "Philip R. Lane: Interview with Die Zeit",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+      "source": "ECB",
+      "published": "2026-12-02T16:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "5070fbb0b4ec611392977aabe6dde21e1e401e4c640ced8f29937359c502cffc",
+      "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+      "source": "ECB",
+      "published": "2026-12-02T15:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ce3422f114bcc40bd06114cd41f85682cbbd01af40a5716f7eb1ff33cd77e82e",
+      "title": "ECB publishes new digital euro progress report",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+      "source": "ECB",
+      "published": "2026-12-02T09:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "6b888ae6370638d343b43ce06ddc42ab24d1719eccaa4f531a55d7957248a03c",
+      "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+      "source": "ECB",
+      "published": "2026-12-02T08:40:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "bfb1b3e16a199eeed1283dd549538b74d4ea97cf9be67d39e982c384766ae0f3",
+      "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-01T21:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ced38aab47980a9fdb5dbcc88ae6cc0b648353a152620876a7f4b65e3b6c627c",
+      "title": "Piero Cipollone: Interview with The Banker",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
+      "source": "ECB",
+      "published": "2026-12-01T08:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "888c997f6f5aa1113268a2744b10c187042b8bf8a6eceec5920a7cdbc92486cc",
+      "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+      "source": "ECB",
+      "published": "2026-11-30T14:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "2f35b7c563f4ac8b3bc59db4f28cd0056776d09f04cec29d6fa6bc0753bb6a09",
+      "title": "Piero Cipollone: Interview with The Asian Banker",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261130~cc79fb101a.en.html",
+      "source": "ECB",
+      "published": "2026-11-30T10:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "f2e3018ce6bf1751a2f34860ed5d68b3ccbc417e7922d3a7061bdc6f7a5dcc82",
+      "title": "Boris Vujčić: Interview with Kurier",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+      "source": "ECB",
+      "published": "2026-11-28T08:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "52093f454fd05226ac0068fe70cecc4fe6dd057c03fdf2dd0506811e3d9c954b",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+      "source": "ECB",
+      "published": "2026-11-27T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ebcc18ee02d95aa3ed7f33b55ef01a9ecd70797c7dcf9a21d2d5ded06a404cec",
+      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-25T20:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "657383e9620afc1b422f1d2187e991f6b3e38b01ca0c5b52eb2d7f65cbac8507",
+      "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-25T20:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ee53adbaa022cb629b983f02768ca260b18e1e25dfd4510c912e5c5dbec569e7",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-24T19:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "6ffb3b6c56d4e0fb074188a0dbdbb407a5ca2984617c844e8072f0f5a4fe9d95",
+      "title": "Federal Reserve announces College Fed Challenge winners",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-20T21:15:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "4b9813abbbbcba462a28480f698ccfc797eb48093f0b541668c0381e3b822176",
+      "title": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-20T15:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "325a2d06cee138cc11ca9d61312d5ad710721f602dd5c8f46e6d89fc8badfb7e",
+      "title": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-19T16:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "c0c4ef66e0d9307c0568eff5e9abce7818405bc16fc001685f0c5acfed4f12e6",
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-18T19:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "537d1229e28dcb2912c5d36b882d3c934c143c8dec9f9c139d0dfc4f3a54ddc3",
+      "title": "Agencies extend comment period for proposed third-party risk management guidance",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-13T21:15:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "1ee6867cdbb6f3c3818c41cf816ecb3f04af48e3d69450ac807785387cf4fbaf",
+      "title": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-12T18:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "87a784bdd6110f05671301f1fadf45673c2809d596d5e7db1470d9a74c249ca1",
+      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-12T17:45:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "e589a1e1c99ea10e62c21fe5cd70b6fa2b3ec3d0ab5750fd0a6f19cb45569122",
+      "title": "Federal Reserve Board issues enforcement action with former employee of United Community Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-12T16:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "2bae0dc9f043ef9596120d482c7b79a4e3dc7ad99f4c9018203ee9f3b9338947",
+      "title": "Federal Reserve Board announces approval of two applications by Mutual Federal Bancorp, MHC, and MFB Bancorp, Inc.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261109a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-09T21:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "2993c3bddd49024d05647913b2ad8bc21e65d6f48a70b505640acf65befbd64e",
+      "title": "Federal Reserve Board announces termination of enforcement action with Allegiant United Holdings, LLC, Nano Financial Holdings, Inc., and Nano Banc",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-11-05T16:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "41690a4ebc45cddae668868f5f5c4c5f8af039780fbd35ca7cec5c8e61324529",
+      "title": "Federal Reserve Board announces approval of application by The Bank of Nova Scotia",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261029a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-10-29T20:30:00+00:00",
+      "status": "unreviewed"
+    }
+  ]
+}
