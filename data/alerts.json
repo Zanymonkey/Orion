@@ -1,5 +1,32 @@
 {
   "schema_version": 1,
-  "updated_at": null,
-  "alerts": []
+  "updated_at": "2026-12-12T10:57:03Z",
+  "alerts": [
+    {
+      "id": "2026-12-11-bmr-esi-expansion",
+      "published_at": "2026-12-11T22:05:00Z",
+      "title": "Battery Mineral Resources : actualisation de l’expansion industrielle ESI",
+      "summary": "ESI affiche 23,9 M CAD de revenus sur neuf mois contre 16,9 M CAD précédemment. Actualisation du projet industriel à Phoenix et prolongation du placement privé. Le projet d’expansion était déjà connu.",
+      "priority": "medium",
+      "ticker": "BMR",
+      "sources": [
+        "https://wireapp.newsfilecorp.com/release/328294/Battery-Mineral-Resources-Provides-ESI-NineMonth-2026-Performance-Update-and-Extends-Private-Placement?lang=fr"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, financement minier, coûts industriels et demande réelle. Vérifier commandes fermes, dette et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-11-elwt-nasdaq-financing",
+      "published_at": "2026-12-11T22:00:00Z",
+      "title": "Elauwit : risque de radiation du Nasdaq et révision du financement",
+      "summary": "Avis Nasdaq reçu le 10 décembre pour non-respect du seuil de capitalisation de 35 M USD. Échéance de conformité le 8 juin 2027. Transition de direction et recherche de financements alternatifs.",
+      "priority": "high",
+      "ticker": "ELWT",
+      "sources": [
+        "https://www.newsfilecorp.com/release/328379/Elauwit-Connection-Announces-Leadership-Transition-and-Market-Update"
+      ],
+      "horizon": "6–18 mois",
+      "risks": "Radiation, liquidité, dilution, refinancement. Vérifier trésorerie et conditions de financement."
+    }
+  ]
 }
