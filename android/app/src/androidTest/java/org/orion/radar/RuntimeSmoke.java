@@ -15,6 +15,9 @@ import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.List;
+
+import org.json.JSONObject;
 
 
 /** No external test dependencies; only runs in the separate test APK. */
@@ -63,6 +66,24 @@ public final class RuntimeSmoke extends Instrumentation {
         String future = ResearchActivity.summarize(history, start.plusDays(60));
         check(!future.contains("Backtest historique"), "Future prices excluded");
     }
+    private static void checkAssetSearch() throws Exception {
+        JSONObject search = new JSONObject("""
+                {"search":[{"id":"Q1","label":"A place"},{"id":"Q2","label":"Test issuer"},
+                           {"id":"Q2","label":"Duplicate"},{"id":"Q3/invalid","label":"Invalid"}]}
+                """);
+        JSONObject entities = new JSONObject("""
+                {"Q2":{"claims":{"P414":[{"mainsnak":{"datavalue":{"value":{"id":"Q30"}}},
+                 "qualifiers":{"P249":[{"datavalue":{"value":"TEST"}}]}},
+                 {"rank":"deprecated","mainsnak":{"datavalue":{"value":{"id":"Q99"}}}}],
+                 "P946":[{"mainsnak":{"datavalue":{"value":"ZZ0000000000"}}}]}}}
+                """);
+        List<WikidataAssets.Match> matches = WikidataAssets.matches(WikidataAssets.identities(search), entities);
+        check(matches.size() == 2, "Wikidata IDs validated and deduplicated");
+        WikidataAssets.Match first = matches.get(0);
+        check(first.identity().id().equals("Q2") && first.tickers().contains("TEST")
+                && first.isins().contains("ZZ0000000000") && first.exchanges().contains("Q30")
+                && !first.exchanges().contains("Q99"), "Listing metadata extracted and prioritized");
+    }
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -77,6 +98,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(containsText(content, "ORION"), "Activity title");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
+                    check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
                     boolean provider = AppWidgetManager.getInstance(a).getInstalledProviders().stream()
                         .anyMatch(p -> new ComponentName(a, OrionWidget.class).equals(p.provider));
                     check(provider, "Widget provider not registered");
@@ -99,12 +121,19 @@ public final class RuntimeSmoke extends Instrumentation {
             });
             if (error[0] != null) throw new AssertionError(error[0]);
             checkHistoryImport();
+            checkAssetSearch();
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
                 check(containsText(research.getWindow().getDecorView(), "Importer un historique OHLC"),
                         "Research file picker entry point");
                 research.finish();
+            });
+            Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                check(containsText(search.getWindow().getDecorView(), "Rechercher dans Wikidata"), "Asset search screen");
+                search.finish();
             });
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);

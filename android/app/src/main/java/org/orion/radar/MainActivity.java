@@ -47,6 +47,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         research.setText("Analyser un historique de cours");
         research.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
         root.addView(research);
+        Button search = new Button(this);
+        search.setText("Rechercher un actif par nom");
+        search.setOnClickListener(v -> startActivity(new Intent(this, AssetSearchActivity.class)));
+        root.addView(search);
         label(root, "Widget système : sélectionner ORION dans les widgets de l'écran d'accueil.");
         label(root, "Volets du widget (réglage commun à tous les widgets)");
         SharedPreferences settings = getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE);
