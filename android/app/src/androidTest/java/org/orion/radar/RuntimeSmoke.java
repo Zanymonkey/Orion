@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
@@ -51,6 +52,19 @@ public final class RuntimeSmoke extends Instrumentation {
         }
         return null;
     }
+    private static boolean awaitWidgetProvider(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        ComponentName expected = new ComponentName(context, OrionWidget.class);
+        long deadline = SystemClock.elapsedRealtime() + 20_000;
+        do {
+            if (manager.getInstalledProviders().stream().anyMatch(provider -> expected.equals(provider.provider))) {
+                return true;
+            }
+            SystemClock.sleep(250);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        return false;
+    }
+
     private static void checkHistoryImport() throws Exception {
         LocalDate start = LocalDate.of(2026, 1, 1);
         StringBuilder json = new StringBuilder("{\"symbol\":\"TEST\",\"currency\":\"EUR\","
@@ -112,6 +126,7 @@ public final class RuntimeSmoke extends Instrumentation {
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
+            check(awaitWidgetProvider(a), "Widget provider not registered after installation");
             final Throwable[] error = {null};
             runOnMainSync(() -> {
                 try {
@@ -120,9 +135,6 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(containsText(content, "Actualiser radar"), "Refresh button");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
-                    boolean provider = AppWidgetManager.getInstance(a).getInstalledProviders().stream()
-                        .anyMatch(p -> new ComponentName(a, OrionWidget.class).equals(p.provider));
-                    check(provider, "Widget provider not registered");
                     for (int page = 0; page < WidgetStatus.PAGE_COUNT; page++) {
                         View v = OrionWidget.views(a, 100000 + page, page).apply(a, new FrameLayout(a));
                         TextView title = v.findViewById(R.id.title);
