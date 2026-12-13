@@ -1,0 +1,95 @@
+"""Compare Android results to the Python reference on deterministic test inputs."""
+import math
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from analytics import indicators
+from backtest import backtest
+from strategy import candidate
+import test_backtest
+
+
+def android_results(bars, fee):
+    keys = ("date", "open", "high", "low", "close")
+    data = "\n".join(",".join(str(bar[key]) for key in keys) for bar in bars)
+    return subprocess.run(
+        ["java", "-cp", CLASS_PATH, "org.orion.radar.PriceResearchCheck", str(fee)],
+        input=data, text=True, capture_output=True, check=True,
+    ).stdout.splitlines()
+
+
+class ResearchParity(unittest.TestCase):
+    def assert_numbers(self, actual, expected):
+        self.assertEqual(len(actual), len(expected))
+        for value, reference in zip(actual, expected):
+            if reference is None:
+                self.assertTrue(math.isnan(float(value)))
+            else:
+                self.assertTrue(
+                    math.isclose(float(value), reference, rel_tol=1e-10, abs_tol=1e-12),
+                    (value, reference),
+                )
+
+    def compare(self, bars, fee=.001):
+        metrics, plan, *lines = android_results(bars, fee)
+        reference = indicators(bars)
+        self.assert_numbers(metrics.split(","), [
+            reference[k] for k in ("atr", "rsi", "sma20", "sma50", "sma200")
+        ])
+        setup = candidate(bars, 10_000, .01)
+        if setup["status"] == "technical_candidate":
+            self.assert_numbers(plan.split(","), [setup["entry"], setup["stop"], *setup["targets"]])
+        else:
+            self.assertEqual(plan, "-")
+        if len(bars) < 62:
+            self.assertEqual(lines, [])
+            return
+        expected = backtest(bars, fee=fee)
+        stats, *trades = lines
+        performance, benchmark, drawdown, open_position, observations = stats.split(",")
+        self.assert_numbers([performance, benchmark, drawdown], [
+            expected[k] for k in ("return_fraction", "benchmark_fraction", "max_drawdown")
+        ])
+        self.assertEqual(open_position, str(expected["open_position"]).lower())
+        self.assertEqual(int(observations), expected["observations"])
+        self.assertEqual(len(trades), len(expected["trades"]))
+        for actual, trade in zip(trades, expected["trades"]):
+            opened, closed, pnl = actual.split(",")
+            self.assertEqual((opened, closed), (trade["opened"], trade["closed"]))
+            self.assert_numbers([pnl], [trade["pnl"]])
+
+    def test_short_flat_and_candidate(self):
+        fixture = test_backtest.BacktestTests()
+        for bars in (fixture.bars()[:15], fixture.bars(), fixture.scenario()[:60]):
+            with self.subTest(sessions=len(bars)):
+                self.compare(bars)
+
+    def test_stop_first_gap_and_targets(self):
+        for first, last in (
+            ((105.9, 125, 98, 110), (110, 111, 109, 110)),
+            ((105.9, 125, 105, 120), (120, 121, 119, 120)),
+            ((105.9, 107, 104, 106), (90, 92, 89, 91)),
+            ((105.9, 107, 104, 106), (106, 107, 105, 106)),
+        ):
+            with self.subTest(first=first, last=last):
+                bars = test_backtest.BacktestTests().scenario()
+                for bar, values in zip(bars[-2:], (first, last)):
+                    bar.update(zip(("open", "high", "low", "close"), values))
+                self.compare(bars)
+                self.compare(bars, fee=0)
+
+    def test_invalid_calendar_and_ohlc(self):
+        for invalid in ({"date": "2025-02-30"}, {"low": 1000}, {"date": "2025-01-01"}):
+            with self.subTest(invalid=invalid):
+                bars = test_backtest.BacktestTests().bars()
+                bars[1].update(invalid)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    android_results(bars, .001)
+
+
+if __name__ == "__main__":
+    CLASS_PATH = sys.argv.pop(1)
+    unittest.main()

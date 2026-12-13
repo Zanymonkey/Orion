@@ -43,6 +43,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             }
         });
         root.addView(web);
+        Button research = new Button(this);
+        research.setText("Analyser un historique de cours");
+        research.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
+        root.addView(research);
         label(root, "Widget système : sélectionner ORION dans les widgets de l'écran d'accueil.");
         label(root, "Volets du widget (réglage commun à tous les widgets)");
         SharedPreferences settings = getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE);
@@ -65,7 +69,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             });
             root.addView(option);
         }
-        label(root, "Portefeuille, stratégies et assistant : non intégrés au natif pour l'instant.");
+        label(root, "Portefeuille et assistant : non intégrés au natif pour l'instant.");
         setContentView(scroll);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
     }

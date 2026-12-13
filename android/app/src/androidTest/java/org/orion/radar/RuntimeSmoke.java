@@ -12,6 +12,11 @@ import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+
+
 /** No external test dependencies; only runs in the separate test APK. */
 public final class RuntimeSmoke extends Instrumentation {
     @Override public void onCreate(Bundle args) {
@@ -41,6 +46,23 @@ public final class RuntimeSmoke extends Instrumentation {
         }
         return null;
     }
+    private static void checkHistoryImport() throws Exception {
+        LocalDate start = LocalDate.of(2026, 1, 1);
+        StringBuilder json = new StringBuilder("{\"symbol\":\"TEST\",\"currency\":\"EUR\","
+                + "\"source\":\"Test fixture\",\"adjusted\":true,\"bars\":[");
+        for (int i = 0; i < 62; i++) {
+            if (i > 0) json.append(',');
+            json.append("{\"date\":\"").append(start.plusDays(i))
+                .append("\",\"open\":100,\"high\":101,\"low\":99,\"close\":100}");
+        }
+        byte[] bytes = json.append("]}").toString().getBytes(StandardCharsets.UTF_8);
+        PriceHistory history = PriceHistory.read(new ByteArrayInputStream(bytes));
+        check(history.bars().size() == 62 && history.sha256().matches("[0-9a-f]{64}"), "OHLC import");
+        String report = ResearchActivity.summarize(history, start.plusDays(61));
+        check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
+        String future = ResearchActivity.summarize(history, start.plusDays(60));
+        check(!future.contains("Backtest historique"), "Future prices excluded");
+    }
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -54,6 +76,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     View content = a.getWindow().getDecorView();
                     check(containsText(content, "ORION"), "Activity title");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
+                    check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     boolean provider = AppWidgetManager.getInstance(a).getInstalledProviders().stream()
                         .anyMatch(p -> new ComponentName(a, OrionWidget.class).equals(p.provider));
                     check(provider, "Widget provider not registered");
@@ -75,6 +98,14 @@ public final class RuntimeSmoke extends Instrumentation {
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);
+            checkHistoryImport();
+            Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                check(containsText(research.getWindow().getDecorView(), "Importer un historique OHLC"),
+                        "Research file picker entry point");
+                research.finish();
+            });
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable t) {
