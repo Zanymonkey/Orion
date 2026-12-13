@@ -4,7 +4,7 @@ public class WidgetStatusCheck {
     private static void check(boolean ok) { if (!ok) throw new AssertionError(); }
     public static void main(String[] args) {
         Instant now = Instant.parse("2026-12-13T10:00:00Z");
-        check(WidgetStatus.page(-1) == 4 && WidgetStatus.page(5) == 0);
+        check(WidgetStatus.page(-1) == 5 && WidgetStatus.page(6) == 0);
         check(WidgetStatus.freshness("2026-12-13T07:00:00Z", now, 3).startsWith("Daté"));
         check(WidgetStatus.freshness("2026-12-13T06:59:59Z", now, 3).startsWith("Périmé"));
         check(WidgetStatus.freshness("2026-12-13T10:10:00Z", now, 3).contains("invalide"));

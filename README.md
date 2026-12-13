@@ -5,6 +5,8 @@ ORION — Intelligence économique et financière prédictive
 PWA sans dépendance, stockage local, saisie structurée en français des transactions, journal, import/export JSON, saisie manuelle des signaux et sources, calcul de taille de position et régression linéaire.
 ## Installation
 Dans Settings > Pages, choisir Deploy from a branch, main, / (root). Ouvrir https://zanymonkey.github.io/Orion/ après publication. Compatibilité et installation à tester sur chaque appareil.
+## Android natif — prototype
+[Compilation APK](https://github.com/Zanymonkey/Orion/actions/workflows/android.yml) et [instructions par plateforme](docs/android-validation.md). APK de débogage signé vérifié au build 5 ; installation physique non vérifiée. Radar et alertes intégrés au code, nouveau volet devises BCE en validation. Pas une livraison V1.
 ## Sécurité
 Dépôt public. Ne jamais y déposer de portefeuille, identifiants, clés API ou exports privés. Stockage local et exports non chiffrés dans ce prototype. Aucun ordre automatique.
 ## Feuille de route

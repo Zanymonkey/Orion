@@ -33,12 +33,15 @@ jobs:
           mkdir -p /tmp/orion-widget-test
           javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/WidgetStatus.java android/tests/WidgetStatusCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.WidgetStatusCheck
+          javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/EcbRates.java android/tests/EcbRatesCheck.java
+          java -cp /tmp/orion-widget-test org.orion.radar.EcbRatesCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK signature and manifest
         run: |
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$APK" | grep -F android.permission.ACCESS_NETWORK_STATE
       - uses: actions/upload-artifact@v4
         with:
           name: orion-android-debug

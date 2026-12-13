@@ -12,7 +12,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 public class MainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
-    private TextView radar, alerts;
+    private TextView radar, alerts, fx;
     private SharedPreferences cache;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -27,8 +27,9 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         title.setTextSize(24);
         radar = label(root, "");
         alerts = label(root, "");
+        fx = label(root, "");
         Button refresh = new Button(this);
-        refresh.setText("Actualiser le radar et les alertes");
+        refresh.setText("Actualiser radar, alertes et devises");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
         root.addView(refresh);
         Button web = new Button(this);
@@ -56,6 +57,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private void render() {
         radar.setText("Radar public\n" + OrionWidget.body(this, 0));
         alerts.setText("Alertes publiques\n" + OrionWidget.body(this, 3));
+        fx.setText("Devises\n" + OrionWidget.body(this, 5));
     }
     @Override protected void onStart() {
         super.onStart();

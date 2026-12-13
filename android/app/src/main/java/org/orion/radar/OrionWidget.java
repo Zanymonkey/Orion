@@ -13,14 +13,14 @@ import android.widget.RemoteViews;
 import java.time.Instant;
 
 public class OrionWidget extends AppWidgetProvider {
-    static final String[] PAGES = {"Radar mondial", "Portefeuille", "Stratégies", "Alertes", "Assistant"};
+    static final String[] PAGES = {"Radar mondial", "Portefeuille", "Stratégies", "Alertes", "Assistant", "Devises BCE"};
     static final String CACHE = "public_feed";
     private static final String NEXT = "org.orion.radar.NEXT";
     static final int JOB_ID = 1042;
 
     static String body(Context c, int page) {
         SharedPreferences p = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE);
-        String error = p.getString(page == 0 ? "radar_error" : "alerts_error", "");
+        String error = p.getString(page == 0 ? "radar_error" : page == 5 ? "fx_error" : "alerts_error", "");
         String suffix = error.isEmpty() ? "" : "\nDernière actualisation en échec";
         Instant now = Instant.now();
         switch (WidgetStatus.page(page)) {
@@ -36,6 +36,15 @@ public class OrionWidget extends AppWidgetProvider {
                 return p.getInt("alerts_count", 0) + " alertes dans le flux\n"
                     + p.getString("alert_title", "") + "\n"
                     + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48) + suffix;
+            case 5:
+                if (!p.contains("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
+                try {
+                    java.time.LocalDate date = java.time.LocalDate.parse(p.getString("fx_date", ""));
+                    java.time.LocalDate today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris"));
+                    if (date.isAfter(today)) return EcbRates.SOURCE + "\nDate invalide" + suffix;
+                    return EcbRates.SOURCE + "\n" + p.getString("fx_summary", "") + "\n"
+                        + (EcbRates.stale(date, today) ? "Périmé · " : "Fixing du ") + date + suffix;
+                } catch (RuntimeException e) { return EcbRates.SOURCE + "\nDate inconnue" + suffix; }
             default: return "Assistant local non intégré.";
         }
     }
@@ -47,9 +56,13 @@ public class OrionWidget extends AppWidgetProvider {
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setBackoffCriteria(30_000, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
                 .build();
-        if (scheduler.schedule(job) != JobScheduler.RESULT_SUCCESS) {
+        try {
+            if (scheduler.schedule(job) == JobScheduler.RESULT_SUCCESS) return;
+        } catch (SecurityException | IllegalArgumentException e) { /* report failure below */ }
+        {
             c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).edit()
-                .putString("radar_error", "schedule").putString("alerts_error", "schedule").apply();
+                .putString("radar_error", "schedule").putString("alerts_error", "schedule").putString("fx_error", "schedule").apply();
+            renderAll(c);
         }
     }
 

@@ -1,0 +1,35 @@
+package org.orion.radar;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+public class EcbRatesCheck {
+    private static final LocalDate TODAY = LocalDate.parse("2026-12-13");
+    private static final String XML = "<Envelope xmlns='http://www.ecb.int/vocabulary/2002-08-01/eurofxref'><Cube><Cube time='2026-12-11'>"
+        + "<Cube currency='USD' rate='1.2345'/><Cube currency='GBP' rate='0.8'/>"
+        + "<Cube currency='CHF' rate='0.9'/><Cube currency='JPY' rate='150.0'/></Cube></Cube></Envelope>";
+    private static EcbRates parse(String xml) throws Exception {
+        return EcbRates.parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)), TODAY);
+    }
+    private static void check(boolean ok) { if (!ok) throw new AssertionError(); }
+    private static void reject(String xml) throws Exception {
+        try { parse(xml); } catch (Exception expected) { return; }
+        throw new AssertionError("Invalid XML accepted");
+    }
+    public static void main(String[] args) throws Exception {
+        EcbRates r = parse(XML);
+        check(r.date.equals(TODAY.minusDays(2)));
+        check(r.summary().equals("1 EUR = 1.2345 USD · 0.8 GBP · 0.9 CHF · 150.0 JPY"));
+        check(!EcbRates.stale(r.date, TODAY));
+        check(EcbRates.stale(TODAY.minusDays(5), TODAY));
+        reject(XML.replace("2026-12-11", "2026-12-14"));
+        reject(XML.replace("1.2345", "0"));
+        reject(XML.replace("1.2345", "NaN"));
+        reject(XML.replace("GBP", "USD"));
+        reject(XML.replace("JPY", "CAD"));
+        reject("<!DOCTYPE Envelope [<!ENTITY x SYSTEM 'file:///etc/passwd'>]>" + XML);
+        reject(XML + " ".repeat(262145));
+        reject(XML.replace("2026-12-11", "not-a-date"));
+        reject(XML.replace("http://www.ecb.int/vocabulary/2002-08-01/eurofxref", "https://example.invalid"));
+        System.out.println("13 ECB reference rate checks passed (synthetic XML)");
+    }
+}

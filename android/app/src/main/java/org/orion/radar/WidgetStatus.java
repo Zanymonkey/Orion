@@ -5,7 +5,7 @@ import java.time.Instant;
 
 final class WidgetStatus {
     private WidgetStatus() {}
-    static final int PAGE_COUNT = 5;
+    static final int PAGE_COUNT = 6;
     static int page(int value) { return Math.floorMod(value, PAGE_COUNT); }
     static String freshness(String iso, Instant now, long hours) {
         try {

@@ -8,6 +8,8 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -27,6 +29,7 @@ public class PublicFeedJob extends JobService {
             try {
                 fetchRadar(run);
                 fetchAlerts(run);
+                fetchRates(run);
             } finally {
                 if (generation == run) {
                     OrionWidget.renderAll(this);
@@ -73,6 +76,37 @@ public class PublicFeedJob extends JobService {
                 return new JSONObject(json);
             }
         } finally { c.disconnect(); }
+    }
+
+    private void fetchRates(long run) {
+        if (generation != run) return;
+        HttpsURLConnection c = null;
+        try {
+            c = (HttpsURLConnection) new URL(EcbRates.URL).openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(5000);
+            c.setReadTimeout(5000);
+            c.setRequestProperty("Accept", "application/xml, text/xml");
+            if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
+            final long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
+            try (InputStream raw = c.getInputStream();
+                 InputStream bounded = new java.io.FilterInputStream(raw) {
+                     @Override public int read(byte[] b, int off, int len) throws java.io.IOException {
+                         if (android.os.SystemClock.elapsedRealtime() > deadline)
+                             throw new java.io.IOException("Deadline");
+                         return super.read(b, off, len);
+                     }
+                 }) {
+                EcbRates rates = EcbRates.parse(bounded, LocalDate.now(ZoneId.of("Europe/Paris")));
+                String old = prefs().getString("fx_date", "");
+                if (!old.isEmpty() && rates.date.isBefore(LocalDate.parse(old)))
+                    throw new IllegalArgumentException("Older fixing");
+                if (generation == run) prefs().edit().putString("fx_date", rates.date.toString())
+                    .putString("fx_summary", rates.summary()).remove("fx_error").apply();
+            }
+        } catch (Exception e) {
+            if (generation == run) prefs().edit().putString("fx_error", "fetch").apply();
+        } finally { if (c != null) c.disconnect(); }
     }
 
     private SharedPreferences prefs() { return getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE); }
