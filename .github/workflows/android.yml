@@ -58,7 +58,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libpulse0
-          ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" | tee /tmp/orion-emulator-libraries.txt
-          if grep -F 'not found' /tmp/orion-emulator-libraries.txt; then exit 1; fi
+          # Use SDK launcher so bundled library paths are resolved correctly.
+          timeout 30 "$ANDROID_HOME/emulator/emulator" -version
       - name: Test installation and native widget views on API 35
         run: bash android/tests/emulator-smoke.sh
