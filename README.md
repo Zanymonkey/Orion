@@ -6,7 +6,7 @@ PWA sans dépendance, stockage local, saisie structurée en français des transa
 ## Installation
 Dans Settings > Pages, choisir Deploy from a branch, main, / (root). Ouvrir https://zanymonkey.github.io/Orion/ après publication. Compatibilité et installation à tester sur chaque appareil.
 ## Android natif — prototype
-[Compilation APK](https://github.com/Zanymonkey/Orion/actions/workflows/android.yml) et [instructions par plateforme](docs/android-validation.md). APK de débogage signé vérifié au build 5 ; installation physique non vérifiée. Radar et alertes intégrés au code, nouveau volet devises BCE en validation. Pas une livraison V1.
+[Compilation APK](https://github.com/Zanymonkey/Orion/actions/workflows/android.yml) et [instructions par plateforme](docs/android-validation.md). Le prototype comprend le widget système à volets, le radar public, les taux de référence BCE, la recherche Wikidata par nom, l’analyse OHLC et le backtest locaux, ainsi que le suivi de positions à partir de clôtures importées. La CI construit un APK de débogage et vérifie l’installation et les écrans sur émulateur API 35. L’installation physique reste à valider.
 ## Sécurité
 Dépôt public. Ne jamais y déposer de portefeuille, identifiants, clés API ou exports privés. Stockage local et exports non chiffrés dans ce prototype. Aucun ordre automatique.
 ## Feuille de route

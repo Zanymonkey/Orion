@@ -1,0 +1,112 @@
+package org.orion.radar;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+final class PositionBook {
+    record Asset(String symbol, String currency) {
+        Asset {
+            if (!symbol.matches("[A-Z0-9._-]{1,16}:[A-Z0-9._/-]{1,32}") || !currency.matches("[A-Z]{3}")) {
+                throw new IllegalArgumentException("Indiquez PLACE:SYMBOLE et une devise ISO.");
+            }
+        }
+
+        String key() { return symbol + " " + currency; }
+    }
+
+    record Quote(BigDecimal close, LocalDate date, String source, String sha256) {
+        Quote {
+            if (close.signum() <= 0 || !sha256.matches("[0-9a-f]{64}")
+                    || source.trim().isEmpty() || source.length() > 500) {
+                throw new IllegalArgumentException("Clôture invalide.");
+            }
+        }
+
+        boolean fresh(LocalDate today) {
+            long age = ChronoUnit.DAYS.between(date, today);
+            return age >= 0 && age <= 7;
+        }
+    }
+
+    record Position(Asset asset, BigDecimal quantity, BigDecimal entry, BigDecimal stop,
+                    BigDecimal target, Quote quote) {
+        Position {
+            if (quantity.signum() <= 0 || stop.signum() <= 0 || entry.compareTo(stop) <= 0
+                    || target.compareTo(entry) <= 0) {
+                throw new IllegalArgumentException("Quantité positive et 0 < stop < entrée < objectif requis.");
+            }
+        }
+
+        BigDecimal unrealized() {
+            return quote.close().subtract(entry).multiply(quantity);
+        }
+
+        String status(LocalDate today) {
+            if (quote == null) return "Aucune clôture associée.";
+            if (!quote.fresh(today)) return "Clôture hors fenêtre de 7 jours. Aucun constat de seuil actuel.";
+            if (quote.close().compareTo(stop) <= 0) return "Clôture au niveau ou sous le stop.";
+            if (quote.close().compareTo(target) >= 0) return "Clôture au niveau ou au-dessus de l’objectif.";
+            return "Clôture entre le stop et l’objectif.";
+        }
+    }
+
+    private final SharedPreferences preferences;
+
+    PositionBook(Context context) {
+        preferences = context.getSharedPreferences("private_positions", Context.MODE_PRIVATE);
+    }
+
+    List<String> keys() {
+        List<String> keys = new ArrayList<>(preferences.getAll().keySet());
+        Collections.sort(keys);
+        return keys;
+    }
+
+    Position get(String key) throws JSONException {
+        String saved = preferences.getString(key, null);
+        if (saved == null) return null;
+        JSONObject data = new JSONObject(saved);
+        Asset asset = new Asset(data.getString("symbol"), data.getString("currency"));
+        JSONObject mark = data.optJSONObject("quote");
+        Quote quote = mark == null ? null : new Quote(new BigDecimal(mark.getString("close")),
+                LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"));
+        return new Position(asset, decimal(data.getString("quantity")), decimal(data.getString("entry")),
+                decimal(data.getString("stop")), decimal(data.getString("target")), quote);
+    }
+
+    boolean save(Position position) throws JSONException {
+        if (!preferences.contains(position.asset().key()) && preferences.getAll().size() >= 100) {
+            throw new IllegalArgumentException("La limite locale de 100 positions est atteinte.");
+        }
+        Quote quote = position.quote();
+        JSONObject record = new JSONObject().put("symbol", position.asset().symbol())
+                .put("currency", position.asset().currency()).put("quantity", position.quantity().toPlainString())
+                .put("entry", position.entry().toPlainString()).put("stop", position.stop().toPlainString())
+                .put("target", position.target().toPlainString());
+        if (quote != null) record.put("quote", new JSONObject().put("close", quote.close().toString())
+                .put("date", quote.date().toString()).put("source", quote.source()).put("sha256", quote.sha256()));
+        return preferences.edit().putString(position.asset().key(), record.toString()).commit();
+    }
+
+    boolean remove(String key) {
+        return preferences.edit().remove(key).commit();
+    }
+
+    static BigDecimal decimal(String raw) {
+        String normalized = raw.trim().replace(',', '.');
+        if (!normalized.matches("[0-9]{1,15}(\\.[0-9]{1,10})?")) {
+            throw new IllegalArgumentException("Nombre attendu : au plus 15 chiffres et 10 décimales.");
+        }
+        return new BigDecimal(normalized);
+    }
+}

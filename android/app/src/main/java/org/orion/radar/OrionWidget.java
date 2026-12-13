@@ -29,8 +29,8 @@ public class OrionWidget extends AppWidgetProvider {
                 return p.getInt("radar_ok", 0) + "/" + p.getInt("radar_total", 0)
                     + " sources répondantes\n"
                     + WidgetStatus.freshness(p.getString("radar_date", ""), now, 3) + suffix;
-            case 1: return "Portefeuille privé non connecté. Aucune position affichée.";
-            case 2: return "Analyse native non intégrée. Aucun signal automatique.";
+            case 1: return "Ouvrir les positions locales dans ORION.";
+            case 2: return "Ouvrir l’analyse locale sur historique OHLC.";
             case 3:
                 if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
                 return p.getInt("alerts_count", 0) + " alertes dans le flux\n"
@@ -78,7 +78,12 @@ public class OrionWidget extends AppWidgetProvider {
         Intent next = new Intent(c, OrionWidget.class).setAction(NEXT).putExtra("id", id);
         v.setOnClickPendingIntent(R.id.next, PendingIntent.getBroadcast(c, id, next,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        Intent open = new Intent(c, MainActivity.class);
+        Class<?> activity = switch (page) {
+            case 1 -> PositionsActivity.class;
+            case 2 -> ResearchActivity.class;
+            default -> MainActivity.class;
+        };
+        Intent open = new Intent(c, activity);
         v.setOnClickPendingIntent(R.id.body, PendingIntent.getActivity(c, id, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         return v;

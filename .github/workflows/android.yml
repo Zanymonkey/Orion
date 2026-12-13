@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'analytics.py'
+      - 'strategy.py'
+      - 'backtest.py'
+      - 'test_backtest.py'
       - '.github/workflows/android.yml'
 concurrency:
   group: orion-android-${{ github.ref }}

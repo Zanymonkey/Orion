@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -13,6 +14,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import java.io.ByteArrayInputStream;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
@@ -84,6 +86,25 @@ public final class RuntimeSmoke extends Instrumentation {
                 && first.isins().contains("ZZ0000000000") && first.exchanges().contains("Q30")
                 && !first.exchanges().contains("Q99"), "Listing metadata extracted and prioritized");
     }
+    private static void checkPositions(Context context) throws Exception {
+        LocalDate date = LocalDate.of(2026, 12, 1);
+        PositionBook.Asset asset = new PositionBook.Asset("TEST:RUNTIME", "EUR");
+        PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("89.25"), date,
+                "Test fixture", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        PositionBook.Position position = new PositionBook.Position(asset, new BigDecimal("3"),
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
+        PositionBook book = new PositionBook(context);
+        try {
+            check(book.save(position), "Save local position");
+            PositionBook.Position stored = book.get(asset.key());
+            check(stored.equals(position), "Position persists with provenance");
+            check(stored.unrealized().compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
+            check(stored.status(date).contains("sous le stop"), "Stop observation from recent close");
+            check(stored.status(date.plusDays(8)).contains("hors fenêtre"), "No current observation from stale close");
+        } finally {
+            check(book.remove(asset.key()), "Delete local position");
+        }
+    }
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -122,6 +143,7 @@ public final class RuntimeSmoke extends Instrumentation {
             if (error[0] != null) throw new AssertionError(error[0]);
             checkHistoryImport();
             checkAssetSearch();
+            checkPositions(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
@@ -134,6 +156,12 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> {
                 check(containsText(search.getWindow().getDecorView(), "Rechercher dans Wikidata"), "Asset search screen");
                 search.finish();
+            });
+            Activity positions = startActivitySync(new Intent(getTargetContext(), PositionsActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                check(containsText(positions.getWindow().getDecorView(), "Enregistrer la position"), "Positions screen");
+                positions.finish();
             });
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);

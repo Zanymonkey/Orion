@@ -23,6 +23,8 @@ public final class ResearchActivity extends Activity {
     private static final int IMPORT_HISTORY = 1;
     private Button selectFile;
     private TextView result;
+    private Button assessPosition;
+    private PriceHistory importedHistory;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -51,6 +53,13 @@ public final class ResearchActivity extends Activity {
             }
         });
         content.addView(selectFile);
+        assessPosition = new Button(this);
+        assessPosition.setText("Associer la clôture à une position");
+        assessPosition.setEnabled(false);
+        assessPosition.setOnClickListener(v -> {
+            if (importedHistory != null) startActivity(PositionsActivity.forHistory(this, importedHistory));
+        });
+        content.addView(assessPosition);
         result = new TextView(this);
         result.setTextIsSelectable(true);
         content.addView(result);
@@ -64,19 +73,27 @@ public final class ResearchActivity extends Activity {
         Uri uri = data.getData();
         if (uri == null || !"content".equals(uri.getScheme())) return;
         result.setText("Lecture et calcul…");
+        importedHistory = null;
+        assessPosition.setEnabled(false);
         selectFile.setEnabled(false);
         new Thread(() -> {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
+            PriceHistory imported = null;
             try (InputStream input = getContentResolver().openInputStream(uri)) {
-                report = summarize(PriceHistory.read(input), LocalDate.now(ZoneOffset.UTC));
+                PriceHistory history = PriceHistory.read(input);
+                report = summarize(history, LocalDate.now(ZoneOffset.UTC));
+                imported = history;
             } catch (IOException | JSONException | IllegalArgumentException | SecurityException e) {
                 // A provider or parser error can contain private paths or document contents.
             }
             String message = report;
+            PriceHistory history = imported;
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 result.setText(message);
                 selectFile.setEnabled(true);
+                importedHistory = history;
+                assessPosition.setEnabled(history != null);
             });
         }, "orion-history").start();
     }
