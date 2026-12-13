@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -42,7 +43,29 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             }
         });
         root.addView(web);
-        label(root, "Widget système : sélectionner ORION dans les widgets de l'écran d'accueil. Les autres volets restent non intégrés.");
+        label(root, "Widget système : sélectionner ORION dans les widgets de l'écran d'accueil.");
+        label(root, "Volets du widget (réglage commun à tous les widgets)");
+        SharedPreferences settings = getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE);
+        for (int i = 0; i < OrionWidget.PAGES.length; i++) {
+            final int bit = 1 << i;
+            CheckBox option = new CheckBox(this);
+            option.setText(OrionWidget.PAGES[i]);
+            option.setTextColor(Color.WHITE);
+            option.setChecked((WidgetStatus.mask(settings.getInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES)) & bit) != 0);
+            option.setOnCheckedChangeListener((button, checked) -> {
+                int oldMask = WidgetStatus.mask(settings.getInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES));
+                int updated = checked ? oldMask | bit : oldMask & ~bit;
+                if (updated == 0) {
+                    button.setChecked(true);
+                    android.widget.Toast.makeText(this, "Conserver au moins un volet", android.widget.Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                settings.edit().putInt(OrionWidget.PAGE_MASK, updated).apply();
+                OrionWidget.renderAll(this);
+            });
+            root.addView(option);
+        }
+        label(root, "Portefeuille, stratégies et assistant : non intégrés au natif pour l'instant.");
         setContentView(scroll);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
     }

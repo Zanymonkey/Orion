@@ -66,7 +66,11 @@ public class OrionWidget extends AppWidgetProvider {
         }
     }
 
-    private static void render(Context c, AppWidgetManager manager, int id, int value) {
+    static final String SETTINGS = "widget";
+    static final String PAGE_MASK = "enabled_pages";
+
+    // Construct the exact RemoteViews used by the launcher; also exercised on emulator.
+    static RemoteViews views(Context c, int id, int value) {
         int page = WidgetStatus.page(value);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         v.setTextViewText(R.id.title, "ORION · " + PAGES[page]);
@@ -77,14 +81,19 @@ public class OrionWidget extends AppWidgetProvider {
         Intent open = new Intent(c, MainActivity.class);
         v.setOnClickPendingIntent(R.id.body, PendingIntent.getActivity(c, id, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        manager.updateAppWidget(id, v);
+        return v;
+    }
+
+    private static void render(Context c, AppWidgetManager manager, int id, int value) {
+        manager.updateAppWidget(id, views(c, id, value));
     }
 
     static void renderAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, OrionWidget.class));
-        SharedPreferences p = c.getSharedPreferences("widget", Context.MODE_PRIVATE);
-        for (int id : ids) render(c, m, id, p.getInt("p" + id, 0));
+        SharedPreferences p = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
+        int enabled = p.getInt(PAGE_MASK, WidgetStatus.ALL_PAGES);
+        for (int id : ids) render(c, m, id, WidgetStatus.selectedPage(p.getInt("p" + id, 0), enabled));
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
@@ -93,7 +102,7 @@ public class OrionWidget extends AppWidgetProvider {
     }
 
     @Override public void onDeleted(Context c, int[] ids) {
-        SharedPreferences.Editor e = c.getSharedPreferences("widget", Context.MODE_PRIVATE).edit();
+        SharedPreferences.Editor e = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).edit();
         for (int id : ids) e.remove("p" + id);
         e.apply();
     }
@@ -108,8 +117,8 @@ public class OrionWidget extends AppWidgetProvider {
             if (actual == id) { valid = true; break; }
         }
         if (!valid) return;
-        SharedPreferences p = c.getSharedPreferences("widget", Context.MODE_PRIVATE);
-        int next = WidgetStatus.page(WidgetStatus.page(p.getInt("p" + id, 0)) + 1);
+        SharedPreferences p = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
+        int next = WidgetStatus.nextPage(p.getInt("p" + id, 0), p.getInt(PAGE_MASK, WidgetStatus.ALL_PAGES));
         p.edit().putInt("p" + id, next).apply();
         render(c, m, id, next);
     }

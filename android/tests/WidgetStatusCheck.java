@@ -12,6 +12,27 @@ public class WidgetStatusCheck {
         check(WidgetStatus.clean("a\nb", 3).equals("a b"));
         check(WidgetStatus.clean("abcdef", 3).equals("abc…"));
         check(WidgetStatus.clean("a😀b", 2).equals("a…"));
-        System.out.println("8 WidgetStatus checks passed");
+        // Exhaustively check every nonempty page configuration and starting page.
+        for (int mask = 1; mask <= WidgetStatus.ALL_PAGES; mask++) {
+            for (int page = -6; page <= 12; page++) {
+                int current = WidgetStatus.selectedPage(page, mask);
+                int next = WidgetStatus.nextPage(page, mask);
+                check((mask & (1 << current)) != 0);
+                check((mask & (1 << next)) != 0);
+                if ((mask & (1 << WidgetStatus.page(page))) != 0)
+                    check(current == WidgetStatus.page(page));
+                int visited = 0, pos = current;
+                do {
+                    check((visited & (1 << pos)) == 0);
+                    visited |= 1 << pos;
+                    pos = WidgetStatus.nextPage(pos, mask);
+                } while (pos != current);
+                check(visited == mask);
+            }
+        }
+        check(WidgetStatus.mask(0) == WidgetStatus.ALL_PAGES);
+        check(WidgetStatus.mask(64) == WidgetStatus.ALL_PAGES);
+        check(WidgetStatus.nextPage(5, 1) == 0);
+        System.out.println("WidgetStatus checks passed (all 63 nonempty page configurations)");
     }
 }
