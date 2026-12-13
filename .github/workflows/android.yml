@@ -28,6 +28,11 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: sdkmanager --version
+      - name: Test pure Java widget logic
+        run: |
+          mkdir -p /tmp/orion-widget-test
+          javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/WidgetStatus.java android/tests/WidgetStatusCheck.java
+          java -cp /tmp/orion-widget-test org.orion.radar.WidgetStatusCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK signature and manifest
         run: |

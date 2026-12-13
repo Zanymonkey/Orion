@@ -1,13 +1,103 @@
 package org.orion.radar;
+
 import android.app.PendingIntent;
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.widget.RemoteViews;
+import java.time.Instant;
+
 public class OrionWidget extends AppWidgetProvider {
- private static final String[] PAGES={"Radar mondial","Portefeuille","Stratégies","Alertes","Assistant"};
- private static void render(Context c,AppWidgetManager m,int id,int page){RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);v.setTextViewText(R.id.title,"ORION · "+PAGES[page]);v.setTextViewText(R.id.body,"Aucune donnée synchronisée");Intent next=new Intent(c,OrionWidget.class).setAction("org.orion.radar.NEXT").putExtra("id",id);v.setOnClickPendingIntent(R.id.next,PendingIntent.getBroadcast(c,id,next,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));m.updateAppWidget(id,v);}
- @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){for(int id:ids)render(c,m,id,c.getSharedPreferences("widget",0).getInt("p"+id,0));}
- @Override public void onReceive(Context c,Intent i){super.onReceive(c,i);if("org.orion.radar.NEXT".equals(i.getAction())){int id=i.getIntExtra("id",-1);if(id<0)return;android.content.SharedPreferences p=c.getSharedPreferences("widget",0);int n=(p.getInt("p"+id,0)+1)%PAGES.length;p.edit().putInt("p"+id,n).apply();render(c,AppWidgetManager.getInstance(c),id,n);}}
+    static final String[] PAGES = {"Radar mondial", "Portefeuille", "Stratégies", "Alertes", "Assistant"};
+    static final String CACHE = "public_feed";
+    private static final String NEXT = "org.orion.radar.NEXT";
+    static final int JOB_ID = 1042;
+
+    static String body(Context c, int page) {
+        SharedPreferences p = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE);
+        String error = p.getString(page == 0 ? "radar_error" : "alerts_error", "");
+        String suffix = error.isEmpty() ? "" : "\nDernière actualisation en échec";
+        Instant now = Instant.now();
+        switch (WidgetStatus.page(page)) {
+            case 0:
+                if (!p.contains("radar_date")) return "Radar non synchronisé" + suffix;
+                return p.getInt("radar_ok", 0) + "/" + p.getInt("radar_total", 0)
+                    + " sources répondantes\n"
+                    + WidgetStatus.freshness(p.getString("radar_date", ""), now, 3) + suffix;
+            case 1: return "Portefeuille privé non connecté. Aucune position affichée.";
+            case 2: return "Analyse native non intégrée. Aucun signal automatique.";
+            case 3:
+                if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
+                return p.getInt("alerts_count", 0) + " alertes dans le flux\n"
+                    + p.getString("alert_title", "") + "\n"
+                    + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48) + suffix;
+            default: return "Assistant local non intégré.";
+        }
+    }
+
+    static void requestRefresh(Context c) {
+        JobScheduler scheduler = c.getSystemService(JobScheduler.class);
+        if (scheduler == null || scheduler.getPendingJob(JOB_ID) != null) return;
+        JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(c, PublicFeedJob.class))
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setBackoffCriteria(30_000, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
+                .build();
+        if (scheduler.schedule(job) != JobScheduler.RESULT_SUCCESS) {
+            c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).edit()
+                .putString("radar_error", "schedule").putString("alerts_error", "schedule").apply();
+        }
+    }
+
+    private static void render(Context c, AppWidgetManager manager, int id, int value) {
+        int page = WidgetStatus.page(value);
+        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
+        v.setTextViewText(R.id.title, "ORION · " + PAGES[page]);
+        v.setTextViewText(R.id.body, body(c, page));
+        Intent next = new Intent(c, OrionWidget.class).setAction(NEXT).putExtra("id", id);
+        v.setOnClickPendingIntent(R.id.next, PendingIntent.getBroadcast(c, id, next,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        Intent open = new Intent(c, MainActivity.class);
+        v.setOnClickPendingIntent(R.id.body, PendingIntent.getActivity(c, id, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        manager.updateAppWidget(id, v);
+    }
+
+    static void renderAll(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, OrionWidget.class));
+        SharedPreferences p = c.getSharedPreferences("widget", Context.MODE_PRIVATE);
+        for (int id : ids) render(c, m, id, p.getInt("p" + id, 0));
+    }
+
+    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        renderAll(c);
+        requestRefresh(c);
+    }
+
+    @Override public void onDeleted(Context c, int[] ids) {
+        SharedPreferences.Editor e = c.getSharedPreferences("widget", Context.MODE_PRIVATE).edit();
+        for (int id : ids) e.remove("p" + id);
+        e.apply();
+    }
+
+    @Override public void onReceive(Context c, Intent i) {
+        super.onReceive(c, i);
+        if (!NEXT.equals(i.getAction())) return;
+        int id = i.getIntExtra("id", -1);
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        boolean valid = false;
+        for (int actual : m.getAppWidgetIds(new ComponentName(c, OrionWidget.class))) {
+            if (actual == id) { valid = true; break; }
+        }
+        if (!valid) return;
+        SharedPreferences p = c.getSharedPreferences("widget", Context.MODE_PRIVATE);
+        int next = WidgetStatus.page(WidgetStatus.page(p.getInt("p" + id, 0)) + 1);
+        p.edit().putInt("p" + id, next).apply();
+        render(c, m, id, next);
+    }
 }

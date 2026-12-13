@@ -1,0 +1,127 @@
+package org.orion.radar;
+
+import android.app.job.JobParameters;
+import android.app.job.JobService;
+import android.content.SharedPreferences;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class PublicFeedJob extends JobService {
+    private static final String BASE = "https://raw.githubusercontent.com/Zanymonkey/Orion/main/data/";
+    private ExecutorService worker;
+    private volatile long generation;
+
+    @Override public boolean onStartJob(JobParameters params) {
+        final long run = ++generation;
+        worker = Executors.newSingleThreadExecutor();
+        worker.execute(() -> {
+            try {
+                fetchRadar(run);
+                fetchAlerts(run);
+            } finally {
+                if (generation == run) {
+                    OrionWidget.renderAll(this);
+                    jobFinished(params, false);
+                }
+            }
+        });
+        worker.shutdown();
+        return true;
+    }
+
+    @Override public boolean onStopJob(JobParameters params) {
+        generation++;
+        if (worker != null) worker.shutdownNow();
+        return true;
+    }
+
+    @Override public void onDestroy() {
+        generation++;
+        if (worker != null) worker.shutdownNow();
+        super.onDestroy();
+    }
+
+    private JSONObject read(String file) throws Exception {
+        HttpsURLConnection c = (HttpsURLConnection) new URL(BASE + file).openConnection();
+        c.setInstanceFollowRedirects(false);
+        c.setConnectTimeout(5000);
+        c.setReadTimeout(5000);
+        c.setUseCaches(false);
+        c.setRequestProperty("Accept", "application/json");
+        try {
+            if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
+            long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
+            try (InputStream in = c.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] b = new byte[4096];
+                int n;
+                while ((n = in.read(b)) != -1) {
+                    if (Thread.currentThread().isInterrupted() || android.os.SystemClock.elapsedRealtime() > deadline
+                            || out.size() + n > 524288) throw new IllegalStateException("Limit");
+                    out.write(b, 0, n);
+                }
+                String json = StandardCharsets.UTF_8.newDecoder()
+                    .decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString();
+                return new JSONObject(json);
+            }
+        } finally { c.disconnect(); }
+    }
+
+    private SharedPreferences prefs() { return getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE); }
+    private String validDate(String s) {
+        Instant date = Instant.parse(s);
+        if (date.isAfter(Instant.now().plusSeconds(300))) throw new IllegalArgumentException("Future date");
+        return date.toString();
+    }
+
+    private void fetchRadar(long run) {
+        try {
+            JSONObject data = read("radar.json");
+            String date = validDate(data.getString("checked_at"));
+            JSONObject sources = data.getJSONObject("sources");
+            int total = sources.length(), ok = 0;
+            if (total == 0 || total > 100) throw new IllegalArgumentException("Sources");
+            for (Iterator<String> it = sources.keys(); it.hasNext();) {
+                if (sources.getJSONObject(it.next()).getBoolean("ok")) ok++;
+            }
+            if (generation == run) prefs().edit().putString("radar_date", date)
+                .putInt("radar_ok", ok).putInt("radar_total", total).remove("radar_error").apply();
+        } catch (Exception e) {
+            if (generation == run) prefs().edit().putString("radar_error", "fetch").apply();
+        }
+    }
+
+    private void fetchAlerts(long run) {
+        if (generation != run) return;
+        try {
+            JSONObject data = read("alerts.json");
+            if (data.getInt("schema_version") != 1) throw new IllegalArgumentException("Schema");
+            String date = validDate(data.getString("updated_at"));
+            JSONArray alerts = data.getJSONArray("alerts");
+            if (alerts.length() > 50) throw new IllegalArgumentException("Count");
+            String title = "";
+            Instant newest = Instant.MIN;
+            for (int i = 0; i < alerts.length(); i++) {
+                JSONObject a = alerts.getJSONObject(i);
+                Instant published = Instant.parse(validDate(a.getString("published_at")));
+                if (published.isAfter(newest)) {
+                    newest = published;
+                    title = WidgetStatus.clean(a.getString("title"), 100);
+                }
+            }
+            if (generation == run) prefs().edit().putString("alerts_date", date)
+                .putInt("alerts_count", alerts.length()).putString("alert_title", title)
+                .remove("alerts_error").apply();
+        } catch (Exception e) {
+            if (generation == run) prefs().edit().putString("alerts_error", "fetch").apply();
+        }
+    }
+}
