@@ -53,12 +53,22 @@ jobs:
       - name: Install Android emulator image
         run: |
           sdkmanager "emulator" "system-images;android-35;google_apis;x86_64"
-          echo no | avdmanager create avd --force -n orion-ci -k "system-images;android-35;google_apis;x86_64"
+          # Run 49151627177: emulator could not discover the created AVD.
+          export ANDROID_USER_HOME="$RUNNER_TEMP/orion-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf '%s\n' "ANDROID_USER_HOME=$ANDROID_USER_HOME" "ANDROID_EMULATOR_HOME=$ANDROID_EMULATOR_HOME" "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force -n orion-ci -k "system-images;android-35;google_apis;x86_64" -p "$ANDROID_AVD_HOME/orion-ci.avd"
+          avdmanager list avd
+          test -s "$ANDROID_AVD_HOME/orion-ci.ini"
+          test -s "$ANDROID_AVD_HOME/orion-ci.avd/config.ini"
       - name: Install emulator host library
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libpulse0
           # Use SDK launcher so bundled library paths are resolved correctly.
           timeout 30 "$ANDROID_HOME/emulator/emulator" -version
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx orion-ci
       - name: Test installation and native widget views on API 35
         run: bash android/tests/emulator-smoke.sh
