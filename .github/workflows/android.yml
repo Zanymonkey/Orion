@@ -54,5 +54,11 @@ jobs:
         run: |
           sdkmanager "emulator" "system-images;android-35;google_apis;x86_64"
           echo no | avdmanager create avd --force -n orion-ci -k "system-images;android-35;google_apis;x86_64"
+      - name: Install emulator host library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" | tee /tmp/orion-emulator-libraries.txt
+          if grep -F 'not found' /tmp/orion-emulator-libraries.txt; then exit 1; fi
       - name: Test installation and native widget views on API 35
         run: bash android/tests/emulator-smoke.sh
