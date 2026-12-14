@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:58:51Z",
+  "updated_at": "2026-12-14T15:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-qed-ocp-trial-delay",
+      "published_at": "2026-12-14T15:35:00Z",
+      "title": "Quadrise : nouvel ajournement de l’essai industriel avec OCP au Maroc",
+      "summary": "Communiqué RNS 2146H publié le 14 décembre à 15 h 35 GMT : OCP a informé Quadrise le 13 décembre que son site de Jorf Lasfar ne pourrait accueillir l’essai MSAR de 30 jours au T1 2027, en raison de contraintes opérationnelles. Reprise des discussions envisagée vers la fin du trimestre, sans nouvelle date ferme. En parallèle, étude de conversion d’un site minier. Au 27 novembre, la direction prévoyait une trésorerie suffisante jusqu’au 30 septembre 2027 sous hypothèses et annonçait un besoin de financement supplémentaire avant des flux de trésorerie durablement positifs. Le report augmente le risque de décalage des revenus et de refinancement.",
+      "priority": "high",
+      "ticker": "QED",
+      "sources": [
+        "https://www.lse.co.uk/rns/QED/ocp-update-viikm6m58hfy2u9.html",
+        "https://www.lse.co.uk/rns/QED/agm-statement-0fzcrjka07o6swq.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Calendrier industriel non garanti, financement et dilution, dépendance aux partenaires. Vérifier la révision du budget de trésorerie, la signature de l’accord OCP, le calendrier des autres essais et les résultats de la revue stratégique. Le projet OCP n’est pas annoncé comme annulé."
+    },
     {
       "id": "2026-12-14-usar-equity-capital-plan",
       "published_at": "2026-12-14T14:00:00Z",
