@@ -31,6 +31,8 @@ public final class ResearchActivity extends Activity {
     private TextView result;
     private Button assessPosition;
     private PriceHistory importedHistory;
+    private Button shareSummary;
+    private String widgetSnapshot = "";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -62,6 +64,35 @@ public final class ResearchActivity extends Activity {
             if (importedHistory != null) startActivity(PositionsActivity.forHistory(this, importedHistory));
         });
         content.addView(assessPosition);
+        shareSummary = new Button(this);
+        shareSummary.setText("Afficher le résumé de cette analyse dans le widget");
+        shareSummary.setEnabled(false);
+        shareSummary.setOnClickListener(v -> {
+            String snapshot = widgetSnapshot;
+            if (snapshot.isEmpty()) return;
+            new AlertDialog.Builder(this).setTitle("Afficher sur l’écran d’accueil ?")
+                    .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
+                    .setNegativeButton("Annuler", null)
+                    .setPositiveButton("Afficher", (dialog, which) -> {
+                        getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
+                                .putString(StrategyWidgetSummary.KEY, snapshot).apply();
+                        OrionWidget.renderAll(this);
+                        android.widget.Toast.makeText(this, "Résumé affiché dans le volet Stratégies", android.widget.Toast.LENGTH_SHORT).show();
+                    }).show();
+        });
+        content.addView(shareSummary);
+        Button clearSummary = new Button(this);
+        clearSummary.setText("Masquer le résumé Stratégies du widget");
+        clearSummary.setOnClickListener(v -> {
+            getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
+                    .remove(StrategyWidgetSummary.KEY).apply();
+            OrionWidget.renderAll(this);
+            android.widget.Toast.makeText(this, "Résumé masqué", android.widget.Toast.LENGTH_SHORT).show();
+        });
+        content.addView(clearSummary);
+        TextView summaryHelp = new TextView(this);
+        summaryHelp.setText("Partage facultatif d’une analyse ajustée déclarée, au moins 60 séances et clôture récente (7 jours). Le résumé précédent reste affiché jusqu’à remplacement, masquage ou péremption.");
+        content.addView(summaryHelp);
         result = new TextView(this);
         result.setTextIsSelectable(true);
         content.addView(result);
@@ -133,24 +164,31 @@ public final class ResearchActivity extends Activity {
     private void readHistory(Uri uri, CsvMetadata metadata) {
         result.setText("Lecture et calcul…");
         importedHistory = null;
+        widgetSnapshot = "";
+        shareSummary.setEnabled(false);
         assessPosition.setEnabled(false);
         selectFile.setEnabled(false);
         selectCsv.setEnabled(false);
         new Thread(() -> {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             PriceHistory imported = null;
+            String snapshot = "";
             try (InputStream input = getContentResolver().openInputStream(uri)) {
                 LocalDate today = LocalDate.now(ZoneOffset.UTC);
                 PriceHistory history = metadata == null ? PriceHistory.read(input)
                         : PriceHistory.readCsv(input, metadata.symbol(), metadata.currency(), metadata.source(),
                                 metadata.adjusted(), today);
-                report = summarize(history, today);
+                PriceResearch.Analysis analysis = PriceResearch.analyze(history.bars());
+                report = summarize(history, today, analysis);
+                snapshot = StrategyWidgetSummary.snapshot(history.bars().get(history.bars().size() - 1).date(),
+                        today, history.adjusted(), history.bars().size(), analysis.candidate() != null);
                 imported = history;
             } catch (IOException | JSONException | IllegalArgumentException | SecurityException e) {
                 // A provider or parser error can contain private paths or document contents.
             }
             String message = report;
             PriceHistory history = imported;
+            String shared = snapshot;
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 result.setText(message);
@@ -158,13 +196,18 @@ public final class ResearchActivity extends Activity {
                 selectCsv.setEnabled(true);
                 importedHistory = history;
                 assessPosition.setEnabled(history != null);
+                widgetSnapshot = shared;
+                shareSummary.setEnabled(!shared.isEmpty());
             });
         }, "orion-history").start();
     }
 
     static String summarize(PriceHistory data, LocalDate today) {
+        return summarize(data, today, PriceResearch.analyze(data.bars()));
+    }
+
+    private static String summarize(PriceHistory data, LocalDate today, PriceResearch.Analysis analysis) {
         List<PriceResearch.Bar> bars = data.bars();
-        PriceResearch.Analysis analysis = PriceResearch.analyze(bars);
         PriceResearch.Indicators indicators = analysis.indicators();
         PriceResearch.Bar last = bars.get(bars.size() - 1);
         StringBuilder report = new StringBuilder(data.symbol()).append(" · ").append(data.currency())

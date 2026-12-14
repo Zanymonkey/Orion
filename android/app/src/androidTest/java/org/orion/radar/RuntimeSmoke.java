@@ -114,6 +114,26 @@ public final class RuntimeSmoke extends Instrumentation {
         check(!ResearchActivity.summarize(unadjusted, today).contains("Backtest historique"), "Unadjusted CSV excludes backtest");
     }
 
+    private static void checkStrategyWidget(Context context) {
+        android.content.SharedPreferences settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+        LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
+        try {
+            check(OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY), "Strategy summary private by default");
+            String snapshot = StrategyWidgetSummary.snapshot(today, today, true, 62, false);
+            check(settings.edit().putString(StrategyWidgetSummary.KEY, snapshot).commit(), "Persist only date and status");
+            View rendered = OrionWidget.views(context, 100002, 2).apply(context, new FrameLayout(context));
+            TextView body = rendered.findViewById(R.id.body);
+            check(body.getText().toString().contains("Aucun candidat technique")
+                    && body.getText().toString().contains(today.toString()), "Strategy RemoteViews summary");
+            check(settings.edit().putString(StrategyWidgetSummary.KEY, today.minusDays(8) + "|candidate").commit(), "Old summary fixture");
+            check(OrionWidget.body(context, 2).contains("périmée")
+                    && !OrionWidget.body(context, 2).contains("Candidat technique"), "Stale candidate suppressed");
+        } finally {
+            settings.edit().remove(StrategyWidgetSummary.KEY).commit();
+        }
+        check(OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY), "Summary removed");
+    }
+
     private static void checkAssetSearch() throws Exception {
         JSONObject search = new JSONObject("""
                 {"search":[{"id":"Q1","label":"A place"},{"id":"Q2","label":"Test issuer"},
@@ -552,6 +572,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(body != null && body.getText().length() > 0, "Widget body " + page);
                         check(v.findViewById(R.id.next) != null, "Widget navigation " + page);
                     }
+                    checkStrategyWidget(a);
                     CheckBox option = findOption(content, OrionWidget.PAGES[1]);
                     check(option != null && option.isChecked(), "Default page option");
                     option.performClick();
@@ -581,6 +602,10 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Research file picker entry point");
                 check(containsText(research.getWindow().getDecorView(), "Importer un CSV de cours"),
                         "Native CSV file picker entry point");
+                android.widget.Button share = findButton(research.getWindow().getDecorView(), "Afficher le résumé de cette analyse dans le widget");
+                check(share != null && !share.isEnabled(), "No sharing before successful eligible import");
+                android.widget.Button clear = findButton(research.getWindow().getDecorView(), "Masquer le résumé Stratégies du widget");
+                check(clear != null && clear.isEnabled(), "Revocation available without import");
                 research.finish();
             });
             Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
