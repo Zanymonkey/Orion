@@ -111,3 +111,11 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx orion-ci
       - name: Test installation, widget and update continuity on API 35
         run: bash android/tests/emulator-smoke.sh "$RUNNER_TEMP/orion-upgrade/update.apk"
+      - name: Test declared Android 8 minimum (API 26)
+        env:
+          ORION_AVD: orion-ci-api26
+          ORION_EXPECTED_SDK: '26'
+        run: |
+          sdkmanager "system-images;android-26;google_apis;x86_64"
+          printf 'no\n' | avdmanager create avd --force -n "$ORION_AVD" -k "system-images;android-26;google_apis;x86_64" -p "$ANDROID_AVD_HOME/$ORION_AVD.avd"
+          bash android/tests/emulator-smoke.sh

@@ -168,7 +168,7 @@ public final class RuntimeSmoke extends Instrumentation {
         LocalDate day = TwseDailyQuote.marketDate(java.time.Instant.now());
         PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
         PositionBook book = new PositionBook(context);
-        String hash = "b".repeat(64);
+        String hash = hexFixture('b');
         BigDecimal close = new BigDecimal("9.512345");
         TwseDailyQuote q = new TwseDailyQuote("2330", day, new BigDecimal("10"),
                 new BigDecimal("11"), new BigDecimal("9"), close);
@@ -257,7 +257,7 @@ public final class RuntimeSmoke extends Instrumentation {
             check(LocalAlertNotifications.status(context).startsWith("Activées"), "Effective notification status");
             int jobId = scheduler.getAllPendingJobs().stream()
                     .filter(job -> job.getService().getClassName().equals(PublicAlertRefresh.class.getName()))
-                    .findFirst().orElseThrow().getId();
+                    .findFirst().get().getId();
             scheduler.cancel(jobId);
             check(LocalAlertNotifications.status(context).startsWith("Actualisation non"), "Missing schedule is visible");
             check(LocalAlertNotifications.enable(context), "Explicit re-enable restores existing schedule");
@@ -359,7 +359,7 @@ public final class RuntimeSmoke extends Instrumentation {
         check(!daily.canAssociate(TwseDailyQuote.marketDate(after)), "After Taipei midnight association expires");
         PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
         PositionBook book = new PositionBook(context);
-        PositionBook.Quote quote = new PositionBook.Quote(price, session, TwseDailyQuote.POSITION_SOURCE, "c".repeat(64));
+        PositionBook.Quote quote = new PositionBook.Quote(price, session, TwseDailyQuote.POSITION_SOURCE, hexFixture('c'));
         PositionBook.Position position = new PositionBook.Position(asset, BigDecimal.ONE,
                 new BigDecimal("11"), new BigDecimal("10"), new BigDecimal("12"), quote);
         try {
@@ -375,7 +375,7 @@ public final class RuntimeSmoke extends Instrumentation {
         java.time.Clock fixed = java.time.Clock.fixed(java.time.Instant.parse("2026-12-14T08:00:00Z"),
                 java.time.ZoneOffset.UTC);
         String csv = "日期,股票代號,股票名稱,收盤價,月平均價\n1151214,2330,Fictif,10.25,99.00\n";
-        String fingerprint = "c".repeat(64);
+        String fingerprint = hexFixture('c');
         int[] calls = {0};
         TwseQuoteActivity.Fetched degraded = TwseQuoteActivity.lookup("2330", (url, primary) -> {
             calls[0]++;
@@ -398,6 +398,12 @@ public final class RuntimeSmoke extends Instrumentation {
                 "A rate limit does not cause a second request or a quote");
     }
 
+    private static String hexFixture(char digit) {
+        char[] chars = new char[64];
+        java.util.Arrays.fill(chars, digit);
+        return new String(chars);
+    }
+
     private static java.time.Instant atNoonUtc(LocalDate day) {
         return day.atTime(12, 0).toInstant(java.time.ZoneOffset.UTC);
     }
@@ -407,7 +413,7 @@ public final class RuntimeSmoke extends Instrumentation {
         check(Integer.toString(installedVersion).equals(expectedVersion), "Installed version equals CI fixture");
         PositionBook.Asset asset = new PositionBook.Asset("TEST:UPGRADE", "EUR");
         PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("101.25"),
-                LocalDate.of(2026, 12, 14), "Synthetic upgrade fixture", "b".repeat(64));
+                LocalDate.of(2026, 12, 14), "Synthetic upgrade fixture", hexFixture('b'));
         PositionBook.Position value = new PositionBook.Position(asset, new BigDecimal("3"),
                 new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
         PositionBook book = new PositionBook(context);

@@ -8,6 +8,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecimal high,
@@ -28,8 +30,8 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     boolean canAssociate(LocalDate today) {
         return hasVerifiedTwd(code) && recent(session, today) && close.signum() > 0;
     }
-    private static final List<String> HEADER = List.of("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
-            "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數");
+    private static final List<String> HEADER = Collections.unmodifiableList(Arrays.asList("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
+            "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數"));
 
     static boolean validCode(String code) { return code.matches("[0-9]{4,6}[A-Z]{0,2}"); }
 

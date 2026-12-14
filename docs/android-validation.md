@@ -105,3 +105,12 @@ le même bulletin n’en déclenche aucune. La notification ouvre désormais le
 bulletin natif et ne requiert pas de navigateur. Aucun nouvel horaire,
 service, compte ou stockage distant. La liste concerne uniquement le flux
 public, pas les positions ni les seuils privés.
+
+## Vérification de la version Android minimale
+
+La CI compare le comportement de l’APK sur Android 8 (API 26, minimum déclaré)
+et Android 15 (API 35). Elle vérifie la version réelle de chaque émulateur,
+installe le même APK et vérifie notamment le widget, les cotations TWSE, les
+notifications et la sauvegarde chiffrée avec des données synthétiques.
+L’API 35 garde aussi le contrôle de mise à jour sans perte de données.
+Cette couverture ne remplace pas un essai sur téléphone physique.
