@@ -160,8 +160,12 @@ public final class PositionsActivity extends Activity {
                 }
                 mark = importedQuote;
             }
-            PositionBook.Position position = new PositionBook.Position(asset, amount(quantity), amount(entry),
-                    amount(stop), amount(target), mark);
+            BigDecimal newEntry = amount(entry), newStop = amount(stop), newTarget = amount(target);
+            LocalDate basis = old != null && java.util.Objects.equals(mark, old.quote())
+                    && newEntry.compareTo(old.entry()) == 0 && newStop.compareTo(old.stop()) == 0
+                    && newTarget.compareTo(old.target()) == 0 ? old.twseBasisSession() : null;
+            PositionBook.Position position = new PositionBook.Position(asset, amount(quantity), newEntry,
+                    newStop, newTarget, mark, basis);
             if (!book.save(position)) {
                 status.setText("Échec de l’enregistrement local.");
                 return;
@@ -206,6 +210,18 @@ public final class PositionsActivity extends Activity {
                             .setPositiveButton("Actualiser", (dialog, which) -> refreshTwse(position))
                             .show());
                     saved.addView(refresh);
+                    if (position.quote().fresh(Instant.now())) {
+                        Button basis = new Button(this);
+                        basis.setText("Confirmer la base des seuils TWSE");
+                        basis.setOnClickListener(v -> new AlertDialog.Builder(this)
+                                .setTitle("Confirmer la base des seuils ?")
+                                .setMessage("Confirmer que le prix d’entrée, le stop et l’objectif sont sur la même base TWD non ajustée que la clôture du "
+                                        + position.quote().date() + ", après vérification des opérations sur titres. Ne modifie aucun seuil et n’active pas de surveillance.")
+                                .setNegativeButton("Annuler", null)
+                                .setPositiveButton("Confirmer", (dialog, which) -> confirmTwseBasis(position))
+                                .show());
+                        saved.addView(basis);
+                    }
                 }
                 Button edit = new Button(this);
                 edit.setText("Modifier " + key);
@@ -226,6 +242,17 @@ public final class PositionsActivity extends Activity {
                 status.setText("Une position locale est illisible.");
             }
         }
+    }
+
+    private void confirmTwseBasis(PositionBook.Position position) {
+        try {
+            status.setText(book.confirmTwseBasis(position, Instant.now())
+                    ? "Base des seuils confirmée. Aucune surveillance automatique activée."
+                    : "Position modifiée ou clôture trop ancienne. Confirmation non enregistrée.");
+        } catch (JSONException | IllegalArgumentException e) {
+            status.setText("Confirmation non enregistrée. Vérifier la position locale.");
+        }
+        renderPositions();
     }
 
     private void refreshTwse(PositionBook.Position expected) {
@@ -275,7 +302,9 @@ public final class PositionsActivity extends Activity {
         if (quote == null) return text;
         return text + "\nClôture " + quote.close().toPlainString() + " · " + quote.date()
                 + "\nP/L à cette clôture : " + position.unrealized().setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
-                + " " + position.asset().currency() + "\nSource déclarée : " + quote.source() + "\nSHA-256 : " + quote.sha256();
+                + " " + position.asset().currency()
+                + (position.twseBasisSession() == null ? "" : "\nBase des seuils confirmée : séance " + position.twseBasisSession())
+                + "\nSource déclarée : " + quote.source() + "\nSHA-256 : " + quote.sha256();
     }
 
     private static BigDecimal amount(EditText field) { return PositionBook.decimal(field.getText().toString()); }

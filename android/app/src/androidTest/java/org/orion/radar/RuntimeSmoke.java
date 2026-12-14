@@ -229,6 +229,36 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { book.remove(asset.key()); }
     }
 
+    private static void checkTwseBasis(Context context) throws Exception {
+        LocalDate nine = LocalDate.of(2026, 12, 9);
+        LocalDate ex = nine.plusDays(1);
+        LocalDate next = nine.plusDays(5);
+        PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
+        BigDecimal entry = new BigDecimal("100");
+        PositionBook.Quote prior = new PositionBook.Quote(entry, nine, TwseDailyQuote.POSITION_SOURCE, hexFixture('a'));
+        PositionBook.Position old = new PositionBook.Position(asset, BigDecimal.ONE, entry,
+                new BigDecimal("90"), new BigDecimal("120"), prior);
+        TwseDailyQuote incoming = new TwseDailyQuote("2330", next, entry, entry,
+                new BigDecimal("80"), new BigDecimal("85"));
+        var coverage = new TwseRefreshPolicy.VerifiedActions(ex, next, java.util.Collections.singletonList(ex));
+        PositionBook book = new PositionBook(context);
+        try {
+            check(book.save(old) && book.get(asset.key()).twseBasisSession() == null, "Legacy position is unconfirmed");
+            check(book.confirmTwseBasis(old, atNoonUtc(nine)), "Explicitly confirm pre-dividend basis");
+            PositionBook.Position confirmed = new PositionBook(context).get(asset.key());
+            check(nine.equals(confirmed.twseBasisSession()), "Private reload retains confirmed session");
+            check(PositionBook.decodeBackup(book.exportPositions(), atNoonUtc(nine)).equals(java.util.Collections.singletonList(confirmed)),
+                    "Backup round trip retains confirmation without any monitor state");
+            check(PositionBook.unattendedThresholdDecision(confirmed, incoming, true, atNoonUtc(next), null)
+                    == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN, "Unavailable actions feed blocks threshold");
+            check(PositionBook.unattendedThresholdDecision(confirmed, incoming, true, atNoonUtc(next), coverage)
+                    == TwseRefreshPolicy.ThresholdDecision.REVIEW_CORPORATE_ACTION, "Synthetic stop is withheld across ex-date");
+            check(book.get(asset.key()).equals(confirmed), "Threshold eligibility does not change the position");
+            check(book.refreshTwse(confirmed, incoming, hexFixture('b'), atNoonUtc(next)), "Manual refresh stays available");
+            check(book.get(asset.key()).twseBasisSession().equals(nine), "Manual refresh does not advance basis silently");
+        } finally { book.remove(asset.key()); }
+    }
+
     private static void checkEncryptedBackup(Context context) throws Exception {
         PositionBook book = new PositionBook(context);
         LocalDate day = LocalDate.of(2026, 12, 14);
@@ -540,6 +570,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTwseCloseOnlyFallback();
             checkTwsePositionAssociation(getTargetContext());
             checkTwseRefresh(getTargetContext());
+            checkTwseBasis(getTargetContext());
             checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
             checkPublicAlertInbox(getTargetContext());

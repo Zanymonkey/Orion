@@ -63,3 +63,22 @@ délais existants, sans nouvelle tentative ni contournement de limitation.
 supplémentaires ajoutés à la CI API 26/35, à confirmer. Prochaine étape :
 opt-in distinct et révocable pour actualisation automatique, avec gestion
 des opérations sur titres, limitation des requêtes et notification locale.
+
+## Confirmation privée de la base des seuils
+
+Sur une position 2330/TWD avec une clôture officielle récente, **Confirmer la
+base des seuils TWSE** enregistre dans la position le jour de séance auquel
+le prix d’entrée, le stop et l’objectif ont été vérifiés. Une position
+existante ou restaurée depuis une ancienne sauvegarde n’est pas confirmée
+d’office. Modifier les prix ou remplacer la cotation par un import efface la
+confirmation ; la mise à jour manuelle officielle conserve la confirmation
+d’origine et ne la fait pas avancer silencieusement.
+
+La politique qui sera utilisée pour la surveillance automatique refuse les
+cours de secours, les données anciennes ou répétées, l’absence d’une
+confirmation et toute couverture incomplète des opérations sur titres.
+Une opération postérieure à la confirmation et au plus tard à la
+nouvelle séance impose une revue des seuils. Rien ne déplace les seuils
+automatiquement. Le [détachement officiel annoncé par TSMC](https://investor.tsmc.com/english/dividends)
+du 10 décembre 2026 sert de cas de test, avec prix fictifs. Il n’existe
+encore ni source de couverture complète validée, ni surveillance activée.

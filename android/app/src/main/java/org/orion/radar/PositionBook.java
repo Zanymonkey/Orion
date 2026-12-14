@@ -52,12 +52,18 @@ final class PositionBook {
     }
 
     record Position(Asset asset, BigDecimal quantity, BigDecimal entry, BigDecimal stop,
-                    BigDecimal target, Quote quote) {
+                    BigDecimal target, Quote quote, LocalDate twseBasisSession) {
+        Position(Asset asset, BigDecimal quantity, BigDecimal entry, BigDecimal stop, BigDecimal target, Quote quote) {
+            this(asset, quantity, entry, stop, target, quote, null);
+        }
         Position {
             if (quantity.signum() <= 0 || stop.signum() <= 0 || entry.compareTo(stop) <= 0
                     || target.compareTo(entry) <= 0) {
                 throw new IllegalArgumentException("Quantité positive et 0 < stop < entrée < objectif requis.");
             }
+            if (twseBasisSession != null && (!TwseRefreshPolicy.eligible(asset.symbol(), asset.currency(),
+                    quote != null && quote.isTwse()) || twseBasisSession.isAfter(quote.date())))
+                throw new IllegalArgumentException("Confirmation de base TWSE invalide.");
         }
 
         BigDecimal unrealized() {
@@ -113,7 +119,8 @@ final class PositionBook {
         Quote quote = mark == null ? null : new Quote(quotedPrice(mark.getString("close")),
                 LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"));
         return new Position(asset, decimal(data.getString("quantity")), decimal(data.getString("entry")),
-                decimal(data.getString("stop")), decimal(data.getString("target")), quote);
+                decimal(data.getString("stop")), decimal(data.getString("target")), quote,
+                data.has("twse_basis_session") ? LocalDate.parse(data.getString("twse_basis_session")) : null);
     }
 
     private static BigDecimal quotedPrice(String raw) {
@@ -131,6 +138,7 @@ final class PositionBook {
                 .put("currency", position.asset().currency()).put("quantity", position.quantity().toPlainString())
                 .put("entry", position.entry().toPlainString()).put("stop", position.stop().toPlainString())
                 .put("target", position.target().toPlainString());
+        if (position.twseBasisSession() != null) record.put("twse_basis_session", position.twseBasisSession().toString());
         if (quote != null) record.put("quote", new JSONObject().put("close", quote.close().toString())
                 .put("date", quote.date().toString()).put("source", quote.source()).put("sha256", quote.sha256()));
         return record;
@@ -157,7 +165,24 @@ final class PositionBook {
                 || !expected.equals(get(expected.asset().key()))) return false;
         Quote mark = new Quote(quote.close(), quote.session(), TwseDailyQuote.POSITION_SOURCE, hash);
         return save(new Position(expected.asset(), expected.quantity(), expected.entry(),
-                expected.stop(), expected.target(), mark));
+                expected.stop(), expected.target(), mark, expected.twseBasisSession()));
+    }
+
+    // A user confirmation is anchored to the quoted session, not the phone's clock.
+    boolean confirmTwseBasis(Position expected, Instant now) throws JSONException {
+        if (!eligibleTwseRefresh(expected) || !expected.quote().fresh(now)
+                || !expected.equals(get(expected.asset().key()))) return false;
+        return save(new Position(expected.asset(), expected.quantity(), expected.entry(), expected.stop(),
+                expected.target(), expected.quote(), expected.quote().date()));
+    }
+
+    static TwseRefreshPolicy.ThresholdDecision unattendedThresholdDecision(Position position, TwseDailyQuote candidate,
+            boolean primary, Instant now, TwseRefreshPolicy.VerifiedActions coverage) {
+        if (!eligibleTwseRefresh(position) || candidate == null || !candidate.canAssociate(TwseDailyQuote.marketDate(now)))
+            return TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE;
+        return TwseRefreshPolicy.thresholdDecision(position.asset().symbol(), position.asset().currency(), primary,
+                position.quote().date(), candidate.session(), TwseDailyQuote.marketDate(now),
+                position.twseBasisSession(), coverage);
     }
 
     JSONObject exportPositions() throws JSONException {

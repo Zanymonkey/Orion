@@ -6,6 +6,9 @@ final class TwseRefreshPolicyCheck {
     private static void check(boolean ok) {
         if (!ok) throw new AssertionError("TWSE refresh policy");
     }
+    private static void check(boolean ok, String label) {
+        if (!ok) throw new AssertionError(label);
+    }
     public static void main(String[] args) {
         LocalDate today = LocalDate.of(2026, 12, 14);
         LocalDate old = today.minusDays(5);
@@ -21,6 +24,32 @@ final class TwseRefreshPolicyCheck {
         check(!TwseRefreshPolicy.newer(old, today.plusDays(1), today));
         check(!TwseRefreshPolicy.newer(old.minusDays(1), old, today));
         check(!TwseRefreshPolicy.newer(null, today, today));
-        System.out.println("TWSE refresh policy: 12 checks passed");
+        var pre = LocalDate.of(2026, 12, 9);
+        var exDate = LocalDate.of(2026, 12, 10);
+        var prior = LocalDate.of(2026, 12, 11);
+        var next = LocalDate.of(2026, 12, 14);
+        var coverage = new TwseRefreshPolicy.VerifiedActions(exDate, next, java.util.Collections.singletonList(exDate));
+        check(decide(prior, next, pre, coverage, true) == TwseRefreshPolicy.ThresholdDecision.REVIEW_CORPORATE_ACTION,
+                "Ex-date after confirmed basis requires review");
+        check(decide(prior, next, exDate, coverage, true) == TwseRefreshPolicy.ThresholdDecision.COMPARABLE,
+                "Basis confirmed on the ex session already includes event");
+        check(decide(prior, next, prior, coverage, true) == TwseRefreshPolicy.ThresholdDecision.COMPARABLE,
+                "Basis confirmed after event does not pause twice");
+        check(decide(prior, next, pre, null, true) == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN,
+                "Source unavailable is not evidence of no event");
+        var incomplete = new TwseRefreshPolicy.VerifiedActions(prior, next, java.util.Collections.emptyList());
+        check(decide(prior, next, pre, incomplete, true) == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN,
+                "Partial empty feed is not evidence of no event");
+        check(decide(prior, next, null, coverage, true) == TwseRefreshPolicy.ThresholdDecision.CONFIRM_BASIS,
+                "Older positions remain unconfirmed");
+        check(decide(prior, next, pre, coverage, false) == TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE,
+                "Display-only fallback never enters the policy");
+        check(decide(next, next, pre, coverage, true) == TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE,
+                "Duplicate session never enters the policy");
+        System.out.println("TWSE refresh policy: 20 checks passed");
+    }
+    private static TwseRefreshPolicy.ThresholdDecision decide(LocalDate previous, LocalDate next, LocalDate basis,
+            TwseRefreshPolicy.VerifiedActions coverage, boolean primary) {
+        return TwseRefreshPolicy.thresholdDecision("XTAI:2330", "TWD", primary, previous, next, next, basis, coverage);
     }
 }
