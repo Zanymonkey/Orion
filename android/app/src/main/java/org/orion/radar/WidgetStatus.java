@@ -32,6 +32,25 @@ final class WidgetStatus {
                     ? "Périmé · " : "Daté du ") + time.toString();
         } catch (RuntimeException e) { return "Date inconnue"; }
     }
+    static String radarLastSuccess(String known, String sourceDate, boolean ok, Instant checkedAt) {
+        if (ok) return checkedAt.toString();
+        try {
+            Instant candidate = Instant.parse(sourceDate);
+            if (!candidate.isAfter(checkedAt) && (known.isEmpty() || candidate.isAfter(Instant.parse(known))))
+                return candidate.toString();
+        } catch (RuntimeException ignored) {
+            // Previous snapshots and a source that has never worked may have no date.
+        }
+        return known;
+    }
+
+    static String radarSummary(int ok, int total, String lastOk, Instant now) {
+        String coverage = ok + "/" + total + " sources accessibles au dernier contrôle";
+        String date = lastOk.isEmpty() ? "Dernière collecte réussie : inconnue"
+                : "Dernière collecte réussie : " + freshness(lastOk, now, 3);
+        return (ok == 0 ? "Aucune source disponible au dernier contrôle" : coverage) + "\n" + date;
+    }
+
     static String clean(String value, int limit) {
         String s = value.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
         if (s.length() <= limit) return s;
