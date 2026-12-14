@@ -7,11 +7,13 @@ if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
 fi
 emulator="$ANDROID_HOME/emulator/emulator"
 serial=emulator-5554
-log=/tmp/orion-emulator.log
+avd="${ORION_AVD:-orion-ci}"
+expected_sdk="${ORION_EXPECTED_SDK:-35}"
+log="/tmp/orion-emulator-$expected_sdk.log"
 "$emulator" -version
 "$emulator" -accel-check
 adb start-server
-"$emulator" -avd orion-ci -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -accel on > "$log" 2>&1 &
+"$emulator" -avd "$avd" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -accel on > "$log" 2>&1 &
 emulator_pid=$!
 cleanup() {
     status=$?
@@ -44,7 +46,14 @@ if [[ "$booted" != true ]]; then
     echo 'Android boot timed out' >&2
     exit 1
 fi
-timeout 30 adb -s "$serial" shell wm dismiss-keyguard
+runtime_sdk="$(timeout 10 adb -s "$serial" shell getprop ro.build.version.sdk | tr -d '\r')"
+echo "Android SDK in emulator: $runtime_sdk (expected $expected_sdk)"
+[[ "$runtime_sdk" == "$expected_sdk" ]]
+if [[ "$expected_sdk" == 26 ]]; then
+    timeout 30 adb -s "$serial" shell input keyevent 82
+else
+    timeout 30 adb -s "$serial" shell wm dismiss-keyguard
+fi
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/debug/app-debug.apk
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 timeout 120 adb -s "$serial" shell am instrument -w -r org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt

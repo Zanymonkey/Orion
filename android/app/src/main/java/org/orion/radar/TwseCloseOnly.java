@@ -5,13 +5,15 @@ import java.io.IOException;
 import java.io.Reader;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /** TWSE dataset 11548 supplies a close, never an OHLC or an adjusted series. */
 record TwseCloseOnly(String code, LocalDate session, BigDecimal close) {
     static final String DATASET = "https://data.gov.tw/en/datasets/11548";
     static final String URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_AVG_ALL?response=open_data";
-    private static final List<String> HEADER = List.of("日期", "股票代號", "股票名稱", "收盤價", "月平均價");
+    private static final List<String> HEADER = Collections.unmodifiableList(Arrays.asList("日期", "股票代號", "股票名稱", "收盤價", "月平均價"));
 
     static boolean canFallbackForHttp(int status, boolean retryAfter) {
         return !retryAfter && (status == 408 || status == 500 || status == 502 || status == 503 || status == 504);
