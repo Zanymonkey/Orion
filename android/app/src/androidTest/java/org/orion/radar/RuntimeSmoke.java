@@ -4,13 +4,24 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+
+import java.io.ByteArrayInputStream;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.util.List;
+
+import org.json.JSONObject;
+
 
 /** No external test dependencies; only runs in the separate test APK. */
 public final class RuntimeSmoke extends Instrumentation {
@@ -41,6 +52,73 @@ public final class RuntimeSmoke extends Instrumentation {
         }
         return null;
     }
+    private static boolean awaitWidgetProvider(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        ComponentName expected = new ComponentName(context, OrionWidget.class);
+        long deadline = SystemClock.elapsedRealtime() + 20_000;
+        do {
+            if (manager.getInstalledProviders().stream().anyMatch(provider -> expected.equals(provider.provider))) {
+                return true;
+            }
+            SystemClock.sleep(250);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        return false;
+    }
+
+    private static void checkHistoryImport() throws Exception {
+        LocalDate start = LocalDate.of(2026, 1, 1);
+        StringBuilder json = new StringBuilder("{\"symbol\":\"TEST\",\"currency\":\"EUR\","
+                + "\"source\":\"Test fixture\",\"adjusted\":true,\"bars\":[");
+        for (int i = 0; i < 62; i++) {
+            if (i > 0) json.append(',');
+            json.append("{\"date\":\"").append(start.plusDays(i))
+                .append("\",\"open\":100,\"high\":101,\"low\":99,\"close\":100}");
+        }
+        byte[] bytes = json.append("]}").toString().getBytes(StandardCharsets.UTF_8);
+        PriceHistory history = PriceHistory.read(new ByteArrayInputStream(bytes));
+        check(history.bars().size() == 62 && history.sha256().matches("[0-9a-f]{64}"), "OHLC import");
+        String report = ResearchActivity.summarize(history, start.plusDays(61));
+        check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
+        String future = ResearchActivity.summarize(history, start.plusDays(60));
+        check(!future.contains("Backtest historique"), "Future prices excluded");
+    }
+    private static void checkAssetSearch() throws Exception {
+        JSONObject search = new JSONObject("""
+                {"search":[{"id":"Q1","label":"A place"},{"id":"Q2","label":"Test issuer"},
+                           {"id":"Q2","label":"Duplicate"},{"id":"Q3/invalid","label":"Invalid"}]}
+                """);
+        JSONObject entities = new JSONObject("""
+                {"Q2":{"claims":{"P414":[{"mainsnak":{"datavalue":{"value":{"id":"Q30"}}},
+                 "qualifiers":{"P249":[{"datavalue":{"value":"TEST"}}]}},
+                 {"rank":"deprecated","mainsnak":{"datavalue":{"value":{"id":"Q99"}}}}],
+                 "P946":[{"mainsnak":{"datavalue":{"value":"ZZ0000000000"}}}]}}}
+                """);
+        List<WikidataAssets.Match> matches = WikidataAssets.matches(WikidataAssets.identities(search), entities);
+        check(matches.size() == 2, "Wikidata IDs validated and deduplicated");
+        WikidataAssets.Match first = matches.get(0);
+        check(first.identity().id().equals("Q2") && first.tickers().contains("TEST")
+                && first.isins().contains("ZZ0000000000") && first.exchanges().contains("Q30")
+                && !first.exchanges().contains("Q99"), "Listing metadata extracted and prioritized");
+    }
+    private static void checkPositions(Context context) throws Exception {
+        LocalDate date = LocalDate.of(2026, 12, 1);
+        PositionBook.Asset asset = new PositionBook.Asset("TEST:RUNTIME", "EUR");
+        PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("89.25"), date,
+                "Test fixture", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        PositionBook.Position position = new PositionBook.Position(asset, new BigDecimal("3"),
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
+        PositionBook book = new PositionBook(context);
+        try {
+            check(book.save(position), "Save local position");
+            PositionBook.Position stored = book.get(asset.key());
+            check(stored.equals(position), "Position persists with provenance");
+            check(stored.unrealized().compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
+            check(stored.status(date).contains("sous le stop"), "Stop observation from recent close");
+            check(stored.status(date.plusDays(8)).contains("hors fenêtre"), "No current observation from stale close");
+        } finally {
+            check(book.remove(asset.key()), "Delete local position");
+        }
+    }
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -48,15 +126,15 @@ public final class RuntimeSmoke extends Instrumentation {
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
+            check(awaitWidgetProvider(a), "Widget provider not registered after installation");
             final Throwable[] error = {null};
             runOnMainSync(() -> {
                 try {
                     View content = a.getWindow().getDecorView();
                     check(containsText(content, "ORION"), "Activity title");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
-                    boolean provider = AppWidgetManager.getInstance(a).getInstalledProviders().stream()
-                        .anyMatch(p -> new ComponentName(a, OrionWidget.class).equals(p.provider));
-                    check(provider, "Widget provider not registered");
+                    check(containsText(content, "Analyser un historique de cours"), "Research entry point");
+                    check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
                     for (int page = 0; page < WidgetStatus.PAGE_COUNT; page++) {
                         View v = OrionWidget.views(a, 100000 + page, page).apply(a, new FrameLayout(a));
                         TextView title = v.findViewById(R.id.title);
@@ -75,6 +153,28 @@ public final class RuntimeSmoke extends Instrumentation {
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);
+            checkHistoryImport();
+            checkAssetSearch();
+            checkPositions(getTargetContext());
+            Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                check(containsText(research.getWindow().getDecorView(), "Importer un historique OHLC"),
+                        "Research file picker entry point");
+                research.finish();
+            });
+            Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                check(containsText(search.getWindow().getDecorView(), "Rechercher dans Wikidata"), "Asset search screen");
+                search.finish();
+            });
+            Activity positions = startActivitySync(new Intent(getTargetContext(), PositionsActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                check(containsText(positions.getWindow().getDecorView(), "Enregistrer la position"), "Positions screen");
+                positions.finish();
+            });
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable t) {

@@ -1,0 +1,35 @@
+package org.orion.radar;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public final class PriceResearchCheck {
+    public static void main(String[] args) {
+        List<PriceResearch.Bar> bars = new ArrayList<>();
+        try (Scanner input = new Scanner(System.in)) {
+            while (input.hasNextLine()) {
+                String[] row = input.nextLine().split(",");
+                bars.add(new PriceResearch.Bar(LocalDate.parse(row[0]), Double.parseDouble(row[1]),
+                        Double.parseDouble(row[2]), Double.parseDouble(row[3]), Double.parseDouble(row[4])));
+            }
+        }
+        PriceResearch.Analysis analysis = PriceResearch.analyze(bars);
+        PriceResearch.Indicators values = analysis.indicators();
+        System.out.println(values.atr() + "," + values.rsi() + "," + values.sma20() + ","
+                + values.sma50() + "," + values.sma200());
+        PriceResearch.Plan plan = analysis.candidate();
+        System.out.println(plan == null ? "-" : plan.entry() + "," + plan.stop() + ","
+                + plan.target() + "," + plan.resistance());
+        if (bars.size() >= 62) {
+            double fee = Double.parseDouble(args[0]);
+            PriceResearch.Backtest test = PriceResearch.backtest(bars, 10_000, .01, fee);
+            System.out.println(test.performance() + "," + test.benchmark() + "," + test.drawdown()
+                    + "," + test.openPosition() + "," + test.observations());
+            for (PriceResearch.Trade trade : test.trades()) {
+                System.out.println(trade.opened() + "," + trade.closed() + "," + trade.pnl());
+            }
+        }
+    }
+}

@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'analytics.py'
+      - 'strategy.py'
+      - 'backtest.py'
+      - 'test_backtest.py'
       - '.github/workflows/android.yml'
 concurrency:
   group: orion-android-${{ github.ref }}
@@ -35,6 +39,11 @@ jobs:
           java -cp /tmp/orion-widget-test org.orion.radar.WidgetStatusCheck
           javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/EcbRates.java android/tests/EcbRatesCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.EcbRatesCheck
+      - name: Compare native analytics and backtest with Python
+        run: |
+          mkdir -p /tmp/orion-research-test
+          javac -encoding UTF-8 -d /tmp/orion-research-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/tests/PriceResearchCheck.java
+          python3 -B android/tests/research-parity.py /tmp/orion-research-test
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK signature and manifest
         run: |
