@@ -8,6 +8,9 @@ on:
       - test_strategy.py
       - analytics.py
       - test_analytics.py
+      - test_metrics.py
+      - asset_registry.py
+      - test_asset_registry.py
       - .github/workflows/tests.yml
   workflow_dispatch:
 permissions:
