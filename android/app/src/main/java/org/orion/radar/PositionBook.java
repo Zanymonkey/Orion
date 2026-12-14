@@ -143,6 +143,23 @@ final class PositionBook {
         return preferences.edit().putString(position.asset().key(), encode(position).toString()).commit();
     }
 
+    static boolean eligibleTwseRefresh(Position position) {
+        return position != null && TwseRefreshPolicy.eligible(position.asset().symbol(),
+                position.asset().currency(), position.quote() != null && position.quote().isTwse());
+    }
+
+    // Called on the UI thread, as are the ordinary edit and deletion actions.
+    // Compare the entire original snapshot so a concurrent user edit is never overwritten.
+    boolean refreshTwse(Position expected, TwseDailyQuote quote, String hash, Instant now) throws JSONException {
+        if (!eligibleTwseRefresh(expected) || quote == null || !"2330".equals(quote.code())
+                || !quote.canAssociate(TwseDailyQuote.marketDate(now))
+                || !TwseRefreshPolicy.newer(expected.quote().date(), quote.session(), TwseDailyQuote.marketDate(now))
+                || !expected.equals(get(expected.asset().key()))) return false;
+        Quote mark = new Quote(quote.close(), quote.session(), TwseDailyQuote.POSITION_SOURCE, hash);
+        return save(new Position(expected.asset(), expected.quantity(), expected.entry(),
+                expected.stop(), expected.target(), mark));
+    }
+
     JSONObject exportPositions() throws JSONException {
         JSONArray rows = new JSONArray();
         for (String key : keys()) {

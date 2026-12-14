@@ -28,6 +28,10 @@ public final class PositionsActivity extends Activity {
     private TextView status;
     private PositionBook.Asset importedAsset;
     private PositionBook.Quote importedQuote;
+    private final java.util.concurrent.ExecutorService quoteWorker =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    private boolean refreshing;
+    static final String TWSE_REFRESH_LABEL = "Actualiser cette clôture officielle TWSE";
 
     static Intent forTwse(Context context, TwseDailyQuote quote, String hash) {
         if (!quote.canAssociate(TwseDailyQuote.marketDate(Instant.now())) || !hash.matches("[0-9a-f]{64}"))
@@ -191,6 +195,18 @@ public final class PositionsActivity extends Activity {
                 text.setText(snapshot(position));
                 text.setTextIsSelectable(true);
                 saved.addView(text);
+                if (PositionBook.eligibleTwseRefresh(position)) {
+                    Button refresh = new Button(this);
+                    refresh.setText(TWSE_REFRESH_LABEL);
+                    refresh.setEnabled(!refreshing);
+                    refresh.setOnClickListener(v -> new AlertDialog.Builder(this)
+                            .setTitle("Confirmer l’actualisation")
+                            .setMessage("La nouvelle clôture TSMC sera en TWD non ajustés. Confirmer que la base de prix de la position est toujours compatible (notamment après une opération sur titres). La quantité, l’entrée et les seuils ne changeront pas.")
+                            .setNegativeButton("Annuler", null)
+                            .setPositiveButton("Actualiser", (dialog, which) -> refreshTwse(position))
+                            .show());
+                    saved.addView(refresh);
+                }
                 Button edit = new Button(this);
                 edit.setText("Modifier " + key);
                 edit.setOnClickListener(v -> populate(position));
@@ -210,6 +226,45 @@ public final class PositionsActivity extends Activity {
                 status.setText("Une position locale est illisible.");
             }
         }
+    }
+
+    private void refreshTwse(PositionBook.Position expected) {
+        if (refreshing) return;
+        refreshing = true;
+        status.setText("Lecture de la dernière séance TWSE…");
+        renderPositions();
+        quoteWorker.execute(() -> {
+            TwseDailyQuote quote = null;
+            String hash = "";
+            try {
+                // One request to the licensed primary dataset only. No fallback for positions.
+                TwseQuoteActivity.Csv csv = TwseQuoteActivity.fetch(TwseDailyQuote.URL, true);
+                quote = TwseDailyQuote.lookup(new java.io.StringReader(csv.text()), "2330",
+                        TwseDailyQuote.marketDate(Instant.now()));
+                hash = csv.hash();
+            } catch (Exception ignored) { /* keep previous local value; never expose response contents */ }
+            TwseDailyQuote received = quote;
+            String fingerprint = hash;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                refreshing = false;
+                try {
+                    if (received == null) status.setText("Source TWSE indisponible. Clôture précédente conservée.");
+                    else if (book.refreshTwse(expected, received, fingerprint, Instant.now())) {
+                        status.setText("Clôture officielle actualisée : " + received.session());
+                        OrionWidget.renderAll(this);
+                    } else status.setText("Aucune nouvelle séance compatible ou position modifiée. Clôture précédente conservée.");
+                } catch (JSONException | IllegalArgumentException e) {
+                    status.setText("Actualisation refusée. Vérifier la position locale.");
+                }
+                renderPositions();
+            });
+        });
+    }
+
+    @Override protected void onDestroy() {
+        quoteWorker.shutdownNow();
+        super.onDestroy();
     }
 
     private static String snapshot(PositionBook.Position position) {

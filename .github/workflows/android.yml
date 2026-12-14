@@ -67,6 +67,8 @@ jobs:
           javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java android/app/src/main/java/org/orion/radar/TwseCloseOnly.java android/tests/TwseCloseOnlyCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseDailyQuoteCheck
           java -cp /tmp/orion-twse-test org.orion.radar.TwseCloseOnlyCheck
+          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseRefreshPolicy.java android/tests/TwseRefreshPolicyCheck.java
+          java -cp /tmp/orion-twse-test org.orion.radar.TwseRefreshPolicyCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK signature and manifest
         run: |
