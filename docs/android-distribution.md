@@ -118,3 +118,39 @@ Vérifier la CI du SHA exact avant intégration ; aucune clé créée, aucune si
 physique. Prochaine étape : contrôler la CI de ce candidat, puis préparer
 la signature locale sous garde du mainteneur ; avancer sur les données et
 le widget indépendamment de cette garde.
+
+
+## Comparer le contenu avant et après signature
+
+Après la signature locale, et **en complément obligatoire** du contrôle
+du certificat avec verify-apk-update.py, comparer les deux fichiers privés
+stables, sans les modifier pendant la vérification :
+
+```sh
+python3 -B android/verify-release-payload.py \
+    "$HOME/orion-release/ORION-3-unsigned.apk" \
+    "$HOME/orion-release/ORION-3.apk"
+```
+
+Le contrôle lit les entrées ZIP, compare leur taille, méthode de compression
+et SHA-256 du contenu, refuse les entrées ambiguës ou chiffrées, et n'autorise
+que l'ajout d'entrées de signature v1 de premier niveau. Les entrées
+préexistantes ne sont jamais exemptées. Il borne le contenu décompressé à
+256 Mio et 20 000 entrées. Conserver les deux empreintes du reçu et les
+comparer aux reçus de préparation et de vérification du certificat.
+Un refus arrête la publication ; ne pas désactiver les vérifications.
+Ce contrôle n'analyse pas les blocs de signature v2/v3, ne compare pas
+les métadonnées ZIP et ne valide pas cryptographiquement la signature.
+Une archive synthétique ou non signée peut passer la comparaison : seule
+la vérification indépendante par apksigner établit la signature valide.
+Ce n'est pas une preuve de compilation reproductible ni un test physique.
+
+14 décembre : PR 25 intégrée (e76c50d81be092d415b560add48f2e2532dd99ea),
+CI Android [49383633234](https://github.com/Zanymonkey/Orion/actions/runs/49383633234)
+verte. Préparation non signée contrôlée en CI, aucun APK de distribution
+signé. Trois groupes de tests ZIP synthétiques réussis localement pour le
+nouveau comparateur ; leur intégration à la CI existante reste à vérifier.
+Aucune clé, permission, dépendance, publication d'APK ni horaire ajouté.
+Prochaine étape : vérifier la CI de ce lot, puis comparer les fichiers
+réels lors d'une signature sous garde du mainteneur ; avancer sur les
+parcours indépendants si cette garde ou le téléphone ne sont pas disponibles.
