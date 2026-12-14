@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T21:58:50Z",
+  "updated_at": "2026-12-14T22:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-saih-h1-2026-liquidity",
+      "published_at": "2026-12-14T22:00:23Z",
+      "title": "SAIHEAT : effondrement des revenus et faible trésorerie avant la fusion Canopy Wave",
+      "summary": "Dépôt SEC du 14 décembre : au premier semestre 2026, revenus non audités de 68 000 USD contre 3,833 M USD un an plus tôt (−98 %), perte nette de 3,897 M USD et trésorerie de 76 000 USD au 30 juin. L’activité historique de minage a fortement reculé et l’activité d’inférence IA reste peu significative. La fusion avec Canopy Wave, déjà annoncée en août, reste soumise à l’accord du Nasdaq et au financement concomitant. Risque de financement et de dilution.",
+      "priority": "high",
+      "ticker": "SAIH",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1847075/000121390026129358/ea030895301ex99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1847075/000121390026129358/0001213900-26-129358-index.htm"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Comptes non audités et situation de trésorerie arrêtée au 30 juin, non représentative nécessairement de décembre. Actifs numériques distincts de la trésorerie. Vérifier liquidités actuelles, clôture de la fusion, placement privé, dilution et revenus réels des activités IA."
+    },
+    {
+      "id": "2026-12-14-kdk-ikea-driverless-commercial",
+      "published_at": "2026-12-14T22:00:00Z",
+      "title": "Kodiak AI : lancement d’un service routier autonome quotidien pour IKEA",
+      "summary": "Kodiak annonce le 14 décembre à 17 h EST le passage à des livraisons quotidiennes sans conducteur à bord entre Dallas et Houston pour IKEA, après un premier trajet le 5 décembre. Le service débute avec un seul camion selon FreightWaves. Les quatre années de collaboration ont représenté près de 1 400 chargements et plus de 800 000 miles, principalement avec conducteur de sécurité. Ce jalon commercial peut permettre de valider les coûts et la fiabilité du transport autonome sur autoroute.",
+      "priority": "medium",
+      "ticker": "KDK",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+        "https://www.freightwaves.com/news/kodiak-ikea-driverless-highway-launch"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Déploiement initial très limité, coûts du matériel et de supervision, sécurité, responsabilité, réglementation, concurrence, besoins de capitaux. Tarifs et rentabilité non communiqués. Vérifier croissance de la flotte, utilisation, incidents et marge par trajet."
+    },
     {
       "id": "2026-12-14-orcl-q2-fy27-ai-capex",
       "published_at": "2026-12-14T21:05:00Z",
