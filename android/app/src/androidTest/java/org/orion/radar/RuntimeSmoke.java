@@ -85,6 +85,20 @@ public final class RuntimeSmoke extends Instrumentation {
         String future = ResearchActivity.summarize(history, start.plusDays(60));
         check(!future.contains("Backtest historique"), "Future prices excluded");
     }
+    private static void checkCsvHistoryImport() throws Exception {
+        LocalDate start = LocalDate.of(2026, 1, 1);
+        StringBuilder csv = new StringBuilder("date,open,high,low,close\n");
+        for (int i = 0; i < 62; i++) csv.append(start.plusDays(i)).append(",100,101,99,100\n");
+        byte[] raw = csv.toString().getBytes(StandardCharsets.UTF_8);
+        LocalDate today = start.plusDays(61);
+        PriceHistory adjusted = PriceHistory.readCsv(new ByteArrayInputStream(raw), "TEST:CSV", "EUR", "Fixture CSV", true, today);
+        PriceHistory unadjusted = PriceHistory.readCsv(new ByteArrayInputStream(raw), "TEST:CSV", "EUR", "Fixture CSV", false, today);
+        check(adjusted.sha256().equals(unadjusted.sha256()) && adjusted.bars().size() == 62,
+                "CSV provenance hashes original bytes");
+        check(ResearchActivity.summarize(adjusted, today).contains("Backtest historique"), "Adjusted CSV backtest");
+        check(!ResearchActivity.summarize(unadjusted, today).contains("Backtest historique"), "Unadjusted CSV excludes backtest");
+    }
+
     private static void checkAssetSearch() throws Exception {
         JSONObject search = new JSONObject("""
                 {"search":[{"id":"Q1","label":"A place"},{"id":"Q2","label":"Test issuer"},
@@ -208,6 +222,7 @@ public final class RuntimeSmoke extends Instrumentation {
             });
             if (error[0] != null) throw new AssertionError(error[0]);
             checkHistoryImport();
+            checkCsvHistoryImport();
             checkAssetSearch();
             checkPositions(getTargetContext());
             checkPublicNotifications(getTargetContext());
@@ -216,6 +231,8 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> {
                 check(containsText(research.getWindow().getDecorView(), "Importer un historique OHLC"),
                         "Research file picker entry point");
+                check(containsText(research.getWindow().getDecorView(), "Importer un CSV de cours"),
+                        "Native CSV file picker entry point");
                 research.finish();
             });
             Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
