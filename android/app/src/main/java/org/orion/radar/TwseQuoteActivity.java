@@ -42,7 +42,7 @@ public final class TwseQuoteActivity extends Activity {
         root.setBackgroundColor(0xff101b2c);
         scroll.addView(root);
         label(root, LABEL).setTextSize(22);
-        label(root, "Séance officielle en TWD, sans compte. Recherche locale dans le fichier de la bourse.");
+        label(root, "Pilote : clôture de TSMC (2330) en TWD, sans compte. Le code saisi reste sur le téléphone.");
         EditText code = new EditText(this);
         code.setSingleLine(true);
         code.setHint("Code TWSE, par exemple 2330");
@@ -61,6 +61,10 @@ public final class TwseQuoteActivity extends Activity {
             String symbol = code.getText().toString().trim().toUpperCase(Locale.ROOT);
             if (!TwseDailyQuote.validCode(symbol)) {
                 result.setText("Saisir un code coté au TWSE (4 à 6 chiffres, suffixe éventuel).");
+                return;
+            }
+            if (!TwseDailyQuote.hasVerifiedTwd(symbol)) {
+                result.setText(TwseDailyQuote.UNVERIFIED_CURRENCY);
                 return;
             }
             load.setEnabled(false);

@@ -25,11 +25,16 @@ Financial Supervisory Commission, Taiwan ; Daily Trading Information of Listed
 Stocks, jeu 11549, lancé en 2017 (aucun numéro de version des données indiqué).
 Le jeu est fourni sous [Open Government Data License, version 1.0](https://data.gov.tw/license).
 La normalisation ORION convertit les dates ROC en ISO et conserve les seuls prix
-d’ouverture, plus haut, plus bas et clôture en TWD, non ajustés.
+d’ouverture, plus haut, plus bas et clôture en TWD, non ajustés, pour le
+pilote vérifié `XTAI:2330` (TSMC). Le CSV ne contient pas de devise et
+certains [ETF de la TWSE](https://www.twse.com.tw/downloads/zh/ETF/ETFcode.pdf#page=4)
+sont libellés en devises étrangères. Les autres codes sont exclus et comptés
+séparément sans essayer de déduire leur devise. Ne pas utiliser les anciennes
+archives `twse-AAAA-MM-JJ.json` pour valoriser des positions : leur étiquette
+TWD n’était pas vérifiée. Le nouvel export `twse-v2-AAAA-MM-JJ.json` ne les écrase pas.
 L’archive indique la date de séance, la provenance, la licence, le SHA-256
 du CSV d’origine et le nombre de lignes sans cotation. Le CSV brut n’est
-pas stocké. Les codes peuvent inclure des ETF ; ils ne constituent pas une
-classification des instruments. Pas de temps réel, pas de rétropolation
+pas stocké. Pas de temps réel, pas de rétropolation
 ni de reconstitution de séances historiques, et pas de connexion Android dans
 ce premier lot. Les cours ne sont pas adaptés aux signaux qui exigent des
 prix ajustés. Une correction de la source ne remplace jamais silencieusement

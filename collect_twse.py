@@ -21,6 +21,8 @@ LICENSE = "https://data.gov.tw/license"
 PROVIDER = "Taiwan Stock Exchange (TWSE); Securities and Futures Bureau, Financial Supervisory Commission, Taiwan; Daily Trading Information of Listed Stocks, dataset 11549 (2017)"
 MAX_BYTES = 2_000_000
 MAX_ROWS = 10_000
+# Keep in sync with TwseDailyQuote. This CSV does not provide a currency field.
+VERIFIED_TWD_CODES = frozenset({"2330"})
 HEADER = ("日期", "證券代號", "證券名稱", "成交股數", "成交金額", "開盤價", "最高價",
           "最低價", "收盤價", "漲跌價差", "成交筆數")
 
@@ -46,7 +48,7 @@ def parse(raw, today):
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     if tuple(next(reader, ())) != HEADER:
         raise ValueError("En-tête CSV TWSE non reconnu (jeu 11549).")
-    day, bars, seen, missing = None, [], set(), 0
+    day, bars, seen, missing, unverified = None, [], set(), 0, 0
     for row in reader:
         if not row:
             continue
@@ -60,6 +62,9 @@ def parse(raw, today):
             raise ValueError("CSV multi-séance, séance future ou code en double.")
         day = item_day
         seen.add(code)
+        if code not in VERIFIED_TWD_CODES:
+            unverified += 1
+            continue
         values = row[5:9]
         if all(value == "" for value in values):
             missing += 1
@@ -73,13 +78,13 @@ def parse(raw, today):
             raise ValueError(f"OHLC incohérent à la ligne {reader.line_num}.")
         bars.append(dict(symbol=f"XTAI:{code}", open=opening, high=high, low=low, close=close))
     if day is None or not bars:
-        raise ValueError("CSV TWSE sans cotations exploitables.")
-    return dict(schema="orion.twse.session.v1", date=day.isoformat(), currency="TWD", adjusted=False,
+        raise ValueError("CSV TWSE sans cotation exploitable dans le pilote TWD.")
+    return dict(schema="orion.twse.session.v2", date=day.isoformat(), currency="TWD", adjusted=False,
                 source=dict(name=PROVIDER, dataset=DATASET, csv=CSV_URL,
                             license="Open Government Data License, version 1.0", license_url=LICENSE,
                             csv_sha256=sha256(raw).hexdigest(),
-                            transformation="Date ROC → ISO; OHLC non ajustés; noms et autres champs omis."),
-                missing_ohlc=missing, rows=sorted(bars, key=lambda row: row["symbol"]))
+                            transformation="Date ROC → ISO; OHLC non ajustés; seuls les codes vérifiés en TWD sont conservés."),
+                missing_ohlc=missing, unverified_currency=unverified, rows=sorted(bars, key=lambda row: row["symbol"]))
 
 
 def archive(snapshot, directory):
@@ -88,7 +93,7 @@ def archive(snapshot, directory):
     if any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers):
         raise ValueError("Choisir un dossier d’archives en dehors de tout dépôt Git.")
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    path = directory / f"twse-{snapshot['date']}.json"
+    path = directory / f"twse-v2-{snapshot['date']}.json"
     payload = (json.dumps(snapshot, ensure_ascii=False, allow_nan=False, sort_keys=True,
                           separators=(",", ":")) + "\n").encode()
     fd, temporary = tempfile.mkstemp(prefix=".twse-", dir=directory)
@@ -121,6 +126,7 @@ def main():
     print(json.dumps(dict(status=status, date=snapshot["date"],
                           session_age_days=(today - date.fromisoformat(snapshot["date"])).days,
                           quoted_instruments=len(snapshot["rows"]), missing_ohlc=snapshot["missing_ohlc"],
+                          unverified_currency=snapshot["unverified_currency"],
                           csv_sha256=snapshot["source"]["csv_sha256"])))
 
 
