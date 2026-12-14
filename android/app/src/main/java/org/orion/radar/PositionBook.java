@@ -29,15 +29,20 @@ final class PositionBook {
         String key() { return symbol + " " + currency; }
     }
 
-    record Quote(BigDecimal close, LocalDate date, String source, String sha256) {
+    record Quote(BigDecimal close, LocalDate date, String source, String sha256, TwseDailyQuote.ComparisonHint comparison) {
+        Quote(BigDecimal close, LocalDate date, String source, String sha256) {
+            this(close, date, source, sha256, TwseDailyQuote.ComparisonHint.UNKNOWN);
+        }
         Quote {
-            if (close.signum() <= 0 || !sha256.matches("[0-9a-f]{64}")
+            if (comparison == null || close.signum() <= 0 || !sha256.matches("[0-9a-f]{64}")
                     || source.trim().isEmpty() || source.length() > 500) {
                 throw new IllegalArgumentException("Clôture invalide.");
             }
         }
 
         boolean isTwse() { return TwseDailyQuote.POSITION_SOURCE.equals(source); }
+
+        boolean notCompared() { return isTwse() && comparison == TwseDailyQuote.ComparisonHint.NOT_COMPARED; }
 
         LocalDate referenceDate(Instant now) {
             return isTwse() ? TwseDailyQuote.marketDate(now) : now.atZone(ZoneOffset.UTC).toLocalDate();
@@ -73,6 +78,7 @@ final class PositionBook {
         String status(Instant now) {
             if (quote == null) return "Aucune clôture associée.";
             if (!quote.fresh(now)) return "Clôture hors fenêtre de " + (quote.isTwse() ? "4" : "7") + " jours. Aucun constat de seuil actuel.";
+            if (quote.notCompared()) return "Séance non comparée par TWSE. Aucun constat de seuil.";
             if (quote.close().compareTo(stop) <= 0) return "Clôture au niveau ou sous le stop.";
             if (quote.close().compareTo(target) >= 0) return "Clôture au niveau ou au-dessus de l’objectif.";
             return "Clôture entre le stop et l’objectif.";
@@ -98,7 +104,7 @@ final class PositionBook {
                 Position position = get(key);
                 if (position == null) continue;
                 Quote q = position.quote();
-                if (q == null || !q.fresh(now)) summary.unavailable();
+                if (q == null || !q.fresh(now) || q.notCompared()) summary.unavailable();
                 else summary.add(q.close(), q.date(), position.stop(), position.target(), q.referenceDate(now));
             } catch (JSONException | RuntimeException e) {
                 summary.unavailable();
@@ -117,7 +123,8 @@ final class PositionBook {
         Asset asset = new Asset(data.getString("symbol"), data.getString("currency"));
         JSONObject mark = data.has("quote") ? data.getJSONObject("quote") : null;
         Quote quote = mark == null ? null : new Quote(quotedPrice(mark.getString("close")),
-                LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"));
+                LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"),
+                TwseDailyQuote.ComparisonHint.stored(mark.optString("twse_comparison", "")));
         return new Position(asset, decimal(data.getString("quantity")), decimal(data.getString("entry")),
                 decimal(data.getString("stop")), decimal(data.getString("target")), quote,
                 data.has("twse_basis_session") ? LocalDate.parse(data.getString("twse_basis_session")) : null);
@@ -140,7 +147,8 @@ final class PositionBook {
                 .put("target", position.target().toPlainString());
         if (position.twseBasisSession() != null) record.put("twse_basis_session", position.twseBasisSession().toString());
         if (quote != null) record.put("quote", new JSONObject().put("close", quote.close().toString())
-                .put("date", quote.date().toString()).put("source", quote.source()).put("sha256", quote.sha256()));
+                .put("date", quote.date().toString()).put("source", quote.source()).put("sha256", quote.sha256())
+                .put("twse_comparison", quote.isTwse() ? quote.comparison().name() : null));
         return record;
     }
 
@@ -163,7 +171,7 @@ final class PositionBook {
                 || !quote.canAssociate(TwseDailyQuote.marketDate(now))
                 || !TwseRefreshPolicy.newer(expected.quote().date(), quote.session(), TwseDailyQuote.marketDate(now))
                 || !expected.equals(get(expected.asset().key()))) return false;
-        Quote mark = new Quote(quote.close(), quote.session(), TwseDailyQuote.POSITION_SOURCE, hash);
+        Quote mark = new Quote(quote.close(), quote.session(), TwseDailyQuote.POSITION_SOURCE, hash, quote.comparison());
         return save(new Position(expected.asset(), expected.quantity(), expected.entry(),
                 expected.stop(), expected.target(), mark, expected.twseBasisSession()));
     }
@@ -180,6 +188,12 @@ final class PositionBook {
             boolean primary, Instant now, TwseRefreshPolicy.VerifiedActions coverage) {
         if (!eligibleTwseRefresh(position) || candidate == null || !candidate.canAssociate(TwseDailyQuote.marketDate(now)))
             return TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE;
+        if (!primary || !TwseRefreshPolicy.newer(position.quote().date(), candidate.session(), TwseDailyQuote.marketDate(now)))
+            return TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE;
+        if (candidate.comparison() == TwseDailyQuote.ComparisonHint.NOT_COMPARED)
+            return TwseRefreshPolicy.ThresholdDecision.SESSION_NOT_COMPARED;
+        if (candidate.comparison() != TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC)
+            return TwseRefreshPolicy.ThresholdDecision.COMPARISON_UNKNOWN;
         return TwseRefreshPolicy.thresholdDecision(position.asset().symbol(), position.asset().currency(), primary,
                 position.quote().date(), candidate.session(), TwseDailyQuote.marketDate(now),
                 position.twseBasisSession(), coverage);

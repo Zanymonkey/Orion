@@ -38,6 +38,7 @@ public final class PositionsActivity extends Activity {
             throw new IllegalArgumentException("Clôture TWSE non récente ou provenance invalide.");
         return new Intent(context, PositionsActivity.class).putExtra("symbol", "XTAI:" + quote.code())
                 .putExtra("currency", "TWD").putExtra("twseClose", quote.close().toPlainString())
+                .putExtra("twseComparison", quote.comparison().name())
                 .putExtra("date", quote.session().toString()).putExtra("source", TwseDailyQuote.POSITION_SOURCE)
                 .putExtra("sha256", hash);
     }
@@ -116,7 +117,8 @@ public final class PositionsActivity extends Activity {
                     : BigDecimal.valueOf(intent.getDoubleExtra("close", 0));
             PositionBook.Quote quote = new PositionBook.Quote(close,
                     LocalDate.parse(intent.getStringExtra("date")), intent.getStringExtra("source"),
-                    intent.getStringExtra("sha256"));
+                    intent.getStringExtra("sha256"), TwseDailyQuote.ComparisonHint.stored(
+                            twse ? intent.getStringExtra("twseComparison") : null));
             Instant now = Instant.now();
             if (twse && (!candidate.equals(new PositionBook.Asset("XTAI:2330", "TWD"))
                     || !quote.isTwse() || !quote.fresh(now))) {
@@ -301,8 +303,9 @@ public final class PositionsActivity extends Activity {
         PositionBook.Quote quote = position.quote();
         if (quote == null) return text;
         return text + "\nClôture " + quote.close().toPlainString() + " · " + quote.date()
-                + "\nP/L à cette clôture : " + position.unrealized().setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
-                + " " + position.asset().currency()
+                + (quote.notCompared() ? "\nP/L non affiché : séance non comparée."
+                    : "\nP/L à cette clôture : " + position.unrealized().setScale(4, RoundingMode.HALF_UP)
+                        .stripTrailingZeros().toPlainString() + " " + position.asset().currency())
                 + (position.twseBasisSession() == null ? "" : "\nBase des seuils confirmée : séance " + position.twseBasisSession())
                 + "\nSource déclarée : " + quote.source() + "\nSHA-256 : " + quote.sha256();
     }

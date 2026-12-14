@@ -13,7 +13,28 @@ import java.util.Collections;
 import java.util.List;
 
 record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecimal high,
-                      BigDecimal low, BigDecimal close) {
+                      BigDecimal low, BigDecimal close, ComparisonHint comparison) {
+    enum ComparisonHint {
+        UNFLAGGED_NUMERIC, NOT_COMPARED, UNKNOWN;
+
+        static ComparisonHint stored(String value) {
+            if (value == null) return UNKNOWN;
+            try { return valueOf(value); }
+            catch (IllegalArgumentException ignored) { return UNKNOWN; }
+        }
+
+        static ComparisonHint fromChange(String value) {
+            String cell = value.trim();
+            if (cell.matches("X(?:0(?:\\.0{1,6})?)?")) return NOT_COMPARED;
+            if (cell.matches("[+-]?[0-9]{1,10}(?:\\.[0-9]{1,6})?")) return UNFLAGGED_NUMERIC;
+            return UNKNOWN;
+        }
+    }
+
+    TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecimal high,
+                   BigDecimal low, BigDecimal close) {
+        this(code, session, open, high, low, close, ComparisonHint.UNKNOWN);
+    }
     static final String DATASET = "https://data.gov.tw/en/datasets/11549";
     static final String URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data";
     static final String LICENSE = "https://data.gov.tw/en/license";
@@ -69,7 +90,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
                     low = price(cells.get(7)), close = price(cells.get(8));
             if (low.compareTo(open.min(close)) > 0 || open.max(close).compareTo(high) > 0)
                 throw new IllegalArgumentException("Prix TWSE incohérents.");
-            found = new TwseDailyQuote(code, session, open, high, low, close);
+            found = new TwseDailyQuote(code, session, open, high, low, close, ComparisonHint.fromChange(cells.get(9)));
         }
         if (found == null) throw new IllegalArgumentException("Code absent du dernier export TWSE.");
         return found;
@@ -114,6 +135,8 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
                 + "\nOuverture : " + open.toPlainString() + " · Haut : " + high.toPlainString()
                 + " · Bas : " + low.toPlainString() + " TWD"
                 + "\nDonnées de fin de séance non ajustées. Pas de temps réel ni d’historique."
+                + (comparison == ComparisonHint.NOT_COMPARED ? "\nTWSE signale une séance non comparée."
+                    : comparison == ComparisonHint.UNKNOWN ? "\nComparabilité non renseignée par le flux." : "")
                 + "\nSHA-256 de l’export : " + sourceHash;
     }
 }

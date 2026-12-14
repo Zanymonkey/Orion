@@ -27,7 +27,15 @@ public final class TwseDailyQuoteCheck {
             byte[] data = Files.readAllBytes(Path.of(args[0]));
             String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
             LocalDate local = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
-            System.out.println(TwseDailyQuote.lookup(new StringReader(new String(data, StandardCharsets.UTF_8)),
+            check(parse(ROW.replace(",9.5,0,", ",9.5,X0.00,")).comparison() ==
+                TwseDailyQuote.ComparisonHint.NOT_COMPARED, "TWSE X is not a zero change");
+        check(parse(ROW.replace(",9.5,0,", ",9.5,0.00,")).comparison() ==
+                TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC, "Ordinary zero has no flag");
+        check(parse(ROW.replace(",9.5,0,", ",9.5,,")).comparison() ==
+                TwseDailyQuote.ComparisonHint.UNKNOWN, "Blank is unknown");
+        check(parse(ROW.replace(",9.5,0,", ",9.5,--,")).comparison() ==
+                TwseDailyQuote.ComparisonHint.UNKNOWN, "Unexpected format is unknown");
+        System.out.println(TwseDailyQuote.lookup(new StringReader(new String(data, StandardCharsets.UTF_8)),
                     "2330", local).display(local, hash));
             return;
         }
@@ -60,6 +68,6 @@ public final class TwseDailyQuoteCheck {
                 .equals(LocalDate.of(2026, 12, 28)), "Taipei date before midnight");
         check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T16:00:00Z"))
                 .equals(LocalDate.of(2026, 12, 29)), "Taipei date at midnight");
-        System.out.println("20 TWSE checks passed (synthetic CSV)");
+        System.out.println("24 TWSE checks passed (synthetic CSV)");
     }
 }

@@ -82,3 +82,15 @@ nouvelle séance impose une revue des seuils. Rien ne déplace les seuils
 automatiquement. Le [détachement officiel annoncé par TSMC](https://investor.tsmc.com/english/dividends)
 du 10 décembre 2026 sert de cas de test, avec prix fictifs. Il n’existe
 encore ni source de couverture complète validée, ni surveillance activée.
+
+## Indice de comparaison de la séance
+
+ORION conserve le marqueur de la colonne de variation avec la clôture
+et l’empreinte du CSV. Le [rapport quotidien officiel de la TWSE](https://www.twse.com.tw/exchangeReport/STOCK_DAY?date=202609&response=html&stockNo=2330)
+emploie `X` pour une séance non comparée (par exemple `X0.00`), distincte
+d’une variation numérique nulle. Le cours brut reste visible mais une
+séance ainsi signalée ne produit pas de constat de seuil dans les
+positions et le widget. Un format absent ou non reconnu et une séance
+non comparée interdisent toute future comparaison automatique.
+Une valeur numérique ordinaire ne remplace jamais la vérification des
+opérations sur titres depuis la confirmation de la base des seuils.

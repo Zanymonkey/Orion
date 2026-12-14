@@ -9,7 +9,7 @@ import java.util.List;
 final class TwseRefreshPolicy {
     private TwseRefreshPolicy() {}
 
-    enum ThresholdDecision { NOT_ELIGIBLE, CONFIRM_BASIS, COVERAGE_UNKNOWN, REVIEW_CORPORATE_ACTION, COMPARABLE }
+    enum ThresholdDecision { NOT_ELIGIBLE, CONFIRM_BASIS, COVERAGE_UNKNOWN, REVIEW_CORPORATE_ACTION, SESSION_NOT_COMPARED, COMPARISON_UNKNOWN, COMPARABLE }
 
     // Only an upstream adapter that verifies the entire interval may construct this.
     record VerifiedActions(LocalDate from, LocalDate through, List<LocalDate> events) {

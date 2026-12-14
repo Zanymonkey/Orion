@@ -26,9 +26,18 @@ class TwseTests(unittest.TestCase):
         self.assertEqual(item["date"], "2026-12-14")
         self.assertFalse(item["adjusted"])
         self.assertEqual(item["currency"], "TWD")
-        self.assertEqual(item["schema"], "orion.twse.session.v2")
-        self.assertEqual(item["rows"][0], dict(symbol="XTAI:2330", open=10, high=12, low=9, close=11))
+        self.assertEqual(item["schema"], "orion.twse.session.v3")
+        self.assertEqual(item["rows"][0], dict(symbol="XTAI:2330", open=10, high=12, low=9, close=11, comparison_hint="unflagged_numeric"))
         self.assertEqual(len(item["source"]["csv_sha256"]), 64)
+
+    def test_exchange_marker_is_not_a_zero_change(self):
+        for cell, expected in (("X0.00", "not_compared"), ("X0.0000", "not_compared"),
+                               ("0.00", "unflagged_numeric"), ("+40.0000", "unflagged_numeric"),
+                               ("", "unknown"), ("--", "unknown"), ("X4.0", "unknown")):
+            with self.subTest(cell=cell):
+                parsed = parse(fixture((*ROW[:9], cell, ROW[10])), TODAY)
+                self.assertEqual(parsed["rows"][0]["comparison_hint"], expected)
+                self.assertEqual(parsed["rows"][0]["close"], 11)
 
     def test_missing_price_does_not_invent_a_quote(self):
         blank = ("1151214", "2330", "Synthetic", "0", "0", "", "", "", "", "", "0")
@@ -68,7 +77,7 @@ class TwseTests(unittest.TestCase):
             revised = parse(fixture((*ROW[:8], "11.1", *ROW[9:])), TODAY)
             with self.assertRaises(ValueError):
                 archive(revised, folder)
-            self.assertTrue((Path(folder) / "twse-v2-2026-12-14.json").is_file())
+            self.assertTrue((Path(folder) / "twse-v3-2026-12-14.json").is_file())
             self.assertEqual(len(list(Path(folder).iterdir())), 1)
 
     def test_legacy_archive_kept_separate(self):
@@ -77,6 +86,10 @@ class TwseTests(unittest.TestCase):
             legacy.write_text("legacy", encoding="utf-8")
             self.assertEqual(archive(parse(fixture(ROW), TODAY), folder), "archived")
             self.assertEqual(legacy.read_text(encoding="utf-8"), "legacy")
+            prior = Path(folder) / "twse-v2-2026-12-14.json"
+            prior.write_text("version 2", encoding="utf-8")
+            self.assertEqual(archive(parse(fixture(ROW), TODAY), folder), "already_archived")
+            self.assertEqual(prior.read_text(encoding="utf-8"), "version 2")
 
     def test_refuses_git_checkout(self):
         with tempfile.TemporaryDirectory() as folder:

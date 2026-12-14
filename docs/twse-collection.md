@@ -43,7 +43,12 @@ certains [ETF de la TWSE](https://www.twse.com.tw/downloads/zh/ETF/ETFcode.pdf#p
 sont libellés en devises étrangères. Les autres codes sont exclus et comptés
 séparément sans essayer de déduire leur devise. Ne pas utiliser les anciennes
 archives `twse-AAAA-MM-JJ.json` pour valoriser des positions : leur étiquette
-TWD n’était pas vérifiée. Le nouvel export `twse-v2-AAAA-MM-JJ.json` ne les écrase pas.
+TWD n’était pas vérifiée. L’export
+`twse-v3-AAAA-MM-JJ.json` ne remplace ni ces fichiers ni les exports v2.
+Il ajoute `comparison_hint`, dérivé de la colonne de variation : nombre
+sans marqueur (`unflagged_numeric`), non comparé (`not_compared`) ou
+inconnu (`unknown`). Ce champ n’atteste pas l’absence d’opération sur
+titres. Le prix et l’empreinte du CSV restent distincts.
 L’archive indique la date de séance, la provenance, la licence, le SHA-256
 du CSV d’origine et le nombre de lignes sans cotation. Le CSV brut n’est
 pas stocké. Pas de temps réel, pas de rétropolation
