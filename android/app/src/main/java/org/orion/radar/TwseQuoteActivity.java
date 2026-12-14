@@ -1,0 +1,130 @@
+package org.orion.radar;
+
+import android.app.Activity;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.InputFilter;
+import android.text.util.Linkify;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.StringReader;
+import java.net.URL;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import javax.net.ssl.HttpsURLConnection;
+
+public final class TwseQuoteActivity extends Activity {
+    static final String LABEL = "Consulter une clôture TWSE (Taïwan)";
+    private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
+    private static final int MAX_BYTES = 1_000_000;
+    private static final String ERROR = "Impossible de lire l’export officiel TWSE. Réessaie plus tard.";
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        int pad = Math.round(20 * getResources().getDisplayMetrics().density);
+        root.setPadding(pad, pad, pad, pad);
+        root.setBackgroundColor(0xff101b2c);
+        scroll.addView(root);
+        label(root, LABEL).setTextSize(22);
+        label(root, "Séance officielle en TWD, sans compte. Recherche locale dans le fichier de la bourse.");
+        EditText code = new EditText(this);
+        code.setSingleLine(true);
+        code.setHint("Code TWSE, par exemple 2330");
+        code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(8)});
+        root.addView(code);
+        Button load = new Button(this);
+        load.setText("Lire la dernière séance publiée");
+        root.addView(load);
+        TextView result = label(root, "");
+        TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
+                + "Daily Trading Information of Listed Stocks, jeu nº 11549 (année de la séance)\n"
+                + TwseDailyQuote.DATASET + "\nOpen Government Data License v1.0 : " + TwseDailyQuote.LICENSE
+                + "\nTransformation : extrait OHLC, date convertie, aucune correction des cours.");
+        Linkify.addLinks(attribution, Linkify.WEB_URLS);
+        load.setOnClickListener(v -> {
+            String symbol = code.getText().toString().trim().toUpperCase(Locale.ROOT);
+            if (!TwseDailyQuote.validCode(symbol)) {
+                result.setText("Saisir un code coté au TWSE (4 à 6 chiffres, suffixe éventuel).");
+                return;
+            }
+            load.setEnabled(false);
+            result.setText("Lecture de la dernière séance disponible…");
+            worker.execute(() -> {
+                String value = lookup(symbol);
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing()) return;
+                    result.setText(value);
+                    load.setEnabled(true);
+                });
+            });
+        });
+        setContentView(scroll);
+    }
+
+    private static String lookup(String symbol) {
+        HttpsURLConnection connection = null;
+        try {
+            connection = (HttpsURLConnection) new URL(TwseDailyQuote.URL).openConnection();
+            connection.setInstanceFollowRedirects(false);
+            connection.setConnectTimeout(7_000);
+            connection.setReadTimeout(7_000);
+            connection.setUseCaches(false);
+            connection.setRequestProperty("Accept", "text/csv, text/plain");
+            if (connection.getResponseCode() != 200) return ERROR;
+            long deadline = SystemClock.elapsedRealtime() + 15_000;
+            try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[8192];
+                for (int count; (count = input.read(buffer)) != -1;) {
+                    if (Thread.currentThread().isInterrupted() || count > MAX_BYTES - output.size()
+                            || SystemClock.elapsedRealtime() > deadline) return ERROR;
+                    output.write(buffer, 0, count);
+                }
+                byte[] bytes = output.toByteArray();
+                String csv = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+                LocalDate now = LocalDate.now(TAIPEI);
+                TwseDailyQuote quote = TwseDailyQuote.lookup(new StringReader(csv), symbol, now);
+                byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
+                StringBuilder hex = new StringBuilder(64);
+                for (byte b : digest) hex.append(Character.forDigit((b & 0xff) >>> 4, 16))
+                        .append(Character.forDigit(b & 15, 16));
+                return quote.display(now, hex.toString());
+            }
+        } catch (IllegalArgumentException e) {
+            return "Aucune clôture exploitable : " + e.getMessage();
+        } catch (Exception e) {
+            return ERROR;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private TextView label(LinearLayout root, String text) {
+        TextView label = new TextView(this);
+        label.setText(text);
+        label.setTextColor(Color.WHITE);
+        label.setTextSize(16);
+        root.addView(label);
+        return label;
+    }
+
+    @Override protected void onDestroy() {
+        worker.shutdownNow();
+        super.onDestroy();
+    }
+}

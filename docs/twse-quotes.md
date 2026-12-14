@@ -1,0 +1,25 @@
+# Cotations TWSE de fin de séance (Android)
+
+Dans ORION Android, choisir **Consulter une clôture TWSE (Taïwan)**, saisir un
+code coté sur cette place, puis **Lire la dernière séance publiée**. L’écran
+affiche l’ouverture, les plus haut et bas, la clôture en TWD et la date locale
+de la séance. Un résultat vieux de plus de quatre jours calendaires est
+signalé comme ancien ; ce seuil ne modélise pas les jours fériés.
+
+Le téléchargement se fait directement et uniquement à la demande vers le
+[CSV officiel référencé par le catalogue](https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data).
+ORION ne transmet pas le code saisi, n’enregistre pas le fichier et n’ajoute
+pas de copie de cotations au dépôt. L’écran indique le SHA-256 du CSV exact.
+Le programme convertit les dates de l’ère ROC en dates grégoriennes et
+sélectionne les quatre prix sans les ajuster.
+
+**Attribution** : Taiwan Stock Exchange / Securities and Futures Bureau (FSC),
+année de la séance affichée, [Daily Trading Information of Listed Stocks,
+jeu nº 11549](https://data.gov.tw/en/datasets/11549). Les données sont
+accessibles sous [Open Government Data License v1.0](https://data.gov.tw/en/license),
+sous réserve du respect de ses conditions d’utilisation. Le catalogue
+indique un accès gratuit.
+
+Il ne s’agit pas d’un historique, de cours en temps réel, de signaux ou d’un
+flux mondial. Ce volet ne déclenche ni backtest, ni alerte, ni valorisation
+automatique du portefeuille.
