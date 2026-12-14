@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-14T17:27:12.564497+00:00",
+  "checked_at": "2026-12-14T23:50:10.237543+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-14T17:27:12.564497+00:00"
+      "last_ok_at": "2026-12-14T23:50:10.237543+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-14T17:27:12.564497+00:00"
+      "last_ok_at": "2026-12-14T23:50:10.237543+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -19,16 +19,56 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 0,
-      "last_ok_at": "2026-12-14T17:27:12.564497+00:00",
-      "edition_date": "2026-12-14"
+      "last_ok_at": "2026-12-14T23:50:10.237543+00:00",
+      "edition_date": "2026-12-15"
     },
     "GlobeNewswire": {
-      "ok": false,
-      "error": "HTTPError",
-      "last_ok_at": null
+      "ok": true,
+      "entries": 20,
+      "last_ok_at": "2026-12-14T23:50:10.237543+00:00"
     }
   },
   "items": [
+    {
+      "id": "4bb6f4adac4e21a7fa92b82bdd85ce3f7bc392e0e4d6cc5b2497f9f6fd4c25bb",
+      "title": "DeFi Development Corp. Highlights Its Longest SOL Accumulation Streak and CHAD’s First Close at Par in October & November 2026 Recap",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421165/0/en/defi-development-corp-highlights-its-longest-sol-accumulation-streak-and-chad-s-first-close-at-par-in-october-november-2026-recap.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T21:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "3cc70150e081775355390f58a8c8e414a0160bbfdd74ca2583f1c546e756f9be",
+      "title": "Northwestern Mutual Foundation Highlights the Lasting Impact of its Childhood Cancer Scholarship Program",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421147/0/en/northwestern-mutual-foundation-highlights-the-lasting-impact-of-its-childhood-cancer-scholarship-program.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T20:11:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "35ac80695ae92ecc49a468b649e7ab870c20b7b3c48bca782407beb99a244b78",
+      "title": "Dime Continues Support of Ariva in the Bronx for Seniors",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421124/8094/en/dime-continues-support-of-ariva-in-the-bronx-for-seniors.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T19:05:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "0a55d41fc5f6b47bed1f6ee852dc63c654c59ae5052bb6fa8f66db4a97a9c94b",
+      "title": "Two new reports focus on audited financial statements, past audit recommendations",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421100/0/en/two-new-reports-focus-on-audited-financial-statements-past-audit-recommendations.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T18:28:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "5ec90fb01e1f5414b0799dd75c45da1305a66b4590b627125c29ee2bb79e3fee",
+      "title": "At ASH 2026 Oral Presentation, Immix Biopharma Reports Positive Interim Phase 2 NXC-201 Results in Relapsed/Refractory AL Amyloidosis",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421085/0/en/at-ash-2026-oral-presentation-immix-biopharma-reports-positive-interim-phase-2-nxc-201-results-in-relapsed-refractory-al-amyloidosis.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T17:35:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "aca7c17a38d8de618f6bdc368cdec57754aaa9fd5dae48d6c4081779a9e45421",
       "title": "ECB selects design for new euro banknotes",
@@ -46,6 +86,54 @@
       "status": "unreviewed"
     },
     {
+      "id": "4524aa424f740e680f05d9326dc378f788fbab51e16e4ee9c0a5e07ac90fcec0",
+      "title": "PayRewards Teams Up With FrequentFan to Turn Business Bills Into Courtside Seats, Suites and VIP Experiences",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3420735/0/en/payrewards-teams-up-with-frequentfan-to-turn-business-bills-into-courtside-seats-suites-and-vip-experiences.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "c4976ff7586021ccebf948fa909ba1bb4a3013766f7c249015eb16b8890e350d",
+      "title": "Nuvectis Pharma Highlights 48-Week Phase 3 Data for Ciprocopan (NXP100) in Patients with PNH Presented at the ASH Annual Meeting",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3420713/0/en/nuvectis-pharma-highlights-48-week-phase-3-data-for-ciprocopan-nxp100-in-patients-with-pnh-presented-at-the-ash-annual-meeting.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T13:35:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "d9ea3e2b6d1eda211c83affbd21d23d0bc815a9536d692d7b92a790970ec026b",
+      "title": "Reliance Global Group Announces FDA Breakthrough Therapy Designation for Innervate Radiopharmaceuticals’ Pediatric Cancer Imaging Drug",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3420687/0/en/reliance-global-group-announces-fda-breakthrough-therapy-designation-for-innervate-radiopharmaceuticals-pediatric-cancer-imaging-drug.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T13:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "11ecb048da23a23e65ff2f38d55d06ea7e0accfe312e8da5096ff1b2d7d36013",
+      "title": "DeFi Development Corp. Extends SOL Accumulation Streak to 14 Weeks as CHAD Completes Its 50th Consecutive Business-Day Dividend Payment",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3420638/0/en/defi-development-corp-extends-sol-accumulation-streak-to-14-weeks-as-chad-completes-its-50th-consecutive-business-day-dividend-payment.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T13:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "8bd5a1369e0bc71993b7a126c6e81d82155554cc2980fa9834ae422120b7d192",
+      "title": "ABO-Group Environment werd geïnformeerd over de voorgenomen gedwongen verkoop van aandelen",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3420436/0/nl/abo-group-environment-werd-ge%C3%AFnformeerd-over-de-voorgenomen-gedwongen-verkoop-van-aandelen.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T07:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "e3d4069acf63e48cd26dcc357ef5fc1a1fd5df0eb5433c92cadc65a60c990bce",
+      "title": "ABO-Group Environment a été informée de l’intention d’une vente forcée d’actions",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3420436/0/fr/abo-group-environment-a-%C3%A9t%C3%A9-inform%C3%A9e-de-l-intention-d-une-vente-forc%C3%A9e-d-actions.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-14T07:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
       "id": "0a82cc59f42bc87cd5bee579299a5f1f524cb237cd504717f15d67fd72e871b1",
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
@@ -54,11 +142,83 @@
       "status": "unreviewed"
     },
     {
+      "id": "9793aa4dc26d603c7f9f51032890f483c35dda4e2c42b68987e0de3a969ad095",
+      "title": "KNOREX Announces Five Customers Trialing Its MCP Server for Agentic AI Advertising",
+      "url": "https://www.globenewswire.com/news-release/2026/12/11/3419956/0/en/knorex-announces-five-customers-trialing-its-mcp-server-for-agentic-ai-advertising.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-11T14:20:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "4be660d28d199114e35987de976a883921c47c8e0693b55ad3ed5f577410f278",
+      "title": "Guardforce AI Completes Leyo Investment, Advancing DVGO’s AI-Native Business Ecosystem",
+      "url": "https://www.globenewswire.com/news-release/2026/12/11/3419942/0/en/guardforce-ai-completes-leyo-investment-advancing-dvgo-s-ai-native-business-ecosystem.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-11T14:10:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "9e0acb41af56eeb02d80e08a3788f389de66f25a72438b636a7bd530da0023c7",
+      "title": "Stran & Company Announces Expiration of All Outstanding Warrants",
+      "url": "https://www.globenewswire.com/news-release/2026/12/11/3419906/0/en/stran-company-announces-expiration-of-all-outstanding-warrants.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-11T13:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "d36ad29e8512708a46df9d4e565e2ecf436ff2532581a0c550b4c0a92b0c5204",
+      "title": "MDIRI outlines how IndLuma supports AI-assisted factory control at CNBM",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419553/0/en/mdiri-outlines-how-indluma-supports-ai-assisted-factory-control-at-cnbm.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-10T17:37:00+00:00",
+      "status": "unreviewed"
+    },
+    {
       "id": "9ce4ebd9066d7f81c2ed4da7a5bdcfec3238eada3398964062a42574b5a67700",
       "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
       "source": "Federal Reserve",
       "published": "2026-12-10T16:45:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "bc969abd8ff463a8180d017829e1717bb03996f63ef82471b41478f3f44e8809",
+      "title": "RedCloud Announces Issuance of Shares to Insiders in Private Placement at Price per Share of $3.50 for Aggregate Subscription Price of $7.7 million",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419178/0/en/redcloud-announces-issuance-of-shares-to-insiders-in-private-placement-at-price-per-share-of-3-50-for-aggregate-subscription-price-of-7-7-million.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-10T14:05:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "202b9c063c4af0f23eed76a03ffbf50616d053dd87c9282d6a20df29bf8abab7",
+      "title": "Foxx Development Expands into Dash Cams with the MIRO VI03",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419077/0/en/foxx-development-expands-into-dash-cams-with-the-miro-vi03.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-10T13:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "6d1251cd04bb8dc97d6e506ac6e5ad81e58cd5f71cc5ea52c8830cfe5015262b",
+      "title": "Powerdyne International Inc. Announces A letter to the Shareholders Update",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419080/0/en/powerdyne-international-inc-announces-a-letter-to-the-shareholders-update.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-10T13:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ff67ccf972f845790c4f7a734ddfbe8666719ca0a3012a1df4c9eebe021ad069",
+      "title": "Polaryx Therapeutics Announces First Two Patients Dosed in SOTERIA Phase 2 Basket Trial of PLX-200",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419094/0/en/polaryx-therapeutics-announces-first-two-patients-dosed-in-soteria-phase-2-basket-trial-of-plx-200.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-10T13:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "07125501af3f522589dd8a1a3621bd76d32835855d6cff7a8622ae6d9135080d",
+      "title": "Guardforce AI Regains Compliance with Nasdaq Minimum Bid Price Requirement",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419105/0/en/guardforce-ai-regains-compliance-with-nasdaq-minimum-bid-price-requirement.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-10T13:30:00+00:00",
       "status": "unreviewed"
     },
     {
