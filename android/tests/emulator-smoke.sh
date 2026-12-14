@@ -50,3 +50,37 @@ timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/de
 timeout 120 adb -s "$serial" shell am instrument -w -r org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1' /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-runtime.txt
+
+# A second compile in the same disposable runner reuses the runner's debug key.
+# Verify the downloaded artifact is the baseline; never upload the update fixture.
+if [[ $# == 1 ]]; then
+    baseline=android/app/build/outputs/apk/debug/app-debug.apk
+    update="$1"
+    aapt="$ANDROID_HOME/build-tools/35.0.0/aapt"
+    apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+    cert() {
+        "$apksigner" verify --print-certs "$1" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p'
+    }
+    version() {
+        "$aapt" dump badging "$1" | sed -n "s/^package:.*versionCode='\([0-9][0-9]*\)'.*/\1/p"
+    }
+    first_cert="$(cert "$baseline")"
+    second_cert="$(cert "$update")"
+    first_version="$(version "$baseline")"
+    second_version="$(version "$update")"
+    [[ "$first_cert" =~ ^[0-9a-f]{64}$ && "$first_cert" == "$second_cert" ]]
+    [[ "$first_version" =~ ^[0-9]+$ && "$second_version" =~ ^[0-9]+$ ]]
+    (( second_version > first_version ))
+    printf 'Test signing certificate SHA-256: %s\n' "$first_cert"
+    sha256sum "$baseline" "$update"
+    upgrade_phase() {
+        local phase="$1" code="$2" log="/tmp/orion-upgrade-$1.log"
+        timeout 120 adb -s "$serial" shell am instrument -w -r -e orionUpgrade "$phase" -e orionVersion "$code" \
+            org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee "$log"
+        grep -Fx "INSTRUMENTATION_RESULT: ORION_UPGRADE_OK=$phase" "$log"
+        grep -Fx 'INSTRUMENTATION_CODE: -1' "$log"
+    }
+    upgrade_phase seed "$first_version"
+    timeout 90 adb -s "$serial" install -r "$update"
+    upgrade_phase verify "$second_version"
+fi

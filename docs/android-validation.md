@@ -70,3 +70,18 @@ dans ce résumé.
 
 Le candidat d’origine a passé le [build Android 49269364660](https://github.com/Zanymonkey/Orion/actions/runs/49269364660).
 Le build de l’intégration vérifie le résumé et les autres parcours ensemble.
+
+## Continuité des mises à jour Android
+Le build de test compile deux versions avec le même certificat de débogage
+jetable du runner, vérifie les empreintes des APK et du certificat séparément,
+installe la première sur Android 15, crée une position synthétique et modifie
+les réglages du widget. L’installation de la seconde se fait sans désinstaller
+la première. Le test vérifie la conservation de la position, de la provenance
+de sa clôture et des réglages, ainsi que l’affichage agrégé du widget.
+
+Seul l’APK de base est fourni comme artefact. Un résultat vert ne prouve pas
+que deux APK issus de runners différents sont compatibles. Le certificat peut
+être différent d’un build CI à l’autre : ne pas désinstaller une version
+contenant des positions pour en essayer une autre. Le test ne crée ni
+certificat de distribution ni procédure de récupération de données.
+[Conditions de mise à jour Android](https://developer.android.com/google/play/app-updates).
