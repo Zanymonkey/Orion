@@ -1,21 +1,25 @@
 {
-  "checked_at": "2026-12-14T05:42:58.316815+00:00",
+  "checked_at": "2026-12-14T14:39:22.066770+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
-      "entries": 20
+      "entries": 20,
+      "last_ok_at": "2026-12-14T14:39:22.066770+00:00"
     },
     "ECB": {
       "ok": true,
-      "entries": 15
+      "entries": 15,
+      "last_ok_at": "2026-12-14T14:39:22.066770+00:00"
     },
     "SEC filings": {
       "ok": false,
-      "error": "HTTPError"
+      "error": "HTTPError",
+      "last_ok_at": null
     },
     "GlobeNewswire": {
       "ok": false,
-      "error": "HTTPError"
+      "error": "HTTPError",
+      "last_ok_at": null
     }
   },
   "items": [
