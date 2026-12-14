@@ -56,3 +56,17 @@ Dans l’application, activer **Notifications des alertes publiques prioritaires
 Le téléphone notifie la plus récente alerte publique `high` publiée après l’activation lors d’un rafraîchissement admissible. Les alertes déjà vues, trop anciennes, datées dans le futur ou issues d’un flux périmé ne sont pas notifiées. Ce n’est ni du temps réel ni une garantie de livraison de chaque alerte. Désactiver l’option annule la vérification périodique propre aux notifications. L’app et le widget continuent à actualiser leur vue normalement.
 
 Le volet Alertes distingue la date de publication de l’alerte et celle du flux. Si le réseau échoue ou renvoie un instantané plus ancien, les dernières données valides restent visibles avec leur ancienneté, sans prétendre à une actualisation réussie. Le flux ne contient ni cours en temps réel ni informations sur les positions privées.
+
+## Résumé privé du portefeuille dans le widget
+Le volet Portefeuille affiche par défaut un raccourci vers les positions locales.
+L’option **Afficher le résumé du portefeuille dans le widget** révèle sur
+l’écran d’accueil uniquement des nombres agrégés : positions, clôtures
+importées au stop, à l’objectif, entre seuils ou indisponibles. Ni titre,
+identifiant, prix, montant ni quantité ne sont affichés. Les nombres restent
+visibles pour toute personne ayant accès à l’écran d’accueil : désactiver
+l’option pour les masquer. Les clôtures sont des imports datés et non des
+cours en direct. Les valeurs de plus de sept jours n’activent aucun seuil
+dans ce résumé.
+
+Le candidat d’origine a passé le [build Android 49269364660](https://github.com/Zanymonkey/Orion/actions/runs/49269364660).
+Le build de l’intégration vérifie le résumé et les autres parcours ensemble.

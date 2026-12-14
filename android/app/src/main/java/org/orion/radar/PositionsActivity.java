@@ -134,6 +134,7 @@ public final class PositionsActivity extends Activity {
             }
             status.setText("Position enregistrée.");
             renderPositions();
+            OrionWidget.renderAll(this);
         } catch (IllegalArgumentException e) {
             status.setText(e.getMessage());
         } catch (JSONException e) {
@@ -168,7 +169,10 @@ public final class PositionsActivity extends Activity {
                 remove.setText("Supprimer " + key);
                 remove.setOnClickListener(v -> new AlertDialog.Builder(this).setMessage("Supprimer la position locale " + key + " ?")
                         .setNegativeButton("Annuler", null).setPositiveButton("Supprimer", (dialog, which) -> {
-                            if (book.remove(key)) renderPositions();
+                            if (book.remove(key)) {
+                                renderPositions();
+                                OrionWidget.renderAll(this);
+                            }
                             else status.setText("Échec de la suppression locale.");
                         }).show());
                 saved.addView(remove);
