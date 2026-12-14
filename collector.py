@@ -1,4 +1,5 @@
-"""Public RSS collector. No credentials, paid APIs or trading."""
+"""Public RSS and disclosure collector. No credentials, paid APIs or trading."""
+import csv
 import datetime as dt
 import hashlib
 import json
@@ -9,10 +10,13 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
+import twse_disclosures
+
 SOURCES = {
     "Federal Reserve": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ECB": "https://www.ecb.europa.eu/rss/press.html",
     "SEC filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom",
+    twse_disclosures.SOURCE: twse_disclosures.URL,
     "GlobeNewswire": "https://www.globenewswire.com/RssFeed/subjectcode/01-Financial%20Information/feedTitle/GlobeNewswire%20-%20Financial%20Information"
 }
 OUT = pathlib.Path("data/radar.json")
@@ -53,7 +57,7 @@ def parse(raw, source):
                "status": "unreviewed"}
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "ORION research RSS reader"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ORION research public feed reader"})
     with urllib.request.urlopen(req, timeout=20) as res:
         return res.read(MAX_BYTES + 1)
 
@@ -71,13 +75,19 @@ def collect(previous, now, retrieve=fetch, sources=None):
             raw = retrieve(url)
             if len(raw) > MAX_BYTES:
                 raise ValueError("Feed too large")
-            found = list(parse(raw, source))
-        except (OSError, ValueError, ET.ParseError) as exc:
+            edition = None
+            if source == twse_disclosures.SOURCE and url == twse_disclosures.URL:
+                found, edition = twse_disclosures.parse(raw, now)
+            else:
+                found = list(parse(raw, source))
+        except (OSError, ValueError, ET.ParseError, csv.Error) as exc:
             health[source] = {"ok": False, "error": type(exc).__name__, "last_ok_at": last_ok_at}
             continue
         for item in found:
             items.setdefault(item["id"], item)
         health[source] = {"ok": True, "entries": len(found), "last_ok_at": checked_at}
+        if edition is not None:
+            health[source]["edition_date"] = edition
     ordered = sorted(items.values(), key=lambda x: x["published"] or "", reverse=True)[:MAX_ITEMS]
     return {"checked_at": checked_at, "sources": health, "items": ordered}
 

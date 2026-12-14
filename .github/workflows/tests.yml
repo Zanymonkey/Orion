@@ -14,6 +14,8 @@ on:
       - import_ohlc_csv.py
       - test_import_ohlc_csv.py
       - collector.py
+      - twse_disclosures.py
+      - test_twse_disclosures.py
       - test_collector.py
       - .github/workflows/radar.yml
       - .github/workflows/tests.yml
