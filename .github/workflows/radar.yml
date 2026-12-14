@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - collector.py
+      - twse_disclosures.py
       - .github/workflows/radar.yml
 permissions:
   contents: write
