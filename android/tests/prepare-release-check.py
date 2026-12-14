@@ -67,6 +67,10 @@ class PrepareReleaseCheck(unittest.TestCase):
                 with self.subTest(path=path), self.assertRaises(ValueError):
                     P["output_path"](path, repo)
 
+    def test_release_payload(self):
+        import sys
+        subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("release-payload-check.py"))], check=True)
+
 
 if __name__ == "__main__":
     unittest.main()
