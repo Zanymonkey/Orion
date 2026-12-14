@@ -35,7 +35,10 @@ final class PositionBook {
             }
         }
 
+        boolean isTwse() { return TwseDailyQuote.POSITION_SOURCE.equals(source); }
+
         boolean fresh(LocalDate today) {
+            if (isTwse()) return TwseDailyQuote.recent(date, today);
             long age = ChronoUnit.DAYS.between(date, today);
             return age >= 0 && age <= 7;
         }
@@ -56,7 +59,7 @@ final class PositionBook {
 
         String status(LocalDate today) {
             if (quote == null) return "Aucune clôture associée.";
-            if (!quote.fresh(today)) return "Clôture hors fenêtre de 7 jours. Aucun constat de seuil actuel.";
+            if (!quote.fresh(today)) return "Clôture hors fenêtre de " + (quote.isTwse() ? "4" : "7") + " jours. Aucun constat de seuil actuel.";
             if (quote.close().compareTo(stop) <= 0) return "Clôture au niveau ou sous le stop.";
             if (quote.close().compareTo(target) >= 0) return "Clôture au niveau ou au-dessus de l’objectif.";
             return "Clôture entre le stop et l’objectif.";
@@ -82,8 +85,8 @@ final class PositionBook {
                 Position position = get(key);
                 if (position == null) continue;
                 Quote q = position.quote();
-                summary.add(q == null ? null : q.close(), q == null ? null : q.date(),
-                        position.stop(), position.target(), today);
+                if (q == null || !q.fresh(today)) summary.unavailable();
+                else summary.add(q.close(), q.date(), position.stop(), position.target(), today);
             } catch (JSONException | RuntimeException e) {
                 summary.unavailable();
             }

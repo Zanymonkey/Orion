@@ -59,6 +59,17 @@ public final class RuntimeSmoke extends Instrumentation {
         }
         return null;
     }
+    private static android.widget.Button findButton(View v, String label) {
+        if (v instanceof android.widget.Button && label.contentEquals(((android.widget.Button) v).getText()))
+            return (android.widget.Button) v;
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.Button button = findButton(group.getChildAt(i), label);
+                if (button != null) return button;
+            }
+        }
+        return null;
+    }
     private static boolean awaitWidgetProvider(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         ComponentName expected = new ComponentName(context, OrionWidget.class);
@@ -151,6 +162,41 @@ public final class RuntimeSmoke extends Instrumentation {
             check(stored.status(date.plusDays(8)).contains("hors fenêtre"), "No current observation from stale close");
         } finally {
             check(book.remove(asset.key()), "Delete local position");
+        }
+    }
+    private void checkTwsePositionAssociation(Context context) throws Exception {
+        LocalDate day = LocalDate.now(java.time.ZoneOffset.UTC);
+        PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
+        PositionBook book = new PositionBook(context);
+        String hash = "b".repeat(64);
+        BigDecimal close = new BigDecimal("9.512345");
+        TwseDailyQuote q = new TwseDailyQuote("2330", day, new BigDecimal("10"),
+                new BigDecimal("11"), new BigDecimal("9"), close);
+        PositionBook.Position old = new PositionBook.Position(asset, new BigDecimal("2"),
+                new BigDecimal("12"), new BigDecimal("10"), new BigDecimal("15"), null);
+        check(book.get(asset.key()) == null, "TWSE fixture requires empty test position");
+        Activity screen = null;
+        try {
+            check(book.save(old), "Seed TWSE fixture");
+            screen = startActivitySync(PositionsActivity.forTwse(context, q, hash).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            check(book.get(asset.key()).equals(old), "Opening quote does not persist automatically");
+            final Activity a = screen;
+            runOnMainSync(() -> {
+                View content = a.getWindow().getDecorView();
+                check(containsText(content, "clôture non ajustée"), "Unadjusted basis visible");
+                android.widget.Button save = findButton(content, "Enregistrer la position");
+                check(save != null && save.performClick(), "Explicit TWSE association save");
+            });
+            PositionBook.Position stored = book.get(asset.key());
+            check(stored.quote().close().equals(close) && stored.quote().sha256().equals(hash)
+                    && stored.quote().source().equals(TwseDailyQuote.POSITION_SOURCE), "Exact TWSE quote provenance stored");
+            check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
+            check(stored.status(day).contains("sous le stop"), "Close observation uses the associated price");
+            check(stored.status(day.plusDays(5)).contains("hors fenêtre de 4 jours"), "TWSE freshness expires");
+            check(book.widgetSummary(day.plusDays(5)).contains("1 sans clôture récente"), "Widget suppresses stale TWSE observation");
+        } finally {
+            if (screen != null) { final Activity a = screen; runOnMainSync(a::finish); }
+            check(book.remove(asset.key()), "Remove synthetic TWSE fixture");
         }
     }
     private static void checkEncryptedBackup(Context context) throws Exception {
@@ -317,6 +363,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkCsvHistoryImport();
             checkAssetSearch();
             checkPositions(getTargetContext());
+            checkTwsePositionAssociation(getTargetContext());
             checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
@@ -340,6 +387,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 View content = twse.getWindow().getDecorView();
                 check(containsText(content, "Lire la dernière séance publiée"), "TWSE quote manual fetch");
                 check(containsText(content, "Open Government Data License v1.0"), "TWSE attribution in app");
+                android.widget.Button association = findButton(content, "Associer cette clôture à une position locale");
+                check(association != null && !association.isEnabled(), "No association before a verified quote");
                 twse.finish();
             });
             Activity positions = startActivitySync(new Intent(getTargetContext(), PositionsActivity.class)

@@ -51,6 +51,11 @@ public final class TwseDailyQuoteCheck {
         } catch (IllegalArgumentException expected) {
             check(expected.getMessage().equals(TwseDailyQuote.UNVERIFIED_CURRENCY), "Explicit currency status");
         }
-        System.out.println("14 TWSE checks passed (synthetic CSV)");
+        TwseDailyQuote q = parse(ROW);
+        check(q.canAssociate(NOW), "Recent quote may be associated");
+        check(q.canAssociate(NOW.plusDays(4)), "Association threshold");
+        check(!q.canAssociate(NOW.plusDays(5)), "Stale quote cannot be associated");
+        check(!q.canAssociate(NOW.minusDays(1)), "Future quote cannot be associated");
+        System.out.println("18 TWSE checks passed (synthetic CSV)");
     }
 }

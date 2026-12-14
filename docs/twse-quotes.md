@@ -29,3 +29,7 @@ indique un accès gratuit.
 Il ne s’agit pas d’un historique, de cours en temps réel, de signaux ou d’un
 flux mondial. Ce volet ne déclenche ni backtest, ni alerte, ni valorisation
 automatique du portefeuille.
+
+## Association locale à une position (candidat)
+
+Après une lecture réussie et récente (0 à 4 jours calendaires), le bouton **Associer cette clôture à une position locale** ouvre une confirmation de la base de prix non ajustée, puis l’écran des positions `XTAI:2330 / TWD`. Vérifier que prix d’entrée, stop et objectif sont exprimés sur cette même base. Le prix exact, la date de séance, la source et le SHA-256 sont transmis localement ; aucune position n'est modifiée avant l'enregistrement explicite. Une clôture plus ancienne que celle déjà enregistrée est refusée. Le widget conserve son réglage privé par défaut et n'affiche aucun titre ni montant. Les observations et le widget écartent les clôtures TWSE de plus de quatre jours (date UTC des observations locales ; date Taipei à la lecture). Les autres imports conservent leur fenêtre de sept jours. Aucun ordre, nouvelle permission, requête supplémentaire ou publication de données. Le contrôle automatisé utilise une cotation fictive, pas un prix réel de TSMC, et vérifie l’association et le widget sur émulateur après compilation. La surveillance automatique du portefeuille, la vérification sur téléphone et l’historique restent à faire.

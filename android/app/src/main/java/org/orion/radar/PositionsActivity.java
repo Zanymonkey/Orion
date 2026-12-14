@@ -29,6 +29,15 @@ public final class PositionsActivity extends Activity {
     private PositionBook.Asset importedAsset;
     private PositionBook.Quote importedQuote;
 
+    static Intent forTwse(Context context, TwseDailyQuote quote, String hash) {
+        if (!quote.canAssociate(LocalDate.now(java.time.ZoneId.of("Asia/Taipei"))) || !hash.matches("[0-9a-f]{64}"))
+            throw new IllegalArgumentException("Clôture TWSE non récente ou provenance invalide.");
+        return new Intent(context, PositionsActivity.class).putExtra("symbol", "XTAI:" + quote.code())
+                .putExtra("currency", "TWD").putExtra("twseClose", quote.close().toPlainString())
+                .putExtra("date", quote.session().toString()).putExtra("source", TwseDailyQuote.POSITION_SOURCE)
+                .putExtra("sha256", hash);
+    }
+
     static Intent forHistory(Context context, PriceHistory history) {
         PriceResearch.Bar last = history.bars().get(history.bars().size() - 1);
         return new Intent(context, PositionsActivity.class).putExtra("symbol", history.symbol())
@@ -50,7 +59,7 @@ public final class PositionsActivity extends Activity {
         heading.setTextSize(24);
         content.addView(heading);
         TextView details = new TextView(this);
-        details.setText("Une position agrégée par titre et devise. Après un import OHLC, associez sa dernière clôture "
+        details.setText("Une position agrégée par titre et devise. Après un import OHLC ou une lecture TWSE, associez la clôture "
                 + "si le titre, la devise et la base de prix correspondent. Calcul hors frais et fiscalité.");
         content.addView(details);
         symbol = field(content, "Place et symbole, ex. XPAR:AI", false, 49);
@@ -98,9 +107,17 @@ public final class PositionsActivity extends Activity {
         try {
             PositionBook.Asset candidate = new PositionBook.Asset(
                     intent.getStringExtra("symbol").trim().toUpperCase(Locale.ROOT), intent.getStringExtra("currency"));
-            PositionBook.Quote quote = new PositionBook.Quote(BigDecimal.valueOf(intent.getDoubleExtra("close", 0)),
+            boolean twse = intent.hasExtra("twseClose");
+            BigDecimal close = twse ? PositionBook.decimal(intent.getStringExtra("twseClose"))
+                    : BigDecimal.valueOf(intent.getDoubleExtra("close", 0));
+            PositionBook.Quote quote = new PositionBook.Quote(close,
                     LocalDate.parse(intent.getStringExtra("date")), intent.getStringExtra("source"),
                     intent.getStringExtra("sha256"));
+            if (twse && (!candidate.equals(new PositionBook.Asset("XTAI:2330", "TWD"))
+                    || !quote.isTwse() || !TwseDailyQuote.recent(quote.date(), LocalDate.now(java.time.ZoneId.of("Asia/Taipei"))))) {
+                status.setText("Clôture TWSE non récente ou identité incompatible.");
+                return;
+            }
             if (quote.date().isAfter(today())) {
                 status.setText("Clôture future. Association refusée.");
                 return;
@@ -128,6 +145,10 @@ public final class PositionsActivity extends Activity {
             PositionBook.Position old = book.get(asset.key());
             PositionBook.Quote mark = old == null ? null : old.quote();
             if (asset.equals(importedAsset)) {
+                if (importedQuote.isTwse() && !TwseDailyQuote.recent(importedQuote.date(), LocalDate.now(java.time.ZoneId.of("Asia/Taipei")))) {
+                    status.setText("Clôture TWSE devenue ancienne. Relire la séance.");
+                    return;
+                }
                 if (mark != null && importedQuote.date().isBefore(mark.date())) {
                     status.setText("Une clôture plus récente est déjà associée à ce titre.");
                     return;

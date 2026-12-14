@@ -24,6 +24,6 @@ final class PortfolioSummary {
         if (total == 0) return "Aucune position locale.";
         return total + " positions locales · clôtures importées\n"
                 + stops + " stop / " + targets + " objectif / " + between + " entre seuils\n"
-                + unavailable + " sans clôture récente ou illisible (7 j)";
+                + unavailable + " sans clôture récente ou illisible (4 j TWSE, 7 j autres)";
     }
 }
