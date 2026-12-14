@@ -44,6 +44,15 @@ def fetch():
         return result.read(MAX_BYTES + 1)
 
 
+def comparison_hint(value):
+    cell = value.strip()
+    if re.fullmatch(r"X(?:0(?:\.0{1,6})?)?", cell):
+        return "not_compared"
+    if re.fullmatch(r"[+-]?[0-9]{1,10}(?:\.[0-9]{1,6})?", cell):
+        return "unflagged_numeric"
+    return "unknown"
+
+
 def parse(raw, today):
     if len(raw) > MAX_BYTES:
         raise ValueError("CSV TWSE supérieur à 2 Mo.")
@@ -78,14 +87,15 @@ def parse(raw, today):
             0 < low <= min(opening, close) <= max(opening, close) <= high
         ):
             raise ValueError(f"OHLC incohérent à la ligne {reader.line_num}.")
-        bars.append(dict(symbol=f"XTAI:{code}", open=opening, high=high, low=low, close=close))
+        bars.append(dict(symbol=f"XTAI:{code}", open=opening, high=high, low=low, close=close,
+                         comparison_hint=comparison_hint(row[9])))
     if day is None or not bars:
         raise ValueError("CSV TWSE sans cotation exploitable dans le pilote TWD.")
-    return dict(schema="orion.twse.session.v2", date=day.isoformat(), currency="TWD", adjusted=False,
+    return dict(schema="orion.twse.session.v3", date=day.isoformat(), currency="TWD", adjusted=False,
                 source=dict(name=PROVIDER, dataset=DATASET, csv=CSV_URL,
                             license="Open Government Data License, version 1.0", license_url=LICENSE,
                             csv_sha256=sha256(raw).hexdigest(),
-                            transformation="Date ROC → ISO; OHLC non ajustés; seuls les codes vérifiés en TWD sont conservés."),
+                            transformation="Date ROC → ISO; OHLC non ajustés; codes vérifiés en TWD; indice de comparaison typé."),
                 missing_ohlc=missing, unverified_currency=unverified, rows=sorted(bars, key=lambda row: row["symbol"]))
 
 
@@ -95,7 +105,7 @@ def archive(snapshot, directory):
     if any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers):
         raise ValueError("Choisir un dossier d’archives en dehors de tout dépôt Git.")
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    path = directory / f"twse-v2-{snapshot['date']}.json"
+    path = directory / f"twse-v3-{snapshot['date']}.json"
     payload = (json.dumps(snapshot, ensure_ascii=False, allow_nan=False, sort_keys=True,
                           separators=(",", ":")) + "\n").encode()
     fd, temporary = tempfile.mkstemp(prefix=".twse-", dir=directory)

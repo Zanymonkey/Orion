@@ -259,7 +259,7 @@ public final class RuntimeSmoke extends Instrumentation {
         PositionBook.Position old = new PositionBook.Position(asset, BigDecimal.ONE, entry,
                 new BigDecimal("90"), new BigDecimal("120"), prior);
         TwseDailyQuote incoming = new TwseDailyQuote("2330", next, entry, entry,
-                new BigDecimal("80"), new BigDecimal("85"));
+                new BigDecimal("80"), new BigDecimal("85"), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
         var coverage = new TwseRefreshPolicy.VerifiedActions(ex, next, java.util.Collections.singletonList(ex));
         PositionBook book = new PositionBook(context);
         try {
@@ -273,9 +273,26 @@ public final class RuntimeSmoke extends Instrumentation {
                     == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN, "Unavailable actions feed blocks threshold");
             check(PositionBook.unattendedThresholdDecision(confirmed, incoming, true, atNoonUtc(next), coverage)
                     == TwseRefreshPolicy.ThresholdDecision.REVIEW_CORPORATE_ACTION, "Synthetic stop is withheld across ex-date");
+            TwseDailyQuote flagged = new TwseDailyQuote("2330", next, entry, entry,
+                    new BigDecimal("80"), new BigDecimal("85"), TwseDailyQuote.ComparisonHint.NOT_COMPARED);
+            check(PositionBook.unattendedThresholdDecision(confirmed, flagged, true, atNoonUtc(next), coverage)
+                    == TwseRefreshPolicy.ThresholdDecision.SESSION_NOT_COMPARED, "Exchange marker vetoes automatic comparisons");
+            TwseDailyQuote unknown = new TwseDailyQuote("2330", next, entry, entry,
+                    new BigDecimal("80"), new BigDecimal("85"));
+            check(PositionBook.unattendedThresholdDecision(confirmed, unknown, true, atNoonUtc(next), coverage)
+                    == TwseRefreshPolicy.ThresholdDecision.COMPARISON_UNKNOWN, "Unknown marker cannot authorize a threshold");
             check(book.get(asset.key()).equals(confirmed), "Threshold eligibility does not change the position");
-            check(book.refreshTwse(confirmed, incoming, hexFixture('b'), atNoonUtc(next)), "Manual refresh stays available");
-            check(book.get(asset.key()).twseBasisSession().equals(nine), "Manual refresh does not advance basis silently");
+            check(book.refreshTwse(confirmed, flagged, hexFixture('b'), atNoonUtc(next)), "Manual refresh stays available");
+            PositionBook.Position stored = book.get(asset.key());
+            check(stored.twseBasisSession().equals(nine), "Manual refresh does not advance basis silently");
+            check(stored.quote().comparison() == TwseDailyQuote.ComparisonHint.NOT_COMPARED
+                    && stored.quote().close().equals(flagged.close()) && stored.quote().sha256().equals(hexFixture('b')),
+                    "Raw close, marker and provenance survive storage");
+            check(stored.status(atNoonUtc(next)).contains("Aucun constat de seuil")
+                    && book.widgetSummary(atNoonUtc(next)).contains("1 sans clôture récente ou exploitable"),
+                    "No threshold for the flagged quote in the app or widget");
+            check(PositionBook.decodeBackup(book.exportPositions(), atNoonUtc(next))
+                    .equals(java.util.Collections.singletonList(stored)), "Backup retains marker");
         } finally { book.remove(asset.key()); }
     }
 
