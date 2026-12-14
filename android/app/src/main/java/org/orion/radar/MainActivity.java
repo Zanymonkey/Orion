@@ -1,11 +1,14 @@
 package org.orion.radar;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.content.pm.PackageManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
@@ -13,7 +16,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 public class MainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
+    private static final int REQUEST_NOTIFICATIONS = 51;
     private TextView radar, alerts, fx;
+    private CheckBox notifications;
     private SharedPreferences cache;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -33,6 +38,20 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         refresh.setText("Actualiser radar, alertes et devises");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
         root.addView(refresh);
+        notifications = new CheckBox(this);
+        notifications.setText(LocalAlertNotifications.LABEL);
+        notifications.setTextColor(Color.WHITE);
+        notifications.setChecked(LocalAlertNotifications.enabled(this));
+        notifications.setOnClickListener(v -> {
+            if (!notifications.isChecked()) LocalAlertNotifications.disable(this);
+            else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notifications.setChecked(false);
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
+            } else enableNotifications();
+        });
+        root.addView(notifications);
+        label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel.");
         Button web = new Button(this);
         web.setText("Ouvrir les détails dans ORION Web");
         web.setOnClickListener(v -> {
@@ -81,6 +100,23 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         setContentView(scroll);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
     }
+    private void enableNotifications() {
+        boolean enabled = LocalAlertNotifications.enable(this);
+        notifications.setChecked(enabled);
+        if (enabled) OrionWidget.requestRefresh(this);
+        else {
+            LocalAlertNotifications.disable(this);
+            android.widget.Toast.makeText(this, "Notifications indisponibles : vérifier les réglages Android",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code == REQUEST_NOTIFICATIONS && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED)
+            enableNotifications();
+    }
+
     private TextView label(LinearLayout root, String value) {
         TextView t = new TextView(this);
         t.setText(value);

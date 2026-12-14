@@ -33,9 +33,12 @@ public class OrionWidget extends AppWidgetProvider {
             case 2: return "Ouvrir l’analyse locale sur historique OHLC.";
             case 3:
                 if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
-                return p.getInt("alerts_count", 0) + " alertes dans le flux\n"
-                    + p.getString("alert_title", "") + "\n"
-                    + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48) + suffix;
+                String lastAlert = p.getString("alert_title", "");
+                String published = p.getString("alert_published", "");
+                return p.getInt("alerts_count", 0) + " alertes dans le flux"
+                    + (lastAlert.isEmpty() ? "" : "\n" + lastAlert)
+                    + (published.isEmpty() ? "" : "\nPublié : " + WidgetStatus.freshness(published, now, 48))
+                    + "\nFlux : " + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48) + suffix;
             case 5:
                 if (!p.contains("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
                 try {

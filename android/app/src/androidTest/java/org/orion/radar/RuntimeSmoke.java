@@ -2,6 +2,8 @@ package org.orion.radar;
 
 import android.app.Activity;
 import android.app.Instrumentation;
+import android.app.NotificationManager;
+import android.app.job.JobScheduler;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -17,6 +19,7 @@ import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -119,6 +122,41 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Delete local position");
         }
     }
+    private void checkPublicNotifications(Context context) {
+        NotificationManager notifications = context.getSystemService(NotificationManager.class);
+        JobScheduler scheduler = context.getSystemService(JobScheduler.class);
+        check(!LocalAlertNotifications.enabled(context), "Notifications opt-in defaults off");
+        Instant now = Instant.now();
+        LocalAlertNotifications.afterFeed(context, now, now, "Disabled fixture");
+        check(notifications.getActiveNotifications().length == 0, "Disabled means no notification");
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getUiAutomation().grantRuntimePermission(context.getPackageName(), android.Manifest.permission.POST_NOTIFICATIONS);
+        }
+        try {
+            check(LocalAlertNotifications.enable(context), "Enable public notifications");
+            check(scheduler.getAllPendingJobs().stream()
+                    .anyMatch(job -> job.isPeriodic() && job.isPersisted()
+                            && job.getService().getClassName().equals(PublicAlertRefresh.class.getName())),
+                    "Periodic refresh persists independently of a widget");
+            SystemClock.sleep(250);
+            Instant published = Instant.now();
+            LocalAlertNotifications.afterFeed(context, published, published, "New priority fixture");
+            long deadline = SystemClock.elapsedRealtime() + 3000;
+            while (notifications.getActiveNotifications().length == 0 && SystemClock.elapsedRealtime() < deadline)
+                SystemClock.sleep(50);
+            check(notifications.getActiveNotifications().length == 1, "Priority notification delivered by Android");
+            notifications.cancelAll();
+            LocalAlertNotifications.afterFeed(context, published, published, "Duplicate fixture");
+            SystemClock.sleep(250);
+            check(notifications.getActiveNotifications().length == 0, "No repeat Android notification");
+        } finally {
+            LocalAlertNotifications.disable(context);
+        }
+        check(scheduler.getAllPendingJobs().stream()
+                .noneMatch(job -> job.getService().getClassName().equals(PublicAlertRefresh.class.getName())),
+                "Opt-out cancels the periodic refresh");
+    }
+
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -133,6 +171,8 @@ public final class RuntimeSmoke extends Instrumentation {
                     View content = a.getWindow().getDecorView();
                     check(containsText(content, "ORION"), "Activity title");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
+                    CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
+                    check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
                     for (int page = 0; page < WidgetStatus.PAGE_COUNT; page++) {
@@ -156,6 +196,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkHistoryImport();
             checkAssetSearch();
             checkPositions(getTargetContext());
+            checkPublicNotifications(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
