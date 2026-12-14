@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:58:51Z",
+  "updated_at": "2026-12-14T16:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-14-vreo-planet13-closing",
+      "published_at": "2026-12-14T16:38:00Z",
+      "title": "Vireo Growth : acquisition de Planet 13 finalisée",
+      "summary": "Vireo confirme la clôture de la fusion annoncée en juillet et amendée en novembre. L’opération ajoute 37 points de vente et trois installations actives de culture et de production, portant le réseau de Floride à environ 108 points de vente et étendant sa présence à l’Illinois. Conversion des actions Planet 13 en actions Vireo selon le ratio de 0,015383618 pour une; radiation de Planet 13 attendue. La consolidation peut accroître les économies d’échelle et la pression concurrentielle régionale, sans garantie de rentabilité.",
+      "priority": "medium",
+      "ticker": "VREO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421032/0/en/vireo-growth-inc-completes-acquisition-of-planet-13-holdings-inc.html",
+        "https://www.stocktitan.net/sec-filings/PLNH/8-k-planet-13-holdings-inc-reports-material-event-9f273fbc7501.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, intégration de plusieurs acquisitions, dette et liquidité, concurrence tarifaire, réglementation américaine et fiscalité. Vérifier les comptes consolidés, les marges, le flux de trésorerie et la radiation effective de PLTH/PLNH."
+    },
     {
       "id": "2026-12-14-qed-ocp-trial-delay",
       "published_at": "2026-12-14T15:35:00Z",
