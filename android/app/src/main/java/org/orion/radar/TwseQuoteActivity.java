@@ -20,7 +20,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.LocalDate;
-import java.time.ZoneId;
+import java.time.Instant;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -28,7 +28,6 @@ import javax.net.ssl.HttpsURLConnection;
 
 public final class TwseQuoteActivity extends Activity {
     static final String LABEL = "Consulter une clôture TWSE (Taïwan)";
-    private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
     private static final int MAX_BYTES = 1_000_000;
     private static final String ERROR = "Impossible de lire l’export officiel TWSE. Réessaie plus tard.";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -86,11 +85,11 @@ public final class TwseQuoteActivity extends Activity {
                     load.setEnabled(true);
                     code.setEnabled(true);
                     TwseDailyQuote q = value.quote();
-                    if (q == null || !q.canAssociate(LocalDate.now(TAIPEI))) return;
+                    if (q == null || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) return;
                     associate.setEnabled(true);
                     associate.setOnClickListener(button -> {
                         if (!symbol.equals(code.getText().toString().trim().toUpperCase(Locale.ROOT))
-                                || !q.canAssociate(LocalDate.now(TAIPEI))) {
+                                || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) {
                             associate.setEnabled(false);
                             result.setText("Relire la séance pour ce code avant association.");
                             return;
@@ -132,7 +131,7 @@ public final class TwseQuoteActivity extends Activity {
                 }
                 byte[] bytes = output.toByteArray();
                 String csv = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-                LocalDate now = LocalDate.now(TAIPEI);
+                LocalDate now = TwseDailyQuote.marketDate(Instant.now());
                 TwseDailyQuote quote = TwseDailyQuote.lookup(new StringReader(csv), symbol, now);
                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
                 StringBuilder hex = new StringBuilder(64);

@@ -33,7 +33,7 @@ public class OrionWidget extends AppWidgetProvider {
             case 1:
                 if (!c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getBoolean(PORTFOLIO_VISIBLE, false))
                     return "Ouvrir les positions locales dans ORION.";
-                return new PositionBook(c).widgetSummary(java.time.LocalDate.now(java.time.ZoneOffset.UTC));
+                return new PositionBook(c).widgetSummary(now);
             case 2: return "Ouvrir l’analyse locale sur historique OHLC.";
             case 3:
                 if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;

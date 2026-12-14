@@ -17,8 +17,7 @@ import android.widget.TextView;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -197,7 +196,7 @@ public final class PositionsBackupActivity extends Activity {
             try (InputStream input = getContentResolver().openInputStream(uri)) {
                 plain = PositionBackupCrypto.decrypt(PositionBackupCrypto.read(input), password);
                 decoded = PositionBook.decodeBackup(new JSONObject(new String(plain, StandardCharsets.UTF_8)),
-                        LocalDate.now(ZoneOffset.UTC));
+                        Instant.now());
             } catch (Exception ignored) {
                 done("Sauvegarde illisible, altérée ou phrase secrète incorrecte. Aucune position modifiée.");
                 return;

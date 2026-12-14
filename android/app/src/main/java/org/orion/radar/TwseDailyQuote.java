@@ -4,7 +4,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +17,9 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     static final String LICENSE = "https://data.gov.tw/en/license";
     static final String POSITION_SOURCE = "TWSE/FSC · jeu 11549 · clôture non ajustée · " + DATASET;
     static final int MAX_AGE_DAYS = 4;
+    private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
+
+    static LocalDate marketDate(Instant instant) { return instant.atZone(TAIPEI).toLocalDate(); }
 
     static boolean recent(LocalDate session, LocalDate today) {
         return !session.isAfter(today) && !session.isBefore(today.minusDays(MAX_AGE_DAYS));
