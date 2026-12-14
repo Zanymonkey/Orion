@@ -97,6 +97,8 @@ public final class RuntimeSmoke extends Instrumentation {
         check(history.bars().size() == 62 && history.sha256().matches("[0-9a-f]{64}"), "OHLC import");
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
+        check(report.contains("Volatilité / risque baissier par séance")
+                && report.contains("Sharpe / Sortino par séance") && report.contains("Non annualisés"), "OHLC risk report");
         String future = ResearchActivity.summarize(history, start.plusDays(60));
         check(!future.contains("Backtest historique"), "Future prices excluded");
     }

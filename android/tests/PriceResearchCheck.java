@@ -27,6 +27,9 @@ public final class PriceResearchCheck {
             PriceResearch.Backtest test = PriceResearch.backtest(bars, 10_000, .01, fee);
             System.out.println(test.performance() + "," + test.benchmark() + "," + test.drawdown()
                     + "," + test.openPosition() + "," + test.observations());
+            BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
+            if (risk == null) throw new AssertionError("Missing risk metrics");
+            System.out.println(risk.volatility() + "," + risk.sharpe() + "," + risk.sortino());
             for (PriceResearch.Trade trade : test.trades()) {
                 System.out.println(trade.opened() + "," + trade.closed() + "," + trade.pnl());
             }

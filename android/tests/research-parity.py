@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from analytics import indicators
-from backtest import backtest
+from backtest import backtest, metrics
 from strategy import candidate
 import test_backtest
 
@@ -48,7 +48,14 @@ class ResearchParity(unittest.TestCase):
             self.assertEqual(lines, [])
             return
         expected = backtest(bars, fee=fee)
-        stats, *trades = lines
+        stats, risk, *trades = lines
+        reference_risk = metrics(expected["equity"], periods_per_year=1)
+        for actual, key in zip(risk.split(","), ("annualized_volatility", "sharpe", "sortino")):
+            reference_value = reference_risk[key]
+            if reference_value is None:
+                self.assertEqual(actual, "null")
+            else:
+                self.assert_numbers([actual], [reference_value])
         performance, benchmark, drawdown, open_position, observations = stats.split(",")
         self.assert_numbers([performance, benchmark, drawdown], [
             expected[k] for k in ("return_fraction", "benchmark_fraction", "max_drawdown")
