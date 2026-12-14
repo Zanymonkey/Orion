@@ -39,3 +39,62 @@ partie de cet export.
 
 [Documentation Android : apksigner](https://developer.android.com/tools/apksigner)
 et [signature d’applications](https://developer.android.com/studio/publish/app-signing).
+
+## Préparation de la version de distribution, sans clé sur GitHub
+
+Depuis un clone local de confiance, avec JDK 17, Gradle 8.9, Python 3.11+
+et SDK Android 35 / Build Tools 35.0.0, choisir un dossier privé hors de
+tout dépôt Git. Le code version doit augmenter par rapport au dernier APK
+de distribution réellement signé ; la valeur 3 ci-dessous est un exemple
+de premier candidat, pas une version publiée.
+
+```sh
+umask 077
+mkdir -p "$HOME/orion-release"
+python3 -B android/prepare-release.py \
+    --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
+    --version-code 3 --output "$HOME/orion-release/ORION-3-unsigned.apk"
+```
+
+Le script construit la variante release non-débogable, aligne le fichier,
+contrôle le paquet, le code version et l'API minimale puis imprime son
+SHA-256. Il ne signe rien, ne remplace aucun fichier existant et ne crée
+aucun APK installable. La CI Android existante exécute la même préparation
+avec une version de test ; le résultat non signé reste temporaire, sans
+nouvel artifact, horaire, permission ou runner payant. Le debug habituel
+et son test de mise à jour restent inchangés.
+
+Le mainteneur doit détenir une clé privée de distribution durable, avec
+sauvegarde indépendante et phrase secrète hors Git et hors CI. Ne pas
+générer une nouvelle clé si une clé de distribution existe déjà. Sur le
+poste privé uniquement, avec la clé légitime et un alias connu, signer
+l'APK aligné via les outils officiels :
+
+```sh
+"$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
+    --ks "$HOME/orion-private/orion-release.jks" --ks-key-alias orion \
+    --out "$HOME/orion-release/ORION-3.apk" \
+    "$HOME/orion-release/ORION-3-unsigned.apk"
+```
+
+Les mots de passe sont saisis à l'invite locale, jamais dans la commande,
+un fichier de configuration Git, un journal ou un service externe.
+Vérifier ensuite le candidat avec verify-apk-update.py et le certificat
+connu indépendamment ; fournir aussi le précédent APK de distribution
+lorsqu'il existe. Ne publier que le candidat signé et vérifié, jamais la
+clé, le fichier non signé ou une sauvegarde de positions. La mise à jour
+d'un debug de certificat différent reste impossible ; préserver et
+vérifier l'export chiffré avant toute migration, sans désinstaller sur
+simple échec de mise à jour.
+
+Sources : https://developer.android.com/build/building-cmdline ,
+https://developer.android.com/tools/apksigner et
+https://docs.github.com/en/actions/concepts/billing-and-usage (runners
+standard du dépôt public gratuits ; quotas de compte non accessibles).
+
+14 décembre : trois groupes de tests déterministes locaux (version,
+manifeste, destination) réussis. CI release réelle à vérifier avant
+intégration ; aucune clé créée, aucune signature durable, aucun essai
+physique. Prochaine étape : contrôler la CI de ce candidat, puis préparer
+la signature locale sous garde du mainteneur ; avancer sur les données et
+le widget indépendamment de cette garde.

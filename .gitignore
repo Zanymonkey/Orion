@@ -1,0 +1,12 @@
+# Local build products and signing material. Keep keys outside all checkouts.
+.gradle/
+android/app/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pk8
+*.orionb

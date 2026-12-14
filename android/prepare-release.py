@@ -1,0 +1,77 @@
+"""Build and check an unsigned ORION APK, locally; never sign or upload it."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def version_code(value):
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", value) or int(value) > 2100000000:
+        raise argparse.ArgumentTypeError("version code must be an integer from 1 to 2100000000")
+    return int(value)
+
+
+def output_path(value, root=ROOT):
+    path = Path(value).expanduser().resolve()
+    if path.is_relative_to(root.resolve()) or path.suffix != ".apk" or path.exists():
+        raise ValueError("choose a new .apk path outside the ORION checkout")
+    if not path.parent.is_dir():
+        raise ValueError("output directory must already exist")
+    return path
+
+
+def check_badging(badging, expected):
+    packages = [line for line in badging.splitlines() if line.startswith("package:")]
+    match = re.match(r"package: name='org\.orion\.radar' versionCode='([0-9]+)'(?: |$)",
+                     packages[0]) if len(packages) == 1 else None
+    if not match or int(match[1]) != expected:
+        raise ValueError("unexpected package or version code")
+    if re.findall(r"^sdkVersion:'([0-9]+)'$", badging, re.MULTILINE) != ["26"]:
+        raise ValueError("unexpected minimum SDK")
+    if "application-debuggable" in badging.splitlines():
+        raise ValueError("debuggable APK refused")
+
+
+def prepare(build_tools, version, output):
+    target = output_path(output)
+    gradle = shutil.which("gradle")
+    if not gradle:
+        raise ValueError("Gradle 8.9 is required")
+    # No signing configuration, credentials or passwords are passed to Gradle.
+    subprocess.run([gradle, "-p", str(ROOT / "android"), ":app:assembleRelease",
+                    f"-PorionReleaseVersionCode={version}"], check=True)
+    unsigned = ROOT / "android/app/build/outputs/apk/release/app-release-unsigned.apk"
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        aligned = Path(tmp) / "aligned.apk"
+        subprocess.run([str(build_tools / "zipalign"), "-P", "16", "4", str(unsigned), str(aligned)], check=True)
+        subprocess.run([str(build_tools / "zipalign"), "-c", "-P", "16", "4", str(aligned)], check=True)
+        badging = subprocess.check_output([str(build_tools / "aapt"), "dump", "badging", str(aligned)],
+                                          text=True, encoding="utf-8", timeout=60)
+        check_badging(badging, version)
+        with aligned.open("rb") as source, target.open("xb") as dest:
+            shutil.copyfileobj(source, dest)
+    with target.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    print(json.dumps({"status": "unsigned_not_installable", "version_code": version, "sha256": digest}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build-tools", type=Path, required=True)
+    parser.add_argument("--version-code", type=version_code, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        prepare(args.build_tools.resolve(strict=True), args.version_code, args.output)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        parser.exit(1, f"Unsigned build refused: {type(exc).__name__}\n")
+
+
+if __name__ == "__main__":
+    main()
