@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T20:58:51Z",
+  "updated_at": "2026-12-14T21:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-14-orcl-q2-fy27-ai-capex",
+      "published_at": "2026-12-14T21:05:00Z",
+      "title": "Oracle : accélération du cloud IA, mais flux de trésorerie disponible très négatif",
+      "summary": "T2 fiscal 2027 : chiffre d’affaires de 22,1 Md USD (+38 %), infrastructure cloud de 10 Md USD (+146 %), engagements de prestations restants de 638 Md USD et 42 Md USD de nouveaux contrats cloud durant le trimestre. Flux de trésorerie disponible de -24,4 Md USD. Investissements annuels prévus de 90–95 Md USD maintenus. La direction estime son cycle d’investissement jusqu’en 2030 financé hors refinancement de dette existante. Signal de demande pour semi-conducteurs, alimentation électrique, refroidissement et centres de données, contrebalancé par les besoins de financement.",
+      "priority": "high",
+      "ticker": "ORCL",
+      "sources": [
+        "https://finviz.com/news/433350/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion",
+        "https://www.investing.com/news/earnings/oracle-earnings-beat-by-015-revenue-topped-estimates-5085873"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Dette et refinancement, concentration des clients, exécution des projets, disponibilité électrique, dépendance aux prépaiements et financements fournisseurs. Vérifier conversion des engagements en revenus et retour à un flux de trésorerie positif ; objectifs prospectifs non garantis."
+    },
+    {
+      "id": "2026-12-14-slte-fulcrum-merger-closing",
+      "published_at": "2026-12-14T21:05:00Z",
+      "title": "Slate Medicines : fusion avec Fulcrum et placement de 245 M USD finalisés",
+      "summary": "Clôture confirmée de la fusion annoncée précédemment et du placement privé de 245 M USD. La société issue de l’opération prévoit de commencer à coter au Nasdaq sous SLTE le 15 décembre. La trésorerie combinée devrait financer les opérations jusque dans 2029 selon la direction. Développement de traitements expérimentaux de la migraine ciblant PACAP/VIP, avec premières données de phase 1 attendues mi-2027. Le nouvel élément est la réalisation effective du financement et de la fusion, non une nouvelle preuve d’efficacité.",
+      "priority": "medium",
+      "ticker": "SLTE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421183/0/en/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing.html"
+      ],
+      "horizon": "18–48 mois",
+      "risks": "Stade clinique précoce, dilution, consommation de trésorerie, concurrence et risque réglementaire. Vérifier début effectif de cotation, structure du capital, résultats de sécurité et pharmacocinétique, puis efficacité en phase 2."
+    },
+    {
+      "id": "2026-12-14-us-vietnam-trade-joint-statement",
+      "published_at": "2026-12-14T20:50:00Z",
+      "title": "États-Unis–Vietnam : déclaration commerciale signée au G20 et engagements industriels",
+      "summary": "Reuters annonce la signature à 15 h 50 EST, actualisation à 15 h 59 EST (21 h 59 en France, après la dernière vérification). La Maison-Blanche et le ministère vietnamien confirment une déclaration commune sur la conclusion substantielle des négociations, l’accord restant à finaliser. Suppression prévue de la plupart des droits vietnamiens sur les biens américains ; annonces industrielles civiles comprenant une vente Boeing allant jusqu’à 20 avions 777-9, évaluée à 13,2 Md USD par la Maison-Blanche, et des accords de motorisation et de location. Les annonces d’achats étaient déjà partiellement publiques ; la signature est le fait nouveau.",
+      "priority": "high",
+      "ticker": "BA",
+      "sources": [
+        "https://ca.marketscreener.com/news/trump-vietnamese-president-lam-sign-trade-agreement-ce7850dedd8bf420",
+        "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+        "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Texte définitif, entrée en vigueur, droits américains sur les importations vietnamiennes, règles d’origine, caractère ferme des commandes aéronautiques, calendrier des livraisons. Valeur annoncée distincte du revenu comptabilisé. Effets possibles sur les chaînes d’approvisionnement asiatiques et les exportateurs agricoles américains."
+    },
     {
       "id": "2026-12-14-kura-ziftomenib-ash",
       "published_at": "2026-12-14T20:45:00Z",
