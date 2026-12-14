@@ -1,0 +1,28 @@
+name: TWSE clôtures — collecte de contrôle
+on:
+  push:
+    paths:
+      - collect_twse.py
+      - test_collect_twse.py
+      - .github/workflows/twse-daily.yml
+  schedule:
+    - cron: '37 7 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orion-twse-daily-read-only
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'Zanymonkey/Orion'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test du parseur et de la provenance
+        run: python3 -B -m unittest -v test_collect_twse
+      - name: Vérifier une séance officielle, sans publier les prix
+        run: timeout 60s python3 -B collect_twse.py --archive-dir "$RUNNER_TEMP/orion-twse"
