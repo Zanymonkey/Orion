@@ -28,8 +28,12 @@ import org.json.JSONObject;
 
 /** No external test dependencies; only runs in the separate test APK. */
 public final class RuntimeSmoke extends Instrumentation {
+    private String upgradePhase;
+    private String expectedVersion;
     @Override public void onCreate(Bundle args) {
         super.onCreate(args);
+        upgradePhase = args == null ? null : args.getString("orionUpgrade");
+        expectedVersion = args == null ? null : args.getString("orionVersion");
         start();
     }
     private static void check(boolean ok, String message) {
@@ -184,10 +188,47 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Opt-out cancels the periodic refresh");
     }
 
+    private static void upgradeCheck(Context context, String phase, String expectedVersion) throws Exception {
+        int installedVersion = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        check(Integer.toString(installedVersion).equals(expectedVersion), "Installed version equals CI fixture");
+        PositionBook.Asset asset = new PositionBook.Asset("TEST:UPGRADE", "EUR");
+        PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("101.25"),
+                LocalDate.of(2026, 12, 14), "Synthetic upgrade fixture", "b".repeat(64));
+        PositionBook.Position value = new PositionBook.Position(asset, new BigDecimal("3"),
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
+        PositionBook book = new PositionBook(context);
+        android.content.SharedPreferences widget = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+        final int enabledPages = (1 << 1) | (1 << 3);
+        if ("seed".equals(phase)) {
+            check(book.get(asset.key()) == null, "Synthetic position initially absent");
+            check(book.save(value), "Save synthetic position before upgrade");
+            check(widget.edit().putInt(OrionWidget.PAGE_MASK, enabledPages)
+                    .putBoolean(OrionWidget.PORTFOLIO_VISIBLE, true).commit(), "Save widget settings before upgrade");
+        } else if ("verify".equals(phase)) {
+            try {
+                check(value.equals(book.get(asset.key())), "Position and original quote survive upgrade");
+                check(widget.getInt(OrionWidget.PAGE_MASK, 0) == enabledPages
+                        && widget.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false), "Widget preferences survive upgrade");
+                String summary = OrionWidget.body(context, 1);
+                check(summary.contains("1 positions locales") && !summary.contains("TEST:UPGRADE")
+                        && !summary.contains("101.25"), "Restored widget summary remains aggregate-only");
+            } finally {
+                book.remove(asset.key());
+                widget.edit().remove(OrionWidget.PAGE_MASK).remove(OrionWidget.PORTFOLIO_VISIBLE).commit();
+            }
+        } else throw new IllegalArgumentException("Invalid CI upgrade phase");
+    }
+
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
         try {
+            if (upgradePhase != null) {
+                upgradeCheck(getTargetContext(), upgradePhase, expectedVersion);
+                result.putString("ORION_UPGRADE_OK", upgradePhase);
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
