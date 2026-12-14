@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from analytics import indicators
-from backtest import backtest
+from backtest import backtest, metrics
 from strategy import candidate
 import test_backtest
 
@@ -34,9 +34,9 @@ class ResearchParity(unittest.TestCase):
                 )
 
     def compare(self, bars, fee=.001):
-        metrics, plan, *lines = android_results(bars, fee)
+        indicator_line, plan, *lines = android_results(bars, fee)
         reference = indicators(bars)
-        self.assert_numbers(metrics.split(","), [
+        self.assert_numbers(indicator_line.split(","), [
             reference[k] for k in ("atr", "rsi", "sma20", "sma50", "sma200")
         ])
         setup = candidate(bars, 10_000, .01)
@@ -48,7 +48,14 @@ class ResearchParity(unittest.TestCase):
             self.assertEqual(lines, [])
             return
         expected = backtest(bars, fee=fee)
-        stats, *trades = lines
+        stats, risk, *trades = lines
+        reference_risk = metrics(expected["equity"], periods_per_year=1)
+        for actual, key in zip(risk.split(","), ("annualized_volatility", "sharpe", "sortino")):
+            reference_value = reference_risk[key]
+            if reference_value is None:
+                self.assertEqual(actual, "null")
+            else:
+                self.assert_numbers([actual], [reference_value])
         performance, benchmark, drawdown, open_position, observations = stats.split(",")
         self.assert_numbers([performance, benchmark, drawdown], [
             expected[k] for k in ("return_fraction", "benchmark_fraction", "max_drawdown")
@@ -80,6 +87,14 @@ class ResearchParity(unittest.TestCase):
                     bar.update(zip(("open", "high", "low", "close"), values))
                 self.compare(bars)
                 self.compare(bars, fee=0)
+
+    def test_gross_risk_budget_before_fees(self):
+        bars = test_backtest.BacktestTests().gross_risk_fixture()
+        self.compare(bars, fee=0)
+        self.compare(bars)
+        for fee, expected in ((0, -100), (.001, -104.06)):
+            _, _, _, _, trade = android_results(bars, fee)
+            self.assert_numbers([trade.split(",")[2]], [expected])
 
     def test_invalid_calendar_and_ohlc(self):
         for invalid in ({"date": "2025-02-30"}, {"low": 1000}, {"date": "2025-01-01"}):

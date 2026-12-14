@@ -30,6 +30,19 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(len(r["trades"]),1)
         self.assertLess(r["trades"][0]["pnl"],0)
         self.assertGreater(r["max_drawdown"],0)
+    def gross_risk_fixture(self):
+        bars = self.scenario()
+        bars[60].update(open=104,high=105,low=98,close=100)
+        bars[61].update(open=200,high=201,low=199,close=200)
+        return bars
+
+    def test_gross_risk_budget_before_fees(self):
+        bars = self.gross_risk_fixture()
+        for fee, expected in ((0,-100),(.001,-104.06)):
+            trades = backtest(bars, fee=fee)["trades"]
+            self.assertEqual(len(trades),1)
+            self.assertAlmostEqual(trades[0]["pnl"],expected)
+
     def test_target_and_fees(self):
         b=self.scenario()
         b[60].update(open=105.9,high=125,low=105,close=120)

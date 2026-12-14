@@ -14,7 +14,7 @@ final class PriceResearch {
     record Plan(double entry, double stop, double target, double resistance) {}
     record Trade(LocalDate opened, LocalDate closed, double pnl) {}
     record Backtest(double performance, double benchmark, double drawdown, List<Trade> trades,
-                    boolean openPosition, int observations) {}
+                    boolean openPosition, int observations, List<Double> equityPath) {}
     private record Position(double units, double stop, double target, double cost, LocalDate opened) {}
 
     static void validate(List<Bar> bars) {
@@ -114,6 +114,8 @@ final class PriceResearch {
         double peak = capital;
         double drawdown = 0;
         List<Trade> trades = new ArrayList<>();
+        List<Double> equityPath = new ArrayList<>();
+        equityPath.add(capital);
         Position position = null;
         for (int i = 60; i < bars.size(); i++) {
             Bar bar = bars.get(i);
@@ -140,6 +142,7 @@ final class PriceResearch {
                 }
             }
             equity = cash + (position == null ? 0 : position.units() * bar.close() * (1 - fee));
+            equityPath.add(equity);
             peak = Math.max(peak, equity);
             drawdown = Math.max(drawdown, 1 - equity / peak);
             history.advance();
@@ -147,7 +150,7 @@ final class PriceResearch {
         double benchmark = bars.get(bars.size() - 1).close() / bars.get(60).open()
                 * (1 - fee) / (1 + fee) - 1;
         return new Backtest(equity / capital - 1, benchmark, drawdown, Collections.unmodifiableList(trades),
-                position != null, bars.size() - 60);
+                position != null, bars.size() - 60, Collections.unmodifiableList(equityPath));
     }
 
     private static double exitPrice(Position position, Bar bar) {

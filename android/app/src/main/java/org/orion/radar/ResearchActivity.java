@@ -230,8 +230,9 @@ public final class ResearchActivity extends Activity {
         }
         if (age >= 0 && data.adjusted() && bars.size() >= 62) {
             PriceResearch.Backtest test = PriceResearch.backtest(bars, 10_000, .01, .001);
+            BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
             report.append("\n\nBacktest historique · capital 10 000 ").append(data.currency())
-                    .append("\nRisque 1 % par position · frais 0,1 % par côté")
+                    .append("\nDimensionnement : 1 % de risque brut, hors frais et écarts de cours · frais 0,1 % par côté")
                     .append("\nRendement : ").append(percent(test.performance()))
                     .append(" · Achat-conservation : ").append(percent(test.benchmark()))
                     .append("\nBaisse maximale : ").append(percent(test.drawdown()))
@@ -240,8 +241,17 @@ public final class ResearchActivity extends Activity {
                     .append(" · Position finale : ").append(test.openPosition() ? "ouverte" : "aucune")
                     .append("\nEntrée à l’ouverture suivante. Stop prioritaire si les deux seuils sont touchés dans la séance. "
                             + "Aucun modèle de spread ni de liquidité.");
+            if (risk != null) {
+                report.append("\nVolatilité / risque baissier par observation importée : ")
+                        .append(percent(risk.volatility())).append(" / ").append(percent(risk.downside()))
+                        .append("\nSharpe / Sortino par observation importée (taux sans risque 0) : ")
+                        .append(risk.sharpe() == null ? "—" : price(risk.sharpe()))
+                        .append(" / ").append(risk.sortino() == null ? "—" : price(risk.sortino()))
+                        .append("\nNon annualisés ; n = ").append(test.observations())
+                        .append(" rendements mesurés après amorçage. Le calendrier du marché n’est pas vérifié ; aucune prévision de rendement.");
+            } else report.append("\nMesures de risque indisponibles pour cette série.");
         } else {
-            report.append("\n\nLe backtest requiert 62 séances ajustées déclarées et aucune date future.");
+            report.append("\n\nLe backtest requiert 62 observations ajustées déclarées et aucune date future.");
         }
         return report.append("\n\nSource et ajustement déclarés par l’utilisateur. Aucun ordre transmis. "
                 + "Un stop ne garantit pas le prix d’exécution.").toString();
