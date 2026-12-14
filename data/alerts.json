@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T16:58:50Z",
+  "updated_at": "2026-12-14T17:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-nxi-restructuring-housing",
+      "published_at": "2026-12-14T17:00:00Z",
+      "title": "Nexity : nouveau plan de restructuration face à la crise du logement neuf",
+      "summary": "Projet de suppression de 475 postes, économies annuelles de coûts fixes pouvant atteindre 60 M EUR à partir de 2028. Nexity cite environ 15 100 réservations de logements neufs au T3 2026 en France, en recul de 24 % sur un an (FPI). Recentrage sur les projets commercialement sécurisés et peu consommateurs de capitaux. Risque de volumes durablement faibles pour les promoteurs et sous-traitants, économies potentielles pour Nexity.",
+      "priority": "high",
+      "ticker": "NXI",
+      "sources": [
+        "https://www.globenewswire.com/fr/news-release/2026/12/14/3421057/0/fr/nexity-engage-un-nouveau-plan-d-adaptation-%C3%A0-un-march%C3%A9-descendu-%C3%A0-son-plus-bas-historique.html",
+        "https://www.boursedirect.fr/fr/actualites/categorie/actualites-financieres/nexity-face-a-la-crise-du-logement-neuf-475-postes-sur-la-sellette-zone-bourse-efd4b321d02d64121179ed1812aca6cfa641f69b"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Projet soumis à consultation sociale à compter du 5 janvier 2027 et validation administrative; coûts de restructuration, taux de crédit, demande, dette et trésorerie. Vérifier calendrier, économies effectivement réalisées, réservations et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-14-sus-impairment-buyback",
+      "published_at": "2026-12-14T17:00:00Z",
+      "title": "Surgical Science : dépréciation de 2 Md SEK et nouveau programme de rachats",
+      "summary": "Dépréciation non décaissée d’environ 2 Md SEK au T4, surtout goodwill des acquisitions antérieures, entraînant un résultat net annuel négatif. À 18h05 CET, annonce d’un programme de rachats plafonné à 350 M SEK et d’une nouvelle politique de dividendes. Au 30 septembre : 675 M SEK de liquidités, absence de dette financière selon la société. Objectifs opérationnels inchangés. Signal mixte sur la qualité des acquisitions et l’allocation future du capital.",
+      "priority": "high",
+      "ticker": "SUS",
+      "sources": [
+        "https://mfn.se/a/surgical-science-sweden/surgical-science-announces-impairment-of-approximately-sek-2-billion-in-the-fourth-quarter",
+        "https://mfn.se/a/surgical-science-sweden/surgical-sciences-board-of-directors-resolves-to-start-a-share-buyback-program-and-adopts-a-new-dividend-policy.iframe"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Montant provisoire non audité et sensible au change USD/SEK; risque de surévaluation passée des acquisitions et réduction des liquidités si rachats exécutés. Vérifier résultats du 23 février 2027, hypothèses de valorisation, flux opérationnels et rachats effectifs."
+    },
+    {
+      "id": "2026-12-14-vct-schuldschein-placement",
+      "published_at": "2026-12-14T17:00:00Z",
+      "title": "Vicat : placement privé Schuldschein de 350 M EUR",
+      "summary": "Placement annoncé à 350 M EUR contre 100 M EUR indicatifs au lancement du 3 novembre; demande supérieure à quatre fois l’offre selon le groupe. Deux tranches de 285 M EUR et 60 M CHF, taux variables indexés sur EURIBOR et SARON, échéances de 3 et 5 ans. Diversification des financements et flexibilité de liquidité, sans baisse de dette nette démontrée. Règlements prévus les 17 décembre 2026 et 8 janvier 2027.",
+      "priority": "medium",
+      "ticker": "VCT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421059/0/en/vicat-announces-the-success-of-its-schuldschein-private-placement-for-a-total-amount-of-350-million.html",
+        "https://mfn.se/one/a/vicat/vicat-annonce-le-succes-de-son-placement-prive-de-type-schuldschein-pour-un-montant-de-350-millions-deuros-f51a8c29"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Règlements à confirmer, taux variables et exposition au CHF, marges de crédit non précisées. Vérifier couverture de change et de taux, emploi des fonds, échéancier et dette nette."
+    },
     {
       "id": "2026-12-14-vreo-planet13-closing",
       "published_at": "2026-12-14T16:38:00Z",
