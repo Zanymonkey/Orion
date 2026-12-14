@@ -83,6 +83,26 @@ public final class RuntimeSmoke extends Instrumentation {
         return false;
     }
 
+    private static void checkRadarSourceHealth() throws Exception {
+        Instant now = Instant.parse("2026-12-14T20:00:00Z");
+        JSONObject data = new JSONObject("""
+                {"B":{"ok":true,"title":"Do not copy this article"},
+                 "A":{"ok":false,"last_ok_at":"2026-12-14T16:00:00Z"},
+                 "C":{"ok":false,"last_ok_at":"2026-12-15T00:00:00Z"}}
+                """);
+        String snapshot = RadarHealth.snapshot(data, now);
+        String details = RadarHealth.details(snapshot, now.toString(), now);
+        check(!snapshot.contains("article"), "Only source metadata cached");
+        check(details.contains("A — en échec") && details.contains("périmée")
+                && details.contains("B — accessible") && details.contains("dernière réussite inconnue"),
+                "Partial outage and invalid date shown separately");
+        check(details.indexOf("A —") < details.indexOf("B —"), "Stable source order");
+        check(RadarHealth.details("", "", now).contains("indisponible"), "Legacy cache");
+        check(RadarHealth.details("invalid", now.toString(), now).contains("illisible"), "Invalid cache");
+        check(RadarHealth.details(snapshot, now.plusSeconds(301).toString(), now).contains("illisible"),
+                "Future check not trusted");
+    }
+
     private static void checkHistoryImport() throws Exception {
         LocalDate start = LocalDate.of(2026, 1, 1);
         StringBuilder json = new StringBuilder("{\"symbol\":\"TEST\",\"currency\":\"EUR\","
@@ -580,6 +600,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     View content = a.getWindow().getDecorView();
                     check(containsText(content, "ORION"), "Activity title");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
+                    check(containsText(content, "État détaillé des sources du radar"), "Source health visible");
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
@@ -604,6 +625,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);
+            checkRadarSourceHealth();
             checkHistoryImport();
             checkCsvHistoryImport();
             checkAssetSearch();

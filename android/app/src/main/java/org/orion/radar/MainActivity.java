@@ -17,7 +17,7 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
     private static final int REQUEST_NOTIFICATIONS = 51;
-    private TextView radar, alerts, fx;
+    private TextView radar, radarDetails, alerts, fx;
     private CheckBox notifications;
     private TextView notificationState;
     private SharedPreferences cache;
@@ -33,6 +33,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         TextView title = label(root, "ORION — Prototype Android");
         title.setTextSize(24);
         radar = label(root, "");
+        radarDetails = label(root, "");
         alerts = label(root, "");
         fx = label(root, "");
         Button refresh = new Button(this);
@@ -162,6 +163,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     }
     private void render() {
         radar.setText("Radar public\n" + OrionWidget.body(this, 0));
+        radarDetails.setText(RadarHealth.details(cache.getString("radar_sources", ""),
+                cache.getString("radar_date", ""), java.time.Instant.now()));
         alerts.setText("Alertes publiques\n" + OrionWidget.body(this, 3));
         fx.setText("Devises\n" + OrionWidget.body(this, 5));
     }

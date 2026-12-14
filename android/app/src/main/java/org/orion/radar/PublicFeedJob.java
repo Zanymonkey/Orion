@@ -125,6 +125,7 @@ public class PublicFeedJob extends JobService {
             int total = sources.length(), ok = 0;
             if (total == 0 || total > 100) throw new IllegalArgumentException("Sources");
             Instant checkedAt = Instant.parse(date);
+            String sourceSnapshot = RadarHealth.snapshot(sources, checkedAt);
             String latestSuccess = "";
             for (Iterator<String> it = sources.keys(); it.hasNext();) {
                 JSONObject source = sources.getJSONObject(it.next());
@@ -134,7 +135,7 @@ public class PublicFeedJob extends JobService {
                         source.optString("last_ok_at", ""), success, checkedAt);
             }
             if (generation == run) prefs().edit().putString("radar_date", date)
-                .putString("radar_success", latestSuccess)
+                .putString("radar_success", latestSuccess).putString("radar_sources", sourceSnapshot)
                 .putInt("radar_ok", ok).putInt("radar_total", total).remove("radar_error").apply();
         } catch (Exception e) {
             if (generation == run) prefs().edit().putString("radar_error", "fetch").apply();
