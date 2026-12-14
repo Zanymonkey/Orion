@@ -5,7 +5,7 @@ umask 077
 sdk="$1"
 unsigned="$2"
 work="$(mktemp -d "${RUNNER_TEMP:?Use an isolated CI runner}/orion-signing.XXXXXXXX")"
-trap 'rm -f -- "$work/fixture.p12" "$work/signed.apk"; rmdir -- "$work"' EXIT
+trap 'rm -f -- "$work/fixture.p12" "$work/signed.apk" "$work/signed.apk.idsig"; rmdir -- "$work"' EXIT
 ORION_FIXTURE_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
 export ORION_FIXTURE_PASSWORD
 keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$work/fixture.p12" \
