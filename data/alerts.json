@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T10:57:03Z",
+  "updated_at": "2026-12-14T09:00:21Z",
   "alerts": [
+    {
+      "id": "2026-12-14-ahts-november-utilisation",
+      "published_at": "2026-12-14T08:15:00Z",
+      "title": "AHTS Group : baisse des revenus et de l’utilisation de la flotte",
+      "summary": "Revenus préliminaires de novembre de 6,9 M USD contre 9,3 M USD en octobre, utilisation de 51 % contre 64 %, flotte de 14 navires contre 12. Risque de pression sur les marges et la trésorerie.",
+      "priority": "medium",
+      "ticker": "AHTS",
+      "sources": [
+        "https://www.mfn.se/a/2020-bulkers/ahts-group-ltd-ahts-commercial-update-for-november-2026.iframe",
+        "https://www.ahts-group.com/files/presentations/ahts--featured-presentation.pdf"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Données préliminaires non auditées, saisonnalité hivernale, mobilisation des nouveaux navires. Vérifier utilisation, tarifs journaliers, contrats, dette et trésorerie. Une tendance structurelle n’est pas démontrée."
+    },
     {
       "id": "2026-12-11-bmr-esi-expansion",
       "published_at": "2026-12-11T22:05:00Z",
