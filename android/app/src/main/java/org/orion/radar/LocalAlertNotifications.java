@@ -94,7 +94,7 @@ final class LocalAlertNotifications {
         NotificationManager m = c.getSystemService(NotificationManager.class);
         // Keep the existing no-replay policy if the system or channel blocks delivery.
         if (!channelAllowed(m)) return;
-        Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent open = new Intent(c, PublicAlertsActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, NOTICE_ID, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification notification = new Notification.Builder(c, CHANNEL)

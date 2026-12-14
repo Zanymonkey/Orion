@@ -289,6 +289,66 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Opt-out cancels the periodic refresh");
     }
 
+    private static JSONObject alertFixture(String id, Instant date, String title) throws Exception {
+        return new JSONObject().put("id", id).put("published_at", date.toString()).put("priority", "high")
+                .put("title", title).put("summary", "Synthèse de test.");
+    }
+
+    private void checkPublicAlertInbox(Context context) throws Exception {
+        android.content.SharedPreferences cache = PublicAlertInbox.prefs(context);
+        String[] keys = {PublicAlertInbox.KEY, PublicAlertInbox.ERROR, "alerts_date", "alerts_count",
+                "alert_title", "alert_published"};
+        android.content.SharedPreferences.Editor fresh = cache.edit();
+        for (String key : keys) fresh.remove(key);
+        fresh.commit();
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        try {
+            check(PublicAlertInbox.cached(context, Instant.now()) == null, "Blank inbox does not invent an alert");
+            check(LocalAlertNotifications.enable(context), "Enable notifications for inbox fixture");
+            SystemClock.sleep(250);
+            Instant now = Instant.now();
+            JSONObject old = alertFixture("fixture-a", now.minusMillis(100), "Première alerte fictive");
+            JSONObject latest = alertFixture("fixture-b", now, "Dernière alerte fictive");
+            JSONObject data = new JSONObject().put("schema_version", 1).put("updated_at", now.toString())
+                    .put("alerts", new org.json.JSONArray().put(old).put(latest).put(old));
+            PublicAlertInbox.accept(context, data, now);
+            check(awaitNotifications(manager, 1), "Two eligible alerts give one Android notification");
+            check("Dernière alerte fictive".contentEquals(manager.getActiveNotifications()[0]
+                    .getNotification().extras.getCharSequence(android.app.Notification.EXTRA_TEXT)),
+                    "Newest unseen high-priority alert wins");
+            manager.cancelAll();
+            check(awaitNotifications(manager, 0), "Clear displayed notification");
+
+            try {
+                PublicAlertInbox.accept(context, new JSONObject().put("schema_version", 99), now);
+                throw new AssertionError("Invalid bulletin accepted");
+            } catch (IllegalArgumentException expected) { PublicAlertInbox.refreshFailed(context); }
+            PublicAlertInbox.Bulletin saved = PublicAlertInbox.cached(context, now);
+            check(saved != null && saved.date().equals(now) && saved.entries().size() == 2,
+                    "Invalid fetch preserves last valid dated bulletin and deduplicated IDs");
+            check(WidgetStatus.freshness(saved.date().toString(), now.plusSeconds(49 * 3600), 48).startsWith("Périmé"),
+                    "Dated cache becomes stale");
+
+            Activity screen = startActivitySync(new Intent(context, PublicAlertsActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Première alerte fictive") && containsText(root, "Dernière alerte fictive"),
+                        "Both alerts are readable on reopening native screen without fetching");
+                check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
+                screen.finish();
+            });
+            PublicAlertInbox.accept(context, data, Instant.now());
+            SystemClock.sleep(250);
+            check(manager.getActiveNotifications().length == 0, "Opening cache and repeating same feed never notify");
+        } finally {
+            LocalAlertNotifications.disable(context);
+            android.content.SharedPreferences.Editor cleanup = cache.edit();
+            for (String key : keys) cleanup.remove(key);
+            cleanup.commit();
+        }
+    }
+
     private static void checkTaipeiMidnight(Context context) throws Exception {
         java.time.Instant before = java.time.Instant.parse("2026-12-28T15:59:59Z");
         java.time.Instant after = java.time.Instant.parse("2026-12-28T16:00:00Z");
@@ -445,6 +505,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTwsePositionAssociation(getTargetContext());
             checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
+            checkPublicAlertInbox(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {

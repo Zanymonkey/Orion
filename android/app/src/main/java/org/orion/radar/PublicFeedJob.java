@@ -14,7 +14,6 @@ import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class PublicFeedJob extends JobService {
@@ -146,40 +145,9 @@ public class PublicFeedJob extends JobService {
         if (generation != run) return;
         try {
             JSONObject data = read("alerts.json");
-            if (data.getInt("schema_version") != 1) throw new IllegalArgumentException("Schema");
-            String date = validDate(data.getString("updated_at"));
-            Instant feedDate = Instant.parse(date);
-            if (!AlertPolicy.notOlder(feedDate, prefs().getString("alerts_date", "")))
-                throw new IllegalArgumentException("Older alerts");
-            JSONArray alerts = data.getJSONArray("alerts");
-            if (alerts.length() > 50) throw new IllegalArgumentException("Count");
-            String title = "";
-            Instant newest = Instant.MIN;
-            Instant priorityDate = Instant.MIN;
-            String priorityTitle = "";
-            for (int i = 0; i < alerts.length(); i++) {
-                JSONObject a = alerts.getJSONObject(i);
-                Instant published = Instant.parse(validDate(a.getString("published_at")));
-                String cleaned = WidgetStatus.clean(a.getString("title"), 100);
-                if (published.isAfter(newest)) {
-                    newest = published;
-                    title = cleaned;
-                }
-                if (published.isAfter(priorityDate) && !published.isAfter(feedDate)
-                        && "high".equals(a.optString("priority")) && !cleaned.isEmpty()) {
-                    priorityDate = published;
-                    priorityTitle = cleaned;
-                }
-            }
-            if (generation == run) {
-                prefs().edit().putString("alerts_date", date)
-                    .putInt("alerts_count", alerts.length()).putString("alert_title", title)
-                    .putString("alert_published", newest.equals(Instant.MIN) ? "" : newest.toString())
-                    .remove("alerts_error").apply();
-                LocalAlertNotifications.afterFeed(this, feedDate, priorityDate, priorityTitle);
-            }
+            if (generation == run) PublicAlertInbox.accept(this, data, Instant.now());
         } catch (Exception e) {
-            if (generation == run) prefs().edit().putString("alerts_error", "fetch").apply();
+            if (generation == run) PublicAlertInbox.refreshFailed(this);
         }
     }
 }
