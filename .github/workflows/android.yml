@@ -41,6 +41,11 @@ jobs:
           java -cp /tmp/orion-widget-test org.orion.radar.EcbRatesCheck
           javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/AlertPolicy.java android/tests/AlertPolicyCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.AlertPolicyCheck
+      - name: Test individual radar source health
+        run: |
+          mkdir -p /tmp/orion-radar-health
+          javac -encoding UTF-8 -d /tmp/orion-radar-health android/app/src/main/java/org/orion/radar/RadarSourceStatus.java android/tests/RadarSourceStatusCheck.java
+          java -cp /tmp/orion-radar-health org.orion.radar.RadarSourceStatusCheck
       - name: Compare native analytics and backtest with Python
         run: |
           mkdir -p /tmp/orion-research-test

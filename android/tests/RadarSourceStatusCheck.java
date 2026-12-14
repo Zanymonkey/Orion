@@ -1,0 +1,27 @@
+package org.orion.radar;
+
+import java.time.Instant;
+
+final class RadarSourceStatusCheck {
+    private static void check(boolean ok) { if (!ok) throw new AssertionError(); }
+    public static void main(String[] args) {
+        Instant now = Instant.parse("2026-12-14T20:00:00Z");
+        Instant checked = now.minusSeconds(60);
+        String old = now.minusSeconds(10801).toString();
+        check(RadarSourceStatus.lastSuccess(true, old, checked).equals(checked.toString()));
+        check(RadarSourceStatus.lastSuccess(false, old, checked).equals(old));
+        check(RadarSourceStatus.lastSuccess(false, now.toString(), checked).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, "invalid", checked).isEmpty());
+        check(RadarSourceStatus.line("A", false, old, checked, now).contains("en échec au contrôle"));
+        check(RadarSourceStatus.line("A", false, old, checked, now).contains("périmée"));
+        check(!RadarSourceStatus.line("B", true, old, checked, now).contains("périmée"));
+        check(RadarSourceStatus.line("C", true, "", now.minusSeconds(10800), now).endsWith("Z"));
+        check(RadarSourceStatus.line("C", true, "", now.minusSeconds(10801), now).contains("périmée"));
+        check(RadarSourceStatus.line("D", false, "", checked, now).contains("inconnue"));
+        check(RadarSourceStatus.line("D", true, "", now.plusSeconds(301), now).contains("invalide"));
+        check(RadarSourceStatus.line("A\nB", true, "", checked, now).startsWith("A B"));
+        check(RadarSourceStatus.line("\n", true, "", checked, now).startsWith("Source sans nom"));
+        check(RadarSourceStatus.line("a".repeat(119) + "😀b", true, "", checked, now).startsWith("a".repeat(119) + "…"));
+        System.out.println("Radar source health: 14 checks passed");
+    }
+}
