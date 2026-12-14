@@ -49,3 +49,10 @@ Les enregistrements se trouvent dans le stockage privé Android de l’applicati
 ## Reprise du développement
 
 Avant une publication, récupérer `origin/main` et la branche de travail. Comparer les têtes et intégrer les changements distants avant les tests et le push. Les commits et les exécutions Android Actions permettent de reprendre depuis une autre session. Continuer avec les sources OHLC dont l’accès et l’usage sont autorisés, puis tester le cache et les observations sur appareil physique. Le workflow Android utilise les runners Linux standard du dépôt public. L’APK de débogage est disponible depuis l’exécution qui l’a produit, pendant sept jours.
+
+## Notifications locales et fraîcheur du widget
+Dans l’application, activer **Notifications des alertes publiques prioritaires**, puis autoriser les notifications Android si demandé. Cette option est désactivée par défaut. Elle programme une vérification en arrière-plan environ toutes les heures, même sans widget installé. Android peut la différer et l’accès réseau reste nécessaire. Pas de service de push, de compte ou de donnée de portefeuille.
+
+Le téléphone notifie la plus récente alerte publique `high` publiée après l’activation lors d’un rafraîchissement admissible. Les alertes déjà vues, trop anciennes, datées dans le futur ou issues d’un flux périmé ne sont pas notifiées. Ce n’est ni du temps réel ni une garantie de livraison de chaque alerte. Désactiver l’option annule la vérification périodique propre aux notifications. L’app et le widget continuent à actualiser leur vue normalement.
+
+Le volet Alertes distingue la date de publication de l’alerte et celle du flux. Si le réseau échoue ou renvoie un instantané plus ancien, les dernières données valides restent visibles avec leur ancienneté, sans prétendre à une actualisation réussie. Le flux ne contient ni cours en temps réel ni informations sur les positions privées.

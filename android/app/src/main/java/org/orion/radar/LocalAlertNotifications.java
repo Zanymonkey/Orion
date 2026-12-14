@@ -1,0 +1,95 @@
+package org.orion.radar;
+
+import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.time.Instant;
+
+final class LocalAlertNotifications {
+    static final String LABEL = "Notifications des alertes publiques prioritaires";
+    private static final String CHANNEL = "orion_public_alerts";
+    private static final String SETTINGS = "public_alert_notifications";
+    private static final String SINCE = "enabled_since";
+    private static final String SEEN = "seen_publication";
+    private static final int NOTICE_ID = 1043;
+    private static final int PERIODIC_JOB_ID = 1044;
+    private static final long HOUR = 60 * 60 * 1000L;
+    private LocalAlertNotifications() {}
+
+    private static SharedPreferences settings(Context c) {
+        return c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
+    }
+
+    static synchronized boolean enabled(Context c) { return settings(c).contains(SINCE); }
+
+    static boolean allowed(Context c) {
+        NotificationManager m = c.getSystemService(NotificationManager.class);
+        return m != null && m.areNotificationsEnabled()
+                && (Build.VERSION.SDK_INT < 33 || c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED);
+    }
+
+    static synchronized boolean enable(Context c) {
+        if (!allowed(c)) return false;
+        NotificationManager m = c.getSystemService(NotificationManager.class);
+        m.createNotificationChannel(new NotificationChannel(CHANNEL, LABEL, NotificationManager.IMPORTANCE_DEFAULT));
+        NotificationChannel channel = m.getNotificationChannel(CHANNEL);
+        if (channel == null || channel.getImportance() == NotificationManager.IMPORTANCE_NONE) return false;
+        if (!enabled(c)) {
+            String baseline = Instant.now().toString();
+            if (!settings(c).edit().putString(SINCE, baseline).putString(SEEN, baseline).commit()) return false;
+        }
+        try {
+            JobScheduler scheduler = c.getSystemService(JobScheduler.class);
+            if (scheduler != null && (scheduler.getPendingJob(PERIODIC_JOB_ID) != null
+                    || scheduler.schedule(new JobInfo.Builder(PERIODIC_JOB_ID, new ComponentName(c, PublicAlertRefresh.class))
+                        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                        .setPeriodic(HOUR).setPersisted(true).build()) == JobScheduler.RESULT_SUCCESS)) return true;
+        } catch (IllegalArgumentException | SecurityException ignored) { /* opt-in fails safely */ }
+        disable(c);
+        return false;
+    }
+
+    static synchronized void disable(Context c) {
+        settings(c).edit().remove(SINCE).remove(SEEN).apply();
+        JobScheduler scheduler = c.getSystemService(JobScheduler.class);
+        if (scheduler != null) scheduler.cancel(PERIODIC_JOB_ID);
+        NotificationManager m = c.getSystemService(NotificationManager.class);
+        if (m != null) m.cancel(NOTICE_ID);
+    }
+
+    static synchronized void afterFeed(Context c, Instant date, Instant published, String title) {
+        if (title.isEmpty() || !enabled(c)) return;
+        SharedPreferences p = settings(c);
+        Instant since = Instant.parse(p.getString(SINCE, Instant.MAX.toString()));
+        Instant seen = Instant.parse(p.getString(SEEN, Instant.MAX.toString()));
+        if (!AlertPolicy.shouldNotify(since, seen, date, published, Instant.now())) return;
+        // Persist before posting: restarting the process cannot resend the same dated alert.
+        if (!p.edit().putString(SEEN, published.toString()).commit() || !allowed(c)) return;
+        NotificationManager m = c.getSystemService(NotificationManager.class);
+        Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent tap = PendingIntent.getActivity(c, NOTICE_ID, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification notification = new Notification.Builder(c, CHANNEL)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("ORION · Alerte publique prioritaire")
+                .setContentText(title)
+                .setStyle(new Notification.BigTextStyle().bigText(title))
+                .setContentIntent(tap)
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .setAutoCancel(true)
+                .build();
+        try { m.notify(NOTICE_ID, notification); }
+        catch (SecurityException ignored) { /* permission may have changed during refresh */ }
+    }
+}

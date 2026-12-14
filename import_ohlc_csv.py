@@ -1,0 +1,85 @@
+"""Convert a locally authorized, single-instrument daily OHLC CSV to ORION JSON."""
+import argparse
+import csv
+from datetime import date
+import io
+import json
+import math
+import re
+import sys
+import unicodedata
+
+MAX_BYTES = 5_000_000
+MAX_BARS = 20_000
+FIELDS = ("date", "open", "high", "low", "close")
+
+
+def convert(raw, *, symbol, currency, source, adjusted=False, delimiter=",", today=None):
+    if len(raw) > MAX_BYTES:
+        raise ValueError("CSV supérieur à 5 Mo.")
+    for value, limit in ((symbol, 100), (source, 500)):
+        if not value.strip() or len(value.encode("utf-16-le")) // 2 > limit or any(
+            unicodedata.category(c) == "Cc" for c in value
+        ):
+            raise ValueError("Symbole ou provenance invalide.")
+    if not re.fullmatch(r"[A-Z]{3}", currency):
+        raise ValueError("Devise attendue : code à trois lettres majuscules.")
+    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""),
+                      delimiter=delimiter, strict=True)
+    header = tuple(cell.strip().lower() for cell in next(rows, ()))
+    if header != FIELDS:
+        raise ValueError("En-tête attendu : date,open,high,low,close (sans autres colonnes).")
+    bars = {}
+    today = today or date.today()
+    for row in rows:
+        if not row:
+            continue
+        if len(row) != 5:
+            raise ValueError(f"Ligne {rows.line_num} : cinq champs attendus.")
+        day = row[0].strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day, flags=re.ASCII):
+            raise ValueError(f"Ligne {rows.line_num} : date ISO attendue.")
+        try:
+            session = date.fromisoformat(day)
+        except ValueError as exc:
+            raise ValueError(f"Ligne {rows.line_num} : date invalide.") from exc
+        if session > today or day in bars:
+            raise ValueError(f"Ligne {rows.line_num} : date future ou en double.")
+        try:
+            opening, high, low, close = prices = [float(cell.strip()) for cell in row[1:]]
+        except ValueError as exc:
+            raise ValueError(f"Ligne {rows.line_num} : prix invalide.") from exc
+        if not all(math.isfinite(p) and p > 0 for p in prices) or not (
+            low <= min(opening, close) <= max(opening, close) <= high
+        ):
+            raise ValueError(f"Ligne {rows.line_num} : prix OHLC incohérents.")
+        bars[day] = dict(zip(FIELDS, (day, *prices)))
+        if len(bars) > MAX_BARS:
+            raise ValueError("Plus de 20 000 séances.")
+    if len(bars) < 15:
+        raise ValueError("Au moins 15 séances sont nécessaires pour l’import Android.")
+    return dict(symbol=symbol.strip(), currency=currency, source=source.strip(),
+                adjusted=adjusted, bars=[bars[key] for key in sorted(bars)])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--symbol", required=True, help="Identifiant vérifié, idéalement PLACE:TICKER")
+    parser.add_argument("--currency", required=True)
+    parser.add_argument("--source", required=True, help="Provenance du fichier ; aucun identifiant privé")
+    parser.add_argument("--adjusted", action="store_true",
+                        help="Uniquement si le fournisseur documente l’ajustement des quatre prix.")
+    parser.add_argument("--delimiter", choices=(",", ";"), default=",")
+    args = parser.parse_args()
+    try:
+        converted = convert(sys.stdin.buffer.read(MAX_BYTES + 1), **vars(args))
+        payload = json.dumps(converted, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        if len(payload.encode("utf-8")) + 1 > MAX_BYTES:
+            raise ValueError("JSON résultant supérieur à 5 Mo.")
+    except (ValueError, csv.Error, OSError) as exc:
+        parser.exit(2, f"Import refusé : {exc}\n")
+    sys.stdout.buffer.write(payload.encode("utf-8") + b"\n")
+
+
+if __name__ == "__main__":
+    main()
