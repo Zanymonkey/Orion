@@ -89,3 +89,19 @@ certificat de distribution ni procédure de récupération de données.
 ## 14 décembre — état effectif des notifications (candidat)
 
 Le contrôle local distingue l’opt-in ORION des réglages Android : permission globale, canal désactivé ou absent, et présence du job périodique existant. L’écran relit ces états au retour dans l’application. Une planification ne garantit pas la ponctualité des notifications. Si le job est absent, l’option indique comment le réactiver explicitement ; le statut ne crée aucun job. Les notifications bloquées par Android ne sont pas rejouées ensuite (politique existante de déduplication). Le canal est vérifié avant d’émettre. Aucune nouvelle permission, dépendance, requête ni horaire. Les tests déterministes couvrent les 16 combinaisons d’état et les 11 contrôles historiques ; le test instrumenté couvre notamment notification effective, date future, doublon, job absent, désactivation avec avis actif et annulation du job. Les 27 contrôles Java ont réussi localement ; le test instrumenté du candidat attend la CI. Pas de test physique ni modification des réglages Android réels de l’utilisateur.
+
+## Bulletin natif des alertes publiques hors connexion
+
+**Consulter les alertes publiques** ouvre sur Android jusqu’à 50 entrées du
+dernier bulletin valide, datées, triées et dédupliquées par identifiant.
+ORION conserve le bulletin sur l’appareil en cas de panne ou de flux invalide,
+indique son ancienneté et distingue cache absent, bulletin vide et échec
+d’actualisation. La liste est un instantané : une alerte retirée du flux n’est
+pas conservée lors d’une publication valide ultérieure.
+
+L’option de notification reste facultative et conserve une seule notification
+pour la plus récente alerte prioritaire admissible. Rouvrir le cache ou relire
+le même bulletin n’en déclenche aucune. La notification ouvre désormais le
+bulletin natif et ne requiert pas de navigateur. Aucun nouvel horaire,
+service, compte ou stockage distant. La liste concerne uniquement le flux
+public, pas les positions ni les seuils privés.

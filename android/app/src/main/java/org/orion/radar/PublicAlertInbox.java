@@ -1,0 +1,96 @@
+package org.orion.radar;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** One bounded, dated copy of the last valid public bulletin. Not an alert queue. */
+final class PublicAlertInbox {
+    static final String KEY = "alerts_inbox_v1";
+    static final String ERROR = "alerts_error";
+    private static final int LIMIT = 50;
+
+    record Entry(String id, Instant date, String priority, String title, String summary) {}
+    record Bulletin(Instant date, List<Entry> entries) {}
+    private PublicAlertInbox() {}
+
+    static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+    }
+
+    private static Bulletin parse(JSONObject data, Instant now) throws JSONException {
+        if (data.getInt("schema_version") != 1) throw new IllegalArgumentException("Schéma d’alertes inconnu.");
+        Instant date = Instant.parse(data.getString("updated_at"));
+        // Accept no future publications. A bad refresh cannot overwrite the last good bulletin.
+        if (date.isAfter(now)) throw new IllegalArgumentException("Date du flux future.");
+        JSONArray list = data.getJSONArray("alerts");
+        if (list.length() > LIMIT) throw new IllegalArgumentException("Trop d’alertes.");
+        List<Entry> ordered = new ArrayList<>();
+        for (int i = 0; i < list.length(); i++) {
+            JSONObject item = list.getJSONObject(i);
+            String id = item.getString("id");
+            String title = WidgetStatus.clean(item.getString("title"), 160);
+            Instant published = Instant.parse(item.getString("published_at"));
+            if (id.isEmpty() || id.length() > 160 || title.isEmpty() || published.isAfter(date))
+                throw new IllegalArgumentException("Alerte publique invalide.");
+            String priority = item.optString("priority", "");
+            if (!priority.equals("high") && !priority.equals("medium") && !priority.equals("low")) priority = "";
+            ordered.add(new Entry(id, published, priority, title, WidgetStatus.clean(item.optString("summary", ""), 600)));
+        }
+        ordered.sort(Comparator.comparing(Entry::date).reversed().thenComparing(Entry::id));
+        Set<String> seen = new HashSet<>();
+        List<Entry> unique = new ArrayList<>();
+        for (Entry entry : ordered) if (seen.add(entry.id())) unique.add(entry);
+        return new Bulletin(date, unique);
+    }
+
+    private static String encode(Bulletin bulletin) throws JSONException {
+        JSONArray alerts = new JSONArray();
+        for (Entry e : bulletin.entries()) alerts.put(new JSONObject().put("id", e.id())
+                .put("published_at", e.date().toString()).put("priority", e.priority())
+                .put("title", e.title()).put("summary", e.summary()));
+        return new JSONObject().put("schema_version", 1).put("updated_at", bulletin.date().toString())
+                .put("alerts", alerts).toString();
+    }
+
+    static Bulletin cached(Context context, Instant now) {
+        String stored = prefs(context).getString(KEY, "");
+        if (stored.isEmpty()) return null;
+        try { return parse(new JSONObject(stored), now); }
+        catch (JSONException | RuntimeException ignored) { return null; }
+    }
+
+    static synchronized void accept(Context context, JSONObject data, Instant now) throws JSONException {
+        SharedPreferences store = prefs(context);
+        Bulletin bulletin = parse(data, now);
+        if (!AlertPolicy.notOlder(bulletin.date(), store.getString("alerts_date", "")))
+            throw new IllegalArgumentException("Flux plus ancien que le cache.");
+        List<Entry> entries = bulletin.entries();
+        Entry latest = entries.isEmpty() ? null : entries.get(0);
+        if (!store.edit().putString(KEY, encode(bulletin)).putString("alerts_date", bulletin.date().toString())
+                .putInt("alerts_count", entries.size())
+                .putString("alert_title", latest == null ? "" : WidgetStatus.clean(latest.title(), 100))
+                .putString("alert_published", latest == null ? "" : latest.date().toString())
+                .remove(ERROR).commit())
+            throw new IllegalStateException("Cache des alertes non confirmé.");
+        // Only a new network bulletin reaches this code; opening the cache never notifies.
+        for (Entry entry : entries) if ("high".equals(entry.priority())) {
+            LocalAlertNotifications.afterFeed(context, bulletin.date(), entry.date(),
+                    WidgetStatus.clean(entry.title(), 100));
+            break;
+        }
+    }
+
+    static void refreshFailed(Context context) {
+        prefs(context).edit().putString(ERROR, "fetch").apply();
+    }
+}

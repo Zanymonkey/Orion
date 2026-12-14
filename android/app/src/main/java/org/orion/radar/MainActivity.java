@@ -55,6 +55,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         root.addView(notifications);
         notificationState = label(root, LocalAlertNotifications.status(this));
         label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel.");
+        Button inbox = new Button(this);
+        inbox.setText(PublicAlertsActivity.LABEL);
+        inbox.setOnClickListener(v -> startActivity(new Intent(this, PublicAlertsActivity.class)));
+        root.addView(inbox);
         Button web = new Button(this);
         web.setText("Ouvrir les détails dans ORION Web");
         web.setOnClickListener(v -> {
