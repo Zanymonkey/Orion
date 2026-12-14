@@ -66,22 +66,14 @@ if [[ $# == 1 ]]; then
     baseline=android/app/build/outputs/apk/debug/app-debug.apk
     update="$1"
     aapt="$ANDROID_HOME/build-tools/35.0.0/aapt"
-    apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-    cert() {
-        "$apksigner" verify --print-certs "$1" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p'
-    }
+    python3 -B android/tests/apk-update-check.py
+    python3 -B android/tests/verify-apk-update.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
+        --debug-fixture --previous "$baseline" "$update"
     version() {
         "$aapt" dump badging "$1" | sed -n "s/^package:.*versionCode='\([0-9][0-9]*\)'.*/\1/p"
     }
-    first_cert="$(cert "$baseline")"
-    second_cert="$(cert "$update")"
     first_version="$(version "$baseline")"
     second_version="$(version "$update")"
-    [[ "$first_cert" =~ ^[0-9a-f]{64}$ && "$first_cert" == "$second_cert" ]]
-    [[ "$first_version" =~ ^[0-9]+$ && "$second_version" =~ ^[0-9]+$ ]]
-    (( second_version > first_version ))
-    printf 'Test signing certificate SHA-256: %s\n' "$first_cert"
-    sha256sum "$baseline" "$update"
     upgrade_phase() {
         local phase="$1" code="$2" log="/tmp/orion-upgrade-$1.log"
         timeout 120 adb -s "$serial" shell am instrument -w -r -e orionUpgrade "$phase" -e orionVersion "$code" \
