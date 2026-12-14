@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T09:00:21Z",
+  "updated_at": "2026-12-14T11:00:04Z",
   "alerts": [
     {
       "id": "2026-12-14-ahts-november-utilisation",
@@ -15,6 +15,20 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Données préliminaires non auditées, saisonnalité hivernale, mobilisation des nouveaux navires. Vérifier utilisation, tarifs journaliers, contrats, dette et trésorerie. Une tendance structurelle n’est pas démontrée."
+    },
+    {
+      "id": "2026-12-14-apa-power-turbines-equity",
+      "published_at": "2026-12-13T23:37:00Z",
+      "title": "APA Group : financement de 1,2 Md AUD et commande de turbines",
+      "summary": "Rattrapage de l’alerte non enregistrée. Communiqué daté du 14 décembre en Australie : levée de fonds de 1,2 Md AUD, portefeuille de projets potentiels porté de 3,5 à 6 Md AUD environ, commande de 450 MW de turbines Omterra livrables en 2028–2029. Engagements supplémentaires de 684 M AUD. Placement institutionnel de 1,1 Md AUD garanti, volet particuliers de 100 M AUD non garanti. Horodatage du relais Capital Brief à 10 h 37 AEDT, heure initiale du communiqué non confirmée.",
+      "priority": "high",
+      "ticker": "APA",
+      "sources": [
+        "https://www.apa.com.au/news/asx-and-media-releases/apa-advances-contracted-power-generation-growth-strategy-procures-long-lead-turbines-and-launches-12-billion-equity-raise",
+        "https://www.capitalbrief.com/briefing/apa-launches-12b-equity-raise-for-gas-turbine-purchases-growth-pipeline-5353969b-e99e-41d7-b517-fc31c758aa5e/"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Dilution, coût du capital, absence de contrats d’achat fermes sur certains projets, autorisations, prix du gaz, délais et rentabilité. Vérifier clôture du placement, décisions finales d’investissement et contrats d’achat."
     },
     {
       "id": "2026-12-11-bmr-esi-expansion",
