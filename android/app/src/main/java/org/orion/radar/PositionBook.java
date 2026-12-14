@@ -3,6 +3,7 @@ package org.orion.radar;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -12,6 +13,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 final class PositionBook {
     record Asset(String symbol, String currency) {
@@ -91,19 +94,28 @@ final class PositionBook {
     Position get(String key) throws JSONException {
         String saved = preferences.getString(key, null);
         if (saved == null) return null;
-        JSONObject data = new JSONObject(saved);
+        return decode(new JSONObject(saved));
+    }
+
+    private static Position decode(JSONObject data) throws JSONException {
         Asset asset = new Asset(data.getString("symbol"), data.getString("currency"));
-        JSONObject mark = data.optJSONObject("quote");
-        Quote quote = mark == null ? null : new Quote(new BigDecimal(mark.getString("close")),
+        JSONObject mark = data.has("quote") ? data.getJSONObject("quote") : null;
+        Quote quote = mark == null ? null : new Quote(quotedPrice(mark.getString("close")),
                 LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"));
         return new Position(asset, decimal(data.getString("quantity")), decimal(data.getString("entry")),
                 decimal(data.getString("stop")), decimal(data.getString("target")), quote);
     }
 
-    boolean save(Position position) throws JSONException {
-        if (!preferences.contains(position.asset().key()) && preferences.getAll().size() >= 100) {
-            throw new IllegalArgumentException("La limite locale de 100 positions est atteinte.");
-        }
+    private static BigDecimal quotedPrice(String raw) {
+        if (raw.length() > 40 || !raw.matches("[0-9]+(\\.[0-9]+)?([Ee][+-]?[0-9]{1,3})?"))
+            throw new IllegalArgumentException("Clôture invalide.");
+        BigDecimal value = new BigDecimal(raw);
+        if (value.scale() < -400 || value.scale() > 400)
+            throw new IllegalArgumentException("Clôture invalide.");
+        return value;
+    }
+
+    private static JSONObject encode(Position position) throws JSONException {
         Quote quote = position.quote();
         JSONObject record = new JSONObject().put("symbol", position.asset().symbol())
                 .put("currency", position.asset().currency()).put("quantity", position.quantity().toPlainString())
@@ -111,7 +123,57 @@ final class PositionBook {
                 .put("target", position.target().toPlainString());
         if (quote != null) record.put("quote", new JSONObject().put("close", quote.close().toString())
                 .put("date", quote.date().toString()).put("source", quote.source()).put("sha256", quote.sha256()));
-        return preferences.edit().putString(position.asset().key(), record.toString()).commit();
+        return record;
+    }
+
+    boolean save(Position position) throws JSONException {
+        if (!preferences.contains(position.asset().key()) && preferences.getAll().size() >= 100) {
+            throw new IllegalArgumentException("La limite locale de 100 positions est atteinte.");
+        }
+        return preferences.edit().putString(position.asset().key(), encode(position).toString()).commit();
+    }
+
+    JSONObject exportPositions() throws JSONException {
+        JSONArray rows = new JSONArray();
+        for (String key : keys()) {
+            Position value = get(key);
+            if (value != null) rows.put(encode(value));
+        }
+        return new JSONObject().put("format", "orion.positions.v1").put("positions", rows);
+    }
+
+    static List<Position> decodeBackup(JSONObject backup, LocalDate today) throws JSONException {
+        if (!"orion.positions.v1".equals(backup.getString("format")))
+            throw new IllegalArgumentException("Format de sauvegarde inconnu.");
+        JSONArray rows = backup.getJSONArray("positions");
+        if (rows.length() > 100) throw new IllegalArgumentException("Trop de positions.");
+        Map<String, Position> unique = new LinkedHashMap<>();
+        for (int i = 0; i < rows.length(); i++) {
+            Position position = decode(rows.getJSONObject(i));
+            Quote quote = position.quote();
+            if (quote != null && (quote.date().isAfter(today)
+                    || quote.source().chars().anyMatch(Character::isISOControl)))
+                throw new IllegalArgumentException("Clôture invalide.");
+            if (unique.put(position.asset().key(), position) != null)
+                throw new IllegalArgumentException("Position en double.");
+        }
+        return Collections.unmodifiableList(new ArrayList<>(unique.values()));
+    }
+
+    int restoreMissing(List<Position> positions) throws JSONException {
+        Map<String, String> staged = new LinkedHashMap<>();
+        for (Position position : positions) {
+            String key = position.asset().key();
+            if (!preferences.contains(key)) staged.put(key, encode(position).toString());
+        }
+        if (preferences.getAll().size() + staged.size() > 100)
+            throw new IllegalArgumentException("La restauration dépasserait 100 positions.");
+        if (staged.isEmpty()) return 0;
+        SharedPreferences.Editor transaction = preferences.edit();
+        for (Map.Entry<String, String> entry : staged.entrySet())
+            transaction.putString(entry.getKey(), entry.getValue());
+        if (!transaction.commit()) throw new IllegalStateException("Restauration non confirmée sur le disque.");
+        return staged.size();
     }
 
     boolean remove(String key) {

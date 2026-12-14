@@ -51,6 +51,11 @@ jobs:
           mkdir -p /tmp/orion-csv-test
           javac -encoding UTF-8 -d /tmp/orion-csv-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/app/src/main/java/org/orion/radar/CsvPriceHistory.java android/tests/CsvPriceHistoryCheck.java
           java -cp /tmp/orion-csv-test org.orion.radar.CsvPriceHistoryCheck
+      - name: Verify portfolio backup encryption
+        run: |
+          mkdir -p /tmp/orion-backup-test
+          javac -encoding UTF-8 -d /tmp/orion-backup-test android/app/src/main/java/org/orion/radar/PositionBackupCrypto.java android/tests/PositionBackupCryptoCheck.java
+          java -cp /tmp/orion-backup-test org.orion.radar.PositionBackupCryptoCheck
       - name: Validate opt-in portfolio summary
         run: |
           mkdir -p /tmp/orion-portfolio-test
