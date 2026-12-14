@@ -1,0 +1,42 @@
+from datetime import date
+import unittest
+
+from import_ohlc_csv import convert
+
+
+class CsvImportTests(unittest.TestCase):
+    def setUp(self):
+        self.header = "date,open,high,low,close"
+        self.rows = [f"2026-01-{i:02},10,12,9,11" for i in range(1, 16)]
+
+    def convert(self, rows, header=None, **extra):
+        payload = "\n".join([header or self.header, *rows]).encode()
+        return convert(payload, symbol="XPAR:TEST", currency="EUR",
+                       source="Fixture synthétique", today=date(2026, 1, 31), **extra)
+
+    def test_reverse_order_and_default_adjusted_flag(self):
+        result = self.convert(reversed(self.rows))
+        self.assertFalse(result["adjusted"])
+        self.assertEqual(result["bars"][0],
+                         {"date": "2026-01-01", "open": 10, "high": 12, "low": 9, "close": 11})
+
+    def test_semicolon_bom_and_explicit_adjustment(self):
+        result = self.convert([row.replace(",", ";") for row in self.rows],
+                              header="\ufeffDATE;OPEN;HIGH;LOW;CLOSE",
+                              adjusted=True, delimiter=";")
+        self.assertTrue(result["adjusted"])
+
+    def test_malformed_headers(self):
+        for header in ("date,open,high,low,close,volume", "date,open,high,low,high"):
+            with self.subTest(header=header), self.assertRaises(ValueError):
+                self.convert(self.rows, header=header)
+
+    def test_invalid_rows(self):
+        for bad in (self.rows[0], "2026-02-01,10,12,9,11", "2026-01-00,10,12,9,11",
+                    "2026-01-16,15,12,9,11", "2026-01-16,10,nan,9,11", "2026-01-16,0,12,9,10"):
+            with self.subTest(row=bad), self.assertRaises(ValueError):
+                self.convert([*self.rows, bad])
+
+    def test_short_history(self):
+        with self.assertRaises(ValueError):
+            self.convert(self.rows[:14])

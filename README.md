@@ -18,3 +18,6 @@ Dépôt public. Ne jamais y déposer de portefeuille, identifiants, clés API ou
 - Tests automatisés, validation navigateur et appareils.
 ## Limites
 Pas de flux temps réel, de connexion bancaire, de LLM, de push, de widget natif, de transfert automatique des alertes ChatGPT ou de valorisation du portefeuille dans ce socle. Le parseur reconnaît un format limité et suppose la date du jour. Les stops ne garantissent pas la perte maximale. Aucun conseil financier professionnel. Aucun service payant obligatoire.
+
+## Cours quotidiens : import privé
+[Convertir un CSV OHLC autorisé](docs/market-data-import.md) en fichier lisible par l’analyse Android. Conversion hors ligne, sans compte ni source de cotations automatique.
