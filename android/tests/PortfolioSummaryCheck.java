@@ -16,7 +16,7 @@ final class PortfolioSummaryCheck {
         s.add(target, today.plusDays(1), stop, target, today);
         s.add(null, null, stop, target, today);
         s.unavailable();
-        String expected = "7 positions locales · clôtures importées\n1 stop / 1 objectif / 1 entre seuils\n4 sans clôture récente ou illisible (7 j)";
+        String expected = "7 positions locales · clôtures importées\n1 stop / 1 objectif / 1 entre seuils\n4 sans clôture récente ou illisible (4 j TWSE, 7 j autres)";
         if (!s.text().equals(expected)) throw new AssertionError(s.text());
         System.out.println("Portfolio summary: 8 checks passed (empty + 7 inputs)");
     }

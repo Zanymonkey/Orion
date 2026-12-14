@@ -59,6 +59,17 @@ public final class RuntimeSmoke extends Instrumentation {
         }
         return null;
     }
+    private static android.widget.Button findButton(View v, String label) {
+        if (v instanceof android.widget.Button && label.contentEquals(((android.widget.Button) v).getText()))
+            return (android.widget.Button) v;
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.Button button = findButton(group.getChildAt(i), label);
+                if (button != null) return button;
+            }
+        }
+        return null;
+    }
     private static boolean awaitWidgetProvider(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         ComponentName expected = new ComponentName(context, OrionWidget.class);
@@ -133,8 +144,8 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.save(position), "Save local position");
             PositionBook.Position stored = book.get(asset.key());
             check(stored.equals(position), "Position persists with provenance");
-            check(book.widgetSummary(date).contains("1 stop"), "Portfolio summary counts recent stop");
-            check(book.widgetSummary(date.plusDays(8)).contains("1 sans clôture récente"), "Portfolio summary excludes stale close");
+            check(book.widgetSummary(atNoonUtc(date)).contains("1 stop"), "Portfolio summary counts recent stop");
+            check(book.widgetSummary(atNoonUtc(date.plusDays(8))).contains("1 sans clôture récente"), "Portfolio summary excludes stale close");
             android.content.SharedPreferences settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
             check(!settings.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false), "Portfolio widget private by default");
             check(!OrionWidget.body(context, 1).contains("positions locales ·"), "No summary by default");
@@ -147,10 +158,45 @@ public final class RuntimeSmoke extends Instrumentation {
                 settings.edit().remove(OrionWidget.PORTFOLIO_VISIBLE).commit();
             }
             check(stored.unrealized().compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
-            check(stored.status(date).contains("sous le stop"), "Stop observation from recent close");
-            check(stored.status(date.plusDays(8)).contains("hors fenêtre"), "No current observation from stale close");
+            check(stored.status(atNoonUtc(date)).contains("sous le stop"), "Stop observation from recent close");
+            check(stored.status(atNoonUtc(date.plusDays(8))).contains("hors fenêtre"), "No current observation from stale close");
         } finally {
             check(book.remove(asset.key()), "Delete local position");
+        }
+    }
+    private void checkTwsePositionAssociation(Context context) throws Exception {
+        LocalDate day = TwseDailyQuote.marketDate(java.time.Instant.now());
+        PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
+        PositionBook book = new PositionBook(context);
+        String hash = "b".repeat(64);
+        BigDecimal close = new BigDecimal("9.512345");
+        TwseDailyQuote q = new TwseDailyQuote("2330", day, new BigDecimal("10"),
+                new BigDecimal("11"), new BigDecimal("9"), close);
+        PositionBook.Position old = new PositionBook.Position(asset, new BigDecimal("2"),
+                new BigDecimal("12"), new BigDecimal("10"), new BigDecimal("15"), null);
+        check(book.get(asset.key()) == null, "TWSE fixture requires empty test position");
+        Activity screen = null;
+        try {
+            check(book.save(old), "Seed TWSE fixture");
+            screen = startActivitySync(PositionsActivity.forTwse(context, q, hash).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            check(book.get(asset.key()).equals(old), "Opening quote does not persist automatically");
+            final Activity a = screen;
+            runOnMainSync(() -> {
+                View content = a.getWindow().getDecorView();
+                check(containsText(content, "clôture non ajustée"), "Unadjusted basis visible");
+                android.widget.Button save = findButton(content, "Enregistrer la position");
+                check(save != null && save.performClick(), "Explicit TWSE association save");
+            });
+            PositionBook.Position stored = book.get(asset.key());
+            check(stored.quote().close().equals(close) && stored.quote().sha256().equals(hash)
+                    && stored.quote().source().equals(TwseDailyQuote.POSITION_SOURCE), "Exact TWSE quote provenance stored");
+            check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
+            check(stored.status(atNoonUtc(day)).contains("sous le stop"), "Close observation uses the associated price");
+            check(stored.status(atNoonUtc(day.plusDays(5))).contains("hors fenêtre de 4 jours"), "TWSE freshness expires");
+            check(book.widgetSummary(atNoonUtc(day.plusDays(5))).contains("1 sans clôture récente"), "Widget suppresses stale TWSE observation");
+        } finally {
+            if (screen != null) { final Activity a = screen; runOnMainSync(a::finish); }
+            check(book.remove(asset.key()), "Remove synthetic TWSE fixture");
         }
     }
     private static void checkEncryptedBackup(Context context) throws Exception {
@@ -171,7 +217,7 @@ public final class RuntimeSmoke extends Instrumentation {
             byte[] clear = PositionBackupCrypto.decrypt(encrypted, password);
             List<PositionBook.Position> decoded;
             try {
-                decoded = PositionBook.decodeBackup(new JSONObject(new String(clear, StandardCharsets.UTF_8)), day);
+                decoded = PositionBook.decodeBackup(new JSONObject(new String(clear, StandardCharsets.UTF_8)), atNoonUtc(day));
             } finally { java.util.Arrays.fill(clear, (byte) 0); }
             check(book.restoreMissing(decoded) == 1 && original.equals(book.get(asset.key())),
                     "Encrypted backup restores quote, provenance and position");
@@ -217,6 +263,32 @@ public final class RuntimeSmoke extends Instrumentation {
         check(scheduler.getAllPendingJobs().stream()
                 .noneMatch(job -> job.getService().getClassName().equals(PublicAlertRefresh.class.getName())),
                 "Opt-out cancels the periodic refresh");
+    }
+
+    private static void checkTaipeiMidnight(Context context) throws Exception {
+        java.time.Instant before = java.time.Instant.parse("2026-12-28T15:59:59Z");
+        java.time.Instant after = java.time.Instant.parse("2026-12-28T16:00:00Z");
+        LocalDate session = LocalDate.of(2026, 12, 24);
+        BigDecimal price = new BigDecimal("9");
+        TwseDailyQuote daily = new TwseDailyQuote("2330", session, price, price, price, price);
+        check(daily.canAssociate(TwseDailyQuote.marketDate(before)), "Before Taipei midnight the close is recent");
+        check(!daily.canAssociate(TwseDailyQuote.marketDate(after)), "After Taipei midnight association expires");
+        PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
+        PositionBook book = new PositionBook(context);
+        PositionBook.Quote quote = new PositionBook.Quote(price, session, TwseDailyQuote.POSITION_SOURCE, "c".repeat(64));
+        PositionBook.Position position = new PositionBook.Position(asset, BigDecimal.ONE,
+                new BigDecimal("11"), new BigDecimal("10"), new BigDecimal("12"), quote);
+        try {
+            check(book.save(position), "Save synthetic TWSE date-boundary test");
+            check(position.status(before).contains("sous le stop") && book.widgetSummary(before).contains("1 stop"),
+                    "Before Taipei midnight both consumers count the threshold");
+            check(position.status(after).contains("hors fenêtre") && book.widgetSummary(after).contains("1 sans clôture récente"),
+                    "After Taipei midnight both consumers suppress the stale threshold");
+        } finally { book.remove(asset.key()); }
+    }
+
+    private static java.time.Instant atNoonUtc(LocalDate day) {
+        return day.atTime(12, 0).toInstant(java.time.ZoneOffset.UTC);
     }
 
     private static void upgradeCheck(Context context, String phase, String expectedVersion) throws Exception {
@@ -317,6 +389,8 @@ public final class RuntimeSmoke extends Instrumentation {
             checkCsvHistoryImport();
             checkAssetSearch();
             checkPositions(getTargetContext());
+            checkTaipeiMidnight(getTargetContext());
+            checkTwsePositionAssociation(getTargetContext());
             checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
@@ -340,6 +414,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 View content = twse.getWindow().getDecorView();
                 check(containsText(content, "Lire la dernière séance publiée"), "TWSE quote manual fetch");
                 check(containsText(content, "Open Government Data License v1.0"), "TWSE attribution in app");
+                android.widget.Button association = findButton(content, "Associer cette clôture à une position locale");
+                check(association != null && !association.isEnabled(), "No association before a verified quote");
                 twse.finish();
             });
             Activity positions = startActivitySync(new Intent(getTargetContext(), PositionsActivity.class)

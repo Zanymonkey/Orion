@@ -4,7 +4,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +15,19 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     static final String DATASET = "https://data.gov.tw/en/datasets/11549";
     static final String URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data";
     static final String LICENSE = "https://data.gov.tw/en/license";
+    static final String POSITION_SOURCE = "TWSE/FSC · jeu 11549 · clôture non ajustée · " + DATASET;
+    static final int MAX_AGE_DAYS = 4;
+    private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
+
+    static LocalDate marketDate(Instant instant) { return instant.atZone(TAIPEI).toLocalDate(); }
+
+    static boolean recent(LocalDate session, LocalDate today) {
+        return !session.isAfter(today) && !session.isBefore(today.minusDays(MAX_AGE_DAYS));
+    }
+
+    boolean canAssociate(LocalDate today) {
+        return hasVerifiedTwd(code) && recent(session, today) && close.signum() > 0;
+    }
     private static final List<String> HEADER = List.of("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
             "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數");
 
@@ -92,7 +107,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
 
     String display(LocalDate today, String sourceHash) {
         return "XTAI:" + code + " · Séance " + session + " (Taïwan)"
-                + (session.isBefore(today.minusDays(4)) ? "\nDonnées anciennes (plus de 4 jours calendaires)." : "")
+                + (!recent(session, today) ? "\nDonnées anciennes (plus de 4 jours calendaires)." : "")
                 + "\nClôture : " + close.toPlainString() + " TWD"
                 + "\nOuverture : " + open.toPlainString() + " · Haut : " + high.toPlainString()
                 + " · Bas : " + low.toPlainString() + " TWD"

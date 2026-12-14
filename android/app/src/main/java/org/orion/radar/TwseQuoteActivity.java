@@ -1,6 +1,7 @@
 package org.orion.radar;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -19,7 +20,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.LocalDate;
-import java.time.ZoneId;
+import java.time.Instant;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -27,10 +28,10 @@ import javax.net.ssl.HttpsURLConnection;
 
 public final class TwseQuoteActivity extends Activity {
     static final String LABEL = "Consulter une clôture TWSE (Taïwan)";
-    private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
     private static final int MAX_BYTES = 1_000_000;
     private static final String ERROR = "Impossible de lire l’export officiel TWSE. Réessaie plus tard.";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private record Fetched(TwseDailyQuote quote, String hash, String text) {}
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -52,12 +53,18 @@ public final class TwseQuoteActivity extends Activity {
         load.setText("Lire la dernière séance publiée");
         root.addView(load);
         TextView result = label(root, "");
+        Button associate = new Button(this);
+        associate.setText("Associer cette clôture à une position locale");
+        associate.setEnabled(false);
+        root.addView(associate);
         TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
                 + "Daily Trading Information of Listed Stocks, jeu nº 11549 (année de la séance)\n"
                 + TwseDailyQuote.DATASET + "\nOpen Government Data License v1.0 : " + TwseDailyQuote.LICENSE
                 + "\nTransformation : extrait OHLC, date convertie, aucune correction des cours.");
         Linkify.addLinks(attribution, Linkify.WEB_URLS);
         load.setOnClickListener(v -> {
+            associate.setEnabled(false);
+            associate.setOnClickListener(null);
             String symbol = code.getText().toString().trim().toUpperCase(Locale.ROOT);
             if (!TwseDailyQuote.validCode(symbol)) {
                 result.setText("Saisir un code coté au TWSE (4 à 6 chiffres, suffixe éventuel).");
@@ -68,20 +75,43 @@ public final class TwseQuoteActivity extends Activity {
                 return;
             }
             load.setEnabled(false);
+            code.setEnabled(false);
             result.setText("Lecture de la dernière séance disponible…");
             worker.execute(() -> {
-                String value = lookup(symbol);
+                Fetched value = lookup(symbol);
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
-                    result.setText(value);
+                    result.setText(value.text());
                     load.setEnabled(true);
+                    code.setEnabled(true);
+                    TwseDailyQuote q = value.quote();
+                    if (q == null || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) return;
+                    associate.setEnabled(true);
+                    associate.setOnClickListener(button -> {
+                        if (!symbol.equals(code.getText().toString().trim().toUpperCase(Locale.ROOT))
+                                || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) {
+                            associate.setEnabled(false);
+                            result.setText("Relire la séance pour ce code avant association.");
+                            return;
+                        }
+                        new AlertDialog.Builder(this).setTitle("Confirmer la base de prix")
+                                .setMessage("XTAI:" + q.code() + " · " + q.session() + " · " + q.close().toPlainString()
+                                        + " TWD non ajustés. Vérifier que les prix d’entrée, stop et objectif sont sur la même base. "
+                                        + "Aucune mise à jour avant enregistrement explicite de la position.")
+                                .setNegativeButton("Annuler", null).setPositiveButton("Continuer", (dialog, which) -> {
+                                    try { startActivity(PositionsActivity.forTwse(this, q, value.hash())); }
+                                    catch (IllegalArgumentException ex) { result.setText(ex.getMessage()); associate.setEnabled(false); }
+                                }).show();
+                    });
                 });
             });
         });
         setContentView(scroll);
     }
 
-    private static String lookup(String symbol) {
+    private static Fetched failure(String text) { return new Fetched(null, "", text); }
+
+    private static Fetched lookup(String symbol) {
         HttpsURLConnection connection = null;
         try {
             connection = (HttpsURLConnection) new URL(TwseDailyQuote.URL).openConnection();
@@ -90,29 +120,29 @@ public final class TwseQuoteActivity extends Activity {
             connection.setReadTimeout(7_000);
             connection.setUseCaches(false);
             connection.setRequestProperty("Accept", "text/csv, text/plain");
-            if (connection.getResponseCode() != 200) return ERROR;
+            if (connection.getResponseCode() != 200) return failure(ERROR);
             long deadline = SystemClock.elapsedRealtime() + 15_000;
             try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[8192];
                 for (int count; (count = input.read(buffer)) != -1;) {
                     if (Thread.currentThread().isInterrupted() || count > MAX_BYTES - output.size()
-                            || SystemClock.elapsedRealtime() > deadline) return ERROR;
+                            || SystemClock.elapsedRealtime() > deadline) return failure(ERROR);
                     output.write(buffer, 0, count);
                 }
                 byte[] bytes = output.toByteArray();
                 String csv = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-                LocalDate now = LocalDate.now(TAIPEI);
+                LocalDate now = TwseDailyQuote.marketDate(Instant.now());
                 TwseDailyQuote quote = TwseDailyQuote.lookup(new StringReader(csv), symbol, now);
                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
                 StringBuilder hex = new StringBuilder(64);
                 for (byte b : digest) hex.append(Character.forDigit((b & 0xff) >>> 4, 16))
                         .append(Character.forDigit(b & 15, 16));
-                return quote.display(now, hex.toString());
+                return new Fetched(quote, hex.toString(), quote.display(now, hex.toString()));
             }
         } catch (IllegalArgumentException e) {
-            return "Aucune clôture exploitable : " + e.getMessage();
+            return failure("Aucune clôture exploitable : " + e.getMessage());
         } catch (Exception e) {
-            return ERROR;
+            return failure(ERROR);
         } finally {
             if (connection != null) connection.disconnect();
         }

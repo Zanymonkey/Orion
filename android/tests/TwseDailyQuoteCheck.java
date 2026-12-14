@@ -51,6 +51,15 @@ public final class TwseDailyQuoteCheck {
         } catch (IllegalArgumentException expected) {
             check(expected.getMessage().equals(TwseDailyQuote.UNVERIFIED_CURRENCY), "Explicit currency status");
         }
-        System.out.println("14 TWSE checks passed (synthetic CSV)");
+        TwseDailyQuote q = parse(ROW);
+        check(q.canAssociate(NOW), "Recent quote may be associated");
+        check(q.canAssociate(NOW.plusDays(4)), "Association threshold");
+        check(!q.canAssociate(NOW.plusDays(5)), "Stale quote cannot be associated");
+        check(!q.canAssociate(NOW.minusDays(1)), "Future quote cannot be associated");
+        check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T15:59:59Z"))
+                .equals(LocalDate.of(2026, 12, 28)), "Taipei date before midnight");
+        check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T16:00:00Z"))
+                .equals(LocalDate.of(2026, 12, 29)), "Taipei date at midnight");
+        System.out.println("20 TWSE checks passed (synthetic CSV)");
     }
 }

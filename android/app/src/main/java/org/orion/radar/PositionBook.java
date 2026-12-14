@@ -8,7 +8,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,7 +37,15 @@ final class PositionBook {
             }
         }
 
-        boolean fresh(LocalDate today) {
+        boolean isTwse() { return TwseDailyQuote.POSITION_SOURCE.equals(source); }
+
+        LocalDate referenceDate(Instant now) {
+            return isTwse() ? TwseDailyQuote.marketDate(now) : now.atZone(ZoneOffset.UTC).toLocalDate();
+        }
+
+        boolean fresh(Instant now) {
+            LocalDate today = referenceDate(now);
+            if (isTwse()) return TwseDailyQuote.recent(date, today);
             long age = ChronoUnit.DAYS.between(date, today);
             return age >= 0 && age <= 7;
         }
@@ -54,9 +64,9 @@ final class PositionBook {
             return quote.close().subtract(entry).multiply(quantity);
         }
 
-        String status(LocalDate today) {
+        String status(Instant now) {
             if (quote == null) return "Aucune clôture associée.";
-            if (!quote.fresh(today)) return "Clôture hors fenêtre de 7 jours. Aucun constat de seuil actuel.";
+            if (!quote.fresh(now)) return "Clôture hors fenêtre de " + (quote.isTwse() ? "4" : "7") + " jours. Aucun constat de seuil actuel.";
             if (quote.close().compareTo(stop) <= 0) return "Clôture au niveau ou sous le stop.";
             if (quote.close().compareTo(target) >= 0) return "Clôture au niveau ou au-dessus de l’objectif.";
             return "Clôture entre le stop et l’objectif.";
@@ -75,15 +85,15 @@ final class PositionBook {
         return keys;
     }
 
-    String widgetSummary(LocalDate today) {
+    String widgetSummary(Instant now) {
         PortfolioSummary summary = new PortfolioSummary();
         for (String key : keys()) {
             try {
                 Position position = get(key);
                 if (position == null) continue;
                 Quote q = position.quote();
-                summary.add(q == null ? null : q.close(), q == null ? null : q.date(),
-                        position.stop(), position.target(), today);
+                if (q == null || !q.fresh(now)) summary.unavailable();
+                else summary.add(q.close(), q.date(), position.stop(), position.target(), q.referenceDate(now));
             } catch (JSONException | RuntimeException e) {
                 summary.unavailable();
             }
@@ -142,7 +152,7 @@ final class PositionBook {
         return new JSONObject().put("format", "orion.positions.v1").put("positions", rows);
     }
 
-    static List<Position> decodeBackup(JSONObject backup, LocalDate today) throws JSONException {
+    static List<Position> decodeBackup(JSONObject backup, Instant now) throws JSONException {
         if (!"orion.positions.v1".equals(backup.getString("format")))
             throw new IllegalArgumentException("Format de sauvegarde inconnu.");
         JSONArray rows = backup.getJSONArray("positions");
@@ -151,7 +161,7 @@ final class PositionBook {
         for (int i = 0; i < rows.length(); i++) {
             Position position = decode(rows.getJSONObject(i));
             Quote quote = position.quote();
-            if (quote != null && (quote.date().isAfter(today)
+            if (quote != null && (quote.date().isAfter(quote.referenceDate(now))
                     || quote.source().chars().anyMatch(Character::isISOControl)))
                 throw new IllegalArgumentException("Clôture invalide.");
             if (unique.put(position.asset().key(), position) != null)
