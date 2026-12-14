@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T22:58:51Z",
+  "updated_at": "2026-12-14T23:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-aapg-ash-olverembatinib-lisaftoclax",
+      "published_at": "2026-12-14T23:30:00Z",
+      "title": "Ascentage Pharma : deux nouveaux résultats cliniques en leucémie",
+      "summary": "Deux communiqués de l'entreprise relayés à 18 h 30 EST le 14 décembre. Dans la LAL Ph+ pédiatrique nouvellement diagnostiquée, 34/34 patients évaluables sur 40 inclus sont sans maladie résiduelle mesurable par cytométrie au jour 48; 18/28 par qPCR. Dans la LAM réfractaire après inhibiteurs Bcl-2, l'essai de phase Ib rapporte 30 % de réponse globale chez 20 patients évaluables avec azacitidine et 33,3 % chez six avec homoharringtonine. Potentiel d'extension des indications des deux actifs déjà commercialisés en Chine dans d'autres indications; option de licence Takeda sur l'olverembatinib préexistante, non exercée selon ces annonces. Aucun nouveau droit de commercialisation confirmé.",
+      "priority": "medium",
+      "ticker": "AAPG",
+      "sources": [
+        "https://www.stocktitan.net/news/AAPG/ash2026-ascentage-pharma-s-olverembatinib-based-regimen-shows-k8le5txnpkb1.html",
+        "https://www.stocktitan.net/news/AAPG/ash2026-ascentage-pharma-reports-positive-results-of-lisaftoclax-6robftot8pl8.html"
+      ],
+      "horizon": "18–48 mois",
+      "risks": "Petits effectifs, absence de comparaison randomisée dans les données présentées, suivi limité, événements indésirables hématologiques liés au traitement de grade ≥3 chez 35/40 patients pédiatriques et événements apparus sous traitement de grade ≥3 chez 84,8 % des 33 patients LAM. Vérifier survie et durabilité, résultats POLARIS-1 et autres essais pivots, décisions réglementaires et éventuel exercice de l'option Takeda."
+    },
     {
       "id": "2026-12-14-saih-h1-2026-liquidity",
       "published_at": "2026-12-14T22:00:23Z",
