@@ -16,7 +16,7 @@ def fixture(*rows):
     return buf.getvalue().encode("utf-8-sig")
 
 
-ROW = ("1151214", "00400A", "Synthetic", "1", "1", "10", "12", "9", "11", "1", "1")
+ROW = ("1151214", "2330", "Synthetic", "1", "1", "10", "12", "9", "11", "1", "1")
 TODAY = date(2026, 12, 14)
 
 
@@ -25,20 +25,35 @@ class TwseTests(unittest.TestCase):
         item = parse(fixture(ROW), TODAY)
         self.assertEqual(item["date"], "2026-12-14")
         self.assertFalse(item["adjusted"])
-        self.assertEqual(item["rows"][0], dict(symbol="XTAI:00400A", open=10, high=12, low=9, close=11))
+        self.assertEqual(item["currency"], "TWD")
+        self.assertEqual(item["schema"], "orion.twse.session.v2")
+        self.assertEqual(item["rows"][0], dict(symbol="XTAI:2330", open=10, high=12, low=9, close=11))
         self.assertEqual(len(item["source"]["csv_sha256"]), 64)
 
-    def test_missing_prices_not_zero_or_invented(self):
-        blank = ("1151214", "9999", "Synthetic", "0", "0", "", "", "", "", "", "0")
-        item = parse(fixture(ROW, blank), TODAY)
-        self.assertEqual(item["missing_ohlc"], 1)
-        self.assertEqual(len(item["rows"]), 1)
+    def test_missing_price_does_not_invent_a_quote(self):
+        blank = ("1151214", "2330", "Synthetic", "0", "0", "", "", "", "", "", "0")
+        with self.assertRaisesRegex(ValueError, "sans cotation exploitable"):
+            parse(fixture(blank), TODAY)
+
+    def test_skips_all_unverified_currencies(self):
+        foreign = (ROW[0], "00636K", *ROW[2:])
+        unknown_numeric = (ROW[0], "9999", *ROW[2:])
+        item = parse(fixture(ROW, foreign, unknown_numeric), TODAY)
+        self.assertEqual(item["unverified_currency"], 2)
+        self.assertEqual(item["missing_ohlc"], 0)
+        self.assertEqual([x["symbol"] for x in item["rows"]], ["XTAI:2330"])
+        with self.assertRaisesRegex(ValueError, "sans cotation exploitable"):
+            parse(fixture(foreign, unknown_numeric), TODAY)
 
     def test_mixed_date_future_duplicate_and_partial(self):
-        for other in (("1151213", "1000", *ROW[2:]), ("1151215", "1000", *ROW[2:]), ROW,
-                      (ROW[0], "1001", *ROW[2:5], "", *ROW[6:]), (ROW[0], "1001", *ROW[2:5], "99", *ROW[6:])):
+        for other in (("1151213", "1000", *ROW[2:]), ("1151215", "1000", *ROW[2:]), ROW):
             with self.subTest(other=other), self.assertRaises(ValueError):
                 parse(fixture(ROW, other), TODAY)
+
+    def test_malformed_verified_quote(self):
+        for opening in ("", "99"):
+            with self.subTest(opening=opening), self.assertRaises(ValueError):
+                parse(fixture((*ROW[:5], opening, *ROW[6:])), TODAY)
 
     def test_html_empty_oversize(self):
         for raw in (b"<html>not CSV</html>", fixture(), b"x" * 2_000_001):
@@ -53,8 +68,15 @@ class TwseTests(unittest.TestCase):
             revised = parse(fixture((*ROW[:8], "11.1", *ROW[9:])), TODAY)
             with self.assertRaises(ValueError):
                 archive(revised, folder)
-            self.assertTrue((Path(folder) / "twse-2026-12-14.json").is_file())
+            self.assertTrue((Path(folder) / "twse-v2-2026-12-14.json").is_file())
             self.assertEqual(len(list(Path(folder).iterdir())), 1)
+
+    def test_legacy_archive_kept_separate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            legacy = Path(folder) / "twse-2026-12-14.json"
+            legacy.write_text("legacy", encoding="utf-8")
+            self.assertEqual(archive(parse(fixture(ROW), TODAY), folder), "archived")
+            self.assertEqual(legacy.read_text(encoding="utf-8"), "legacy")
 
     def test_refuses_git_checkout(self):
         with tempfile.TemporaryDirectory() as folder:

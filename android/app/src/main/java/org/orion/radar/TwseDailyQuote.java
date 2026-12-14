@@ -18,8 +18,14 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
 
     static boolean validCode(String code) { return code.matches("[0-9]{4,6}[A-Z]{0,2}"); }
 
+    // Dataset 11549 has no currency column. Keep in sync with collect_twse.py.
+    static boolean hasVerifiedTwd(String code) { return "2330".equals(code); }
+
+    static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Pilote TWD : 2330 (TSMC).";
+
     static TwseDailyQuote lookup(Reader input, String code, LocalDate today) throws IOException {
         if (!validCode(code)) throw new IllegalArgumentException("Code TWSE invalide.");
+        if (!hasVerifiedTwd(code)) throw new IllegalArgumentException(UNVERIFIED_CURRENCY);
         BufferedReader reader = new BufferedReader(input);
         String header = reader.readLine();
         if (header != null && header.startsWith("\uFEFF")) header = header.substring(1);

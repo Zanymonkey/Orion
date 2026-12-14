@@ -1,10 +1,16 @@
 # Cotations TWSE de fin de séance (Android)
 
 Dans ORION Android, choisir **Consulter une clôture TWSE (Taïwan)**, saisir un
-code coté sur cette place, puis **Lire la dernière séance publiée**. L’écran
+`2330` (TSMC), puis **Lire la dernière séance publiée**. L’écran
 affiche l’ouverture, les plus haut et bas, la clôture en TWD et la date locale
 de la séance. Un résultat vieux de plus de quatre jours calendaires est
 signalé comme ancien ; ce seuil ne modélise pas les jours fériés.
+
+Le CSV ne contient pas la devise. Le pilote accepte uniquement TSMC,
+dont la cotation locale est en TWD. Pour les autres codes, ORION indique
+que la devise n’est pas vérifiée, sans requête réseau. Certains ETF sont
+cotés en devises étrangères : voir le [guide des codes de la TWSE](https://www.twse.com.tw/downloads/zh/ETF/ETFcode.pdf#page=4).
+Les suffixes ne permettent pas de déterminer à eux seuls la devise exacte.
 
 Le téléchargement se fait directement et uniquement à la demande vers le
 [CSV officiel référencé par le catalogue](https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data).
