@@ -46,6 +46,11 @@ jobs:
           mkdir -p /tmp/orion-research-test
           javac -encoding UTF-8 -d /tmp/orion-research-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/tests/PriceResearchCheck.java
           python3 -B android/tests/research-parity.py /tmp/orion-research-test
+      - name: Test native OHLC CSV parser
+        run: |
+          mkdir -p /tmp/orion-csv-test
+          javac -encoding UTF-8 -d /tmp/orion-csv-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/app/src/main/java/org/orion/radar/CsvPriceHistory.java android/tests/CsvPriceHistoryCheck.java
+          java -cp /tmp/orion-csv-test org.orion.radar.CsvPriceHistoryCheck
       - name: Validate opt-in portfolio summary
         run: |
           mkdir -p /tmp/orion-portfolio-test

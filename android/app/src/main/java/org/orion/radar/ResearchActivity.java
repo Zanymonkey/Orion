@@ -1,10 +1,13 @@
 package org.orion.radar;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -21,7 +24,10 @@ import java.util.Locale;
 
 public final class ResearchActivity extends Activity {
     private static final int IMPORT_HISTORY = 1;
+    private static final int IMPORT_CSV = 2;
     private Button selectFile;
+    private Button selectCsv;
+    private record CsvMetadata(String symbol, String currency, String source, boolean adjusted) {}
     private TextView result;
     private Button assessPosition;
     private PriceHistory importedHistory;
@@ -38,21 +44,17 @@ public final class ResearchActivity extends Activity {
         heading.setTextSize(24);
         content.addView(heading);
         TextView instructions = new TextView(this);
-        instructions.setText("Choisissez un historique OHLC JSON dont vous êtes autorisé à utiliser les données. "
+        instructions.setText("Choisissez un historique OHLC JSON ou CSV dont vous êtes autorisé à utiliser les données. "
                 + "Le fichier est lu localement, sans être copié ni transmis.");
         content.addView(instructions);
         selectFile = new Button(this);
         selectFile.setText("Importer un historique OHLC");
-        selectFile.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("application/json");
-            try {
-                startActivityForResult(intent, IMPORT_HISTORY);
-            } catch (android.content.ActivityNotFoundException e) {
-                result.setText("Sélecteur de fichiers indisponible.");
-            }
-        });
+        selectFile.setOnClickListener(v -> chooseFile(false));
         content.addView(selectFile);
+        selectCsv = new Button(this);
+        selectCsv.setText("Importer un CSV de cours");
+        selectCsv.setOnClickListener(v -> chooseFile(true));
+        content.addView(selectCsv);
         assessPosition = new Button(this);
         assessPosition.setText("Associer la clôture à une position");
         assessPosition.setEnabled(false);
@@ -67,21 +69,82 @@ public final class ResearchActivity extends Activity {
         setContentView(scroll);
     }
 
+    private void chooseFile(boolean csv) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(csv ? "*/*" : "application/json");
+        if (csv) intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/csv", "text/plain",
+                "text/comma-separated-values", "application/csv", "application/vnd.ms-excel",
+                "application/octet-stream"});
+        try {
+            startActivityForResult(intent, csv ? IMPORT_CSV : IMPORT_HISTORY);
+        } catch (android.content.ActivityNotFoundException e) {
+            result.setText("Sélecteur de fichiers indisponible.");
+        }
+    }
+
+    private void describeCsv(Uri uri) {
+        LinearLayout metadata = new LinearLayout(this);
+        metadata.setOrientation(LinearLayout.VERTICAL);
+        int inset = Math.round(24 * getResources().getDisplayMetrics().density);
+        metadata.setPadding(inset, 0, inset, 0);
+        EditText symbol = field(metadata, "Titre vérifié (ex. XPAR:TEST)", 100);
+        EditText currency = field(metadata, "Devise (ex. EUR)", 3);
+        EditText source = field(metadata, "Fournisseur et type d’export", 500);
+        CheckBox adjusted = new CheckBox(this);
+        adjusted.setText("Le fournisseur documente l’ajustement des quatre prix OHLC");
+        metadata.addView(adjusted);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(metadata);
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Provenance du CSV")
+                .setView(scroll).setNegativeButton("Annuler", null)
+                .setPositiveButton("Analyser", null).create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String instrument = symbol.getText().toString().trim();
+            String unit = currency.getText().toString().trim().toUpperCase(Locale.ROOT);
+            String provenance = source.getText().toString().trim();
+            if (instrument.isEmpty()) { symbol.setError("Titre requis"); return; }
+            if (!unit.matches("[A-Z]{3}")) { currency.setError("Trois lettres requises"); return; }
+            if (provenance.isEmpty()) { source.setError("Provenance requise"); return; }
+            dialog.dismiss();
+            readHistory(uri, new CsvMetadata(instrument, unit, provenance, adjusted.isChecked()));
+        });
+    }
+
+    private EditText field(LinearLayout parent, String hint, int maxLength) {
+        EditText field = new EditText(this);
+        field.setSingleLine(true);
+        field.setHint(hint);
+        field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(maxLength)});
+        parent.addView(field);
+        return field;
+    }
+
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != IMPORT_HISTORY || resultCode != RESULT_OK || data == null) return;
+        if ((requestCode != IMPORT_HISTORY && requestCode != IMPORT_CSV)
+                || resultCode != RESULT_OK || data == null) return;
         Uri uri = data.getData();
         if (uri == null || !"content".equals(uri.getScheme())) return;
+        if (requestCode == IMPORT_CSV) describeCsv(uri);
+        else readHistory(uri, null);
+    }
+
+    private void readHistory(Uri uri, CsvMetadata metadata) {
         result.setText("Lecture et calcul…");
         importedHistory = null;
         assessPosition.setEnabled(false);
         selectFile.setEnabled(false);
+        selectCsv.setEnabled(false);
         new Thread(() -> {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             PriceHistory imported = null;
             try (InputStream input = getContentResolver().openInputStream(uri)) {
-                PriceHistory history = PriceHistory.read(input);
-                report = summarize(history, LocalDate.now(ZoneOffset.UTC));
+                LocalDate today = LocalDate.now(ZoneOffset.UTC);
+                PriceHistory history = metadata == null ? PriceHistory.read(input)
+                        : PriceHistory.readCsv(input, metadata.symbol(), metadata.currency(), metadata.source(),
+                                metadata.adjusted(), today);
+                report = summarize(history, today);
                 imported = history;
             } catch (IOException | JSONException | IllegalArgumentException | SecurityException e) {
                 // A provider or parser error can contain private paths or document contents.
@@ -92,6 +155,7 @@ public final class ResearchActivity extends Activity {
                 if (isDestroyed() || isFinishing()) return;
                 result.setText(message);
                 selectFile.setEnabled(true);
+                selectCsv.setEnabled(true);
                 importedHistory = history;
                 assessPosition.setEnabled(history != null);
             });

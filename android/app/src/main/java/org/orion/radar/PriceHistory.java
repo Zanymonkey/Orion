@@ -48,6 +48,18 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
                 Collections.unmodifiableList(bars), digest(bytes));
     }
 
+    static PriceHistory readCsv(InputStream input, String symbol, String currency, String source,
+                                boolean adjusted, LocalDate today) throws IOException, JSONException {
+        JSONObject metadata = new JSONObject().put("symbol", symbol).put("currency", currency).put("source", source);
+        String cleanSymbol = text(metadata, "symbol", 100);
+        String cleanCurrency = text(metadata, "currency", 3);
+        String cleanSource = text(metadata, "source", 500);
+        if (!cleanCurrency.matches("[A-Z]{3}")) throw new JSONException("Devise invalide.");
+        byte[] bytes = readBytes(input);
+        return new PriceHistory(cleanSymbol, cleanCurrency, cleanSource, adjusted,
+                CsvPriceHistory.parse(bytes, today), digest(bytes));
+    }
+
     private static byte[] readBytes(InputStream input) throws IOException {
         if (input == null) throw new IOException("Fichier indisponible.");
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();

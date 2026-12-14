@@ -8,3 +8,19 @@ Ce dépôt est public : aucun portefeuille, export de cours tiers, identifiant n
 4. Continuer les cours quotidiens seulement avec droits d’usage vérifiés. Le convertisseur lit déjà des fichiers privés autorisés sans stockage public ; il ne constitue pas un flux temps réel. Préférer un import CSV intégré à Android avant d’ajouter des fournisseurs non validés.
 
 Une session suivante peut repartir des commits et des résultats de CI. Ce fichier ne lance aucun agent, ne change aucun horaire et ne nécessite ni abonnement supplémentaire ni service payant.
+
+## État après intégration du 14 décembre 2026
+
+Les PR 2 (notifications et OHLC), 3 (clôtures TWSE), 4 (résumé portefeuille)
+et 5 (collecte de contrôle) sont fusionnées. Le [build Android de main
+49288144081](https://github.com/Zanymonkey/Orion/actions/runs/49288144081)
+correspond au commit `a9f09a2` et réunit ces fonctions. La collecte TWSE
+automatisée ne publie pas les prix ; l’archivage durable reste privé.
+
+Reprendre ensuite la validation physique et l’intégration des cours
+autorisés avec le moteur, sans confondre prix affichés, données ajustées
+pour le backtest et observations locales. Les APK CI utilisent une
+signature de débogage qui peut varier entre builds. Une signature de
+distribution stable exige un stockage privé approuvé de la clé ; ne pas
+mettre de clé dans le dépôt. Les versions natives iPhone, Mac et Windows
+restent distinctes de la PWA actuelle.
