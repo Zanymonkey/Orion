@@ -72,6 +72,22 @@ final class PositionBook {
         return keys;
     }
 
+    String widgetSummary(LocalDate today) {
+        PortfolioSummary summary = new PortfolioSummary();
+        for (String key : keys()) {
+            try {
+                Position position = get(key);
+                if (position == null) continue;
+                Quote q = position.quote();
+                summary.add(q == null ? null : q.close(), q == null ? null : q.date(),
+                        position.stop(), position.target(), today);
+            } catch (JSONException | RuntimeException e) {
+                summary.unavailable();
+            }
+        }
+        return summary.text();
+    }
+
     Position get(String key) throws JSONException {
         String saved = preferences.getString(key, null);
         if (saved == null) return null;

@@ -77,6 +77,16 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             });
             root.addView(option);
         }
+        CheckBox portfolio = new CheckBox(this);
+        portfolio.setText("Afficher le résumé du portefeuille dans le widget");
+        portfolio.setTextColor(Color.WHITE);
+        portfolio.setChecked(settings.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false));
+        portfolio.setOnCheckedChangeListener((button, checked) -> {
+            settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, checked).apply();
+            OrionWidget.renderAll(this);
+        });
+        root.addView(portfolio);
+        label(root, "Option désactivée par défaut. Les nombres de positions et de seuils seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre ni montant affiché.");
         label(root, "Assistant local : indisponible.");
         setContentView(scroll);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
