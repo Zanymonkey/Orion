@@ -1,20 +1,26 @@
 {
-  "checked_at": "2026-12-14T14:39:22.066770+00:00",
+  "checked_at": "2026-12-14T17:27:12.564497+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-14T14:39:22.066770+00:00"
+      "last_ok_at": "2026-12-14T17:27:12.564497+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-14T14:39:22.066770+00:00"
+      "last_ok_at": "2026-12-14T17:27:12.564497+00:00"
     },
     "SEC filings": {
       "ok": false,
       "error": "HTTPError",
       "last_ok_at": null
+    },
+    "TWSE/FSC — informations réglementaires (jeu 18415)": {
+      "ok": true,
+      "entries": 0,
+      "last_ok_at": "2026-12-14T17:27:12.564497+00:00",
+      "edition_date": "2026-12-14"
     },
     "GlobeNewswire": {
       "ok": false,
@@ -23,6 +29,22 @@
     }
   },
   "items": [
+    {
+      "id": "aca7c17a38d8de618f6bdc368cdec57754aaa9fd5dae48d6c4081779a9e45421",
+      "title": "ECB selects design for new euro banknotes",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "source": "ECB",
+      "published": "2026-12-14T16:40:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "18002c828e01e2f41287b711774738b66c3d13fe244f498ea31563757f2f0ccf",
+      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "source": "ECB",
+      "published": "2026-12-14T15:00:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "0a82cc59f42bc87cd5bee579299a5f1f524cb237cd504717f15d67fd72e871b1",
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
