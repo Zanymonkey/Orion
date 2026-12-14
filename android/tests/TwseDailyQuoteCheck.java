@@ -60,6 +60,6 @@ public final class TwseDailyQuoteCheck {
                 .equals(LocalDate.of(2026, 12, 28)), "Taipei date before midnight");
         check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T16:00:00Z"))
                 .equals(LocalDate.of(2026, 12, 29)), "Taipei date at midnight");
-        System.out.println("18 TWSE checks passed (synthetic CSV)");
+        System.out.println("20 TWSE checks passed (synthetic CSV)");
     }
 }

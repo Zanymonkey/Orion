@@ -40,7 +40,7 @@ final class PositionBook {
         boolean isTwse() { return TwseDailyQuote.POSITION_SOURCE.equals(source); }
 
         LocalDate referenceDate(Instant now) {
-            return isTwse() ? TwseDailyQuote.marketDate(now) : LocalDate.ofInstant(now, ZoneOffset.UTC);
+            return isTwse() ? TwseDailyQuote.marketDate(now) : now.atZone(ZoneOffset.UTC).toLocalDate();
         }
 
         boolean fresh(Instant now) {
