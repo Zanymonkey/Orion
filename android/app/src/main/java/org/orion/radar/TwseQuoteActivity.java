@@ -14,12 +14,15 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.IOException;
 import java.io.StringReader;
 import java.net.URL;
+import java.net.SocketTimeoutException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.LocalDate;
+import java.time.Clock;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -31,7 +34,7 @@ public final class TwseQuoteActivity extends Activity {
     private static final int MAX_BYTES = 1_000_000;
     private static final String ERROR = "Impossible de lire l’export officiel TWSE. Réessaie plus tard.";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private record Fetched(TwseDailyQuote quote, String hash, String text) {}
+    record Fetched(TwseDailyQuote quote, String hash, String text) {}
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -59,7 +62,7 @@ public final class TwseQuoteActivity extends Activity {
         root.addView(associate);
         TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
                 + "Daily Trading Information of Listed Stocks, jeu nº 11549 (année de la séance)\n"
-                + TwseDailyQuote.DATASET + "\nOpen Government Data License v1.0 : " + TwseDailyQuote.LICENSE
+                + TwseDailyQuote.DATASET + "\nSecours clôture seule : " + TwseCloseOnly.DATASET + "\nOpen Government Data License v1.0 : " + TwseDailyQuote.LICENSE
                 + "\nTransformation : extrait OHLC, date convertie, aucune correction des cours.");
         Linkify.addLinks(attribution, Linkify.WEB_URLS);
         load.setOnClickListener(v -> {
@@ -78,7 +81,7 @@ public final class TwseQuoteActivity extends Activity {
             code.setEnabled(false);
             result.setText("Lecture de la dernière séance disponible…");
             worker.execute(() -> {
-                Fetched value = lookup(symbol);
+                Fetched value = lookup(symbol, TwseQuoteActivity::fetch, Clock.systemUTC());
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
                     result.setText(value.text());
@@ -111,40 +114,73 @@ public final class TwseQuoteActivity extends Activity {
 
     private static Fetched failure(String text) { return new Fetched(null, "", text); }
 
-    private static Fetched lookup(String symbol) {
-        HttpsURLConnection connection = null;
+    record Csv(String text, String hash) {}
+
+    @FunctionalInterface interface QuoteReader { Csv get(String url, boolean primary) throws Exception; }
+
+    static final class PrimaryUnavailable extends IOException {
+        private static final long serialVersionUID = 1L;
+        PrimaryUnavailable() { super("TWSE primary temporarily unavailable"); }
+    }
+
+    private static Csv fetch(String url, boolean primary) throws Exception {
+        HttpsURLConnection connection = (HttpsURLConnection) new URL(url).openConnection();
+        connection.setInstanceFollowRedirects(false);
+        connection.setConnectTimeout(7_000);
+        connection.setReadTimeout(7_000);
+        connection.setUseCaches(false);
+        connection.setRequestProperty("Accept", "text/csv, text/plain");
         try {
-            connection = (HttpsURLConnection) new URL(TwseDailyQuote.URL).openConnection();
-            connection.setInstanceFollowRedirects(false);
-            connection.setConnectTimeout(7_000);
-            connection.setReadTimeout(7_000);
-            connection.setUseCaches(false);
-            connection.setRequestProperty("Accept", "text/csv, text/plain");
-            if (connection.getResponseCode() != 200) return failure(ERROR);
+            int response = connection.getResponseCode();
+            if (response != 200) {
+                if (primary && TwseCloseOnly.canFallbackForHttp(response,
+                        connection.getHeaderField("Retry-After") != null)) throw new PrimaryUnavailable();
+                throw new IOException("TWSE HTTP " + response);
+            }
             long deadline = SystemClock.elapsedRealtime() + 15_000;
             try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[8192];
                 for (int count; (count = input.read(buffer)) != -1;) {
-                    if (Thread.currentThread().isInterrupted() || count > MAX_BYTES - output.size()
-                            || SystemClock.elapsedRealtime() > deadline) return failure(ERROR);
+                    if (Thread.currentThread().isInterrupted() || count > MAX_BYTES - output.size())
+                        throw new IOException("TWSE response incomplete or oversized");
+                    if (SystemClock.elapsedRealtime() > deadline) throw new SocketTimeoutException("TWSE body deadline");
                     output.write(buffer, 0, count);
                 }
                 byte[] bytes = output.toByteArray();
                 String csv = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-                LocalDate now = TwseDailyQuote.marketDate(Instant.now());
-                TwseDailyQuote quote = TwseDailyQuote.lookup(new StringReader(csv), symbol, now);
                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
                 StringBuilder hex = new StringBuilder(64);
                 for (byte b : digest) hex.append(Character.forDigit((b & 0xff) >>> 4, 16))
                         .append(Character.forDigit(b & 15, 16));
-                return new Fetched(quote, hex.toString(), quote.display(now, hex.toString()));
+                return new Csv(csv, hex.toString());
+            }
+        } finally { connection.disconnect(); }
+    }
+
+    static Fetched lookup(String symbol, QuoteReader reader, Clock clock) {
+        if (!TwseDailyQuote.hasVerifiedTwd(symbol)) return failure(TwseDailyQuote.UNVERIFIED_CURRENCY);
+        try {
+            Csv csv = reader.get(TwseDailyQuote.URL, true);
+            LocalDate now = TwseDailyQuote.marketDate(clock.instant());
+            TwseDailyQuote quote = TwseDailyQuote.lookup(new StringReader(csv.text()), symbol, now);
+            return new Fetched(quote, csv.hash(), quote.display(now, csv.hash()));
+        } catch (PrimaryUnavailable | SocketTimeoutException temporary) {
+            if (Thread.currentThread().isInterrupted()) return failure(ERROR);
+            try {
+                Csv csv = reader.get(TwseCloseOnly.URL, false);
+                TwseCloseOnly quote = TwseCloseOnly.lookup(new StringReader(csv.text()), symbol,
+                        TwseDailyQuote.marketDate(clock.instant()));
+                return failure("XTAI:" + quote.code() + " · Séance " + quote.session() + " (Taïwan)"
+                        + "\nClôture publiée : " + quote.close().toPlainString() + " TWD"
+                        + "\nJeu TWSE 11548 de secours : une clôture uniquement, pas d’association à une position."
+                        + "\nSHA-256 de l’export : " + csv.hash());
+            } catch (Exception unavailable) {
+                return failure(ERROR);
             }
         } catch (IllegalArgumentException e) {
             return failure("Aucune clôture exploitable : " + e.getMessage());
         } catch (Exception e) {
             return failure(ERROR);
-        } finally {
-            if (connection != null) connection.disconnect();
         }
     }
 
