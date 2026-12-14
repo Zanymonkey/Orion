@@ -29,7 +29,10 @@ public class OrionWidget extends AppWidgetProvider {
                 return p.getInt("radar_ok", 0) + "/" + p.getInt("radar_total", 0)
                     + " sources répondantes\n"
                     + WidgetStatus.freshness(p.getString("radar_date", ""), now, 3) + suffix;
-            case 1: return "Ouvrir les positions locales dans ORION.";
+            case 1:
+                if (!c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getBoolean(PORTFOLIO_VISIBLE, false))
+                    return "Ouvrir les positions locales dans ORION.";
+                return new PositionBook(c).widgetSummary(java.time.LocalDate.now(java.time.ZoneOffset.UTC));
             case 2: return "Ouvrir l’analyse locale sur historique OHLC.";
             case 3:
                 if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
@@ -71,6 +74,7 @@ public class OrionWidget extends AppWidgetProvider {
 
     static final String SETTINGS = "widget";
     static final String PAGE_MASK = "enabled_pages";
+    static final String PORTFOLIO_VISIBLE = "portfolio_summary_visible";
 
     // Construct the exact RemoteViews used by the launcher; also exercised on emulator.
     static RemoteViews views(Context c, int id, int value) {

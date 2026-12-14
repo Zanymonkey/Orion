@@ -115,6 +115,19 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.save(position), "Save local position");
             PositionBook.Position stored = book.get(asset.key());
             check(stored.equals(position), "Position persists with provenance");
+            check(book.widgetSummary(date).contains("1 stop"), "Portfolio summary counts recent stop");
+            check(book.widgetSummary(date.plusDays(8)).contains("1 sans clôture récente"), "Portfolio summary excludes stale close");
+            android.content.SharedPreferences settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+            check(!settings.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false), "Portfolio widget private by default");
+            check(!OrionWidget.body(context, 1).contains("positions locales ·"), "No summary by default");
+            try {
+                settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, true).commit();
+                String visible = OrionWidget.body(context, 1);
+                check(visible.contains("positions locales ·") && !visible.contains("TEST:RUNTIME")
+                        && !visible.contains("89.25"), "Opt-in widget summary without identifiers or prices");
+            } finally {
+                settings.edit().remove(OrionWidget.PORTFOLIO_VISIBLE).commit();
+            }
             check(stored.unrealized().compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
             check(stored.status(date).contains("sous le stop"), "Stop observation from recent close");
             check(stored.status(date.plusDays(8)).contains("hors fenêtre"), "No current observation from stale close");
