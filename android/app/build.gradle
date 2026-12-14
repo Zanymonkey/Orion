@@ -4,6 +4,11 @@ plugins {
 // The higher version is built only by the disposable CI upgrade check.
 def baseVersionCode = 1
 def upgradeFixture = providers.gradleProperty('orionCiUpgrade').orElse('false').get() == 'true'
+// Explicit, monotonic release version; never mix with the disposable upgrade fixture.
+def releaseVersion = providers.gradleProperty('orionReleaseVersionCode').orNull
+if (releaseVersion != null && (upgradeFixture || !(releaseVersion ==~ /[1-9][0-9]{0,9}/) || releaseVersion.toLong() > 2100000000L)) {
+    throw new GradleException('Invalid release version code or incompatible CI upgrade fixture')
+}
 android {
     namespace 'org.orion.radar'
     compileSdk 35
@@ -11,7 +16,7 @@ android {
         applicationId 'org.orion.radar'
         minSdk 26
         targetSdk 35
-        versionCode (baseVersionCode + (upgradeFixture ? 1 : 0))
+        versionCode (releaseVersion != null ? releaseVersion.toInteger() : baseVersionCode + (upgradeFixture ? 1 : 0))
         versionName '0.1-widget'
         testInstrumentationRunner 'org.orion.radar.RuntimeSmoke'
     }
