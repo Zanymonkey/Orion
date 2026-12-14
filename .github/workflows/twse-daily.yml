@@ -4,6 +4,8 @@ on:
     paths:
       - collect_twse.py
       - test_collect_twse.py
+      - twse_calendar.py
+      - test_twse_calendar.py
       - .github/workflows/twse-daily.yml
   schedule:
     - cron: '37 7 * * 1-5'
@@ -23,6 +25,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Test du parseur et de la provenance
-        run: python3 -B -m unittest -v test_collect_twse
+        run: python3 -B -m unittest -v test_collect_twse test_twse_calendar
       - name: Vérifier une séance officielle, sans publier les prix
         run: timeout 60s python3 -B collect_twse.py --archive-dir "$RUNNER_TEMP/orion-twse"

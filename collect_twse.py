@@ -15,6 +15,8 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from twse_calendar import session_status
+
 CSV_URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data"
 DATASET = "https://data.gov.tw/en/datasets/11549"
 LICENSE = "https://data.gov.tw/license"
@@ -123,8 +125,10 @@ def main():
         status = archive(snapshot, args.archive_dir)
     except (ValueError, OSError, csv.Error, urllib.error.URLError) as exc:
         parser.exit(2, f"TWSE : {exc}\n")
+    session = date.fromisoformat(snapshot["date"])
     print(json.dumps(dict(status=status, date=snapshot["date"],
-                          session_age_days=(today - date.fromisoformat(snapshot["date"])).days,
+                          session_age_days=(today - session).days,
+                          session_status=session_status(session, today),
                           quoted_instruments=len(snapshot["rows"]), missing_ohlc=snapshot["missing_ohlc"],
                           unverified_currency=snapshot["unverified_currency"],
                           csv_sha256=snapshot["source"]["csv_sha256"])))
