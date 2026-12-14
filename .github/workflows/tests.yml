@@ -17,6 +17,8 @@ on:
       - twse_disclosures.py
       - test_twse_disclosures.py
       - test_collector.py
+      - publish_radar.py
+      - test_publish_radar.py
       - .github/workflows/radar.yml
       - .github/workflows/tests.yml
   workflow_dispatch:
