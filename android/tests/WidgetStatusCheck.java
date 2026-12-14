@@ -12,6 +12,14 @@ public class WidgetStatusCheck {
         check(WidgetStatus.clean("a\nb", 3).equals("a b"));
         check(WidgetStatus.clean("abcdef", 3).equals("abc…"));
         check(WidgetStatus.clean("a😀b", 2).equals("a…"));
+        String prior = "2026-12-13T04:00:00Z";
+        check(WidgetStatus.radarLastSuccess("", prior, false, now).equals(prior));
+        check(WidgetStatus.radarLastSuccess(prior, "2026-12-13T11:00:00Z", false, now).equals(prior));
+        check(WidgetStatus.radarLastSuccess(prior, "unknown", true, now).equals(now.toString()));
+        check(WidgetStatus.radarSummary(0, 4, prior, now).contains("Aucune source"));
+        check(WidgetStatus.radarSummary(0, 4, prior, now).contains("Périmé"));
+        check(WidgetStatus.radarSummary(0, 4, "", now).contains("inconnue"));
+        check(WidgetStatus.radarSummary(2, 4, now.toString(), now).contains("2/4"));
         // Exhaustively check every nonempty page configuration and starting page.
         for (int mask = 1; mask <= WidgetStatus.ALL_PAGES; mask++) {
             for (int page = -6; page <= 12; page++) {

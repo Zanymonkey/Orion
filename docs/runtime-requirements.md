@@ -1,0 +1,30 @@
+# Cahier des charges : ORION indépendant à l’exécution
+
+**Objectif Android : 31 décembre 2026.** Les fonctions utilisées au quotidien ne
+doivent exiger ni ChatGPT, ni Dot, ni compte OpenAI, ni clé d’API payante. Ces
+outils servent uniquement au développement. Aucune dépense supplémentaire, ni
+contournement des règles d’accès, ni donnée ou secret privé dans le dépôt
+public. Les fonctions existantes doivent rester utilisables.
+
+## Architecture et critères d’acceptation
+
+| Module | Exigence vérifiable | État |
+| --- | --- | --- |
+| Collecte | Des tâches documentées collectent finances et actualités depuis des sources gratuites et autorisées, appareil éteint lorsque la tâche est hébergée. Chaque source a une provenance, un délai, une limite de taille et un état de santé. | Radar RSS sur GitHub Actions et contrôle TWSE séparé ; historique autorisé et autres marchés à étendre. |
+| Analyse locale | À fichier identique, les calculs des stratégies, zones d’achat, stops et objectifs donnent le même résultat en mode avion, sans LLM. Les unités, devises, dates et ajustements sont explicites. | Moteur Java local, import OHLC et parité Python testés ; pas de calcul construit sur un cours périmé, non ajusté ou de devise non vérifiée lorsqu’il exige ces propriétés. |
+| Positions | Surveille automatiquement les seuils sur des positions stockées sur l’appareil, avec titre, devise et type de prix concordants. Un cours obsolète, une source incompatible ou une panne ne produit pas un nouveau signal. Aucun ordre. | Suivi privé et observations sur clôtures importées ; surveillance automatique à livrer. |
+| Repli et fraîcheur | En cas de panne, continuer les autres fournisseurs ; ne substituer un fournisseur de prix que si titre, devise, unité, séance et ajustement sont compatibles. À défaut, afficher le dernier résultat valide avec sa date ou indiquer son absence. | Cache natif des flux publics ; repli sur le dernier cache pour le radar. Aucun fournisseur de prix de secours certifié pour le pilote TWSE. |
+| Reprise | Une interruption ne détruit pas le dernier état valide ; reprendre à la prochaine exécution, sans doublon ni obligation de relancer via ChatGPT. | Publication atomique du cache radar, reprise par le cron existant et déduplication d’articles par lien ; pas de promesse de continuité si l’hébergeur s’arrête. |
+| Notifications et widget | Android affiche et notifie sans ChatGPT. En mode avion, afficher le cache et sa fraîcheur ; le planificateur Android peut différer les tâches. Ne jamais présenter le silence comme preuve d’absence d’alerte. | Widget système et notifications locales sur flux public présents ; produire automatiquement les alertes pour tous les parcours reste à faire. |
+| Tests de panne | Tester sans accès externe : source lente, réponse invalide, panne partielle et totale, absence de cache, interruption et récupération. Vérifier les écrans et le widget par test Android. | Tests déterministes du radar et du libellé de fraîcheur ; étendre à la chaîne de cours et de surveillance. |
+
+### Limites d’autonomie
+
+Le calcul et la consultation des données déjà stockées restent locaux.
+L’actualisation de données requiert Internet et un fournisseur disponible.
+Le radar public est hébergé via l’automatisation GitHub existante, pas via
+ChatGPT ; ce n’est pas un service garanti en continu. Les fichiers d’alertes
+publiques sont consommés par Android sans Dot, mais leur mise à jour
+automatique n’est pas assurée par le collecteur RSS. Les dates de dernière
+collecte réussie sont distinctes des heures de vérification et des dates
+de publication des nouvelles. Aucune donnée de positions n’est publiée.

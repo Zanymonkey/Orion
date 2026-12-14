@@ -1,0 +1,96 @@
+import datetime as dt
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import URLError
+
+from collector import MAX_BYTES, UTC, collect, run, write_atomic
+
+
+SOURCES = {"first": "https://first.example", "second": "https://second.example"}
+FIRST = dt.datetime(2026, 12, 14, 8, tzinfo=UTC)
+LATER = FIRST + dt.timedelta(hours=1)
+
+
+def rss(title):
+    return f"""<rss><channel><item><title>{title}</title>
+        <link>https://example.com/{title}</link>
+        <pubDate>Mon, 14 Dec 2026 07:00:00 GMT</pubDate></item></channel></rss>""".encode()
+
+
+def simulate(responses):
+    def fetch(url):
+        response = responses[url]
+        if isinstance(response, Exception):
+            raise response
+        return response
+    return fetch
+
+
+class CollectorTests(unittest.TestCase):
+    def setUp(self):
+        self.ok = simulate({"https://first.example": rss("first"), "https://second.example": rss("second")})
+        self.seed = collect({}, FIRST, self.ok, SOURCES)
+
+    def test_partial_outage_keeps_old_items_and_collects_other_source(self):
+        retrieve = simulate({"https://first.example": URLError("unreachable"),
+                             "https://second.example": rss("new")})
+        result = collect(self.seed, LATER, retrieve, SOURCES)
+        self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
+        self.assertEqual(result["checked_at"], LATER.isoformat())
+        self.assertFalse(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["last_ok_at"], FIRST.isoformat())
+        self.assertEqual(result["sources"]["second"]["last_ok_at"], LATER.isoformat())
+
+    def test_all_outage_and_restart_from_disk(self):
+        down = simulate({u: TimeoutError() for u in SOURCES.values()})
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "radar.json"
+            self.assertTrue(run(out, FIRST, self.ok, SOURCES))
+            self.assertFalse(run(out, LATER, down, SOURCES))
+            failed = json.loads(out.read_text())
+            self.assertEqual(failed["items"], self.seed["items"])
+            self.assertTrue(all(not s["ok"] and s["last_ok_at"] == FIRST.isoformat()
+                                for s in failed["sources"].values()))
+            recovery = LATER + dt.timedelta(hours=1)
+            self.assertTrue(run(out, recovery, self.ok, SOURCES))
+            resumed = json.loads(out.read_text())
+            self.assertEqual(resumed["items"], self.seed["items"])
+            self.assertTrue(all(s["last_ok_at"] == recovery.isoformat() for s in resumed["sources"].values()))
+
+    def test_invalid_or_oversize_response_is_not_a_success(self):
+        for bad in (b"<html>not a feed</html>", b"<rss broken", b"x" * (MAX_BYTES + 1)):
+            with self.subTest(size=len(bad)):
+                retrieve = simulate({"https://first.example": bad, "https://second.example": rss("valid")})
+                result = collect({}, FIRST, retrieve, SOURCES)
+                self.assertIsNone(result["sources"]["first"]["last_ok_at"])
+                self.assertEqual([x["title"] for x in result["items"]], ["valid"])
+
+    def test_atom_and_empty_rss_are_valid(self):
+        atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title>
+            <link href="https://example.com/atom"/><published>2026-12-14T07:00:00Z</published></entry></feed>"""
+        retrieve = simulate({"https://first.example": atom, "https://second.example": b"<rss><channel/></rss>"})
+        result = collect({}, FIRST, retrieve, SOURCES)
+        self.assertEqual(result["items"][0]["published"], "2026-12-14T07:00:00+00:00")
+        self.assertTrue(result["sources"]["second"]["ok"])
+        self.assertEqual(result["sources"]["second"]["entries"], 0)
+
+    def test_interrupted_write_keeps_previous_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "radar.json"
+            write_atomic(out, self.seed)
+            before = out.read_bytes()
+            with patch("collector.os.replace", side_effect=OSError("interrupted")), self.assertRaises(OSError):
+                run(out, LATER, self.ok, SOURCES)
+            self.assertEqual(out.read_bytes(), before)
+            self.assertEqual(list(out.parent.iterdir()), [out])
+
+    def test_corrupt_previous_cache_is_not_silently_discarded(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "radar.json"
+            out.write_text("invalid", encoding="utf-8")
+            with self.assertRaises(json.JSONDecodeError):
+                run(out, FIRST, self.ok, SOURCES)
+            self.assertEqual(out.read_text(), "invalid")

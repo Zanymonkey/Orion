@@ -250,6 +250,25 @@ public final class RuntimeSmoke extends Instrumentation {
         } else throw new IllegalArgumentException("Invalid CI upgrade phase");
     }
 
+    private static void checkRadarDuringOutage(Context context) {
+        android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+        String old = java.time.Instant.now().minus(java.time.Duration.ofHours(5)).toString();
+        try {
+            check(cache.edit().putString("radar_date", java.time.Instant.now().toString())
+                    .putString("radar_success", old).putInt("radar_ok", 0).putInt("radar_total", 4)
+                    .putString("radar_error", "fetch").commit(), "Seed an offline radar cache");
+            View rendered = OrionWidget.views(context, 100000, 0).apply(context, new FrameLayout(context));
+            TextView body = rendered.findViewById(R.id.body);
+            String text = body.getText().toString();
+            check(text.contains("Aucune source") && text.contains("Périmé") && text.contains(old),
+                    "Radar displays last successful date and outage status");
+            check(text.contains("Dernière actualisation en échec"), "Device fetch failure is visible");
+        } finally {
+            cache.edit().remove("radar_date").remove("radar_success").remove("radar_ok")
+                    .remove("radar_total").remove("radar_error").commit();
+        }
+    }
+
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -260,6 +279,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 finish(Activity.RESULT_OK, result);
                 return;
             }
+            runOnMainSync(() -> checkRadarDuringOutage(getTargetContext()));
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;

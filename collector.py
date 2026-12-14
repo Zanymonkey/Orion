@@ -2,7 +2,9 @@
 import datetime as dt
 import hashlib
 import json
+import os
 import pathlib
+import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -15,10 +17,18 @@ SOURCES = {
 }
 OUT = pathlib.Path("data/radar.json")
 UTC = dt.timezone.utc
+MAX_BYTES = 4_000_000
+MAX_ITEMS = 500
 
 def parse(raw, source):
     root = ET.fromstring(raw)
-    for node in root.findall(".//item") + root.findall(".//{*}entry"):
+    if root.tag == "rss" and root.find("channel") is not None:
+        nodes = root.findall("./channel/item")
+    elif root.tag in ("feed", "{http://www.w3.org/2005/Atom}feed"):
+        nodes = root.findall("./{*}entry")
+    else:
+        raise ValueError("Unsupported RSS/Atom document")
+    for node in nodes:
         def get(name):
             child = node.find("{*}" + name)
             return (child.text or "").strip() if child is not None else ""
@@ -42,29 +52,64 @@ def parse(raw, source):
                "url": link, "source": source, "published": published,
                "status": "unreviewed"}
 
-def main():
-    now = dt.datetime.now(UTC)
-    old = json.loads(OUT.read_text()) if OUT.exists() else {}
-    items = {x["id"]: x for x in old.get("items", [])}
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "ORION research RSS reader"})
+    with urllib.request.urlopen(req, timeout=20) as res:
+        return res.read(MAX_BYTES + 1)
+
+
+def collect(previous, now, retrieve=fetch, sources=None):
+    """Reuse the last good items; advance each source clock only on success."""
+    sources = SOURCES if sources is None else sources
+    checked_at = now.astimezone(UTC).isoformat()
+    items = {x["id"]: x for x in previous.get("items", [])}
+    old_health = previous.get("sources", {})
     health = {}
-    for source, url in SOURCES.items():
+    for source, url in sources.items():
+        last_ok_at = old_health.get(source, {}).get("last_ok_at")
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ORION research RSS reader"})
-            with urllib.request.urlopen(req, timeout=20) as res:
-                raw = res.read(4_000_001)
-            if len(raw) > 4_000_000:
-                raise ValueError("feed too large")
+            raw = retrieve(url)
+            if len(raw) > MAX_BYTES:
+                raise ValueError("Feed too large")
             found = list(parse(raw, source))
-            for item in found:
-                items.setdefault(item["id"], item)
-            health[source] = {"ok": True, "entries": len(found)}
-        except Exception as exc:
-            health[source] = {"ok": False, "error": type(exc).__name__}
-    ordered = sorted(items.values(), key=lambda x: x["published"] or "", reverse=True)[:500]
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({"checked_at": now.isoformat(), "sources": health, "items": ordered}, ensure_ascii=False, indent=2))
-    if not any(x["ok"] for x in health.values()):
+        except (OSError, ValueError, ET.ParseError) as exc:
+            health[source] = {"ok": False, "error": type(exc).__name__, "last_ok_at": last_ok_at}
+            continue
+        for item in found:
+            items.setdefault(item["id"], item)
+        health[source] = {"ok": True, "entries": len(found), "last_ok_at": checked_at}
+    ordered = sorted(items.values(), key=lambda x: x["published"] or "", reverse=True)[:MAX_ITEMS]
+    return {"checked_at": checked_at, "sources": health, "items": ordered}
+
+
+def write_atomic(path, payload):
+    """Replace the snapshot only after the new data is complete and on disk."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=".radar-", delete=False) as handle:
+            name = handle.name
+            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(name, path)
+    finally:
+        if name is not None:
+            pathlib.Path(name).unlink(missing_ok=True)
+
+
+def run(path, now, retrieve=fetch, sources=None):
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    snapshot = collect(previous, now, retrieve, sources)
+    write_atomic(path, snapshot)
+    return any(s["ok"] for s in snapshot["sources"].values())
+
+
+def main():
+    if not run(OUT, dt.datetime.now(UTC)):
         raise SystemExit("All feeds failed; check source health")
+
 
 if __name__ == "__main__":
     main()

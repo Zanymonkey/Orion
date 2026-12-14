@@ -4,6 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - collector.py
       - .github/workflows/radar.yml
@@ -19,8 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect public feeds
+        id: collect
         run: python3 collector.py
-      - name: Publish public radar data
+      - name: Publish the snapshot and source health
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
         run: |
           git config user.name "orion-radar[bot]"
           git config user.email "orion-radar@users.noreply.github.com"
