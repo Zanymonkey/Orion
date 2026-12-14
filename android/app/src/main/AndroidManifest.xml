@@ -8,6 +8,7 @@
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
+        <activity android:name=".TwseQuoteActivity" android:exported="false"/>
         <activity android:name=".AssetSearchActivity" android:exported="false"/>
         <activity android:name=".PositionsActivity" android:exported="false"/>
         <activity android:name=".ResearchActivity" android:exported="false"/>

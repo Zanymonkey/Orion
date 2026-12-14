@@ -175,6 +175,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
+                    check(containsText(content, TwseQuoteActivity.LABEL), "TWSE quote entry point");
                     for (int page = 0; page < WidgetStatus.PAGE_COUNT; page++) {
                         View v = OrionWidget.views(a, 100000 + page, page).apply(a, new FrameLayout(a));
                         TextView title = v.findViewById(R.id.title);
@@ -209,6 +210,14 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> {
                 check(containsText(search.getWindow().getDecorView(), "Rechercher dans Wikidata"), "Asset search screen");
                 search.finish();
+            });
+            Activity twse = startActivitySync(new Intent(getTargetContext(), TwseQuoteActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View content = twse.getWindow().getDecorView();
+                check(containsText(content, "Lire la dernière séance publiée"), "TWSE quote manual fetch");
+                check(containsText(content, "Open Government Data License v1.0"), "TWSE attribution in app");
+                twse.finish();
             });
             Activity positions = startActivitySync(new Intent(getTargetContext(), PositionsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

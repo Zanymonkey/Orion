@@ -46,6 +46,11 @@ jobs:
           mkdir -p /tmp/orion-research-test
           javac -encoding UTF-8 -d /tmp/orion-research-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/tests/PriceResearchCheck.java
           python3 -B android/tests/research-parity.py /tmp/orion-research-test
+      - name: Validate TWSE CSV with synthetic data
+        run: |
+          mkdir -p /tmp/orion-twse-test
+          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java
+          java -cp /tmp/orion-twse-test org.orion.radar.TwseDailyQuoteCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK signature and manifest
         run: |

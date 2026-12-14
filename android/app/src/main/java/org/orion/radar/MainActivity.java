@@ -70,6 +70,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         search.setText("Rechercher un actif par nom");
         search.setOnClickListener(v -> startActivity(new Intent(this, AssetSearchActivity.class)));
         root.addView(search);
+        Button twse = new Button(this);
+        twse.setText(TwseQuoteActivity.LABEL);
+        twse.setOnClickListener(v -> startActivity(new Intent(this, TwseQuoteActivity.class)));
+        root.addView(twse);
         Button positions = new Button(this);
         positions.setText("Gérer les positions locales");
         positions.setOnClickListener(v -> startActivity(new Intent(this, PositionsActivity.class)));

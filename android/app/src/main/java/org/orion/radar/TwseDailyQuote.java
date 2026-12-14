@@ -1,0 +1,96 @@
+package org.orion.radar;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.Reader;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecimal high,
+                      BigDecimal low, BigDecimal close) {
+    static final String DATASET = "https://data.gov.tw/en/datasets/11549";
+    static final String URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data";
+    static final String LICENSE = "https://data.gov.tw/en/license";
+    private static final List<String> HEADER = List.of("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
+            "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數");
+
+    static boolean validCode(String code) { return code.matches("[0-9]{4,6}[A-Z]{0,2}"); }
+
+    static TwseDailyQuote lookup(Reader input, String code, LocalDate today) throws IOException {
+        if (!validCode(code)) throw new IllegalArgumentException("Code TWSE invalide.");
+        BufferedReader reader = new BufferedReader(input);
+        String header = reader.readLine();
+        if (header != null && header.startsWith("\uFEFF")) header = header.substring(1);
+        if (header == null || !fields(header).equals(HEADER))
+            throw new IllegalArgumentException("Format TWSE non reconnu.");
+        TwseDailyQuote found = null;
+        int lines = 0;
+        for (String line; (line = reader.readLine()) != null;) {
+            if (++lines > 5_000 || line.length() > 2_000)
+                throw new IllegalArgumentException("Export TWSE trop volumineux.");
+            if (line.trim().isEmpty()) continue;
+            List<String> cells = fields(line);
+            if (cells.size() != HEADER.size()) throw new IllegalArgumentException("Ligne TWSE incomplète.");
+            if (!code.equals(cells.get(1))) continue;
+            if (found != null) throw new IllegalArgumentException("Plusieurs lignes pour le même code.");
+            String date = cells.get(0);
+            if (!date.matches("[0-9]{7}")) throw new IllegalArgumentException("Date TWSE invalide.");
+            int year = Integer.parseInt(date.substring(0, 3));
+            if (year < 1) throw new IllegalArgumentException("Année TWSE invalide.");
+            LocalDate session = LocalDate.of(year + 1911, Integer.parseInt(date.substring(3, 5)),
+                    Integer.parseInt(date.substring(5, 7)));
+            if (session.isAfter(today)) throw new IllegalArgumentException("Date TWSE future.");
+            BigDecimal open = price(cells.get(5)), high = price(cells.get(6)),
+                    low = price(cells.get(7)), close = price(cells.get(8));
+            if (low.compareTo(open.min(close)) > 0 || open.max(close).compareTo(high) > 0)
+                throw new IllegalArgumentException("Prix TWSE incohérents.");
+            found = new TwseDailyQuote(code, session, open, high, low, close);
+        }
+        if (found == null) throw new IllegalArgumentException("Code absent du dernier export TWSE.");
+        return found;
+    }
+
+    private static BigDecimal price(String value) {
+        if (!value.matches("[0-9]{1,10}(\\.[0-9]{1,6})?"))
+            throw new IllegalArgumentException("Prix TWSE non disponible.");
+        BigDecimal price = new BigDecimal(value);
+        if (price.signum() <= 0) throw new IllegalArgumentException("Prix TWSE non disponible.");
+        return price;
+    }
+
+    private static List<String> fields(String line) {
+        List<String> fields = new ArrayList<>();
+        StringBuilder value = new StringBuilder();
+        boolean quoted = false, closed = false;
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (quoted) {
+                if (c != '"') value.append(c);
+                else if (i + 1 < line.length() && line.charAt(i + 1) == '"') { value.append(c); i++; }
+                else { quoted = false; closed = true; }
+            } else if (c == ',') {
+                fields.add(value.toString());
+                value.setLength(0);
+                closed = false;
+            } else if (closed) throw new IllegalArgumentException("CSV TWSE invalide.");
+            else if (c == '"' && value.length() == 0) quoted = true;
+            else if (c == '"') throw new IllegalArgumentException("CSV TWSE invalide.");
+            else value.append(c);
+        }
+        if (quoted) throw new IllegalArgumentException("CSV TWSE incomplet.");
+        fields.add(value.toString());
+        return fields;
+    }
+
+    String display(LocalDate today, String sourceHash) {
+        return "XTAI:" + code + " · Séance " + session + " (Taïwan)"
+                + (session.isBefore(today.minusDays(4)) ? "\nDonnées anciennes (plus de 4 jours calendaires)." : "")
+                + "\nClôture : " + close.toPlainString() + " TWD"
+                + "\nOuverture : " + open.toPlainString() + " · Haut : " + high.toPlainString()
+                + " · Bas : " + low.toPlainString() + " TWD"
+                + "\nDonnées de fin de séance non ajustées. Pas de temps réel ni d’historique."
+                + "\nSHA-256 de l’export : " + sourceHash;
+    }
+}
