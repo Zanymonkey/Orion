@@ -56,6 +56,11 @@ jobs:
           mkdir -p /tmp/orion-backup-test
           javac -encoding UTF-8 -d /tmp/orion-backup-test android/app/src/main/java/org/orion/radar/PositionBackupCrypto.java android/tests/PositionBackupCryptoCheck.java
           java -cp /tmp/orion-backup-test org.orion.radar.PositionBackupCryptoCheck
+      - name: Validate opt-in strategy snapshot
+        run: |
+          mkdir -p /tmp/orion-strategy-widget-test
+          javac -encoding UTF-8 -d /tmp/orion-strategy-widget-test android/app/src/main/java/org/orion/radar/StrategyWidgetSummary.java android/tests/StrategyWidgetSummaryCheck.java
+          java -cp /tmp/orion-strategy-widget-test org.orion.radar.StrategyWidgetSummaryCheck
       - name: Validate opt-in portfolio summary
         run: |
           mkdir -p /tmp/orion-portfolio-test
