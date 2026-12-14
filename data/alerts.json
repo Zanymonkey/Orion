@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T17:58:51Z",
+  "updated_at": "2026-12-14T19:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-are-credit-consolidation",
+      "published_at": "2026-12-14T19:15:00Z",
+      "title": "Aecon : consolidation des lignes de crédit à 1 Md CAD jusqu’en 2030",
+      "summary": "Aecon a regroupé ses facilités existantes en une ligne renouvelable syndiquée engagée de 1 Md CAD, échéance décembre 2030. Selon l’émetteur, coûts d’emprunt réduits et capacité accrue de lettres de crédit. Ce n’est pas un milliard de trésorerie nouvelle. Le carnet de commandes atteignait 14,559 Md CAD au 30 septembre 2026, dont de grands projets nucléaires et d’infrastructures. La souplesse financière peut faciliter leur exécution.",
+      "priority": "medium",
+      "ticker": "ARE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421126/0/en/aecon-consolidates-and-extends-credit-facilities-into-1-billion-syndicated-revolving-credit-facility-and-announces-next-quarterly-dividend.html",
+        "https://www.globenewswire.com/news-release/2026/10/29/3391891/0/en/aecon-reports-third-quarter-2026-results.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Économies d’intérêts non chiffrées, covenants, besoins en fonds de roulement et risques d’exécution des grands contrats. Vérifier conditions financières, encours tirés, conversion du carnet en flux de trésorerie et dette nette."
+    },
+    {
+      "id": "2026-12-14-venezuela-dacion-primavera-start",
+      "published_at": "2026-12-14T19:15:00Z",
+      "title": "Venezuela : Primavera confirme la prise en charge opérationnelle du bloc pétrolier Dación",
+      "summary": "Primavera, société non cotée, annonce avoir pris le contrôle opérationnel de cinq champs pétroliers et gaziers le 1er décembre, un mois en avance, sous contrat de 25 ans avec PDVSA. Le programme prévoit la remise en service de puits en 2027; le partenaire coté Weatherford avait annoncé son contrat pluriannuel à 8 h ET le même jour. Le nouveau fait est la prise en charge effective, pas le contrat Weatherford déjà public. Signal de réouverture industrielle et de demande potentielle de services pétroliers, sans production additionnelle chiffrée.",
+      "priority": "medium",
+      "ticker": "WFRD",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/primavera-begins-operations-at-dacion-block-in-eastern-venezuela-ahead-of-schedule-302966917.html",
+        "https://www.weatherford.com/investor-relations/investor-news-and-events/news/news-article/?ItemID=19051"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Risque politique et réglementaire, sanctions et autorisations, financement intégral par Primavera, installations vieillissantes et teneur en eau supérieure à 90 %. Valeur du contrat Weatherford et gains de production non communiqués. Vérifier volumes effectivement produits, investissements, paiements et conditions d’exportation."
+    },
     {
       "id": "2026-12-14-nxi-restructuring-housing",
       "published_at": "2026-12-14T17:00:00Z",
