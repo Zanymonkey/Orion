@@ -20,6 +20,18 @@ autorisée dotée d’un répertoire persistant. Les jours fériés ou en cas de
 retard, garder la date de la dernière séance publiée et ne jamais la
 présenter comme une séance du jour.
 
+Le champ de journal `session_status` compare la séance reçue au calendrier
+prévisionnel de Taipei, sans requête supplémentaire. La période officielle
+prise en charge va du 24 décembre 2026 au 31 décembre 2027. Une fermeture
+prévue avec la dernière séance attendue est distincte d’une séance antérieure
+un jour de cotation prévu. Hors période, une séance antérieure est signalée
+sans conclure à un retard. Les fermetures imprévues et la publication réelle
+ne sont pas prédites. Les anomalies sont visibles sans écraser les archives
+ni changer le calendrier de lancement.
+Source : Taiwan Stock Exchange / FSC, [jeu 11761](https://data.gov.tw/en/datasets/11761)
+et [avis 1150207467](https://wwwc.twse.com.tw/IIH2/en/announce/), dates
+converties en ISO ; Open Government Data License v1.0 pour le jeu 11761.
+
 **Attribution :** Taiwan Stock Exchange (TWSE) ; Securities and Futures Bureau,
 Financial Supervisory Commission, Taiwan ; Daily Trading Information of Listed
 Stocks, jeu 11549, lancé en 2017 (aucun numéro de version des données indiqué).
