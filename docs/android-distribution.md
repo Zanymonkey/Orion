@@ -147,10 +147,11 @@ Ce n'est pas une preuve de compilation reproductible ni un test physique.
 
 14 décembre : PR 25 intégrée (e76c50d81be092d415b560add48f2e2532dd99ea),
 CI Android [49383633234](https://github.com/Zanymonkey/Orion/actions/runs/49383633234)
-verte. Préparation non signée contrôlée en CI, aucun APK de distribution
-signé. Trois groupes de tests ZIP synthétiques réussis localement pour le
-nouveau comparateur ; leur intégration à la CI existante reste à vérifier.
-Aucune clé, permission, dépendance, publication d'APK ni horaire ajouté.
-Prochaine étape : vérifier la CI de ce lot, puis comparer les fichiers
-réels lors d'une signature sous garde du mainteneur ; avancer sur les
-parcours indépendants si cette garde ou le téléphone ne sont pas disponibles.
+verte. La CI du comparateur répète maintenant la signature sur le véritable
+APK release non-débogable avec une clé jetable du runner. Elle vérifie
+l'alignement, la correspondance des entrées ZIP, la signature à partir du
+certificat extrait indépendamment, et le refus d'une autre empreinte. Les
+fichiers du test ne sont pas publiés. Cette répétition n'établit ni la
+garde d'une clé de distribution, ni l'installation de l'APK release sur
+un appareil. Les tests instrumentés debug restent séparés. Aucun nouvel
+horaire, permission, service ou runner payant.
