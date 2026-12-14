@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T19:58:51Z",
+  "updated_at": "2026-12-14T20:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-kura-ziftomenib-ash",
+      "published_at": "2026-12-14T20:45:00Z",
+      "title": "Kura Oncology / Kyowa Kirin : nouvelles données sur le ziftomenib en première ligne",
+      "summary": "Communiqué du 14 décembre relayé à 15 h 45 EST : dans KOMET-007, la combinaison avec quizartinib et chimiothérapie a produit 26/26 rémissions complètes composites chez les patients évaluables, dont 24 rémissions complètes; 29 patients traités, trois sortis avant évaluation. Dans un autre bras, 34/40 rémissions composites avec venetoclax/azacitidine, durée médiane non atteinte après 14,9 mois de suivi. Ces données soutiennent le développement en première ligne et la phase 3 KOMET-017, avec potentiel d'élargissement commercial si confirmé.",
+      "priority": "medium",
+      "ticker": "KURA",
+      "sources": [
+        "https://www.stocktitan.net/news/KURA/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-qstvd33dn6cj.html",
+        "https://kkna-public-relation-frontend-uat.azurewebsites.net/media-center/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-ziftomenib-s-potential-best-in-class-profile-across-multiple-aml-settings-genotypes-and-combination-regimens/"
+      ],
+      "horizon": "18–48 mois",
+      "risks": "Petits effectifs, absence de comparaison randomisée dans ces bras, suivi court du quadruplet; 26/29 événements indésirables apparus sous traitement de grade 3 ou supérieur, dont 8/29 attribués au ziftomenib. Risques cliniques, réglementaires, concurrentiels et de financement. Vérifier phase 3, survie, tolérance et conférence du 15 décembre; aucune extension d'indication acquise."
+    },
     {
       "id": "2026-12-14-are-credit-consolidation",
       "published_at": "2026-12-14T19:15:00Z",
