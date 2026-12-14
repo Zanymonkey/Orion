@@ -79,7 +79,7 @@ jobs:
       - name: Prepare unsigned release (not distributed)
         run: |
           python3 -B android/tests/prepare-release-check.py
-          python3 -B android/prepare-release.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" --version-code 3 --output "$RUNNER_TEMP/orion-release-unsigned.apk"
+          python3 -B android/prepare-release.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" --source-commit "$GITHUB_SHA" --version-code 3 --output "$RUNNER_TEMP/orion-release-unsigned.apk"
       - name: Verify APK signature and manifest
         run: |
           APK=android/app/build/outputs/apk/debug/app-debug.apk

@@ -42,23 +42,29 @@ et [signature d’applications](https://developer.android.com/studio/publish/app
 
 ## Préparation de la version de distribution, sans clé sur GitHub
 
-Depuis un clone local de confiance, avec JDK 17, Gradle 8.9, Python 3.11+
+Choisir le SHA Git complet d’un commit de `main` dont la CI **Android APK**
+a réussi, et conserver le lien exact de cette exécution. Depuis un clone
+neuf de confiance, sans fichiers locaux ignorés préexistants, avec JDK 17, Gradle 8.9, Python 3.11+
 et SDK Android 35 / Build Tools 35.0.0, choisir un dossier privé hors de
 tout dépôt Git. Le code version doit augmenter par rapport au dernier APK
 de distribution réellement signé ; la valeur 3 ci-dessous est un exemple
 de premier candidat, pas une version publiée.
 
 ```sh
+git switch --detach "$ORION_SOURCE_COMMIT"
 umask 077
 mkdir -p "$HOME/orion-release"
 python3 -B android/prepare-release.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
+    --source-commit "$ORION_SOURCE_COMMIT" \
     --version-code 3 --output "$HOME/orion-release/ORION-3-unsigned.apk"
 ```
 
 Le script construit la variante release non-débogable, aligne le fichier,
 contrôle le paquet, le code version et l'API minimale puis imprime son
-SHA-256. Il ne signe rien, ne remplace aucun fichier existant et ne crée
+SHA-256 avec le commit Git, vérifié avant et après le build. Les modifications
+suivies et les fichiers non suivis non ignorés sont refusés ; la vérification
+Git ne contrôle ni les fichiers ignorés ni la chaîne d’outils locale. Il ne signe rien, ne remplace aucun fichier existant et ne crée
 aucun APK installable. La CI Android existante exécute la même préparation
 avec une version de test ; le résultat non signé reste temporaire, sans
 nouvel artifact, horaire, permission ou runner payant. Le debug habituel
@@ -87,14 +93,28 @@ d'un debug de certificat différent reste impossible ; préserver et
 vérifier l'export chiffré avant toute migration, sans désinstaller sur
 simple échec de mise à jour.
 
+### Reçu de la première distribution et des mises à jour
+
+Conserver dans un même reçu : SHA Git complet, lien de la CI verte pour
+ce SHA, code version, SHA-256 de l’APK non signé du reçu de préparation,
+SHA-256 de l’APK signé fourni par le vérificateur, et empreinte SHA-256
+du certificat de distribution connue indépendamment. Comparer les codes
+version et l’empreinte du certificat avant publication. Ne pas mettre
+les chemins locaux, la clé ni les mots de passe dans le reçu.
+
+Les deux hachages APK sont différents par construction. Ce reçu permet
+de retrouver les fichiers vérifiés et le commit testé ; ce n’est ni
+un build reproductible ni une preuve cryptographique que seule la
+signature a changé. La CI teste séparément la construction sans clé,
+et n’est pas signataire du fichier livré.
+
 Sources : https://developer.android.com/build/building-cmdline ,
 https://developer.android.com/tools/apksigner et
 https://docs.github.com/en/actions/concepts/billing-and-usage (runners
 standard du dépôt public gratuits ; quotas de compte non accessibles).
 
-14 décembre : trois groupes de tests déterministes locaux (version,
-manifeste, destination) réussis. CI release réelle à vérifier avant
-intégration ; aucune clé créée, aucune signature durable, aucun essai
+14 décembre : tests de version, manifeste, destination et état Git ajoutés.
+Vérifier la CI du SHA exact avant intégration ; aucune clé créée, aucune signature durable, aucun essai
 physique. Prochaine étape : contrôler la CI de ce candidat, puis préparer
 la signature locale sous garde du mainteneur ; avancer sur les données et
 le widget indépendamment de cette garde.

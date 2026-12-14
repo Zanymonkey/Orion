@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 import unittest
 
@@ -24,6 +25,34 @@ class PrepareReleaseCheck(unittest.TestCase):
                     BADGING + "application-debuggable\n", BADGING + BADGING):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 P["check_badging"](bad, 3)
+
+    def test_pinned_clean_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-C", tmp, *args], text=True, stderr=subprocess.PIPE).strip()
+            git("init", "--quiet")
+            source = root / "source.txt"
+            source.write_text("test fixture", encoding="utf-8")
+            git("add", source.name)
+            git("-c", "user.name=ORION test", "-c", "user.email=fixture@example.invalid",
+                "commit", "--quiet", "-m", "Synthetic checkout")
+            head = git("rev-parse", "HEAD")
+            self.assertEqual(P["check_source"](head, root), head)
+            for wrong in ("0" * 40, head[:12]):
+                with self.assertRaises(ValueError):
+                    P["check_source"](wrong, root)
+            (root / "untracked.txt").touch()
+            with self.assertRaises(ValueError):
+                P["check_source"](head, root)
+            (root / "untracked.txt").unlink()
+            source.write_text("locally modified", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                P["check_source"](head, root)
+            git("add", source.name)
+            with self.assertRaises(ValueError):
+                P["check_source"](head, root)
 
     def test_output(self):
         with tempfile.TemporaryDirectory() as tmp:

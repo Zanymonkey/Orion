@@ -38,7 +38,23 @@ def check_badging(badging, expected):
         raise ValueError("debuggable APK refused")
 
 
-def prepare(build_tools, version, output):
+def check_source(expected, root=ROOT):
+    if not re.fullmatch(r"[0-9a-f]{40}", expected):
+        raise ValueError("use the full lowercase Git commit SHA")
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "--no-optional-locks", "-C", str(root), *args],
+            text=True, encoding="utf-8", timeout=30,
+        )
+    if git("rev-parse", "--verify", "HEAD").strip() != expected:
+        raise ValueError("checked-out Git commit does not match the requested SHA")
+    if git("status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none"):
+        raise ValueError("release preparation requires a clean checkout")
+    return expected
+
+
+def prepare(build_tools, version, output, source_commit):
+    check_source(source_commit)
     target = output_path(output)
     gradle = shutil.which("gradle")
     if not gradle:
@@ -54,23 +70,28 @@ def prepare(build_tools, version, output):
         badging = subprocess.check_output([str(build_tools / "aapt"), "dump", "badging", str(aligned)],
                                           text=True, encoding="utf-8", timeout=60)
         check_badging(badging, version)
+        check_source(source_commit)
         with aligned.open("rb") as source, target.open("xb") as dest:
             shutil.copyfileobj(source, dest)
     with target.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    print(json.dumps({"status": "unsigned_not_installable", "version_code": version, "sha256": digest}))
+    print(json.dumps({"status": "unsigned_not_installable", "source_commit": source_commit,
+                      "git_status_clean": True, "version_code": version, "unsigned_sha256": digest}))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-tools", type=Path, required=True)
+    parser.add_argument("--source-commit", required=True)
     parser.add_argument("--version-code", type=version_code, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        prepare(args.build_tools.resolve(strict=True), args.version_code, args.output)
-    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        prepare(args.build_tools.resolve(strict=True), args.version_code, args.output, args.source_commit)
+    except (OSError, UnicodeError, subprocess.SubprocessError) as exc:
         parser.exit(1, f"Unsigned build refused: {type(exc).__name__}\n")
+    except ValueError as exc:
+        parser.exit(1, f"Unsigned build refused: {exc}\n")
 
 
 if __name__ == "__main__":
