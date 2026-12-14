@@ -1,0 +1,33 @@
+package org.orion.radar;
+import java.util.ArrayList;
+import java.util.List;
+
+final class LocalAssetIndexCheck {
+    private static void check(boolean ok) { if (!ok) throw new AssertionError(); }
+    private static void rejects(Runnable action) {
+        try { action.run(); } catch (IllegalArgumentException expected) { return; }
+        throw new AssertionError("Expected rejection");
+    }
+    public static void main(String[] args) {
+        var a = new LocalAssetIndex.Entry("Énergie fictive", "EF", "XPAR", "FR0000000001", "123");
+        var b = new LocalAssetIndex.Entry("Énergie fictive", "EF", "XBRU", "FR0000000001", "123");
+        var c = new LocalAssetIndex.Entry("Autre énergie", "AE", "XPAR", "", "");
+        var index = new LocalAssetIndex(List.of(a, b, c, a));
+        check(index.size() == 3);
+        check(index.search("ef").total() == 2);
+        check(index.search("FR0000000001").total() == 2);
+        check(index.search("ENERGIE").entries().get(0).equals(b));
+        check(index.search("energie fictive").total() == 2);
+        check(index.search("不存在").total() == 0);
+        check(index.search("   ").total() == 0);
+        rejects(() -> index.search("a".repeat(101)));
+        rejects(() -> new LocalAssetIndex.Entry("test\n", "X", "Y", "", ""));
+        rejects(() -> new LocalAssetIndex.Entry("test", "X", "Y", "INVALID", ""));
+        rejects(() -> new LocalAssetIndex(List.of()));
+        List<LocalAssetIndex.Entry> many = new ArrayList<>();
+        for (int i=0;i<50;i++) many.add(new LocalAssetIndex.Entry("Test " + i, "T"+i, "X", "", ""));
+        var result = new LocalAssetIndex(many).search("test");
+        check(result.entries().size() == 30 && result.total() == 50);
+        System.out.println("Local asset index: 12 checks passed");
+    }
+}

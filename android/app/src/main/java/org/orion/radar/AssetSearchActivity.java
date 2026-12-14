@@ -17,11 +17,20 @@ import org.json.JSONException;
 
 import java.io.IOException;
 import java.util.List;
+import java.io.InputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public final class AssetSearchActivity extends Activity {
     private EditText name;
     private Button submit;
     private LinearLayout results;
+    private static final int IMPORT_REGISTRY = 3;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private LocalAssetRegistry registry;
+    private Button importRegistry, searchRegistry, clearRegistry;
+    private TextView registryStatus;
+    private boolean busy;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -35,13 +44,13 @@ public final class AssetSearchActivity extends Activity {
         label(content, "Le nom recherché est envoyé à Wikidata. Les correspondances et identifiants sont indicatifs. "
                 + "Confirmez la place et le titre auprès d’une source officielle.");
         name = new EditText(this);
-        name.setHint("Ex. Toyota");
+        name.setHint("Nom, ticker ou ISIN");
         name.setSingleLine();
         name.setFilters(new InputFilter[] { new InputFilter.LengthFilter(100) });
         name.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         name.setOnEditorActionListener((view, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
-            search();
+            if (registry != null) searchLocal(); else search();
             return true;
         });
         content.addView(name);
@@ -49,6 +58,28 @@ public final class AssetSearchActivity extends Activity {
         submit.setText("Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
         content.addView(submit);
+        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Le bouton Wikidata reste une recherche en ligne distincte.");
+        importRegistry = new Button(this);
+        importRegistry.setText("Importer un registre local");
+        importRegistry.setOnClickListener(v -> chooseRegistry());
+        content.addView(importRegistry);
+        searchRegistry = new Button(this);
+        searchRegistry.setText("Rechercher hors ligne");
+        searchRegistry.setEnabled(false);
+        searchRegistry.setOnClickListener(v -> searchLocal());
+        content.addView(searchRegistry);
+        clearRegistry = new Button(this);
+        clearRegistry.setText("Oublier le registre local");
+        clearRegistry.setEnabled(false);
+        clearRegistry.setOnClickListener(v -> {
+            registry = null;
+            name.setText("");
+            results.removeAllViews();
+            registryStatus.setText("Aucun registre chargé.");
+            setBusy(false);
+        });
+        content.addView(clearRegistry);
+        registryStatus = label(content, "Aucun registre chargé.");
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
         content.addView(results);
@@ -57,29 +88,121 @@ public final class AssetSearchActivity extends Activity {
     }
 
     private void search() {
-        if (!submit.isEnabled()) return;
+        if (busy) return;
         String query = name.getText().toString().trim();
         if (query.isEmpty()) {
             name.setError("Saisissez un nom");
             return;
         }
-        submit.setEnabled(false);
+        setBusy(true);
         results.removeAllViews();
         label(results, "Recherche…");
-        new Thread(() -> {
+        worker.execute(() -> {
             List<WikidataAssets.Match> matches;
             try {
                 matches = WikidataAssets.search(query);
-            } catch (IOException | JSONException e) {
+            } catch (IOException | JSONException | RuntimeException e) {
                 matches = null;
             }
             List<WikidataAssets.Match> found = matches;
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
-                submit.setEnabled(true);
+                setBusy(false);
                 showMatches(found);
             });
-        }, "orion-asset-search").start();
+        });
+    }
+
+    private void setBusy(boolean value) {
+        busy = value;
+        name.setEnabled(!value);
+        submit.setEnabled(!value);
+        importRegistry.setEnabled(!value);
+        searchRegistry.setEnabled(!value && registry != null);
+        clearRegistry.setEnabled(!value && registry != null);
+    }
+
+    private void chooseRegistry() {
+        if (busy) return;
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("application/json");
+        try { startActivityForResult(intent, IMPORT_REGISTRY); }
+        catch (ActivityNotFoundException e) { registryStatus.setText("Sélecteur indisponible."); }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != IMPORT_REGISTRY || resultCode != RESULT_OK || data == null || data.getData() == null || busy) return;
+        Uri uri = data.getData();
+        setBusy(true);
+        registryStatus.setText("Lecture du registre local…");
+        worker.execute(() -> {
+            LocalAssetRegistry loaded = null;
+            try (InputStream input = getContentResolver().openInputStream(uri)) {
+                loaded = LocalAssetRegistry.read(input);
+            } catch (IOException | JSONException | RuntimeException e) {
+                // Never log a private file, URI, search or provider payload.
+            }
+            LocalAssetRegistry candidate = loaded;
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) return;
+                if (candidate == null) {
+                    registryStatus.setText("Import refusé : vérifier le format et la taille."
+                            + (registry == null ? "" : "\nRegistre précédent conservé.\n" + registry.description()));
+                    setBusy(false);
+                } else installRegistry(candidate);
+            });
+        });
+    }
+
+    void installRegistry(LocalAssetRegistry loaded) {
+        registry = loaded;
+        registryStatus.setText(loaded.description());
+        results.removeAllViews();
+        setBusy(false);
+    }
+
+    private void searchLocal() {
+        if (busy || registry == null) return;
+        String query = name.getText().toString().trim();
+        if (query.isEmpty()) { name.setError("Saisissez un nom, ticker ou ISIN"); return; }
+        LocalAssetRegistry selected = registry;
+        setBusy(true);
+        results.removeAllViews();
+        label(results, "Recherche locale…");
+        worker.execute(() -> {
+            LocalAssetIndex.Results found = selected.index().search(query);
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) return;
+                setBusy(false);
+                showLocalResults(found);
+            });
+        });
+    }
+
+    void showLocalResults(LocalAssetIndex.Results found) {
+        results.removeAllViews();
+        label(results, "Registre local · " + found.total() + " correspondance(s)"
+                + (found.total() > found.entries().size() ? " · 30 premières affichées, affiner la recherche" : ""));
+        for (LocalAssetIndex.Entry entry : found.entries()) {
+            TextView detail = label(results, entry.name() + "\n" + entry.ticker() + " · " + entry.market()
+                    + (entry.isin().isEmpty() ? "" : "\nISIN : " + entry.isin())
+                    + (entry.cik().isEmpty() ? "" : "\nCIK : " + entry.cik()));
+            detail.setTextIsSelectable(true);
+        }
+        if (!found.entries().isEmpty()) {
+            label(results, "Vérifier l’identité, la devise et la place auprès du fournisseur de cours. Ce registre ne fournit aucun prix.");
+            Button analysis = new Button(this);
+            analysis.setText("Analyser un historique autorisé");
+            analysis.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
+            results.addView(analysis);
+        }
+    }
+
+    @Override protected void onDestroy() {
+        worker.shutdownNow();
+        registry = null;
+        super.onDestroy();
     }
 
     private void showMatches(List<WikidataAssets.Match> matches) {
