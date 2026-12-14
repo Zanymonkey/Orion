@@ -13,6 +13,14 @@ final class AlertPolicy {
         catch (RuntimeException e) { return true; }
     }
 
+    static String deliveryStatus(boolean optedIn, boolean systemAllowed, boolean channelAllowed, boolean scheduled) {
+        if (!optedIn) return "Désactivées dans ORION";
+        if (!systemAllowed) return "Bloquées par les réglages Android";
+        if (!channelAllowed) return "Canal de notification désactivé ou absent";
+        if (!scheduled) return "Actualisation non planifiée : désactiver puis réactiver l’option";
+        return "Activées · actualisation planifiée par Android (délai variable)";
+    }
+
     static boolean shouldNotify(Instant since, Instant seen, Instant feedDate,
                                 Instant published, Instant now) {
         return since != null && seen != null && published != null

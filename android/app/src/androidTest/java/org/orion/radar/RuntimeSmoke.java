@@ -230,10 +230,18 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static boolean awaitNotifications(NotificationManager manager, int expected) {
+        long deadline = SystemClock.elapsedRealtime() + 3000;
+        while (manager.getActiveNotifications().length != expected && SystemClock.elapsedRealtime() < deadline)
+            SystemClock.sleep(50);
+        return manager.getActiveNotifications().length == expected;
+    }
+
     private void checkPublicNotifications(Context context) {
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
         JobScheduler scheduler = context.getSystemService(JobScheduler.class);
         check(!LocalAlertNotifications.enabled(context), "Notifications opt-in defaults off");
+        check(LocalAlertNotifications.status(context).startsWith("Désactivées"), "Disabled status");
         Instant now = Instant.now();
         LocalAlertNotifications.afterFeed(context, now, now, "Disabled fixture");
         check(notifications.getActiveNotifications().length == 0, "Disabled means no notification");
@@ -246,17 +254,33 @@ public final class RuntimeSmoke extends Instrumentation {
                     .anyMatch(job -> job.isPeriodic() && job.isPersisted()
                             && job.getService().getClassName().equals(PublicAlertRefresh.class.getName())),
                     "Periodic refresh persists independently of a widget");
+            check(LocalAlertNotifications.status(context).startsWith("Activées"), "Effective notification status");
+            int jobId = scheduler.getAllPendingJobs().stream()
+                    .filter(job -> job.getService().getClassName().equals(PublicAlertRefresh.class.getName()))
+                    .findFirst().orElseThrow().getId();
+            scheduler.cancel(jobId);
+            check(LocalAlertNotifications.status(context).startsWith("Actualisation non"), "Missing schedule is visible");
+            check(LocalAlertNotifications.enable(context), "Explicit re-enable restores existing schedule");
+            check(LocalAlertNotifications.status(context).startsWith("Activées"), "Schedule restored");
+            Instant future = Instant.now().plusSeconds(60);
+            LocalAlertNotifications.afterFeed(context, future, future, "Future fixture");
+            SystemClock.sleep(250);
+            check(notifications.getActiveNotifications().length == 0, "Future notification rejected");
             SystemClock.sleep(250);
             Instant published = Instant.now();
             LocalAlertNotifications.afterFeed(context, published, published, "New priority fixture");
-            long deadline = SystemClock.elapsedRealtime() + 3000;
-            while (notifications.getActiveNotifications().length == 0 && SystemClock.elapsedRealtime() < deadline)
-                SystemClock.sleep(50);
-            check(notifications.getActiveNotifications().length == 1, "Priority notification delivered by Android");
+            check(awaitNotifications(notifications, 1), "Priority notification delivered by Android");
             notifications.cancelAll();
+            check(awaitNotifications(notifications, 0), "Notification cleared");
             LocalAlertNotifications.afterFeed(context, published, published, "Duplicate fixture");
             SystemClock.sleep(250);
             check(notifications.getActiveNotifications().length == 0, "No repeat Android notification");
+            Instant second = Instant.now();
+            LocalAlertNotifications.afterFeed(context, second, second, "Second priority fixture");
+            check(awaitNotifications(notifications, 1), "Second priority notification delivered");
+            LocalAlertNotifications.disable(context);
+            check(awaitNotifications(notifications, 0), "Opt-out clears active notification");
+            check(LocalAlertNotifications.status(context).startsWith("Désactivées"), "Opt-out status");
         } finally {
             LocalAlertNotifications.disable(context);
         }

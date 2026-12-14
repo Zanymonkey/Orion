@@ -85,3 +85,7 @@ que deux APK issus de runners différents sont compatibles. Le certificat peut
 contenant des positions pour en essayer une autre. Le test ne crée ni
 certificat de distribution ni procédure de récupération de données.
 [Conditions de mise à jour Android](https://developer.android.com/google/play/app-updates).
+
+## 14 décembre — état effectif des notifications (candidat)
+
+Le contrôle local distingue l’opt-in ORION des réglages Android : permission globale, canal désactivé ou absent, et présence du job périodique existant. L’écran relit ces états au retour dans l’application. Une planification ne garantit pas la ponctualité des notifications. Si le job est absent, l’option indique comment le réactiver explicitement ; le statut ne crée aucun job. Les notifications bloquées par Android ne sont pas rejouées ensuite (politique existante de déduplication). Le canal est vérifié avant d’émettre. Aucune nouvelle permission, dépendance, requête ni horaire. Les tests déterministes couvrent les 16 combinaisons d’état et les 11 contrôles historiques ; le test instrumenté couvre notamment notification effective, date future, doublon, job absent, désactivation avec avis actif et annulation du job. Les 27 contrôles Java ont réussi localement ; le test instrumenté du candidat attend la CI. Pas de test physique ni modification des réglages Android réels de l’utilisateur.

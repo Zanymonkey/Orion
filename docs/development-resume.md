@@ -24,3 +24,9 @@ signature de débogage qui peut varier entre builds. Une signature de
 distribution stable exige un stockage privé approuvé de la clé ; ne pas
 mettre de clé dans le dépôt. Les versions natives iPhone, Mac et Windows
 restent distinctes de la PWA actuelle.
+
+## 14 décembre — reprise après PR 13 et 14
+
+Les PR [13](https://github.com/Zanymonkey/Orion/pull/13) et [14](https://github.com/Zanymonkey/Orion/pull/14) sont fusionnées. Le [build 49322098723](https://github.com/Zanymonkey/Orion/actions/runs/49322098723), commit `d2132f4581ca5bfc2e1a563d6ede2f20bf34d069`, a réussi la compilation, la vérification de signature et les tests instrumentés API 35 (notification locale, widget, association et continuité de mise à jour compatible). Le [ZIP de débogage](https://github.com/Zanymonkey/Orion/actions/runs/49322098723/artifacts/16771911627) expire le 21 décembre 2026 à 15:29 UTC. La clôture de secours reste en lecture seule. La collecte automatique de positions et le téléphone physique restent à valider.
+
+Lot candidat distinct : état effectif des notifications (consentement, permission Android, canal et planification), suppression de l’avis actif à la désactivation, contrôles instrumentés supplémentaires. 27 contrôles Java de politique réussis localement, CI Android du candidat à vérifier avant fusion. Aucun horaire ni permission supplémentaire, aucune donnée tierce. Étape suivante : contrôler cette CI, puis poursuivre la surveillance locale sur une source dont identité, devise, base de prix et fraîcheur sont confirmées. Ne pas modifier la branche historique ni dupliquer les chantiers en cours.
