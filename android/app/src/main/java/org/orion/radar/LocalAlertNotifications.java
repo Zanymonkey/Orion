@@ -39,12 +39,27 @@ final class LocalAlertNotifications {
                         == PackageManager.PERMISSION_GRANTED);
     }
 
+    private static boolean channelAllowed(NotificationManager manager) {
+        NotificationChannel channel = manager == null ? null : manager.getNotificationChannel(CHANNEL);
+        return channel != null && channel.getImportance() != NotificationManager.IMPORTANCE_NONE;
+    }
+
+    /** Local consent is not evidence that Android can deliver notifications. */
+    static synchronized String status(Context c) {
+        boolean optedIn = enabled(c);
+        boolean systemAllowed = optedIn && allowed(c);
+        NotificationManager manager = c.getSystemService(NotificationManager.class);
+        boolean channel = systemAllowed && channelAllowed(manager);
+        JobScheduler scheduler = c.getSystemService(JobScheduler.class);
+        boolean scheduled = scheduler != null && scheduler.getPendingJob(PERIODIC_JOB_ID) != null;
+        return AlertPolicy.deliveryStatus(optedIn, systemAllowed, channel, scheduled);
+    }
+
     static synchronized boolean enable(Context c) {
         if (!allowed(c)) return false;
         NotificationManager m = c.getSystemService(NotificationManager.class);
         m.createNotificationChannel(new NotificationChannel(CHANNEL, LABEL, NotificationManager.IMPORTANCE_DEFAULT));
-        NotificationChannel channel = m.getNotificationChannel(CHANNEL);
-        if (channel == null || channel.getImportance() == NotificationManager.IMPORTANCE_NONE) return false;
+        if (!channelAllowed(m)) return false;
         if (!enabled(c)) {
             String baseline = Instant.now().toString();
             if (!settings(c).edit().putString(SINCE, baseline).putString(SEEN, baseline).commit()) return false;
@@ -77,6 +92,8 @@ final class LocalAlertNotifications {
         // Persist before posting: restarting the process cannot resend the same dated alert.
         if (!p.edit().putString(SEEN, published.toString()).commit() || !allowed(c)) return;
         NotificationManager m = c.getSystemService(NotificationManager.class);
+        // Keep the existing no-replay policy if the system or channel blocks delivery.
+        if (!channelAllowed(m)) return;
         Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, NOTICE_ID, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

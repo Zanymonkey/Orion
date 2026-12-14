@@ -23,6 +23,13 @@ public final class AlertPolicyCheck {
         check(!AlertPolicy.notOlder(old, feed.toString()), "Reject cache rollback");
         check(AlertPolicy.notOlder(feed, feed.toString()), "Same timestamp allowed for correction");
         check(AlertPolicy.notOlder(feed, "invalid"), "Replace invalid cache");
-        System.out.println("11 public-alert policy checks passed");
+        for (int mask = 0; mask < 16; mask++) {
+            boolean optIn = (mask & 1) != 0, system = (mask & 2) != 0;
+            boolean channel = (mask & 4) != 0, scheduled = (mask & 8) != 0;
+            String result = AlertPolicy.deliveryStatus(optIn, system, channel, scheduled);
+            String prefix = !optIn ? "Désactivées" : !system ? "Bloquées" : !channel ? "Canal" : !scheduled ? "Actualisation non" : "Activées";
+            check(result.startsWith(prefix), "Delivery state " + mask);
+        }
+        System.out.println("27 public-alert policy checks passed");
     }
 }

@@ -19,6 +19,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private static final int REQUEST_NOTIFICATIONS = 51;
     private TextView radar, alerts, fx;
     private CheckBox notifications;
+    private TextView notificationState;
     private SharedPreferences cache;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -49,8 +50,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                 notifications.setChecked(false);
                 requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
             } else enableNotifications();
+            renderNotificationState();
         });
         root.addView(notifications);
+        notificationState = label(root, LocalAlertNotifications.status(this));
         label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel.");
         Button web = new Button(this);
         web.setText("Ouvrir les détails dans ORION Web");
@@ -123,12 +126,26 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             android.widget.Toast.makeText(this, "Notifications indisponibles : vérifier les réglages Android",
                     android.widget.Toast.LENGTH_LONG).show();
         }
+        renderNotificationState();
+    }
+
+    private void renderNotificationState() {
+        notifications.setChecked(LocalAlertNotifications.enabled(this));
+        notificationState.setText(LocalAlertNotifications.status(this));
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        renderNotificationState();
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
-        if (code == REQUEST_NOTIFICATIONS && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED)
-            enableNotifications();
+        if (code == REQUEST_NOTIFICATIONS) {
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED)
+                enableNotifications();
+            else renderNotificationState();
+        }
     }
 
     private TextView label(LinearLayout root, String value) {
