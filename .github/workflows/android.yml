@@ -64,8 +64,9 @@ jobs:
       - name: Validate TWSE CSV with synthetic data
         run: |
           mkdir -p /tmp/orion-twse-test
-          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java android/app/src/main/java/org/orion/radar/TwseCloseOnly.java android/tests/TwseCloseOnlyCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseDailyQuoteCheck
+          java -cp /tmp/orion-twse-test org.orion.radar.TwseCloseOnlyCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK signature and manifest
         run: |

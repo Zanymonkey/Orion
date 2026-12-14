@@ -73,7 +73,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
         return found;
     }
 
-    private static BigDecimal price(String value) {
+    static BigDecimal price(String value) {
         if (!value.matches("[0-9]{1,10}(\\.[0-9]{1,6})?"))
             throw new IllegalArgumentException("Prix TWSE non disponible.");
         BigDecimal price = new BigDecimal(value);
@@ -81,7 +81,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
         return price;
     }
 
-    private static List<String> fields(String line) {
+    static List<String> fields(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder value = new StringBuilder();
         boolean quoted = false, closed = false;

@@ -287,6 +287,33 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { book.remove(asset.key()); }
     }
 
+    private static void checkTwseCloseOnlyFallback() {
+        java.time.Clock fixed = java.time.Clock.fixed(java.time.Instant.parse("2026-12-14T08:00:00Z"),
+                java.time.ZoneOffset.UTC);
+        String csv = "日期,股票代號,股票名稱,收盤價,月平均價\n1151214,2330,Fictif,10.25,99.00\n";
+        String fingerprint = "c".repeat(64);
+        int[] calls = {0};
+        TwseQuoteActivity.Fetched degraded = TwseQuoteActivity.lookup("2330", (url, primary) -> {
+            calls[0]++;
+            if (primary) {
+                check(url.equals(TwseDailyQuote.URL), "Primary URL");
+                throw new TwseQuoteActivity.PrimaryUnavailable();
+            }
+            check(url.equals(TwseCloseOnly.URL), "Licensed fallback URL");
+            return new TwseQuoteActivity.Csv(csv, fingerprint);
+        }, fixed);
+        check(calls[0] == 2 && degraded.quote() == null && degraded.text().contains("10.25 TWD")
+                && degraded.text().contains(fingerprint) && !degraded.text().contains("99.00"),
+                "On a transient failure display a provenance-tagged close, never an associable OHLC");
+        calls[0] = 0;
+        TwseQuoteActivity.Fetched blocked = TwseQuoteActivity.lookup("2330", (url, primary) -> {
+            calls[0]++;
+            throw new java.io.IOException("TWSE HTTP 429");
+        }, fixed);
+        check(calls[0] == 1 && blocked.quote() == null && !blocked.text().contains("TWD"),
+                "A rate limit does not cause a second request or a quote");
+    }
+
     private static java.time.Instant atNoonUtc(LocalDate day) {
         return day.atTime(12, 0).toInstant(java.time.ZoneOffset.UTC);
     }
@@ -390,6 +417,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkAssetSearch();
             checkPositions(getTargetContext());
             checkTaipeiMidnight(getTargetContext());
+            checkTwseCloseOnlyFallback();
             checkTwsePositionAssociation(getTargetContext());
             checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
