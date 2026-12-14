@@ -149,6 +149,37 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Delete local position");
         }
     }
+    private static void checkEncryptedBackup(Context context) throws Exception {
+        PositionBook book = new PositionBook(context);
+        LocalDate day = LocalDate.of(2026, 12, 14);
+        PositionBook.Asset asset = new PositionBook.Asset("TEST:BACKUP", "EUR");
+        PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("101.25"), day,
+                "Synthetic backup fixture", "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc");
+        PositionBook.Position original = new PositionBook.Position(asset, new BigDecimal("3"),
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
+        PositionBook.Position current = new PositionBook.Position(asset, new BigDecimal("4"),
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), null);
+        char[] password = "phrase de test uniquement".toCharArray();
+        try {
+            check(book.save(original), "Seed backup position");
+            byte[] encrypted = PositionBackupCrypto.encrypt(book.exportPositions().toString().getBytes(StandardCharsets.UTF_8), password);
+            check(book.remove(asset.key()), "Simulate absent local position");
+            byte[] clear = PositionBackupCrypto.decrypt(encrypted, password);
+            List<PositionBook.Position> decoded;
+            try {
+                decoded = PositionBook.decodeBackup(new JSONObject(new String(clear, StandardCharsets.UTF_8)), day);
+            } finally { java.util.Arrays.fill(clear, (byte) 0); }
+            check(book.restoreMissing(decoded) == 1 && original.equals(book.get(asset.key())),
+                    "Encrypted backup restores quote, provenance and position");
+            check(book.save(current), "Edit position before replay");
+            check(book.restoreMissing(decoded) == 0 && current.equals(book.get(asset.key())),
+                    "Backup restore never overwrites an existing position");
+        } finally {
+            java.util.Arrays.fill(password, '\0');
+            book.remove(asset.key());
+        }
+    }
+
     private void checkPublicNotifications(Context context) {
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
         JobScheduler scheduler = context.getSystemService(JobScheduler.class);
@@ -225,6 +256,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkCsvHistoryImport();
             checkAssetSearch();
             checkPositions(getTargetContext());
+            checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

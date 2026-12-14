@@ -63,6 +63,10 @@ public final class PositionsActivity extends Activity {
         save.setText("Enregistrer la position");
         save.setOnClickListener(v -> save());
         content.addView(save);
+        Button backup = new Button(this);
+        backup.setText("Sauvegarde chiffrée des positions");
+        backup.setOnClickListener(v -> startActivity(new Intent(this, PositionsBackupActivity.class)));
+        content.addView(backup);
         status = new TextView(this);
         content.addView(status);
         saved = new LinearLayout(this);
@@ -71,6 +75,10 @@ public final class PositionsActivity extends Activity {
         scroll.addView(content);
         setContentView(scroll);
         readImport();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
         renderPositions();
     }
 

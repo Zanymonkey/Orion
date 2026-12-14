@@ -10,6 +10,7 @@
         </activity>
         <activity android:name=".TwseQuoteActivity" android:exported="false"/>
         <activity android:name=".AssetSearchActivity" android:exported="false"/>
+        <activity android:name=".PositionsBackupActivity" android:exported="false"/>
         <activity android:name=".PositionsActivity" android:exported="false"/>
         <activity android:name=".ResearchActivity" android:exported="false"/>
         <receiver android:name=".OrionWidget" android:exported="false">
