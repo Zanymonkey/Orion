@@ -1,0 +1,36 @@
+# Collecte privée des cotations quotidiennes TWSE
+
+      python3 collect_twse.py --archive-dir "$HOME/orion-archives-twse"
+
+Lancer depuis une machine autorisée disposant de Python 3.9+ et de la base
+de fuseaux IANA (Europe ou Taïwan, le script utilise l’heure de Taipei).
+Le script récupère sans clé la réponse CSV du [jeu 11549](https://data.gov.tw/en/datasets/11549).
+Il ne publie rien et refuse un dossier situé dans un dépôt Git.
+Une exécution effectue au plus une requête, refuse les redirections et ne
+fait jamais de repli vers une autre URL. Tout échec laisse les archives antérieures en place.
+Le workflow GitHub **TWSE clôtures — collecte de contrôle** effectue au plus
+un téléchargement planifié par jour ouvré vers 15 h 37 à Taipei
+(07 h 37 UTC). Il utilise un runner GitHub standard d’un dépôt public,
+sans secret, sans permission d’écriture ni stockage d’artefact.
+Il exécute les tests, valide une séance dans le dossier temporaire du
+runner et ne conserve dans les logs que les compteurs, la date et
+l’empreinte. Ce contrôle automatisé ne constitue pas un historique.
+Pour conserver les séances, utiliser l’archive privée sur une machine
+autorisée dotée d’un répertoire persistant. Les jours fériés ou en cas de
+retard, garder la date de la dernière séance publiée et ne jamais la
+présenter comme une séance du jour.
+
+**Attribution :** Taiwan Stock Exchange (TWSE) ; Securities and Futures Bureau,
+Financial Supervisory Commission, Taiwan ; Daily Trading Information of Listed
+Stocks, jeu 11549, lancé en 2017 (aucun numéro de version des données indiqué).
+Le jeu est fourni sous [Open Government Data License, version 1.0](https://data.gov.tw/license).
+La normalisation ORION convertit les dates ROC en ISO et conserve les seuls prix
+d’ouverture, plus haut, plus bas et clôture en TWD, non ajustés.
+L’archive indique la date de séance, la provenance, la licence, le SHA-256
+du CSV d’origine et le nombre de lignes sans cotation. Le CSV brut n’est
+pas stocké. Les codes peuvent inclure des ETF ; ils ne constituent pas une
+classification des instruments. Pas de temps réel, pas de rétropolation
+ni de reconstitution de séances historiques, et pas de connexion Android dans
+ce premier lot. Les cours ne sont pas adaptés aux signaux qui exigent des
+prix ajustés. Une correction de la source ne remplace jamais silencieusement
+un fichier déjà archivé.
