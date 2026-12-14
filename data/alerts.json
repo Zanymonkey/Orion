@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T11:00:04Z",
+  "updated_at": "2026-12-14T14:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-14-usar-equity-capital-plan",
+      "published_at": "2026-12-14T14:00:00Z",
+      "title": "USA Rare Earth : levée de 300 M USD et plan industriel 2027 de 650 M USD",
+      "summary": "Accords définitifs pour émettre environ 55,4 millions d’actions à 5,42 USD, clôture attendue le 15 décembre sous conditions. Plan 2027 annoncé à 9 h 10 ET : environ 650 M USD d’investissements ciblant les terres rares lourdes, trésorerie pro forma d’environ 1,2 Md USD incluant les liquidités restreintes. La direction estime le plan financé sans tirage de la facilité CHIPS de 1,6 Md USD. Potentiel de diversification de l’approvisionnement hors Chine en aimants et terres rares ; dilution immédiate en contrepartie.",
+      "priority": "high",
+      "ticker": "USAR",
+      "sources": [
+        "https://www.globenewswire.com/fr/news-release/2026/12/14/3420750/0/en/usa-rare-earth-announces-equity-offering-of-300-0-million.html",
+        "https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-announces-fully-funded-2027-capital-plan-leverage"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, clôture non acquise, disponibilité des liquidités restreintes, coûts et retards industriels, contrôles chinois à l’exportation et demande. Vérifier clôture, contrats fermes, production de Serra Verde et Stillwater, flux de trésorerie et conditions des aides publiques."
+    },
+    {
+      "id": "2026-12-14-hama-akoko-option",
+      "published_at": "2026-12-14T10:00:00Z",
+      "title": "Hamak Strategy : exercice de l’option sur Akoko au Ghana",
+      "summary": "Rattrapage de l’alerte précédente, confirmé par le communiqué intégral de l’émetteur. Notification d’exercice le 11 décembre ; acquisition conditionnée à l’approbation ministérielle et au transfert de licence. Paiement prévu de 1,9 M USD et 50 000 GBP en numéraire et 1 M GBP en actions, plus redevances. Étude économique préliminaire proche de l’achèvement ; essais métallurgiques annoncés jusqu’à 93 % de récupération sur oxydes. Pas de décision de mise en production.",
+      "priority": "medium",
+      "ticker": "HAMA",
+      "sources": [
+        "https://hamakstrategy.com/regulatory-updates/exercises-akoko-gold-project-option/",
+        "https://kalkine.co.uk/news/announcements/hamak-strategy-limited-exercises-akoko-gold-project-option-at-us15oz-consideration"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, financement, permis, cours de l’or, coûts et récupération à l’échelle industrielle. Vérifier transfert de licence, étude économique, réserves exploitables et trésorerie."
+    },
     {
       "id": "2026-12-14-ahts-november-utilisation",
       "published_at": "2026-12-14T08:15:00Z",
