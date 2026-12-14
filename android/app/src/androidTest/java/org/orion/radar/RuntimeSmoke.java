@@ -199,6 +199,36 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Remove synthetic TWSE fixture");
         }
     }
+    private static void checkTwseRefresh(Context context) throws Exception {
+        PositionBook book = new PositionBook(context);
+        LocalDate day = TwseDailyQuote.marketDate(Instant.now());
+        Instant now = atNoonUtc(day);
+        PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
+        BigDecimal entry = new BigDecimal("100");
+        PositionBook.Quote initial = new PositionBook.Quote(entry, day.minusDays(1),
+                TwseDailyQuote.POSITION_SOURCE, hexFixture('a'));
+        PositionBook.Position old = new PositionBook.Position(asset, BigDecimal.ONE, entry,
+                new BigDecimal("90"), new BigDecimal("120"), initial);
+        TwseDailyQuote incoming = new TwseDailyQuote("2330", day, entry, entry,
+                new BigDecimal("80"), new BigDecimal("85"));
+        try {
+            check(book.get(asset.key()) == null, "Refresh fixture initially absent");
+            check(book.save(old), "Seed compatible position");
+            check(PositionBook.eligibleTwseRefresh(old), "Official prior quote eligible");
+            check(book.refreshTwse(old, incoming, hexFixture('b'), now), "New compatible session updates locally");
+            PositionBook.Position updated = book.get(asset.key());
+            check(updated.quantity().equals(old.quantity()) && updated.entry().equals(old.entry())
+                    && updated.stop().equals(old.stop()) && updated.target().equals(old.target()),
+                    "Refresh preserves quantities and thresholds");
+            check(updated.quote().close().equals(incoming.close()) && updated.quote().sha256().equals(hexFixture('b'))
+                    && updated.status(now).contains("sous le stop"), "Updated exact close and threshold observation");
+            check(!book.refreshTwse(updated, incoming, hexFixture('c'), now), "Same session cannot overwrite");
+            check(!book.refreshTwse(old, incoming, hexFixture('c'), now), "Changed snapshot cannot overwrite");
+            check(book.remove(asset.key()) && !book.refreshTwse(old, incoming, hexFixture('c'), now),
+                    "Deleted position cannot be resurrected");
+        } finally { book.remove(asset.key()); }
+    }
+
     private static void checkEncryptedBackup(Context context) throws Exception {
         PositionBook book = new PositionBook(context);
         LocalDate day = LocalDate.of(2026, 12, 14);
@@ -509,6 +539,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
             checkTwsePositionAssociation(getTargetContext());
+            checkTwseRefresh(getTargetContext());
             checkEncryptedBackup(getTargetContext());
             checkPublicNotifications(getTargetContext());
             checkPublicAlertInbox(getTargetContext());

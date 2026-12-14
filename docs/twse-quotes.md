@@ -45,3 +45,21 @@ anciennes ou futures. Ce résultat ne peut alimenter ni position, ni seuil, ni
 signal : il ne remplace pas un OHLC. Aucun repli n’est tenté après un refus
 d’accès, une limitation de débit ou un en-tête Retry-After. Les deux fichiers
 sont hébergés par la même bourse : il ne s’agit pas d’un fournisseur indépendant.
+
+## Actualisation directe depuis les positions (candidat)
+
+Sur une position XTAI:2330 / TWD déjà associée au jeu 11549, le bouton
+**Actualiser cette clôture officielle TWSE** permet, après confirmation de la
+base non ajustée, de lire une fois le CSV principal et de mettre à jour
+uniquement la clôture. Les quantités, prix d'entrée et seuils sont préservés.
+Une séance identique, ancienne, future ou une modification concurrente de la
+position est refusée ; la suppression ne recrée pas la position. Une panne
+conserve la clôture existante. Le secours 11548 reste en lecture seule.
+Le widget réaffiche les observations locales selon son consentement existant.
+Aucune donnée privée n'est envoyée, aucun abonnement, aucune permission ni
+nouvelle tâche périodique. Les requêtes utilisent les limites de taille et
+délais existants, sans nouvelle tentative ni contournement de limitation.
+12 contrôles Java de politique exécutés localement ; tests instrumentés
+supplémentaires ajoutés à la CI API 26/35, à confirmer. Prochaine étape :
+opt-in distinct et révocable pour actualisation automatique, avec gestion
+des opérations sur titres, limitation des requêtes et notification locale.

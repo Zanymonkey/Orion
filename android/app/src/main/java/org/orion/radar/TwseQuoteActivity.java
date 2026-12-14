@@ -123,7 +123,7 @@ public final class TwseQuoteActivity extends Activity {
         PrimaryUnavailable() { super("TWSE primary temporarily unavailable"); }
     }
 
-    private static Csv fetch(String url, boolean primary) throws Exception {
+    static Csv fetch(String url, boolean primary) throws Exception {
         HttpsURLConnection connection = (HttpsURLConnection) new URL(url).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(7_000);
