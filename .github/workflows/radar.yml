@@ -8,6 +8,7 @@ on:
     paths:
       - collector.py
       - twse_disclosures.py
+      - publish_radar.py
       - .github/workflows/radar.yml
 permissions:
   contents: write
@@ -20,6 +21,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Collect public feeds
         id: collect
         run: python3 collector.py
@@ -28,6 +31,4 @@ jobs:
         run: |
           git config user.name "orion-radar[bot]"
           git config user.email "orion-radar@users.noreply.github.com"
-          git add data/radar.json
-          git diff --cached --quiet || git commit -m "Refresh public radar"
-          git push
+          python3 -B publish_radar.py
