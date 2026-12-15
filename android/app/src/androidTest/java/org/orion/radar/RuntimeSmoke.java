@@ -818,7 +818,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     action, bounds.exactCenterX(), bounds.exactCenterY(), 0);
             try {
                 event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
-                check(ui.injectInputEvent(event, true), "Tap landed in the visible launcher control");
+                check(ui.injectInputEvent(event, false), "Tap landed in the visible launcher control");
             } finally { event.recycle(); }
         }
     }
@@ -833,7 +833,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 "The stock CI launcher must support launcher-side pin confirmation");
         check(manager.getAppWidgetIds(provider).length == 0, "Start with a clean launcher without ORION widgets");
         android.app.UiAutomation ui = getUiAutomation();
-        Activity screen = startActivitySync(new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        launcherStage("open");
+        // Force a new task; an existing task can come forward without starting
+        // a new Activity, leaving Instrumentation.startActivitySync waiting.
+        Activity screen = startActivitySync(new Intent(context, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK));
         try {
             waitForForeground(ui, context.getPackageName()::equals, "ORION visible before asking to pin");
             checkUi(() -> {
@@ -841,17 +845,20 @@ public final class RuntimeSmoke extends Instrumentation {
                 android.widget.Button pin = findButton(content, MainActivity.PIN_WIDGET_LABEL);
                 check(pin != null && pin.isShown() && pin.performClick(), "Request pin from the real ORION button");
             });
+            launcherStage("await_confirmation");
             android.graphics.Rect approve = awaitLauncherNode(ui, n -> {
                 String text = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
                 return !context.getPackageName().contentEquals(nodeText(n.getPackageName()))
                         && n.isClickable() && (text.equals("add") || text.equals("add automatically")
                         || text.equals("add widget") || text.equals("add to home screen"));
             }, "Stock launcher displayed its own add-widget confirmation");
+            launcherStage("accept_confirmation");
             tap(ui, approve);
             long deadline = SystemClock.elapsedRealtime() + 10_000;
             while (manager.getAppWidgetIds(provider).length == 0 && SystemClock.elapsedRealtime() < deadline)
                 SystemClock.sleep(100);
             check(manager.getAppWidgetIds(provider).length == 1, "The launcher actually bound one ORION widget");
+            launcherStage("home");
             check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME), "Go Home");
             awaitLauncherNode(ui, n -> "ORION · Radar mondial".contentEquals(nodeText(n.getText())),
                     "The launcher shows the actual ORION radar widget");
@@ -863,6 +870,7 @@ public final class RuntimeSmoke extends Instrumentation {
             }, "Radar freshness or absence is visible directly on Home");
             android.graphics.Rect next = awaitLauncherNode(ui, n -> n.isClickable()
                     && "Volet suivant".contentEquals(nodeText(n.getContentDescription())), "Find actual widget navigation");
+            launcherStage("tap_next");
             tap(ui, next);
             awaitLauncherNode(ui, n -> "ORION · Portefeuille".contentEquals(nodeText(n.getText())),
                     "Real tap shows the next enabled home-screen pane");
@@ -870,6 +878,12 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally {
             runOnMainSync(screen::finish);
         }
+    }
+
+    private void launcherStage(String stage) {
+        Bundle progress = new Bundle();
+        progress.putString("ORION_LAUNCHER_STAGE", stage);
+        sendStatus(0, progress);
     }
 
     private void checkUi(Runnable assertions) {
