@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T00:59:15Z",
+  "updated_at": "2026-12-15T01:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-maq-anthropic-ic3-superwest-lease",
+      "published_at": "2026-12-15T01:07:00Z",
+      "title": "Macquarie Technology : contrat Anthropic de 15 ans et financement de 950 M AUD",
+      "summary": "Macquarie Technology Group (ASX: MAQ) annonce la location de la totalité du centre de données IC3 SuperWest à Sydney à une filiale d’Anthropic pour 15 ans. Coût de construction estimé : 1,1 Md AUD hors financement. La direction vise environ 230 M AUD d’EBITDA comptable annuel lorsque les trois phases seront facturées, contre 115,9 M AUD d’EBITDA consolidé réalisé en FY26. Nouvelles facilités de dette de 950 M AUD, soit 450 M AUD de plus que précédemment, sous conditions de clôture. Première facturation prévue en juin 2027, deuxième phase en septembre 2027, dernière phase d’ici fin FY28. Le contrat renforce la visibilité de la demande d’infrastructure IA australienne, avec retombées potentielles pour les équipements électriques, le refroidissement et la construction, sans commande fournisseur nouvelle confirmée.",
+      "priority": "high",
+      "ticker": "MAQ",
+      "sources": [
+        "https://www.asx.com.au/markets/trade-our-cash-market/announcements.fms",
+        "https://kalkine.com.au/news/announcements/macquarie-technology-group-signs-15-year-anthropic-contract-for-ic3-superwest-and-secures-950m-debt-facilities",
+        "https://au.marketscreener.com/news/macquarie-technology-signs-anthropic-lease-for-709-5-million-data-centre-shares-jump-ce7850dedc81f320",
+        "https://financialfilings.com/filings/macquarie-technology-group-limited/earnings-release/2026/57599965/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Concentration sur un locataire, exécution et dépassement des coûts, endettement, taux, clôture financière et calendrier de facturation. L’EBITDA annoncé est comptable et prévisionnel, non un flux de trésorerie garanti; la direction prévoit environ 190 M AUD de loyers de base en trésorerie sur les douze premiers mois où les trois phases seront facturées. Vérifier la clôture du financement, les mises en service, les loyers encaissés et la dette nette."
+    },
     {
       "id": "2026-12-15-e25-butcherbird-main-construction-contract",
       "published_at": "2026-12-15T00:21:00Z",
