@@ -51,3 +51,32 @@ PR 35 déjà fusionnée : `1156cf26d6ad7afd8d2bbd22d85a1e16e1b23b34` ; [CI Andro
 ## Reprise du 15 décembre — OHLCV privé
 
 PR 39 fusionnée ; CI candidate [49512916368](https://github.com/Zanymonkey/Orion/actions/runs/49512916368) et CI Android [49518307928](https://github.com/Zanymonkey/Orion/actions/runs/49518307928) sur `4eb9e571d4f976cf0bcdcb260d9977f45f10cf59` réussies (API 26/35, signature de répétition et continuité). Reprise sur main `1b481c6ae7c22582e57911fb82b1c511a3e57de0`, dont le changement supplémentaire ne concerne que les alertes publiques. Aucun PR ouvert au contrôle. Le convertisseur accepte désormais les exports quotidiens OHLCV à colonnes strictes, conserve exactement le contrat JSON et utilise UTC comme Android. 17 tests Python ciblés locaux réussis, dont quatre nouveaux ; données synthétiques, aucune source ou donnée réelle ajoutée, aucun téléphone physique ni clé permanente. Les empreintes Git des deux fichiers testés sont `347cb3d6c92008c33bebe3c5d8920c45fe224c7a` et `22f66e3f1382f414b26bd857fa2f8040ca3d348e`. CI complète du candidat à vérifier avant fusion. Aucun nouvel horaire, dépendance, permission ou artefact ; runners standard publics gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global du compte inaccessible. Suite : intégration d’un historique réellement autorisé dans le parcours Android, provenance et opérations sur titres ; distribution avec clé stable privée et essai physique restent à faire. Ne pas activer les alertes automatiques de position à partir de clôtures TWSE brutes.
+
+
+## Protection de la destination privée — 15 décembre 2026
+
+Les commandes CSV et TWSE refusent un lien symbolique en guise de fichier de
+sortie (même un lien cassé), ainsi qu'une destination non régulière.
+Le fichier temporaire est vidé et synchronisé avant le remplacement ;
+un échec de synchronisation laisse le dernier export valide intact.
+Utiliser un dossier privé existant, non partagé, et un nom de fichier direct.
+Le contrôle n'est pas une défense contre un autre processus modifiant
+simultanément l'arborescence ; il ne constitue pas non plus une garantie
+de persistance du répertoire lors d'une coupure électrique.
+
+Reprise sur main `07945333453d69c7334b36ab0743824934178d48` : PR 46 et 47 intégrées ;
+[CI Python 49556688577](https://github.com/Zanymonkey/Orion/actions/runs/49556688577)
+et [CI Android 49564261243](https://github.com/Zanymonkey/Orion/actions/runs/49564261243)
+réussies. L'export TWSE synthétique est désormais testé jusqu'à l'activité
+Android, API 26/35, sans accès aux positions ni aux stratégies ajustées.
+Six contrôles locaux réussis sur une copie de la fonction d'écriture
+privée modifiée (liens, répertoire, échecs de synchronisation et de
+remplacement, lien vers Git, écriture normale). Les tests complets et le
+parcours CLI TWSE du candidat restent à vérifier en CI avant fusion.
+Aucun historique réel ajouté, pas de nouvel horaire, permission,
+dépendance ou fournisseur. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage ;
+quota global de stockage du compte non accessible.
+Suite : contrôler les CI du SHA candidat, poursuivre les données
+autorisées et la distribution Android ; clé privée stable et téléphone
+physique non accessibles. Ne pas activer les alertes automatiques TWSE.
