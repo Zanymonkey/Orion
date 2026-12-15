@@ -12,6 +12,8 @@ on:
       - asset_registry.py
       - test_asset_registry.py
       - import_ohlc_csv.py
+      - export_twse_history.py
+      - test_export_twse_history.py
       - test_import_ohlc_csv.py
       - collector.py
       - twse_disclosures.py

@@ -1,0 +1,94 @@
+"""Convert local TWSE v3 snapshots to a read-only Android history (no network)."""
+import argparse
+from datetime import date, datetime, timezone
+import json
+import math
+from pathlib import Path
+import re
+
+from import_ohlc_csv import write_private_output
+
+MAX_SESSIONS = 2000
+MAX_SNAPSHOT_BYTES = 16384
+SOURCE = ("TWSE / FSC, jeu 11549 (2017), https://data.gov.tw/en/datasets/11549 ; "
+          "Open Government Data License v1.0, https://data.gov.tw/license ; "
+          "OHLC bruts non certifiés pour les seuils ; séances disponibles uniquement.")
+
+
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("Clé JSON en double.")
+        obj[key] = value
+    return obj
+
+
+def history(directory, today):
+    directory = Path(directory).expanduser().resolve(strict=True)
+    if not directory.is_dir() or any((p / ".git").exists() for p in (directory, *directory.parents)):
+        raise ValueError("Dossier d’archives privé hors Git requis.")
+    bars = []
+    for path in directory.glob("twse-v3-*.json"):
+        if len(bars) >= MAX_SESSIONS or path.is_symlink() or not path.is_file():
+            raise ValueError("Archive non régulière ou plus de 2 000 séances.")
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_SNAPSHOT_BYTES + 1)
+        if len(raw) > MAX_SNAPSHOT_BYTES:
+            raise ValueError("Archive trop volumineuse.")
+        obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+        if not isinstance(obj, dict):
+            raise ValueError("Objet d’archive requis.")
+        day = obj.get("date")
+        if (not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day)
+                or path.name != f"twse-v3-{day}.json" or date.fromisoformat(day) > today
+                or date.fromisoformat(day) < date(2017, 5, 23)):
+            raise ValueError("Séance invalide ou incompatible avec le nom de fichier.")
+        source, rows = obj.get("source"), obj.get("rows")
+        if (obj.get("schema") != "orion.twse.session.v3" or obj.get("currency") != "TWD"
+                or obj.get("adjusted") is not False or not isinstance(source, dict)
+                or source.get("dataset") != "https://data.gov.tw/en/datasets/11549"
+                or source.get("csv") != "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data"
+                or source.get("license") != "Open Government Data License, version 1.0"
+                or not isinstance(source.get("csv_sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", source["csv_sha256"])
+                or not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict)):
+            raise ValueError("Schéma ou provenance de l’archive incompatible.")
+        row = rows[0]
+        if row.get("symbol") != "XTAI:2330" or row.get("comparison_hint") not in (
+                "unknown", "not_compared", "unflagged_numeric"):
+            raise ValueError("Titre ou marqueur de comparaison non reconnu.")
+        values = [row.get(k) for k in ("open", "high", "low", "close")]
+        if not all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in values):
+            raise ValueError("Prix non numérique ou non positif.")
+        opening, high, low, close = values
+        if not low <= min(opening, close) <= max(opening, close) <= high:
+            raise ValueError("OHLC incohérent.")
+        bars.append(dict(date=day, open=opening, high=high, low=low, close=close,
+                         csv_sha256=source["csv_sha256"], comparison_hint=row["comparison_hint"]))
+    if len(bars) < 15:
+        raise ValueError("Au moins 15 séances v3 distinctes requises.")
+    bars.sort(key=lambda bar: bar["date"])
+    # Deliberately omit price_basis: not safe for position association or adjusted strategies.
+    return dict(symbol="XTAI:2330", currency="TWD", source=SOURCE, adjusted=False, bars=bars)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive-dir", required=True)
+    parser.add_argument("--output", required=True, help="JSON privé hors Git, distinct des archives")
+    args = parser.parse_args()
+    try:
+        directory = Path(args.archive_dir).expanduser().resolve(strict=True)
+        output = Path(args.output).expanduser().resolve()
+        if output == directory or directory in output.parents or output.name.startswith("twse-v3-"):
+            raise ValueError("Utiliser un fichier de sortie distinct, hors du dossier d’archives.")
+        data = history(directory, datetime.now(timezone.utc).date())
+        payload = (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+        write_private_output(output, payload)
+    except (ValueError, OSError, RuntimeError, OverflowError) as exc:
+        parser.exit(2, f"Export refusé : {type(exc).__name__}\n")
+
+
+if __name__ == "__main__":
+    main()
