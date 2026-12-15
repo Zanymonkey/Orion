@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T02:58:51Z",
+  "updated_at": "2026-12-15T04:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-ina-ppc-court-approval",
+      "published_at": "2026-12-15T04:23:00Z",
+      "title": "Ingenia / Peet : approbation judiciaire de l’acquisition",
+      "summary": "Le 15 décembre à 04:23 UTC, les annonces ASX indiquent que la Cour fédérale australienne a approuvé l’acquisition de 100 % de Peet par Ingenia. Le dépôt de l’ordonnance auprès de l’ASIC est prévu le 16 décembre, la suspension de cotation de Peet le même jour et la réalisation le 4 janvier 2027. Le projet initial prévoit 0,68 AUD en numéraire et 0,3367 titre Ingenia par action Peet, sous réserve des modalités d’élection. Ingenia estime que 5 000 à 7 000 lots de Peet pourraient être convertis en communautés résidentielles sur terrains loués, avec une valeur finale estimée à environ 1 Md AUD. L’approbation réduit le risque d’exécution juridique et ouvre la voie à l’intégration ; la valeur future et les synergies ne sont pas garanties.",
+      "priority": "medium",
+      "ticker": "ASX:INA, ASX:PPC",
+      "sources": [
+        "https://j4red.net/lab2/asx",
+        "https://kalkine.com.au/news/announcements/peet-limited-receives-federal-court-approval-for-ingenia-communities-scheme-of-arrangement",
+        "https://www.peet.com.au/about-us/news-and-events/ingenias-proposed-acquisition-of-peet-limited/",
+        "https://www.marketindex.com.au/asx/ppc/announcements/results-of-scheme-meeting-6A1359241"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Dépôt ASIC et réalisation encore à confirmer ; intégration, endettement, dilution, coût du capital, autorisations d’aménagement et demande immobilière. Vérifier la finalisation, les synergies effectivement réalisées et les flux de trésorerie. La contrepartie en titres varie avec le cours d’Ingenia."
+    },
     {
       "id": "2026-12-15-china-november-activity-fixed-investment",
       "published_at": "2026-12-15T02:00:00Z",
