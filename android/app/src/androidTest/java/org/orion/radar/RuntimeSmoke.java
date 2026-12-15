@@ -348,7 +348,14 @@ public final class RuntimeSmoke extends Instrumentation {
         ResearchActivity screen = (ResearchActivity) startActivitySync(
                 ResearchActivity.forSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         try {
-            runOnMainSync(() -> screen.readHistory(() -> assets.open(fixture), null));
+            boolean verifySelectedUri = android.os.Build.VERSION.SDK_INT >= 35;
+            if (verifySelectedUri) {
+                selectSyntheticHistoryInSystemPicker(screen);
+            } else {
+                // Older CI retains the direct byte-stream test and independent
+                // real picker cancellation coverage, not a selected-URI claim.
+                runOnMainSync(() -> screen.readHistory(() -> assets.open(fixture), null));
+            }
             awaitHistoryImport(screen);
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
@@ -356,8 +363,13 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !containsText(root, "Backtest historique")
                         && !findButton(root, "Associer la clôture à une position").isEnabled()
                         && screen.showShareConfirmation() == null,
-                        "Synthetic exchange archive stays descriptive in the actual activity");
+                        "A selected synthetic exchange archive is read but stays descriptive");
             });
+            if (verifySelectedUri) {
+                Bundle evidence = new Bundle();
+                evidence.putInt("ORION_SYSTEM_PICKER_JSON_OK", android.os.Build.VERSION.SDK_INT);
+                sendStatus(0, evidence);
+            }
         } finally { runOnMainSync(screen::finish); }
     }
 
@@ -753,6 +765,103 @@ public final class RuntimeSmoke extends Instrumentation {
         throw new AssertionError(description + ": foreground package " + observed);
     }
 
+    private static boolean documentPicker(String pkg) {
+        return pkg.equals("com.android.documentsui") || pkg.equals("com.google.android.documentsui");
+    }
+
+    private static boolean clickPickerRow(
+            android.view.accessibility.AccessibilityNodeInfo node,
+            java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted) {
+        if (node == null) return false;
+        try {
+            if (node.isVisibleToUser() && wanted.test(node)) {
+                if (node.isClickable() && node.isEnabled()
+                        && node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
+                    return true;
+                var parent = node.getParent();
+                while (parent != null) {
+                    var current = parent;
+                    parent = null;
+                    try {
+                        if (!documentPicker(nodeText(current.getPackageName()))) break;
+                        if (current.isClickable() && current.isEnabled())
+                            return current.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+                        parent = current.getParent();
+                    } finally { current.recycle(); }
+                }
+            }
+            for (int i = 0; i < node.getChildCount(); i++)
+                if (clickPickerRow(node.getChild(i), wanted)) return true;
+            return false;
+        } finally { node.recycle(); }
+    }
+
+    private static void recordPickerLabels(android.view.accessibility.AccessibilityNodeInfo node,
+            java.util.Set<String> labels, int depth) {
+        if (node == null) return;
+        try {
+            if (labels.size() >= 16 || depth > 12 || !documentPicker(nodeText(node.getPackageName()))) return;
+            String label = nodeText(node.getText());
+            if (node.isVisibleToUser() && !label.isEmpty())
+                labels.add(label.substring(0, Math.min(80, label.length())));
+            for (int i = 0; i < node.getChildCount() && labels.size() < 16; i++)
+                recordPickerLabels(node.getChild(i), labels, depth + 1);
+        } finally { node.recycle(); }
+    }
+
+    private static void clickPickerLabel(android.app.UiAutomation ui, String label) {
+        var match = (java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo>) n ->
+                documentPicker(nodeText(n.getPackageName()))
+                        && (label.equals(nodeText(n.getText())) || label.equals(nodeText(n.getContentDescription())));
+        android.graphics.Rect bounds;
+        try {
+            bounds = awaitLauncherNode(ui, match, "DocumentsUI control not visible: " + label);
+        } catch (AssertionError missing) {
+            // Bounded labels from DocumentsUI on the fresh, synthetic CI emulator only.
+            var labels = new java.util.LinkedHashSet<String>();
+            recordPickerLabels(ui.getRootInActiveWindow(), labels, 0);
+            throw new AssertionError(missing.getMessage() + "; visible labels=" + labels, missing);
+        }
+        if (clickPickerRow(ui.getRootInActiveWindow(), match)) return;
+        // Actual tap on the visible text row, including when its text node is not clickable.
+        long now = SystemClock.uptimeMillis();
+        var down = android.view.MotionEvent.obtain(now, now, android.view.MotionEvent.ACTION_DOWN,
+                bounds.exactCenterX(), bounds.exactCenterY(), 0);
+        var up = android.view.MotionEvent.obtain(now, now + 30, android.view.MotionEvent.ACTION_UP,
+                bounds.exactCenterX(), bounds.exactCenterY(), 0);
+        down.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+        up.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+        try {
+            check(ui.injectInputEvent(down, true) && ui.injectInputEvent(up, true),
+                    "Tap the visible DocumentsUI control: " + label);
+        } finally {
+            down.recycle();
+            up.recycle();
+        }
+    }
+
+    private void selectSyntheticHistoryInSystemPicker(ResearchActivity screen) {
+        android.app.UiAutomation ui = getUiAutomation();
+        String packageName = screen.getPackageName();
+        waitForForeground(ui, packageName::equals, "ORION visible before selecting the synthetic JSON");
+        checkUi(() -> {
+            var button = findButton(screen.getWindow().getDecorView(), "Importer un historique OHLC");
+            check(button != null && button.isEnabled() && button.performClick(), "Open the real JSON picker");
+        });
+        waitForForeground(ui, RuntimeSmoke::documentPicker, "DocumentsUI for a real document selection");
+        clickPickerLabel(ui, "Show roots");
+        clickPickerLabel(ui, PickerFixtureProvider.TITLE);
+        clickPickerLabel(ui, PickerFixtureProvider.FILE);
+        try {
+            waitForForeground(ui, packageName::equals, "Picker gives ORION the selected document");
+        } catch (AssertionError notReturned) {
+            var labels = new java.util.LinkedHashSet<String>();
+            recordPickerLabels(ui.getRootInActiveWindow(), labels, 0);
+            throw new AssertionError(notReturned.getMessage() + "; visible labels=" + labels, notReturned);
+        }
+        waitForIdleSync();
+    }
+
     private void checkSystemPickerCancellation(ResearchActivity activity,
             android.content.SharedPreferences prefs) {
         android.app.UiAutomation ui = getUiAutomation();
@@ -765,8 +874,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 android.widget.Button open = findButton(content, label);
                 check(open != null && open.isEnabled() && open.performClick(), "Open the real picker: " + label);
             });
-            waitForForeground(ui, pkg -> pkg.equals("com.android.documentsui")
-                    || pkg.equals("com.google.android.documentsui"), "System DocumentsUI visible for " + label);
+            waitForForeground(ui, RuntimeSmoke::documentPicker, "System DocumentsUI visible for " + label);
             check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK),
                     "Cancel the system picker with Back");
             waitForForeground(ui, ownPackage::equals, "Return to ORION without a file selection");
