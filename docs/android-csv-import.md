@@ -75,3 +75,25 @@ Prochaine reprise : vérifier la CI du candidat, puis privilégier un
 parcours autorisé avec données réelles non redistribuées et la distribution
 avec une clé privée détenue par l’utilisateur. Ne pas activer les alertes
 sur clôtures TWSE brutes.
+
+### Jeu d’essai historique réel et inutilisable comme flux courant
+
+Le test Android utilise 90 séances AAPL (Nasdaq, USD) du 18 octobre 2012
+au 1er mars 2013, extraites de [Quandl WIKI Prices via Bokeh](https://github.com/bokeh/bokeh_sampledata/blob/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz).
+[L’inventaire Bokeh](https://github.com/bokeh/bokeh_sampledata/blob/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json)
+attribue ces données à Quandl WIKI, copie archivée fournie par
+`marketneutral`, et documente les droits du domaine public. Le gzip
+d’origine a été vérifié avec SHA-256
+`5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd`.
+On a filtré AAPL et conservé date, OHLC brut et volume, sans la colonne
+de clôture ajustée. Le JSON a été produit avec le convertisseur ORION
+(`--raw --symbol XNAS:AAPL --currency USD`). Les deux fichiers,
+uniquement dans les ressources de test, ne figurent pas dans l’APK de
+l’application et ne requièrent pas de réseau en CI.
+
+Le test compare les deux imports et la clôture brute à 430,47 USD,
+vérifie l’identité de marché, et refuse d’en déduire une stratégie
+courante, une observation actuelle de seuil ou un backtest ajusté.
+Aucune position réelle n’est écrite. Ce test n’est ni une cotation,
+ni un nouveau fournisseur, ni un essai du sélecteur système ou d’un
+téléphone physique.
