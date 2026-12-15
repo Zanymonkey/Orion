@@ -267,8 +267,9 @@ tentative automatique ni de modification de l’application distribuée.
 
 ### Sélection réelle d’un historique JSON (candidat)
 
-Sur les émulateurs CI, le bouton d’import JSON ouvre le sélecteur système.
-Le test choisit une bibliothèque de test, puis un document synthétique,
+Sur l’émulateur CI Android 15 (API 35), le bouton d’import JSON ouvre le
+sélecteur système. Le test choisit une bibliothèque de test, puis un
+document synthétique,
 et attend que l’activité ORION lise le véritable URI remis par Android
 et affiche les quinze séances. Le fournisseur en lecture seule n’existe
 que dans l’APK d’instrumentation, est protégé par `MANAGE_DOCUMENTS`
@@ -276,4 +277,9 @@ et ne donne accès qu’à cette fixture. Aucun droit de stockage étendu,
 contournement du sélecteur, réseau ou historique réel n’est nécessaire.
 L’import doit rester descriptif : aucun backtest, transfert de clôture
 au portefeuille ou partage de stratégie dans le widget. Ce candidat
-ne valide pas encore la sélection d’un vrai CSV ni un téléphone physique.
+ne valide pas la sélection d’un CSV ni un téléphone physique. Sur Android 8,
+la vérification du flux de l’archive synthétique et l’ouverture/annulation
+réelles des sélecteurs JSON et CSV restent obligatoires comme avant, mais
+pas la remise d’un URI sélectionné : la tentative de sélection n’est pas
+revenue dans ORION sur [le run API 26](https://github.com/Zanymonkey/Orion/actions/runs/49629769735/job/152847355830).
+L’import complet via le sélecteur reste à vérifier sur cette version.
