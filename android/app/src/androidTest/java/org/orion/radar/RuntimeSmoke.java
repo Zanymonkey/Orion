@@ -50,6 +50,16 @@ public final class RuntimeSmoke extends Instrumentation {
         }
         return false;
     }
+    private static boolean containsShownText(View v, String expected) {
+        if (!v.isShown()) return false;
+        if (v instanceof TextView text && text.getText().toString().contains(expected)) return true;
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++)
+                if (containsShownText(group.getChildAt(i), expected)) return true;
+        }
+        return false;
+    }
+
     private static CheckBox findOption(View v, String label) {
         if (v instanceof CheckBox && label.contentEquals(((CheckBox) v).getText())) return (CheckBox) v;
         if (v instanceof ViewGroup) {
@@ -249,6 +259,8 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(containsText(screen, timeout ? "Lecture trop longue" : "Import annulé"),
                             "Stalled import stops blocking the screen");
                     check(activity.showShareConfirmation() == null, "Abandoned read cannot be shared");
+                    check(!findButton(screen, ResearchActivity.AUDIT_LABEL).isShown(),
+                            "Abandoned read cannot leave a previous explanation visible");
                     activity.readHistory(() -> new ByteArrayInputStream(valid), null);
                 });
                 awaitHistoryImport(activity);
@@ -261,6 +273,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     View screen = activity.getWindow().getDecorView();
                     check(containsText(screen, "Synthetic flow fixture") && !containsText(screen, "Late import fixture"),
                             "Late worker cannot overwrite successful retry");
+                    check(findButton(screen, ResearchActivity.AUDIT_LABEL).isShown()
+                                    && !containsShownText(screen, "pas une preuve d’exactitude"),
+                            "A correct retry restores only a collapsed explanation");
                 });
                 check(published.equals(prefs.getString(StrategyWidgetSummary.KEY, "")),
                         "Cancel, timeout and retry do not change the consented widget");
@@ -364,6 +379,15 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled()
                         && screen.showShareConfirmation() == null,
                         "A selected synthetic exchange archive is read but stays descriptive");
+                var audit = findButton(root, ResearchActivity.AUDIT_LABEL);
+                check(audit != null && audit.isShown() && !containsShownText(root, "description seulement"),
+                        "Local audit is collapsed by default");
+                check(audit.performClick() && containsShownText(root, "description seulement")
+                                && containsShownText(root, "pas une preuve d’exactitude")
+                                && !containsShownText(root, "Stop ="),
+                        "Expand audit for raw history without exposing a plan");
+                check(findButton(root, ResearchActivity.AUDIT_CLOSE).performClick()
+                                && !containsShownText(root, "description seulement"), "Collapse explanation again");
             });
             if (verifySelectedUri) {
                 Bundle evidence = new Bundle();

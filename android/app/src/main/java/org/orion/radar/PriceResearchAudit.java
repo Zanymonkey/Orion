@@ -1,0 +1,48 @@
+package org.orion.radar;
+
+import java.util.Locale;
+
+/** Explains an existing result without creating a new signal or trusting declared provenance. */
+final class PriceResearchAudit {
+    private static final String PROVENANCE =
+            "\n\nLa source et l’ajustement sont déclarés. Le SHA-256 est l’empreinte du fichier, pas une preuve d’exactitude.";
+
+    static PriceResearch.Plan currentCandidate(boolean adjusted, long age, PriceResearch.Analysis analysis) {
+        return adjusted && age >= 0 && age <= 7 ? analysis.candidate() : null;
+    }
+
+    static String describe(boolean adjusted, long age, PriceResearch.Analysis analysis) {
+        String body;
+        if (!adjusted) {
+            body = "Série non déclarée ajustée : description seulement, sans candidat technique.";
+        } else if (age < 0) {
+            body = "Dernière clôture datée dans le futur : aucun candidat courant.";
+        } else if (age > 7) {
+            body = "Dernière clôture vieille de " + age + " jours (maximum 7) : aucun candidat courant. "
+                    + "Un backtest éventuel reste historique.";
+        } else {
+            body = switch (analysis.reason()) {
+                case NOT_ENOUGH_BARS -> "Il faut au moins 60 séances pour chercher un candidat technique.";
+                case NO_RANGE -> "L’amplitude moyenne (ATR 14) n’est pas positive.";
+                case TREND -> "La moyenne mobile des 20 séances ne dépasse pas celle des 50 séances.";
+                case PRICE_OUTSIDE_RANGE -> "La clôture n’est pas strictement entre le support et la résistance.";
+                case INVALID_STOP -> "Le stop calculé n’est pas strictement positif.";
+                case LOW_REWARD_TO_RISK -> "La distance jusqu’à la résistance est inférieure à deux fois le risque calculé.";
+                case CANDIDATE -> {
+                    var plan = analysis.candidate();
+                    double atr = analysis.indicators().atr();
+                    yield "Candidat expérimental, pas un ordre.\nSupport des séances précédentes : " + price(analysis.support())
+                            + " · Résistance : " + price(plan.resistance())
+                            + "\nEntrée = clôture : " + price(plan.entry()) + " · ATR 14 : " + price(atr)
+                            + "\nStop = le plus bas du support et de l’entrée − 2 × ATR : " + price(plan.stop())
+                            + "\nObjectif = entrée + 2 × (entrée − stop) : " + price(plan.target()) + ".";
+                }
+            };
+        }
+        return body + PROVENANCE;
+    }
+
+    static String price(double value) {
+        return Double.isFinite(value) ? String.format(Locale.FRANCE, "%.6g", value) : "—";
+    }
+}

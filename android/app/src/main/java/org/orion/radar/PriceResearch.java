@@ -75,8 +75,12 @@ final class PriceResearch {
             return new Indicators(atr, rsi, average(20), average(50), average(200));
         }
 
-        Plan candidate() {
-            if (size < 60 || atr <= 0 || average(20) <= average(50)) return null;
+        Plan candidate() { return candidate(null); }
+
+        Plan candidate(CandidateTrace trace) {
+            if (size < 60) return reject(trace, CandidateReason.NOT_ENOUGH_BARS);
+            if (atr <= 0) return reject(trace, CandidateReason.NO_RANGE);
+            if (average(20) <= average(50)) return reject(trace, CandidateReason.TREND);
             double support = Double.POSITIVE_INFINITY;
             double resistance = 0;
             for (int i = Math.max(0, size - 61); i < size - 1; i++) {
@@ -85,20 +89,40 @@ final class PriceResearch {
             }
             double entry = bars.get(size - 1).close();
             double stop = Math.min(support, entry - 2 * atr);
-            if (entry <= support || entry >= resistance || stop <= 0
-                    || (resistance - entry) / (entry - stop) < 2) return null;
+            if (entry <= support || entry >= resistance) return reject(trace, CandidateReason.PRICE_OUTSIDE_RANGE);
+            if (stop <= 0) return reject(trace, CandidateReason.INVALID_STOP);
+            if ((resistance - entry) / (entry - stop) < 2) return reject(trace, CandidateReason.LOW_REWARD_TO_RISK);
+            if (trace != null) {
+                trace.reason = CandidateReason.CANDIDATE;
+                trace.support = support;
+            }
             return new Plan(entry, stop, entry + 2 * (entry - stop), resistance);
         }
     }
 
-    record Analysis(Indicators indicators, Plan candidate) {}
+    enum CandidateReason { NOT_ENOUGH_BARS, NO_RANGE, TREND, PRICE_OUTSIDE_RANGE,
+        INVALID_STOP, LOW_REWARD_TO_RISK, CANDIDATE }
+
+    private static final class CandidateTrace {
+        CandidateReason reason;
+        double support = Double.NaN;
+    }
+
+    private static Plan reject(CandidateTrace trace, CandidateReason reason) {
+        if (trace != null) trace.reason = reason;
+        return null;
+    }
+
+    record Analysis(Indicators indicators, Plan candidate, CandidateReason reason, double support) {}
 
     static Analysis analyze(List<Bar> bars) {
         validate(bars);
         if (bars.size() <= PERIOD) throw new IllegalArgumentException("Au moins 15 séances sont nécessaires.");
         History history = new History(bars);
         for (Bar ignored : bars) history.advance();
-        return new Analysis(history.indicators(), history.candidate());
+        CandidateTrace trace = new CandidateTrace();
+        Plan plan = history.candidate(trace);
+        return new Analysis(history.indicators(), plan, trace.reason, trace.support);
     }
 
     static Backtest backtest(List<Bar> bars, double capital, double risk, double fee) {
