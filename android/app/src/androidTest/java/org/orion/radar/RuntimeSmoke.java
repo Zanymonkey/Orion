@@ -115,6 +115,17 @@ public final class RuntimeSmoke extends Instrumentation {
         byte[] bytes = json.append("]}").toString().getBytes(StandardCharsets.UTF_8);
         PriceHistory history = PriceHistory.read(new ByteArrayInputStream(bytes));
         check(history.bars().size() == 62 && history.sha256().matches("[0-9a-f]{64}"), "OHLC import");
+        JSONObject metadata = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        metadata.put("symbol", "XPAR:TEST");
+        metadata.put("price_basis", "raw");
+        check(!PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
+                .canAssociatePosition(), "Adjusted JSON cannot also declare a usable raw close");
+        metadata.put("adjusted", false);
+        check(PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
+                .canAssociatePosition(), "JSON explicitly documented raw is eligible");
+        metadata.remove("price_basis");
+        check(!PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
+                .canAssociatePosition(), "Legacy false flag alone does not confirm the close is raw");
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
         check(report.contains("Volatilité / risque baissier par observation importée")
@@ -175,9 +186,9 @@ public final class RuntimeSmoke extends Instrumentation {
                 View screen = activity.getWindow().getDecorView();
                 check(containsText(screen, "Backtest historique") && containsText(screen, "Synthetic flow fixture"),
                         "Selected JSON reaches local analytics");
-                check(findButton(screen, "Associer la clôture à une position").isEnabled()
+                check(!findButton(screen, "Associer la clôture à une position").isEnabled()
                         && findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
-                        "Valid selected history enables position and opt-in widget");
+                        "Adjusted JSON keeps research widget but not portfolio association");
             });
             runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(wrong), null));
             awaitHistoryImport(activity);
@@ -204,33 +215,83 @@ public final class RuntimeSmoke extends Instrumentation {
                 csv.append(today.minusDays(61 - i)).append(",100,101,99,100\n");
             byte[] raw = csv.toString().getBytes(StandardCharsets.UTF_8);
             runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(raw),
-                    new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic CSV flow", true)));
+                    new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic CSV flow", true, false)));
             awaitHistoryImport(activity);
             runOnMainSync(() -> {
                 View screen = activity.getWindow().getDecorView();
                 check(containsText(screen, "Synthetic CSV flow") && containsText(screen, "Backtest historique"),
                         "Compatible CSV recovers local analytics after failure");
-                check(findButton(screen, "Associer la clôture à une position").isEnabled()
+                check(!findButton(screen, "Associer la clôture à une position").isEnabled()
                         && findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
-                        "Recovery enables actions again");
+                        "Adjusted CSV recovery enables research summary only");
             });
+            PositionBook book = new PositionBook(context);
+            PositionBook.Asset asset = new PositionBook.Asset("XPAR:EF", "EUR");
+            PositionBook.Position original = new PositionBook.Position(asset, new BigDecimal("2"),
+                    new BigDecimal("110"), new BigDecimal("105"), new BigDecimal("120"), null);
+            check(book.get(asset.key()) == null, "Synthetic history fixture requires absent position");
+            boolean portfolioVisible = prefs.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false);
+            PriceHistory adjusted = PriceHistory.readCsv(new ByteArrayInputStream(raw),
+                    "XPAR:EF", "EUR", "Synthetic CSV flow", true, today);
+            try {
+                PositionsActivity.forHistory(context, adjusted);
+                throw new AssertionError("Adjusted close accepted by position handoff");
+            } catch (IllegalArgumentException expectedRefusal) { /* Required. */ }
+            byte[] unadjusted = csv.toString().replace(",100,101,99,100", ",110,111,109,110")
+                    .getBytes(StandardCharsets.UTF_8);
+            PriceHistory undeclared = PriceHistory.readCsv(new ByteArrayInputStream(unadjusted),
+                    "XPAR:EF", "EUR", "Synthetic raw CSV", false, today);
+            check(!undeclared.canAssociatePosition(), "Unchecked CSV is not confirmed raw");
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(unadjusted),
+                    new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic raw CSV", false, true)));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
+                    "Associer la clôture à une position").isEnabled(), "Documented raw CSV enables association"));
+            PriceHistory expected = PriceHistory.readCsv(new ByteArrayInputStream(unadjusted),
+                    "XPAR:EF", "EUR", "Synthetic raw CSV", false, true, today);
             ActivityMonitor monitor = addMonitor(PositionsActivity.class.getName(), null, false);
             Activity position = null;
             try {
+                check(book.save(original), "Seed synthetic position without close");
                 runOnMainSync(() -> findButton(activity.getWindow().getDecorView(),
                         "Associer la clôture à une position").performClick());
                 position = waitForMonitorWithTimeout(monitor, 10_000);
                 check(position != null, "Position activity launched from imported CSV");
                 Activity opened = position;
                 runOnMainSync(() -> check(containsText(opened.getWindow().getDecorView(), "XPAR:EF EUR")
-                        && containsText(opened.getWindow().getDecorView(), "Synthetic CSV flow"),
+                        && containsText(opened.getWindow().getDecorView(), "Synthetic raw CSV"),
                         "Position route retains title, currency and declared provenance"));
+                check(original.equals(book.get(asset.key())), "Opening history association does not persist");
+                runOnMainSync(() -> check(findButton(opened.getWindow().getDecorView(),
+                        "Enregistrer la position").performClick(), "Explicit history association save"));
+                PositionBook.Position saved = new PositionBook(context).get(asset.key());
+                check(saved != null && saved.quote() != null, "Reloaded position retains imported close");
+                check(saved.asset().equals(original.asset()) && saved.quantity().equals(original.quantity())
+                        && saved.entry().equals(original.entry()) && saved.stop().equals(original.stop())
+                        && saved.target().equals(original.target()), "History save preserves identity and thresholds");
+                check(saved.quote().close().compareTo(new BigDecimal("110")) == 0
+                        && saved.quote().date().equals(today)
+                        && saved.quote().source().equals("Synthetic raw CSV")
+                        && saved.quote().sha256().equals(expected.sha256()), "Stored close retains date and file provenance");
+                check(saved.unrealized().signum() == 0
+                        && saved.status(atNoonUtc(today)).contains("entre le stop")
+                        && book.widgetSummary(atNoonUtc(today)).contains("0 stop / 0 objectif / 1 entre seuils"),
+                        "Raw close gives zero P/L and no stop on the paired fixture");
+                runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(raw),
+                        new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic CSV flow", true, false)));
+                awaitHistoryImport(activity);
+                runOnMainSync(() -> check(!findButton(activity.getWindow().getDecorView(),
+                        "Associer la clôture à une position").isEnabled(), "Adjusted import cannot replace the raw mark"));
+                check(saved.equals(book.get(asset.key())), "Adjusted import leaves confirmed raw position intact");
+                check(prefs.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false) == portfolioVisible,
+                        "History association does not change portfolio widget consent");
             } finally {
                 removeMonitor(monitor);
                 if (position != null) {
                     Activity opened = position;
                     runOnMainSync(opened::finish);
                 }
+                check(book.remove(asset.key()), "Remove synthetic history position");
             }
             check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
                     "No widget disclosure without explicit confirmation");
@@ -300,7 +361,7 @@ public final class RuntimeSmoke extends Instrumentation {
         LocalDate date = LocalDate.of(2026, 12, 1);
         PositionBook.Asset asset = new PositionBook.Asset("TEST:RUNTIME", "EUR");
         PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("89.25"), date,
-                "Test fixture", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+                "Test fixture", hexFixture('a'), TwseDailyQuote.ComparisonHint.UNKNOWN, true);
         PositionBook.Position position = new PositionBook.Position(asset, new BigDecimal("3"),
                 new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
         PositionBook book = new PositionBook(context);
@@ -324,6 +385,16 @@ public final class RuntimeSmoke extends Instrumentation {
             check(stored.unrealized().compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
             check(stored.status(atNoonUtc(date)).contains("sous le stop"), "Stop observation from recent close");
             check(stored.status(atNoonUtc(date.plusDays(8))).contains("hors fenêtre"), "No current observation from stale close");
+            PositionBook.Quote legacy = new PositionBook.Quote(quote.close(), quote.date(), quote.source(), quote.sha256());
+            check(book.save(new PositionBook.Position(asset, position.quantity(), position.entry(),
+                    position.stop(), position.target(), legacy)), "Store legacy-format position");
+            PositionBook.Position restored = book.get(asset.key());
+            check(restored.quote().equals(legacy) && restored.unrealized() == null
+                    && restored.status(atNoonUtc(date)).contains("Base de prix non confirmée")
+                    && book.widgetSummary(atNoonUtc(date)).contains("0 stop"),
+                    "Legacy mark keeps date, amount and provenance without P/L or threshold");
+            check(PositionBook.decodeBackup(book.exportPositions(), atNoonUtc(date))
+                    .equals(java.util.Collections.singletonList(restored)), "Backup preserves legacy mark without relabeling");
         } finally {
             check(book.remove(asset.key()), "Delete local position");
         }

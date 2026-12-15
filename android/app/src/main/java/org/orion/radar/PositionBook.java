@@ -29,7 +29,11 @@ final class PositionBook {
         String key() { return symbol + " " + currency; }
     }
 
-    record Quote(BigDecimal close, LocalDate date, String source, String sha256, TwseDailyQuote.ComparisonHint comparison) {
+    record Quote(BigDecimal close, LocalDate date, String source, String sha256,
+                 TwseDailyQuote.ComparisonHint comparison, boolean rawHistory) {
+        Quote(BigDecimal close, LocalDate date, String source, String sha256, TwseDailyQuote.ComparisonHint comparison) {
+            this(close, date, source, sha256, comparison, false);
+        }
         Quote(BigDecimal close, LocalDate date, String source, String sha256) {
             this(close, date, source, sha256, TwseDailyQuote.ComparisonHint.UNKNOWN);
         }
@@ -41,6 +45,8 @@ final class PositionBook {
         }
 
         boolean isTwse() { return TwseDailyQuote.POSITION_SOURCE.equals(source); }
+
+        boolean hasComparableBasis() { return isTwse() || rawHistory; }
 
         boolean notCompared() { return isTwse() && comparison == TwseDailyQuote.ComparisonHint.NOT_COMPARED; }
 
@@ -72,11 +78,13 @@ final class PositionBook {
         }
 
         BigDecimal unrealized() {
-            return quote.close().subtract(entry).multiply(quantity);
+            return quote == null || !quote.hasComparableBasis() || quote.notCompared()
+                    ? null : quote.close().subtract(entry).multiply(quantity);
         }
 
         String status(Instant now) {
             if (quote == null) return "Aucune clôture associée.";
+            if (!quote.hasComparableBasis()) return "Base de prix non confirmée. Aucun constat de seuil.";
             if (!quote.fresh(now)) return "Clôture hors fenêtre de " + (quote.isTwse() ? "4" : "7") + " jours. Aucun constat de seuil actuel.";
             if (quote.notCompared()) return "Séance non comparée par TWSE. Aucun constat de seuil.";
             if (quote.close().compareTo(stop) <= 0) return "Clôture au niveau ou sous le stop.";
@@ -104,7 +112,7 @@ final class PositionBook {
                 Position position = get(key);
                 if (position == null) continue;
                 Quote q = position.quote();
-                if (q == null || !q.fresh(now) || q.notCompared()) summary.unavailable();
+                if (q == null || !q.fresh(now) || !q.hasComparableBasis() || q.notCompared()) summary.unavailable();
                 else summary.add(q.close(), q.date(), position.stop(), position.target(), q.referenceDate(now));
             } catch (JSONException | RuntimeException e) {
                 summary.unavailable();
@@ -124,7 +132,7 @@ final class PositionBook {
         JSONObject mark = data.has("quote") ? data.getJSONObject("quote") : null;
         Quote quote = mark == null ? null : new Quote(quotedPrice(mark.getString("close")),
                 LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"),
-                TwseDailyQuote.ComparisonHint.stored(mark.optString("twse_comparison", "")));
+                TwseDailyQuote.ComparisonHint.stored(mark.optString("twse_comparison", "")), Boolean.TRUE.equals(mark.opt("raw_history")));
         return new Position(asset, decimal(data.getString("quantity")), decimal(data.getString("entry")),
                 decimal(data.getString("stop")), decimal(data.getString("target")), quote,
                 data.has("twse_basis_session") ? LocalDate.parse(data.getString("twse_basis_session")) : null);
@@ -148,7 +156,8 @@ final class PositionBook {
         if (position.twseBasisSession() != null) record.put("twse_basis_session", position.twseBasisSession().toString());
         if (quote != null) record.put("quote", new JSONObject().put("close", quote.close().toString())
                 .put("date", quote.date().toString()).put("source", quote.source()).put("sha256", quote.sha256())
-                .put("twse_comparison", quote.isTwse() ? quote.comparison().name() : null));
+                .put("twse_comparison", quote.isTwse() ? quote.comparison().name() : null)
+                .put("raw_history", quote.rawHistory() ? Boolean.TRUE : null));
         return record;
     }
 
