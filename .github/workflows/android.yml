@@ -62,7 +62,8 @@ jobs:
       - name: Test native OHLC CSV parser
         run: |
           mkdir -p /tmp/orion-csv-test
-          javac -encoding UTF-8 -d /tmp/orion-csv-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/app/src/main/java/org/orion/radar/CsvPriceHistory.java android/tests/CsvPriceHistoryCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-csv-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/app/src/main/java/org/orion/radar/HistoryInput.java android/app/src/main/java/org/orion/radar/CsvPriceHistory.java android/tests/CsvPriceHistoryCheck.java android/tests/HistoryInputCheck.java
+          java -cp /tmp/orion-csv-test org.orion.radar.HistoryInputCheck
           java -cp /tmp/orion-csv-test org.orion.radar.CsvPriceHistoryCheck
           javac -encoding UTF-8 -d /tmp/orion-csv-test android/app/src/main/java/org/orion/radar/HistoryPriceBasis.java android/tests/HistoryPriceBasisCheck.java
           java -cp /tmp/orion-csv-test org.orion.radar.HistoryPriceBasisCheck

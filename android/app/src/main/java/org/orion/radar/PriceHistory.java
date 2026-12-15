@@ -7,11 +7,10 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -22,8 +21,12 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
     private static final int MAX_BARS = 20_000;
 
     static PriceHistory read(InputStream input) throws IOException, JSONException {
+        return read(input, LocalDate.now(ZoneOffset.UTC));
+    }
+
+    static PriceHistory read(InputStream input, LocalDate today) throws IOException, JSONException {
         byte[] bytes = readBytes(input);
-        JSONObject data = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        JSONObject data = new JSONObject(HistoryInput.decode(bytes));
         String symbol = text(data, "symbol", 100);
         String currency = text(data, "currency", 3);
         String source = text(data, "source", 500);
@@ -36,14 +39,10 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.getJSONObject(i);
             String date = text(row, "date", 10);
-            if (!date.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) throw new JSONException("Date ISO requise.");
-            try {
-                bars.add(new PriceResearch.Bar(LocalDate.parse(date), number(row, "open"),
-                        number(row, "high"), number(row, "low"), number(row, "close")));
-            } catch (DateTimeParseException e) {
-                throw new JSONException("Date de séance invalide.");
-            }
+            bars.add(new PriceResearch.Bar(HistoryInput.sessionDate(date, today), number(row, "open"),
+                    number(row, "high"), number(row, "low"), number(row, "close")));
         }
+        PriceResearch.validate(bars);
         HistoryPriceBasis basis = HistoryPriceBasis.fromJson(data.opt("adjusted"), data.opt("price_basis"));
         return new PriceHistory(symbol, currency, source, basis == HistoryPriceBasis.ADJUSTED,
                 Collections.unmodifiableList(bars), digest(bytes), basis == HistoryPriceBasis.RAW);
