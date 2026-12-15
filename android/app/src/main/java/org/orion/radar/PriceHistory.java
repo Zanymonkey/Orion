@@ -44,9 +44,9 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
                 throw new JSONException("Date de séance invalide.");
             }
         }
-        return new PriceHistory(symbol, currency, source, Boolean.TRUE.equals(data.opt("adjusted")),
-                Collections.unmodifiableList(bars), digest(bytes),
-                Boolean.FALSE.equals(data.opt("adjusted")) && "raw".equals(data.opt("price_basis")));
+        HistoryPriceBasis basis = HistoryPriceBasis.fromJson(data.opt("adjusted"), data.opt("price_basis"));
+        return new PriceHistory(symbol, currency, source, basis == HistoryPriceBasis.ADJUSTED,
+                Collections.unmodifiableList(bars), digest(bytes), basis == HistoryPriceBasis.RAW);
     }
 
     static PriceHistory readCsv(InputStream input, String symbol, String currency, String source,
