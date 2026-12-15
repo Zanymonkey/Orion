@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.math.BigDecimal;
+import java.time.DateTimeException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -81,12 +82,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
             if (cells.size() != HEADER.size()) throw new IllegalArgumentException("Ligne TWSE incomplète.");
             if (!code.equals(cells.get(1))) continue;
             if (found != null) throw new IllegalArgumentException("Plusieurs lignes pour le même code.");
-            String date = cells.get(0);
-            if (!date.matches("[0-9]{7}")) throw new IllegalArgumentException("Date TWSE invalide.");
-            int year = Integer.parseInt(date.substring(0, 3));
-            if (year < 1) throw new IllegalArgumentException("Année TWSE invalide.");
-            LocalDate session = LocalDate.of(year + 1911, Integer.parseInt(date.substring(3, 5)),
-                    Integer.parseInt(date.substring(5, 7)));
+            LocalDate session = sessionDate(cells.get(0));
             if (session.isAfter(today)) throw new IllegalArgumentException("Date TWSE future.");
             BigDecimal open = price(cells.get(5)), high = price(cells.get(6)),
                     low = price(cells.get(7)), close = price(cells.get(8));
@@ -96,6 +92,20 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
         }
         if (found == null) throw new IllegalArgumentException("Code absent du dernier export TWSE.");
         return found;
+    }
+
+    /** Both official exports use the same seven-digit ROC calendar date. */
+    static LocalDate sessionDate(String date) {
+        if (date == null || !date.matches("[0-9]{7}"))
+            throw new IllegalArgumentException("Date TWSE invalide.");
+        int year = Integer.parseInt(date.substring(0, 3));
+        if (year < 1) throw new IllegalArgumentException("Année TWSE invalide.");
+        try {
+            return LocalDate.of(year + 1911, Integer.parseInt(date.substring(3, 5)),
+                    Integer.parseInt(date.substring(5, 7)));
+        } catch (DateTimeException e) {
+            throw new IllegalArgumentException("Date TWSE invalide.", e);
+        }
     }
 
     static BigDecimal price(String value) {
