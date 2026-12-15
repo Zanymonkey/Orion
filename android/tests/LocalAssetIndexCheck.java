@@ -18,6 +18,15 @@ final class LocalAssetIndexCheck {
         check(index.search("FR0000000001").total() == 2);
         check(index.search("ENERGIE").entries().get(0).equals(b));
         check(index.search("energie fictive").total() == 2);
+        check(index.search("ef @xpar").entries().equals(List.of(a)));
+        check(index.search("FR0000000001 @XBRU").entries().equals(List.of(b)));
+        check(index.search("energie @xpar").total() == 2);
+        check(index.search("ef @unknown").total() == 0);
+        check(index.search("ef @").total() == 0);
+        check(index.search("ef @xp").total() == 0);
+        check(index.search("fictive energie").total() == 2);
+        check(index.search("fictive   energie @XPAR").entries().equals(List.of(a)));
+        check(index.search("fictive autre").total() == 0);
         check(index.search("不存在").total() == 0);
         check(index.search("   ").total() == 0);
         rejects(() -> index.search("a".repeat(101)));
@@ -28,6 +37,6 @@ final class LocalAssetIndexCheck {
         for (int i=0;i<50;i++) many.add(new LocalAssetIndex.Entry("Test " + i, "T"+i, "X", "", ""));
         var result = new LocalAssetIndex(many).search("test");
         check(result.entries().size() == 30 && result.total() == 50);
-        System.out.println("Local asset index: 12 checks passed");
+        System.out.println("Local asset index: 21 checks passed");
     }
 }

@@ -47,9 +47,18 @@ final class LocalAssetIndex {
         if (query == null || query.length() > 100) throw new IllegalArgumentException("Recherche invalide");
         String key = normalize(query);
         if (key.isEmpty()) return new Results(Collections.emptyList(), 0);
+        // Optional exact market qualifier, e.g. "EF @XPAR". Never infer a market.
+        int separator = key.indexOf(" @");
+        String market = separator < 0 ? "" : key.substring(separator + 2).trim();
+        if (separator >= 0) {
+            key = key.substring(0, separator).trim();
+            if (key.isEmpty() || market.isEmpty()) return new Results(Collections.emptyList(), 0);
+        }
+        String[] terms = key.split("\\s+");
         List<Ranked> found = new ArrayList<>();
         for (Indexed row : entries) {
-            int rank = rank(row, key);
+            if (!market.isEmpty() && !row.market().equals(market)) continue;
+            int rank = rank(row, key, terms);
             if (rank >= 0) found.add(new Ranked(row, rank));
         }
         found.sort(Comparator.comparingInt(Ranked::rank)
@@ -60,11 +69,17 @@ final class LocalAssetIndex {
         return new Results(Collections.unmodifiableList(result), found.size());
     }
 
-    private static int rank(Indexed row, String key) {
+    private static int rank(Indexed row, String key, String[] terms) {
         if (row.ticker().equals(key) || row.isin().equals(key)) return 0;
         if (row.name().equals(key)) return 1;
         if (row.name().startsWith(key) || row.ticker().startsWith(key)) return 2;
         if (row.name().contains(key)) return 3;
+        // Preserve existing exact/prefix/substring precedence. A reordered name
+        // is useful, but cannot outrank the original contiguous matches.
+        if (terms.length > 1) {
+            for (String term : terms) if (!row.name().contains(term)) return -1;
+            return 4;
+        }
         return -1;
     }
 
