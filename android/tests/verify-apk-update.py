@@ -33,17 +33,25 @@ def apk_details(build_tools, apk):
     match = re.match(r"package: name='([^']+)' versionCode='([0-9]+)'(?: |$)", package_lines[0])
     if not match or match[1] != PACKAGE:
         raise ValueError("Unexpected APK package or version")
+    version = int(match[2])
+    if not 1 <= version <= 2100000000:
+        raise ValueError("APK version code is outside the release range")
     sdk = re.findall(r"^sdkVersion:'([0-9]+)'$", badging, re.MULTILINE)
     if sdk != ["26"]:
         raise ValueError("APK must declare minimum Android API 26")
+    target = re.findall(r"^targetSdkVersion:'([0-9]+)'$", badging, re.MULTILINE)
+    if target != ["35"]:
+        raise ValueError("APK must declare target Android API 35")
     debug = "application-debuggable" in badging.splitlines()
     with apk.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    return dict(package=PACKAGE, version_code=int(match[2]), min_sdk=26, debug=debug,
+    return dict(package=PACKAGE, version_code=version, min_sdk=26, target_sdk=35, debug=debug,
                 apk_sha256=digest, certificate_sha256=signers[0])
 
 
-def validate_update(previous, candidate, trusted, debug_fixture):
+def validate_update(previous, candidate, trusted, debug_fixture, expected_version=None):
+    if expected_version is not None and candidate["version_code"] != expected_version:
+        raise ValueError("Candidate version code is not the expected version")
     if not debug_fixture and not trusted:
         raise ValueError("An independently trusted certificate fingerprint is required")
     if trusted and not re.fullmatch(SHA256, trusted):
@@ -64,6 +72,7 @@ def main():
     parser.add_argument("--build-tools", type=Path, required=True)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--trusted-cert")
+    parser.add_argument("--expected-version", type=int)
     parser.add_argument("--debug-fixture", action="store_true")
     parser.add_argument("candidate", type=Path)
     args = parser.parse_args()
@@ -75,7 +84,7 @@ def main():
         previous = apk_details(build_tools, args.previous.resolve(strict=True)) if args.previous else None
         candidate = apk_details(build_tools, args.candidate.resolve(strict=True))
         validate_update(previous, candidate, args.trusted_cert.lower() if args.trusted_cert else None,
-                        args.debug_fixture)
+                        args.debug_fixture, args.expected_version)
     except (OSError, UnicodeError, subprocess.SubprocessError):
         sys.exit("APK verification refused: cannot read APKs or SDK tools could not verify them")
     except ValueError as exc:

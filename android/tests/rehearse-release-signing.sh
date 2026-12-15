@@ -20,7 +20,7 @@ unset ORION_FIXTURE_PASSWORD
 "$sdk/zipalign" -c -P 16 4 "$work/signed.apk"
 payload="$(python3 -B android/verify-release-payload.py "$unsigned" "$work/signed.apk")"
 verified="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk" \
-    --trusted-cert "$expected" "$work/signed.apk")"
+    --trusted-cert "$expected" --expected-version 3 "$work/signed.apk")"
 printf '%s\n%s\n' "$payload" "$verified"
 python3 - "$payload" "$verified" <<'PY'
 import json
