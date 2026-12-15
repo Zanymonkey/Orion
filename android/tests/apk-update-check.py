@@ -11,7 +11,7 @@ DETAILS = VERIFY["apk_details"]
 UPDATE = VERIFY["validate_update"]
 CERT = "a" * 64
 OTHER = "b" * 64
-BADGING = "package: name='org.orion.radar' versionCode='2' versionName='0.1'\nsdkVersion:'26'\n"
+BADGING = "package: name='org.orion.radar' versionCode='2' versionName='0.1'\nsdkVersion:'26'\ntargetSdkVersion:'35'\n"
 SIGNERS = f"Signer #1 certificate SHA-256 digest: {CERT}\n"
 
 
