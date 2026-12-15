@@ -1353,6 +1353,20 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(screen, "Analyser un historique autorisé") != null
                         && findButton(screen, "Analyser XPAR:EF") != null
                         && findButton(screen, "Analyser XBRU:EF") != null, "Offline search result and per-market analysis route");
+                var conflicting = new java.util.ArrayList<>(localFixture.index().search("EF").entries());
+                conflicting.add(new LocalAssetIndex.Entry("Autre identité", "EF", "XPAR", "ZZ0000000001", ""));
+                var ambiguousRegistry = new LocalAssetRegistry(new LocalAssetIndex(conflicting), "Fixture synthétique", "");
+                assetScreen.installRegistry(ambiguousRegistry);
+                assetScreen.showLocalResults(ambiguousRegistry.index().search("EF"));
+                check(containsText(screen, "Clé ambiguë dans le registre")
+                        && findButton(screen, "Analyser XPAR:EF") == null
+                        && findButton(screen, "Analyser XBRU:EF") != null
+                        && findButton(screen, "Analyser un historique autorisé") != null,
+                        "Conflicting registry identities cannot open a falsely specific history route");
+                assetScreen.showLocalResults(ambiguousRegistry.index().search("ZZ0000000001"));
+                check(containsText(screen, "Clé ambiguë dans le registre")
+                        && findButton(screen, "Analyser XPAR:EF") == null,
+                        "Filtering to one ISIN cannot erase the collision in the full registry");
                 findButton(screen, "Oublier le registre local").performClick();
                 check(!local.isEnabled() && !containsText(screen, "XBRU"), "Clear private registry");
                 search.finish();

@@ -189,12 +189,14 @@ public final class AssetSearchActivity extends Activity {
                     + (entry.isin().isEmpty() ? "" : "\nISIN : " + entry.isin())
                     + (entry.cik().isEmpty() ? "" : "\nCIK : " + entry.cik()));
             detail.setTextIsSelectable(true);
-            String key = HistorySelection.key(entry.market(), entry.ticker());
+            String key = registry == null ? "" : registry.index().analysisKey(entry);
             if (!key.isEmpty()) {
                 Button selected = new Button(this);
                 selected.setText("Analyser " + key);
                 selected.setOnClickListener(v -> startActivity(ResearchActivity.forSelection(this, key)));
                 results.addView(selected);
+            } else if (!HistorySelection.key(entry.market(), entry.ticker()).isEmpty()) {
+                label(results, "Clé ambiguë dans le registre : vérifier le titre et le fournisseur avant un import libre.");
             }
         }
         if (!found.entries().isEmpty()) {

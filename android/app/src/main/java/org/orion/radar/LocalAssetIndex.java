@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 
 /** Private, in-memory catalog; identifiers are never treated as verified quotations. */
 final class LocalAssetIndex {
@@ -32,14 +35,30 @@ final class LocalAssetIndex {
     private record Indexed(Entry entry, String name, String ticker, String market, String isin, String qualified) {}
     private record Ranked(Indexed indexed, int rank) {}
     private final List<Indexed> entries;
+    private final Map<String, Entry> uniqueKeys = new HashMap<>();
 
     LocalAssetIndex(List<Entry> rows) {
         if (rows.isEmpty() || rows.size() > MAX_ENTRIES) throw new IllegalArgumentException("Taille du registre");
         Set<Entry> unique = new LinkedHashSet<>(rows);
         entries = new ArrayList<>(unique.size());
-        for (Entry entry : unique) entries.add(new Indexed(entry, normalize(entry.name()),
-                normalize(entry.ticker()), normalize(entry.market()), normalize(entry.isin()),
-                normalize(HistorySelection.key(entry.market(), entry.ticker()))));
+        Set<String> ambiguous = new HashSet<>();
+        for (Entry entry : unique) {
+            String qualified = normalize(HistorySelection.key(entry.market(), entry.ticker()));
+            entries.add(new Indexed(entry, normalize(entry.name()), normalize(entry.ticker()),
+                    normalize(entry.market()), normalize(entry.isin()), qualified));
+            if (!qualified.isEmpty() && !ambiguous.contains(qualified)
+                    && uniqueKeys.putIfAbsent(qualified, entry) != null) {
+                uniqueKeys.remove(qualified);
+                ambiguous.add(qualified);
+            }
+        }
+    }
+
+    // A symbol-only history cannot distinguish two distinct registry rows sharing a key.
+    String analysisKey(Entry entry) {
+        if (entry == null) return "";
+        String key = HistorySelection.key(entry.market(), entry.ticker());
+        return entry.equals(uniqueKeys.get(normalize(key))) ? key : "";
     }
 
     int size() { return entries.size(); }

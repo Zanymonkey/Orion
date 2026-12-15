@@ -49,6 +49,21 @@ final class LocalAssetIndexCheck {
         check(reverse.search("XPAR:EF").entries().equals(forward.search("XPAR:EF").entries()));
         var colonName = new LocalAssetIndex.Entry("Test: société", "TS", "XPAR", "", "");
         check(new LocalAssetIndex(List.of(colonName)).search("Test: société").total() == 1);
-        System.out.println("Local asset index: 29 checks passed");
+        check(index.analysisKey(a).equals("XPAR:EF"));
+        check(index.analysisKey(b).equals("XBRU:EF"));
+        check(forward.analysisKey(a).isEmpty() && forward.analysisKey(ambiguous).isEmpty());
+        check(reverse.analysisKey(a).isEmpty() && reverse.analysisKey(ambiguous).isEmpty());
+        check(forward.search("FR0000000001").entries().equals(List.of(a))
+                && forward.analysisKey(a).isEmpty());
+        var lower = new LocalAssetIndex.Entry("Autre identité", "ef", "xpar", "", "");
+        var caseCollision = new LocalAssetIndex(List.of(a, lower));
+        check(caseCollision.analysisKey(a).isEmpty() && caseCollision.analysisKey(lower).isEmpty());
+        var triple = new LocalAssetIndex(List.of(a, ambiguous, lower, b));
+        check(triple.analysisKey(a).isEmpty() && triple.analysisKey(ambiguous).isEmpty()
+                && triple.analysisKey(lower).isEmpty() && triple.analysisKey(b).equals("XBRU:EF"));
+        check(index.analysisKey(ambiguous).isEmpty() && index.analysisKey(null).isEmpty());
+        var invalidKey = new LocalAssetIndex.Entry("Test", "A:B", "XPAR", "", "");
+        check(new LocalAssetIndex(List.of(invalidKey)).analysisKey(invalidKey).isEmpty());
+        System.out.println("Local asset index: 38 checks passed");
     }
 }
