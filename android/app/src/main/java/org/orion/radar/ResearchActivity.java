@@ -27,7 +27,8 @@ public final class ResearchActivity extends Activity {
     private static final int IMPORT_CSV = 2;
     private Button selectFile;
     private Button selectCsv;
-    private record CsvMetadata(String symbol, String currency, String source, boolean adjusted) {}
+    record CsvMetadata(String symbol, String currency, String source, boolean adjusted) {}
+    @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
     private TextView result;
     private Button assessPosition;
     private PriceHistory importedHistory;
@@ -179,6 +180,13 @@ public final class ResearchActivity extends Activity {
     }
 
     private void readHistory(Uri uri, CsvMetadata metadata) {
+        readHistory(() -> getContentResolver().openInputStream(uri), metadata);
+    }
+
+    // Shared local import pipeline for content URIs and deterministic stream checks.
+    // Invoked on the UI thread; the stream is opened and closed by the worker.
+    void readHistory(HistoryInput source, CsvMetadata metadata) {
+        if (!selectFile.isEnabled()) return;
         result.setText("Lecture et calcul…");
         importedHistory = null;
         widgetSnapshot = "";
@@ -190,7 +198,7 @@ public final class ResearchActivity extends Activity {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             PriceHistory imported = null;
             String snapshot = "";
-            try (InputStream input = getContentResolver().openInputStream(uri)) {
+            try (InputStream input = source.open()) {
                 LocalDate today = LocalDate.now(ZoneOffset.UTC);
                 PriceHistory history = metadata == null ? PriceHistory.read(input)
                         : PriceHistory.readCsv(input, metadata.symbol(), metadata.currency(), metadata.source(),
