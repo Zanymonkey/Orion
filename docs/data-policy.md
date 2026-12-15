@@ -2,7 +2,7 @@
 Public code is separate from personal data. Do not commit provider datasets unless redistribution is expressly permitted. Local registry import accepts JSON with assets containing name, ticker, market and optional isin/cik. Browser localStorage is not encrypted or synchronized. Import only authorized data. Automated private collection and authenticated cloud storage remain pending. SEC collector requires a declared contact and must be run privately. Nasdaq Trader and other providers require review of automated personal-use rights before integration. Existing public radar and alert exports require source-by-source review; no personal portfolio data may enter them.
 
 ## Private SEC registry export
-`python3 asset_registry.py --output ~/orion-private/assets.json` requires a privately configured `SEC_CONTACT` environment variable containing a declared contact email. Do not put that value in GitHub variables, logs, command history or the repository. The exporter now requires a destination outside Git worktrees (including resolved symlinks), makes one bounded request, validates and deduplicates identities by CIK/ticker/market, and replaces the file atomically. Import the authorized JSON using the PWA local import; do not copy it into the public `data/` directory. This is a safeguard against accidental publication, not encryption or a guarantee of filesystem security. No automatic request or public export is enabled. SEC coverage is not worldwide; this does not add prices or guarantee current listings. Review the [SEC access guidance](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) and [developer policy](https://www.sec.gov/about/developer-resources) before private use. No new redistribution rights are asserted.
+`python3 asset_registry.py --output ~/orion-private/assets.json` requires a privately configured `SEC_CONTACT` environment variable containing a declared contact email. Do not put that value in GitHub variables, logs, command history or the repository. The exporter now requires a destination outside Git worktrees (including resolved symlinks), makes one bounded request, validates and deduplicates exact identities by CIK/name/ticker/market, and replaces the file atomically. Import the authorized JSON using the PWA local import; do not copy it into the public `data/` directory. This is a safeguard against accidental publication, not encryption or a guarantee of filesystem security. No automatic request or public export is enabled. SEC coverage is not worldwide; this does not add prices or guarantee current listings. Review the [SEC access guidance](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) and [developer policy](https://www.sec.gov/about/developer-resources) before private use. No new redistribution rights are asserted.
 
 14 December 2026: five deterministic Python tests passed locally using synthetic fixtures and mocked HTTP; no live SEC request, provider data, or contact was used. Run `python3 -m unittest test_asset_registry -v` to reproduce. Next: ensure CI runs for registry changes and validate the private import with authorized data without exposing any contact or dataset. Android development proceeds on separate branches.
 
@@ -22,3 +22,20 @@ ni les sujets, ni les descriptions. Le lien renvoie au jeu officiel, pas
 ni liste d’intérêts privée n’est publiée. Une déclaration n’est ni une
 alerte prioritaire, ni un signal. Une édition vide pour ce titre n’indique
 pas qu’il n’y a jamais eu de déclaration.
+
+
+## Protection du registre SEC privé (15 décembre 2026)
+
+Les noms distincts pour un même CIK/ticker/marché ne sont plus supprimés
+selon l'ordre des lignes du fournisseur : Android peut afficher les alias
+et refuser l'analyse liée si la clé est ambiguë. Cela peut imposer une
+correction manuelle du registre ; aucun MIC, prix ni cotation active n'est
+déduit. L'export refuse les liens symboliques de destination et les fichiers
+non réguliers avant la requête ; il revalide le chemin après collecte,
+synchronise le fichier temporaire avant remplacement et conserve l'export
+précédent si l'écriture ou le remplacement échoue. Il garde la création de
+dossiers privés et les limites existantes. Ce n'est pas une défense contre
+un adversaire modifiant simultanément le système de fichiers, ni un coffre
+chiffré. Toujours conserver le contact et les données hors GitHub.
+
+Reprise : PR 56 fusionnée, CI main [49627126906](https://github.com/Zanymonkey/Orion/actions/runs/49627126906) verte ; PR 57 fusionnée après [CI candidate 49631121098](https://github.com/Zanymonkey/Orion/actions/runs/49631121098) réussie. La sélection JSON positive via le sélecteur système est vérifiée sur API 35 uniquement, pas sur API 26 ni téléphone physique. CI main [49632373337](https://github.com/Zanymonkey/Orion/actions/runs/49632373337) en cours lors du contrôle, ne pas relancer. Base 1b8dad92d6ab775ea4e5eeef63652568e271b318. Onze tests locaux du registre réussis (quatre nouveaux), HTTP simulé, aucun contact réel. Blobs testés e0cc6edffb8a61b23710a35fdff1a42fb901aedd et bfb39c18b883872d0105de548008514bd7e4d0ea. CI Python exacte requise avant fusion. Pas de nouvelle source, permission, dépendance, horaire ni rétention. 148 artefacts actifs, 16 972 893 octets ; quota global inaccessible. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage. Vérifier ensuite les CI, poursuivre le sélecteur, la distribution durable et les données autorisées. Aucun signal automatique sur clôtures TWSE brutes. Ni clé permanente ni appareil physique accessibles.

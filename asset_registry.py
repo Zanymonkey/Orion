@@ -48,7 +48,8 @@ def transform(raw):
         cik = d["cik"]
         if isinstance(cik, bool) or not isinstance(cik, (int, str)) or not str(cik).isascii() or not str(cik).isdigit() or len(str(cik)) > 10 or int(cik) <= 0:
             raise ValueError("Invalid SEC CIK")
-        key = (int(cik), ticker, market)
+        # Preserve distinct names; Android can then refuse ambiguous linked histories.
+        key = (int(cik), name, ticker, market)
         if key in seen:
             continue
         seen.add(key)
@@ -61,10 +62,15 @@ def transform(raw):
 
 
 def private_output(value):
-    p = pathlib.Path(value).expanduser().resolve()
+    requested = pathlib.Path(value).expanduser()
+    if requested.is_symlink():
+        raise ValueError("Output must not be a symlink")
+    p = requested.resolve()
     # Reject the source checkout and other Git worktrees, including symlink targets.
     if p == REPO or REPO in p.parents or any((parent / ".git").exists() for parent in p.parents):
         raise ValueError("Output must be outside Git worktrees")
+    if p.exists() and not p.is_file():
+        raise ValueError("Output must be a regular file")
     return p
 
 
@@ -82,12 +88,16 @@ def export(path, contact):
     payload = json.dumps({"source": URL, "updated_at": datetime.now(timezone.utc).isoformat(), "assets": assets}, ensure_ascii=False).encode("utf-8")
     if len(payload) > MAX_EXPORT_BYTES:
         raise ValueError("Registry exceeds Android byte limit")
+    if private_output(path) != p:
+        raise ValueError("Output changed during collection")
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = None
     try:
         with tempfile.NamedTemporaryFile(mode="wb", dir=p.parent, delete=False) as handle:
             tmp = pathlib.Path(handle.name)
             handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
         tmp.replace(p)
     finally:
         if tmp is not None:
@@ -101,7 +111,7 @@ def main():
     args = parser.parse_args()
     try:
         count = export(args.output, os.environ.get("SEC_CONTACT", "").strip())
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
         # Do not log request headers, contact, paths or provider response contents.
         raise SystemExit("Private export failed: " + type(exc).__name__) from None
     print(f"Private registry exported: {count} identities")
