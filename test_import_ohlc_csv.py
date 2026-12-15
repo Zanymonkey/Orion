@@ -1,7 +1,13 @@
 from datetime import date
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
-from import_ohlc_csv import convert
+from import_ohlc_csv import REPO, convert, write_private_output
 
 
 class CsvImportTests(unittest.TestCase):
@@ -40,3 +46,61 @@ class CsvImportTests(unittest.TestCase):
     def test_short_history(self):
         with self.assertRaises(ValueError):
             self.convert(self.rows[:14])
+
+
+class PrivateOhlcOutputTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = pathlib.Path(self.tmp.name)
+        self.target = self.folder / "history.json"
+        self.target.write_bytes(b"previous")
+        self.csv = ("date,open,high,low,close\n" + "".join(
+            f"2000-01-{i:02},10,12,9,11\n" for i in range(1, 16))).encode()
+
+    def run_cli(self, raw, *args):
+        return subprocess.run([sys.executable, str(REPO / "import_ohlc_csv.py"),
+                               "--symbol", "TEST:FAKE", "--currency", "EUR",
+                               "--source", "Synthetic fixture", *args], input=raw,
+                              capture_output=True, check=False)
+
+    def test_valid_export_matches_stdout_and_replaces(self):
+        standard = self.run_cli(self.csv)
+        private = self.run_cli(self.csv, "--output", str(self.target))
+        self.assertEqual((standard.returncode, private.returncode), (0, 0))
+        self.assertEqual(private.stdout, b"")
+        self.assertEqual(self.target.read_bytes(), standard.stdout)
+        self.assertEqual(len(json.loads(standard.stdout)["bars"]), 15)
+        self.assertEqual(list(self.folder.iterdir()), [self.target])
+
+    def test_invalid_export_preserves_previous(self):
+        failed = self.run_cli(b"invalid", "--output", str(self.target))
+        self.assertEqual(failed.returncode, 2)
+        self.assertEqual(self.target.read_bytes(), b"previous")
+
+    def test_failed_replace_preserves_previous_and_cleans_temp(self):
+        with patch.object(pathlib.Path, "replace", side_effect=OSError("test")):
+            with self.assertRaises(OSError):
+                write_private_output(self.target, b"new")
+        self.assertEqual(self.target.read_bytes(), b"previous")
+        self.assertEqual(list(self.folder.iterdir()), [self.target])
+
+    def test_checkout_and_git_worktree_refused(self):
+        with self.assertRaises(ValueError):
+            write_private_output(REPO / "private.json", b"new")
+        checkout = self.folder / "checkout"
+        checkout.mkdir()
+        (checkout / ".git").mkdir()
+        with self.assertRaises(ValueError):
+            write_private_output(checkout / "private.json", b"new")
+        self.assertFalse((checkout / "private.json").exists())
+
+    def test_symlink_to_worktree_refused(self):
+        checkout = self.folder / "checkout"
+        checkout.mkdir()
+        (checkout / ".git").write_text("gitdir: synthetic")
+        link = self.folder / "linked"
+        link.symlink_to(checkout, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            write_private_output(link / "private.json", b"new")
+        self.assertFalse((checkout / "private.json").exists())
