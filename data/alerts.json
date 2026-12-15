@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T05:58:51Z",
+  "updated_at": "2026-12-15T06:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-abb-europe-low-voltage-capacity",
+      "published_at": "2026-12-15T06:05:00Z",
+      "title": "ABB : 200 M USD pour développer les capacités européennes d’électrification",
+      "summary": "ABB annonce 200 M USD d’investissements dans huit pays européens, dont environ 110 M USD en Italie pour développer les disjoncteurs et 90 M USD sur les autres sites. Le nouveau bâtiment de Frosinone est prévu au T1 2028. Le programme cible notamment les centres de données et les architectures AC/DC ; il est distinct du programme de moyenne tension annoncé en mai 2026. Signal convergent avec les investissements IA récemment annoncés par Oracle et Macquarie Technology : la demande d’équipements électriques pourrait bénéficier aux fabricants et à leur chaîne d’approvisionnement, sans nouvelles commandes confirmées chez les concurrents.",
+      "priority": "medium",
+      "ticker": "SIX:ABBN, STO:ABB",
+      "sources": [
+        "https://via.ritzau.dk/pressemeddelelse/15350336/abb-electrification?publisherId=90446",
+        "https://mfn.se/one/a/abb/abb-invests-200-million-in-european-production-to-support-data-centers-and-industrial-electrification-9f89c578",
+        "https://new.streetinsider.com/Reuters/ABB%2Bto%2Bspend%2B%24200%2Bmillion%2Bexpanding%2Bfactories%2Bfor%2Bdata%2Bcentres%2C%2Belectrification%2Bcomponents/27474503.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Retards, coûts industriels, sous-utilisation si la demande IA ralentit, concurrence et pression sur les marges. Vérifier les carnets de commandes, le taux d’utilisation et la mise en service au T1 2028 ; aucun rendement financier garanti."
+    },
+    {
+      "id": "2026-12-15-btls-biofun6-field-trials-cash-runway",
+      "published_at": "2026-12-15T06:00:00Z",
+      "title": "Biotalys : efficacité du BioFun-6 à demi-dose, mais trésorerie limitée à mars 2027",
+      "summary": "Le communiqué de Biotalys présente douze essais viticoles sur deux saisons, dans six pays. En rotation contre Botrytis, BioFun-6 obtient une efficacité comparable à EVOCA avec la moitié de sa dose et aux fongicides conventionnels testés. Un tiers de dose avec adjuvant reste préliminaire. Dépôts réglementaires envisagés au S2 2028 aux États-Unis et S1 2029 dans l’UE, sous conditions. Une dose réduite pourrait améliorer le coût par hectare et les marges. Mais la société indique ne disposer de trésorerie que jusque dans le mois de mars 2027, sans proposition concrète de financement à la date du communiqué. Le besoin de financement est immédiat au regard du calendrier industriel.",
+      "priority": "high",
+      "ticker": "EURONEXT:BTLS",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/15/3421298/0/en/biotalys-second-pipeline-asset-biofun-6-exceeds-expectations-in-recent-field-trials.html",
+        "https://live.euronext.com/pt/listview/company-press-releases-by-mkt/405/all",
+        "https://www.biotalys.com/media/news/biotalys-reports-half-year-2026-financial-results-business-highlights"
+      ],
+      "horizon": "3–48 mois",
+      "risks": "Risque de financement et de continuité d’exploitation, dilution, efficacité à confirmer sur d’autres cultures, coûts de fabrication et autorisations incertaines. Vérifier en priorité la levée de fonds, les essais 2027 à un tiers de dose et l’industrialisation ; aucun revenu BioFun-6 assuré."
+    },
     {
       "id": "2026-12-15-7771-epson-litigation",
       "published_at": "2026-12-15T05:00:00Z",
