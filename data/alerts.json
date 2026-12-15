@@ -1,7 +1,61 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T12:58:51Z",
+  "updated_at": "2026-12-15T13:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-us-ppi-november-core-persistence",
+      "published_at": "2026-12-15T13:30:00Z",
+      "title": "États-Unis : baisse des prix à la production, mais inflation sous-jacente persistante",
+      "summary": "Le BLS publie pour novembre un IPP de -0,1 % sur un mois et +5,7 % sur un an. L'énergie recule de 6,8 % sur un mois, tandis que les services progressent de 0,5 %. Hors alimentation, énergie et services de commerce, l'indice augmente de 0,4 % sur un mois et de 4,9 % sur un an. La détente énergétique masque des pressions persistantes, susceptibles de maintenir des conditions de financement restrictives et d'affecter les obligations longues, les PME endettées et l'immobilier.",
+      "priority": "high",
+      "sources": [
+        "https://www.bls.gov/news.release/ppi.htm",
+        "https://apnews.com/article/10e4144b7cafa0c7118e7bed8a536383"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Révisions statistiques, rebond énergétique, transmission incertaine au PCE et réaction de la Fed. Vérifier les prochaines données PCE et les rendements obligataires."
+    },
+    {
+      "id": "2026-12-15-vnrx-nuropi-prospective-icu-study",
+      "published_at": "2026-12-15T13:17:00Z",
+      "title": "VolitionRx : validation prospective de 1 000 patients, avec risque de financement majeur",
+      "summary": "VolitionRx annonce le lancement de NUROPI, étude prospective financée par les investigateurs à Bruxelles, visant 1 000 adultes en soins intensifs pour évaluer son test Nu.Q NETs. Le résultat pourrait faciliter les licences et l'adoption clinique, sans preuve nouvelle d'efficacité ni revenus garantis. Le 10-Q du 12 novembre indique 2,4 M USD de trésorerie au 30 septembre, 15 M USD de consommation opérationnelle sur neuf mois et une incertitude substantielle sur la continuité d'exploitation.",
+      "priority": "high",
+      "ticker": "VNRX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/volitions-nuq-nets-test-enters-1-000-patient-prospective-clinical-investigation-in-intensive-care-302966894.html",
+        "https://ir.volition.com/sec-filings/all-sec-filings/content/0001477932-26-006881/vnrx_10q.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, dette convertible, cessation d'activité faute de financement, échec de validation, remboursement et adoption. Vérifier la trésorerie actuelle, les levées postérieures, le recrutement et les résultats; les chiffres financiers sont historiques."
+    },
+    {
+      "id": "2026-12-15-nvax-pfizer-matrix-m-second-field",
+      "published_at": "2026-12-15T13:00:00Z",
+      "title": "Novavax : Pfizer exerce sa seconde option sur la technologie Matrix-M",
+      "summary": "Pfizer (PFE) exerce la seconde option de sa licence non exclusive Matrix-M. Novavax est désormais éligible aux paiements d'étapes et redevances dans deux domaines. Le contrat initial prévoit jusqu'à 500 M USD de paiements conditionnels au total, dont 250 M par domaine selon le 10-Q, et des redevances sur les ventes. Aucun paiement initial supplémentaire n'est dû. L'élargissement soutient le modèle de licences à moindre intensité capitalistique, sans garantir les revenus futurs.",
+      "priority": "medium",
+      "ticker": "NVAX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/novavax-announces-that-pfizer-has-exercised-its-second-field-option-under-matrix-m-adjuvant-license-agreement-302966922.html",
+        "https://www.sec.gov/Archives/edgar/data/1000694/000100069426000022/nvax-20260930.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Échecs cliniques, autorisations, dépendance à Pfizer, délais et volumes de ventes. Vérifier les indications choisies, les étapes de développement et les paiements effectivement reçus."
+    },
+    {
+      "id": "2026-12-15-qnt-monarch-photonics-convertible-note",
+      "published_at": "2026-12-15T13:00:00Z",
+      "title": "Quantinuum : 40 M USD pour industrialiser la photonique quantique américaine",
+      "summary": "Quantinuum investit 40 M USD dans Monarch Quantum via une dette convertible senior garantie, avec option de 20 M USD supplémentaires. Le partenariat vise les systèmes laser intégrés d'Apollo, prévu en 2029, et de Lumos, envisagé au début des années 2030. Le financement sur bilan, distinct de l'aide CHIPS de 100 M USD annoncée en septembre, soutient la capacité industrielle américaine et la réduction des goulets d'étranglement optiques.",
+      "priority": "medium",
+      "ticker": "QNT",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/quantinuum-announces-strategic-investment-in-monarch-quantum-to-strengthen-us-supply-chain-for-utility-scale-quantum-computing-302966981.html"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Retards technologiques, industrialisation, consommation de trésorerie, risque de crédit du partenaire. Vérifier les prototypes, rendements de fabrication et jalons Apollo; aucune commande à d'autres fournisseurs n'est confirmée."
+    },
     {
       "id": "2026-12-15-arevon-cormorant-storage-financial-close",
       "published_at": "2026-12-15T12:00:00Z",
