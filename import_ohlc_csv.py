@@ -17,7 +17,9 @@ FIELDS = ("date", "open", "high", "low", "close")
 REPO = pathlib.Path(__file__).resolve().parent
 
 
-def convert(raw, *, symbol, currency, source, adjusted=False, delimiter=",", today=None):
+def convert(raw, *, symbol, currency, source, adjusted=False, declared_raw=False, delimiter=",", today=None):
+    if adjusted and declared_raw:
+        raise ValueError("Base de prix contradictoire.")
     if len(raw) > MAX_BYTES:
         raise ValueError("CSV supérieur à 5 Mo.")
     for value, limit in ((symbol, 100), (source, 500)):
@@ -61,8 +63,11 @@ def convert(raw, *, symbol, currency, source, adjusted=False, delimiter=",", tod
             raise ValueError("Plus de 20 000 séances.")
     if len(bars) < 15:
         raise ValueError("Au moins 15 séances sont nécessaires pour l’import Android.")
-    return dict(symbol=symbol.strip(), currency=currency, source=source.strip(),
-                adjusted=adjusted, bars=[bars[key] for key in sorted(bars)])
+    result = dict(symbol=symbol.strip(), currency=currency, source=source.strip(),
+                  adjusted=adjusted, bars=[bars[key] for key in sorted(bars)])
+    if declared_raw:
+        result["price_basis"] = "raw"
+    return result
 
 
 def write_private_output(value, payload):
@@ -86,8 +91,11 @@ def main():
     parser.add_argument("--symbol", required=True, help="Identifiant vérifié, idéalement PLACE:TICKER")
     parser.add_argument("--currency", required=True)
     parser.add_argument("--source", required=True, help="Provenance du fichier ; aucun identifiant privé")
-    parser.add_argument("--adjusted", action="store_true",
-                        help="Uniquement si le fournisseur documente l’ajustement des quatre prix.")
+    basis = parser.add_mutually_exclusive_group()
+    basis.add_argument("--adjusted", action="store_true",
+                       help="Uniquement si le fournisseur documente l’ajustement des quatre prix.")
+    basis.add_argument("--raw", dest="declared_raw", action="store_true",
+                       help="Uniquement si le fournisseur documente une clôture brute non ajustée.")
     parser.add_argument("--delimiter", choices=(",", ";"), default=",")
     parser.add_argument("--output", help="Fichier JSON privé hors Git ; remplacement atomique après validation")
     args = parser.parse_args()

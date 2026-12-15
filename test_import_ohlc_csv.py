@@ -23,6 +23,7 @@ class CsvImportTests(unittest.TestCase):
     def test_reverse_order_and_default_adjusted_flag(self):
         result = self.convert(reversed(self.rows))
         self.assertFalse(result["adjusted"])
+        self.assertNotIn("price_basis", result)
         self.assertEqual(result["bars"][0],
                          {"date": "2026-01-01", "open": 10, "high": 12, "low": 9, "close": 11})
 
@@ -31,6 +32,16 @@ class CsvImportTests(unittest.TestCase):
                               header="\ufeffDATE;OPEN;HIGH;LOW;CLOSE",
                               adjusted=True, delimiter=";")
         self.assertTrue(result["adjusted"])
+        self.assertNotIn("price_basis", result)
+
+    def test_explicit_raw_basis_matches_android_contract(self):
+        result = self.convert(self.rows, declared_raw=True)
+        self.assertIs(result["adjusted"], False)
+        self.assertEqual(result["price_basis"], "raw")
+
+    def test_contradictory_basis_refused_by_library(self):
+        with self.assertRaises(ValueError):
+            self.convert(self.rows, adjusted=True, declared_raw=True)
 
     def test_malformed_headers(self):
         for header in ("date,open,high,low,close,volume", "date,open,high,low,high"):
@@ -72,6 +83,17 @@ class PrivateOhlcOutputTests(unittest.TestCase):
         self.assertEqual(self.target.read_bytes(), standard.stdout)
         self.assertEqual(len(json.loads(standard.stdout)["bars"]), 15)
         self.assertEqual(list(self.folder.iterdir()), [self.target])
+
+    def test_raw_export_and_conflicting_flags(self):
+        private = self.run_cli(self.csv, "--raw", "--output", str(self.target))
+        self.assertEqual(private.returncode, 0)
+        before = self.target.read_bytes()
+        result = json.loads(before)
+        self.assertIs(result["adjusted"], False)
+        self.assertEqual(result["price_basis"], "raw")
+        conflict = self.run_cli(self.csv, "--raw", "--adjusted", "--output", str(self.target))
+        self.assertEqual(conflict.returncode, 2)
+        self.assertEqual(self.target.read_bytes(), before)
 
     def test_invalid_export_preserves_previous(self):
         failed = self.run_cli(b"invalid", "--output", str(self.target))
