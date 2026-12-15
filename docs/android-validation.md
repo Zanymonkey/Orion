@@ -159,3 +159,40 @@ producteur doit donc limiter le fichier public `data/alerts.json` à 50
 alertes et archiver les alertes sortantes séparément sans les supprimer
 de l’historique. Cette compatibilité de publication est distincte du
 lecteur et doit être vérifiée avant tout premier dépassement.
+
+## 15 décembre — contrôle du manifeste de distribution (candidat)
+
+Reprise depuis main `07b545455a06b729abcc9c2ab4d7dbb76d9978f8`, aucun PR ouvert au
+contrôle initial. [CI Python 49524879865](https://github.com/Zanymonkey/Orion/actions/runs/49524879865)
+et [CI Android 49528798906](https://github.com/Zanymonkey/Orion/actions/runs/49528798906)
+réussies, dont les tests API 26/35 avec le jeu historique AAPL autorisé.
+L'APK de débogage de cette CI est disponible jusqu'au 22 décembre ; ce
+n'est pas une distribution signée durablement.
+
+Le vérificateur de l'APK signé refuse désormais un manifeste dont la cible
+n'est pas API 35, un code de version hors de l'intervalle de distribution
+1–2100000000 et, avec `--expected-version N`, un code de version différent
+de celui attendu. Le reçu JSON indique aussi `target_sdk`. Cette politique
+s'applique aux deux APK lors d'un contrôle de mise à jour ; la cible devra
+être revue explicitement en cas de migration du SDK. La répétition de
+signature jetable en CI exige la version 3 qu'elle a construite.
+
+Cinq tests Python déterministes réussis localement avec des réponses SDK
+simulées (manifeste, certificat, version, mode debug et mise à jour).
+Ils ne vérifient pas une signature réelle : la CI du candidat doit encore
+passer intégralement, sans modification de ses exigences de sécurité.
+Aucun SDK Android local, téléphone physique ou clé permanente utilisé.
+Les outils de signature restent locaux ; la clé doit rester hors du dépôt
+et ne doit jamais être envoyée à ChatGPT. Ne pas désinstaller un ancien
+APK sans sauvegarde chiffrée vérifiée. Documentation Android :
+https://developer.android.com/studio/publish/app-signing
+
+Aucun nouveau service, fournisseur, horaire, permission, dépendance ou
+rétention. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global
+du compte inaccessible. Le fichier LICENSE à la racine est absent :
+ne pas présumer d'une licence de redistribution générale du code.
+Prochaine reprise : vérifier le SHA et la CI du candidat, puis poursuivre
+l'intégration de données autorisées et la préparation de la distribution
+avec une clé privée durable. Ne pas activer les alertes sur clôtures TWSE
+brutes sans couverture vérifiée des opérations sur titres.
