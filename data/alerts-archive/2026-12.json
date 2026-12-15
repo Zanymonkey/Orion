@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-11-bmr-esi-expansion",
+      "published_at": "2026-12-11T22:05:00Z",
+      "title": "Battery Mineral Resources : actualisation de l’expansion industrielle ESI",
+      "summary": "ESI affiche 23,9 M CAD de revenus sur neuf mois contre 16,9 M CAD précédemment. Actualisation du projet industriel à Phoenix et prolongation du placement privé. Le projet d’expansion était déjà connu.",
+      "priority": "medium",
+      "ticker": "BMR",
+      "sources": [
+        "https://wireapp.newsfilecorp.com/release/328294/Battery-Mineral-Resources-Provides-ESI-NineMonth-2026-Performance-Update-and-Extends-Private-Placement?lang=fr"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, financement minier, coûts industriels et demande réelle. Vérifier commandes fermes, dette et flux de trésorerie."
+    },
+    {
       "id": "2026-12-11-elwt-nasdaq-financing",
       "published_at": "2026-12-11T22:00:00Z",
       "title": "Elauwit : risque de radiation du Nasdaq et révision du financement",

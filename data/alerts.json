@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T18:58:53Z",
+  "updated_at": "2026-12-15T19:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-15-supa-s1-chardan-resale-registration",
+      "published_at": "2026-12-15T19:23:00Z",
+      "title": "Superplanet (SUPA) : dépôt S-1 pour 60,87 millions d’actions, risque de dilution",
+      "summary": "Le 15 décembre à 19:23 UTC, le prospectus préliminaire S-1 devient public sur EDGAR, étape distincte de l’accord Chardan du 14 décembre déjà divulgué. Il couvre jusqu’à 60 869 565 actions revendables, contre 48 897 963 actions en circulation au 9 décembre. Une émission intégrale représenterait environ 55,45 % du capital après émission. La ligne de financement peut procurer jusqu’à 210 M USD bruts sous conditions, mais le dépôt n’est ni une émission effective ni un encaissement. Les ventes à Chardan peuvent être décotées de 2 à 4 % par rapport au VWAP. L’opération peut financer cette filiale de Metaplanet (3350) exposée au bitcoin, mais augmente le risque de dilution et de pression vendeuse.",
+      "priority": "high",
+      "ticker": "SUPA",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1621672/000143774926039840/slgg20261212_s1.htm",
+        "https://www.stocktitan.net/sec-filings/SUPA/s-1-superplanet-inc-files-s-1-registration-statement-24f589075669.html",
+        "https://www.sec.gov/Archives/edgar/data/1621672/000143774926039771/slgg20261214_8k.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Enregistrement non encore effectif, volatilité du bitcoin, décotes, liquidité et dilution. Plafond Nasdaq initial de 9 774 703 actions sauf exceptions ou approbation des actionnaires. Vérifier prise d’effet du S-1, vote, tirages et nombre d’actions effectifs; 210 M USD non garantis."
+    },
     {
       "id": "2026-12-15-btq-30m-offering-close",
       "published_at": "2026-12-15T18:06:00Z",
@@ -702,19 +717,6 @@
       ],
       "horizon": "24–60 mois",
       "risks": "Dilution, coût du capital, absence de contrats d’achat fermes sur certains projets, autorisations, prix du gaz, délais et rentabilité. Vérifier clôture du placement, décisions finales d’investissement et contrats d’achat."
-    },
-    {
-      "id": "2026-12-11-bmr-esi-expansion",
-      "published_at": "2026-12-11T22:05:00Z",
-      "title": "Battery Mineral Resources : actualisation de l’expansion industrielle ESI",
-      "summary": "ESI affiche 23,9 M CAD de revenus sur neuf mois contre 16,9 M CAD précédemment. Actualisation du projet industriel à Phoenix et prolongation du placement privé. Le projet d’expansion était déjà connu.",
-      "priority": "medium",
-      "ticker": "BMR",
-      "sources": [
-        "https://wireapp.newsfilecorp.com/release/328294/Battery-Mineral-Resources-Provides-ESI-NineMonth-2026-Performance-Update-and-Extends-Private-Placement?lang=fr"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Dilution, financement minier, coûts industriels et demande réelle. Vérifier commandes fermes, dette et flux de trésorerie."
     }
   ]
 }
