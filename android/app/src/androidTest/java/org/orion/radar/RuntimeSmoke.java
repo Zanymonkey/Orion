@@ -665,12 +665,15 @@ public final class RuntimeSmoke extends Instrumentation {
         String hash = hexFixture('b');
         BigDecimal close = new BigDecimal("9.512345");
         TwseDailyQuote q = new TwseDailyQuote("2330", day, new BigDecimal("10"),
-                new BigDecimal("11"), new BigDecimal("9"), close);
+                new BigDecimal("11"), new BigDecimal("9"), close, TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
         PositionBook.Position old = new PositionBook.Position(asset, new BigDecimal("2"),
                 new BigDecimal("12"), new BigDecimal("10"), new BigDecimal("15"), null);
         check(book.get(asset.key()) == null, "TWSE fixture requires empty test position");
         Activity screen = null;
+        var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+        boolean previousConsent = settings.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false);
         try {
+            settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, true).commit();
             check(book.save(old), "Seed TWSE fixture");
             screen = startActivitySync(PositionsActivity.forTwse(context, q, hash).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             check(book.get(asset.key()).equals(old), "Opening quote does not persist automatically");
@@ -680,16 +683,39 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "clôture non ajustée"), "Unadjusted basis visible");
                 android.widget.Button save = findButton(content, "Enregistrer la position");
                 check(save != null && save.performClick(), "Explicit TWSE association save");
+                check(containsText(content, "Base de prix à confirmer pour cette séance TWSE.")
+                        && containsText(content, "P/L non affiché.")
+                        && containsText(content, "Clôture 9.512345")
+                        && containsText(content, hash)
+                        && !containsText(content, "sous le stop"), "Screen keeps the unconfirmed raw close, not the result");
+                check(findButton(content, "Confirmer la base des seuils TWSE") != null,
+                        "Fresh numeric TWSE session offers explicit confirmation");
+                check(OrionWidget.body(context, 1).contains("0 stop / 0 objectif / 0 entre seuils"),
+                        "Widget does not count the unconfirmed position");
             });
             PositionBook.Position stored = book.get(asset.key());
             check(stored.quote().close().equals(close) && stored.quote().sha256().equals(hash)
                     && stored.quote().source().equals(TwseDailyQuote.POSITION_SOURCE), "Exact TWSE quote provenance stored");
             check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
-            check(stored.status(atNoonUtc(day)).contains("sous le stop"), "Close observation uses the associated price");
-            check(stored.status(atNoonUtc(day.plusDays(5))).contains("hors fenêtre de 4 jours"), "TWSE freshness expires");
+            check(stored.twseBasisSession() == null && stored.unrealized() == null,
+                    "Association alone does not confirm the close");
+            runOnMainSync(() -> {
+                var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
+                check(dialog.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).performClick(), "Cancel basis confirmation");
+                View content = a.getWindow().getDecorView();
+                check(!containsText(content, "sous le stop"), "Cancellation does not make the close comparable");
+                dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
+                check(dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick(), "Confirm this session");
+                check(containsText(content, "sous le stop") && containsText(content, "P/L à cette clôture")
+                        && containsText(content, "Aucune surveillance automatique activée"),
+                        "Confirmed numeric session displays P/L and a manual stop observation");
+                check(OrionWidget.body(context, 1).contains("1 stop"), "Consenting widget counts the confirmed observation");
+            });
+            check(book.get(asset.key()).status(atNoonUtc(day.plusDays(5))).contains("hors fenêtre de 4 jours"), "TWSE freshness expires");
             check(book.widgetSummary(atNoonUtc(day.plusDays(5))).contains("1 sans clôture récente"), "Widget suppresses stale TWSE observation");
         } finally {
             if (screen != null) { final Activity a = screen; runOnMainSync(a::finish); }
+            settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, previousConsent).commit();
             check(book.remove(asset.key()), "Remove synthetic TWSE fixture");
         }
     }
@@ -715,7 +741,14 @@ public final class RuntimeSmoke extends Instrumentation {
                     && updated.stop().equals(old.stop()) && updated.target().equals(old.target()),
                     "Refresh preserves quantities and thresholds");
             check(updated.quote().close().equals(incoming.close()) && updated.quote().sha256().equals(hexFixture('b'))
-                    && updated.status(now).contains("sous le stop"), "Updated exact close and threshold observation");
+                    && updated.status(now).contains("Comparabilité de la séance TWSE inconnue")
+                    && updated.unrealized() == null && book.widgetSummary(now).contains("0 stop")
+                    && !book.confirmTwseBasis(updated, now), "Unknown comparison preserves the refreshed close only");
+            JSONObject backup = book.exportPositions();
+            backup.getJSONArray("positions").getJSONObject(0).getJSONObject("quote").remove("twse_comparison");
+            PositionBook.Position legacy = PositionBook.decodeBackup(backup, now).get(0);
+            check(legacy.quote().equals(updated.quote()) && legacy.unrealized() == null,
+                    "Legacy absent comparison marker behaves as UNKNOWN");
             check(!book.refreshTwse(updated, incoming, hexFixture('c'), now), "Same session cannot overwrite");
             check(!book.refreshTwse(old, incoming, hexFixture('c'), now), "Changed snapshot cannot overwrite");
             check(book.remove(asset.key()) && !book.refreshTwse(old, incoming, hexFixture('c'), now),
@@ -729,7 +762,8 @@ public final class RuntimeSmoke extends Instrumentation {
         LocalDate next = nine.plusDays(5);
         PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
         BigDecimal entry = new BigDecimal("100");
-        PositionBook.Quote prior = new PositionBook.Quote(entry, nine, TwseDailyQuote.POSITION_SOURCE, hexFixture('a'));
+        PositionBook.Quote prior = new PositionBook.Quote(entry, nine, TwseDailyQuote.POSITION_SOURCE,
+                hexFixture('a'), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
         PositionBook.Position old = new PositionBook.Position(asset, BigDecimal.ONE, entry,
                 new BigDecimal("90"), new BigDecimal("120"), prior);
         TwseDailyQuote incoming = new TwseDailyQuote("2330", next, entry, entry,
@@ -763,10 +797,22 @@ public final class RuntimeSmoke extends Instrumentation {
                     && stored.quote().close().equals(flagged.close()) && stored.quote().sha256().equals(hexFixture('b')),
                     "Raw close, marker and provenance survive storage");
             check(stored.status(atNoonUtc(next)).contains("Aucun constat de seuil")
+                    && stored.unrealized() == null && !book.confirmTwseBasis(stored, atNoonUtc(next))
                     && book.widgetSummary(atNoonUtc(next)).contains("1 sans clôture récente ou exploitable"),
                     "No threshold for the flagged quote in the app or widget");
             check(PositionBook.decodeBackup(book.exportPositions(), atNoonUtc(next))
                     .equals(java.util.Collections.singletonList(stored)), "Backup retains marker");
+            check(book.save(confirmed) && book.refreshTwse(confirmed, incoming, hexFixture('c'), atNoonUtc(next)),
+                    "Read the later numeric session after a prior confirmation");
+            stored = book.get(asset.key());
+            check(nine.equals(stored.twseBasisSession()) && stored.unrealized() == null
+                    && stored.status(atNoonUtc(next)).contains("Base de prix à confirmer")
+                    && book.widgetSummary(atNoonUtc(next)).contains("0 stop"),
+                    "Previous confirmation does not authorize later TWSE P/L or observation");
+            check(book.confirmTwseBasis(stored, atNoonUtc(next))
+                    && book.get(asset.key()).unrealized().compareTo(new BigDecimal("-15")) == 0
+                    && book.widgetSummary(atNoonUtc(next)).contains("1 stop"),
+                    "Manual re-confirmation enables only the current numeric session");
         } finally { book.remove(asset.key()); }
     }
 
@@ -980,9 +1026,10 @@ public final class RuntimeSmoke extends Instrumentation {
         check(!daily.canAssociate(TwseDailyQuote.marketDate(after)), "After Taipei midnight association expires");
         PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
         PositionBook book = new PositionBook(context);
-        PositionBook.Quote quote = new PositionBook.Quote(price, session, TwseDailyQuote.POSITION_SOURCE, hexFixture('c'));
+        PositionBook.Quote quote = new PositionBook.Quote(price, session, TwseDailyQuote.POSITION_SOURCE,
+                hexFixture('c'), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
         PositionBook.Position position = new PositionBook.Position(asset, BigDecimal.ONE,
-                new BigDecimal("11"), new BigDecimal("10"), new BigDecimal("12"), quote);
+                new BigDecimal("11"), new BigDecimal("10"), new BigDecimal("12"), quote, session);
         try {
             check(book.save(position), "Save synthetic TWSE date-boundary test");
             check(position.status(before).contains("sous le stop") && book.widgetSummary(before).contains("1 stop"),

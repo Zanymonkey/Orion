@@ -46,10 +46,6 @@ final class PositionBook {
 
         boolean isTwse() { return TwseDailyQuote.POSITION_SOURCE.equals(source); }
 
-        boolean hasComparableBasis() { return isTwse() || rawHistory; }
-
-        boolean notCompared() { return isTwse() && comparison == TwseDailyQuote.ComparisonHint.NOT_COMPARED; }
-
         LocalDate referenceDate(Instant now) {
             return isTwse() ? TwseDailyQuote.marketDate(now) : now.atZone(ZoneOffset.UTC).toLocalDate();
         }
@@ -77,16 +73,34 @@ final class PositionBook {
                 throw new IllegalArgumentException("Confirmation de base TWSE invalide.");
         }
 
+        // The exchange marker alone does not establish that the user's prices are comparable.
+        String comparisonBlock() {
+            if (quote == null) return "Aucune clôture associée.";
+            if (!quote.isTwse()) return quote.rawHistory() ? null : "Base de prix non confirmée.";
+            if (quote.comparison() == TwseDailyQuote.ComparisonHint.NOT_COMPARED)
+                return "Séance non comparée par TWSE.";
+            if (quote.comparison() != TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC)
+                return "Comparabilité de la séance TWSE inconnue.";
+            if (!quote.date().equals(twseBasisSession))
+                return "Base de prix à confirmer pour cette séance TWSE.";
+            return null;
+        }
+
+        boolean canConfirmTwseBasis(Instant now) {
+            return eligibleTwseRefresh(this) && quote.fresh(now)
+                    && quote.comparison() == TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC
+                    && !quote.date().equals(twseBasisSession);
+        }
+
         BigDecimal unrealized() {
-            return quote == null || !quote.hasComparableBasis() || quote.notCompared()
-                    ? null : quote.close().subtract(entry).multiply(quantity);
+            return comparisonBlock() == null ? quote.close().subtract(entry).multiply(quantity) : null;
         }
 
         String status(Instant now) {
             if (quote == null) return "Aucune clôture associée.";
-            if (!quote.hasComparableBasis()) return "Base de prix non confirmée. Aucun constat de seuil.";
             if (!quote.fresh(now)) return "Clôture hors fenêtre de " + (quote.isTwse() ? "4" : "7") + " jours. Aucun constat de seuil actuel.";
-            if (quote.notCompared()) return "Séance non comparée par TWSE. Aucun constat de seuil.";
+            String block = comparisonBlock();
+            if (block != null) return block + " Aucun constat de seuil.";
             if (quote.close().compareTo(stop) <= 0) return "Clôture au niveau ou sous le stop.";
             if (quote.close().compareTo(target) >= 0) return "Clôture au niveau ou au-dessus de l’objectif.";
             return "Clôture entre le stop et l’objectif.";
@@ -112,7 +126,7 @@ final class PositionBook {
                 Position position = get(key);
                 if (position == null) continue;
                 Quote q = position.quote();
-                if (q == null || !q.fresh(now) || !q.hasComparableBasis() || q.notCompared()) summary.unavailable();
+                if (position.comparisonBlock() != null || !q.fresh(now)) summary.unavailable();
                 else summary.add(q.close(), q.date(), position.stop(), position.target(), q.referenceDate(now));
             } catch (JSONException | RuntimeException e) {
                 summary.unavailable();
@@ -187,7 +201,7 @@ final class PositionBook {
 
     // A user confirmation is anchored to the quoted session, not the phone's clock.
     boolean confirmTwseBasis(Position expected, Instant now) throws JSONException {
-        if (!eligibleTwseRefresh(expected) || !expected.quote().fresh(now)
+        if (expected == null || !expected.canConfirmTwseBasis(now)
                 || !expected.equals(get(expected.asset().key()))) return false;
         return save(new Position(expected.asset(), expected.quantity(), expected.entry(), expected.stop(),
                 expected.target(), expected.quote(), expected.quote().date()));

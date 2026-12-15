@@ -213,21 +213,15 @@ public final class PositionsActivity extends Activity {
                     refresh.setEnabled(!refreshing);
                     refresh.setOnClickListener(v -> new AlertDialog.Builder(this)
                             .setTitle("Confirmer l’actualisation")
-                            .setMessage("La nouvelle clôture TSMC sera en TWD non ajustés. Confirmer que la base de prix de la position est toujours compatible (notamment après une opération sur titres). La quantité, l’entrée et les seuils ne changeront pas.")
+                            .setMessage("La nouvelle clôture TSMC sera en TWD non ajustés. La quantité, l’entrée et les seuils ne changeront pas. Le P/L et les constats de seuil exigent une confirmation distincte pour la nouvelle séance.")
                             .setNegativeButton("Annuler", null)
                             .setPositiveButton("Actualiser", (dialog, which) -> refreshTwse(position))
                             .show());
                     saved.addView(refresh);
-                    if (position.quote().fresh(Instant.now())) {
+                    if (position.canConfirmTwseBasis(Instant.now())) {
                         Button basis = new Button(this);
                         basis.setText("Confirmer la base des seuils TWSE");
-                        basis.setOnClickListener(v -> new AlertDialog.Builder(this)
-                                .setTitle("Confirmer la base des seuils ?")
-                                .setMessage("Confirmer que le prix d’entrée, le stop et l’objectif sont sur la même base TWD non ajustée que la clôture du "
-                                        + position.quote().date() + ", après vérification des opérations sur titres. Ne modifie aucun seuil et n’active pas de surveillance.")
-                                .setNegativeButton("Annuler", null)
-                                .setPositiveButton("Confirmer", (dialog, which) -> confirmTwseBasis(position))
-                                .show());
+                        basis.setOnClickListener(v -> showTwseBasisConfirmation(position));
                         saved.addView(basis);
                     }
                 }
@@ -252,11 +246,22 @@ public final class PositionsActivity extends Activity {
         }
     }
 
+    AlertDialog showTwseBasisConfirmation(PositionBook.Position position) {
+        return new AlertDialog.Builder(this)
+                .setTitle("Confirmer la base des seuils ?")
+                .setMessage("Confirmer que le prix d’entrée, le stop et l’objectif sont sur la même base TWD non ajustée que la clôture du "
+                        + position.quote().date() + ", après vérification des opérations sur titres. Ne modifie aucun seuil et n’active pas de surveillance.")
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Confirmer", (dialog, which) -> confirmTwseBasis(position))
+                .show();
+    }
+
     private void confirmTwseBasis(PositionBook.Position position) {
         try {
-            status.setText(book.confirmTwseBasis(position, Instant.now())
-                    ? "Base des seuils confirmée. Aucune surveillance automatique activée."
-                    : "Position modifiée ou clôture trop ancienne. Confirmation non enregistrée.");
+            if (book.confirmTwseBasis(position, Instant.now())) {
+                status.setText("Base des seuils confirmée pour cette séance. Aucune surveillance automatique activée.");
+                OrionWidget.renderAll(this);
+            } else status.setText("Position ou séance incompatible. Confirmation non enregistrée.");
         } catch (JSONException | IllegalArgumentException e) {
             status.setText("Confirmation non enregistrée. Vérifier la position locale.");
         }
@@ -308,12 +313,12 @@ public final class PositionsActivity extends Activity {
                 + " · Objectif " + position.target().toPlainString() + "\n" + position.status(Instant.now());
         PositionBook.Quote quote = position.quote();
         if (quote == null) return text;
+        BigDecimal pnl = position.unrealized();
         return text + "\nClôture " + quote.close().toPlainString() + " · " + quote.date()
-                + (quote.notCompared() ? "\nP/L non affiché : séance non comparée."
-                    : !quote.hasComparableBasis() ? "\nP/L non affiché : base de prix non confirmée."
-                    : "\nP/L à cette clôture : " + position.unrealized().setScale(4, RoundingMode.HALF_UP)
+                + (pnl == null ? "\nP/L non affiché."
+                    : "\nP/L à cette clôture : " + pnl.setScale(4, RoundingMode.HALF_UP)
                         .stripTrailingZeros().toPlainString() + " " + position.asset().currency())
-                + (position.twseBasisSession() == null ? "" : "\nBase des seuils confirmée : séance " + position.twseBasisSession())
+                + (position.twseBasisSession() == null ? "" : "\nDernière confirmation de la base : séance " + position.twseBasisSession())
                 + "\nSource déclarée : " + quote.source() + "\nSHA-256 : " + quote.sha256();
     }
 
