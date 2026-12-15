@@ -30,6 +30,19 @@ public final class AlertPolicyCheck {
             String prefix = !optIn ? "Désactivées" : !system ? "Bloquées" : !channel ? "Canal" : !scheduled ? "Actualisation non" : "Activées";
             check(result.startsWith(prefix), "Delivery state " + mask);
         }
-        System.out.println("27 public-alert policy checks passed");
+        var cursor = AlertPolicy.cursor(since.toString(), published.toString(), now);
+        check(cursor != null && cursor.since().equals(since) && cursor.seen().equals(published), "Preserve valid cursor");
+        check(AlertPolicy.cursor(now.toString(), now.toString(), now) != null, "Initial cursor equality");
+        check(AlertPolicy.cursor(null, published.toString(), now) == null, "Missing consent");
+        check(AlertPolicy.cursor(since.toString(), null, now) == null, "Missing seen cursor");
+        check(AlertPolicy.cursor(since.toString(), 7, now) == null, "Wrong preference type");
+        check(AlertPolicy.cursor("invalid", published.toString(), now) == null, "Malformed consent");
+        check(AlertPolicy.cursor(since.toString(), "invalid", now) == null, "Malformed seen cursor");
+        check(AlertPolicy.cursor(published.toString(), since.toString(), now) == null, "Reversed cursor");
+        check(AlertPolicy.cursor(since.toString(), now.plusSeconds(1).toString(), now) == null, "Clock rollback");
+        check(!AlertPolicy.shouldNotify(since, since, null, published, now), "Missing bulletin date");
+        check(!AlertPolicy.shouldNotify(since, since, feed, published, null), "Missing clock");
+        check(!AlertPolicy.shouldNotify(published, since, feed, feed, now), "Reversed cursor cannot notify");
+        System.out.println("39 public-alert policy checks passed");
     }
 }

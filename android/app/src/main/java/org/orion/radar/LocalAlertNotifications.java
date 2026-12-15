@@ -30,6 +30,11 @@ final class LocalAlertNotifications {
         return c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
     }
 
+    private static AlertPolicy.Cursor cursor(SharedPreferences p, Instant now) {
+        var values = p.getAll();
+        return AlertPolicy.cursor(values.get(SINCE), values.get(SEEN), now);
+    }
+
     static synchronized boolean enabled(Context c) { return settings(c).contains(SINCE); }
 
     static boolean allowed(Context c) {
@@ -47,6 +52,8 @@ final class LocalAlertNotifications {
     /** Local consent is not evidence that Android can deliver notifications. */
     static synchronized String status(Context c) {
         boolean optedIn = enabled(c);
+        if (optedIn && cursor(settings(c), Instant.now()) == null)
+            return "État local invalide : vérifier l’horloge, puis désactiver et réactiver l’option";
         boolean systemAllowed = optedIn && allowed(c);
         NotificationManager manager = c.getSystemService(NotificationManager.class);
         boolean channel = systemAllowed && channelAllowed(manager);
@@ -57,6 +64,7 @@ final class LocalAlertNotifications {
 
     static synchronized boolean enable(Context c) {
         if (!allowed(c)) return false;
+        if (enabled(c) && cursor(settings(c), Instant.now()) == null) return false;
         NotificationManager m = c.getSystemService(NotificationManager.class);
         m.createNotificationChannel(new NotificationChannel(CHANNEL, LABEL, NotificationManager.IMPORTANCE_DEFAULT));
         if (!channelAllowed(m)) return false;
@@ -84,11 +92,11 @@ final class LocalAlertNotifications {
     }
 
     static synchronized void afterFeed(Context c, Instant date, Instant published, String title) {
-        if (title.isEmpty() || !enabled(c)) return;
+        if (title == null || title.isEmpty() || !enabled(c)) return;
         SharedPreferences p = settings(c);
-        Instant since = Instant.parse(p.getString(SINCE, Instant.MAX.toString()));
-        Instant seen = Instant.parse(p.getString(SEEN, Instant.MAX.toString()));
-        if (!AlertPolicy.shouldNotify(since, seen, date, published, Instant.now())) return;
+        Instant now = Instant.now();
+        AlertPolicy.Cursor cursor = cursor(p, now);
+        if (cursor == null || !AlertPolicy.shouldNotify(cursor.since(), cursor.seen(), date, published, now)) return;
         // Persist before posting: restarting the process cannot resend the same dated alert.
         if (!p.edit().putString(SEEN, published.toString()).commit() || !allowed(c)) return;
         NotificationManager m = c.getSystemService(NotificationManager.class);
