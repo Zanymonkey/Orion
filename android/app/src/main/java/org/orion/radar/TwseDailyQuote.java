@@ -49,17 +49,19 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     }
 
     boolean canAssociate(LocalDate today) {
-        return hasVerifiedTwd(code) && recent(session, today) && close.signum() > 0;
+        return isPositionPilot(code) && recent(session, today) && close.signum() > 0;
     }
     private static final List<String> HEADER = Collections.unmodifiableList(Arrays.asList("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
             "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數"));
 
     static boolean validCode(String code) { return code.matches("[0-9]{4,6}[A-Z]{0,2}"); }
 
-    // Dataset 11549 has no currency column. Keep in sync with collect_twse.py.
-    static boolean hasVerifiedTwd(String code) { return "2330".equals(code); }
+    // Dataset 11549 has no currency column. For manual display, use
+    // only individually verified listings; never infer TWD from a ticker.
+    static boolean hasVerifiedTwd(String code) { return isPositionPilot(code) || "2317".equals(code); }
+    static boolean isPositionPilot(String code) { return "2330".equals(code); }
 
-    static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Pilote TWD : 2330 (TSMC).";
+    static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Clôtures TWD : 2330 (TSMC) et 2317 (Hon Hai).";
 
     static TwseDailyQuote lookup(Reader input, String code, LocalDate today) throws IOException {
         if (!validCode(code)) throw new IllegalArgumentException("Code TWSE invalide.");
@@ -135,6 +137,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
                 + "\nOuverture : " + open.toPlainString() + " · Haut : " + high.toPlainString()
                 + " · Bas : " + low.toPlainString() + " TWD"
                 + "\nDonnées de fin de séance non ajustées. Pas de temps réel ni d’historique."
+                + (!isPositionPilot(code) ? "\nConsultation seule : aucune association à une position." : "")
                 + (comparison == ComparisonHint.NOT_COMPARED ? "\nTWSE signale une séance non comparée."
                     : comparison == ComparisonHint.UNKNOWN ? "\nComparabilité non renseignée par le flux." : "")
                 + "\nSHA-256 de l’export : " + sourceHash;
