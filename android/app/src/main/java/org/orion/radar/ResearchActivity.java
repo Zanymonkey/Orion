@@ -81,19 +81,7 @@ public final class ResearchActivity extends Activity {
         shareSummary = new Button(this);
         shareSummary.setText("Afficher le résumé de cette analyse dans le widget");
         shareSummary.setEnabled(false);
-        shareSummary.setOnClickListener(v -> {
-            String snapshot = widgetSnapshot;
-            if (snapshot.isEmpty()) return;
-            new AlertDialog.Builder(this).setTitle("Afficher sur l’écran d’accueil ?")
-                    .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
-                    .setNegativeButton("Annuler", null)
-                    .setPositiveButton("Afficher", (dialog, which) -> {
-                        getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
-                                .putString(StrategyWidgetSummary.KEY, snapshot).apply();
-                        OrionWidget.renderAll(this);
-                        android.widget.Toast.makeText(this, "Résumé affiché dans le volet Stratégies", android.widget.Toast.LENGTH_SHORT).show();
-                    }).show();
-        });
+        shareSummary.setOnClickListener(v -> showShareConfirmation());
         content.addView(shareSummary);
         Button clearSummary = new Button(this);
         clearSummary.setText("Masquer le résumé Stratégies du widget");
@@ -112,6 +100,22 @@ public final class ResearchActivity extends Activity {
         content.addView(result);
         scroll.addView(content);
         setContentView(scroll);
+    }
+
+    // The same confirmation is used by the UI and instrumented consent checks.
+    AlertDialog showShareConfirmation() {
+        String snapshot = widgetSnapshot;
+        if (snapshot.isEmpty() || !shareSummary.isEnabled()) return null;
+        return new AlertDialog.Builder(this).setTitle("Afficher sur l’écran d’accueil ?")
+                .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Afficher", (dialog, which) -> {
+                    if (!snapshot.equals(widgetSnapshot) || !shareSummary.isEnabled() || isFinishing() || isDestroyed()) return;
+                    getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
+                            .putString(StrategyWidgetSummary.KEY, snapshot).apply();
+                    OrionWidget.renderAll(this);
+                    android.widget.Toast.makeText(this, "Résumé affiché dans le volet Stratégies", android.widget.Toast.LENGTH_SHORT).show();
+                }).show();
     }
 
     private void chooseFile(boolean csv) {
