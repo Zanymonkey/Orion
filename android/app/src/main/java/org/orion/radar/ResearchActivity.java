@@ -27,7 +27,7 @@ public final class ResearchActivity extends Activity {
     private static final int IMPORT_CSV = 2;
     private Button selectFile;
     private Button selectCsv;
-    record CsvMetadata(String symbol, String currency, String source, boolean adjusted) {}
+    record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
     @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
     private TextView result;
     private Button assessPosition;
@@ -75,7 +75,7 @@ public final class ResearchActivity extends Activity {
         assessPosition.setText("Associer la clôture à une position");
         assessPosition.setEnabled(false);
         assessPosition.setOnClickListener(v -> {
-            if (importedHistory != null) startActivity(PositionsActivity.forHistory(this, importedHistory));
+            if (importedHistory != null && importedHistory.canAssociatePosition()) startActivity(PositionsActivity.forHistory(this, importedHistory));
         });
         content.addView(assessPosition);
         shareSummary = new Button(this);
@@ -139,6 +139,9 @@ public final class ResearchActivity extends Activity {
         CheckBox adjusted = new CheckBox(this);
         adjusted.setText("Le fournisseur documente l’ajustement des quatre prix OHLC");
         metadata.addView(adjusted);
+        CheckBox raw = new CheckBox(this);
+        raw.setText("Le fournisseur confirme une clôture brute (non ajustée)");
+        metadata.addView(raw);
         ScrollView scroll = new ScrollView(this);
         scroll.addView(metadata);
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Provenance du CSV")
@@ -155,8 +158,11 @@ public final class ResearchActivity extends Activity {
             }
             if (!unit.matches("[A-Z]{3}")) { currency.setError("Trois lettres requises"); return; }
             if (provenance.isEmpty()) { source.setError("Provenance requise"); return; }
+            if (raw.isChecked() && adjusted.isChecked()) {
+                raw.setError("Choisissez une seule base de prix."); return;
+            }
             dialog.dismiss();
-            readHistory(uri, new CsvMetadata(instrument, unit, provenance, adjusted.isChecked()));
+            readHistory(uri, new CsvMetadata(instrument, unit, provenance, adjusted.isChecked(), raw.isChecked()));
         });
     }
 
@@ -202,7 +208,7 @@ public final class ResearchActivity extends Activity {
                 LocalDate today = LocalDate.now(ZoneOffset.UTC);
                 PriceHistory history = metadata == null ? PriceHistory.read(input)
                         : PriceHistory.readCsv(input, metadata.symbol(), metadata.currency(), metadata.source(),
-                                metadata.adjusted(), today);
+                                metadata.adjusted(), metadata.declaredRaw(), today);
                 if (!HistorySelection.accepts(expectedSymbol, history.symbol())) {
                     report = "Historique refusé : le titre déclaré ne correspond pas exactement à la sélection. Vérifiez le fichier et sa place.";
                 } else {
@@ -224,7 +230,7 @@ public final class ResearchActivity extends Activity {
                 selectFile.setEnabled(true);
                 selectCsv.setEnabled(true);
                 importedHistory = history;
-                assessPosition.setEnabled(history != null);
+                assessPosition.setEnabled(history != null && history.canAssociatePosition());
                 widgetSnapshot = shared;
                 shareSummary.setEnabled(!shared.isEmpty());
             });
@@ -250,6 +256,8 @@ public final class ResearchActivity extends Activity {
                 .append(price(indicators.sma50())).append(" / ").append(price(indicators.sma200()));
         long age = ChronoUnit.DAYS.between(last.date(), today);
         PriceResearch.Plan plan = analysis.candidate();
+        if (!data.canAssociatePosition())
+            report.append("\nPortefeuille : une clôture brute documentée est requise. Cet historique reste consultable.");
         if (age >= 0 && age <= 7 && data.adjusted() && plan != null) {
             report.append("\n\nCandidat technique expérimental à la clôture")
                     .append("\nEntrée : ").append(price(plan.entry())).append(" · Stop : ").append(price(plan.stop()))

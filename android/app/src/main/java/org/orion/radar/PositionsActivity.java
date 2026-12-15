@@ -44,9 +44,10 @@ public final class PositionsActivity extends Activity {
     }
 
     static Intent forHistory(Context context, PriceHistory history) {
+        if (!history.canAssociatePosition()) throw new IllegalArgumentException("Clôture brute documentée requise.");
         PriceResearch.Bar last = history.bars().get(history.bars().size() - 1);
         return new Intent(context, PositionsActivity.class).putExtra("symbol", history.symbol())
-                .putExtra("currency", history.currency()).putExtra("close", last.close())
+                .putExtra("currency", history.currency()).putExtra("close", last.close()).putExtra("rawHistory", true)
                 .putExtra("date", last.date().toString()).putExtra("source", history.source())
                 .putExtra("sha256", history.sha256());
     }
@@ -113,12 +114,17 @@ public final class PositionsActivity extends Activity {
             PositionBook.Asset candidate = new PositionBook.Asset(
                     intent.getStringExtra("symbol").trim().toUpperCase(Locale.ROOT), intent.getStringExtra("currency"));
             boolean twse = intent.hasExtra("twseClose");
+            if (!twse && (!intent.getBooleanExtra("rawHistory", false)
+                    || TwseDailyQuote.POSITION_SOURCE.equals(intent.getStringExtra("source")))) {
+                status.setText("Clôture brute documentée requise. Position inchangée.");
+                return;
+            }
             BigDecimal close = twse ? PositionBook.decimal(intent.getStringExtra("twseClose"))
                     : BigDecimal.valueOf(intent.getDoubleExtra("close", 0));
             PositionBook.Quote quote = new PositionBook.Quote(close,
                     LocalDate.parse(intent.getStringExtra("date")), intent.getStringExtra("source"),
                     intent.getStringExtra("sha256"), TwseDailyQuote.ComparisonHint.stored(
-                            twse ? intent.getStringExtra("twseComparison") : null));
+                            twse ? intent.getStringExtra("twseComparison") : null), !twse);
             Instant now = Instant.now();
             if (twse && (!candidate.equals(new PositionBook.Asset("XTAI:2330", "TWD"))
                     || !quote.isTwse() || !quote.fresh(now))) {
@@ -304,6 +310,7 @@ public final class PositionsActivity extends Activity {
         if (quote == null) return text;
         return text + "\nClôture " + quote.close().toPlainString() + " · " + quote.date()
                 + (quote.notCompared() ? "\nP/L non affiché : séance non comparée."
+                    : !quote.hasComparableBasis() ? "\nP/L non affiché : base de prix non confirmée."
                     : "\nP/L à cette clôture : " + position.unrealized().setScale(4, RoundingMode.HALF_UP)
                         .stripTrailingZeros().toPlainString() + " " + position.asset().currency())
                 + (position.twseBasisSession() == null ? "" : "\nBase des seuils confirmée : séance " + position.twseBasisSession())

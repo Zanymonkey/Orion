@@ -17,7 +17,7 @@ import java.util.Collections;
 import java.util.List;
 
 record PriceHistory(String symbol, String currency, String source, boolean adjusted,
-                    List<PriceResearch.Bar> bars, String sha256) {
+                    List<PriceResearch.Bar> bars, String sha256, boolean declaredRaw) {
     private static final int MAX_BYTES = 5_000_000;
     private static final int MAX_BARS = 20_000;
 
@@ -45,11 +45,18 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
             }
         }
         return new PriceHistory(symbol, currency, source, Boolean.TRUE.equals(data.opt("adjusted")),
-                Collections.unmodifiableList(bars), digest(bytes));
+                Collections.unmodifiableList(bars), digest(bytes),
+                Boolean.FALSE.equals(data.opt("adjusted")) && "raw".equals(data.opt("price_basis")));
     }
 
     static PriceHistory readCsv(InputStream input, String symbol, String currency, String source,
                                 boolean adjusted, LocalDate today) throws IOException, JSONException {
+        return readCsv(input, symbol, currency, source, adjusted, false, today);
+    }
+
+    static PriceHistory readCsv(InputStream input, String symbol, String currency, String source,
+                                boolean adjusted, boolean declaredRaw, LocalDate today) throws IOException, JSONException {
+        if (adjusted && declaredRaw) throw new JSONException("Base de prix contradictoire.");
         JSONObject metadata = new JSONObject().put("symbol", symbol).put("currency", currency).put("source", source);
         String cleanSymbol = text(metadata, "symbol", 100);
         String cleanCurrency = text(metadata, "currency", 3);
@@ -57,7 +64,11 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
         if (!cleanCurrency.matches("[A-Z]{3}")) throw new JSONException("Devise invalide.");
         byte[] bytes = readBytes(input);
         return new PriceHistory(cleanSymbol, cleanCurrency, cleanSource, adjusted,
-                CsvPriceHistory.parse(bytes, today), digest(bytes));
+                CsvPriceHistory.parse(bytes, today), digest(bytes), declaredRaw);
+    }
+
+    boolean canAssociatePosition() {
+        return declaredRaw && !adjusted && !TwseDailyQuote.POSITION_SOURCE.equals(source);
     }
 
     private static byte[] readBytes(InputStream input) throws IOException {
