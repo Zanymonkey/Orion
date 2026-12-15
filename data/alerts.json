@@ -1,7 +1,78 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T06:58:52Z",
+  "updated_at": "2026-12-15T07:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-15-9163-nareru-mbo-tender",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "Nareru Group : offre de rachat à 3 220 JPY par action et projet de retrait de cote",
+      "summary": "AP97 annonce une offre publique sur Nareru Group à 3 220 JPY par action, du 16 décembre 2026 au 2 février 2027. Le conseil de la cible soutient l’opération; la sortie de cote est envisagée si l’offre réussit. La privatisation modifierait durablement l’accès au capital de cette société de services et l’exposition des actionnaires minoritaires.",
+      "priority": "high",
+      "ticker": "TSE:9163",
+      "sources": [
+        "https://ufocatch.com/document/TD2026121500323",
+        "https://komori.app/company/9163/disclosure/20261214596407"
+      ],
+      "horizon": "1–6 mois pour l’offre; impact durable sur la cotation",
+      "risks": "Échec ou modification de l’offre, seuil d’apport, liquidité et modalités de retrait obligatoire. Vérifier les documents réglementaires définitifs, les conditions suspensives et le résultat de l’offre. Le prix d’offre n’est pas garanti."
+    },
+    {
+      "id": "2026-12-15-envipco-uk-supermarket-final-contract",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "Envipco : contrat définitif avec une grande chaîne de supermarchés britannique",
+      "summary": "Le fournisseur de consigne automatisée annonce la contractualisation définitive d’une sélection exclusive annoncée le 29 juillet, avec livraisons à partir du S1 2027. Signal convergent avec le contrat Co-op de 2 400 machines annoncé le 14 décembre, distinct de celui-ci. Le lancement réglementaire de la consigne en Angleterre, Écosse et Irlande du Nord est prévu le 1er octobre 2027. Le nouveau contrat ne précise ni volume ni montant; une hausse des ventes et services est possible mais non quantifiable.",
+      "priority": "medium",
+      "ticker": "AMS:ENVI, OSL:ENVIP",
+      "sources": [
+        "https://mfn.se/a/envipco-holding/envipco-signs-final-contract-with-leading-british-supermarket-chain",
+        "https://www.thegrocer.co.uk/news/co-op-signs-deal-for-2400-drs-machines-ahead-of-rollout/726911.article",
+        "https://www.legislation.gov.uk/uksi/2025/67/regulation/1/made?view=plain"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Retard réglementaire, capacités de livraison et d’installation, marges et besoin en fonds de roulement. Vérifier volumes, prix, calendrier et reconnaissance du chiffre d’affaires."
+    },
+    {
+      "id": "2026-12-15-ptal-2027-guidance-dividend",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "PetroTal : forte hausse de production visée en 2027 et rétablissement du dividende",
+      "summary": "PetroTal vise 20 000–22 000 barils/jour en 2027 contre 13 535 attendus en 2026, prévoit 170–185 M USD d’investissements et un EBITDA ajusté de 210–230 M USD sous hypothèse de Brent à 75 USD. Le dividende annuel envisagé de 15 M USD est conditionné notamment à une trésorerie disponible minimale de 60 M USD. Les six nouveaux puits et l’expansion du traitement de l’eau pourraient accroître les flux opérationnels; les objectifs ne sont pas acquis.",
+      "priority": "high",
+      "ticker": "AIM:PTAL, TSX:TAL, OTCQX:PTALF",
+      "sources": [
+        "https://www.newsfilecorp.com/release/328640",
+        "https://www.tmxnewsfile.com/company/6344/PetroTal-Corp."
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Prix du Brent, concentration au Pérou, débits des puits, érosion, transport fluvial via le Brésil, conflits locaux et trésorerie. Vérifier la production réalisée, les dépenses et la déclaration effective du dividende."
+    },
+    {
+      "id": "2026-12-15-uk-ons-labour-wages-december",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "Royaume-Uni : ralentissement salarial et faiblesse des recrutements avant la Banque d’Angleterre",
+      "summary": "L’ONS indique une croissance annuelle de la rémunération totale de 3,3 % en août–octobre (3,7 % auparavant), au plus bas depuis 2020, et de 3,4 % hors primes. Le chômage de 4,7 % a baissé de 0,3 point par rapport au trimestre non chevauchant; les postes vacants diminuent à 704 000. Le tableau est mixte. Une consommation et des pressions salariales plus faibles peuvent peser sur les entreprises domestiques et modifier les anticipations de taux, de livre et de gilts.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
+        "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/averageweeklyearningsingreatbritain/december2026",
+        "https://www.ons.gov.uk/releases/uklabourmarketdecember2026"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "L’ONS estime un biais possible de sous-estimation de la croissance des salaires d’environ 0,2 point en 2026. Inflation, énergie et décision de la Banque d’Angleterre peuvent contredire le signal. Vérifier les prochaines statistiques et la décision du 17 décembre."
+    },
+    {
+      "id": "2026-12-15-uu-ofwat-cost-change-final",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "United Utilities : Ofwat autorise environ 750 M GBP d’investissements supplémentaires",
+      "summary": "La décision définitive du régulateur approuve environ 750 M GBP en prix nominaux (622 M GBP en prix 2022/23) d’investissements complémentaires pour AMP8. Le programme global visé reste d’environ 11,5 Md GBP. Les projets liés à certains besoins numériques et d’énergie propre restent exclus de cette décision. Soutien potentiel à la base d’actifs régulés et aux fournisseurs d’équipements hydrauliques, sans commandes nouvelles confirmées.",
+      "priority": "medium",
+      "ticker": "LSE:UU.",
+      "sources": [
+        "https://www.lse.co.uk/rns/UU./2026-cost-change-final-decision-3ofrpxap4sgj3s5.html",
+        "https://www.ofwat.gov.uk/regulated-companies/price-review/cost-change-process/"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Coût du financement, exécution, pénalités réglementaires, dépenses non approuvées. Vérifier le financement, la réalisation des travaux et le prochain dossier réglementaire de 2027."
+    },
     {
       "id": "2026-12-15-abb-europe-low-voltage-capacity",
       "published_at": "2026-12-15T06:05:00Z",
