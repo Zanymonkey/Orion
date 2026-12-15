@@ -3,8 +3,6 @@ package org.orion.radar;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,15 +14,13 @@ import java.util.regex.Pattern;
 /** Strict daily, single-instrument CSV; prices and metadata never leave the device. */
 final class CsvPriceHistory {
     private static final String HEADER = "date,open,high,low,close";
-    private static final Pattern ISO_DATE = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
     private static final Pattern DECIMAL = Pattern.compile("[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?");
 
     private CsvPriceHistory() {}
 
     static List<PriceResearch.Bar> parse(byte[] raw, LocalDate today) throws IOException {
         if (raw.length > 5_000_000) throw new IOException("CSV supérieur à 5 Mo.");
-        String text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(raw)).toString();
-        if (text.startsWith("\ufeff")) text = text.substring(1);
+        String text = HistoryInput.decode(raw);
         BufferedReader reader = new BufferedReader(new StringReader(text));
         String header = reader.readLine();
         if (header == null || header.length() > 512) throw new IOException("En-tête CSV invalide.");
@@ -42,16 +38,10 @@ final class CsvPriceHistory {
             if (line.trim().isEmpty()) continue;
             if (bars.size() == 20_000) throw new IOException("Plus de 20 000 séances.");
             String[] row = fields(line, delimiter);
-            if (row.length != columns.length || !ISO_DATE.matcher(row[0]).matches()) {
+            if (row.length != columns.length) {
                 throw new IOException("Séance CSV invalide.");
             }
-            LocalDate day;
-            try {
-                day = LocalDate.parse(row[0]);
-            } catch (java.time.format.DateTimeParseException e) {
-                throw new IOException("Date CSV invalide.");
-            }
-            if (day.getYear() < 1 || day.isAfter(today)) throw new IOException("Date CSV invalide.");
+            LocalDate day = HistoryInput.sessionDate(row[0], today);
             bars.add(new PriceResearch.Bar(day, price(row[1]), price(row[2]), price(row[3]), price(row[4])));
         }
         if (bars.size() < 15) throw new IOException("Le CSV doit contenir au moins 15 séances.");

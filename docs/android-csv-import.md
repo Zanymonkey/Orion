@@ -11,7 +11,7 @@ Le fichier UTF‑8 (BOM accepté) doit contenir 15 à 20 000 séances
 quotidiennes d’un seul titre, chacune avec des prix OHLC positifs et
 cohérents. L’en-tête est **date,open,high,low,close**, avec une éventuelle
 colonne finale **volume** ignorée. Dates ISO AAAA-MM-JJ, point décimal,
-séparateur virgule ou point-virgule ; guillemets doubles autour des champs autour des champs
+séparateur virgule ou point-virgule ; guillemets doubles autour des champs
 sans échappement ni champ multiligne. Les dates peuvent être dans le
 désordre, mais ni futures ni en double. Taille maximale de 5 Mo.
 
@@ -49,3 +49,29 @@ Prochaine reprise : vérifier le SHA et la CI de ce candidat, puis
 poursuivre la validation du parcours autorisé de bout en bout et la
 distribution avec clé détenue en privé. Ne pas activer les alertes
 automatiques sur les clôtures TWSE brutes.
+
+## Validation commune CSV et JSON — reprise du 15 décembre 2026
+
+Les deux formats refusent les octets UTF-8 invalides (BOM accepté ;
+SHA-256 calculé sur les octets d’origine, BOM inclus), les dates impossibles,
+l’année zéro et les dates
+postérieures à la date UTC de la lecture. Le JSON doit conserver l’ordre
+chronologique strict : dates en double et valeurs OHLC incohérentes sont
+refusées avant qu’un rapport, une position ou un widget puisse les utiliser.
+Cela ne confirme pas que la séance du jour est clôturée, ni les droits,
+la devise ou l’ajustement déclarés par le fournisseur.
+
+Reprise depuis main `aaf7eb34be662f37093afebd4a3d65551cfec259`, PR 38 fusionnée, aucun PR ouvert au
+contrôle initial. [CI principale 49507119066](https://github.com/Zanymonkey/Orion/actions/runs/49507119066)
+verte, API 26/35, widget et continuité. Onze contrôles Java du composant
+commun réussis localement avec `javac --release 17`. Les contrôles
+instrumentés et la compilation Android complète du candidat restent à
+confirmer avant fusion. Pas de SDK Android local, de fichier de cours réel,
+de test physique, de clé permanente ni de nouveau fournisseur, horaire,
+permission ou dépendance. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage ; quota de
+stockage du compte non accessible. Pas de modification de la rétention.
+Prochaine reprise : vérifier la CI du candidat, puis privilégier un
+parcours autorisé avec données réelles non redistribuées et la distribution
+avec une clé privée détenue par l’utilisateur. Ne pas activer les alertes
+sur clôtures TWSE brutes.

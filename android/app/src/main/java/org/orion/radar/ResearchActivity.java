@@ -252,7 +252,7 @@ public final class ResearchActivity extends Activity {
             String snapshot = "";
             try (InputStream input = source.open()) {
                 LocalDate today = LocalDate.now(ZoneOffset.UTC);
-                PriceHistory history = metadata == null ? PriceHistory.read(input)
+                PriceHistory history = metadata == null ? PriceHistory.read(input, today)
                         : PriceHistory.readCsv(input, metadata.symbol(), metadata.currency(), metadata.source(),
                                 metadata.adjusted(), metadata.declaredRaw(), today);
                 if (!HistorySelection.accepts(expectedSymbol, history.symbol())) {

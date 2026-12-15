@@ -151,6 +151,32 @@ public final class RuntimeSmoke extends Instrumentation {
                 && report.contains("1 % de risque brut, hors frais et écarts de cours"), "OHLC risk report");
         String future = ResearchActivity.summarize(history, start.plusDays(60));
         check(!future.contains("Backtest historique"), "Future prices excluded");
+        LocalDate today = start.plusDays(61);
+        check(PriceHistory.read(new ByteArrayInputStream(bytes), today).bars().size() == 62,
+                "JSON accepts the declared current UTC date");
+        rejectHistory(bytes, today.minusDays(1));
+        String valid = new String(bytes, StandardCharsets.UTF_8);
+        rejectHistory(valid.replace(start.toString(), "0000-01-01").getBytes(StandardCharsets.UTF_8), today);
+        rejectHistory(valid.replace(start.plusDays(1).toString(), start.toString())
+                .getBytes(StandardCharsets.UTF_8), today);
+        rejectHistory(valid.replace("\"high\":101", "\"high\":98").getBytes(StandardCharsets.UTF_8), today);
+        byte[] malformed = valid.replace("Test fixture", "A").getBytes(StandardCharsets.UTF_8);
+        int invalidByte = valid.replace("Test fixture", "A").indexOf("\"A\"") + 1;
+        malformed[invalidByte] = (byte) 0xff;
+        rejectHistory(malformed, today);
+        byte[] bom = ("\ufeff" + valid).getBytes(StandardCharsets.UTF_8);
+        PriceHistory withBom = PriceHistory.read(new ByteArrayInputStream(bom), today);
+        check(withBom.bars().equals(history.bars()) && !withBom.sha256().equals(history.sha256()),
+                "JSON BOM accepted without changing the original bytes digest");
+    }
+
+    private static void rejectHistory(byte[] raw, LocalDate today) throws Exception {
+        try {
+            PriceHistory.read(new ByteArrayInputStream(raw), today);
+            throw new AssertionError("Invalid OHLC JSON accepted at import boundary");
+        } catch (java.io.IOException | org.json.JSONException | IllegalArgumentException expected) {
+            // Required before a report, position handoff or widget can use the history.
+        }
     }
     private static void checkCsvHistoryImport() throws Exception {
         LocalDate start = LocalDate.of(2026, 1, 1);
