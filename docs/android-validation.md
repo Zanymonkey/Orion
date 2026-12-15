@@ -234,3 +234,13 @@ un widget effectivement lié, le volet Radar avec la fraîcheur sur
 l’écran d’accueil, puis un appui sur **Volet suivant**, sans ouvrir
 l’application. Il ne couvre ni les lanceurs tiers, ni un téléphone
 physique, ni la version signée avec la future clé de distribution.
+
+
+## 15 décembre — diagnostic du lanceur Android 8 (candidat)
+
+Reprise depuis main `329303de157fc51e1cc2e07f14be33482fb4023a`, sans PR ouverte au contrôle.
+La PR 54 est intégrée et sa [CI principale](https://github.com/Zanymonkey/Orion/actions/runs/49613494721) réussie. La PR 55 a passé sa [CI candidate](https://github.com/Zanymonkey/Orion/actions/runs/49616105694), mais la [CI après fusion](https://github.com/Zanymonkey/Orion/actions/runs/49617437215) échoue sur API 26 : après confirmation du lanceur, le widget est lié et le test atteint `home`, puis l'instrumentation signale « Process crashed. » avant la validation de la navigation. Sur API 35, pose réelle dans le lanceur d'émulateur, navigation et continuité réussissent. La cause du crash n'est pas établie : le journal ne contenait que la sortie hôte de l'émulateur.
+
+Le candidat recueille à l'échec, avant arrêt, les tampons Android de crash et événements de processus bornés, uniquement sur l'émulateur CI dont le SDK a été vérifié. Aucun bugreport complet, journal de téléphone ou export privé. Les erreurs de diagnostic ne masquent jamais le code d'échec ; tous les marqueurs de réussite existants restent obligatoires. Huit tests locaux avec ADB simulé réussis, dont crash, absence du marqueur du lanceur et journaux indisponibles ; syntaxe Bash vérifiée. Ces tests ne reproduisent pas le crash réel. Documentation Logcat : https://developer.android.com/tools/logcat.
+
+Aucune modification de l'application, de ses permissions, dépendances, sources, horaires, runners ou rétention. Les runners publics standard sont gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global non accessible. Aucun téléphone physique ni clé permanente utilisé. Reprise : vérifier la CI exacte du candidat, examiner les traces de crash si l'échec se répète, corriger la cause et confirmer les deux API avant fusion ; même si le candidat réussit, ne pas considérer la cause intermittente résolue sans preuve. Poursuivre la distribution signée et les historiques autorisés sans activer de seuil automatique TWSE brut.

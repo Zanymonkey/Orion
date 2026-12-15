@@ -28,12 +28,23 @@ if awk -v target="$serial" '$1 == target { found=1 } END { exit !found }' <<< "$
 fi
 "$emulator" -avd "$avd" -port "$port" -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -accel on > "$log" 2>&1 &
 emulator_pid=$!
+verified_device=false
 cleanup() {
     status=$?
     trap - EXIT
     if [[ "$status" != 0 ]]; then
         echo "Emulator smoke failed (exit $status)"
         adb devices -l || true
+        # Run only on the fresh, SDK-verified CI emulator, before killing it.
+        # Bounded crash/process diagnostics, not a full device log or bugreport.
+        if [[ "$verified_device" == true ]]; then
+            echo "Android crash buffer ($serial, API $expected_sdk):"
+            timeout 10 adb -s "$serial" logcat -b crash -d -t 80 -s AndroidRuntime:E libc:F DEBUG:F \
+                || echo 'Android crash buffer unavailable'
+            echo "Android process events ($serial, API $expected_sdk):"
+            timeout 10 adb -s "$serial" logcat -b events -d -t 100 -s am_crash:I am_kill:I am_proc_died:I \
+                || echo 'Android process events unavailable'
+        fi
         tail -n 120 "$log" || true
     fi
     timeout 15 adb -s "$serial" emu kill >/dev/null 2>&1 || true
@@ -71,6 +82,7 @@ fi
 runtime_sdk="$(timeout 10 adb -s "$serial" shell getprop ro.build.version.sdk | tr -d '\r')"
 echo "Android SDK in emulator: $runtime_sdk (expected $expected_sdk)"
 [[ "$runtime_sdk" == "$expected_sdk" ]]
+verified_device=true
 if [[ "$expected_sdk" == 26 ]]; then
     timeout 30 adb -s "$serial" shell input keyevent 82
 else

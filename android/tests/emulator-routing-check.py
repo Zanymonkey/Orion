@@ -25,7 +25,15 @@ case "$*" in
     install*|uninstall*) echo Success ;;
     'shell am start -W '*) echo 'Status: ok' ;;
     'shell pidof org.orion.radar') echo 12345 ;;
-    'shell am instrument -w -r '*) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+    'shell am instrument -w -r '*)
+        case "$MOCK_INSTRUMENTATION" in
+            crash|crash_no_logs) printf 'INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n' ;;
+            missing_launcher) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+            *) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+        esac ;;
+    'logcat -b crash -d -t 80 -s AndroidRuntime:E libc:F DEBUG:F'|'logcat -b events -d -t 100 -s am_crash:I am_kill:I am_proc_died:I')
+        [[ "$MOCK_INSTRUMENTATION" != crash_no_logs ]] || exit 1
+        echo 'Synthetic Android diagnostic' ;;
     'emu kill') ;;
     *) exit 98 ;;
 esac
@@ -49,7 +57,7 @@ exec bash "$1"
 
 
 class RoutingCheck(unittest.TestCase):
-    def run_case(self, port, expected, sdk, devices, success, launched):
+    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok"):
         with tempfile.TemporaryDirectory(prefix="orion-emulator-routing-") as temp:
             root = Path(temp)
             bin_dir = root / "bin"
@@ -74,6 +82,7 @@ class RoutingCheck(unittest.TestCase):
                        ANDROID_HOME=str(root / "sdk"), RUNNER_TEMP=str(root),
                        ORION_CI_RELEASE_FIXTURE=str(fixture), ORION_EXPECTED_SDK=expected,
                        MOCK_SDK=sdk, MOCK_DEVICES=devices, MOCK_SERIAL=serial,
+                       MOCK_INSTRUMENTATION=instrumentation,
                        ADB_TRACE=str(adb_trace), EMU_TRACE=str(emu_trace))
             if port:
                 env["ORION_EMULATOR_PORT"] = port
@@ -86,10 +95,23 @@ class RoutingCheck(unittest.TestCase):
             if launched:
                 self.assertTrue(any(f"-port {port or '5554'} " in line for line in emulator_calls))
             self.assertTrue(all(line.split()[1] == serial for line in calls if line.startswith("-s ")))
+            diagnostics = [line for line in calls if " logcat " in line]
+            if instrumentation != "ok":
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(len(diagnostics), 2)
+                self.assertTrue(all(calls.index(line) < calls.index(f"-s {serial} emu kill")
+                                    for line in diagnostics))
+                if instrumentation == "crash_no_logs":
+                    self.assertIn("Android crash buffer unavailable", result.stdout)
+                    self.assertIn("Android process events unavailable", result.stdout)
+                else:
+                    self.assertIn("Synthetic Android diagnostic", result.stdout)
+            else:
+                self.assertEqual(diagnostics, [])
             if success:
                 self.assertIn(f"ORION_RELEASE_CLEAN_START_OK api={expected}", result.stdout)
                 self.assertTrue(any("shell am instrument" in line for line in calls))
-            else:
+            elif instrumentation == "ok":
                 self.assertFalse(any(" install " in line or " uninstall " in line for line in calls))
             if not launched:
                 self.assertFalse(any(line.startswith("-s ") for line in calls))
@@ -105,6 +127,15 @@ class RoutingCheck(unittest.TestCase):
 
     def test_refuse_wrong_sdk_before_install(self):
         self.run_case("5556", "26", "35", "", False, True)
+
+    def test_instrumentation_crash_reports_verified_device_before_shutdown(self):
+        self.run_case("5556", "26", "26", "emulator-5554\tdevice", False, True, "crash")
+
+    def test_missing_launcher_result_still_fails(self):
+        self.run_case(None, "35", "35", "", False, True, "missing_launcher")
+
+    def test_unavailable_diagnostics_do_not_mask_crash(self):
+        self.run_case("5556", "26", "26", "", False, True, "crash_no_logs")
 
     def test_refuse_invalid_port(self):
         self.run_case("5555", "26", "26", "", False, False)
