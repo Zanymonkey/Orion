@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T04:58:52Z",
+  "updated_at": "2026-12-15T05:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-15-7771-epson-litigation",
+      "published_at": "2026-12-15T05:00:00Z",
+      "title": "Nihon Seimitsu : Seiko Epson réclame 648 M JPY en justice",
+      "summary": "Publication TDnet du 15 décembre à 14 h JST (05 h UTC) : Nihon Seimitsu annonce avoir reçu ce jour la notification d'une action engagée le 9 octobre devant le tribunal de district de Tokyo. Seiko Epson demande la restitution de 648 M JPY de fonds de préparation de production, plus intérêts de retard, alléguant un manquement contractuel que Nihon Seimitsu conteste. Le montant représente environ 31 % des capitaux propres de 2 115 M JPY au 30 septembre et 3,24 fois le bénéfice net annuel de 200 M JPY prévu par la société en novembre. Un paiement défavorable pourrait peser sur la liquidité, les investissements et le financement de cette petite capitalisation ; la créance est contestée, aucune condamnation ni perte certaine n'est annoncée.",
+      "priority": "high",
+      "ticker": "TSE:7771, TSE:6724",
+      "sources": [
+        "https://assets.minkabu.jp/news/article_media_content/urn:newsml:tdnet.info:20261102562869/140120261102562869.pdf",
+        "https://s.minkabu.jp/news/4685075",
+        "https://www.genbo.jp/en/companies/7771/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Issue judiciaire et calendrier inconnus ; éventuelles provisions, règlement amiable, intérêts et frais de justice, pression sur la trésorerie et relations commerciales. Vérifier les prochaines publications, la trésorerie, les engagements bancaires et toute incidence sur les commandes. Les comparaisons portent sur des chiffres historiques ou prévisionnels, non sur une perte avérée."
+    },
     {
       "id": "2026-12-15-ina-ppc-court-approval",
       "published_at": "2026-12-15T04:23:00Z",
