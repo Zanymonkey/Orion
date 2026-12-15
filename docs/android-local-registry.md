@@ -53,3 +53,32 @@ Le test instrumenté supplémentaire utilise le même worker que l’import via 
 PR 34 intégrée au commit c67e3d36524c40265698698ab69ac3a1c9797a6c après CI Android 49467395956 verte sur 2c27a87eac6237f14c00ad8ef4302a116c28e486 (API 26/35, signature et continuité). La divergence avec main ne concernait que data/alerts.json. CI main 49475338853 en cours, ne pas relancer.
 
 Le test de parcours est prolongé avec une position synthétique préexistante, sans clôture : ouvrir l’association ne doit rien enregistrer ; cliquer sur Enregistrer doit préserver titre, devise, quantité, entrée, stop et objectif, puis stocker clôture, date, provenance et empreinte du fichier. Le test vérifie la relecture depuis le stockage local, le calcul hors frais à la clôture, le constat de seuil (pas une alerte automatique) et l’absence de changement de consentement widget. La position de test est supprimée en fin de parcours. Aucun fichier réel, compte, clé ou donnée personnelle. Pas de changement du code de production. Compilation et exécution des nouveaux contrôles à confirmer en CI : SDK Android indisponible localement. Le sélecteur système, le consentement explicite au partage du résumé, l’essai sur téléphone et la signature permanente restent à vérifier. Aucune nouvelle permission, source, tâche planifiée ou alerte TWSE automatique ; quota de stockage du compte non accessible. Reprise : vérifier le SHA de cette PR et les CI exactes, puis compléter le test de partage explicite et le parcours de données autorisées.
+
+
+## Recherche par clé déclarée — 15 décembre 2026
+
+Le registre local accepte également une clé `marché:ticker` (par exemple
+`XPAR:EF`) comme correspondance exacte prioritaire, sans distinction de casse.
+La clé est construite avec le même validateur que le bouton d'analyse ;
+les recherches antérieures par nom, ticker, ISIN et filtre @marché sont
+conservées. Les résultats distincts partageant une clé restent affichés,
+sans sélection automatique, dans un ordre déterministe même si le fichier
+est réordonné. Le contrôle de l'historique conserve sa comparaison littérale
+sensible à la casse. Cette recherche ne certifie pas l'identité ni les prix.
+
+Reprise sur main `1a1cc7d901b57fc02cf783aa020f4aa577962b8b`, PR 23, 24, 48 et 49
+fusionnées ; [CI Android PR 48](https://github.com/Zanymonkey/Orion/actions/runs/49568496924),
+[CI candidate PR 49](https://github.com/Zanymonkey/Orion/actions/runs/49575457936)
+et [CI Android main](https://github.com/Zanymonkey/Orion/actions/runs/49576654708)
+réussies. Aucun PR ouvert au contrôle initial. 29 contrôles Java locaux
+(dont 8 nouveaux) réussis sur données fictives avec javac --release 17.
+Empreintes Git du moteur et du test locaux :
+67a41a60719fbc286be53ec8aec2fb981db3cea1 et e0a2a61f37bdfe035f5f4b02e17e362700e11430.
+CI Android complète requise avant fusion ; aucun test physique ni registre
+réel dans cette session. Pas de nouvelle source, permission, dépendance,
+horaire ou rétention ; runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global
+inaccessible. Suite : vérifier le SHA exact du candidat et ses CI, puis
+poursuivre les données autorisées et la distribution signée durablement.
+Aucune surveillance automatique TWSE brute ; confirmation manuelle par
+séance conservée. Clé permanente et téléphone physique non accessibles.

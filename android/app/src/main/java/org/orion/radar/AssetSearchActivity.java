@@ -58,7 +58,7 @@ public final class AssetSearchActivity extends Activity {
         submit.setText("Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
         content.addView(submit);
-        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre.");
+        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre. Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée.");
         importRegistry = new Button(this);
         importRegistry.setText("Importer un registre local");
         importRegistry.setOnClickListener(v -> chooseRegistry());
