@@ -4,12 +4,30 @@ import json
 import os
 import pathlib
 import tempfile
+import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 
 URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 MAX_BYTES = 20_000_000
+MAX_EXPORT_BYTES = 5_000_000
+MAX_ENTRIES = 20_000
 REPO = pathlib.Path(__file__).resolve().parent
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never forward the declared contact to a redirected destination."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def clean_identity(value, limit):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Invalid SEC identity")
+    if len(value.encode("utf-16-le")) // 2 > limit or any(
+            unicodedata.category(c) in ("Cc", "Cf") for c in value):
+        raise ValueError("Invalid SEC identity")
+    return value.strip()
 
 
 def transform(raw):
@@ -26,16 +44,16 @@ def transform(raw):
         values = [d[k] for k in ("name", "ticker", "exchange")]
         if any(v is None or v == "" for v in values):
             continue
-        if not all(isinstance(v, str) and v.strip() for v in values):
-            raise ValueError("Invalid SEC identity")
+        name, ticker, market = (clean_identity(v, limit) for v, limit in zip(values, (300, 64, 100)))
         cik = d["cik"]
-        if isinstance(cik, bool) or not isinstance(cik, (int, str)) or not str(cik).isascii() or not str(cik).isdigit() or int(cik) <= 0:
+        if isinstance(cik, bool) or not isinstance(cik, (int, str)) or not str(cik).isascii() or not str(cik).isdigit() or len(str(cik)) > 10 or int(cik) <= 0:
             raise ValueError("Invalid SEC CIK")
-        name, ticker, market = (v.strip() for v in values)
         key = (int(cik), ticker, market)
         if key in seen:
             continue
         seen.add(key)
+        if len(assets) >= MAX_ENTRIES:
+            raise ValueError("Registry exceeds Android entry limit")
         assets.append(dict(cik=int(cik), name=name, ticker=ticker, market=market))
     if not assets:
         raise ValueError("Empty registry")
@@ -55,17 +73,21 @@ def export(path, contact):
     if not contact or "@" not in contact or any(c in contact for c in "\r\n"):
         raise ValueError("SEC_CONTACT required for declared contact; no request sent")
     req = urllib.request.Request(URL, headers={"User-Agent": "ORION research " + contact, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as response:
+    opener = urllib.request.build_opener(NoRedirect())
+    with opener.open(req, timeout=30) as response:
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("SEC response too large")
     assets = transform(json.loads(raw))
+    payload = json.dumps({"source": URL, "updated_at": datetime.now(timezone.utc).isoformat(), "assets": assets}, ensure_ascii=False).encode("utf-8")
+    if len(payload) > MAX_EXPORT_BYTES:
+        raise ValueError("Registry exceeds Android byte limit")
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=p.parent, delete=False) as handle:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=p.parent, delete=False) as handle:
             tmp = pathlib.Path(handle.name)
-            json.dump({"source": URL, "updated_at": datetime.now(timezone.utc).isoformat(), "assets": assets}, handle, ensure_ascii=False)
+            handle.write(payload)
         tmp.replace(p)
     finally:
         if tmp is not None:
