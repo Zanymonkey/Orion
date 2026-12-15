@@ -6,6 +6,8 @@ sdk="$1"
 unsigned="$2"
 work="$(mktemp -d "${RUNNER_TEMP:?Use an isolated CI runner}/orion-signing.XXXXXXXX")"
 trap 'rm -f -- "$work/fixture.p12" "$work/signed.apk" "$work/signed.apk.idsig"; rmdir -- "$work"' EXIT
+python3 -B android/tests/verify-distribution-check.py
+prepared="$(sha256sum "$unsigned" | cut -d ' ' -f1)"
 ORION_FIXTURE_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
 export ORION_FIXTURE_PASSWORD
 keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$work/fixture.p12" \
@@ -17,19 +19,9 @@ expected="$(keytool -exportcert -storetype PKCS12 -keystore "$work/fixture.p12" 
 "$sdk/apksigner" sign --ks "$work/fixture.p12" --ks-key-alias orion-fixture \
     --ks-pass env:ORION_FIXTURE_PASSWORD --out "$work/signed.apk" "$unsigned"
 unset ORION_FIXTURE_PASSWORD
-"$sdk/zipalign" -c -P 16 4 "$work/signed.apk"
-payload="$(python3 -B android/verify-release-payload.py "$unsigned" "$work/signed.apk")"
-verified="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk" \
-    --trusted-cert "$expected" --expected-version 3 "$work/signed.apk")"
-printf '%s\n%s\n' "$payload" "$verified"
-python3 - "$payload" "$verified" <<'PY'
-import json
-import sys
-payload, receipt = map(json.loads, sys.argv[1:])
-assert payload["signed_sha256"] == receipt["candidate"]["apk_sha256"]
-assert payload["unsigned_sha256"] != payload["signed_sha256"]
-assert receipt["candidate"]["version_code"] == 3
-PY
+python3 -B android/verify-distribution.py --build-tools "$sdk" \
+    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version 3 \
+    "$unsigned" "$work/signed.apk"
 wrong="$(printf '%064d' 0)"
 if rejected="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk" \
     --trusted-cert "$wrong" "$work/signed.apk" 2>&1)"; then

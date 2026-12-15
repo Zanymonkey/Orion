@@ -155,3 +155,38 @@ fichiers du test ne sont pas publiés. Cette répétition n'établit ni la
 garde d'une clé de distribution, ni l'installation de l'APK release sur
 un appareil. Les tests instrumentés debug restent séparés. Aucun nouvel
 horaire, permission, service ou runner payant.
+
+
+## Contrôle unifié de distribution (15 décembre 2026)
+
+Sur le poste privé, après signature, utiliser le SHA-256 enregistré dans
+le reçu de préparation **avant** signature, l'empreinte du certificat
+connue indépendamment et le numéro de version prévu. Ne pas recalculer
+une nouvelle référence de confiance à partir du candidat à vérifier.
+
+```sh
+python3 -B android/verify-distribution.py \
+    --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
+    --prepared-sha256 "$ORION_UNSIGNED_SHA256" \
+    --trusted-cert "$ORION_CERT_SHA256" --expected-version 3 \
+    "$HOME/orion-release/ORION-3-unsigned.apk" "$HOME/orion-release/ORION-3.apk"
+```
+
+Pour une mise à jour, ajouter obligatoirement `--previous` avec le vrai
+APK précédent. La commande vérifie l'alignement sans modifier le fichier,
+la signature et le manifeste, la concordance du contenu ZIP et des
+empreintes des deux reçus. Elle n'émet un reçu JSON commun qu'en cas de
+succès de tous ces contrôles. Conserver ce reçu avec le SHA Git et le
+lien de CI correspondant. Les fichiers doivent rester stables pendant
+les contrôles ; le reçu ne prouve ni provenance cryptographique du build,
+ni reproductibilité, ni installation physique. Ne jamais publier les
+fichiers de préparation ni une clé.
+
+PR 43 intégrée, CI main [49539443751](https://github.com/Zanymonkey/Orion/actions/runs/49539443751)
+verte (API 26/35, signature jetable et continuité). Le nouveau contrôle
+unifié dispose de cinq tests Python synthétiques réussis localement.
+La répétition de signature existante le réutilise sans nouveau runner,
+horaire, artifact, droit ou dépendance. Vérifier la CI du SHA candidat
+avant fusion ; ni clé permanente ni appareil physique disponibles.
+Poursuivre les données autorisées et le widget indépendamment de la
+signature privée. Aucun signal automatique TWSE activé.
