@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:58:52Z",
+  "updated_at": "2026-12-15T15:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-15-astl-canada-plate-beam-feed-funding",
+      "published_at": "2026-12-15T15:30:00Z",
+      "title": "Algoma Steel : soutien fédéral de 31,5 M CAD pour deux projets sidérurgiques potentiels de 1,7 Md CAD",
+      "summary": "Le Canada apporte jusqu’à 31,5 M CAD pour les études d’ingénierie détaillées de deux projets à Sault Ste. Marie : extension des capacités de tôles traitées thermiquement et nouvelle usine de poutrelles. Investissement total potentiel de 1,7 Md CAD, sous réserve d’approbation et de financement. La diversification vers les infrastructures, la construction navale et la défense pourrait réduire la dépendance aux exportations et améliorer l’utilisation des fours électriques. Au T3 2026, perte nette de 129,6 M CAD et liquidités disponibles de 428 M CAD, dont 152,4 M CAD en trésorerie. Le soutien ne finance pas la construction complète.",
+      "priority": "high",
+      "ticker": "ASTL",
+      "sources": [
+        "https://www.stocktitan.net/news/ASTL/algoma-steel-group-inc-advances-detailed-engineering-of-plate-and-kfraqpk89z4d.html",
+        "https://wvva.marketminute.com/article/gnwcq-2026-12-15-algoma-steel-group-inc-advances-detailed-engineering-of-plate-and-beam-mill-projects-with-government-of-canada-investment",
+        "https://ir.algoma.com/news-releases/news-release-details/algoma-steel-group-inc-reports-financial-results-three-months-1"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Financement de la construction non sécurisé, dette ou dilution, droits de douane américains, montée en cadence des fours électriques, coûts et demande cyclique. Vérifier la décision finale d’investissement, le financement fédéral et provincial, les commandes et la trésorerie."
+    },
+    {
+      "id": "2026-12-15-fofo-first-robot-training-data-acceptance",
+      "published_at": "2026-12-15T14:00:00Z",
+      "title": "Hang Feng : première livraison de données robotiques acceptée par un client",
+      "summary": "Advance JV Group a accepté le 15 décembre une première livraison de données d’entraînement robotique. Les contrats annoncés les 4 et 8 décembre avec Advance JV et U Power totalisent 2,5 M USD fermes sur un maximum de 8 M USD. Le nouvel élément est l’acceptation effective, pas la signature des contrats. Le chiffre d’affaires semestriel de Hang Feng était de 362 511 USD au 30 juin 2026 ; la diversification pourrait donc être significative.",
+      "priority": "medium",
+      "ticker": "FOFO",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html",
+        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026097662/ea030376201ex99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026126459/ea0314033-424b5_hang.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Microcapitalisation spéculative, concentration clients, acceptation des lots restants, encaissement, marges inconnues et dilution potentielle via programme ATM de 4,79 M USD. Vérifier paiement de la première phase prévu au 15 janvier 2027 et livraison U Power prévue au 29 janvier."
+    },
     {
       "id": "2026-12-15-genc-fy2026-backlog-surge",
       "published_at": "2026-12-15T14:00:00Z",
@@ -29,21 +59,6 @@
       ],
       "horizon": "6–60 mois",
       "risks": "Risque de continuité d’exploitation, dilution, clôture de la souscription, échec clinique ou réglementaire. Vérifier financement complémentaire et démarrage de l’essai. Les paiements conditionnels ne sont pas des revenus acquis."
-    },
-    {
-      "id": "2026-12-15-fofo-first-robot-training-data-acceptance",
-      "published_at": "2026-12-15T14:00:00Z",
-      "title": "Hang Feng : première livraison de données robotiques acceptée par un client",
-      "summary": "Advance JV Group a accepté le 15 décembre une première livraison de données d’entraînement robotique. Les contrats annoncés les 4 et 8 décembre avec Advance JV et U Power totalisent 2,5 M USD fermes sur un maximum de 8 M USD. Le nouvel élément est l’acceptation effective, pas la signature des contrats. Le chiffre d’affaires semestriel de Hang Feng était de 362 511 USD au 30 juin 2026 ; la diversification pourrait donc être significative.",
-      "priority": "medium",
-      "ticker": "FOFO",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html",
-        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026097662/ea030376201ex99-1.htm",
-        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026126459/ea0314033-424b5_hang.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Microcapitalisation spéculative, concentration clients, acceptation des lots restants, encaissement, marges inconnues et dilution potentielle via programme ATM de 4,79 M USD. Vérifier paiement de la première phase prévu au 15 janvier 2027 et livraison U Power prévue au 29 janvier."
     },
     {
       "id": "2026-12-15-us-ppi-november-core-persistence",
