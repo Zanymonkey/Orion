@@ -196,3 +196,14 @@ Prochaine reprise : vérifier le SHA et la CI du candidat, puis poursuivre
 l'intégration de données autorisées et la préparation de la distribution
 avec une clé privée durable. Ne pas activer les alertes sur clôtures TWSE
 brutes sans couverture vérifiée des opérations sur titres.
+
+### Widget en format compact
+
+La commande « Volet suivant » occupe une zone tactile de 48 × 48 dp
+dans l’en-tête, séparée du texte défilant des autres écrans. Dans le
+volet Alertes, la fraîcheur du bulletin passe avant le titre, qui est
+abrégé. Les dates complètes et le bulletin restent consultables dans
+ORION. Le test instrumenté mesure les vraies vues du widget en
+180 × 140 dp avec police normale et agrandie ; il vérifie les limites
+du bouton et la visibilité du statut « Périmé ». Cette mesure ne
+remplace pas un essai d’ajout ni une pression dans un lanceur physique.

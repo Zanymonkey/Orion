@@ -40,10 +40,12 @@ public class OrionWidget extends AppWidgetProvider {
                 if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
                 String lastAlert = p.getString("alert_title", "");
                 String published = p.getString("alert_published", "");
-                return p.getInt("alerts_count", 0) + " alertes dans le flux"
-                    + (lastAlert.isEmpty() ? "" : "\n" + lastAlert)
-                    + (published.isEmpty() ? "" : "\nPublié : " + WidgetStatus.freshness(published, now, 48))
-                    + "\nFlux : " + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48) + suffix;
+                // In a short launcher slot the top line must communicate stale data before the headline.
+                return "Flux : " + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48)
+                    + (lastAlert.isEmpty() ? "" : "\n" + WidgetStatus.clean(lastAlert, 72))
+                    + suffix
+                    + "\n" + p.getInt("alerts_count", 0) + " alertes dans le flux"
+                    + (published.isEmpty() ? "" : "\nPublié : " + WidgetStatus.freshness(published, now, 48));
             case 5:
                 if (!p.contains("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
                 try {
