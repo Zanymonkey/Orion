@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T01:58:52Z",
+  "updated_at": "2026-12-15T02:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-15-china-november-activity-fixed-investment",
+      "published_at": "2026-12-15T02:00:00Z",
+      "title": "Chine : ralentissement industriel et aggravation du recul de l’investissement en novembre",
+      "summary": "Le Bureau national des statistiques publie le 15 décembre les données de novembre : production industrielle +4,6 % sur un an (octobre +4,8 %, consensus Reuters +5 %), ventes au détail de biens +0,5 % (octobre +0,4 %, consensus +0,7 %), investissement fixe janvier-novembre −8,9 % (janvier-octobre −8,1 %, consensus −8,3 %), investissement immobilier −22,1 % sur onze mois. La production manufacturière de haute technologie croît de 18,3 % sur un an en novembre tandis que la production de ciment recule de 11,9 %. La faiblesse du bâtiment et de la demande intérieure peut peser sur les producteurs de minerai de fer, matériaux et biens de consommation exposés à la Chine ; le dynamisme des batteries, de l’électronique et de l’automatisation constitue un contre-signal industriel, sans garantie de rentabilité.",
+      "priority": "high",
+      "sources": [
+        "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html",
+        "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966083.html",
+        "https://www.marketscreener.com/news/china-s-factory-output-slows-in-november-retail-sales-pick-up-slightly-ce7850dedc80f426"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Possible relance budgétaire ou immobilière, effets de base, révisions et divergences sectorielles. Les volumes industriels ne garantissent pas les marges ; vérifier les importations de minerai, stocks, prix immobiliers, crédit, annonces budgétaires et résultats des entreprises exposées. Aucune prévision de cours."
+    },
     {
       "id": "2026-12-15-maq-anthropic-ic3-superwest-lease",
       "published_at": "2026-12-15T01:07:00Z",
