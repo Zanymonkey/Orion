@@ -189,9 +189,16 @@ public final class AssetSearchActivity extends Activity {
                     + (entry.isin().isEmpty() ? "" : "\nISIN : " + entry.isin())
                     + (entry.cik().isEmpty() ? "" : "\nCIK : " + entry.cik()));
             detail.setTextIsSelectable(true);
+            String key = HistorySelection.key(entry.market(), entry.ticker());
+            if (!key.isEmpty()) {
+                Button selected = new Button(this);
+                selected.setText("Analyser " + key);
+                selected.setOnClickListener(v -> startActivity(ResearchActivity.forSelection(this, key)));
+                results.addView(selected);
+            }
         }
         if (!found.entries().isEmpty()) {
-            label(results, "Vérifier l’identité, la devise et la place auprès du fournisseur de cours. Ce registre ne fournit aucun prix.");
+            label(results, "Vérifier l’identité, la devise et la place auprès du fournisseur de cours. Ce registre ne fournit aucun prix. Choisir un résultat précis pour contrôler la correspondance littérale de son historique, ou utiliser l’import libre ci-dessous.");
             Button analysis = new Button(this);
             analysis.setText("Analyser un historique autorisé");
             analysis.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));

@@ -33,6 +33,12 @@ public final class ResearchActivity extends Activity {
     private PriceHistory importedHistory;
     private Button shareSummary;
     private String widgetSnapshot = "";
+    private static final String EXPECTED_SYMBOL = "org.orion.radar.expected_symbol";
+    private String expectedSymbol;
+
+    static Intent forSelection(android.content.Context context, String key) {
+        return new Intent(context, ResearchActivity.class).putExtra(EXPECTED_SYMBOL, key);
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -49,6 +55,13 @@ public final class ResearchActivity extends Activity {
         instructions.setText("Choisissez un historique OHLC JSON ou CSV dont vous êtes autorisé à utiliser les données. "
                 + "Le fichier est lu localement, sans être copié ni transmis.");
         content.addView(instructions);
+        expectedSymbol = getIntent().getStringExtra(EXPECTED_SYMBOL);
+        if (expectedSymbol != null && !expectedSymbol.isEmpty()) {
+            TextView selected = new TextView(this);
+            selected.setText("Identité déclarée sélectionnée : " + expectedSymbol
+                    + "\nVérifiez auprès du fournisseur ce titre, sa place et sa devise. Aucun rapprochement automatique entre identifiants différents.");
+            content.addView(selected);
+        }
         selectFile = new Button(this);
         selectFile.setText("Importer un historique OHLC");
         selectFile.setOnClickListener(v -> chooseFile(false));
@@ -119,6 +132,7 @@ public final class ResearchActivity extends Activity {
         int inset = Math.round(24 * getResources().getDisplayMetrics().density);
         metadata.setPadding(inset, 0, inset, 0);
         EditText symbol = field(metadata, "Titre vérifié (ex. XPAR:TEST)", 100);
+        if (expectedSymbol != null && !expectedSymbol.isEmpty()) symbol.setText(expectedSymbol);
         EditText currency = field(metadata, "Devise (ex. EUR)", 3);
         EditText source = field(metadata, "Fournisseur et type d’export", 500);
         CheckBox adjusted = new CheckBox(this);
@@ -135,6 +149,9 @@ public final class ResearchActivity extends Activity {
             String unit = currency.getText().toString().trim().toUpperCase(Locale.ROOT);
             String provenance = source.getText().toString().trim();
             if (instrument.isEmpty()) { symbol.setError("Titre requis"); return; }
+            if (!HistorySelection.accepts(expectedSymbol, instrument)) {
+                symbol.setError("Le titre doit correspondre exactement à la sélection."); return;
+            }
             if (!unit.matches("[A-Z]{3}")) { currency.setError("Trois lettres requises"); return; }
             if (provenance.isEmpty()) { source.setError("Provenance requise"); return; }
             dialog.dismiss();
@@ -178,11 +195,15 @@ public final class ResearchActivity extends Activity {
                 PriceHistory history = metadata == null ? PriceHistory.read(input)
                         : PriceHistory.readCsv(input, metadata.symbol(), metadata.currency(), metadata.source(),
                                 metadata.adjusted(), today);
-                PriceResearch.Analysis analysis = PriceResearch.analyze(history.bars());
-                report = summarize(history, today, analysis);
-                snapshot = StrategyWidgetSummary.snapshot(history.bars().get(history.bars().size() - 1).date(),
-                        today, history.adjusted(), history.bars().size(), analysis.candidate() != null);
-                imported = history;
+                if (!HistorySelection.accepts(expectedSymbol, history.symbol())) {
+                    report = "Historique refusé : le titre déclaré ne correspond pas exactement à la sélection. Vérifiez le fichier et sa place.";
+                } else {
+                    PriceResearch.Analysis analysis = PriceResearch.analyze(history.bars());
+                    report = summarize(history, today, analysis);
+                    snapshot = StrategyWidgetSummary.snapshot(history.bars().get(history.bars().size() - 1).date(),
+                            today, history.adjusted(), history.bars().size(), analysis.candidate() != null);
+                    imported = history;
+                }
             } catch (IOException | JSONException | IllegalArgumentException | SecurityException e) {
                 // A provider or parser error can contain private paths or document contents.
             }
