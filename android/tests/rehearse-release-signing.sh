@@ -29,4 +29,9 @@ if rejected="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk
     exit 1
 fi
 [[ "$rejected" == "APK verification refused: Candidate certificate is not the trusted certificate" ]]
+# Keep only the signed APK fixture for the existing emulator steps, never its key.
+if [[ $# == 3 ]]; then
+    [[ "$3" == "$RUNNER_TEMP/orion-release-install/signed.apk" && ! -e "$3" && ! -L "$3" ]]
+    install -m 600 "$work/signed.apk" "$3"
+fi
 echo 'Disposable release signing rehearsal passed; do not distribute'

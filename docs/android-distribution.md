@@ -152,9 +152,12 @@ APK release non-débogable avec une clé jetable du runner. Elle vérifie
 l'alignement, la correspondance des entrées ZIP, la signature à partir du
 certificat extrait indépendamment, et le refus d'une autre empreinte. Les
 fichiers du test ne sont pas publiés. Cette répétition n'établit ni la
-garde d'une clé de distribution, ni l'installation de l'APK release sur
-un appareil. Les tests instrumentés debug restent séparés. Aucun nouvel
-horaire, permission, service ou runner payant.
+garde d'une clé de distribution. La CI installe et lance également cet
+APK release dans ses émulateurs API 26 et 35 avant les tests debug. Elle
+retire ensuite l’APK jetable. Ce contrôle n’est ni un test physique, ni
+une mise à jour depuis un APK déjà installé, ni une vérification du
+placement du widget par le lanceur. Aucun nouvel horaire, permission,
+service ou runner payant.
 
 
 ## Contrôle unifié de distribution (15 décembre 2026)
@@ -190,3 +193,25 @@ horaire, artifact, droit ou dépendance. Vérifier la CI du SHA candidat
 avant fusion ; ni clé permanente ni appareil physique disponibles.
 Poursuivre les données autorisées et le widget indépendamment de la
 signature privée. Aucun signal automatique TWSE activé.
+
+
+## Première installation sur un téléphone : préserver les données existantes
+
+- **ORION web ou raccourci GitHub Pages** : conserver le site et ses
+  données, sans vider le stockage du navigateur. Si des données doivent
+  être archivées, **Connect → Exporter** produit un fichier
+  `orion-private.json` non chiffré contenant le journal, les transactions
+  et les signaux. Garder ce fichier privé, hors GitHub et hors du chat.
+  L’APK n’importe pas ce fichier et ne synchronise pas ses données avec
+  le site. Aucun seuil ni position n’est déduit automatiquement du journal.
+- **ORION Android déjà installé** : préparer, si l’écran le permet, une
+  [sauvegarde chiffrée des positions](android-position-backup.md) au format
+  `.orionb`. Elle ne sauvegarde ni les réglages du widget ni les données web.
+  Essayer la mise à jour normale ; si Android la refuse, ne pas forcer et ne
+  pas désinstaller l’ancien APK. Sans sauvegarde native vérifiée, conserver
+  l’installation qui contient les données.
+- **Aucune installation Android existante** : installer l’APK de
+  distribution vérifié au moyen des invites normales d’Android. La
+  première ouverture est indépendante du site et de ChatGPT. Ajouter
+  ensuite le widget depuis le sélecteur du lanceur. Un raccourci du site
+  ne constitue pas un widget système.
