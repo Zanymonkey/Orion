@@ -141,6 +141,31 @@ class PrivateOhlcOutputTests(unittest.TestCase):
         self.assertEqual(failed.returncode, 2)
         self.assertEqual(self.target.read_bytes(), b"previous")
 
+    def test_existing_and_dangling_output_symlinks_refused(self):
+        for destination in (self.target, self.folder / "absent.json"):
+            link = self.folder / "alias.json"
+            link.symlink_to(destination)
+            try:
+                with self.subTest(destination=destination), self.assertRaises(ValueError):
+                    write_private_output(link, b"new")
+                self.assertTrue(link.is_symlink())
+                self.assertEqual(self.target.read_bytes(), b"previous")
+                self.assertFalse((self.folder / "absent.json").exists())
+            finally:
+                link.unlink()
+
+    def test_failed_sync_preserves_previous_and_cleans_temp(self):
+        with patch("import_ohlc_csv.os.fsync", side_effect=OSError("test")):
+            with self.assertRaises(OSError):
+                write_private_output(self.target, b"new")
+        self.assertEqual(self.target.read_bytes(), b"previous")
+        self.assertEqual(list(self.folder.iterdir()), [self.target])
+
+    def test_directory_destination_refused(self):
+        with self.assertRaises(ValueError):
+            write_private_output(self.folder, b"new")
+        self.assertEqual(self.target.read_bytes(), b"previous")
+
     def test_failed_replace_preserves_previous_and_cleans_temp(self):
         with patch.object(pathlib.Path, "replace", side_effect=OSError("test")):
             with self.assertRaises(OSError):

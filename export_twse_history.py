@@ -80,8 +80,10 @@ def main():
     args = parser.parse_args()
     try:
         directory = Path(args.archive_dir).expanduser().resolve(strict=True)
-        output = Path(args.output).expanduser().resolve()
-        if output == directory or directory in output.parents or output.name.startswith("twse-v3-"):
+        output = Path(args.output).expanduser()
+        resolved_output = output.resolve()
+        if (resolved_output == directory or directory in resolved_output.parents
+                or resolved_output.name.startswith("twse-v3-")):
             raise ValueError("Utiliser un fichier de sortie distinct, hors du dossier d’archives.")
         data = history(directory, datetime.now(timezone.utc).date())
         payload = (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()

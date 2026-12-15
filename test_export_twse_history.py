@@ -91,6 +91,18 @@ class HistoryTests(unittest.TestCase):
                 main()
         self.assertFalse((git / "data.json").exists())
 
+    def test_cli_refuses_symlink_output(self):
+        target = self.folder.parent / "existing.json"
+        target.write_text("previous")
+        link = self.folder.parent / "alias.json"
+        link.symlink_to(target)
+        with patch("sys.argv", ["export", "--archive-dir", str(self.folder), "--output", str(link)]):
+            with self.assertRaises(SystemExit) as exc:
+                main()
+            self.assertEqual(exc.exception.code, 2)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(target.read_text(), "previous")
+
     def test_cli_refuses_archive_as_output(self):
         before = self.last.read_bytes()
         with patch("sys.argv", ["export", "--archive-dir", str(self.folder), "--output", str(self.last)]):

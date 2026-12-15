@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 import io
 import json
 import math
+import os
 import pathlib
 import re
 import sys
@@ -72,14 +73,21 @@ def convert(raw, *, symbol, currency, source, adjusted=False, declared_raw=False
 
 def write_private_output(value, payload):
     """Replace a private export only after successful conversion and complete write."""
-    path = pathlib.Path(value).expanduser().resolve()
+    requested = pathlib.Path(value).expanduser()
+    if requested.is_symlink():
+        raise ValueError("La sortie ne doit pas être un lien symbolique.")
+    path = requested.resolve()
     if path == REPO or REPO in path.parents or any((p / ".git").exists() for p in path.parents):
         raise ValueError("La sortie doit rester hors des dépôts Git.")
+    if path.exists() and not path.is_file():
+        raise ValueError("La sortie doit être un fichier régulier.")
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as handle:
             temporary = pathlib.Path(handle.name)
             handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
         temporary.replace(path)
     finally:
         if temporary is not None:

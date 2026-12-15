@@ -112,3 +112,11 @@ la quinzième le 5 janvier 2027 au plus tôt, après la fermeture du
 L’archive AAPL réelle autorisée et l’exercice TWSE synthétique
 valident deux choses différentes ; ni l’un ni l’autre n’est un flux
 boursier temps réel.
+
+
+Le test transversal de la PR 47 est confirmé sur main
+[`0794533`](https://github.com/Zanymonkey/Orion/commit/07945333453d69c7334b36ab0743824934178d48) :
+[CI Android 49564261243](https://github.com/Zanymonkey/Orion/actions/runs/49564261243)
+réussie sur API 26 et 35. Archives synthétiques uniquement, pas de
+stock historique réel durable. Pour la sortie privée, choisir un fichier
+direct, non un lien symbolique ; voir [protection de la destination](market-data-import.md).
