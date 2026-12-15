@@ -82,3 +82,34 @@ inaccessible. Suite : vérifier le SHA exact du candidat et ses CI, puis
 poursuivre les données autorisées et la distribution signée durablement.
 Aucune surveillance automatique TWSE brute ; confirmation manuelle par
 séance conservée. Clé permanente et téléphone physique non accessibles.
+
+## Clés ambiguës et analyse liée — 15 décembre 2026
+
+Deux entrées distinctes portant la même clé marché:ticker, même si seule
+la casse diffère, restent consultables mais ne proposent plus le bouton
+d'analyse liée. Le contrôle porte sur le registre entier, pas seulement
+les 30 résultats affichés ni le filtre ISIN. Les doublons strictement
+identiques restent dédupliqués ; les mêmes tickers sur des marchés
+distincts conservent leurs boutons. L'import libre reste disponible après
+vérification du titre auprès du fournisseur. Un historique ne contient
+actuellement pas d'identifiant ISIN vérifié : un lien par symbole ne peut
+pas distinguer deux identités concurrentes. Ce choix conservateur peut
+aussi bloquer des alias du même titre jusqu'à correction du registre.
+
+Reprise : main `2f91aaa7ac9315ca72f552e0355069cd1eaa04f5`, PR 52 et 53 fusionnées,
+[CI candidate 52](https://github.com/Zanymonkey/Orion/actions/runs/49596068495),
+[CI main après isolation](https://github.com/Zanymonkey/Orion/actions/runs/49601146400)
+et [CI main après annulation du sélecteur](https://github.com/Zanymonkey/Orion/actions/runs/49603758772)
+réussies. Aucun PR ouvert au contrôle initial. 38 contrôles Java locaux
+(dont 9 nouveaux) réussis sur données fictives avec javac --release 17 ;
+blobs attendus 7710fa90de4a1e5523afe26c4dd2a4a92ff235ef et
+d97ce31a546f58694a7e5844732b3e01b6b7afac. Nouveau test d'interface sur
+émulateurs à confirmer en CI avant fusion. Pas de nouveau fournisseur,
+horaire, dépendance, permission ni rétention. 135 artefacts actifs,
+15 352 766 octets au contrôle ; quota global du compte inaccessible.
+Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage.
+Aucun registre réel, téléphone physique ou clé permanente utilisés.
+Suite : contrôler les CI du SHA exact et poursuivre les historiques
+autorisés, les alertes et la distribution Android. Aucun signal automatique
+sur clôtures TWSE brutes.
