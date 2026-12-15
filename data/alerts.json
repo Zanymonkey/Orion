@@ -1,7 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T16:58:52Z",
+  "updated_at": "2026-12-15T17:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-15-aca-leasys-goodwill-impairment",
+      "published_at": "2026-12-15T17:01:00Z",
+      "title": "Crédit Agricole / Stellantis : dépréciation intégrale de 372 M EUR de l'écart d'acquisition Leasys",
+      "summary": "Le conseil de Crédit Agricole SA décide de déprécier intégralement l'écart d'acquisition de sa participation de 50 % dans Leasys, coentreprise de location longue durée avec Stellantis. Les pertes sur valeurs résiduelles et coûts de revente des véhicules pèsent sur la valeur d'utilité. Charge non déductible au T4 2026, sans décaissement, impact prudentiel ou effet sur le dividende 2026 selon la banque. Signal de risque pour les loueurs et financeurs automobiles ; aucune charge équivalente chez Stellantis n'est confirmée.",
+      "priority": "medium",
+      "ticker": "ACA",
+      "sources": [
+        "https://mfn.se/one/a/credit-agricole/credit-agricole-sa-depreciation-de-la-totalite-de-lecart-dacquisition-sur-leasys-dun-montant-de-372-millions-deuros-sans-impact-sur-la-solvabilite-ni-le-dividende-d55de498.iframe",
+        "https://www.teleborsa.it/News/2026/12/15/credit-agricole-svaluta-interamente-l-avviamento-di-leasys-oneri-per-372-milioni-di-euro-229.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Valeurs résiduelles, pertes sur revente, coûts de financement et rentabilité de Leasys. Vérifier les résultats du 4 février 2027, les mesures de redressement et les éventuels effets comptables chez Stellantis (STLAM)."
+    },
+    {
+      "id": "2026-12-15-alalo-debt-waiver-restructuring",
+      "published_at": "2026-12-15T17:00:00Z",
+      "title": "Acheter-Louer.fr : abandon conditionnel de 4,708 M EUR de créances et restructuration obligataire",
+      "summary": "Digital Ventures I abandonne 4,708 M EUR de créances après rachat pour annulation de 3 388 000 ORA et 264 OCEANE, sans décaissement initial. La dette pourrait renaître pendant dix ans si certains seuils ou événements sont atteints, avec indemnité simple de 5 % par an. Un prêt RETO est prolongé à 60 mois à partir du tirage des tranches, contre 100 000 EUR de commission en actions. Au S1 2026, le chiffre d'affaires était de 292 000 EUR et la perte nette de 3,375 M EUR (non audités). Allègement immédiat du passif, sans apport de trésorerie ni preuve de redressement opérationnel.",
+      "priority": "high",
+      "ticker": "ALALO",
+      "sources": [
+        "https://www.boursorama.com/bourse/actualites/acheter-louer-fr-communique-de-presse-du-15-12-2026-acheter-louer-fr-annonce-la-restructuration-de-sa-dette-obligataire-et-financiere-avec-un-abandon-de-creances-d-un-montant-de-4-708-000-eur-dc72cfc06729739cf60b2ff1e95b3070",
+        "https://www.actusnews.com/fr/acheter-louer/cp/2026/10/30/communique-de-presse-acheter-louer_fr-du-30-10-2026-resultats-semestriels-2026"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, liquidité, pertes opérationnelles, exposition aux cryptoactifs, retour à meilleure fortune notamment si capitalisation au-delà de 10 M EUR pendant 20 séances, capitaux propres au-delà de 15 M EUR hors abandon, financement cumulé de 10 M EUR ou changement de contrôle. Vérifier trésorerie, passifs résiduels et évolution du capital."
+    },
+    {
+      "id": "2026-12-15-edf-framatome-creusot-forge-approval",
+      "published_at": "2026-12-15T17:00:00Z",
+      "title": "EDF / Framatome : autorisation du conseil pour une nouvelle forge nucléaire au Creusot",
+      "summary": "Le flux réglementaire Euronext annonce à 18 h CET que le conseil d'EDF autorise Framatome à investir dans la construction d'une nouvelle forge au Creusot. Le projet Forge+ était déjà évoqué, mais l'autorisation du conseil est nouvelle. Renforcement potentiel de la capacité de production de grosses pièces nucléaires et de la souveraineté industrielle, avec débouchés possibles pour équipements, aciers et ingénierie. EDF n'est plus cotée en actions ; exposition possible via obligations EDF ou fournisseurs, sans contrat fournisseur nouveau confirmé. Le montant définitif n'a pas été vérifié dans le communiqué intégral.",
+      "priority": "high",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt/408/all",
+        "https://www.creusot-infos.com/news/bourgogne-franche-comte/bourgogne-franche-comte/sebastien-martin-salue-des-perspectives-pour-toute-une-generation-avec-l-annon-de-8-epr-supplementaires-1796684400.html"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Coût définitif, financement, calendrier, qualification nucléaire, dépassements de coûts et demande EPR2. Vérifier communiqué détaillé, décision d'exécution, appels d'offres et contrats ; effet sur la dette EDF non chiffré."
+    },
     {
       "id": "2026-12-15-gral-galleri-fda-approval",
       "published_at": "2026-12-15T16:22:00Z",
