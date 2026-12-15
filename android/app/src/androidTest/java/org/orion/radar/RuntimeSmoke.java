@@ -295,8 +295,51 @@ public final class RuntimeSmoke extends Instrumentation {
             }
             check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
                     "No widget disclosure without explicit confirmation");
+            runOnMainSync(() -> {
+                android.app.AlertDialog cancel = activity.showShareConfirmation();
+                check(cancel != null && cancel.isShowing(), "Eligible import opens consent dialog");
+                check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                        "Opening consent does not disclose anything");
+                check(cancel.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).performClick(), "Cancel consent");
+            });
+            waitForIdleSync();
+            check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                    "Cancellation leaves previous summary unchanged");
+            runOnMainSync(() -> {
+                android.app.AlertDialog confirm = activity.showShareConfirmation();
+                check(confirm != null && confirm.isShowing(), "Consent can be reopened");
+                check(confirm.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick(), "Confirm sharing");
+            });
+            waitForIdleSync();
+            String published = prefs.getString(StrategyWidgetSummary.KEY, "");
+            check(published.equals(today + "|none"), "Only date and status persisted after consent");
+            runOnMainSync(() -> {
+                View rendered = OrionWidget.views(context, 100003, 2).apply(context, new FrameLayout(context));
+                String body = ((TextView) rendered.findViewById(R.id.body)).getText().toString();
+                check(body.contains(today.toString()) && body.contains("Aucun candidat technique")
+                        && !body.contains("XPAR:EF") && !body.contains("Synthetic CSV flow")
+                        && !body.contains("100"), "Consent renders minimal strategy data");
+            });
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> check(activity.showShareConfirmation() == null,
+                    "Rejected import cannot open consent dialog"));
+            check(published.equals(prefs.getString(StrategyWidgetSummary.KEY, "")),
+                    "Failed import does not overwrite previously consented summary");
+            runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
+                    "Masquer le résumé Stratégies du widget").performClick(), "Revoke sharing"));
+            check(!prefs.contains(StrategyWidgetSummary.KEY)
+                    && OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY),
+                    "Revocation removes stored summary and rendered content");
         } finally {
-            runOnMainSync(activity::finish);
+            android.content.SharedPreferences.Editor restore = prefs.edit();
+            if (before == null) restore.remove(StrategyWidgetSummary.KEY);
+            else restore.putString(StrategyWidgetSummary.KEY, before);
+            restore.commit();
+            runOnMainSync(() -> {
+                OrionWidget.renderAll(context);
+                activity.finish();
+            });
         }
     }
 
