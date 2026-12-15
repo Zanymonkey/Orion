@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "alerts": [
+    {
+      "id": "2026-12-11-elwt-nasdaq-financing",
+      "published_at": "2026-12-11T22:00:00Z",
+      "title": "Elauwit : risque de radiation du Nasdaq et révision du financement",
+      "summary": "Avis Nasdaq reçu le 10 décembre pour non-respect du seuil de capitalisation de 35 M USD. Échéance de conformité le 8 juin 2027. Transition de direction et recherche de financements alternatifs.",
+      "priority": "high",
+      "ticker": "ELWT",
+      "sources": [
+        "https://www.newsfilecorp.com/release/328379/Elauwit-Connection-Announces-Leadership-Transition-and-Market-Update"
+      ],
+      "horizon": "6–18 mois",
+      "risks": "Radiation, liquidité, dilution, refinancement. Vérifier trésorerie et conditions de financement."
+    }
+  ]
+}

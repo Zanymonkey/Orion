@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:58:50Z",
+  "updated_at": "2026-12-15T18:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-15-btq-30m-offering-close",
+      "published_at": "2026-12-15T18:06:00Z",
+      "title": "BTQ Technologies : levée de 30 M USD finalisée, dilution et risque de financement",
+      "summary": "BTQ confirme le bouclage du placement institutionnel annoncé le 14 décembre : 30 M USD bruts, environ 27,4 M USD nets estimés au prospectus. 15 748 031 actions et autant de warrants à 2,286 USD émis. Le nombre d'actions passe selon le prospectus de 152,53 à 168,28 millions, soit 9,36 % de dilution relative pour un actionnaire non participant, hors warrants. Le financement soutient la commercialisation et la R&D en cryptographie post-quantique, mais ne garantit ni revenus ni rentabilité.",
+      "priority": "high",
+      "ticker": "BTQ",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/btq-technologies-announces-closing-of-us30-million-registered-direct-offering-302968202.html",
+        "https://www.sec.gov/Archives/edgar/data/1821866/000106299326006526/formsuppl.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Pertes récurrentes, flux opérationnels négatifs, incertitude sur la continuité d'exploitation, dilution supplémentaire et nouveaux financements. Vérifier trésorerie après clôture, contrats payants, consommation de trésorerie et exécution des jalons technologiques."
+    },
     {
       "id": "2026-12-15-aca-leasys-goodwill-impairment",
       "published_at": "2026-12-15T17:01:00Z",
@@ -701,19 +715,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Dilution, financement minier, coûts industriels et demande réelle. Vérifier commandes fermes, dette et flux de trésorerie."
-    },
-    {
-      "id": "2026-12-11-elwt-nasdaq-financing",
-      "published_at": "2026-12-11T22:00:00Z",
-      "title": "Elauwit : risque de radiation du Nasdaq et révision du financement",
-      "summary": "Avis Nasdaq reçu le 10 décembre pour non-respect du seuil de capitalisation de 35 M USD. Échéance de conformité le 8 juin 2027. Transition de direction et recherche de financements alternatifs.",
-      "priority": "high",
-      "ticker": "ELWT",
-      "sources": [
-        "https://www.newsfilecorp.com/release/328379/Elauwit-Connection-Announces-Leadership-Transition-and-Market-Update"
-      ],
-      "horizon": "6–18 mois",
-      "risks": "Radiation, liquidité, dilution, refinancement. Vérifier trésorerie et conditions de financement."
     }
   ]
 }
