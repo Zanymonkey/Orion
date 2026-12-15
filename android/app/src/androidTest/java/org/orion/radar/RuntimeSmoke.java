@@ -678,7 +678,7 @@ public final class RuntimeSmoke extends Instrumentation {
             screen = startActivitySync(PositionsActivity.forTwse(context, q, hash).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             check(book.get(asset.key()).equals(old), "Opening quote does not persist automatically");
             final Activity a = screen;
-            runOnMainSync(() -> {
+            checkTwseUi(() -> {
                 View content = a.getWindow().getDecorView();
                 check(containsText(content, "clôture non ajustée"), "Unadjusted basis visible");
                 android.widget.Button save = findButton(content, "Enregistrer la position");
@@ -699,13 +699,21 @@ public final class RuntimeSmoke extends Instrumentation {
             check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
             check(stored.twseBasisSession() == null && stored.unrealized() == null,
                     "Association alone does not confirm the close");
-            runOnMainSync(() -> {
+            checkTwseUi(() -> {
                 var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
                 check(dialog.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).performClick(), "Cancel basis confirmation");
+            });
+            waitForIdleSync();
+            checkTwseUi(() -> {
                 View content = a.getWindow().getDecorView();
                 check(!containsText(content, "sous le stop"), "Cancellation does not make the close comparable");
-                dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
+                var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
                 check(dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick(), "Confirm this session");
+            });
+            // AlertDialog dispatches its button listener through the main looper.
+            waitForIdleSync();
+            checkTwseUi(() -> {
+                View content = a.getWindow().getDecorView();
                 check(containsText(content, "sous le stop") && containsText(content, "P/L à cette clôture")
                         && containsText(content, "Aucune surveillance automatique activée"),
                         "Confirmed numeric session displays P/L and a manual stop observation");
@@ -719,6 +727,18 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Remove synthetic TWSE fixture");
         }
     }
+    private void checkTwseUi(Runnable assertions) {
+        Throwable[] failure = {null};
+        runOnMainSync(() -> {
+            try {
+                assertions.run();
+            } catch (Throwable t) {
+                failure[0] = t;
+            }
+        });
+        if (failure[0] != null) throw new AssertionError(failure[0]);
+    }
+
     private static void checkTwseRefresh(Context context) throws Exception {
         PositionBook book = new PositionBook(context);
         LocalDate day = TwseDailyQuote.marketDate(Instant.now());
