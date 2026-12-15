@@ -46,7 +46,7 @@ public final class TwseQuoteActivity extends Activity {
         root.setBackgroundColor(0xff101b2c);
         scroll.addView(root);
         label(root, LABEL).setTextSize(22);
-        label(root, "Pilote : clôture de TSMC (2330) en TWD, sans compte. Le code saisi reste sur le téléphone.");
+        label(root, "Clôtures en TWD : TSMC (2330) et Hon Hai (2317, consultation seule). Le code saisi reste sur le téléphone.");
         EditText code = new EditText(this);
         code.setSingleLine(true);
         code.setHint("Code TWSE, par exemple 2330");
@@ -165,7 +165,7 @@ public final class TwseQuoteActivity extends Activity {
             TwseDailyQuote quote = TwseDailyQuote.lookup(new StringReader(csv.text()), symbol, now);
             return new Fetched(quote, csv.hash(), quote.display(now, csv.hash()));
         } catch (PrimaryUnavailable | SocketTimeoutException temporary) {
-            if (Thread.currentThread().isInterrupted()) return failure(ERROR);
+            if (Thread.currentThread().isInterrupted() || !TwseDailyQuote.isPositionPilot(symbol)) return failure(ERROR);
             try {
                 Csv csv = reader.get(TwseCloseOnly.URL, false);
                 TwseCloseOnly quote = TwseCloseOnly.lookup(new StringReader(csv.text()), symbol,

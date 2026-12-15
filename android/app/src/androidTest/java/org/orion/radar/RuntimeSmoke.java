@@ -1474,6 +1474,24 @@ public final class RuntimeSmoke extends Instrumentation {
         }, fixed);
         check(calls[0] == 1 && blocked.quote() == null && !blocked.text().contains("TWD"),
                 "A rate limit does not cause a second request or a quote");
+        calls[0] = 0;
+        String primaryFixture = "日期,證券代號,證券名稱,成交股數,成交金額,開盤價,最高價,最低價,收盤價,漲跌價差,成交筆數\n"
+                + "1151214,2317,Hon Hai fictif,10,90,9,10,8,9.5,0,9\n";
+        TwseQuoteActivity.Fetched second = TwseQuoteActivity.lookup("2317", (url, primary) -> {
+            calls[0]++;
+            check(primary && url.equals(TwseDailyQuote.URL), "Hon Hai uses the same primary source");
+            return new TwseQuoteActivity.Csv(primaryFixture, fingerprint);
+        }, fixed);
+        check(calls[0] == 1 && second.quote() != null && second.text().contains("9.5 TWD")
+                        && second.text().contains("Consultation seule")
+                        && !second.quote().canAssociate(TwseDailyQuote.marketDate(fixed.instant())),
+                "Hon Hai displays the sourced TWD close but cannot feed positions");
+        calls[0] = 0;
+        TwseQuoteActivity.Fetched failure = TwseQuoteActivity.lookup("2317", (url, primary) -> {
+            calls[0]++;
+            throw new TwseQuoteActivity.PrimaryUnavailable();
+        }, fixed);
+        check(calls[0] == 1 && failure.quote() == null, "Hon Hai does not use a fallback not validated for this listing");
     }
 
     private static String hexFixture(char digit) {

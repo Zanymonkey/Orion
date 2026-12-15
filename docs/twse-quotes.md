@@ -1,13 +1,15 @@
 # Cotations TWSE de fin de séance (Android)
 
 Dans ORION Android, choisir **Consulter une clôture TWSE (Taïwan)**, saisir un
-`2330` (TSMC), puis **Lire la dernière séance publiée**. L’écran
+`2330` (TSMC) ou `2317` (Hon Hai), puis **Lire la dernière séance publiée**. L’écran
 affiche l’ouverture, les plus haut et bas, la clôture en TWD et la date locale
 de la séance. Un résultat vieux de plus de quatre jours calendaires est
 signalé comme ancien ; ce seuil ne modélise pas les jours fériés.
 
-Le CSV ne contient pas la devise. Le pilote accepte uniquement TSMC,
-dont la cotation locale est en TWD. Pour les autres codes, ORION indique
+Le CSV ne contient pas la devise. Seules les actions ordinaires locales
+de TSMC (`2330`) et Hon Hai (`2317`) sont affichées en TWD. Hon Hai est
+en consultation seule ; l’association au portefeuille et le secours
+restent limités au pilote TSMC. Pour les autres codes, ORION indique
 que la devise n’est pas vérifiée, sans requête réseau. Certains ETF sont
 cotés en devises étrangères : voir le [guide des codes de la TWSE](https://www.twse.com.tw/downloads/zh/ETF/ETFcode.pdf#page=4).
 Les suffixes ne permettent pas de déterminer à eux seuls la devise exacte.
@@ -99,3 +101,17 @@ future comparaison automatique. Les autres clôtures brutes documentées
 conservent leurs règles actuelles.
 Une valeur numérique ordinaire ne remplace jamais la vérification des
 opérations sur titres depuis la confirmation de la base des seuils.
+
+## Validation de l’ajout Hon Hai (`2317`)
+
+La [notice de l’émetteur déposée auprès de SGX](https://links.sgx.com/FileOpen/Hon%20Hai%20Precision%20Industry%20Co.%2C%20Ltd.%20S%24700mn%20Currency-Linked%20Zero%20Coupon%20Conv.%20Bonds%20due%202029%20-%20Offering%20Circular%20dd%2017%20October%202024.ashx?App=Prospectus&FileID=64172#page=1)
+identifie le code TWSE 2317 et exprime le cours de clôture de l’action
+ordinaire locale en dollars taïwanais. Le [référentiel TDCC 11425](https://data.gov.tw/dataset/11425)
+confirme l’action TW0002317005. Le 15 décembre 2026, l’export 11549
+contenait une seule ligne 2317 pour la séance du jour (empreinte
+`ce0d323eb531f6e28ae79db5c321a4bd87176bb5506f3816a438dbdba55ffc04`).
+La notice confirme la devise : elle n’est ni stockée ni utilisée comme flux.
+
+Aucune modification de la collecte, de l’export historique, du portefeuille
+ou des alertes automatiques. Pas de nouvelle requête : la même réponse
+11549 est filtrée localement. Les tests de CI utilisent des prix fictifs.

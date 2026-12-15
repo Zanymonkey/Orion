@@ -20,8 +20,8 @@ record TwseCloseOnly(String code, LocalDate session, BigDecimal close) {
     }
 
     static TwseCloseOnly lookup(Reader input, String code, LocalDate today) throws IOException {
-        if (!TwseDailyQuote.hasVerifiedTwd(code))
-            throw new IllegalArgumentException(TwseDailyQuote.UNVERIFIED_CURRENCY);
+        if (!TwseDailyQuote.isPositionPilot(code))
+            throw new IllegalArgumentException("Secours TWSE vérifié uniquement pour le pilote 2330.");
         BufferedReader reader = new BufferedReader(input);
         String header = reader.readLine();
         if (header != null && header.startsWith("\uFEFF")) header = header.substring(1);

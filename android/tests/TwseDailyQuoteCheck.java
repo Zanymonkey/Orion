@@ -59,6 +59,12 @@ public final class TwseDailyQuoteCheck {
         } catch (IllegalArgumentException expected) {
             check(expected.getMessage().equals(TwseDailyQuote.UNVERIFIED_CURRENCY), "Explicit currency status");
         }
+        String second = ROW.replace(",2330,", ",2317,").replace(",9.5,0,", ",9.7,0,");
+        TwseDailyQuote displayOnly = TwseDailyQuote.lookup(new StringReader(HEADER + ROW + second), "2317", NOW);
+        check(displayOnly.display(NOW, "synthetic").contains("9.7 TWD")
+                        && displayOnly.display(NOW, "synthetic").contains("Consultation seule"), "Verified second listing is descriptive");
+        check(!displayOnly.canAssociate(NOW), "Even a fresh Hon Hai close cannot be associated");
+        check(parse(ROW + second).close().toPlainString().equals("9.5"), "Second listing does not change the existing TSMC quote");
         TwseDailyQuote q = parse(ROW);
         check(q.canAssociate(NOW), "Recent quote may be associated");
         check(q.canAssociate(NOW.plusDays(4)), "Association threshold");
@@ -68,6 +74,6 @@ public final class TwseDailyQuoteCheck {
                 .equals(LocalDate.of(2026, 12, 28)), "Taipei date before midnight");
         check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T16:00:00Z"))
                 .equals(LocalDate.of(2026, 12, 29)), "Taipei date at midnight");
-        System.out.println("24 TWSE checks passed (synthetic CSV)");
+        System.out.println("27 TWSE checks passed (synthetic CSV)");
     }
 }
