@@ -207,3 +207,15 @@ ORION. Le test instrumenté mesure les vraies vues du widget en
 180 × 140 dp avec police normale et agrandie ; il vérifie les limites
 du bouton et la visibilité du statut « Périmé ». Cette mesure ne
 remplace pas un essai d’ajout ni une pression dans un lanceur physique.
+
+
+## Sélecteur de fichiers système : annulation JSON et CSV
+
+Le test Android ouvre les deux boutons d’import de l’écran Analyse et
+attend le vrai sélecteur DocumentsUI de l’image Android, sans intercepter
+l’intent. Il annule avec Retour et vérifie que le résultat brut
+précédemment accepté, son bouton d’association et l’état du widget
+restent inchangés. La suite poursuit ensuite l’association existante.
+Ce test ne sélectionne aucun fichier dans DocumentsUI ; la remise d’un
+URI réel et la validation de la provenance via cette interface, le
+lanceur physique et l’essai sur téléphone restent distincts.

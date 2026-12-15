@@ -450,6 +450,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && activity.showShareConfirmation() == null,
                         "Raw close may update a position but cannot publish an adjusted strategy");
             });
+            checkSystemPickerCancellation(activity, prefs);
             PriceHistory expected = PriceHistory.readCsv(new ByteArrayInputStream(unadjusted),
                     "XPAR:EF", "EUR", "Synthetic raw CSV", false, true, today);
             ActivityMonitor monitor = addMonitor(PositionsActivity.class.getName(), null, false);
@@ -678,7 +679,7 @@ public final class RuntimeSmoke extends Instrumentation {
             screen = startActivitySync(PositionsActivity.forTwse(context, q, hash).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             check(book.get(asset.key()).equals(old), "Opening quote does not persist automatically");
             final Activity a = screen;
-            checkTwseUi(() -> {
+            checkUi(() -> {
                 View content = a.getWindow().getDecorView();
                 check(containsText(content, "clôture non ajustée"), "Unadjusted basis visible");
                 android.widget.Button save = findButton(content, "Enregistrer la position");
@@ -699,12 +700,12 @@ public final class RuntimeSmoke extends Instrumentation {
             check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
             check(stored.twseBasisSession() == null && stored.unrealized() == null,
                     "Association alone does not confirm the close");
-            checkTwseUi(() -> {
+            checkUi(() -> {
                 var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
                 check(dialog.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).performClick(), "Cancel basis confirmation");
             });
             waitForIdleSync();
-            checkTwseUi(() -> {
+            checkUi(() -> {
                 View content = a.getWindow().getDecorView();
                 check(!containsText(content, "sous le stop"), "Cancellation does not make the close comparable");
                 var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
@@ -712,7 +713,7 @@ public final class RuntimeSmoke extends Instrumentation {
             });
             // AlertDialog dispatches its button listener through the main looper.
             waitForIdleSync();
-            checkTwseUi(() -> {
+            checkUi(() -> {
                 View content = a.getWindow().getDecorView();
                 check(containsText(content, "sous le stop") && containsText(content, "P/L à cette clôture")
                         && containsText(content, "Aucune surveillance automatique activée"),
@@ -727,7 +728,62 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Remove synthetic TWSE fixture");
         }
     }
-    private void checkTwseUi(Runnable assertions) {
+    private static String foregroundPackage(android.app.UiAutomation ui) {
+        android.view.accessibility.AccessibilityNodeInfo root = ui.getRootInActiveWindow();
+        if (root == null) return "";
+        try {
+            CharSequence pkg = root.getPackageName();
+            return pkg == null ? "" : pkg.toString();
+        } finally {
+            root.recycle();
+        }
+    }
+
+    private static void waitForForeground(android.app.UiAutomation ui,
+            java.util.function.Predicate<String> expected, String description) {
+        long deadline = SystemClock.elapsedRealtime() + 8_000;
+        String observed;
+        do {
+            observed = foregroundPackage(ui);
+            if (expected.test(observed)) return;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError(description + ": foreground package " + observed);
+    }
+
+    private void checkSystemPickerCancellation(ResearchActivity activity,
+            android.content.SharedPreferences prefs) {
+        android.app.UiAutomation ui = getUiAutomation();
+        String ownPackage = activity.getPackageName();
+        String shared = prefs.getString(StrategyWidgetSummary.KEY, null);
+        for (String label : new String[]{"Importer un historique OHLC", "Importer un CSV de cours"}) {
+            waitForForeground(ui, ownPackage::equals, "ORION visible before opening " + label);
+            checkUi(() -> {
+                View content = activity.getWindow().getDecorView();
+                android.widget.Button open = findButton(content, label);
+                check(open != null && open.isEnabled() && open.performClick(), "Open the real picker: " + label);
+            });
+            waitForForeground(ui, pkg -> pkg.equals("com.android.documentsui")
+                    || pkg.equals("com.google.android.documentsui"), "System DocumentsUI visible for " + label);
+            check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK),
+                    "Cancel the system picker with Back");
+            waitForForeground(ui, ownPackage::equals, "Return to ORION without a file selection");
+            waitForIdleSync();
+            checkUi(() -> {
+                View content = activity.getWindow().getDecorView();
+                check(!activity.isFinishing() && !activity.isDestroyed()
+                        && containsText(content, "Synthetic raw CSV")
+                        && findButton(content, "Associer la clôture à une position").isEnabled()
+                        && !findButton(content, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Picker cancellation preserves the imported raw result and its eligibility");
+            });
+            check(java.util.Objects.equals(shared, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                    "Picker cancellation cannot change strategy widget consent or data");
+        }
+        android.util.Log.i("ORION_TEST", "ORION_SYSTEM_PICKER_CANCEL_OK api=" + android.os.Build.VERSION.SDK_INT);
+    }
+
+    private void checkUi(Runnable assertions) {
         Throwable[] failure = {null};
         runOnMainSync(() -> {
             try {
@@ -1203,7 +1259,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 finish(Activity.RESULT_OK, result);
                 return;
             }
-            runOnMainSync(() -> checkRadarDuringOutage(getTargetContext()));
+            // Run cache/layout fixtures before MainActivity schedules its public network refresh.
+            checkUi(() -> {
+                checkRadarDuringOutage(getTargetContext());
+                checkCompactWidgetLayout(getTargetContext());
+            });
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
@@ -1229,7 +1289,6 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(v.findViewById(R.id.next) != null, "Widget navigation " + page);
                     }
                     checkStrategyWidget(a);
-                    checkCompactWidgetLayout(a);
                     CheckBox option = findOption(content, OrionWidget.PAGES[1]);
                     check(option != null && option.isChecked(), "Default page option");
                     option.performClick();
