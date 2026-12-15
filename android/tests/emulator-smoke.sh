@@ -6,14 +6,27 @@ if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
     sudo chown "$(id -u):$(id -g)" /dev/kvm
 fi
 emulator="$ANDROID_HOME/emulator/emulator"
-serial=emulator-5554
+# Distinct console/ADB port pairs prevent a stale API 35 transport from
+# being mistaken for the API 26 emulator (run 49588240333).
+port="${ORION_EMULATOR_PORT:-5554}"
+case "$port" in
+    5554|5556) ;;
+    *) echo "Unsupported CI emulator port: $port" >&2; exit 2 ;;
+esac
+serial="emulator-$port"
 avd="${ORION_AVD:-orion-ci}"
 expected_sdk="${ORION_EXPECTED_SDK:-35}"
 log="/tmp/orion-emulator-$expected_sdk.log"
 "$emulator" -version
 "$emulator" -accel-check
 adb start-server
-"$emulator" -avd "$avd" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -accel on > "$log" 2>&1 &
+# Refuse an existing transport, including an offline one. Never install on it.
+devices="$(timeout 10 adb devices)"
+if awk -v target="$serial" '$1 == target { found=1 } END { exit !found }' <<< "$devices"; then
+    echo "CI emulator transport already exists: $serial" >&2
+    exit 1
+fi
+"$emulator" -avd "$avd" -port "$port" -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -accel on > "$log" 2>&1 &
 emulator_pid=$!
 cleanup() {
     status=$?
@@ -25,6 +38,15 @@ cleanup() {
     fi
     timeout 15 adb -s "$serial" emu kill >/dev/null 2>&1 || true
     kill "$emulator_pid" 2>/dev/null || true
+    # Reap our launcher without waiting indefinitely for shutdown.
+    for _ in {1..10}; do
+        kill -0 "$emulator_pid" 2>/dev/null || break
+        sleep 1
+    done
+    if kill -0 "$emulator_pid" 2>/dev/null; then
+        kill -KILL "$emulator_pid" 2>/dev/null || true
+    fi
+    wait "$emulator_pid" 2>/dev/null || true
     exit "$status"
 }
 trap cleanup EXIT

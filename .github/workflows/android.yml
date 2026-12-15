@@ -34,6 +34,8 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: sdkmanager --version
+      - name: Test isolated emulator routing with fake ADB
+        run: python3 -B android/tests/emulator-routing-check.py
       - name: Test pure Java widget logic
         run: |
           mkdir -p /tmp/orion-widget-test
@@ -160,6 +162,7 @@ jobs:
         env:
           ORION_AVD: orion-ci-api26
           ORION_EXPECTED_SDK: '26'
+          ORION_EMULATOR_PORT: '5556'
         run: |
           sdkmanager "system-images;android-26;google_apis;x86_64"
           printf 'no\n' | avdmanager create avd --force -n "$ORION_AVD" -k "system-images;android-26;google_apis;x86_64" -p "$ANDROID_AVD_HOME/$ORION_AVD.avd"
