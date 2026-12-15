@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import warnings
 import zipfile
+from unittest.mock import patch
 
 P = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-release-payload.py"))
 BASE = [("AndroidManifest.xml", b"fixture"), ("classes.dex", b"code"),
@@ -53,6 +54,32 @@ class ReleasePayloadCheck(unittest.TestCase):
             b.write_bytes(b"not a zip")
             with self.assertRaises(zipfile.BadZipFile):
                 P["compare"](a, b)
+
+    def test_hardlink_is_not_a_distinct_apk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.apk", Path(tmp) / "b.apk"
+            self.write(a, BASE)
+            b.hardlink_to(a)
+            with self.assertRaises(ValueError):
+                P["compare"](a, b)
+
+    def test_change_during_inventory_is_refused(self):
+        for changed in ("a.apk", "b.apk"):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as tmp:
+                a, b = Path(tmp) / "a.apk", Path(tmp) / "b.apk"
+                self.write(a, BASE)
+                self.write(b, BASE + [("META-INF/ORION.SF", b"s")])
+                original = P["inventory"]
+
+                def replace_after_read(path):
+                    result = original(path)
+                    if path.name == changed:
+                        self.write(path, BASE[:1] + [("classes.dex", b"changed")] + BASE[2:])
+                    return result
+
+                with patch.dict(P["compare"].__globals__, {"inventory": replace_after_read}):
+                    with self.assertRaises(ValueError):
+                        P["compare"](a, b)
 
     @staticmethod
     def write(path, entries, compression=zipfile.ZIP_STORED):

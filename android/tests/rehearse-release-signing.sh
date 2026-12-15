@@ -6,6 +6,7 @@ sdk="$1"
 unsigned="$2"
 work="$(mktemp -d "${RUNNER_TEMP:?Use an isolated CI runner}/orion-signing.XXXXXXXX")"
 trap 'rm -f -- "$work/fixture.p12" "$work/signed.apk" "$work/signed.apk.idsig"; rmdir -- "$work"' EXIT
+python3 -B android/tests/release-payload-check.py
 python3 -B android/tests/verify-distribution-check.py
 prepared="$(sha256sum "$unsigned" | cut -d ' ' -f1)"
 ORION_FIXTURE_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
