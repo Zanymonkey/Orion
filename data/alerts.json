@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T22:58:52Z",
+  "updated_at": "2026-12-15T23:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-16-cxu-yanrey-uranium-resource-increase",
+      "published_at": "2026-12-15T23:58:00Z",
+      "title": "Cauldron Energy : hausse annoncée de 33 % des ressources en uranium de Yanrey",
+      "summary": "Annonce ASX horodatée du 16 décembre à 09 h 58 AEDT : ajout de 18,5 millions de livres d’équivalent U3O8 (+33 %) au projet Yanrey en Australie-Occidentale. La base antérieure publiée par la société était de 55,6 millions de livres, ce qui implique environ 74,1 millions de livres au total, sous réserve de confirmation du détail. L’accroissement de la base minérale pourrait améliorer la taille et la valeur potentielle du projet, sans garantir sa mise en production.",
+      "priority": "medium",
+      "ticker": "CXU",
+      "sources": [
+        "https://boldinvestors.com.au/asx/cxu/announcements/61360801/cxu-adds-18-5mlbs-eu3o8-at-yanrey-a-33-increase",
+        "https://www.cauldronenergy.com.au/yanrey-uranium-project"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Annonce nouvelle vérifiée par son intitulé horodaté, document intégral non accessible lors du contrôle. Vérifier classification des ressources, teneurs, récupération, études économiques, politique et autorisations minières en Australie-Occidentale, financement et dilution. Ressources distinctes des réserves exploitables."
+    },
+    {
+      "id": "2026-12-16-snt-snt9465-scar-development-stop",
+      "published_at": "2026-12-15T23:44:00Z",
+      "title": "Syntara : arrêt du développement de SNT-9465 pour les cicatrices cutanées",
+      "summary": "Annonce ASX du 16 décembre à 09 h 44 AEDT : arrêt du développement de SNT-9465 dans les cicatrices cutanées, après la suspension du recrutement de phase 1b annoncée le 10 novembre à la suite de signalements d’irritations locales légères à modérées dans une population encore en aveugle. La décision réduit le potentiel commercial de cette indication et pourrait permettre une réallocation des ressources vers d’autres programmes.",
+      "priority": "high",
+      "ticker": "SNT",
+      "sources": [
+        "https://boldinvestors.com.au/asx/snt/announcements/21717225/syntara-stops-development-of-snt-9465-for-skin-scarring",
+        "https://www.listcorp.com/asx/snt/syntara-limited/news/syntara-pauses-snt-9465-phase-1b-recruitment-3434974.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Document intégral de l’arrêt non accessible lors du contrôle; la causalité médicamenteuse des irritations et les résultats détaillés ne sont pas établis. Vérifier motifs définitifs, coûts d’arrêt, économies éventuelles, financement et avancement des autres programmes, notamment amsulostat."
+    },
     {
       "id": "2026-12-15-ffm-green-bay-debt-offtake-indications",
       "published_at": "2026-12-15T22:27:00Z",
@@ -686,34 +714,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Condition de financement NAIF non levée selon le communiqué; coûts, calendrier, mise en service, montée en cadence, cours du manganèse et besoins de capitaux. Vérifier la clôture financière, le lancement effectif des travaux, les jalons d'avril et mai 2027 et le calendrier de production."
-    },
-    {
-      "id": "2026-12-14-aapg-ash-olverembatinib-lisaftoclax",
-      "published_at": "2026-12-14T23:30:00Z",
-      "title": "Ascentage Pharma : deux nouveaux résultats cliniques en leucémie",
-      "summary": "Deux communiqués de l'entreprise relayés à 18 h 30 EST le 14 décembre. Dans la LAL Ph+ pédiatrique nouvellement diagnostiquée, 34/34 patients évaluables sur 40 inclus sont sans maladie résiduelle mesurable par cytométrie au jour 48; 18/28 par qPCR. Dans la LAM réfractaire après inhibiteurs Bcl-2, l'essai de phase Ib rapporte 30 % de réponse globale chez 20 patients évaluables avec azacitidine et 33,3 % chez six avec homoharringtonine. Potentiel d'extension des indications des deux actifs déjà commercialisés en Chine dans d'autres indications; option de licence Takeda sur l'olverembatinib préexistante, non exercée selon ces annonces. Aucun nouveau droit de commercialisation confirmé.",
-      "priority": "medium",
-      "ticker": "AAPG",
-      "sources": [
-        "https://www.stocktitan.net/news/AAPG/ash2026-ascentage-pharma-s-olverembatinib-based-regimen-shows-k8le5txnpkb1.html",
-        "https://www.stocktitan.net/news/AAPG/ash2026-ascentage-pharma-reports-positive-results-of-lisaftoclax-6robftot8pl8.html"
-      ],
-      "horizon": "18–48 mois",
-      "risks": "Petits effectifs, absence de comparaison randomisée dans les données présentées, suivi limité, événements indésirables hématologiques liés au traitement de grade ≥3 chez 35/40 patients pédiatriques et événements apparus sous traitement de grade ≥3 chez 84,8 % des 33 patients LAM. Vérifier survie et durabilité, résultats POLARIS-1 et autres essais pivots, décisions réglementaires et éventuel exercice de l'option Takeda."
-    },
-    {
-      "id": "2026-12-14-saih-h1-2026-liquidity",
-      "published_at": "2026-12-14T22:00:23Z",
-      "title": "SAIHEAT : effondrement des revenus et faible trésorerie avant la fusion Canopy Wave",
-      "summary": "Dépôt SEC du 14 décembre : au premier semestre 2026, revenus non audités de 68 000 USD contre 3,833 M USD un an plus tôt (−98 %), perte nette de 3,897 M USD et trésorerie de 76 000 USD au 30 juin. L’activité historique de minage a fortement reculé et l’activité d’inférence IA reste peu significative. La fusion avec Canopy Wave, déjà annoncée en août, reste soumise à l’accord du Nasdaq et au financement concomitant. Risque de financement et de dilution.",
-      "priority": "high",
-      "ticker": "SAIH",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1847075/000121390026129358/ea030895301ex99-1.htm",
-        "https://www.sec.gov/Archives/edgar/data/1847075/000121390026129358/0001213900-26-129358-index.htm"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Comptes non audités et situation de trésorerie arrêtée au 30 juin, non représentative nécessairement de décembre. Actifs numériques distincts de la trésorerie. Vérifier liquidités actuelles, clôture de la fusion, placement privé, dilution et revenus réels des activités IA."
     }
   ]
 }

@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-14-aapg-ash-olverembatinib-lisaftoclax",
+      "published_at": "2026-12-14T23:30:00Z",
+      "title": "Ascentage Pharma : deux nouveaux résultats cliniques en leucémie",
+      "summary": "Deux communiqués de l'entreprise relayés à 18 h 30 EST le 14 décembre. Dans la LAL Ph+ pédiatrique nouvellement diagnostiquée, 34/34 patients évaluables sur 40 inclus sont sans maladie résiduelle mesurable par cytométrie au jour 48; 18/28 par qPCR. Dans la LAM réfractaire après inhibiteurs Bcl-2, l'essai de phase Ib rapporte 30 % de réponse globale chez 20 patients évaluables avec azacitidine et 33,3 % chez six avec homoharringtonine. Potentiel d'extension des indications des deux actifs déjà commercialisés en Chine dans d'autres indications; option de licence Takeda sur l'olverembatinib préexistante, non exercée selon ces annonces. Aucun nouveau droit de commercialisation confirmé.",
+      "priority": "medium",
+      "ticker": "AAPG",
+      "sources": [
+        "https://www.stocktitan.net/news/AAPG/ash2026-ascentage-pharma-s-olverembatinib-based-regimen-shows-k8le5txnpkb1.html",
+        "https://www.stocktitan.net/news/AAPG/ash2026-ascentage-pharma-reports-positive-results-of-lisaftoclax-6robftot8pl8.html"
+      ],
+      "horizon": "18–48 mois",
+      "risks": "Petits effectifs, absence de comparaison randomisée dans les données présentées, suivi limité, événements indésirables hématologiques liés au traitement de grade ≥3 chez 35/40 patients pédiatriques et événements apparus sous traitement de grade ≥3 chez 84,8 % des 33 patients LAM. Vérifier survie et durabilité, résultats POLARIS-1 et autres essais pivots, décisions réglementaires et éventuel exercice de l'option Takeda."
+    },
+    {
+      "id": "2026-12-14-saih-h1-2026-liquidity",
+      "published_at": "2026-12-14T22:00:23Z",
+      "title": "SAIHEAT : effondrement des revenus et faible trésorerie avant la fusion Canopy Wave",
+      "summary": "Dépôt SEC du 14 décembre : au premier semestre 2026, revenus non audités de 68 000 USD contre 3,833 M USD un an plus tôt (−98 %), perte nette de 3,897 M USD et trésorerie de 76 000 USD au 30 juin. L’activité historique de minage a fortement reculé et l’activité d’inférence IA reste peu significative. La fusion avec Canopy Wave, déjà annoncée en août, reste soumise à l’accord du Nasdaq et au financement concomitant. Risque de financement et de dilution.",
+      "priority": "high",
+      "ticker": "SAIH",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1847075/000121390026129358/ea030895301ex99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1847075/000121390026129358/0001213900-26-129358-index.htm"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Comptes non audités et situation de trésorerie arrêtée au 30 juin, non représentative nécessairement de décembre. Actifs numériques distincts de la trésorerie. Vérifier liquidités actuelles, clôture de la fusion, placement privé, dilution et revenus réels des activités IA."
+    },
+    {
       "id": "2026-12-14-kdk-ikea-driverless-commercial",
       "published_at": "2026-12-14T22:00:00Z",
       "title": "Kodiak AI : lancement d’un service routier autonome quotidien pour IKEA",
