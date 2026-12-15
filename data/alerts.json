@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T07:58:50Z",
+  "updated_at": "2026-12-15T10:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-de-zew-december-industrial-divergence",
+      "published_at": "2026-12-15T10:05:00Z",
+      "title": "Allemagne : recul marqué du ZEW et divergence de la production industrielle européenne",
+      "summary": "Le ZEW de décembre chute de 35,6 à 24,0 points, sous les prévisions consultées (environ 31–31,5), et la situation actuelle allemande recule à −38,1. Les attentes pour la zone euro passent de 26,5 à 21,6. Eurostat indique, dans son communiqué daté du 15 décembre, une production industrielle en octobre de +0,2 % sur un mois dans la zone euro, mais −3,2 % en Allemagne et −3,0 % pour les biens de consommation durables de la zone euro, contre +1,4 % pour les biens d’équipement. Cette divergence suggère une reprise fragile et hétérogène, avec risque sur les cycliques allemandes, le crédit et les marges, malgré la résilience relative des biens d’équipement. L’enquête ZEW ne constitue pas une prévision certaine.",
+      "priority": "medium",
+      "sources": [
+        "https://www.zew.de/en/press/latest-press-releases/indicator-of-economic-sentiment-experiences-year-end-decline",
+        "https://www.zew.de/en/press/latest-press-releases/2026-release-dates-for-zew-indicator-of-economic-sentiment-fixed",
+        "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-15122026-ap",
+        "https://www.globalinstituteoftrading.com/research/economic-calendar?currency=EUR&date=2026-12-04&days=0"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquête volatile et révisions statistiques; commandes, énergie, demande extérieure et politique monétaire peuvent inverser le signal. Vérifier PMI du 16 décembre, décision BCE du 17 décembre, commandes et résultats des industriels. Les effets sur actions, obligations et euro ne sont pas garantis. Le calendrier Eurostat consulté diverge de la date du communiqué; le ZEW est le déclencheur horodaté."
+    },
     {
       "id": "2026-12-15-9163-nareru-mbo-tender",
       "published_at": "2026-12-15T07:00:00Z",
