@@ -245,3 +245,13 @@ les données autorisées et le widget. Aucun appareil physique ni clé
 permanente testés, aucun nouvel horaire, droit, fournisseur ou service
 payant. Le dépôt public reste sur ses runners standard gratuits ; quota
 global du compte inaccessible.
+
+## Stabilité des APK pendant la comparaison (15 décembre 2026)
+
+La PR 64 est fusionnée après revue du SHA exact e2b5dc96dc017585eb28962bb833b31778392873 et [CI candidate Android 49657545036](https://github.com/Zanymonkey/Orion/actions/runs/49657545036) verte sur API 26/35 ; les PR 23 et 24 sont déjà intégrées. CI de main [49669029251](https://github.com/Zanymonkey/Orion/actions/runs/49669029251) en cours lors de la reprise, ne pas relancer.
+
+Le comparateur de contenu exige deux fichiers réguliers distincts, y compris au niveau de l'identité du fichier (les liens physiques vers le même APK sont refusés). Il calcule les empreintes des deux archives avant et après l'inventaire ZIP : une modification détectée pendant cette comparaison invalide le reçu. Les contrôles existants d'intégrité et de signature restent obligatoires. Cette mesure ne garantit pas la résistance aux modifications concurrentes malveillantes ou aux substitutions transitoires entre outils : utiliser un répertoire privé et des fichiers immuables pendant toute la procédure.
+
+Les cinq tests synthétiques du comparateur sont désormais exécutés avant la répétition de signature CI. Deux nouveaux tests reproduisent trois refus auparavant manquants (lien physique, modification de chacun des APK après inventaire). Échecs reproduits avant correction ; cinq tests locaux réussis après correction. Aucune clé permanente, aucun appareil physique ni donnée de marché réelle utilisés. Pas de nouvelle permission, source, licence, dépendance, tâche, rétention ou publication d'APK. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global du compte inaccessible.
+
+Prochaine reprise : vérifier la CI exacte du candidat avant fusion, puis poursuivre les parcours financiers autorisés et la distribution Android durable. Les alertes automatiques sur clôtures TWSE brutes restent désactivées.

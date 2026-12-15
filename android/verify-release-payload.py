@@ -33,21 +33,27 @@ def inventory(path):
         return result
 
 
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def compare(unsigned, signed):
-    if unsigned.resolve() == signed.resolve():
-        raise ValueError("Provide two distinct APK files")
+    if not unsigned.is_file() or not signed.is_file() or unsigned.samefile(signed):
+        raise ValueError("Provide two distinct regular APK files")
+    initial = (digest(unsigned), digest(signed))
     before, after = inventory(unsigned), inventory(signed)
     if any(after.get(name) != value for name, value in before.items()):
         raise ValueError("An original APK entry was removed or changed")
     additions = after.keys() - before.keys()
     if any(not V1.fullmatch(name) for name in additions):
         raise ValueError("Unexpected extra APK entry")
-    def digest(path):
-        with path.open("rb") as stream:
-            return hashlib.file_digest(stream, "sha256").hexdigest()
+    final = (digest(unsigned), digest(signed))
+    if initial != final:
+        raise ValueError("APK changed during payload verification")
     return {"status": "zip_payload_matches", "entries_checked": len(before),
-            "v1_entries_added": len(additions), "unsigned_sha256": digest(unsigned),
-            "signed_sha256": digest(signed)}
+            "v1_entries_added": len(additions), "unsigned_sha256": final[0],
+            "signed_sha256": final[1]}
 
 
 def main():
