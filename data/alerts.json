@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T19:58:51Z",
+  "updated_at": "2026-12-15T20:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-15-odrs-first-closing-change-control",
+      "published_at": "2026-12-15T20:49:00Z",
+      "title": "Outdoor Specialty Products (ODRS) : prise de contrôle effective et dilution massive",
+      "summary": "Le formulaire 8-K rendu public le 15 décembre à 20:49 UTC confirme le premier versement de 1 M USD par Quantum Qualified Opportunity Fund le 9 décembre et l’émission de 16 268 028 actions le 10 décembre, entraînant un changement de contrôle. Une seconde tranche de 500 000 USD moins 41 000 USD de frais prépayés est prévue le 18 décembre contre 8 134 014 actions supplémentaires. Si elle aboutit, le fonds détiendrait 95 % des actions ordinaires avant les émissions liées aux actions préférentielles de série A. La recapitalisation réduit la contrainte de liquidité mais concentre le capital. Le nouvel élément est la confirmation réglementaire de la réalisation de la première tranche, distincte du projet annoncé en octobre.",
+      "priority": "high",
+      "ticker": "ODRS",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1610718/000109690626001986/odrs-20261209_8k.htm",
+        "https://www.stocktitan.net/sec-filings/ODRS/8-k-outdoor-specialty-products-inc-reports-material-event-7e6704645d14.html",
+        "https://www.stocktitan.net/sec-filings/ODRS/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, contrôle concentré, faible liquidité OTC, activité historique marginale, incertitude sur la seconde tranche et la stratégie du nouvel actionnaire. Vérifier la clôture du 18 décembre, le capital pleinement dilué et les futurs comptes."
+    },
+    {
+      "id": "2026-12-15-cuen-q3-going-concern",
+      "published_at": "2026-12-15T20:15:00Z",
+      "title": "Cuentas (CUEN) : perte de 2,395 M USD et continuité d’exploitation menacée",
+      "summary": "Le rapport 10-Q publié le 15 décembre à 20:15 UTC présente une perte nette sur neuf mois de 2,395 M USD contre 317 000 USD en 2025, un déficit de fonds de roulement de 5,446 M USD et environ 179 USD de trésorerie au 30 septembre. La consommation opérationnelle a néanmoins baissé à 457 000 USD contre 967 000 USD. Le rapport confirme un besoin de financement pour un projet de minage de bitcoin de 24 MW au maximum, dont le déploiement complet nécessiterait environ 5,9 M USD de dépenses initiales et dépôts, avec une obligation d’utilisation minimale de 80 % pour chaque unité déployée. Le contrat date de septembre ; les nouveaux éléments sont les comptes trimestriels publiés et les contraintes de financement.",
+      "priority": "high",
+      "ticker": "CUEN",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1424657/000121390026129658/ea0313356-10q_cuentas.htm",
+        "https://www.stocktitan.net/sec-filings/CUEN/10-q-cuentas-inc-quarterly-earnings-report-1cab7eaf6410.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Incertitude substantielle de continuité d’exploitation, dilution, dépendance au bitcoin et aux coûts énergétiques, contrôles internes déficients. Vérifier la trésorerie actuelle, les financements fermes et le déploiement réel des installations."
+    },
     {
       "id": "2026-12-15-supa-s1-chardan-resale-registration",
       "published_at": "2026-12-15T19:23:00Z",
@@ -689,34 +718,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Dilution, financement, permis, cours de l’or, coûts et récupération à l’échelle industrielle. Vérifier transfert de licence, étude économique, réserves exploitables et trésorerie."
-    },
-    {
-      "id": "2026-12-14-ahts-november-utilisation",
-      "published_at": "2026-12-14T08:15:00Z",
-      "title": "AHTS Group : baisse des revenus et de l’utilisation de la flotte",
-      "summary": "Revenus préliminaires de novembre de 6,9 M USD contre 9,3 M USD en octobre, utilisation de 51 % contre 64 %, flotte de 14 navires contre 12. Risque de pression sur les marges et la trésorerie.",
-      "priority": "medium",
-      "ticker": "AHTS",
-      "sources": [
-        "https://www.mfn.se/a/2020-bulkers/ahts-group-ltd-ahts-commercial-update-for-november-2026.iframe",
-        "https://www.ahts-group.com/files/presentations/ahts--featured-presentation.pdf"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Données préliminaires non auditées, saisonnalité hivernale, mobilisation des nouveaux navires. Vérifier utilisation, tarifs journaliers, contrats, dette et trésorerie. Une tendance structurelle n’est pas démontrée."
-    },
-    {
-      "id": "2026-12-14-apa-power-turbines-equity",
-      "published_at": "2026-12-13T23:37:00Z",
-      "title": "APA Group : financement de 1,2 Md AUD et commande de turbines",
-      "summary": "Rattrapage de l’alerte non enregistrée. Communiqué daté du 14 décembre en Australie : levée de fonds de 1,2 Md AUD, portefeuille de projets potentiels porté de 3,5 à 6 Md AUD environ, commande de 450 MW de turbines Omterra livrables en 2028–2029. Engagements supplémentaires de 684 M AUD. Placement institutionnel de 1,1 Md AUD garanti, volet particuliers de 100 M AUD non garanti. Horodatage du relais Capital Brief à 10 h 37 AEDT, heure initiale du communiqué non confirmée.",
-      "priority": "high",
-      "ticker": "APA",
-      "sources": [
-        "https://www.apa.com.au/news/asx-and-media-releases/apa-advances-contracted-power-generation-growth-strategy-procures-long-lead-turbines-and-launches-12-billion-equity-raise",
-        "https://www.capitalbrief.com/briefing/apa-launches-12b-equity-raise-for-gas-turbine-purchases-growth-pipeline-5353969b-e99e-41d7-b517-fc31c758aa5e/"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Dilution, coût du capital, absence de contrats d’achat fermes sur certains projets, autorisations, prix du gaz, délais et rentabilité. Vérifier clôture du placement, décisions finales d’investissement et contrats d’achat."
     }
   ]
 }
