@@ -245,8 +245,14 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(unadjusted),
                     new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic raw CSV", false, true)));
             awaitHistoryImport(activity);
-            runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
-                    "Associer la clôture à une position").isEnabled(), "Documented raw CSV enables association"));
+            runOnMainSync(() -> {
+                check(findButton(activity.getWindow().getDecorView(),
+                        "Associer la clôture à une position").isEnabled(), "Documented raw CSV enables association");
+                check(!findButton(activity.getWindow().getDecorView(),
+                        "Afficher le résumé de cette analyse dans le widget").isEnabled()
+                        && activity.showShareConfirmation() == null,
+                        "Raw close may update a position but cannot publish an adjusted strategy");
+            });
             PriceHistory expected = PriceHistory.readCsv(new ByteArrayInputStream(unadjusted),
                     "XPAR:EF", "EUR", "Synthetic raw CSV", false, true, today);
             ActivityMonitor monitor = addMonitor(PositionsActivity.class.getName(), null, false);
