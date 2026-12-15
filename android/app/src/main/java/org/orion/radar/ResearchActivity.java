@@ -54,6 +54,10 @@ public final class ResearchActivity extends Activity {
     record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
     @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
     private TextView result;
+    private Button auditToggle;
+    private TextView auditDetails;
+    static final String AUDIT_LABEL = "Vérifier cette analyse";
+    static final String AUDIT_CLOSE = "Replier la vérification";
     private Button assessPosition;
     private PriceHistory importedHistory;
     private Button shareSummary;
@@ -125,11 +129,29 @@ public final class ResearchActivity extends Activity {
         TextView summaryHelp = new TextView(this);
         summaryHelp.setText("Partage facultatif d’une analyse ajustée déclarée, au moins 60 séances et clôture récente (7 jours). Le résumé précédent reste affiché jusqu’à remplacement, masquage ou péremption.");
         content.addView(summaryHelp);
+        auditToggle = new Button(this);
+        auditDetails = new TextView(this);
+        auditDetails.setTextIsSelectable(true);
+        auditToggle.setOnClickListener(v -> {
+            boolean open = auditDetails.getVisibility() == android.view.View.VISIBLE;
+            auditDetails.setVisibility(open ? android.view.View.GONE : android.view.View.VISIBLE);
+            auditToggle.setText(open ? AUDIT_LABEL : AUDIT_CLOSE);
+        });
+        setAudit(null);
+        content.addView(auditToggle);
+        content.addView(auditDetails);
         result = new TextView(this);
         result.setTextIsSelectable(true);
         content.addView(result);
         scroll.addView(content);
         setContentView(scroll);
+    }
+
+    private void setAudit(String details) {
+        auditDetails.setText(details == null ? "" : details);
+        auditDetails.setVisibility(android.view.View.GONE);
+        auditToggle.setText(AUDIT_LABEL);
+        auditToggle.setVisibility(details == null ? android.view.View.GONE : android.view.View.VISIBLE);
     }
 
     // The same confirmation is used by the UI and instrumented consent checks.
@@ -235,6 +257,7 @@ public final class ResearchActivity extends Activity {
         activeImport = run;
         consentVersion++;
         result.setText("Lecture et calcul…");
+        setAudit(null);
         importedHistory = null;
         widgetSnapshot = "";
         shareSummary.setEnabled(false);
@@ -250,6 +273,7 @@ public final class ResearchActivity extends Activity {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             PriceHistory imported = null;
             String snapshot = "";
+            String explanation = null;
             try (InputStream input = source.open()) {
                 LocalDate today = LocalDate.now(ZoneOffset.UTC);
                 PriceHistory history = metadata == null ? PriceHistory.read(input, today)
@@ -260,6 +284,8 @@ public final class ResearchActivity extends Activity {
                 } else {
                     PriceResearch.Analysis analysis = PriceResearch.analyze(history.bars());
                     report = summarize(history, today, analysis);
+                    long age = ChronoUnit.DAYS.between(history.bars().get(history.bars().size() - 1).date(), today);
+                    explanation = PriceResearchAudit.describe(history.adjusted(), age, analysis);
                     snapshot = StrategyWidgetSummary.snapshot(history.bars().get(history.bars().size() - 1).date(),
                             today, history.adjusted(), history.bars().size(), analysis.candidate() != null);
                     imported = history;
@@ -268,15 +294,18 @@ public final class ResearchActivity extends Activity {
                 // A provider or parser error can contain private paths or document contents.
                 imported = null;
                 snapshot = "";
+                explanation = null;
                 report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             }
             String message = report;
             PriceHistory history = imported;
             String shared = snapshot;
+            String audit = explanation;
             ui.post(() -> {
                 if (activeImport != run || isDestroyed() || isFinishing()) return;
                 finishImport(run);
                 result.setText(message);
+                setAudit(audit);
                 importedHistory = history;
                 assessPosition.setEnabled(history != null && history.canAssociatePosition());
                 widgetSnapshot = shared;
@@ -331,10 +360,10 @@ public final class ResearchActivity extends Activity {
                 .append("\nMM20 / MM50 / MM200 : ").append(price(indicators.sma20())).append(" / ")
                 .append(price(indicators.sma50())).append(" / ").append(price(indicators.sma200()));
         long age = ChronoUnit.DAYS.between(last.date(), today);
-        PriceResearch.Plan plan = analysis.candidate();
+        PriceResearch.Plan plan = PriceResearchAudit.currentCandidate(data.adjusted(), age, analysis);
         if (!data.canAssociatePosition())
             report.append("\nPortefeuille : une clôture brute documentée est requise. Cet historique reste consultable.");
-        if (age >= 0 && age <= 7 && data.adjusted() && plan != null) {
+        if (plan != null) {
             report.append("\n\nCandidat technique expérimental à la clôture")
                     .append("\nEntrée : ").append(price(plan.entry())).append(" · Stop : ").append(price(plan.stop()))
                     .append("\nObjectifs : ").append(price(plan.target())).append(" / ").append(price(plan.resistance()));
@@ -371,7 +400,7 @@ public final class ResearchActivity extends Activity {
     }
 
     private static String price(double value) {
-        return Double.isFinite(value) ? String.format(Locale.FRANCE, "%.6g", value) : "—";
+        return PriceResearchAudit.price(value);
     }
 
     private static String percent(double fraction) {
