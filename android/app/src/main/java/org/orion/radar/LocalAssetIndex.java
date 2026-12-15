@@ -29,7 +29,7 @@ final class LocalAssetIndex {
     }
 
     record Results(List<Entry> entries, int total) {}
-    private record Indexed(Entry entry, String name, String ticker, String market, String isin) {}
+    private record Indexed(Entry entry, String name, String ticker, String market, String isin, String qualified) {}
     private record Ranked(Indexed indexed, int rank) {}
     private final List<Indexed> entries;
 
@@ -38,7 +38,8 @@ final class LocalAssetIndex {
         Set<Entry> unique = new LinkedHashSet<>(rows);
         entries = new ArrayList<>(unique.size());
         for (Entry entry : unique) entries.add(new Indexed(entry, normalize(entry.name()),
-                normalize(entry.ticker()), normalize(entry.market()), normalize(entry.isin())));
+                normalize(entry.ticker()), normalize(entry.market()), normalize(entry.isin()),
+                normalize(HistorySelection.key(entry.market(), entry.ticker()))));
     }
 
     int size() { return entries.size(); }
@@ -63,14 +64,19 @@ final class LocalAssetIndex {
         }
         found.sort(Comparator.comparingInt(Ranked::rank)
                 .thenComparing(r -> r.indexed().name()).thenComparing(r -> r.indexed().market())
-                .thenComparing(r -> r.indexed().ticker()));
+                .thenComparing(r -> r.indexed().ticker())
+                .thenComparing(r -> r.indexed().entry().name())
+                .thenComparing(r -> r.indexed().entry().market())
+                .thenComparing(r -> r.indexed().entry().ticker())
+                .thenComparing(r -> r.indexed().entry().isin())
+                .thenComparing(r -> r.indexed().entry().cik()));
         List<Entry> result = new ArrayList<>();
         for (int i = 0; i < Math.min(found.size(), MAX_RESULTS); i++) result.add(found.get(i).indexed().entry());
         return new Results(Collections.unmodifiableList(result), found.size());
     }
 
     private static int rank(Indexed row, String key, String[] terms) {
-        if (row.ticker().equals(key) || row.isin().equals(key)) return 0;
+        if (row.qualified().equals(key) || row.ticker().equals(key) || row.isin().equals(key)) return 0;
         if (row.name().equals(key)) return 1;
         if (row.name().startsWith(key) || row.ticker().startsWith(key)) return 2;
         if (row.name().contains(key)) return 3;

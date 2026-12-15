@@ -37,6 +37,18 @@ final class LocalAssetIndexCheck {
         for (int i=0;i<50;i++) many.add(new LocalAssetIndex.Entry("Test " + i, "T"+i, "X", "", ""));
         var result = new LocalAssetIndex(many).search("test");
         check(result.entries().size() == 30 && result.total() == 50);
-        System.out.println("Local asset index: 21 checks passed");
+        check(index.search("XPAR:EF").entries().equals(List.of(a)));
+        check(index.search("xbru:ef").entries().equals(List.of(b)));
+        check(index.search("XPAR:E").total() == 0);
+        check(index.search("XNYS:EF").total() == 0);
+        check(index.search("XPAR:EF @XBRU").total() == 0);
+        var ambiguous = new LocalAssetIndex.Entry("Énergie fictive", "EF", "XPAR", "FR0000000002", "456");
+        var forward = new LocalAssetIndex(List.of(a, ambiguous));
+        var reverse = new LocalAssetIndex(List.of(ambiguous, a));
+        check(forward.search("XPAR:EF").entries().equals(List.of(a, ambiguous)));
+        check(reverse.search("XPAR:EF").entries().equals(forward.search("XPAR:EF").entries()));
+        var colonName = new LocalAssetIndex.Entry("Test: société", "TS", "XPAR", "", "");
+        check(new LocalAssetIndex(List.of(colonName)).search("Test: société").total() == 1);
+        System.out.println("Local asset index: 29 checks passed");
     }
 }
