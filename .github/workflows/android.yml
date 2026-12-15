@@ -8,6 +8,8 @@ on:
       - 'strategy.py'
       - 'backtest.py'
       - 'test_backtest.py'
+      - 'export_twse_history.py'
+      - 'import_ohlc_csv.py'
       - '.github/workflows/android.yml'
 concurrency:
   group: orion-android-${{ github.ref }}
@@ -111,6 +113,14 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+      - name: Export a synthetic private TWSE archive for Android tests
+        run: |
+          scratch="$(mktemp -d "$RUNNER_TEMP/orion-twse-smoke.XXXXXXXX")"
+          trap 'rm -rf -- "$scratch"' EXIT
+          python3 -B android/tests/create-twse-archive-fixture.py "$scratch/archives"
+          python3 -B export_twse_history.py --archive-dir "$scratch/archives" --output "$scratch/history.json"
+          mkdir -p android/app/build/generated/orionTestAssets
+          cp "$scratch/history.json" android/app/build/generated/orionTestAssets/twse-synthetic-export.json
       - name: Build runtime test APK
         run: gradle -p android :app:assembleDebugAndroidTest
       - name: Build temporary higher-version APK with the same debug key
