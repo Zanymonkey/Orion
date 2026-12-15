@@ -26,3 +26,13 @@ pour consultation, mais ne produit ni P/L ni observation de seuil, y compris
 dans le widget. Associer une clôture brute compatible pour rétablir les
 comparaisons. Le parcours des clôtures officielles TWSE reste distinct et
 ses restrictions propres continuent de s’appliquer.
+
+## Intégrité des positions locales — reprise du 16 décembre 2026
+
+PR 65 fusionnée après revue du SHA exact `d79c5ad1dc27bb1bcd3b29a6f4e8bb935617683c` et [CI Android candidate réussie](https://github.com/Zanymonkey/Orion/actions/runs/49669326674) (API 26/35, widget, continuité et signature jetable). Reprise sur main `c28de20ba8d633aa8bb4c9a213a5e51811fbfde6`. [CI main 49678079300](https://github.com/Zanymonkey/Orion/actions/runs/49678079300) en cours au contrôle ; ne pas relancer.
+
+La lecture d'une position exige que l'identité décodée (place, symbole, devise) corresponde exactement à sa clé de stockage. Un type de préférence inattendu ou une date illisible est traité comme une position indisponible, sans interrompre les autres lectures. Le widget n'attribue pas un stop à un enregistrement corrompu ou dupliqué. Un export de sauvegarde refuse les enregistrements corrompus plutôt que de produire une sauvegarde incomplète ; aucune suppression ni réparation automatique.
+
+Sept contrôles Java locaux sur la méthode exacte de lecture, avec préférences et décodeur simulés ; l'ancienne méthode accepte à tort un alias. Le test instrumenté couvre les préférences Android réelles, la date, la clé discordante, le widget, le refus d'export et la préservation des valeurs. Compilation et CI Android complète requises avant fusion ; aucun test sur téléphone, aucune clé permanente, aucun cours réel supplémentaire. La protection détecte des incohérences, pas une modification cohérente malveillante de toutes les données. Le stockage corrompu n'est pas réparable automatiquement par ce lot.
+
+Aucun nouvel horaire, permission, fournisseur, dépendance, licence de données ou rétention. [Runners publics standard gratuits](https://docs.github.com/en/actions/concepts/billing-and-usage). Au contrôle : 164 artefacts actifs, 19 599 085 octets ; quota global du compte inaccessible. Prochaine reprise : vérifier CI exacte du candidat, puis poursuivre les parcours financiers autorisés et la distribution Android durable. Aucun déclenchement automatique de seuil TWSE.
