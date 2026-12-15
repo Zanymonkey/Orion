@@ -151,7 +151,7 @@ verte. La CI du comparateur répète maintenant la signature sur le véritable
 APK release non-débogable avec une clé jetable du runner. Elle vérifie
 l'alignement, la correspondance des entrées ZIP, la signature à partir du
 certificat extrait indépendamment, et le refus d'une autre empreinte. Les
-fichiers du test ne sont pas publiés. Cette répétition n'établit ni la
+fichiers du test ne sont pas publiés. Cette répétition n'établit pas la
 garde d'une clé de distribution. La CI installe et lance également cet
 APK release dans ses émulateurs API 26 et 35 avant les tests debug. Elle
 retire ensuite l’APK jetable. Ce contrôle n’est ni un test physique, ni
@@ -215,3 +215,33 @@ signature privée. Aucun signal automatique TWSE activé.
   première ouverture est indépendante du site et de ChatGPT. Ajouter
   ensuite le widget depuis le sélecteur du lanceur. Un raccourci du site
   ne constitue pas un widget système.
+
+
+## Isolation des émulateurs CI (15 décembre 2026)
+
+Les PR 50 et 51 sont intégrées. La CI de main après PR 50
+[49586836119](https://github.com/Zanymonkey/Orion/actions/runs/49586836119)
+et la CI candidate de la PR 51
+[49587051733](https://github.com/Zanymonkey/Orion/actions/runs/49587051733)
+ont réussi. Après fusion de la PR 51, la CI main
+[49588240333](https://github.com/Zanymonkey/Orion/actions/runs/49588240333)
+a réussi le build, la signature jetable et l'étape API 35, mais a échoué
+avant l'installation API 26 : ADB voyait encore un transport API 35 sur
+emulator-5554. Ne pas considérer cette CI comme une validation de release.
+
+Le candidat sépare les paires de ports ADB/console (5554/5555 pour API 35,
+5556/5557 pour API 26), refuse un transport cible préexistant même hors
+ligne et attend de façon bornée l'arrêt du processus lancé. La vérification
+stricte de l'API réelle avant installation, tous les contrôles de signature,
+les tests instrumentés et la continuité debug restent obligatoires.
+Voir https://developer.android.com/studio/run/emulator-commandline#common.
+
+Cinq tests de régression locaux sur SDK/ADB fictifs ont réussi :
+`python3 -B android/tests/emulator-routing-check.py`. Ils ne constituent
+pas un test d'émulateur ni une validation cryptographique. La CI du SHA
+candidat doit être verte sur API 26 et 35 avant fusion ; vérifier ensuite
+la CI de main et reprendre la distribution locale avec une clé durable,
+les données autorisées et le widget. Aucun appareil physique ni clé
+permanente testés, aucun nouvel horaire, droit, fournisseur ou service
+payant. Le dépôt public reste sur ses runners standard gratuits ; quota
+global du compte inaccessible.

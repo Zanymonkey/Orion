@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Exercise the CI shell script with fake ADB/emulator, never a real device."""
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).with_name("emulator-smoke.sh").resolve()
+ADB = r'''#!/usr/bin/env bash
+set -eu
+printf '%s\n' "$*" >> "$ADB_TRACE"
+case "$1" in
+    start-server) exit 0 ;;
+    devices) printf 'List of devices attached\n%s\n' "$MOCK_DEVICES"; exit 0 ;;
+esac
+[[ "$1" == -s && "$2" == "$MOCK_SERIAL" ]] || exit 99
+shift 2
+case "$*" in
+    'shell getprop sys.boot_completed') echo 1 ;;
+    'shell getprop ro.build.version.sdk') echo "$MOCK_SDK" ;;
+    'shell pm path android') echo 'package:/system/framework/framework-res.apk' ;;
+    'shell input keyevent 82'|'shell wm dismiss-keyguard') ;;
+    'shell pm list packages org.orion.radar') ;;
+    install*|uninstall*) echo Success ;;
+    'shell am start -W '*) echo 'Status: ok' ;;
+    'shell pidof org.orion.radar') echo 12345 ;;
+    'shell am instrument -w -r '*) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+    'emu kill') ;;
+    *) exit 98 ;;
+esac
+'''
+EMULATOR = r'''#!/usr/bin/env bash
+set -eu
+printf '%s\n' "$*" >> "$EMU_TRACE"
+if [[ "$1" == -avd ]]; then
+    exec sleep 60
+fi
+'''
+# The production KVM check is unchanged. Stub only this filesystem test in
+# a subprocess with an entirely fake SDK/ADB/sudo for the routing simulation.
+LAUNCH = r'''test() {
+    if [[ "$*" == "-c /dev/kvm" ]]; then return 0; fi
+    builtin test "$@"
+}
+export -f test
+exec bash "$1"
+'''
+
+
+class RoutingCheck(unittest.TestCase):
+    def run_case(self, port, expected, sdk, devices, success, launched):
+        with tempfile.TemporaryDirectory(prefix="orion-emulator-routing-") as temp:
+            root = Path(temp)
+            bin_dir = root / "bin"
+            bin_dir.mkdir()
+            emulator = root / "sdk" / "emulator" / "emulator"
+            emulator.parent.mkdir(parents=True)
+            fixture = root / "orion-release-install" / "signed.apk"
+            fixture.parent.mkdir()
+            fixture.write_bytes(b"not an APK; simulated routing only")
+            for path, content in ((bin_dir / "adb", ADB), (emulator, EMULATOR),
+                                  (bin_dir / "sudo", "#!/usr/bin/env bash\nexit 0\n")):
+                path.write_text(content, encoding="utf-8")
+                path.chmod(0o700)
+            adb_trace, emu_trace = root / "adb.trace", root / "emu.trace"
+            adb_trace.touch()
+            emu_trace.touch()
+            env = dict(os.environ)
+            for key in ("ORION_EMULATOR_PORT", "ORION_EXPECTED_SDK", "ORION_AVD", "BASH_ENV", "ENV"):
+                env.pop(key, None)
+            serial = "emulator-" + (port or "5554")
+            env.update(PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
+                       ANDROID_HOME=str(root / "sdk"), RUNNER_TEMP=str(root),
+                       ORION_CI_RELEASE_FIXTURE=str(fixture), ORION_EXPECTED_SDK=expected,
+                       MOCK_SDK=sdk, MOCK_DEVICES=devices, MOCK_SERIAL=serial,
+                       ADB_TRACE=str(adb_trace), EMU_TRACE=str(emu_trace))
+            if port:
+                env["ORION_EMULATOR_PORT"] = port
+            result = subprocess.run(["bash", "-c", LAUNCH, "orion-routing-check", str(SCRIPT)],
+                                    cwd=root, env=env, capture_output=True, text=True, timeout=30)
+            calls = adb_trace.read_text().splitlines()
+            emulator_calls = emu_trace.read_text().splitlines()
+            self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+            self.assertEqual(any(line.startswith("-avd ") for line in emulator_calls), launched)
+            if launched:
+                self.assertTrue(any(f"-port {port or '5554'} " in line for line in emulator_calls))
+            self.assertTrue(all(line.split()[1] == serial for line in calls if line.startswith("-s ")))
+            if success:
+                self.assertIn(f"ORION_RELEASE_CLEAN_START_OK api={expected}", result.stdout)
+                self.assertTrue(any("shell am instrument" in line for line in calls))
+            else:
+                self.assertFalse(any(" install " in line or " uninstall " in line for line in calls))
+            if not launched:
+                self.assertFalse(any(line.startswith("-s ") for line in calls))
+
+    def test_api26_ignores_stale_api35_transport(self):
+        self.run_case("5556", "26", "26", "emulator-5554\tdevice", True, True)
+
+    def test_api35_default(self):
+        self.run_case(None, "35", "35", "", True, True)
+
+    def test_refuse_occupied_target_even_offline(self):
+        self.run_case("5556", "26", "26", "emulator-5556\toffline", False, False)
+
+    def test_refuse_wrong_sdk_before_install(self):
+        self.run_case("5556", "26", "35", "", False, True)
+
+    def test_refuse_invalid_port(self):
+        self.run_case("5555", "26", "26", "", False, False)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
