@@ -811,16 +811,22 @@ public final class RuntimeSmoke extends Instrumentation {
         throw new AssertionError(failure + "; foreground=" + foregroundPackage(ui));
     }
 
-    private static void tap(android.app.UiAutomation ui, android.graphics.Rect bounds) {
-        long now = SystemClock.uptimeMillis();
-        for (int action : new int[]{android.view.MotionEvent.ACTION_DOWN, android.view.MotionEvent.ACTION_UP}) {
-            android.view.MotionEvent event = android.view.MotionEvent.obtain(now, SystemClock.uptimeMillis(),
-                    action, bounds.exactCenterX(), bounds.exactCenterY(), 0);
-            try {
-                event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
-                check(ui.injectInputEvent(event, false), "Tap landed in the visible launcher control");
-            } finally { event.recycle(); }
-        }
+    private static boolean clickVisible(android.view.accessibility.AccessibilityNodeInfo node,
+            java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted) {
+        if (node == null) return false;
+        try {
+            if (node.isVisibleToUser() && node.isEnabled() && node.isClickable() && wanted.test(node))
+                return node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+            for (int i = 0; i < node.getChildCount(); i++)
+                if (clickVisible(node.getChild(i), wanted)) return true;
+            return false;
+        } finally { node.recycle(); }
+    }
+
+    private static void clickLauncherNode(android.app.UiAutomation ui,
+            java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted, String failure) {
+        awaitLauncherNode(ui, n -> n.isEnabled() && n.isClickable() && wanted.test(n), failure);
+        check(clickVisible(ui.getRootInActiveWindow(), wanted), failure + " (click rejected)");
     }
 
     private static String nodeText(CharSequence text) { return text == null ? "" : text.toString(); }
@@ -846,18 +852,32 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(pin != null && pin.isShown() && pin.performClick(), "Request pin from the real ORION button");
             });
             launcherStage("await_confirmation");
-            android.graphics.Rect approve = awaitLauncherNode(ui, n -> {
+            clickLauncherNode(ui, n -> {
                 String text = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
-                return !context.getPackageName().contentEquals(nodeText(n.getPackageName()))
-                        && n.isClickable() && (text.equals("add") || text.equals("add automatically")
+                return !context.getPackageName().equals(nodeText(n.getPackageName()))
+                        && (text.equals("add") || text.equals("add automatically")
                         || text.equals("add widget") || text.equals("add to home screen"));
             }, "Stock launcher displayed its own add-widget confirmation");
-            launcherStage("accept_confirmation");
-            tap(ui, approve);
+            launcherStage("accepted");
             long deadline = SystemClock.elapsedRealtime() + 10_000;
-            while (manager.getAppWidgetIds(provider).length == 0 && SystemClock.elapsedRealtime() < deadline)
-                SystemClock.sleep(100);
-            check(manager.getAppWidgetIds(provider).length == 1, "The launcher actually bound one ORION widget");
+            boolean requestedBinding = false;
+            while (manager.getAppWidgetIds(provider).length == 0 && SystemClock.elapsedRealtime() < deadline) {
+                if (!requestedBinding) {
+                    requestedBinding = clickVisible(ui.getRootInActiveWindow(), n -> {
+                        String pkg = nodeText(n.getPackageName());
+                        String text = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
+                        return (pkg.equals("com.android.settings") || pkg.equals("com.google.android.settings")
+                                || pkg.equals("com.android.permissioncontroller")
+                                || pkg.equals("com.google.android.permissioncontroller"))
+                                && (text.equals("create") || text.equals("allow") || text.equals("add widget"));
+                    });
+                    if (requestedBinding) launcherStage("accepted_system_binding");
+                }
+                SystemClock.sleep(120);
+            }
+            int bound = manager.getAppWidgetIds(provider).length;
+            check(bound == 1, "The launcher actually bound one ORION widget; count=" + bound
+                    + "; foreground=" + foregroundPackage(ui));
             launcherStage("home");
             check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME), "Go Home");
             awaitLauncherNode(ui, n -> "ORION · Radar mondial".contentEquals(nodeText(n.getText())),
@@ -868,10 +888,9 @@ public final class RuntimeSmoke extends Instrumentation {
                 String text = nodeText(n.getText());
                 return text.startsWith("Radar non synchronisé") || text.contains("Dernière collecte réussie");
             }, "Radar freshness or absence is visible directly on Home");
-            android.graphics.Rect next = awaitLauncherNode(ui, n -> n.isClickable()
-                    && "Volet suivant".contentEquals(nodeText(n.getContentDescription())), "Find actual widget navigation");
             launcherStage("tap_next");
-            tap(ui, next);
+            clickLauncherNode(ui, n -> "Volet suivant".contentEquals(nodeText(n.getContentDescription())),
+                    "Click the actual widget navigation control");
             awaitLauncherNode(ui, n -> "ORION · Portefeuille".contentEquals(nodeText(n.getText())),
                     "Real tap shows the next enabled home-screen pane");
             check(launcher.equals(foregroundPackage(ui)), "Tapping next keeps the launcher, not the app");
