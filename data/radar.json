@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-15T01:57:54.163774+00:00",
+  "checked_at": "2026-12-15T21:45:19.951359+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-15T01:57:54.163774+00:00"
+      "last_ok_at": "2026-12-15T21:45:19.951359+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-15T01:57:54.163774+00:00"
+      "last_ok_at": "2026-12-15T21:45:19.951359+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -19,8 +19,8 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 0,
-      "last_ok_at": "2026-12-15T01:57:54.163774+00:00",
-      "edition_date": "2026-12-15"
+      "last_ok_at": "2026-12-15T21:45:19.951359+00:00",
+      "edition_date": "2026-12-16"
     },
     "GlobeNewswire": {
       "ok": false,
