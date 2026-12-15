@@ -114,7 +114,6 @@ timeout 90 adb -s "$serial" install android/app/build/outputs/apk/debug/app-debu
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 timeout 120 adb -s "$serial" shell am instrument -w -r org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1' /tmp/orion-runtime.txt
-grep -Fx 'INSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1' /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-runtime.txt
 
 # A second compile in the same disposable runner reuses the runner's debug key.
@@ -142,3 +141,10 @@ if [[ $# == 1 ]]; then
     timeout 90 adb -s "$serial" install -r "$update"
     upgrade_phase verify "$second_version"
 fi
+
+# A separate instrumentation invocation isolates stock launcher/UiAutomation
+# from the runtime and upgrade checks, without weakening any required proof.
+timeout 120 adb -s "$serial" shell am instrument -w -r -e orionLauncher 1 \
+    org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-launcher-"$expected_sdk".txt
+grep -Fx 'INSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1' /tmp/orion-launcher-"$expected_sdk".txt
+grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-launcher-"$expected_sdk".txt

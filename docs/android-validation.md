@@ -244,3 +244,23 @@ La PR 54 est intégrée et sa [CI principale](https://github.com/Zanymonkey/Orio
 Le candidat recueille à l'échec, avant arrêt, les tampons Android de crash et événements de processus bornés, uniquement sur l'émulateur CI dont le SDK a été vérifié. Aucun bugreport complet, journal de téléphone ou export privé. Les erreurs de diagnostic ne masquent jamais le code d'échec ; tous les marqueurs de réussite existants restent obligatoires. Huit tests locaux avec ADB simulé réussis, dont crash, absence du marqueur du lanceur et journaux indisponibles ; syntaxe Bash vérifiée. Ces tests ne reproduisent pas le crash réel. Documentation Logcat : https://developer.android.com/tools/logcat.
 
 Aucune modification de l'application, de ses permissions, dépendances, sources, horaires, runners ou rétention. Les runners publics standard sont gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global non accessible. Aucun téléphone physique ni clé permanente utilisé. Reprise : vérifier la CI exacte du candidat, examiner les traces de crash si l'échec se répète, corriger la cause et confirmer les deux API avant fusion ; même si le candidat réussit, ne pas considérer la cause intermittente résolue sans preuve. Poursuivre la distribution signée et les historiques autorisés sans activer de seuil automatique TWSE brut.
+
+### Isoler la preuve de pose après le diagnostic API 26
+
+Le [journal exact du 15 décembre](https://github.com/Zanymonkey/Orion/actions/runs/49620954249/job/152815766407)
+situe l’exception après l’accord du lanceur : le service système AppWidget
+renvoie une exception pendant le rafraîchissement du cache d’accessibilité.
+La pile ne passe pas par le rendu du widget ORION. Le test de pose s’exécute
+désormais séparément, après le démarrage, les tests locaux et, sur API 35,
+la vérification de mise à jour. Même si la pose échoue, ces résultats
+restent distincts et la CI entière reste en échec.
+
+Sur Android 8 uniquement, l’instrumentation limite ses événements
+d’accessibilité aux changements de fenêtre et relit les nœuds à la demande
+avec l’API publique [UiAutomation](https://developer.android.com/reference/android/app/UiAutomation).
+Elle évite d’inspecter le lanceur entre le clic de confirmation et la
+liaison du widget, sauf si un vrai dialogue système demande une confirmation
+supplémentaire. Tous les contrôles restent obligatoires : bouton ORION,
+accord du lanceur, liaison réelle, contenu et fraîcheur sur Accueil,
+puis navigation effective vers le volet Portefeuille. Pas de nouvelle
+tentative automatique ni de modification de l’application distribuée.

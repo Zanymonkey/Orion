@@ -25,11 +25,16 @@ case "$*" in
     install*|uninstall*) echo Success ;;
     'shell am start -W '*) echo 'Status: ok' ;;
     'shell pidof org.orion.radar') echo 12345 ;;
+    'shell am instrument -w -r -e orionLauncher 1 '*)
+        case "$MOCK_INSTRUMENTATION" in
+            launcher_crash) printf 'INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n' ;;
+            missing_launcher) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+            *) printf 'INSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+        esac ;;
     'shell am instrument -w -r '*)
         case "$MOCK_INSTRUMENTATION" in
             crash|crash_no_logs) printf 'INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n' ;;
-            missing_launcher) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
-            *) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+            *) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
         esac ;;
     'logcat -b crash -d -t 80 -s AndroidRuntime:E libc:F DEBUG:F'|'logcat -b events -d -t 100 -s am_crash:I am_kill:I am_proc_died:I')
         [[ "$MOCK_INSTRUMENTATION" != crash_no_logs ]] || exit 1
@@ -108,6 +113,14 @@ class RoutingCheck(unittest.TestCase):
                     self.assertIn("Synthetic Android diagnostic", result.stdout)
             else:
                 self.assertEqual(diagnostics, [])
+            phases = [line for line in calls if "shell am instrument" in line]
+            if success or instrumentation in ("missing_launcher", "launcher_crash"):
+                self.assertEqual(len(phases), 2)
+                self.assertNotIn("orionLauncher", phases[0])
+                self.assertIn("-e orionLauncher 1", phases[1])
+                self.assertIn("INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1", result.stdout)
+            elif instrumentation in ("crash", "crash_no_logs"):
+                self.assertEqual(len(phases), 1)
             if success:
                 self.assertIn(f"ORION_RELEASE_CLEAN_START_OK api={expected}", result.stdout)
                 self.assertTrue(any("shell am instrument" in line for line in calls))
@@ -133,6 +146,9 @@ class RoutingCheck(unittest.TestCase):
 
     def test_missing_launcher_result_still_fails(self):
         self.run_case(None, "35", "35", "", False, True, "missing_launcher")
+
+    def test_launcher_crash_does_not_erase_runtime_proof(self):
+        self.run_case("5556", "26", "26", "", False, True, "launcher_crash")
 
     def test_unavailable_diagnostics_do_not_mask_crash(self):
         self.run_case("5556", "26", "26", "", False, True, "crash_no_logs")
