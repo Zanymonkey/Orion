@@ -1,7 +1,7 @@
 """Convert a locally authorized, single-instrument daily OHLC CSV to ORION JSON."""
 import argparse
 import csv
-from datetime import date
+from datetime import date, datetime, timezone
 import io
 import json
 import math
@@ -32,15 +32,15 @@ def convert(raw, *, symbol, currency, source, adjusted=False, declared_raw=False
     rows = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""),
                       delimiter=delimiter, strict=True)
     header = tuple(cell.strip().lower() for cell in next(rows, ()))
-    if header != FIELDS:
-        raise ValueError("En-tête attendu : date,open,high,low,close (sans autres colonnes).")
+    if header not in (FIELDS, (*FIELDS, "volume")):
+        raise ValueError("En-tête attendu : date,open,high,low,close[,volume].")
     bars = {}
-    today = today or date.today()
+    today = today or datetime.now(timezone.utc).date()
     for row in rows:
         if not row:
             continue
-        if len(row) != 5:
-            raise ValueError(f"Ligne {rows.line_num} : cinq champs attendus.")
+        if len(row) != len(header):
+            raise ValueError(f"Ligne {rows.line_num} : nombre de champs invalide.")
         day = row[0].strip()
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day, flags=re.ASCII):
             raise ValueError(f"Ligne {rows.line_num} : date ISO attendue.")
@@ -51,7 +51,7 @@ def convert(raw, *, symbol, currency, source, adjusted=False, declared_raw=False
         if session > today or day in bars:
             raise ValueError(f"Ligne {rows.line_num} : date future ou en double.")
         try:
-            opening, high, low, close = prices = [float(cell.strip()) for cell in row[1:]]
+            opening, high, low, close = prices = [float(cell.strip()) for cell in row[1:5]]
         except ValueError as exc:
             raise ValueError(f"Ligne {rows.line_num} : prix invalide.") from exc
         if not all(math.isfinite(p) and p > 0 for p in prices) or not (

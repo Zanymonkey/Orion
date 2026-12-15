@@ -6,9 +6,13 @@ n’embarque ni clé ni cours. Garder les fichiers d’entrée et de sortie hors
 dépôt public. Les exports de transactions intrajournalières, les cours seuls et
 les fichiers multi-titres ne conviennent pas à ce format.
 
-1. Préparer un CSV UTF‑8 avec exactement les colonnes en ordre
-   date,open,high,low,close, des dates AAAA-MM-JJ et des points décimaux.
-   Le point-virgule est accepté avec --delimiter ';'.
+1. Préparer un CSV UTF‑8 avec les colonnes en ordre
+   date,open,high,low,close, et éventuellement une sixième colonne volume.
+   Le volume (même vide) est ignoré et n’est ni validé ni exporté ; aucun
+   indicateur de volume n’est calculé. Les autres colonnes sont refusées.
+   Utiliser des dates AAAA-MM-JJ et des points décimaux. Le point-virgule
+   est accepté avec --delimiter ';'. La date maximale est celle du jour UTC,
+   comme dans l’import Android ; cela ne certifie pas la clôture de la séance.
 2. Convertir localement (exemple fictif, chemins à remplacer) :
 
        python3 import_ohlc_csv.py --symbol XPAR:TEST --currency EUR \
@@ -43,3 +47,7 @@ couverture mondiale n’est fourni par cet outil.
 ## Reprise du 15 décembre 2026
 
 PR 35 déjà fusionnée : `1156cf26d6ad7afd8d2bbd22d85a1e16e1b23b34` ; [CI Android principale 49479502312](https://github.com/Zanymonkey/Orion/actions/runs/49479502312) verte (API 26/35, signature de répétition et continuité). Aucun PR ouvert au contrôle initial. Le convertisseur privé est aligné sur le nouveau contrat de base de prix ; 13 tests Python locaux réussis (3 nouveaux), données synthétiques. CI Python du candidat à vérifier avant fusion. Aucun fichier réel, téléphone, signature permanente ou fournisseur testé ou ajouté. Pas de nouvel horaire, permission, dépendance ou artefact. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota de stockage du compte non accessible. Reprise : vérifier le SHA et la CI du candidat, puis compléter le test de partage explicite dans le widget et le parcours de données autorisées, sans activer de notification automatique sur clôture TWSE brute.
+
+## Reprise du 15 décembre — OHLCV privé
+
+PR 39 fusionnée ; CI candidate [49512916368](https://github.com/Zanymonkey/Orion/actions/runs/49512916368) et CI Android [49518307928](https://github.com/Zanymonkey/Orion/actions/runs/49518307928) sur `4eb9e571d4f976cf0bcdcb260d9977f45f10cf59` réussies (API 26/35, signature de répétition et continuité). Reprise sur main `1b481c6ae7c22582e57911fb82b1c511a3e57de0`, dont le changement supplémentaire ne concerne que les alertes publiques. Aucun PR ouvert au contrôle. Le convertisseur accepte désormais les exports quotidiens OHLCV à colonnes strictes, conserve exactement le contrat JSON et utilise UTC comme Android. 17 tests Python ciblés locaux réussis, dont quatre nouveaux ; données synthétiques, aucune source ou donnée réelle ajoutée, aucun téléphone physique ni clé permanente. Les empreintes Git des deux fichiers testés sont `347cb3d6c92008c33bebe3c5d8920c45fe224c7a` et `22f66e3f1382f414b26bd857fa2f8040ca3d348e`. CI complète du candidat à vérifier avant fusion. Aucun nouvel horaire, dépendance, permission ou artefact ; runners standard publics gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global du compte inaccessible. Suite : intégration d’un historique réellement autorisé dans le parcours Android, provenance et opérations sur titres ; distribution avec clé stable privée et essai physique restent à faire. Ne pas activer les alertes automatiques de position à partir de clôtures TWSE brutes.
