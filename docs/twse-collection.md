@@ -56,3 +56,37 @@ ni de reconstitution de séances historiques, et pas de connexion Android dans
 ce premier lot. Les cours ne sont pas adaptés aux signaux qui exigent des
 prix ajustés. Une correction de la source ne remplace jamais silencieusement
 un fichier déjà archivé.
+
+## Export historique privé vers Android (candidat, 15 décembre 2026)
+
+Avec 15 à 2 000 archives v3 déjà conservées en privé :
+
+    python3 export_twse_history.py --archive-dir "$HOME/orion-archives-twse" --output "$HOME/orion-twse-history.json"
+
+Transférer le JSON localement, ouvrir **Analyser un historique de cours** sur
+Android et importer le fichier. Le convertisseur ne contacte aucun service,
+refuse les archives invalides et conserve l'export précédent en cas d'erreur.
+Seul XTAI:2330 / TWD est admis. Il trie les séances réelles disponibles sans
+combler les lacunes ; les anciennes archives v1/v2 ne sont pas utilisées.
+Les empreintes des CSV d'origine et les marqueurs de comparaison sont conservés
+dans le JSON, mais Android n'affiche pas ces métadonnées par séance ; les CSV
+ne sont pas disponibles pour vérifier leurs empreintes. L'identité et la
+provenance déclarées ne constituent donc pas une authentification des fichiers.
+L'export déclare adjusted: false sans price_basis : lecture/analyse descriptive
+uniquement, aucun backtest ajusté, partage de stratégie ni association aux
+positions. Ne pas requalifier le fichier en raw pour contourner ces protections.
+La couverture des opérations sur titres et l'autosurveillance restent bloquées.
+Le catalogue officiel du jeu 11549 (voir ci-dessus) confirme accès gratuit et
+licence ouverte v1.0 au 15 décembre 2026. Aucune donnée tierce n'est publiée.
+
+Reprise sur main c38a8662989630b0e707d424067ede3a92680892 : PR 44 et 45 déjà
+fusionnées, CI Android 49550650939 et 49551865367 réussies (API 26/35,
+signature de répétition et continuité). Aucun PR ouvert au contrôle.
+Sept tests locaux du convertisseur réussis avec archives synthétiques et copie
+de la fonction d'écriture privée existante ; CI Python complète et essai réel
+d'import Android restent à vérifier. Pas de nouvelle requête, fréquence,
+permission, dépendance ou artefact. Runners publics standard gratuits ;
+119 artefacts actifs du dépôt, environ 13,06 Mo ; quota du compte inaccessible.
+Suite : vérifier le SHA et la CI du candidat, tester le JSON sur Android, puis
+élargir les sources autorisées. Signature permanente et essai physique restent
+à réaliser ; ne pas activer les alertes automatiques TWSE brutes.
