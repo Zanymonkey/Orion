@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- A read-only synthetic library in the instrumentation APK, not ORION. -->
+        <provider
+            android:name="org.orion.radar.PickerFixtureProvider"
+            android:authorities="org.orion.radar.test.pickerfixture"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+    </application>
+</manifest>

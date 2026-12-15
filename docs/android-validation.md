@@ -264,3 +264,16 @@ supplémentaire. Tous les contrôles restent obligatoires : bouton ORION,
 accord du lanceur, liaison réelle, contenu et fraîcheur sur Accueil,
 puis navigation effective vers le volet Portefeuille. Pas de nouvelle
 tentative automatique ni de modification de l’application distribuée.
+
+### Sélection réelle d’un historique JSON (candidat)
+
+Sur les émulateurs CI, le bouton d’import JSON ouvre le sélecteur système.
+Le test choisit une bibliothèque de test, puis un document synthétique,
+et attend que l’activité ORION lise le véritable URI remis par Android
+et affiche les quinze séances. Le fournisseur en lecture seule n’existe
+que dans l’APK d’instrumentation, est protégé par `MANAGE_DOCUMENTS`
+et ne donne accès qu’à cette fixture. Aucun droit de stockage étendu,
+contournement du sélecteur, réseau ou historique réel n’est nécessaire.
+L’import doit rester descriptif : aucun backtest, transfert de clôture
+au portefeuille ou partage de stratégie dans le widget. Ce candidat
+ne valide pas encore la sélection d’un vrai CSV ni un téléphone physique.
