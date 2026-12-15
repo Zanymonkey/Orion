@@ -162,6 +162,67 @@ public final class RuntimeSmoke extends Instrumentation {
         throw new AssertionError("Local history import did not finish");
     }
 
+    private static final class StalledHistory extends java.io.FilterInputStream {
+        final java.util.concurrent.CountDownLatch started = new java.util.concurrent.CountDownLatch(1);
+        final java.util.concurrent.CountDownLatch release = new java.util.concurrent.CountDownLatch(1);
+        final java.util.concurrent.CountDownLatch closed = new java.util.concurrent.CountDownLatch(1);
+
+        StalledHistory(byte[] data) { super(new ByteArrayInputStream(data)); }
+
+        @Override public int read(byte[] bytes, int offset, int count) throws java.io.IOException {
+            started.countDown();
+            // Simulate a provider that ignores worker interruption during read.
+            for (;;) {
+                try {
+                    if (!release.await(20, java.util.concurrent.TimeUnit.SECONDS))
+                        throw new java.io.IOException("Stalled fixture deadline");
+                    return super.read(bytes, offset, count);
+                } catch (InterruptedException ignored) { }
+            }
+        }
+
+        @Override public void close() throws java.io.IOException {
+            super.close();
+            closed.countDown();
+        }
+    }
+
+    private void checkHistoryRecovery(ResearchActivity activity, byte[] valid, String published,
+                                      android.content.SharedPreferences prefs) throws Exception {
+        byte[] late = new String(valid, StandardCharsets.UTF_8)
+                .replace("Synthetic flow fixture", "Late import fixture").getBytes(StandardCharsets.UTF_8);
+        for (boolean timeout : new boolean[]{false, true}) {
+            StalledHistory stalled = new StalledHistory(late);
+            try {
+                runOnMainSync(() -> activity.readHistory(() -> stalled, null, timeout ? 1_500 : 10_000));
+                check(stalled.started.await(5, java.util.concurrent.TimeUnit.SECONDS), "Stalled stream began reading");
+                if (!timeout) runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
+                        "Annuler l’import").performClick(), "Cancel stalled import"));
+                awaitHistoryImport(activity);
+                runOnMainSync(() -> {
+                    View screen = activity.getWindow().getDecorView();
+                    check(containsText(screen, timeout ? "Lecture trop longue" : "Import annulé"),
+                            "Stalled import stops blocking the screen");
+                    check(activity.showShareConfirmation() == null, "Abandoned read cannot be shared");
+                    activity.readHistory(() -> new ByteArrayInputStream(valid), null);
+                });
+                awaitHistoryImport(activity);
+                stalled.release.countDown();
+                check(stalled.closed.await(5, java.util.concurrent.TimeUnit.SECONDS), "Late stream closed after release");
+                // Allow a late result to reach the main loop, then inspect the retry.
+                SystemClock.sleep(150);
+                waitForIdleSync();
+                runOnMainSync(() -> {
+                    View screen = activity.getWindow().getDecorView();
+                    check(containsText(screen, "Synthetic flow fixture") && !containsText(screen, "Late import fixture"),
+                            "Late worker cannot overwrite successful retry");
+                });
+                check(published.equals(prefs.getString(StrategyWidgetSummary.KEY, "")),
+                        "Cancel, timeout and retry do not change the consented widget");
+            } finally { stalled.release.countDown(); }
+        }
+    }
+
     private void checkSelectedHistoryFlow() throws Exception {
         Context context = getTargetContext();
         ResearchActivity activity = (ResearchActivity) startActivitySync(
@@ -326,6 +387,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !body.contains("XPAR:EF") && !body.contains("Synthetic CSV flow")
                         && !body.contains("100"), "Consent renders minimal strategy data");
             });
+            checkHistoryRecovery(activity, valid, published, prefs);
             runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(wrong), null));
             awaitHistoryImport(activity);
             runOnMainSync(() -> check(activity.showShareConfirmation() == null,
