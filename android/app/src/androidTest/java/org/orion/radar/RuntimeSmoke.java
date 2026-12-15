@@ -331,6 +331,18 @@ public final class RuntimeSmoke extends Instrumentation {
             check(!prefs.contains(StrategyWidgetSummary.KEY)
                     && OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY),
                     "Revocation removes stored summary and rendered content");
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(valid), null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                android.app.AlertDialog obsolete = activity.showShareConfirmation();
+                check(obsolete != null && obsolete.isShowing(), "Consent available after recovery");
+                activity.readHistory(() -> new ByteArrayInputStream(wrong), null);
+                check(obsolete.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick(),
+                        "Attempt confirmation after a new import has begun");
+            });
+            awaitHistoryImport(activity);
+            waitForIdleSync();
+            check(!prefs.contains(StrategyWidgetSummary.KEY), "Obsolete dialog cannot publish a summary");
         } finally {
             android.content.SharedPreferences.Editor restore = prefs.edit();
             if (before == null) restore.remove(StrategyWidgetSummary.KEY);
