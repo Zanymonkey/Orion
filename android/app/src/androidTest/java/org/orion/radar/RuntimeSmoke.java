@@ -138,6 +138,107 @@ public final class RuntimeSmoke extends Instrumentation {
         check(!ResearchActivity.summarize(unadjusted, today).contains("Backtest historique"), "Unadjusted CSV excludes backtest");
     }
 
+
+    private void awaitHistoryImport(ResearchActivity activity) {
+        long deadline = SystemClock.elapsedRealtime() + 15_000;
+        boolean[] ready = {false};
+        do {
+            runOnMainSync(() -> ready[0] = findButton(activity.getWindow().getDecorView(),
+                    "Importer un historique OHLC").isEnabled());
+            if (ready[0]) return;
+            SystemClock.sleep(50);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError("Local history import did not finish");
+    }
+
+    private void checkSelectedHistoryFlow() throws Exception {
+        Context context = getTargetContext();
+        ResearchActivity activity = (ResearchActivity) startActivitySync(
+                ResearchActivity.forSelection(context, "XPAR:EF").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
+        StringBuilder json = new StringBuilder("{\"symbol\":\"XPAR:EF\",\"currency\":\"EUR\","
+                + "\"source\":\"Synthetic flow fixture\",\"adjusted\":true,\"bars\":[");
+        for (int i = 0; i < 62; i++) {
+            if (i > 0) json.append(',');
+            json.append("{\"date\":\"").append(today.minusDays(61 - i))
+                    .append("\",\"open\":100,\"high\":101,\"low\":99,\"close\":100}");
+        }
+        String fixture = json.append("]}").toString();
+        byte[] valid = fixture.getBytes(StandardCharsets.UTF_8);
+        byte[] wrong = fixture.replace("XPAR:EF", "XBRU:EF").getBytes(StandardCharsets.UTF_8);
+        android.content.SharedPreferences prefs = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+        String before = prefs.getString(StrategyWidgetSummary.KEY, null);
+        try {
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(valid), null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                View screen = activity.getWindow().getDecorView();
+                check(containsText(screen, "Backtest historique") && containsText(screen, "Synthetic flow fixture"),
+                        "Selected JSON reaches local analytics");
+                check(findButton(screen, "Associer la clôture à une position").isEnabled()
+                        && findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Valid selected history enables position and opt-in widget");
+            });
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                View screen = activity.getWindow().getDecorView();
+                check(containsText(screen, "Historique refusé") && !containsText(screen, "Backtest historique"),
+                        "Wrong market replaces previous report with refusal");
+                check(!findButton(screen, "Associer la clôture à une position").isEnabled()
+                        && !findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Wrong market clears previous actionable result");
+            });
+            runOnMainSync(() -> activity.readHistory(() -> { throw new java.io.IOException("Private path fixture"); }, null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                View screen = activity.getWindow().getDecorView();
+                check(containsText(screen, "Lecture impossible") && !containsText(screen, "Private path fixture"),
+                        "Read failure does not expose private provider details");
+                check(!findButton(screen, "Associer la clôture à une position").isEnabled()
+                        && !findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Failed import does not reactivate actions");
+            });
+            StringBuilder csv = new StringBuilder("date,open,high,low,close\n");
+            for (int i = 0; i < 62; i++)
+                csv.append(today.minusDays(61 - i)).append(",100,101,99,100\n");
+            byte[] raw = csv.toString().getBytes(StandardCharsets.UTF_8);
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(raw),
+                    new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic CSV flow", true)));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                View screen = activity.getWindow().getDecorView();
+                check(containsText(screen, "Synthetic CSV flow") && containsText(screen, "Backtest historique"),
+                        "Compatible CSV recovers local analytics after failure");
+                check(findButton(screen, "Associer la clôture à une position").isEnabled()
+                        && findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Recovery enables actions again");
+            });
+            ActivityMonitor monitor = addMonitor(PositionsActivity.class.getName(), null, false);
+            Activity position = null;
+            try {
+                runOnMainSync(() -> findButton(activity.getWindow().getDecorView(),
+                        "Associer la clôture à une position").performClick());
+                position = waitForMonitorWithTimeout(monitor, 10_000);
+                check(position != null, "Position activity launched from imported CSV");
+                Activity opened = position;
+                runOnMainSync(() -> check(containsText(opened.getWindow().getDecorView(), "XPAR:EF EUR")
+                        && containsText(opened.getWindow().getDecorView(), "Synthetic CSV flow"),
+                        "Position route retains title, currency and declared provenance"));
+            } finally {
+                removeMonitor(monitor);
+                if (position != null) {
+                    Activity opened = position;
+                    runOnMainSync(opened::finish);
+                }
+            }
+            check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                    "No widget disclosure without explicit confirmation");
+        } finally {
+            runOnMainSync(activity::finish);
+        }
+    }
+
     private static void checkStrategyWidget(Context context) {
         android.content.SharedPreferences settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
         LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
@@ -647,6 +748,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkRadarSourceHealth();
             checkHistoryImport();
             checkCsvHistoryImport();
+            checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();
             checkPositions(getTargetContext());
