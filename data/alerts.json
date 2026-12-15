@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T23:58:51Z",
+  "updated_at": "2026-12-15T00:59:15Z",
   "alerts": [
+    {
+      "id": "2026-12-15-e25-butcherbird-main-construction-contract",
+      "published_at": "2026-12-15T00:21:00Z",
+      "title": "Element 25 : contrat principal de construction signé pour Butcherbird",
+      "summary": "Element 25 annonce un contrat d'environ 20 M AUD hors taxes avec Qetra pour l'extension du site de manganèse de Butcherbird, en Australie-Occidentale. Objectif de capacité : 1,1 million de tonnes de concentré par an. Achèvement des travaux civils visé en avril 2027, des travaux structurels et mécaniques en mai 2027. Le démarrage des travaux substantiels reste conditionné au financement NAIF. L'accord d'enlèvement avec OM Materials (groupe OM Holdings) annoncé en août et le projet de raffinage de manganèse pour batteries en Louisiane constituent des signaux convergents, mais ne garantissent pas la production ni la rentabilité.",
+      "priority": "medium",
+      "ticker": "E25",
+      "sources": [
+        "https://element25.com.au/announcements/pQD5w8-main-butcherbird-project-construction-contract-signed",
+        "https://boldinvestors.com.au/asx/e25/announcements/61360604/main-butcherbird-project-construction-contract-signed",
+        "https://element25.com.au/announcements/GKXDQ9-quarterly-activities-appendix-5b-cash-flow-report"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Condition de financement NAIF non levée selon le communiqué; coûts, calendrier, mise en service, montée en cadence, cours du manganèse et besoins de capitaux. Vérifier la clôture financière, le lancement effectif des travaux, les jalons d'avril et mai 2027 et le calendrier de production."
+    },
     {
       "id": "2026-12-14-aapg-ash-olverembatinib-lisaftoclax",
       "published_at": "2026-12-14T23:30:00Z",
