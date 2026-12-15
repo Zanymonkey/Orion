@@ -671,6 +671,14 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(clear != null && clear.isEnabled(), "Revocation available without import");
                 research.finish();
             });
+            Activity selectedResearch = startActivitySync(ResearchActivity.forSelection(getTargetContext(), "XPAR:EF")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View screen = selectedResearch.getWindow().getDecorView();
+                check(containsText(screen, "Identité déclarée sélectionnée : XPAR:EF"), "Selected research identity displayed");
+                check(!findButton(screen, "Associer la clôture à une position").isEnabled(), "No position association before import");
+                selectedResearch.finish();
+            });
             LocalAssetRegistry localFixture = localRegistryFixture();
             Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -684,7 +692,9 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(local.isEnabled() && containsText(screen, "Fixture synthétique"), "Registry loaded");
                 assetScreen.showLocalResults(localFixture.index().search("EF"));
                 check(containsText(screen, "XPAR") && containsText(screen, "XBRU")
-                        && findButton(screen, "Analyser un historique autorisé") != null, "Offline search result and analysis route");
+                        && findButton(screen, "Analyser un historique autorisé") != null
+                        && findButton(screen, "Analyser XPAR:EF") != null
+                        && findButton(screen, "Analyser XBRU:EF") != null, "Offline search result and per-market analysis route");
                 findButton(screen, "Oublier le registre local").performClick();
                 check(!local.isEnabled() && !containsText(screen, "XBRU"), "Clear private registry");
                 search.finish();
