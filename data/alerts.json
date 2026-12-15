@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T10:58:52Z",
+  "updated_at": "2026-12-15T11:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-15-kod-keyzelody-peak-phase3",
+      "published_at": "2026-12-15T11:42:00Z",
+      "title": "Kodiak Sciences : critères principaux et secondaires clés atteints en phase 3 PEAK",
+      "summary": "Kodiak Sciences annonce le succès des critères principaux et secondaires clés de PEAK, étude pivot de phase 3 de Keyzelody (KSI-101) dans l’œdème maculaire secondaire à une inflammation. Ce résultat réduit une partie du risque clinique pour cette biotech précommerciale et pourrait soutenir un futur dossier réglementaire. Les données chiffrées d’efficacité et de sécurité ne sont pas encore accessibles dans les sources consultées. L’analyse combinée PEAK/PINNACLE est attendue au deuxième trimestre 2027.",
+      "priority": "high",
+      "ticker": "KOD",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/all-public-company-news/",
+        "https://www.prnewswire.com/news-releases/kodiak-sciences-to-present-topline-results-on-december-15-2026-from-peak-pivotal-phase-3-study-of-keyzelody-ksi-101-in-patients-with-macular-edema-secondary-to-inflammation-mesi-302966979.html",
+        "https://ir.kodiak.com/events-and-presentations/events"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Résultats détaillés non accessibles; vérifier ampleur de l’effet, tolérance, durabilité, analyse combinée, financement et exigences réglementaires. Aucune autorisation de commercialisation n’est établie. Présentation prévue le 15 décembre à 14 h 30 CET."
+    },
+    {
+      "id": "2026-12-15-ctsh-rabobank-ohpen-mortgage-utility",
+      "published_at": "2026-12-15T11:12:00Z",
+      "title": "Cognizant : contrat décennal Rabobank et acquisition finalisée d’Ohpen",
+      "summary": "Cognizant et Rabobank annoncent un accord de dix ans pour moderniser la gestion des crédits immobiliers de Rabobank, Obvion et Vista Hypotheken. Cognizant prend en charge certaines opérations administratives et confirme parallèlement l’acquisition d’Ohpen pour lancer une plateforme mutualisée intégrant l’IA sous supervision humaine. Rabobank prévoit une participation minoritaire dans cette activité en 2027, sous conditions. Potentiel de revenus récurrents et de gains de productivité pour les banques européennes, sans montant contractuel communiqué.",
+      "priority": "medium",
+      "ticker": "CTSH",
+      "sources": [
+        "https://www.trivano.com/persbericht/rabobank-and-cognizant-enter-into-a-strategic-partnership-to-make-applying-for-and-managing-mortgages-faster-and-easier-782536.html",
+        "https://www.stocktitan.net/news/CTSH/cognizant-launches-ai-enabled-mortgage-utility-for-european-d2odkwtqvjnj.html",
+        "https://www.quantisnow.com/insight/rabobank-and-cognizant-enter-into-a-strategic-partnership-to-make-6828585"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Montant et marges inconnus; migration des systèmes, sécurité, conformité bancaire, intégration d’Ohpen et transfert de personnel prévu au T4 2027. Vérifier réalisation de la participation Rabobank, autres clients et rentabilité effective."
+    },
     {
       "id": "2026-12-15-de-zew-december-industrial-divergence",
       "published_at": "2026-12-15T10:05:00Z",
