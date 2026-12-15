@@ -47,3 +47,9 @@ plus récente avant la notification et un nouvel identifiant à une date
 déjà vue dans un bulletin ultérieur ne déclenche pas de rejeu. Aucun
 changement de consentement, confidentialité sur écran verrouillé, canal,
 fréquence, source ou limites du cache.
+
+### 15 décembre — dates TWSE et tests de comparabilité
+
+Reprise sur main `b7b641a1e0f25e71a056fde6d5952f2eab2bce58`, PR 61 et 62 fusionnées ; [CI Android principale 49650621426](https://github.com/Zanymonkey/Orion/actions/runs/49650621426) réussie. Aucun PR ouvert au contrôle initial. Les deux exports officiels 11549 et 11548 utilisent désormais le même parseur strict de date ROC sur sept chiffres. Une date civile impossible produit un refus explicite ; les règles de fraîcheur et de secours restent inchangées. Les quatre contrôles de comparabilité, auparavant exécutés uniquement avec un fichier externe, sont replacés dans la suite synthétique ordinaire ; ajout de cas de marqueurs, affichage, années bissextiles et formats invalides. Une variation numérique n'est pas une preuve de couverture des opérations sur titres. Aucune activation automatique des alertes TWSE, aucune extension de fournisseur.
+
+Les deux suites Java ciblées ont réussi localement sur les quatre fichiers exacts (fixtures synthétiques, aucune donnée tierce). CI Android complète requise avant fusion. Aucun SDK local, appareil physique ou certificat permanent testé. Aucun achat, permission, dépendance, horaire ni rétention supplémentaire. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global du compte inaccessible. Suite : vérifier CI exacte du candidat, poursuivre données autorisées, distribution Android et validation physique.

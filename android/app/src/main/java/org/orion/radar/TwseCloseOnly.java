@@ -37,12 +37,7 @@ record TwseCloseOnly(String code, LocalDate session, BigDecimal close) {
             if (cells.size() != HEADER.size()) throw new IllegalArgumentException("Ligne TWSE incomplète.");
             if (!code.equals(cells.get(1))) continue;
             if (found != null) throw new IllegalArgumentException("Plusieurs lignes pour le même code.");
-            String date = cells.get(0);
-            if (!date.matches("[0-9]{7}")) throw new IllegalArgumentException("Date TWSE invalide.");
-            int year = Integer.parseInt(date.substring(0, 3));
-            if (year < 1) throw new IllegalArgumentException("Date TWSE invalide.");
-            LocalDate session = LocalDate.of(year + 1911, Integer.parseInt(date.substring(3, 5)),
-                    Integer.parseInt(date.substring(5, 7)));
+            LocalDate session = TwseDailyQuote.sessionDate(cells.get(0));
             if (!TwseDailyQuote.recent(session, today))
                 throw new IllegalArgumentException("Séance de secours ancienne ou future.");
             found = new TwseCloseOnly(code, session, TwseDailyQuote.price(cells.get(3)));

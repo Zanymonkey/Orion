@@ -19,7 +19,7 @@ public final class TwseDailyQuoteCheck {
     }
     private static void rejects(String text, String label) throws Exception {
         try { parse(text); }
-        catch (RuntimeException expected) { return; }
+        catch (IllegalArgumentException expected) { return; }
         throw new AssertionError(label);
     }
     public static void main(String[] args) throws Exception {
@@ -27,7 +27,11 @@ public final class TwseDailyQuoteCheck {
             byte[] data = Files.readAllBytes(Path.of(args[0]));
             String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
             LocalDate local = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
-            check(parse(ROW.replace(",9.5,0,", ",9.5,X0.00,")).comparison() ==
+            System.out.println(TwseDailyQuote.lookup(new StringReader(new String(data, StandardCharsets.UTF_8)),
+                    "2330", local).display(local, hash));
+            return;
+        }
+        check(parse(ROW.replace(",9.5,0,", ",9.5,X0.00,")).comparison() ==
                 TwseDailyQuote.ComparisonHint.NOT_COMPARED, "TWSE X is not a zero change");
         check(parse(ROW.replace(",9.5,0,", ",9.5,0.00,")).comparison() ==
                 TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC, "Ordinary zero has no flag");
@@ -35,16 +39,24 @@ public final class TwseDailyQuoteCheck {
                 TwseDailyQuote.ComparisonHint.UNKNOWN, "Blank is unknown");
         check(parse(ROW.replace(",9.5,0,", ",9.5,--,")).comparison() ==
                 TwseDailyQuote.ComparisonHint.UNKNOWN, "Unexpected format is unknown");
-        System.out.println(TwseDailyQuote.lookup(new StringReader(new String(data, StandardCharsets.UTF_8)),
-                    "2330", local).display(local, hash));
-            return;
-        }
+        check(parse(ROW.replace(",9.5,0,", ",9.5,-1.25,")).comparison() ==
+                TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC, "Negative numeric change");
+        check(parse(ROW.replace(",9.5,0,", ",9.5,X0.01,")).comparison() ==
+                TwseDailyQuote.ComparisonHint.UNKNOWN, "Unrecognized X marker is unknown");
+        check(parse(ROW.replace(",9.5,0,", ",9.5,X,")).display(NOW, "synthetic").contains("séance non comparée"),
+                "Non-comparison is visible");
+        check(parse(ROW.replace(",9.5,0,", ",9.5,--,")).display(NOW, "synthetic").contains("Comparabilité non renseignée"),
+                "Unknown comparison is visible");
+        check(parse(ROW.replace("1151214", "1130229")).session().equals(LocalDate.of(2024, 2, 29)), "Leap day");
         check(parse(ROW).session().equals(NOW), "ROC session date");
         check(parse(ROW).display(NOW, "synthetic").contains("9.5 TWD"), "Display TWD close");
         check(parse(ROW).display(NOW.plusDays(5), "synthetic").contains("Données anciennes"), "Stale flag");
         check(!parse(ROW).display(NOW.plusDays(4), "synthetic").contains("Données anciennes"), "Threshold");
         rejects(ROW.replace("1151214", "1151215"), "Future date");
         rejects(ROW.replace("1151214", "1150230"), "Nonexistent day");
+        rejects(ROW.replace("1151214", "1150229"), "Non-leap day");
+        rejects(ROW.replace("1151214", "0001214"), "Zero ROC year");
+        rejects(ROW.replace("1151214", "20261214"), "Unexpected date format");
         rejects(ROW.replace(",9,10,8,9.5,", ",9,8,10,9.5,"), "Inverted range");
         rejects(ROW.replace(",9.5,", ",--,"), "No quote");
         rejects(ROW.replace(",2330,", ",9998,"), "Other ticker");
@@ -74,6 +86,6 @@ public final class TwseDailyQuoteCheck {
                 .equals(LocalDate.of(2026, 12, 28)), "Taipei date before midnight");
         check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T16:00:00Z"))
                 .equals(LocalDate.of(2026, 12, 29)), "Taipei date at midnight");
-        System.out.println("27 TWSE checks passed (synthetic CSV)");
+        System.out.println("TWSE primary checks passed (synthetic CSV)");
     }
 }
