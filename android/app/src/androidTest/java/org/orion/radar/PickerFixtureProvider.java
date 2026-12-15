@@ -22,7 +22,8 @@ public final class PickerFixtureProvider extends DocumentsProvider {
     private static final String[] ROOT_COLUMNS = {Root.COLUMN_ROOT_ID, Root.COLUMN_DOCUMENT_ID,
             Root.COLUMN_TITLE, Root.COLUMN_FLAGS, Root.COLUMN_ICON, Root.COLUMN_MIME_TYPES};
     private static final String[] DOCUMENT_COLUMNS = {Document.COLUMN_DOCUMENT_ID,
-            Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS};
+            Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS,
+            Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED};
 
     @Override public boolean onCreate() { return true; }
 
@@ -47,7 +48,7 @@ public final class PickerFixtureProvider extends DocumentsProvider {
         MatrixCursor.RowBuilder row = cursor.newRow();
         for (String column : cursor.getColumnNames()) row.add(switch (column) {
             case Document.COLUMN_DOCUMENT_ID -> id;
-            case Document.COLUMN_DISPLAY_NAME -> dir ? TITLE : FILE;
+            case Document.COLUMN_DISPLAY_NAME -> dir ? "Synthetic history fixtures" : FILE;
             case Document.COLUMN_MIME_TYPE -> dir ? Document.MIME_TYPE_DIR : MIME;
             case Document.COLUMN_FLAGS -> 0;
             default -> null;

@@ -760,11 +760,60 @@ public final class RuntimeSmoke extends Instrumentation {
         return pkg.equals("com.android.documentsui") || pkg.equals("com.google.android.documentsui");
     }
 
+    private static boolean clickPickerRow(
+            android.view.accessibility.AccessibilityNodeInfo node,
+            java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted) {
+        if (node == null) return false;
+        try {
+            if (node.isVisibleToUser() && wanted.test(node)) {
+                if (node.isClickable() && node.isEnabled()
+                        && node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
+                    return true;
+                var parent = node.getParent();
+                while (parent != null) {
+                    var current = parent;
+                    parent = null;
+                    try {
+                        if (!documentPicker(nodeText(current.getPackageName()))) break;
+                        if (current.isClickable() && current.isEnabled())
+                            return current.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+                        parent = current.getParent();
+                    } finally { current.recycle(); }
+                }
+            }
+            for (int i = 0; i < node.getChildCount(); i++)
+                if (clickPickerRow(node.getChild(i), wanted)) return true;
+            return false;
+        } finally { node.recycle(); }
+    }
+
+    private static void recordPickerLabels(android.view.accessibility.AccessibilityNodeInfo node,
+            java.util.Set<String> labels, int depth) {
+        if (node == null) return;
+        try {
+            if (labels.size() >= 16 || depth > 12 || !documentPicker(nodeText(node.getPackageName()))) return;
+            String label = nodeText(node.getText());
+            if (node.isVisibleToUser() && !label.isEmpty())
+                labels.add(label.substring(0, Math.min(80, label.length())));
+            for (int i = 0; i < node.getChildCount() && labels.size() < 16; i++)
+                recordPickerLabels(node.getChild(i), labels, depth + 1);
+        } finally { node.recycle(); }
+    }
+
     private static void clickPickerLabel(android.app.UiAutomation ui, String label) {
         var match = (java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo>) n ->
                 documentPicker(nodeText(n.getPackageName()))
                         && (label.equals(nodeText(n.getText())) || label.equals(nodeText(n.getContentDescription())));
-        var bounds = awaitLauncherNode(ui, match, "DocumentsUI control not visible: " + label);
+        android.graphics.Rect bounds;
+        try {
+            bounds = awaitLauncherNode(ui, match, "DocumentsUI control not visible: " + label);
+        } catch (AssertionError missing) {
+            // Bounded labels from DocumentsUI on the fresh, synthetic CI emulator only.
+            var labels = new java.util.LinkedHashSet<String>();
+            recordPickerLabels(ui.getRootInActiveWindow(), labels, 0);
+            throw new AssertionError(missing.getMessage() + "; visible labels=" + labels, missing);
+        }
+        if (clickPickerRow(ui.getRootInActiveWindow(), match)) return;
         // Actual tap on the visible text row, including when its text node is not clickable.
         long now = SystemClock.uptimeMillis();
         var down = android.view.MotionEvent.obtain(now, now, android.view.MotionEvent.ACTION_DOWN,
