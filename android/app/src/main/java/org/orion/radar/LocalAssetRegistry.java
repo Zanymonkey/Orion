@@ -1,0 +1,74 @@
+package org.orion.radar;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** Reader for the existing private registry format; no network, disk copy or persisted URI. */
+record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) {
+    private static final int MAX_BYTES = 5_000_000;
+
+    static LocalAssetRegistry read(InputStream input) throws IOException, JSONException {
+        if (input == null) throw new IOException("Registre indisponible");
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        for (int n; (n = input.read(buffer)) != -1;) {
+            if (Thread.currentThread().isInterrupted() || n > MAX_BYTES - bytes.size())
+                throw new IOException("Registre interrompu ou trop volumineux");
+            bytes.write(buffer, 0, n);
+        }
+        String json = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
+        JSONObject root = new JSONObject(json);
+        JSONArray assets = root.getJSONArray("assets");
+        if (assets.length() == 0 || assets.length() > LocalAssetIndex.MAX_ENTRIES)
+            throw new IllegalArgumentException("Taille du registre invalide");
+        List<LocalAssetIndex.Entry> rows = new ArrayList<>(assets.length());
+        for (int i = 0; i < assets.length(); i++) {
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Import interrompu");
+            JSONObject row = assets.getJSONObject(i);
+            Object cik = row.opt("cik");
+            String issuer = "";
+            if (cik != null && cik != JSONObject.NULL) {
+                if (!(cik instanceof String) && !(cik instanceof Number))
+                    throw new IllegalArgumentException("CIK invalide");
+                issuer = cik.toString();
+                if (!issuer.matches("[0-9]{1,10}") || Long.parseLong(issuer) == 0)
+                    throw new IllegalArgumentException("CIK invalide");
+            }
+            rows.add(new LocalAssetIndex.Entry(required(row, "name"), required(row, "ticker"),
+                    required(row, "market"), optional(row, "isin"), issuer));
+        }
+        String source = optional(root, "source");
+        String updated = optional(root, "updated_at");
+        if (!source.isEmpty()) source = LocalAssetIndex.clean(source, 500);
+        if (!updated.isEmpty()) updated = Instant.parse(LocalAssetIndex.clean(updated, 64)).toString();
+        return new LocalAssetRegistry(new LocalAssetIndex(rows), source, updated);
+    }
+
+    private static String required(JSONObject row, String key) throws JSONException {
+        if (row.opt(key) instanceof String value && !value.isEmpty()) return value;
+        throw new JSONException("Champ obligatoire invalide");
+    }
+
+    private static String optional(JSONObject row, String key) throws JSONException {
+        Object value = row.opt(key);
+        if (value == null || value == JSONObject.NULL) return "";
+        if (value instanceof String text) return text;
+        throw new JSONException("Champ facultatif invalide");
+    }
+
+    String description() {
+        return index.size() + " identités importées en mémoire"
+                + "\nSource déclarée : " + (source.isEmpty() ? "non renseignée" : source)
+                + "\nDate déclarée : " + (updated.isEmpty() ? "inconnue" : updated)
+                + "\nCotation active et correspondance non vérifiées.";
+    }
+}

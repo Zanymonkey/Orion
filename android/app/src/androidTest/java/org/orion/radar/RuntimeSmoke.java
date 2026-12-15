@@ -158,6 +158,25 @@ public final class RuntimeSmoke extends Instrumentation {
         check(OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY), "Summary removed");
     }
 
+    private static LocalAssetRegistry localRegistryFixture() throws Exception {
+        String fixture = """
+                {"source":"Fixture synthétique","updated_at":"2026-12-14T12:00:00Z","assets":[
+                 {"name":"Énergie fictive","ticker":"EF","market":"XPAR","cik":123},
+                 {"name":"Énergie fictive","ticker":"EF","market":"XBRU","isin":"ZZ0000000000"}]}
+                """;
+        return LocalAssetRegistry.read(new ByteArrayInputStream(fixture.getBytes(StandardCharsets.UTF_8)));
+    }
+    private static void checkLocalRegistry() throws Exception {
+        LocalAssetRegistry registry = localRegistryFixture();
+        check(registry.index().search("energie").total() == 2, "Local accent-insensitive search preserves markets");
+        check(registry.index().search("ZZ0000000000").total() == 1, "Local exact ISIN");
+        check(registry.description().contains("Fixture synthétique"), "Declared registry provenance");
+        String invalid = "{\"assets\":[{\"name\":\"Test\",\"ticker\":2,\"market\":\"X\"}]}";
+        boolean rejected = false;
+        try { LocalAssetRegistry.read(new ByteArrayInputStream(invalid.getBytes(StandardCharsets.UTF_8))); }
+        catch (org.json.JSONException | IllegalArgumentException e) { rejected = true; }
+        check(rejected, "Invalid registry rejected");
+    }
     private static void checkAssetSearch() throws Exception {
         JSONObject search = new JSONObject("""
                 {"search":[{"id":"Q1","label":"A place"},{"id":"Q2","label":"Test issuer"},
@@ -629,6 +648,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkHistoryImport();
             checkCsvHistoryImport();
             checkAssetSearch();
+            checkLocalRegistry();
             checkPositions(getTargetContext());
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
@@ -651,10 +671,22 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(clear != null && clear.isEnabled(), "Revocation available without import");
                 research.finish();
             });
+            LocalAssetRegistry localFixture = localRegistryFixture();
             Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
-                check(containsText(search.getWindow().getDecorView(), "Rechercher dans Wikidata"), "Asset search screen");
+                View screen = search.getWindow().getDecorView();
+                check(containsText(screen, "Rechercher dans Wikidata"), "Asset search screen");
+                android.widget.Button local = findButton(screen, "Rechercher hors ligne");
+                check(local != null && !local.isEnabled(), "Local search disabled until import");
+                AssetSearchActivity assetScreen = (AssetSearchActivity) search;
+                assetScreen.installRegistry(localFixture);
+                check(local.isEnabled() && containsText(screen, "Fixture synthétique"), "Registry loaded");
+                assetScreen.showLocalResults(localFixture.index().search("EF"));
+                check(containsText(screen, "XPAR") && containsText(screen, "XBRU")
+                        && findButton(screen, "Analyser un historique autorisé") != null, "Offline search result and analysis route");
+                findButton(screen, "Oublier le registre local").performClick();
+                check(!local.isEnabled() && !containsText(screen, "XBRU"), "Clear private registry");
                 search.finish();
             });
             Activity twse = startActivitySync(new Intent(getTargetContext(), TwseQuoteActivity.class)
