@@ -266,6 +266,66 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void checkLicensedHistoryFiles() throws Exception {
+        android.content.res.AssetManager assets = getContext().getAssets();
+        String symbol = "XNAS:AAPL";
+        String source = "Quandl WIKI via Bokeh - historique brut archivé";
+        LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
+        PriceHistory csv, json;
+        try (java.io.InputStream input = assets.open("aapl-wiki-90.csv")) {
+            csv = PriceHistory.readCsv(input, symbol, "USD", source, false, true, today);
+        }
+        try (java.io.InputStream input = assets.open("aapl-wiki-90.json")) {
+            json = PriceHistory.read(input, today);
+        }
+        check(csv.bars().equals(json.bars()) && !csv.sha256().equals(json.sha256()),
+                "Archival raw CSV and converted JSON preserve OHLC and their own file digests");
+        List<PriceResearch.Bar> bars = csv.bars();
+        check(bars.size() == 90 && bars.get(0).date().equals(LocalDate.of(2012, 10, 18))
+                && bars.get(89).date().equals(LocalDate.of(2013, 3, 1))
+                && Math.abs(bars.get(89).close() - 430.47) < 1e-10,
+                "Pinned AAPL dates and raw close, not the adjusted-close column");
+        check(csv.canAssociatePosition() && json.canAssociatePosition() && !csv.adjusted() && !json.adjusted()
+                && symbol.equals(json.symbol()) && "USD".equals(json.currency()) && source.equals(json.source()),
+                "Both imports retain explicit raw provenance and exact security identity");
+        PositionBook.Asset asset = new PositionBook.Asset(symbol, "USD");
+        PositionBook.Quote archived = new PositionBook.Quote(new BigDecimal("430.47"), bars.get(89).date(),
+                source, csv.sha256(), TwseDailyQuote.ComparisonHint.UNKNOWN, true);
+        PositionBook.Position hypothetical = new PositionBook.Position(asset, BigDecimal.ONE,
+                new BigDecimal("500"), new BigDecimal("450"), new BigDecimal("550"), archived);
+        check(hypothetical.status(atNoonUtc(today)).contains("hors fenêtre"),
+                "Old raw close below stop still produces no current threshold observation");
+        Context context = getTargetContext();
+        ResearchActivity screen = (ResearchActivity) startActivitySync(ResearchActivity.forSelection(context, symbol)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            for (boolean nativeCsv : new boolean[]{true, false}) {
+                runOnMainSync(() -> screen.readHistory(() ->
+                        assets.open(nativeCsv ? "aapl-wiki-90.csv" : "aapl-wiki-90.json"),
+                        nativeCsv ? new ResearchActivity.CsvMetadata(symbol, "USD", source, false, true) : null));
+                awaitHistoryImport(screen);
+                runOnMainSync(() -> {
+                    View root = screen.getWindow().getDecorView();
+                    check(containsText(root, "Séances : 90") && containsText(root, "Clôture : 430,47")
+                            && containsText(root, source) && containsText(root, "Plan indisponible")
+                            && !containsText(root, "Backtest historique") && screen.showShareConfirmation() == null,
+                            "Historical import is readable but not a current strategy or adjusted backtest");
+                });
+            }
+        } finally { runOnMainSync(screen::finish); }
+        ResearchActivity other = (ResearchActivity) startActivitySync(ResearchActivity.forSelection(context, "XPAR:AAPL")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            runOnMainSync(() -> other.readHistory(() -> assets.open("aapl-wiki-90.json"), null));
+            awaitHistoryImport(other);
+            runOnMainSync(() -> {
+                View root = other.getWindow().getDecorView();
+                check(containsText(root, "Historique refusé") && !containsText(root, "Clôture :"),
+                        "The same ticker on the wrong exchange is refused");
+            });
+        } finally { runOnMainSync(other::finish); }
+    }
+
     private void checkSelectedHistoryFlow() throws Exception {
         Context context = getTargetContext();
         ResearchActivity activity = (ResearchActivity) startActivitySync(
@@ -1035,6 +1095,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkRadarSourceHealth();
             checkHistoryImport();
             checkCsvHistoryImport();
+            checkLicensedHistoryFiles();
             checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();
