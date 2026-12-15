@@ -114,3 +114,32 @@ installe le même APK et vérifie notamment le widget, les cotations TWSE, les
 notifications et la sauvegarde chiffrée avec des données synthétiques.
 L’API 35 garde aussi le contrôle de mise à jour sans perte de données.
 Cette couverture ne remplace pas un essai sur téléphone physique.
+
+
+## 15 décembre — parcours de consentement Stratégies (candidat)
+
+Reprise depuis `4a7e99bcd5430632027a8a406c35db2345c968e8` (main, aucun PR ouvert au contrôle initial).
+Les [tests Android API 26/35](https://github.com/Zanymonkey/Orion/actions/runs/49479502312)
+et les [tests Python après PR 36](https://github.com/Zanymonkey/Orion/actions/runs/49483249156)
+sont confirmés réussis. Le workflow Android existant utilise des runners publics standard,
+les tests du widget et la répétition de signature jetable restent obligatoires.
+
+Le bouton de partage utilise le même dialogue de confirmation que le nouveau test instrumenté.
+La confirmation est refusée si l'instantané n'est plus celui de l'analyse courante ou si
+l'activité est fermée. Le test part du véritable import synthétique ajusté, vérifie
+l'annulation, la confirmation explicite, le contenu minimal (date et statut seuls),
+la conservation de l'ancien partage lors d'un import refusé, le masquage et le refus
+d'une confirmation devenue obsolète. Il restaure les préférences après le test.
+Le dialogue est ouvert par la méthode utilisée par le bouton, sans automatiser le
+sélecteur de fichiers ni la pose physique du widget. Aucun changement de format,
+permission, source, horaire, dépendance ou rétention d'artefacts.
+
+Compilation et exécution des nouveaux tests à confirmer en CI : accès Git direct
+indisponible (DNS) et SDK Android non disponible dans l'environnement local.
+Aucun téléphone physique ni série réelle testé, aucune clé permanente créée.
+Gratuité des runners publics standard : https://docs.github.com/en/actions/concepts/billing-and-usage ;
+quota de stockage du compte non accessible.
+Reprise : vérifier le SHA exact du PR et sa CI avant fusion, corriger si nécessaire,
+puis poursuivre le parcours de données autorisées et le test réel du widget.
+Ne pas activer d'alerte automatique sur clôture TWSE brute sans couverture vérifiée
+des opérations sur titres et base de comparaison compatible.

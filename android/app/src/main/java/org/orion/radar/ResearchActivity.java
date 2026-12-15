@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -21,10 +23,32 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public final class ResearchActivity extends Activity {
     private static final int IMPORT_HISTORY = 1;
     private static final int IMPORT_CSV = 2;
+    private static final long IMPORT_TIMEOUT_MS = 15_000;
+    // Process-wide cap: an unresponsive provider can ignore interruption and keep a slot.
+    // No queue means a saturated provider cannot accumulate pending imports.
+    private static final ThreadPoolExecutor IMPORTS = new ThreadPoolExecutor(0, 2, 20, TimeUnit.SECONDS,
+            new SynchronousQueue<>(), task -> {
+                Thread thread = new Thread(task, "orion-history");
+                thread.setDaemon(true);
+                return thread;
+            });
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private static final class ImportRun {
+        FutureTask<Void> task;
+        Runnable timeout;
+    }
+    private ImportRun activeImport;
+    private Button cancelImport;
+    private long consentVersion;
     private Button selectFile;
     private Button selectCsv;
     record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
@@ -71,6 +95,11 @@ public final class ResearchActivity extends Activity {
         selectCsv.setText("Importer un CSV de cours");
         selectCsv.setOnClickListener(v -> chooseFile(true));
         content.addView(selectCsv);
+        cancelImport = new Button(this);
+        cancelImport.setText("Annuler l’import");
+        cancelImport.setVisibility(android.view.View.GONE);
+        cancelImport.setOnClickListener(v -> cancelImport("Import annulé. Vous pouvez choisir un autre fichier."));
+        content.addView(cancelImport);
         assessPosition = new Button(this);
         assessPosition.setText("Associer la clôture à une position");
         assessPosition.setEnabled(false);
@@ -81,23 +110,12 @@ public final class ResearchActivity extends Activity {
         shareSummary = new Button(this);
         shareSummary.setText("Afficher le résumé de cette analyse dans le widget");
         shareSummary.setEnabled(false);
-        shareSummary.setOnClickListener(v -> {
-            String snapshot = widgetSnapshot;
-            if (snapshot.isEmpty()) return;
-            new AlertDialog.Builder(this).setTitle("Afficher sur l’écran d’accueil ?")
-                    .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
-                    .setNegativeButton("Annuler", null)
-                    .setPositiveButton("Afficher", (dialog, which) -> {
-                        getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
-                                .putString(StrategyWidgetSummary.KEY, snapshot).apply();
-                        OrionWidget.renderAll(this);
-                        android.widget.Toast.makeText(this, "Résumé affiché dans le volet Stratégies", android.widget.Toast.LENGTH_SHORT).show();
-                    }).show();
-        });
+        shareSummary.setOnClickListener(v -> showShareConfirmation());
         content.addView(shareSummary);
         Button clearSummary = new Button(this);
         clearSummary.setText("Masquer le résumé Stratégies du widget");
         clearSummary.setOnClickListener(v -> {
+            consentVersion++;
             getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
                     .remove(StrategyWidgetSummary.KEY).apply();
             OrionWidget.renderAll(this);
@@ -112,6 +130,23 @@ public final class ResearchActivity extends Activity {
         content.addView(result);
         scroll.addView(content);
         setContentView(scroll);
+    }
+
+    // The same confirmation is used by the UI and instrumented consent checks.
+    AlertDialog showShareConfirmation() {
+        String snapshot = widgetSnapshot;
+        long version = consentVersion;
+        if (snapshot.isEmpty() || !shareSummary.isEnabled()) return null;
+        return new AlertDialog.Builder(this).setTitle("Afficher sur l’écran d’accueil ?")
+                .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Afficher", (dialog, which) -> {
+                    if (version != consentVersion || !snapshot.equals(widgetSnapshot) || !shareSummary.isEnabled() || isFinishing() || isDestroyed()) return;
+                    getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
+                            .putString(StrategyWidgetSummary.KEY, snapshot).apply();
+                    OrionWidget.renderAll(this);
+                    android.widget.Toast.makeText(this, "Résumé affiché dans le volet Stratégies", android.widget.Toast.LENGTH_SHORT).show();
+                }).show();
     }
 
     private void chooseFile(boolean csv) {
@@ -189,10 +224,16 @@ public final class ResearchActivity extends Activity {
         readHistory(() -> getContentResolver().openInputStream(uri), metadata);
     }
 
-    // Shared local import pipeline for content URIs and deterministic stream checks.
-    // Invoked on the UI thread; the stream is opened and closed by the worker.
+    // The provider may stall in open, read or close; interruption is only best effort.
     void readHistory(HistoryInput source, CsvMetadata metadata) {
-        if (!selectFile.isEnabled()) return;
+        readHistory(source, metadata, IMPORT_TIMEOUT_MS);
+    }
+
+    void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs) {
+        if (activeImport != null || isFinishing() || isDestroyed()) return;
+        ImportRun run = new ImportRun();
+        activeImport = run;
+        consentVersion++;
         result.setText("Lecture et calcul…");
         importedHistory = null;
         widgetSnapshot = "";
@@ -200,7 +241,12 @@ public final class ResearchActivity extends Activity {
         assessPosition.setEnabled(false);
         selectFile.setEnabled(false);
         selectCsv.setEnabled(false);
-        new Thread(() -> {
+        cancelImport.setVisibility(android.view.View.VISIBLE);
+        run.timeout = () -> {
+            if (activeImport == run)
+                cancelImport("Lecture trop longue. Réessayez avec un fichier enregistré sur cet appareil.");
+        };
+        run.task = new FutureTask<>(() -> {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             PriceHistory imported = null;
             String snapshot = "";
@@ -220,21 +266,51 @@ public final class ResearchActivity extends Activity {
                 }
             } catch (IOException | JSONException | IllegalArgumentException | SecurityException e) {
                 // A provider or parser error can contain private paths or document contents.
+                imported = null;
+                snapshot = "";
+                report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             }
             String message = report;
             PriceHistory history = imported;
             String shared = snapshot;
-            runOnUiThread(() -> {
-                if (isDestroyed() || isFinishing()) return;
+            ui.post(() -> {
+                if (activeImport != run || isDestroyed() || isFinishing()) return;
+                finishImport(run);
                 result.setText(message);
-                selectFile.setEnabled(true);
-                selectCsv.setEnabled(true);
                 importedHistory = history;
                 assessPosition.setEnabled(history != null && history.canAssociatePosition());
                 widgetSnapshot = shared;
                 shareSummary.setEnabled(!shared.isEmpty());
             });
-        }, "orion-history").start();
+            return null;
+        });
+        try {
+            IMPORTS.execute(run.task);
+            ui.postDelayed(run.timeout, timeoutMs);
+        } catch (RejectedExecutionException e) {
+            cancelImport("Deux lectures attendent encore leur fournisseur. Réessayez dès qu’une lecture se termine.");
+        }
+    }
+
+    private void finishImport(ImportRun run) {
+        activeImport = null;
+        ui.removeCallbacks(run.timeout);
+        selectFile.setEnabled(true);
+        selectCsv.setEnabled(true);
+        cancelImport.setVisibility(android.view.View.GONE);
+    }
+
+    private void cancelImport(String message) {
+        ImportRun run = activeImport;
+        if (run == null) return;
+        finishImport(run);
+        run.task.cancel(true);
+        result.setText(message);
+    }
+
+    @Override protected void onDestroy() {
+        cancelImport("");
+        super.onDestroy();
     }
 
     static String summarize(PriceHistory data, LocalDate today) {

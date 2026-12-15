@@ -162,6 +162,67 @@ public final class RuntimeSmoke extends Instrumentation {
         throw new AssertionError("Local history import did not finish");
     }
 
+    private static final class StalledHistory extends java.io.FilterInputStream {
+        final java.util.concurrent.CountDownLatch started = new java.util.concurrent.CountDownLatch(1);
+        final java.util.concurrent.CountDownLatch release = new java.util.concurrent.CountDownLatch(1);
+        final java.util.concurrent.CountDownLatch closed = new java.util.concurrent.CountDownLatch(1);
+
+        StalledHistory(byte[] data) { super(new ByteArrayInputStream(data)); }
+
+        @Override public int read(byte[] bytes, int offset, int count) throws java.io.IOException {
+            started.countDown();
+            // Simulate a provider that ignores worker interruption during read.
+            for (;;) {
+                try {
+                    if (!release.await(20, java.util.concurrent.TimeUnit.SECONDS))
+                        throw new java.io.IOException("Stalled fixture deadline");
+                    return super.read(bytes, offset, count);
+                } catch (InterruptedException ignored) { }
+            }
+        }
+
+        @Override public void close() throws java.io.IOException {
+            super.close();
+            closed.countDown();
+        }
+    }
+
+    private void checkHistoryRecovery(ResearchActivity activity, byte[] valid, String published,
+                                      android.content.SharedPreferences prefs) throws Exception {
+        byte[] late = new String(valid, StandardCharsets.UTF_8)
+                .replace("Synthetic flow fixture", "Late import fixture").getBytes(StandardCharsets.UTF_8);
+        for (boolean timeout : new boolean[]{false, true}) {
+            StalledHistory stalled = new StalledHistory(late);
+            try {
+                runOnMainSync(() -> activity.readHistory(() -> stalled, null, timeout ? 1_500 : 10_000));
+                check(stalled.started.await(5, java.util.concurrent.TimeUnit.SECONDS), "Stalled stream began reading");
+                if (!timeout) runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
+                        "Annuler l’import").performClick(), "Cancel stalled import"));
+                awaitHistoryImport(activity);
+                runOnMainSync(() -> {
+                    View screen = activity.getWindow().getDecorView();
+                    check(containsText(screen, timeout ? "Lecture trop longue" : "Import annulé"),
+                            "Stalled import stops blocking the screen");
+                    check(activity.showShareConfirmation() == null, "Abandoned read cannot be shared");
+                    activity.readHistory(() -> new ByteArrayInputStream(valid), null);
+                });
+                awaitHistoryImport(activity);
+                stalled.release.countDown();
+                check(stalled.closed.await(5, java.util.concurrent.TimeUnit.SECONDS), "Late stream closed after release");
+                // Allow a late result to reach the main loop, then inspect the retry.
+                SystemClock.sleep(150);
+                waitForIdleSync();
+                runOnMainSync(() -> {
+                    View screen = activity.getWindow().getDecorView();
+                    check(containsText(screen, "Synthetic flow fixture") && !containsText(screen, "Late import fixture"),
+                            "Late worker cannot overwrite successful retry");
+                });
+                check(published.equals(prefs.getString(StrategyWidgetSummary.KEY, "")),
+                        "Cancel, timeout and retry do not change the consented widget");
+            } finally { stalled.release.countDown(); }
+        }
+    }
+
     private void checkSelectedHistoryFlow() throws Exception {
         Context context = getTargetContext();
         ResearchActivity activity = (ResearchActivity) startActivitySync(
@@ -245,8 +306,14 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(unadjusted),
                     new ResearchActivity.CsvMetadata("XPAR:EF", "EUR", "Synthetic raw CSV", false, true)));
             awaitHistoryImport(activity);
-            runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
-                    "Associer la clôture à une position").isEnabled(), "Documented raw CSV enables association"));
+            runOnMainSync(() -> {
+                check(findButton(activity.getWindow().getDecorView(),
+                        "Associer la clôture à une position").isEnabled(), "Documented raw CSV enables association");
+                check(!findButton(activity.getWindow().getDecorView(),
+                        "Afficher le résumé de cette analyse dans le widget").isEnabled()
+                        && activity.showShareConfirmation() == null,
+                        "Raw close may update a position but cannot publish an adjusted strategy");
+            });
             PriceHistory expected = PriceHistory.readCsv(new ByteArrayInputStream(unadjusted),
                     "XPAR:EF", "EUR", "Synthetic raw CSV", false, true, today);
             ActivityMonitor monitor = addMonitor(PositionsActivity.class.getName(), null, false);
@@ -295,8 +362,64 @@ public final class RuntimeSmoke extends Instrumentation {
             }
             check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
                     "No widget disclosure without explicit confirmation");
+            runOnMainSync(() -> {
+                android.app.AlertDialog cancel = activity.showShareConfirmation();
+                check(cancel != null && cancel.isShowing(), "Eligible import opens consent dialog");
+                check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                        "Opening consent does not disclose anything");
+                check(cancel.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).performClick(), "Cancel consent");
+            });
+            waitForIdleSync();
+            check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                    "Cancellation leaves previous summary unchanged");
+            runOnMainSync(() -> {
+                android.app.AlertDialog confirm = activity.showShareConfirmation();
+                check(confirm != null && confirm.isShowing(), "Consent can be reopened");
+                check(confirm.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick(), "Confirm sharing");
+            });
+            waitForIdleSync();
+            String published = prefs.getString(StrategyWidgetSummary.KEY, "");
+            check(published.equals(today + "|none"), "Only date and status persisted after consent");
+            runOnMainSync(() -> {
+                View rendered = OrionWidget.views(context, 100003, 2).apply(context, new FrameLayout(context));
+                String body = ((TextView) rendered.findViewById(R.id.body)).getText().toString();
+                check(body.contains(today.toString()) && body.contains("Aucun candidat technique")
+                        && !body.contains("XPAR:EF") && !body.contains("Synthetic CSV flow")
+                        && !body.contains("100"), "Consent renders minimal strategy data");
+            });
+            checkHistoryRecovery(activity, valid, published, prefs);
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> check(activity.showShareConfirmation() == null,
+                    "Rejected import cannot open consent dialog"));
+            check(published.equals(prefs.getString(StrategyWidgetSummary.KEY, "")),
+                    "Failed import does not overwrite previously consented summary");
+            runOnMainSync(() -> check(findButton(activity.getWindow().getDecorView(),
+                    "Masquer le résumé Stratégies du widget").performClick(), "Revoke sharing"));
+            check(!prefs.contains(StrategyWidgetSummary.KEY)
+                    && OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY),
+                    "Revocation removes stored summary and rendered content");
+            runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(valid), null));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                android.app.AlertDialog obsolete = activity.showShareConfirmation();
+                check(obsolete != null && obsolete.isShowing(), "Consent available after recovery");
+                activity.readHistory(() -> new ByteArrayInputStream(wrong), null);
+                check(obsolete.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick(),
+                        "Attempt confirmation after a new import has begun");
+            });
+            awaitHistoryImport(activity);
+            waitForIdleSync();
+            check(!prefs.contains(StrategyWidgetSummary.KEY), "Obsolete dialog cannot publish a summary");
         } finally {
-            runOnMainSync(activity::finish);
+            android.content.SharedPreferences.Editor restore = prefs.edit();
+            if (before == null) restore.remove(StrategyWidgetSummary.KEY);
+            else restore.putString(StrategyWidgetSummary.KEY, before);
+            restore.commit();
+            runOnMainSync(() -> {
+                OrionWidget.renderAll(context);
+                activity.finish();
+            });
         }
     }
 

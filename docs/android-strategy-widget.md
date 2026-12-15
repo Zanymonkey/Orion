@@ -34,3 +34,15 @@ développer l’actualisation privée avec consentement révocable. La
 couverture des opérations sur titres reste indispensable avant toute
 notification de seuil TWSE automatique (voir twse-quotes.md).
 Aucune surveillance automatique ni contournement de ce garde-fou.
+
+### Reprise d’une lecture interrompue
+
+Pendant l’import OHLC, « Annuler l’import » rend la main sans modifier
+le résumé précédemment partagé. Après 15 secondes, l’écran rend aussi
+la main et propose de réessayer avec un fichier local. Ce délai concerne
+l’interface : un fournisseur de documents peut continuer une lecture
+bloquée malgré l’interruption demandée. Deux lectures au maximum
+peuvent occuper un worker dans le processus, sans file d’attente. Si
+elles sont encore bloquées, l’app refuse une nouvelle lecture plutôt
+que d’accumuler des tâches. Une réponse tardive ne peut pas remplacer
+le résultat du nouvel import ni réactiver un ancien consentement.
