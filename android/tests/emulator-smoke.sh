@@ -54,6 +54,28 @@ if [[ "$expected_sdk" == 26 ]]; then
 else
     timeout 30 adb -s "$serial" shell wm dismiss-keyguard
 fi
+# Only in the fresh CI emulator, before installing either debug fixture.
+# Never try to replace an installed package with a differently signed APK.
+if [[ -n "${ORION_CI_RELEASE_FIXTURE:-}" ]]; then
+    package=org.orion.radar
+    [[ "$ORION_CI_RELEASE_FIXTURE" == "${RUNNER_TEMP:?}/orion-release-install/signed.apk" ]]
+    test -s "$ORION_CI_RELEASE_FIXTURE"
+    installed="$(timeout 10 adb -s "$serial" shell pm list packages "$package" | tr -d '\r')"
+    [[ -z "$installed" ]]
+    timeout 90 adb -s "$serial" install "$ORION_CI_RELEASE_FIXTURE" | tr -d '\r' | grep -Fx Success
+    launch="$(timeout 30 adb -s "$serial" shell am start -W -a android.intent.action.MAIN \
+        -c android.intent.category.LAUNCHER -n "$package/.MainActivity" | tr -d '\r')"
+    printf '%s\n' "$launch"
+    grep -Fx 'Status: ok' <<< "$launch"
+    sleep 1
+    timeout 10 adb -s "$serial" shell pidof "$package" | tr -d '\r' | grep -Ex '[0-9]+( [0-9]+)*'
+    # Remove the disposable release before existing debug/instrumentation checks.
+    timeout 30 adb -s "$serial" uninstall "$package" | tr -d '\r' | grep -Fx Success
+    installed="$(timeout 10 adb -s "$serial" shell pm list packages "$package" | tr -d '\r')"
+    [[ -z "$installed" ]]
+    echo "ORION_RELEASE_CLEAN_START_OK api=$expected_sdk"
+fi
+
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/debug/app-debug.apk
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 timeout 120 adb -s "$serial" shell am instrument -w -r org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt
