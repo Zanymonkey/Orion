@@ -17,7 +17,9 @@ import org.json.JSONObject;
 final class PublicAlertInbox {
     static final String KEY = "alerts_inbox_v1";
     static final String ERROR = "alerts_error";
-    private static final int LIMIT = 50;
+    static final int CACHE_LIMIT = 50;
+    // The existing transport byte ceiling still applies before JSON parsing.
+    private static final int WIRE_LIMIT = 256;
 
     record Entry(String id, Instant date, String priority, String title, String summary) {}
     record Bulletin(Instant date, List<Entry> entries) {}
@@ -27,13 +29,13 @@ final class PublicAlertInbox {
         return context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
     }
 
-    private static Bulletin parse(JSONObject data, Instant now) throws JSONException {
+    private static Bulletin parse(JSONObject data, Instant now, int recordLimit) throws JSONException {
         if (data.getInt("schema_version") != 1) throw new IllegalArgumentException("Schéma d’alertes inconnu.");
         Instant date = Instant.parse(data.getString("updated_at"));
         // Accept no future publications. A bad refresh cannot overwrite the last good bulletin.
         if (date.isAfter(now)) throw new IllegalArgumentException("Date du flux future.");
         JSONArray list = data.getJSONArray("alerts");
-        if (list.length() > LIMIT) throw new IllegalArgumentException("Trop d’alertes.");
+        if (list.length() > recordLimit) throw new IllegalArgumentException("Trop d’alertes.");
         List<Entry> ordered = new ArrayList<>();
         for (int i = 0; i < list.length(); i++) {
             JSONObject item = list.getJSONObject(i);
@@ -49,7 +51,10 @@ final class PublicAlertInbox {
         ordered.sort(Comparator.comparing(Entry::date).reversed().thenComparing(Entry::id));
         Set<String> seen = new HashSet<>();
         List<Entry> unique = new ArrayList<>();
-        for (Entry entry : ordered) if (seen.add(entry.id())) unique.add(entry);
+        for (Entry entry : ordered) {
+            if (seen.add(entry.id())) unique.add(entry);
+            if (unique.size() == CACHE_LIMIT) break;
+        }
         return new Bulletin(date, unique);
     }
 
@@ -65,13 +70,13 @@ final class PublicAlertInbox {
     static Bulletin cached(Context context, Instant now) {
         String stored = prefs(context).getString(KEY, "");
         if (stored.isEmpty()) return null;
-        try { return parse(new JSONObject(stored), now); }
+        try { return parse(new JSONObject(stored), now, CACHE_LIMIT); }
         catch (JSONException | RuntimeException ignored) { return null; }
     }
 
     static synchronized void accept(Context context, JSONObject data, Instant now) throws JSONException {
         SharedPreferences store = prefs(context);
-        Bulletin bulletin = parse(data, now);
+        Bulletin bulletin = parse(data, now, WIRE_LIMIT);
         if (!AlertPolicy.notOlder(bulletin.date(), store.getString("alerts_date", "")))
             throw new IllegalArgumentException("Flux plus ancien que le cache.");
         List<Entry> entries = bulletin.entries();

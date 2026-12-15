@@ -63,6 +63,9 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         }
         label(entries, "Dernier bulletin enregistré : " + WidgetStatus.freshness(bulletin.date().toString(), now, 48));
         if (bulletin.entries().isEmpty()) label(entries, "Aucune alerte dans ce bulletin.");
+        else if (bulletin.entries().size() == PublicAlertInbox.CACHE_LIMIT) {
+            label(entries, "Les 50 alertes les plus récentes du bulletin sont affichées.");
+        }
         for (PublicAlertInbox.Entry e : bulletin.entries()) {
             String priority;
             switch (e.priority()) {

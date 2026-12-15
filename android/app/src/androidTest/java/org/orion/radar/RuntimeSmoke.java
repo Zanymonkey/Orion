@@ -772,6 +772,55 @@ public final class RuntimeSmoke extends Instrumentation {
                 .put("title", title).put("summary", "Synthèse de test.");
     }
 
+    private void checkLargePublicAlertInbox(Context context, NotificationManager manager) throws Exception {
+        Instant first = Instant.now();
+        org.json.JSONArray wire = new org.json.JSONArray();
+        for (int i = 0; i < 50; i++) {
+            wire.put(alertFixture("fixture-large-" + i, first.minusSeconds(500 - i), "Older fixture " + i)
+                    .put("priority", "low"));
+        }
+        JSONObject bulletin = new JSONObject().put("schema_version", 1).put("updated_at", first.toString())
+                .put("alerts", wire);
+        PublicAlertInbox.accept(context, bulletin, first);
+        check(PublicAlertInbox.cached(context, first).entries().size() == 50, "50-record baseline accepted");
+
+        Instant latest = Instant.now();
+        wire.put(alertFixture("fixture-large-new", latest, "Priority fixture last on wire"));
+        bulletin.put("updated_at", latest.toString());
+        PublicAlertInbox.accept(context, bulletin, latest);
+        PublicAlertInbox.Bulletin saved = PublicAlertInbox.cached(context, latest);
+        check(saved.entries().size() == 50 && saved.entries().get(0).id().equals("fixture-large-new")
+                && saved.entries().stream().noneMatch(entry -> entry.id().equals("fixture-large-0")),
+                "51 valid records accept and keep exactly the newest 50");
+        check(awaitNotifications(manager, 1)
+                && "Priority fixture last on wire".contentEquals(manager.getActiveNotifications()[0]
+                    .getNotification().extras.getCharSequence(android.app.Notification.EXTRA_TEXT)),
+                "Prioritized alert beyond old wire cap notifies");
+        manager.cancelAll();
+        check(awaitNotifications(manager, 0), "Clear new fixture notification");
+
+        wire.put(alertFixture("fixture-large-new", first.minusSeconds(501), "Old duplicate"));
+        PublicAlertInbox.accept(context, bulletin, latest);
+        check(saved.equals(PublicAlertInbox.cached(context, latest)), "Deduplication does not consume any slot");
+        SystemClock.sleep(250);
+        check(manager.getActiveNotifications().length == 0, "Large bulletin retry does not notify twice");
+
+        wire.put(new JSONObject().put("id", "invalid-outside-window"));
+        try {
+            PublicAlertInbox.accept(context, bulletin, latest);
+            throw new AssertionError("Malformed wire record accepted");
+        } catch (org.json.JSONException expected) { PublicAlertInbox.refreshFailed(context); }
+        check(saved.equals(PublicAlertInbox.cached(context, latest)), "Malformed large bulletin retains good cache");
+
+        org.json.JSONArray excessive = new org.json.JSONArray();
+        for (int i = 0; i < 257; i++) excessive.put(wire.getJSONObject(0));
+        try {
+            PublicAlertInbox.accept(context, bulletin.put("alerts", excessive), latest);
+            throw new AssertionError("Unbounded number of wire records accepted");
+        } catch (IllegalArgumentException expected) { PublicAlertInbox.refreshFailed(context); }
+        check(saved.equals(PublicAlertInbox.cached(context, latest)), "Oversized bulletin retains good cache");
+    }
+
     private void checkPublicAlertInbox(Context context) throws Exception {
         android.content.SharedPreferences cache = PublicAlertInbox.prefs(context);
         String[] keys = {PublicAlertInbox.KEY, PublicAlertInbox.ERROR, "alerts_date", "alerts_count",
@@ -819,6 +868,7 @@ public final class RuntimeSmoke extends Instrumentation {
             PublicAlertInbox.accept(context, data, Instant.now());
             SystemClock.sleep(250);
             check(manager.getActiveNotifications().length == 0, "Opening cache and repeating same feed never notify");
+            checkLargePublicAlertInbox(context, manager);
         } finally {
             LocalAlertNotifications.disable(context);
             android.content.SharedPreferences.Editor cleanup = cache.edit();
