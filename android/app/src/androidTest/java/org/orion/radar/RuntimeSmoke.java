@@ -118,14 +118,31 @@ public final class RuntimeSmoke extends Instrumentation {
         JSONObject metadata = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
         metadata.put("symbol", "XPAR:TEST");
         metadata.put("price_basis", "raw");
-        check(!PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
-                .canAssociatePosition(), "Adjusted JSON cannot also declare a usable raw close");
+        try {
+            PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)));
+            throw new AssertionError("Contradictory adjusted/raw JSON accepted");
+        } catch (IllegalArgumentException expected) {
+            // Neither analysis nor association may trust contradictory declarations.
+        }
+        metadata.remove("adjusted");
+        try {
+            PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)));
+            throw new AssertionError("Raw JSON missing its boolean declaration accepted");
+        } catch (IllegalArgumentException expected) {
+            // An explicit false boolean is required for raw.
+        }
         metadata.put("adjusted", false);
         check(PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
                 .canAssociatePosition(), "JSON explicitly documented raw is eligible");
         metadata.remove("price_basis");
         check(!PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
                 .canAssociatePosition(), "Legacy false flag alone does not confirm the close is raw");
+        metadata.put("adjusted", true);
+        metadata.put("price_basis", "unrecognized");
+        PriceHistory unknown = PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)));
+        check(!unknown.adjusted() && !unknown.canAssociatePosition()
+                && !ResearchActivity.summarize(unknown, start.plusDays(61)).contains("Backtest historique"),
+                "Unrecognized basis remains readable but cannot enable analysis requiring adjustment");
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
         check(report.contains("Volatilité / risque baissier par observation importée")
