@@ -1,7 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T21:58:52Z",
+  "updated_at": "2026-12-15T22:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-ffm-green-bay-debt-offtake-indications",
+      "published_at": "2026-12-15T22:27:00Z",
+      "title": "FireFly Metals : offres indicatives de financement et d'achat de cuivre pour Green Bay",
+      "summary": "Des banques et acheteurs de concentré ont remis des propositions indicatives, et des agences de crédit export ont fourni des lettres de soutien. La capacité d'endettement estimée, déjà annoncée en août, dépasse 350 M USD; elle est désormais étayée par plusieurs propositions. Liquidités et placements de 349,7 M AUD au 30 septembre, coût initial préliminaire de 516 M AUD. Potentiel de financement moins dilutif et de diversification de l'offre de cuivre canadien. Aucun crédit ni contrat d'achat définitif signé.",
+      "priority": "high",
+      "ticker": "FFM",
+      "sources": [
+        "https://markets.chroniclejournal.com/chroniclejournal/article/gnwcq-2026-12-15-firefly-receives-favourable-indicative-offers-for-debt-and-offtake",
+        "https://www.stocktitan.net/news/FFMFF/fire-fly-receives-favourable-indicative-offers-for-debt-and-tri53jkljw4i.html"
+      ],
+      "horizon": "18–60 mois",
+      "risks": "Propositions non contraignantes, prix du cuivre, permis, dépassements de coûts et crédits fiscaux conditionnels. Vérifier étude de faisabilité définitive et décision d'investissement mi-2027, contrats et conditions de dette."
+    },
+    {
+      "id": "2026-12-15-dar-tesb-collagen-jv-cancelled",
+      "published_at": "2026-12-15T22:15:00Z",
+      "title": "Darling Ingredients / Tessenderlo : abandon de la coentreprise collagène et gélatine",
+      "summary": "Les deux groupes renoncent au rapprochement de Rousselot et PB Leiner après discussions avec les autorités de concurrence; les conditions réglementaires potentielles auraient compromis l'intérêt économique de l'opération. Aucun frais de résiliation. Perte des synergies potentielles; maintien de deux acteurs indépendants et poursuite des investissements propres de Darling.",
+      "priority": "medium",
+      "ticker": "DAR",
+      "sources": [
+        "https://www.stocktitan.net/news/DAR/darling-ingredients-announces-mutual-decision-to-conclude-joint-xhjnmlul61kl.html",
+        "https://www.stocktitan.net/sec-filings/DAR/8-k-darling-ingredients-inc-reports-material-event-a9078302ed0a.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Concurrence, marges, dépenses d'expansion et demande de peptides de collagène. Vérifier investissements autonomes, croissance et rentabilité des divisions; synergies abandonnées non chiffrées."
+    },
+    {
+      "id": "2026-12-15-glxy-445m-exchangeable-notes-repaid",
+      "published_at": "2026-12-15T22:15:00Z",
+      "title": "Galaxy Digital : remboursement intégral de 445 M USD d'obligations échangeables",
+      "summary": "Le 15 décembre, Galaxy Digital Holdings LP rembourse à échéance les 445 M USD de principal restant sur ses obligations échangeables à 3 %, en utilisant sa trésorerie. La dette arrivant à échéance est éteinte, mais le décaissement réduit les liquidités disponibles; impact net sur la flexibilité financière à apprécier face aux investissements dans les centres de données et aux activités numériques.",
+      "priority": "medium",
+      "ticker": "GLXY",
+      "sources": [
+        "https://www.stocktitan.net/sec-filings/GLXY/8-k-galaxy-digital-inc-reports-material-event-6ab57365aeb1.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Trésorerie résiduelle, endettement consolidé, financement des projets, volatilité crypto. Vérifier prochain bilan et flux de trésorerie; aucune amélioration de la dette nette déduite automatiquement."
+    },
+    {
+      "id": "2026-12-15-eght-2031-credit-refinancing",
+      "published_at": "2026-12-15T22:10:00Z",
+      "title": "8x8 : refinancement sécurisé de 100 M USD et tranche conditionnelle de 200 M USD",
+      "summary": "Accord signé le 14 décembre et publié le 15 à 17 h 10 EST. Prêt à échéance décembre 2031 de 300 M USD maximum; 100 M USD tirés à la signature pour rembourser notamment 95 M USD de dette antérieure. Tranche de 200 M USD conditionnelle destinée aux obligations convertibles 2028 à 4 %. Nouveau taux SOFR avec plancher 2 % + marge initiale 6,25 %. Risque de maturité réduit, mais coût de financement et sûretés importants.",
+      "priority": "high",
+      "ticker": "EGHT",
+      "sources": [
+        "https://www.stocktitan.net/news/EGHT/8x8-secures-new-term-loan-facility-of-up-to-300-5cyp74ahc8b9.html",
+        "https://www.stocktitan.net/sec-filings/EGHT/8-k-8x8-inc-de-reports-material-event-8124b7a8acff.html"
+      ],
+      "horizon": "6–48 mois",
+      "risks": "Taux variable, sûretés sur la quasi-totalité des actifs, clauses de liquidité et levier, conditions de tirage dont ratio de levier de premier rang <=2,5. Vérifier remboursement des convertibles et couverture des intérêts."
+    },
+    {
+      "id": "2026-12-15-trib-nasdaq-otc-transition",
+      "published_at": "2026-12-15T22:06:00Z",
+      "title": "Trinity Biotech : abandon du maintien au Nasdaq et transition vers OTC",
+      "summary": "Le conseil décide de ne plus poursuivre le plan de conformité Nasdaq malgré un délai jusqu'au 31 décembre. Demande de cotation OTC déposée, transition attendue dans les prochains jours sous conditions. La société envisage des financements distincts pour le diagnostic établi et Precision Health, encore largement précommercial. Risque accru de liquidité boursière et d'accès au capital; aucun financement nouveau confirmé.",
+      "priority": "high",
+      "ticker": "TRIB",
+      "sources": [
+        "https://www.stocktitan.net/news/TRIB/trinity-biotech-announces-transition-from-nasdaq-to-otc-amgr7ml4zpxd.html",
+        "https://www.stocktitan.net/sec-filings/TRIB/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Restrictions d'accès OTC, spreads, dette et dilution, financement du développement. Vérifier date, segment et symbole OTC, conditions des créanciers et éventuelle séparation de Precision Health."
+    },
     {
       "id": "2026-12-15-dan-pcar-driveline-jv",
       "published_at": "2026-12-15T21:30:00Z",
@@ -645,76 +714,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Comptes non audités et situation de trésorerie arrêtée au 30 juin, non représentative nécessairement de décembre. Actifs numériques distincts de la trésorerie. Vérifier liquidités actuelles, clôture de la fusion, placement privé, dilution et revenus réels des activités IA."
-    },
-    {
-      "id": "2026-12-14-kdk-ikea-driverless-commercial",
-      "published_at": "2026-12-14T22:00:00Z",
-      "title": "Kodiak AI : lancement d’un service routier autonome quotidien pour IKEA",
-      "summary": "Kodiak annonce le 14 décembre à 17 h EST le passage à des livraisons quotidiennes sans conducteur à bord entre Dallas et Houston pour IKEA, après un premier trajet le 5 décembre. Le service débute avec un seul camion selon FreightWaves. Les quatre années de collaboration ont représenté près de 1 400 chargements et plus de 800 000 miles, principalement avec conducteur de sécurité. Ce jalon commercial peut permettre de valider les coûts et la fiabilité du transport autonome sur autoroute.",
-      "priority": "medium",
-      "ticker": "KDK",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
-        "https://www.freightwaves.com/news/kodiak-ikea-driverless-highway-launch"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Déploiement initial très limité, coûts du matériel et de supervision, sécurité, responsabilité, réglementation, concurrence, besoins de capitaux. Tarifs et rentabilité non communiqués. Vérifier croissance de la flotte, utilisation, incidents et marge par trajet."
-    },
-    {
-      "id": "2026-12-14-orcl-q2-fy27-ai-capex",
-      "published_at": "2026-12-14T21:05:00Z",
-      "title": "Oracle : accélération du cloud IA, mais flux de trésorerie disponible très négatif",
-      "summary": "T2 fiscal 2027 : chiffre d’affaires de 22,1 Md USD (+38 %), infrastructure cloud de 10 Md USD (+146 %), engagements de prestations restants de 638 Md USD et 42 Md USD de nouveaux contrats cloud durant le trimestre. Flux de trésorerie disponible de -24,4 Md USD. Investissements annuels prévus de 90–95 Md USD maintenus. La direction estime son cycle d’investissement jusqu’en 2030 financé hors refinancement de dette existante. Signal de demande pour semi-conducteurs, alimentation électrique, refroidissement et centres de données, contrebalancé par les besoins de financement.",
-      "priority": "high",
-      "ticker": "ORCL",
-      "sources": [
-        "https://finviz.com/news/433350/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion",
-        "https://www.investing.com/news/earnings/oracle-earnings-beat-by-015-revenue-topped-estimates-5085873"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Dette et refinancement, concentration des clients, exécution des projets, disponibilité électrique, dépendance aux prépaiements et financements fournisseurs. Vérifier conversion des engagements en revenus et retour à un flux de trésorerie positif ; objectifs prospectifs non garantis."
-    },
-    {
-      "id": "2026-12-14-slte-fulcrum-merger-closing",
-      "published_at": "2026-12-14T21:05:00Z",
-      "title": "Slate Medicines : fusion avec Fulcrum et placement de 245 M USD finalisés",
-      "summary": "Clôture confirmée de la fusion annoncée précédemment et du placement privé de 245 M USD. La société issue de l’opération prévoit de commencer à coter au Nasdaq sous SLTE le 15 décembre. La trésorerie combinée devrait financer les opérations jusque dans 2029 selon la direction. Développement de traitements expérimentaux de la migraine ciblant PACAP/VIP, avec premières données de phase 1 attendues mi-2027. Le nouvel élément est la réalisation effective du financement et de la fusion, non une nouvelle preuve d’efficacité.",
-      "priority": "medium",
-      "ticker": "SLTE",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/14/3421183/0/en/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing.html"
-      ],
-      "horizon": "18–48 mois",
-      "risks": "Stade clinique précoce, dilution, consommation de trésorerie, concurrence et risque réglementaire. Vérifier début effectif de cotation, structure du capital, résultats de sécurité et pharmacocinétique, puis efficacité en phase 2."
-    },
-    {
-      "id": "2026-12-14-us-vietnam-trade-joint-statement",
-      "published_at": "2026-12-14T20:50:00Z",
-      "title": "États-Unis–Vietnam : déclaration commerciale signée au G20 et engagements industriels",
-      "summary": "Reuters annonce la signature à 15 h 50 EST, actualisation à 15 h 59 EST (21 h 59 en France, après la dernière vérification). La Maison-Blanche et le ministère vietnamien confirment une déclaration commune sur la conclusion substantielle des négociations, l’accord restant à finaliser. Suppression prévue de la plupart des droits vietnamiens sur les biens américains ; annonces industrielles civiles comprenant une vente Boeing allant jusqu’à 20 avions 777-9, évaluée à 13,2 Md USD par la Maison-Blanche, et des accords de motorisation et de location. Les annonces d’achats étaient déjà partiellement publiques ; la signature est le fait nouveau.",
-      "priority": "high",
-      "ticker": "BA",
-      "sources": [
-        "https://ca.marketscreener.com/news/trump-vietnamese-president-lam-sign-trade-agreement-ce7850dedd8bf420",
-        "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
-        "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Texte définitif, entrée en vigueur, droits américains sur les importations vietnamiennes, règles d’origine, caractère ferme des commandes aéronautiques, calendrier des livraisons. Valeur annoncée distincte du revenu comptabilisé. Effets possibles sur les chaînes d’approvisionnement asiatiques et les exportateurs agricoles américains."
-    },
-    {
-      "id": "2026-12-14-kura-ziftomenib-ash",
-      "published_at": "2026-12-14T20:45:00Z",
-      "title": "Kura Oncology / Kyowa Kirin : nouvelles données sur le ziftomenib en première ligne",
-      "summary": "Communiqué du 14 décembre relayé à 15 h 45 EST : dans KOMET-007, la combinaison avec quizartinib et chimiothérapie a produit 26/26 rémissions complètes composites chez les patients évaluables, dont 24 rémissions complètes; 29 patients traités, trois sortis avant évaluation. Dans un autre bras, 34/40 rémissions composites avec venetoclax/azacitidine, durée médiane non atteinte après 14,9 mois de suivi. Ces données soutiennent le développement en première ligne et la phase 3 KOMET-017, avec potentiel d'élargissement commercial si confirmé.",
-      "priority": "medium",
-      "ticker": "KURA",
-      "sources": [
-        "https://www.stocktitan.net/news/KURA/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-qstvd33dn6cj.html",
-        "https://kkna-public-relation-frontend-uat.azurewebsites.net/media-center/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-ziftomenib-s-potential-best-in-class-profile-across-multiple-aml-settings-genotypes-and-combination-regimens/"
-      ],
-      "horizon": "18–48 mois",
-      "risks": "Petits effectifs, absence de comparaison randomisée dans ces bras, suivi court du quadruplet; 26/29 événements indésirables apparus sous traitement de grade 3 ou supérieur, dont 8/29 attribués au ziftomenib. Risques cliniques, réglementaires, concurrentiels et de financement. Vérifier phase 3, survie, tolérance et conférence du 15 décembre; aucune extension d'indication acquise."
     }
   ]
 }

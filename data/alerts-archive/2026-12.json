@@ -2,6 +2,76 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-14-kdk-ikea-driverless-commercial",
+      "published_at": "2026-12-14T22:00:00Z",
+      "title": "Kodiak AI : lancement d’un service routier autonome quotidien pour IKEA",
+      "summary": "Kodiak annonce le 14 décembre à 17 h EST le passage à des livraisons quotidiennes sans conducteur à bord entre Dallas et Houston pour IKEA, après un premier trajet le 5 décembre. Le service débute avec un seul camion selon FreightWaves. Les quatre années de collaboration ont représenté près de 1 400 chargements et plus de 800 000 miles, principalement avec conducteur de sécurité. Ce jalon commercial peut permettre de valider les coûts et la fiabilité du transport autonome sur autoroute.",
+      "priority": "medium",
+      "ticker": "KDK",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+        "https://www.freightwaves.com/news/kodiak-ikea-driverless-highway-launch"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Déploiement initial très limité, coûts du matériel et de supervision, sécurité, responsabilité, réglementation, concurrence, besoins de capitaux. Tarifs et rentabilité non communiqués. Vérifier croissance de la flotte, utilisation, incidents et marge par trajet."
+    },
+    {
+      "id": "2026-12-14-orcl-q2-fy27-ai-capex",
+      "published_at": "2026-12-14T21:05:00Z",
+      "title": "Oracle : accélération du cloud IA, mais flux de trésorerie disponible très négatif",
+      "summary": "T2 fiscal 2027 : chiffre d’affaires de 22,1 Md USD (+38 %), infrastructure cloud de 10 Md USD (+146 %), engagements de prestations restants de 638 Md USD et 42 Md USD de nouveaux contrats cloud durant le trimestre. Flux de trésorerie disponible de -24,4 Md USD. Investissements annuels prévus de 90–95 Md USD maintenus. La direction estime son cycle d’investissement jusqu’en 2030 financé hors refinancement de dette existante. Signal de demande pour semi-conducteurs, alimentation électrique, refroidissement et centres de données, contrebalancé par les besoins de financement.",
+      "priority": "high",
+      "ticker": "ORCL",
+      "sources": [
+        "https://finviz.com/news/433350/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion",
+        "https://www.investing.com/news/earnings/oracle-earnings-beat-by-015-revenue-topped-estimates-5085873"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Dette et refinancement, concentration des clients, exécution des projets, disponibilité électrique, dépendance aux prépaiements et financements fournisseurs. Vérifier conversion des engagements en revenus et retour à un flux de trésorerie positif ; objectifs prospectifs non garantis."
+    },
+    {
+      "id": "2026-12-14-slte-fulcrum-merger-closing",
+      "published_at": "2026-12-14T21:05:00Z",
+      "title": "Slate Medicines : fusion avec Fulcrum et placement de 245 M USD finalisés",
+      "summary": "Clôture confirmée de la fusion annoncée précédemment et du placement privé de 245 M USD. La société issue de l’opération prévoit de commencer à coter au Nasdaq sous SLTE le 15 décembre. La trésorerie combinée devrait financer les opérations jusque dans 2029 selon la direction. Développement de traitements expérimentaux de la migraine ciblant PACAP/VIP, avec premières données de phase 1 attendues mi-2027. Le nouvel élément est la réalisation effective du financement et de la fusion, non une nouvelle preuve d’efficacité.",
+      "priority": "medium",
+      "ticker": "SLTE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421183/0/en/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing.html"
+      ],
+      "horizon": "18–48 mois",
+      "risks": "Stade clinique précoce, dilution, consommation de trésorerie, concurrence et risque réglementaire. Vérifier début effectif de cotation, structure du capital, résultats de sécurité et pharmacocinétique, puis efficacité en phase 2."
+    },
+    {
+      "id": "2026-12-14-us-vietnam-trade-joint-statement",
+      "published_at": "2026-12-14T20:50:00Z",
+      "title": "États-Unis–Vietnam : déclaration commerciale signée au G20 et engagements industriels",
+      "summary": "Reuters annonce la signature à 15 h 50 EST, actualisation à 15 h 59 EST (21 h 59 en France, après la dernière vérification). La Maison-Blanche et le ministère vietnamien confirment une déclaration commune sur la conclusion substantielle des négociations, l’accord restant à finaliser. Suppression prévue de la plupart des droits vietnamiens sur les biens américains ; annonces industrielles civiles comprenant une vente Boeing allant jusqu’à 20 avions 777-9, évaluée à 13,2 Md USD par la Maison-Blanche, et des accords de motorisation et de location. Les annonces d’achats étaient déjà partiellement publiques ; la signature est le fait nouveau.",
+      "priority": "high",
+      "ticker": "BA",
+      "sources": [
+        "https://ca.marketscreener.com/news/trump-vietnamese-president-lam-sign-trade-agreement-ce7850dedd8bf420",
+        "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+        "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Texte définitif, entrée en vigueur, droits américains sur les importations vietnamiennes, règles d’origine, caractère ferme des commandes aéronautiques, calendrier des livraisons. Valeur annoncée distincte du revenu comptabilisé. Effets possibles sur les chaînes d’approvisionnement asiatiques et les exportateurs agricoles américains."
+    },
+    {
+      "id": "2026-12-14-kura-ziftomenib-ash",
+      "published_at": "2026-12-14T20:45:00Z",
+      "title": "Kura Oncology / Kyowa Kirin : nouvelles données sur le ziftomenib en première ligne",
+      "summary": "Communiqué du 14 décembre relayé à 15 h 45 EST : dans KOMET-007, la combinaison avec quizartinib et chimiothérapie a produit 26/26 rémissions complètes composites chez les patients évaluables, dont 24 rémissions complètes; 29 patients traités, trois sortis avant évaluation. Dans un autre bras, 34/40 rémissions composites avec venetoclax/azacitidine, durée médiane non atteinte après 14,9 mois de suivi. Ces données soutiennent le développement en première ligne et la phase 3 KOMET-017, avec potentiel d'élargissement commercial si confirmé.",
+      "priority": "medium",
+      "ticker": "KURA",
+      "sources": [
+        "https://www.stocktitan.net/news/KURA/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-qstvd33dn6cj.html",
+        "https://kkna-public-relation-frontend-uat.azurewebsites.net/media-center/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-ziftomenib-s-potential-best-in-class-profile-across-multiple-aml-settings-genotypes-and-combination-regimens/"
+      ],
+      "horizon": "18–48 mois",
+      "risks": "Petits effectifs, absence de comparaison randomisée dans ces bras, suivi court du quadruplet; 26/29 événements indésirables apparus sous traitement de grade 3 ou supérieur, dont 8/29 attribués au ziftomenib. Risques cliniques, réglementaires, concurrentiels et de financement. Vérifier phase 3, survie, tolérance et conférence du 15 décembre; aucune extension d'indication acquise."
+    },
+    {
       "id": "2026-12-14-are-credit-consolidation",
       "published_at": "2026-12-14T19:15:00Z",
       "title": "Aecon : consolidation des lignes de crédit à 1 Md CAD jusqu’en 2030",
