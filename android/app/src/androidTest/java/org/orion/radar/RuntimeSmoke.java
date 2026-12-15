@@ -1258,6 +1258,17 @@ public final class RuntimeSmoke extends Instrumentation {
             check(LocalAlertNotifications.status(context).startsWith("Actualisation non"), "Missing schedule is visible");
             check(LocalAlertNotifications.enable(context), "Explicit re-enable restores existing schedule");
             check(LocalAlertNotifications.status(context).startsWith("Activées"), "Schedule restored");
+            var preferences = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE);
+            check(preferences.edit().putInt("seen_publication", 7).commit(), "Corrupt cursor fixture");
+            check(LocalAlertNotifications.status(context).startsWith("État local invalide"), "Invalid cursor visible");
+            Instant invalidCursorDate = Instant.now();
+            LocalAlertNotifications.afterFeed(context, invalidCursorDate, invalidCursorDate, "Invalid cursor fixture");
+            check(notifications.getActiveNotifications().length == 0, "Invalid cursor cannot notify");
+            check(Integer.valueOf(7).equals(preferences.getAll().get("seen_publication")), "No implicit cursor reset");
+            check(!LocalAlertNotifications.enable(context), "No implicit repair of corrupt consent");
+            LocalAlertNotifications.disable(context);
+            check(LocalAlertNotifications.enable(context), "Explicit opt-in recovers invalid cursor");
+            check(LocalAlertNotifications.status(context).startsWith("Activées"), "Repaired cursor visible");
             Instant future = Instant.now().plusSeconds(60);
             LocalAlertNotifications.afterFeed(context, future, future, "Future fixture");
             SystemClock.sleep(250);

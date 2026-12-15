@@ -28,3 +28,11 @@ publiques sont consommés par Android sans Dot, mais leur mise à jour
 automatique n’est pas assurée par le collecteur RSS. Les dates de dernière
 collecte réussie sont distinctes des heures de vérification et des dates
 de publication des nouvelles. Aucune donnée de positions n’est publiée.
+
+### 15 décembre — état local des notifications publiques
+
+CI de référence : [Android API 26 et 35](https://github.com/Zanymonkey/Orion/actions/runs/49639892991) sur `abc0ee8b0052c45ff881e293538c6d6741e1c6ae`. Les tests de signature à clé jetable, installation, widget et continuité ont réussi ; aucun essai physique ni certificat permanent.
+
+Un curseur local de consentement ou de dernière publication absent, illisible, de type incorrect, inversé ou futur bloque les notifications sans faire échouer le bulletin valide. Aucun rejeu ni réparation implicite. L’écran indique de vérifier l’horloge puis de désactiver et réactiver l’option ; la réactivation volontaire ignore les publications antérieures. Les seuils de fraîcheur et le comportement de non-rejeu sont inchangés. Cette modification ne déclenche aucune alerte de position, notamment TWSE.
+
+39 contrôles Java locaux sur la politique, dont 12 nouveaux ; test Android de corruption et récupération ajouté à la CI existante, à valider avant fusion. Pas de nouvelle permission, dépendance, source ou tâche. Prochaine reprise : vérifier la CI exacte du candidat, puis données autorisées, distribution signée et validation physique. Pas de nouvelle licence présumée ; aucun jeu de données publié.
