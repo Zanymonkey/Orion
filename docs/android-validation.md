@@ -143,3 +143,19 @@ Reprise : vérifier le SHA exact du PR et sa CI avant fusion, corriger si néces
 puis poursuivre le parcours de données autorisées et le test réel du widget.
 Ne pas activer d'alerte automatique sur clôture TWSE brute sans couverture vérifiée
 des opérations sur titres et base de comparaison compatible.
+
+### Taille du bulletin public
+
+Le lecteur Android accepte jusqu’à 256 enregistrements à la réception,
+sous le plafond de transport existant de 512 Kio. Il valide tous les
+enregistrements avant de trier du plus récent au plus ancien et de
+dédupliquer par identifiant. Le widget et l’écran conservent au plus les
+50 alertes uniques les plus récentes ; ce nombre ne représente pas un
+historique complet. Un bulletin invalide ne remplace jamais le dernier
+bulletin valide. La règle de notification et de non-rejeu est inchangée.
+
+Les anciens APK restent limités à 50 enregistrements entrants. Le
+producteur doit donc limiter le fichier public `data/alerts.json` à 50
+alertes et archiver les alertes sortantes séparément sans les supprimer
+de l’historique. Cette compatibilité de publication est distincte du
+lecteur et doit être vérifiée avant tout premier dépassement.
