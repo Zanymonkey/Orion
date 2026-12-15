@@ -1,7 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T13:58:52Z",
+  "updated_at": "2026-12-15T14:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-genc-fy2026-backlog-surge",
+      "published_at": "2026-12-15T14:00:00Z",
+      "title": "Gencor : carnet de commandes multiplié par 3,7 et amélioration des marges",
+      "summary": "Le fabricant de machines pour infrastructures routières annonce un carnet de 87,3 M USD au 1er décembre 2026 contre 23,6 M USD un an plus tôt. Le chiffre d’affaires annuel atteint 119,2 M USD (+3,3 %) et le résultat opérationnel 18,5 M USD contre 14,0 M USD. Au quatrième trimestre, les ventes progressent de 48,9 %. La visibilité commerciale et le levier opérationnel s’améliorent, sous réserve de conversion du carnet en ventes.",
+      "priority": "high",
+      "ticker": "GENC",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/15/3421655/10148/en/gencor-releases-fourth-quarter-and-fiscal-year-2026-results.html",
+        "https://www.quiverquant.com/news/Gencor%2BIndustries%2BReports%2BHigher%2BFourth-Quarter%2BRevenue%2C%2BFull-Year%2BProfit%2BGrowth%2Band%2BRecord%2BBacklog"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Conversion et annulations du carnet, cyclicité des travaux routiers, financement public américain, coûts industriels. Vérifier la loi pluriannuelle de financement routier et les prochaines marges."
+    },
+    {
+      "id": "2026-12-15-vxrt-medigen-norovirus-license",
+      "published_at": "2026-12-15T14:00:00Z",
+      "title": "Vaxart / Medigen : licence asiatique et phase 2 financée par le partenaire",
+      "summary": "Medigen (TPEx 6547) obtient des droits régionaux sur le candidat vaccin oral contre le norovirus et doit financer un essai de phase 2 à Taïwan attendu en 2027. Une souscription de 2 M USD au capital est prévue sous conditions ; environ 100 M USD de paiements d’étapes sont possibles mais non garantis, hors redevances. Vaxart conserve les droits hors territoires concédés. Le rapport trimestriel antérieur indiquait une autonomie financière jusqu’au deuxième trimestre 2027.",
+      "priority": "high",
+      "ticker": "VXRT",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/15/3421614/25416/en/vaxart-and-medigen-vaccine-biologics-announce-exclusive-regional-licensing-agreement-to-advance-oral-norovirus-vaccine-candidate-into-phase-2-development.html",
+        "https://www.sec.gov/Archives/edgar/data/72444/000143774926035291/vxrt20260930_10q.htm"
+      ],
+      "horizon": "6–60 mois",
+      "risks": "Risque de continuité d’exploitation, dilution, clôture de la souscription, échec clinique ou réglementaire. Vérifier financement complémentaire et démarrage de l’essai. Les paiements conditionnels ne sont pas des revenus acquis."
+    },
+    {
+      "id": "2026-12-15-fofo-first-robot-training-data-acceptance",
+      "published_at": "2026-12-15T14:00:00Z",
+      "title": "Hang Feng : première livraison de données robotiques acceptée par un client",
+      "summary": "Advance JV Group a accepté le 15 décembre une première livraison de données d’entraînement robotique. Les contrats annoncés les 4 et 8 décembre avec Advance JV et U Power totalisent 2,5 M USD fermes sur un maximum de 8 M USD. Le nouvel élément est l’acceptation effective, pas la signature des contrats. Le chiffre d’affaires semestriel de Hang Feng était de 362 511 USD au 30 juin 2026 ; la diversification pourrait donc être significative.",
+      "priority": "medium",
+      "ticker": "FOFO",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html",
+        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026097662/ea030376201ex99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026126459/ea0314033-424b5_hang.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Microcapitalisation spéculative, concentration clients, acceptation des lots restants, encaissement, marges inconnues et dilution potentielle via programme ATM de 4,79 M USD. Vérifier paiement de la première phase prévu au 15 janvier 2027 et livraison U Power prévue au 29 janvier."
+    },
     {
       "id": "2026-12-15-us-ppi-november-core-persistence",
       "published_at": "2026-12-15T13:30:00Z",
