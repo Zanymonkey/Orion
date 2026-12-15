@@ -5,13 +5,16 @@ from datetime import date
 import io
 import json
 import math
+import pathlib
 import re
 import sys
+import tempfile
 import unicodedata
 
 MAX_BYTES = 5_000_000
 MAX_BARS = 20_000
 FIELDS = ("date", "open", "high", "low", "close")
+REPO = pathlib.Path(__file__).resolve().parent
 
 
 def convert(raw, *, symbol, currency, source, adjusted=False, delimiter=",", today=None):
@@ -62,6 +65,22 @@ def convert(raw, *, symbol, currency, source, adjusted=False, delimiter=",", tod
                 adjusted=adjusted, bars=[bars[key] for key in sorted(bars)])
 
 
+def write_private_output(value, payload):
+    """Replace a private export only after successful conversion and complete write."""
+    path = pathlib.Path(value).expanduser().resolve()
+    if path == REPO or REPO in path.parents or any((p / ".git").exists() for p in path.parents):
+        raise ValueError("La sortie doit rester hors des dépôts Git.")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as handle:
+            temporary = pathlib.Path(handle.name)
+            handle.write(payload)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--symbol", required=True, help="Identifiant vérifié, idéalement PLACE:TICKER")
@@ -70,15 +89,23 @@ def main():
     parser.add_argument("--adjusted", action="store_true",
                         help="Uniquement si le fournisseur documente l’ajustement des quatre prix.")
     parser.add_argument("--delimiter", choices=(",", ";"), default=",")
+    parser.add_argument("--output", help="Fichier JSON privé hors Git ; remplacement atomique après validation")
     args = parser.parse_args()
+    output = vars(args).pop("output")
     try:
         converted = convert(sys.stdin.buffer.read(MAX_BYTES + 1), **vars(args))
-        payload = json.dumps(converted, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-        if len(payload.encode("utf-8")) + 1 > MAX_BYTES:
+        payload = json.dumps(converted, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8") + b"\n"
+        if len(payload) > MAX_BYTES:
             raise ValueError("JSON résultant supérieur à 5 Mo.")
     except (ValueError, csv.Error, OSError) as exc:
         parser.exit(2, f"Import refusé : {exc}\n")
-    sys.stdout.buffer.write(payload.encode("utf-8") + b"\n")
+    if output is None:
+        sys.stdout.buffer.write(payload)
+    else:
+        try:
+            write_private_output(output, payload)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"Écriture privée refusée : {type(exc).__name__}\n")
 
 
 if __name__ == "__main__":
