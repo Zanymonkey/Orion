@@ -1259,7 +1259,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 finish(Activity.RESULT_OK, result);
                 return;
             }
-            runOnMainSync(() -> checkRadarDuringOutage(getTargetContext()));
+            // Run cache/layout fixtures before MainActivity schedules its public network refresh.
+            checkUi(() -> {
+                checkRadarDuringOutage(getTargetContext());
+                checkCompactWidgetLayout(getTargetContext());
+            });
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
@@ -1285,7 +1289,6 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(v.findViewById(R.id.next) != null, "Widget navigation " + page);
                     }
                     checkStrategyWidget(a);
-                    checkCompactWidgetLayout(a);
                     CheckBox option = findOption(content, OrionWidget.PAGES[1]);
                     check(option != null && option.isChecked(), "Default page option");
                     option.performClick();
