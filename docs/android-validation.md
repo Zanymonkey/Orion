@@ -219,3 +219,18 @@ restent inchangés. La suite poursuit ensuite l’association existante.
 Ce test ne sélectionne aucun fichier dans DocumentsUI ; la remise d’un
 URI réel et la validation de la provenance via cette interface, le
 lanceur physique et l’essai sur téléphone restent distincts.
+
+
+## Ajout du widget depuis l’application
+
+Sur Android 8 ou plus, **Ajouter le widget à l’écran d’accueil** demande
+au lanceur compatible d’ouvrir sa confirmation. Un accord de l’API
+signifie seulement que la demande a été transmise : c’est la confirmation
+dans le lanceur qui ajoute le widget. Sinon, utiliser le sélecteur
+manuel. [Documentation Android](https://developer.android.com/develop/ui/views/appwidgets/discoverability).
+
+Le test émulateur exige une confirmation dans le vrai lanceur de test,
+un widget effectivement lié, le volet Radar avec la fraîcheur sur
+l’écran d’accueil, puis un appui sur **Volet suivant**, sans ouvrir
+l’application. Il ne couvre ni les lanceurs tiers, ni un téléphone
+physique, ni la version signée avec la future clé de distribution.

@@ -783,6 +783,95 @@ public final class RuntimeSmoke extends Instrumentation {
         android.util.Log.i("ORION_TEST", "ORION_SYSTEM_PICKER_CANCEL_OK api=" + android.os.Build.VERSION.SDK_INT);
     }
 
+    private static android.graphics.Rect visibleBounds(android.view.accessibility.AccessibilityNodeInfo node,
+            java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted) {
+        if (node == null) return null;
+        try {
+            if (node.isVisibleToUser() && wanted.test(node)) {
+                android.graphics.Rect bounds = new android.graphics.Rect();
+                node.getBoundsInScreen(bounds);
+                if (!bounds.isEmpty()) return bounds;
+            }
+            for (int i = 0; i < node.getChildCount(); i++) {
+                android.graphics.Rect hit = visibleBounds(node.getChild(i), wanted);
+                if (hit != null) return hit;
+            }
+            return null;
+        } finally { node.recycle(); }
+    }
+
+    private static android.graphics.Rect awaitLauncherNode(android.app.UiAutomation ui,
+            java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted, String failure) {
+        long deadline = SystemClock.elapsedRealtime() + 10_000;
+        do {
+            android.graphics.Rect match = visibleBounds(ui.getRootInActiveWindow(), wanted);
+            if (match != null) return match;
+            SystemClock.sleep(120);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError(failure + "; foreground=" + foregroundPackage(ui));
+    }
+
+    private static void tap(android.app.UiAutomation ui, android.graphics.Rect bounds) {
+        long now = SystemClock.uptimeMillis();
+        for (int action : new int[]{android.view.MotionEvent.ACTION_DOWN, android.view.MotionEvent.ACTION_UP}) {
+            android.view.MotionEvent event = android.view.MotionEvent.obtain(now, SystemClock.uptimeMillis(),
+                    action, bounds.exactCenterX(), bounds.exactCenterY(), 0);
+            try {
+                event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+                check(ui.injectInputEvent(event, true), "Tap landed in the visible launcher control");
+            } finally { event.recycle(); }
+        }
+    }
+
+    private static String nodeText(CharSequence text) { return text == null ? "" : text.toString(); }
+
+    private void checkLauncherWidgetPin() {
+        Context context = getTargetContext();
+        AppWidgetManager manager = context.getSystemService(AppWidgetManager.class);
+        ComponentName provider = new ComponentName(context, OrionWidget.class);
+        check(manager != null && manager.isRequestPinAppWidgetSupported(),
+                "The stock CI launcher must support launcher-side pin confirmation");
+        check(manager.getAppWidgetIds(provider).length == 0, "Start with a clean launcher without ORION widgets");
+        android.app.UiAutomation ui = getUiAutomation();
+        Activity screen = startActivitySync(new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            waitForForeground(ui, context.getPackageName()::equals, "ORION visible before asking to pin");
+            checkUi(() -> {
+                View content = screen.getWindow().getDecorView();
+                android.widget.Button pin = findButton(content, MainActivity.PIN_WIDGET_LABEL);
+                check(pin != null && pin.isShown() && pin.performClick(), "Request pin from the real ORION button");
+            });
+            android.graphics.Rect approve = awaitLauncherNode(ui, n -> {
+                String text = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
+                return !context.getPackageName().contentEquals(nodeText(n.getPackageName()))
+                        && n.isClickable() && (text.equals("add") || text.equals("add automatically")
+                        || text.equals("add widget") || text.equals("add to home screen"));
+            }, "Stock launcher displayed its own add-widget confirmation");
+            tap(ui, approve);
+            long deadline = SystemClock.elapsedRealtime() + 10_000;
+            while (manager.getAppWidgetIds(provider).length == 0 && SystemClock.elapsedRealtime() < deadline)
+                SystemClock.sleep(100);
+            check(manager.getAppWidgetIds(provider).length == 1, "The launcher actually bound one ORION widget");
+            check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME), "Go Home");
+            awaitLauncherNode(ui, n -> "ORION · Radar mondial".contentEquals(nodeText(n.getText())),
+                    "The launcher shows the actual ORION radar widget");
+            final String launcher = foregroundPackage(ui);
+            check(!launcher.isEmpty() && !context.getPackageName().equals(launcher), "Widget is visible outside ORION");
+            awaitLauncherNode(ui, n -> {
+                String text = nodeText(n.getText());
+                return text.startsWith("Radar non synchronisé") || text.contains("Dernière collecte réussie");
+            }, "Radar freshness or absence is visible directly on Home");
+            android.graphics.Rect next = awaitLauncherNode(ui, n -> n.isClickable()
+                    && "Volet suivant".contentEquals(nodeText(n.getContentDescription())), "Find actual widget navigation");
+            tap(ui, next);
+            awaitLauncherNode(ui, n -> "ORION · Portefeuille".contentEquals(nodeText(n.getText())),
+                    "Real tap shows the next enabled home-screen pane");
+            check(launcher.equals(foregroundPackage(ui)), "Tapping next keeps the launcher, not the app");
+        } finally {
+            runOnMainSync(screen::finish);
+        }
+    }
+
     private void checkUi(Runnable assertions) {
         Throwable[] failure = {null};
         runOnMainSync(() -> {
@@ -1387,6 +1476,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(positions.getWindow().getDecorView(), "Enregistrer la position"), "Positions screen");
                 positions.finish();
             });
+            checkLauncherWidgetPin();
+            result.putString("ORION_LAUNCHER_WIDGET_OK", "1");
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable t) {
