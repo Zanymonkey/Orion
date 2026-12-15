@@ -30,10 +30,12 @@ import org.json.JSONObject;
 public final class RuntimeSmoke extends Instrumentation {
     private String upgradePhase;
     private String expectedVersion;
+    private boolean launcherOnly;
     @Override public void onCreate(Bundle args) {
         super.onCreate(args);
         upgradePhase = args == null ? null : args.getString("orionUpgrade");
         expectedVersion = args == null ? null : args.getString("orionVersion");
+        launcherOnly = args != null && "1".equals(args.getString("orionLauncher"));
         start();
     }
     private static void check(boolean ok, String message) {
@@ -800,11 +802,26 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { node.recycle(); }
     }
 
+    private static android.view.accessibility.AccessibilityNodeInfo launcherRoot(android.app.UiAutomation ui) {
+        if (android.os.Build.VERSION.SDK_INT == 26) {
+            // On Oreo setServiceInfo also clears the client node cache. Each
+            // assertion samples the current window rather than a pre-pin node.
+            ui.setServiceInfo(ui.getServiceInfo());
+        }
+        return ui.getRootInActiveWindow();
+    }
+
+    private static boolean systemBindWindow(String pkg) {
+        return pkg.equals("com.android.settings") || pkg.equals("com.google.android.settings")
+                || pkg.equals("com.android.permissioncontroller")
+                || pkg.equals("com.google.android.permissioncontroller");
+    }
+
     private static android.graphics.Rect awaitLauncherNode(android.app.UiAutomation ui,
             java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted, String failure) {
         long deadline = SystemClock.elapsedRealtime() + 10_000;
         do {
-            android.graphics.Rect match = visibleBounds(ui.getRootInActiveWindow(), wanted);
+            android.graphics.Rect match = visibleBounds(launcherRoot(ui), wanted);
             if (match != null) return match;
             SystemClock.sleep(120);
         } while (SystemClock.elapsedRealtime() < deadline);
@@ -826,7 +843,7 @@ public final class RuntimeSmoke extends Instrumentation {
     private static void clickLauncherNode(android.app.UiAutomation ui,
             java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted, String failure) {
         awaitLauncherNode(ui, n -> n.isEnabled() && n.isClickable() && wanted.test(n), failure);
-        check(clickVisible(ui.getRootInActiveWindow(), wanted), failure + " (click rejected)");
+        check(clickVisible(launcherRoot(ui), wanted), failure + " (click rejected)");
     }
 
     private static String nodeText(CharSequence text) { return text == null ? "" : text.toString(); }
@@ -839,15 +856,30 @@ public final class RuntimeSmoke extends Instrumentation {
                 "The stock CI launcher must support launcher-side pin confirmation");
         check(manager.getAppWidgetIds(provider).length == 0, "Start with a clean launcher without ORION widgets");
         android.app.UiAutomation ui = getUiAutomation();
-        launcherStage("open");
-        // Force a new task; an existing task can come forward without starting
-        // a new Activity, leaving Instrumentation.startActivitySync waiting.
-        Activity screen = startActivitySync(new Intent(context, MainActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK));
+        var info = ui.getServiceInfo();
+        int oldEvents = info.eventTypes;
+        if (android.os.Build.VERSION.SDK_INT == 26) {
+            // API 26 can refresh a cached launcher node on the main thread
+            // while AppWidgetService is still binding (run 49620954249).
+            // Leave window transitions enabled; poll fresh nodes for proof.
+            info.eventTypes = android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+                    | android.view.accessibility.AccessibilityEvent.TYPE_WINDOWS_CHANGED;
+        }
+        ui.setServiceInfo(info);
+        var foreground = new java.util.concurrent.atomic.AtomicReference<>("");
+        ui.setOnAccessibilityEventListener(event -> {
+            if (event.getEventType() == android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
+                foreground.set(nodeText(event.getPackageName()));
+        });
+        Activity screen = null;
         try {
+            launcherStage("open");
+            screen = startActivitySync(new Intent(context, MainActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK));
+            Activity pinScreen = screen;
             waitForForeground(ui, context.getPackageName()::equals, "ORION visible before asking to pin");
             checkUi(() -> {
-                View content = screen.getWindow().getDecorView();
+                View content = pinScreen.getWindow().getDecorView();
                 android.widget.Button pin = findButton(content, MainActivity.PIN_WIDGET_LABEL);
                 check(pin != null && pin.isShown() && pin.performClick(), "Request pin from the real ORION button");
             });
@@ -862,22 +894,20 @@ public final class RuntimeSmoke extends Instrumentation {
             long deadline = SystemClock.elapsedRealtime() + 10_000;
             boolean requestedBinding = false;
             while (manager.getAppWidgetIds(provider).length == 0 && SystemClock.elapsedRealtime() < deadline) {
-                if (!requestedBinding) {
-                    requestedBinding = clickVisible(ui.getRootInActiveWindow(), n -> {
-                        String pkg = nodeText(n.getPackageName());
-                        String text = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
-                        return (pkg.equals("com.android.settings") || pkg.equals("com.google.android.settings")
-                                || pkg.equals("com.android.permissioncontroller")
-                                || pkg.equals("com.google.android.permissioncontroller"))
-                                && (text.equals("create") || text.equals("allow") || text.equals("add widget"));
+                // Don't read the launcher's changing node tree with an unbound
+                // widget. Inspect it only after an OS dialog takes foreground.
+                if (!requestedBinding && systemBindWindow(foreground.get())) {
+                    requestedBinding = clickVisible(launcherRoot(ui), n -> {
+                        String label = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
+                        return systemBindWindow(nodeText(n.getPackageName()))
+                                && (label.equals("create") || label.equals("allow") || label.equals("add widget"));
                     });
                     if (requestedBinding) launcherStage("accepted_system_binding");
                 }
                 SystemClock.sleep(120);
             }
             int bound = manager.getAppWidgetIds(provider).length;
-            check(bound == 1, "The launcher actually bound one ORION widget; count=" + bound
-                    + "; foreground=" + foregroundPackage(ui));
+            check(bound == 1, "The launcher actually bound one ORION widget; count=" + bound);
             launcherStage("home");
             check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME), "Go Home");
             awaitLauncherNode(ui, n -> "ORION · Radar mondial".contentEquals(nodeText(n.getText())),
@@ -895,7 +925,10 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Real tap shows the next enabled home-screen pane");
             check(launcher.equals(foregroundPackage(ui)), "Tapping next keeps the launcher, not the app");
         } finally {
-            runOnMainSync(screen::finish);
+            if (screen != null) runOnMainSync(screen::finish);
+            info.eventTypes = oldEvents;
+            ui.setOnAccessibilityEventListener(null);
+            ui.setServiceInfo(info);
         }
     }
 
@@ -1375,6 +1408,12 @@ public final class RuntimeSmoke extends Instrumentation {
         Bundle result = new Bundle();
         Activity activity = null;
         try {
+            if (launcherOnly) {
+                checkLauncherWidgetPin();
+                result.putString("ORION_LAUNCHER_WIDGET_OK", "1");
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
             if (upgradePhase != null) {
                 upgradeCheck(getTargetContext(), upgradePhase, expectedVersion);
                 result.putString("ORION_UPGRADE_OK", upgradePhase);
@@ -1509,8 +1548,6 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(positions.getWindow().getDecorView(), "Enregistrer la position"), "Positions screen");
                 positions.finish();
             });
-            checkLauncherWidgetPin();
-            result.putString("ORION_LAUNCHER_WIDGET_OK", "1");
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable t) {
