@@ -1,1 +1,44 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="12dp" android:background="#101B2C" android:layout_width="match_parent" android:layout_height="match_parent"><TextView android:id="@+id/title" android:text="ORION" android:textColor="#FFFFFF" android:textSize="20sp" android:layout_width="match_parent" android:layout_height="wrap_content"/><TextView android:id="@+id/body" android:text="Aucune donnée synchronisée" android:textColor="#B9D7F5" android:layout_width="match_parent" android:layout_height="wrap_content"/><Button android:id="@+id/next" android:text="Suivant" android:layout_width="wrap_content" android:layout_height="wrap_content"/></LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="6dp"
+    android:background="#101B2C">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="ORION"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/next"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="0dp"
+            android:text="›"
+            android:textAllCaps="false"
+            android:textSize="22sp"
+            android:contentDescription="@string/widget_next_page" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/body"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:text="Aucune donnée synchronisée"
+        android:textColor="#B9D7F5" />
+</LinearLayout>

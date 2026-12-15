@@ -1046,6 +1046,53 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static void checkCompactWidgetLayout(Context context) {
+        android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+        String[] keys = {"alerts_date", "alert_title", "alert_published", "alerts_error"};
+        String[] before = new String[keys.length];
+        for (int i = 0; i < keys.length; i++) before[i] = cache.getString(keys[i], null);
+        String old = Instant.now().minusSeconds(49 * 3600).toString();
+        try {
+            check(cache.edit().putString("alerts_date", old).putString("alert_published", old)
+                    .putString("alert_title", "Un long titre fictif doit céder de la place à la fraîcheur "
+                            + "des données et ne doit jamais chasser la navigation du widget.")
+                    .putString("alerts_error", "fetch").commit(), "Seed compact widget");
+            for (float scale : new float[]{1.0f, 1.5f}) {
+                android.content.res.Configuration config =
+                        new android.content.res.Configuration(context.getResources().getConfiguration());
+                config.fontScale = scale;
+                Context host = context.createConfigurationContext(config);
+                float density = host.getResources().getDisplayMetrics().density;
+                int width = Math.round(180 * density), height = Math.round(140 * density);
+                View widget = OrionWidget.views(host, 100007, 3).apply(host, new FrameLayout(host));
+                widget.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+                widget.layout(0, 0, width, height);
+                View next = widget.findViewById(R.id.next);
+                android.graphics.Rect hit = new android.graphics.Rect();
+                next.getDrawingRect(hit);
+                ((android.view.ViewGroup) widget).offsetDescendantRectToMyCoords(next, hit);
+                check(hit.left >= 0 && hit.top >= 0 && hit.right <= width && hit.bottom <= height
+                        && hit.width() >= Math.round(48 * density) && hit.height() >= Math.round(48 * density)
+                        && next.isEnabled() && next.hasOnClickListeners()
+                        && "Volet suivant".contentEquals(next.getContentDescription()),
+                        "Compact RemoteViews keeps the accessible Next hit area completely inside bounds");
+                TextView body = widget.findViewById(R.id.body);
+                check(body.getText().toString().startsWith("Flux : Périmé")
+                        && body.getLayout() != null
+                        && body.getLayout().getLineEnd(0) >= "Flux : Périmé".length()
+                        && body.getLayout().getLineBottom(0) <= body.getHeight(),
+                        "Stale status is in the first visible line even with a long failed bulletin");
+            }
+        } finally {
+            android.content.SharedPreferences.Editor restore = cache.edit();
+            for (int i = 0; i < keys.length; i++) {
+                if (before[i] == null) restore.remove(keys[i]); else restore.putString(keys[i], before[i]);
+            }
+            restore.commit();
+        }
+    }
+
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -1082,6 +1129,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(v.findViewById(R.id.next) != null, "Widget navigation " + page);
                     }
                     checkStrategyWidget(a);
+                    checkCompactWidgetLayout(a);
                     CheckBox option = findOption(content, OrionWidget.PAGES[1]);
                     check(option != null && option.isChecked(), "Default page option");
                     option.performClick();
