@@ -36,3 +36,14 @@ CI de référence : [Android API 26 et 35](https://github.com/Zanymonkey/Orion/a
 Un curseur local de consentement ou de dernière publication absent, illisible, de type incorrect, inversé ou futur bloque les notifications sans faire échouer le bulletin valide. Aucun rejeu ni réparation implicite. L’écran indique de vérifier l’horloge puis de désactiver et réactiver l’option ; la réactivation volontaire ignore les publications antérieures. Les seuils de fraîcheur et le comportement de non-rejeu sont inchangés. Cette modification ne déclenche aucune alerte de position, notamment TWSE.
 
 39 contrôles Java locaux sur la politique, dont 12 nouveaux ; test Android de corruption et récupération ajouté à la CI existante, à valider avant fusion. Pas de nouvelle permission, dépendance, source ou tâche. Prochaine reprise : vérifier la CI exacte du candidat, puis données autorisées, distribution signée et validation physique. Pas de nouvelle licence présumée ; aucun jeu de données publié.
+
+Si le bulletin conservé contient plusieurs nouvelles alertes prioritaires
+admissibles, Android ne publie qu’une notification récapitulative, en local.
+Le nombre concerne uniquement les entrées prioritaires retenues dans ce
+relevé ; les autres restent consultables dans le bulletin. Jusqu’à trois
+titres distincts sont affichés, classés par publication décroissante puis
+par identifiant. Le curseur est enregistré à la date de publication la
+plus récente avant la notification et un nouvel identifiant à une date
+déjà vue dans un bulletin ultérieur ne déclenche pas de rejeu. Aucun
+changement de consentement, confidentialité sur écran verrouillé, canal,
+fréquence, source ou limites du cache.

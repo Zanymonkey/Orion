@@ -2,12 +2,39 @@ package org.orion.radar;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.List;
 
 final class AlertPolicy {
     private static final Duration MAX_AGE = Duration.ofHours(48);
     private AlertPolicy() {}
 
     record Cursor(Instant since, Instant seen) {}
+    record PriorityAlert(String id, Instant published, String title) {}
+    record Batch(Instant newest, int count, List<String> titles) {}
+
+    /** Caller passes the unique high-priority items from the bounded, validated bulletin. */
+    static Batch batch(Cursor cursor, Instant feedDate, List<PriorityAlert> alerts, Instant now) {
+        if (cursor == null || alerts == null || alerts.isEmpty()) return null;
+        var eligible = new ArrayList<PriorityAlert>();
+        for (PriorityAlert alert : alerts) {
+            if (alert.title() != null && !alert.title().isEmpty()
+                    && shouldNotify(cursor.since(), cursor.seen(), feedDate, alert.published(), now))
+                eligible.add(alert);
+        }
+        if (eligible.isEmpty()) return null;
+        eligible.sort(Comparator.comparing(PriorityAlert::published).reversed().thenComparing(PriorityAlert::id));
+        var titles = new LinkedHashSet<String>();
+        for (PriorityAlert alert : eligible) {
+            titles.add(alert.title());
+            if (titles.size() == 3) break;
+        }
+        return new Batch(eligible.get(0).published(), eligible.size(),
+                Collections.unmodifiableList(new ArrayList<>(titles)));
+    }
 
     // Invalid local consent state must not cause replay or invalidate a good bulletin.
     static Cursor cursor(Object sinceValue, Object seenValue, Instant now) {

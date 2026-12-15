@@ -99,9 +99,11 @@ indique son ancienneté et distingue cache absent, bulletin vide et échec
 d’actualisation. La liste est un instantané : une alerte retirée du flux n’est
 pas conservée lors d’une publication valide ultérieure.
 
-L’option de notification reste facultative et conserve une seule notification
-pour la plus récente alerte prioritaire admissible. Rouvrir le cache ou relire
-le même bulletin n’en déclenche aucune. La notification ouvre désormais le
+L’option reste facultative et produit au maximum une notification par
+relevé. Quand le bulletin contient plusieurs nouvelles alertes prioritaires
+admissibles, la notification affiche leur nombre et jusqu’à trois titres
+distincts. Pour une seule alerte, la présentation ne change pas. Rouvrir le
+cache ou relire le même bulletin n’en déclenche aucune. La notification ouvre le
 bulletin natif et ne requiert pas de navigateur. Aucun nouvel horaire,
 service, compte ou stockage distant. La liste concerne uniquement le flux
 public, pas les positions ni les seuils privés.

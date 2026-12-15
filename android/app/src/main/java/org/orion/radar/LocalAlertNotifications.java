@@ -14,6 +14,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import java.time.Instant;
+import java.util.List;
 
 final class LocalAlertNotifications {
     static final String LABEL = "Notifications des alertes publiques prioritaires";
@@ -91,30 +92,36 @@ final class LocalAlertNotifications {
         if (m != null) m.cancel(NOTICE_ID);
     }
 
-    static synchronized void afterFeed(Context c, Instant date, Instant published, String title) {
-        if (title == null || title.isEmpty() || !enabled(c)) return;
+    static synchronized void afterFeed(Context c, Instant date, List<AlertPolicy.PriorityAlert> alerts) {
+        if (alerts.isEmpty() || !enabled(c)) return;
         SharedPreferences p = settings(c);
         Instant now = Instant.now();
-        AlertPolicy.Cursor cursor = cursor(p, now);
-        if (cursor == null || !AlertPolicy.shouldNotify(cursor.since(), cursor.seen(), date, published, now)) return;
-        // Persist before posting: restarting the process cannot resend the same dated alert.
-        if (!p.edit().putString(SEEN, published.toString()).commit() || !allowed(c)) return;
+        AlertPolicy.Batch batch = AlertPolicy.batch(cursor(p, now), date, alerts, now);
+        if (batch == null) return;
+        // Persist the newest eligible publication once, before posting the batch.
+        if (!p.edit().putString(SEEN, batch.newest().toString()).commit() || !allowed(c)) return;
         NotificationManager m = c.getSystemService(NotificationManager.class);
         // Keep the existing no-replay policy if the system or channel blocks delivery.
         if (!channelAllowed(m)) return;
         Intent open = new Intent(c, PublicAlertsActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, NOTICE_ID, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Notification notification = new Notification.Builder(c, CHANNEL)
+        String firstTitle = batch.titles().get(0);
+        Notification.Builder notice = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .setContentTitle("ORION · Alerte publique prioritaire")
-                .setContentText(title)
-                .setStyle(new Notification.BigTextStyle().bigText(title))
+                .setContentText(firstTitle)
                 .setContentIntent(tap)
                 .setVisibility(Notification.VISIBILITY_PRIVATE)
-                .setAutoCancel(true)
-                .build();
-        try { m.notify(NOTICE_ID, notification); }
+                .setAutoCancel(true);
+        if (batch.count() == 1) {
+            notice.setContentTitle("ORION · Alerte publique prioritaire")
+                    .setStyle(new Notification.BigTextStyle().bigText(firstTitle));
+        } else {
+            var digest = new Notification.InboxStyle().setSummaryText("Voir le bulletin");
+            for (String line : batch.titles()) digest.addLine(line);
+            notice.setContentTitle("ORION · " + batch.count() + " alertes prioritaires").setStyle(digest);
+        }
+        try { m.notify(NOTICE_ID, notice.build()); }
         catch (SecurityException ignored) { /* permission may have changed during refresh */ }
     }
 }

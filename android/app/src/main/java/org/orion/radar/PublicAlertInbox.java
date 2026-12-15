@@ -87,12 +87,14 @@ final class PublicAlertInbox {
                 .putString("alert_published", latest == null ? "" : latest.date().toString())
                 .remove(ERROR).commit())
             throw new IllegalStateException("Cache des alertes non confirmé.");
-        // Only a new network bulletin reaches this code; opening the cache never notifies.
+        // A network bulletin is considered once, after validation, deduplication
+        // and cache persistence. The cache-only path never builds notifications.
+        List<AlertPolicy.PriorityAlert> priority = new ArrayList<>();
         for (Entry entry : entries) if ("high".equals(entry.priority())) {
-            LocalAlertNotifications.afterFeed(context, bulletin.date(), entry.date(),
-                    WidgetStatus.clean(entry.title(), 100));
-            break;
+            priority.add(new AlertPolicy.PriorityAlert(entry.id(), entry.date(),
+                    WidgetStatus.clean(entry.title(), 100)));
         }
+        LocalAlertNotifications.afterFeed(context, bulletin.date(), priority);
     }
 
     static void refreshFailed(Context context) {

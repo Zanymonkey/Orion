@@ -43,6 +43,31 @@ public final class AlertPolicyCheck {
         check(!AlertPolicy.shouldNotify(since, since, null, published, now), "Missing bulletin date");
         check(!AlertPolicy.shouldNotify(since, since, feed, published, null), "Missing clock");
         check(!AlertPolicy.shouldNotify(published, since, feed, feed, now), "Reversed cursor cannot notify");
-        System.out.println("39 public-alert policy checks passed");
+        var items = java.util.List.of(
+                new AlertPolicy.PriorityAlert("b", published, "B"),
+                new AlertPolicy.PriorityAlert("older", published.minusSeconds(1), "Older"),
+                new AlertPolicy.PriorityAlert("a", published, "A"),
+                new AlertPolicy.PriorityAlert("seen", since, "Seen"),
+                new AlertPolicy.PriorityAlert("future", feed.plusSeconds(1), "Not in this edition"));
+        var batch = AlertPolicy.batch(new AlertPolicy.Cursor(since, since), feed, items, now);
+        check(batch != null && batch.count() == 3 && batch.newest().equals(published)
+                && batch.titles().equals(java.util.List.of("A", "B", "Older")), "One stable digest of all new eligible entries");
+        check(AlertPolicy.batch(new AlertPolicy.Cursor(since, published), feed, items, now) == null, "Replayed edition and equal dates do not notify");
+        check(AlertPolicy.batch(null, feed, items, now) == null, "Invalid cursor fails closed");
+        check(AlertPolicy.batch(new AlertPolicy.Cursor(since, since), now.plusSeconds(1), items, now) == null, "Future feed fails closed");
+        check(AlertPolicy.batch(new AlertPolicy.Cursor(old.minusSeconds(1), old.minusSeconds(1)), old,
+                java.util.List.of(new AlertPolicy.PriorityAlert("stale", old, "Stale")), now) == null, "Stale feed fails closed");
+        check(AlertPolicy.batch(new AlertPolicy.Cursor(since, since), feed, java.util.List.of(), now) == null, "Empty priority lot");
+        var repeatedTitle = new java.util.ArrayList<>(items);
+        repeatedTitle.add(new AlertPolicy.PriorityAlert("aa", published, "A"));
+        repeatedTitle.add(new AlertPolicy.PriorityAlert("fourth", published.minusSeconds(2), "Fourth line"));
+        batch = AlertPolicy.batch(new AlertPolicy.Cursor(since, since), feed, repeatedTitle, now);
+        check(batch.count() == 5 && batch.titles().size() == 3
+                        && batch.titles().equals(java.util.List.of("A", "B", "Older")),
+                "Different events retain their count; display at most three distinct titles");
+        java.util.Collections.reverse(repeatedTitle);
+        check(batch.equals(AlertPolicy.batch(new AlertPolicy.Cursor(since, since), feed, repeatedTitle, now)),
+                "Wire reordering cannot change the digest");
+        System.out.println("47 public-alert policy checks passed");
     }
 }

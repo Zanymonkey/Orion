@@ -1233,13 +1233,18 @@ public final class RuntimeSmoke extends Instrumentation {
         return manager.getActiveNotifications().length == expected;
     }
 
+    private static void afterSyntheticPriority(Context context, Instant date, Instant published, String title) {
+        LocalAlertNotifications.afterFeed(context, date, java.util.Collections.singletonList(
+                new AlertPolicy.PriorityAlert("synthetic-single", published, title)));
+    }
+
     private void checkPublicNotifications(Context context) {
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
         JobScheduler scheduler = context.getSystemService(JobScheduler.class);
         check(!LocalAlertNotifications.enabled(context), "Notifications opt-in defaults off");
         check(LocalAlertNotifications.status(context).startsWith("Désactivées"), "Disabled status");
         Instant now = Instant.now();
-        LocalAlertNotifications.afterFeed(context, now, now, "Disabled fixture");
+        afterSyntheticPriority(context, now, now, "Disabled fixture");
         check(notifications.getActiveNotifications().length == 0, "Disabled means no notification");
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getUiAutomation().grantRuntimePermission(context.getPackageName(), android.Manifest.permission.POST_NOTIFICATIONS);
@@ -1262,7 +1267,7 @@ public final class RuntimeSmoke extends Instrumentation {
             check(preferences.edit().putInt("seen_publication", 7).commit(), "Corrupt cursor fixture");
             check(LocalAlertNotifications.status(context).startsWith("État local invalide"), "Invalid cursor visible");
             Instant invalidCursorDate = Instant.now();
-            LocalAlertNotifications.afterFeed(context, invalidCursorDate, invalidCursorDate, "Invalid cursor fixture");
+            afterSyntheticPriority(context, invalidCursorDate, invalidCursorDate, "Invalid cursor fixture");
             check(notifications.getActiveNotifications().length == 0, "Invalid cursor cannot notify");
             check(Integer.valueOf(7).equals(preferences.getAll().get("seen_publication")), "No implicit cursor reset");
             check(!LocalAlertNotifications.enable(context), "No implicit repair of corrupt consent");
@@ -1270,20 +1275,20 @@ public final class RuntimeSmoke extends Instrumentation {
             check(LocalAlertNotifications.enable(context), "Explicit opt-in recovers invalid cursor");
             check(LocalAlertNotifications.status(context).startsWith("Activées"), "Repaired cursor visible");
             Instant future = Instant.now().plusSeconds(60);
-            LocalAlertNotifications.afterFeed(context, future, future, "Future fixture");
+            afterSyntheticPriority(context, future, future, "Future fixture");
             SystemClock.sleep(250);
             check(notifications.getActiveNotifications().length == 0, "Future notification rejected");
             SystemClock.sleep(250);
             Instant published = Instant.now();
-            LocalAlertNotifications.afterFeed(context, published, published, "New priority fixture");
+            afterSyntheticPriority(context, published, published, "New priority fixture");
             check(awaitNotifications(notifications, 1), "Priority notification delivered by Android");
             notifications.cancelAll();
             check(awaitNotifications(notifications, 0), "Notification cleared");
-            LocalAlertNotifications.afterFeed(context, published, published, "Duplicate fixture");
+            afterSyntheticPriority(context, published, published, "Duplicate fixture");
             SystemClock.sleep(250);
             check(notifications.getActiveNotifications().length == 0, "No repeat Android notification");
             Instant second = Instant.now();
-            LocalAlertNotifications.afterFeed(context, second, second, "Second priority fixture");
+            afterSyntheticPriority(context, second, second, "Second priority fixture");
             check(awaitNotifications(notifications, 1), "Second priority notification delivered");
             LocalAlertNotifications.disable(context);
             check(awaitNotifications(notifications, 0), "Opt-out clears active notification");
@@ -1361,17 +1366,30 @@ public final class RuntimeSmoke extends Instrumentation {
         try {
             check(PublicAlertInbox.cached(context, Instant.now()) == null, "Blank inbox does not invent an alert");
             check(LocalAlertNotifications.enable(context), "Enable notifications for inbox fixture");
-            SystemClock.sleep(250);
             Instant now = Instant.now();
-            JSONObject old = alertFixture("fixture-a", now.minusMillis(100), "Première alerte fictive");
-            JSONObject latest = alertFixture("fixture-b", now, "Dernière alerte fictive");
+            var notifyPrefs = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE);
+            check(notifyPrefs.edit().putString("enabled_since", now.minusSeconds(30).toString())
+                            .putString("seen_publication", now.minusSeconds(10).toString()).commit(),
+                    "Seed deterministic prior opt-in and publication cursor");
+            JSONObject old = alertFixture("fixture-old", now.minusSeconds(2), "Première alerte fictive");
+            JSONObject latestA = alertFixture("fixture-a", now, "Priorité fictive A");
+            JSONObject latestB = alertFixture("fixture-b", now, "Priorité fictive B");
+            JSONObject medium = alertFixture("fixture-medium", now, "Niveau moyen fictif").put("priority", "medium");
+            JSONObject seen = alertFixture("fixture-seen", now.minusSeconds(10), "Déjà signalée");
             JSONObject data = new JSONObject().put("schema_version", 1).put("updated_at", now.toString())
-                    .put("alerts", new org.json.JSONArray().put(old).put(latest).put(old));
+                    .put("alerts", new org.json.JSONArray().put(old).put(latestB).put(medium)
+                            .put(latestA).put(old).put(seen));
             PublicAlertInbox.accept(context, data, now);
-            check(awaitNotifications(manager, 1), "Two eligible alerts give one Android notification");
-            check("Dernière alerte fictive".contentEquals(manager.getActiveNotifications()[0]
-                    .getNotification().extras.getCharSequence(android.app.Notification.EXTRA_TEXT)),
-                    "Newest unseen high-priority alert wins");
+            check(awaitNotifications(manager, 1), "Eligible high alerts give one Android notification");
+            var notice = manager.getActiveNotifications()[0].getNotification();
+            var extras = notice.extras;
+            check("ORION · 3 alertes prioritaires".contentEquals(extras.getCharSequence(android.app.Notification.EXTRA_TITLE))
+                            && java.util.Arrays.equals(extras.getCharSequenceArray(android.app.Notification.EXTRA_TEXT_LINES),
+                                    new CharSequence[]{"Priorité fictive A", "Priorité fictive B", "Première alerte fictive"})
+                            && notice.visibility == android.app.Notification.VISIBILITY_PRIVATE
+                            && notice.contentIntent != null && context.getPackageName().equals(notice.contentIntent.getCreatorPackage()),
+                    "One private digest includes both tied entries and the eligible older high, not medium or seen");
+            check(notifyPrefs.getString("seen_publication", "").equals(now.toString()), "Cursor advanced to newest eligible publication");
             manager.cancelAll();
             check(awaitNotifications(manager, 0), "Clear displayed notification");
 
@@ -1380,7 +1398,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 throw new AssertionError("Invalid bulletin accepted");
             } catch (IllegalArgumentException expected) { PublicAlertInbox.refreshFailed(context); }
             PublicAlertInbox.Bulletin saved = PublicAlertInbox.cached(context, now);
-            check(saved != null && saved.date().equals(now) && saved.entries().size() == 2,
+            check(saved != null && saved.date().equals(now) && saved.entries().size() == 5,
                     "Invalid fetch preserves last valid dated bulletin and deduplicated IDs");
             check(WidgetStatus.freshness(saved.date().toString(), now.plusSeconds(49 * 3600), 48).startsWith("Périmé"),
                     "Dated cache becomes stale");
@@ -1389,14 +1407,16 @@ public final class RuntimeSmoke extends Instrumentation {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
-                check(containsText(root, "Première alerte fictive") && containsText(root, "Dernière alerte fictive"),
-                        "Both alerts are readable on reopening native screen without fetching");
+                check(containsText(root, "Priorité fictive A") && containsText(root, "Priorité fictive B")
+                                && containsText(root, "Niveau moyen fictif") && containsText(root, "Première alerte fictive"),
+                        "The native bulletin retains priority and non-priority entries");
                 check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
                 screen.finish();
             });
+            data.put("alerts", new org.json.JSONArray().put(seen).put(latestA).put(old).put(medium).put(latestB));
             PublicAlertInbox.accept(context, data, Instant.now());
             SystemClock.sleep(250);
-            check(manager.getActiveNotifications().length == 0, "Opening cache and repeating same feed never notify");
+            check(manager.getActiveNotifications().length == 0, "Cache opening and reordered repeat never notify");
             checkLargePublicAlertInbox(context, manager);
         } finally {
             LocalAlertNotifications.disable(context);
