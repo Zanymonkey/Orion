@@ -49,9 +49,10 @@ sont hébergés par la même bourse : il ne s’agit pas d’un fournisseur ind�
 ## Actualisation directe depuis les positions (candidat)
 
 Sur une position XTAI:2330 / TWD déjà associée au jeu 11549, le bouton
-**Actualiser cette clôture officielle TWSE** permet, après confirmation de la
-base non ajustée, de lire une fois le CSV principal et de mettre à jour
-uniquement la clôture. Les quantités, prix d'entrée et seuils sont préservés.
+**Actualiser cette clôture officielle TWSE** permet, après confirmation de
+l’actualisation, de lire une fois le CSV principal et de mettre à jour
+uniquement la clôture. Ce dialogue ne confirme pas la base de la nouvelle
+séance. Les quantités, prix d'entrée et seuils sont préservés.
 Une séance identique, ancienne, future ou une modification concurrente de la
 position est refusée ; la suppression ne recrée pas la position. Une panne
 conserve la clôture existante. Le secours 11548 reste en lecture seule.
@@ -71,8 +72,10 @@ base des seuils TWSE** enregistre dans la position le jour de séance auquel
 le prix d’entrée, le stop et l’objectif ont été vérifiés. Une position
 existante ou restaurée depuis une ancienne sauvegarde n’est pas confirmée
 d’office. Modifier les prix ou remplacer la cotation par un import efface la
-confirmation ; la mise à jour manuelle officielle conserve la confirmation
-d’origine et ne la fait pas avancer silencieusement.
+confirmation. Une clôture plus récente conserve l’ancienne date à titre de
+trace mais ne l’utilise pas pour le P/L ni les seuils de la nouvelle séance.
+Seule une séance récente avec variation numérique permet cette confirmation.
+Elle n’active ni la surveillance ni les notifications de position.
 
 La politique qui sera utilisée pour la surveillance automatique refuse les
 cours de secours, les données anciennes ou répétées, l’absence d’une
@@ -88,9 +91,11 @@ encore ni source de couverture complète validée, ni surveillance activée.
 ORION conserve le marqueur de la colonne de variation avec la clôture
 et l’empreinte du CSV. Le [rapport quotidien officiel de la TWSE](https://www.twse.com.tw/exchangeReport/STOCK_DAY?date=202609&response=html&stockNo=2330)
 emploie `X` pour une séance non comparée (par exemple `X0.00`), distincte
-d’une variation numérique nulle. Le cours brut reste visible mais une
-séance ainsi signalée ne produit pas de constat de seuil dans les
-positions et le widget. Un format absent ou non reconnu et une séance
-non comparée interdisent toute future comparaison automatique.
+d’une variation numérique nulle. Le cours brut et sa provenance restent
+visibles dans les positions, mais une séance non comparée ou dont le
+marqueur est absent ou inconnu n’alimente ni le P/L ni les constats de
+seuil dans les positions et le widget. Ces cas bloquent aussi toute
+future comparaison automatique. Les autres clôtures brutes documentées
+conservent leurs règles actuelles.
 Une valeur numérique ordinaire ne remplace jamais la vérification des
 opérations sur titres depuis la confirmation de la base des seuils.
