@@ -214,9 +214,18 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Recovery enables actions again");
             });
+            PositionBook book = new PositionBook(context);
+            PositionBook.Asset asset = new PositionBook.Asset("XPAR:EF", "EUR");
+            PositionBook.Position original = new PositionBook.Position(asset, new BigDecimal("2"),
+                    new BigDecimal("110"), new BigDecimal("105"), new BigDecimal("120"), null);
+            check(book.get(asset.key()) == null, "Synthetic history fixture requires absent position");
+            boolean portfolioVisible = prefs.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false);
+            PriceHistory expected = PriceHistory.readCsv(new ByteArrayInputStream(raw),
+                    "XPAR:EF", "EUR", "Synthetic CSV flow", true, today);
             ActivityMonitor monitor = addMonitor(PositionsActivity.class.getName(), null, false);
             Activity position = null;
             try {
+                check(book.save(original), "Seed synthetic position without close");
                 runOnMainSync(() -> findButton(activity.getWindow().getDecorView(),
                         "Associer la clôture à une position").performClick());
                 position = waitForMonitorWithTimeout(monitor, 10_000);
@@ -225,12 +234,30 @@ public final class RuntimeSmoke extends Instrumentation {
                 runOnMainSync(() -> check(containsText(opened.getWindow().getDecorView(), "XPAR:EF EUR")
                         && containsText(opened.getWindow().getDecorView(), "Synthetic CSV flow"),
                         "Position route retains title, currency and declared provenance"));
+                check(original.equals(book.get(asset.key())), "Opening history association does not persist");
+                runOnMainSync(() -> check(findButton(opened.getWindow().getDecorView(),
+                        "Enregistrer la position").performClick(), "Explicit history association save"));
+                PositionBook.Position saved = new PositionBook(context).get(asset.key());
+                check(saved != null && saved.quote() != null, "Reloaded position retains imported close");
+                check(saved.asset().equals(original.asset()) && saved.quantity().equals(original.quantity())
+                        && saved.entry().equals(original.entry()) && saved.stop().equals(original.stop())
+                        && saved.target().equals(original.target()), "History save preserves identity and thresholds");
+                check(saved.quote().close().compareTo(new BigDecimal("100")) == 0
+                        && saved.quote().date().equals(today)
+                        && saved.quote().source().equals("Synthetic CSV flow")
+                        && saved.quote().sha256().equals(expected.sha256()), "Stored close retains date and file provenance");
+                check(saved.unrealized().compareTo(new BigDecimal("-20")) == 0
+                        && saved.status(atNoonUtc(today)).contains("sous le stop"),
+                        "Local observation and unrealized P/L use imported close");
+                check(prefs.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false) == portfolioVisible,
+                        "History association does not change portfolio widget consent");
             } finally {
                 removeMonitor(monitor);
                 if (position != null) {
                     Activity opened = position;
                     runOnMainSync(opened::finish);
                 }
+                check(book.remove(asset.key()), "Remove synthetic history position");
             }
             check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
                     "No widget disclosure without explicit confirmation");
