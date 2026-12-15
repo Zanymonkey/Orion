@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import pathlib
 import subprocess
@@ -54,6 +54,36 @@ class CsvImportTests(unittest.TestCase):
             with self.subTest(row=bad), self.assertRaises(ValueError):
                 self.convert([*self.rows, bad])
 
+    def test_volume_is_optional_and_not_exported(self):
+        expected = self.convert(self.rows, declared_raw=True)
+        with_volume = self.convert([row + ",1000" for row in self.rows],
+                                   header=self.header + ",volume", declared_raw=True)
+        self.assertEqual(with_volume, expected)
+        semicolon = self.convert([(row + ",").replace(",", ";") for row in self.rows],
+                                 header=(self.header + ",VOLUME").replace(",", ";"),
+                                 delimiter=";", declared_raw=True)
+        self.assertEqual(semicolon, expected)
+
+    def test_volume_column_does_not_relax_ohlc_validation(self):
+        valid = [row + ",100" for row in self.rows]
+        for bad in ("2026-01-16,15,12,9,11,100", "2026-01-16,10,12,9,11,100,extra",
+                    "2026-01-16,10,12,9,11", "2026-01-01,10,12,9,11,100"):
+            with self.subTest(row=bad), self.assertRaises(ValueError):
+                self.convert([*valid, bad], header=self.header + ",volume")
+        with self.assertRaises(ValueError):
+            self.convert(valid, header=self.header + ",adjusted_close")
+
+    def test_default_session_date_uses_utc(self):
+        payload = "\n".join([self.header, *self.rows, "2026-01-16,10,12,9,11"]).encode()
+        with patch("import_ohlc_csv.datetime") as clock:
+            clock.now.return_value = datetime(2026, 1, 15, 23, 59, tzinfo=timezone.utc)
+            with self.assertRaises(ValueError):
+                convert(payload, symbol="XPAR:TEST", currency="EUR", source="Synthetic")
+            clock.now.assert_called_once_with(timezone.utc)
+            clock.now.return_value = datetime(2026, 1, 16, 0, 0, tzinfo=timezone.utc)
+            result = convert(payload, symbol="XPAR:TEST", currency="EUR", source="Synthetic")
+            self.assertEqual(result["bars"][-1]["date"], "2026-01-16")
+
     def test_short_history(self):
         with self.assertRaises(ValueError):
             self.convert(self.rows[:14])
@@ -83,6 +113,17 @@ class PrivateOhlcOutputTests(unittest.TestCase):
         self.assertEqual(self.target.read_bytes(), standard.stdout)
         self.assertEqual(len(json.loads(standard.stdout)["bars"]), 15)
         self.assertEqual(list(self.folder.iterdir()), [self.target])
+
+    def test_volume_export_preserves_output_contract_and_previous_on_bad_row(self):
+        standard = self.run_cli(self.csv, "--raw")
+        volume = self.csv.replace(b"close\n", b"close,volume\n").replace(b",11\n", b",11,100\n")
+        private = self.run_cli(volume, "--raw", "--output", str(self.target))
+        self.assertEqual((standard.returncode, private.returncode), (0, 0))
+        self.assertEqual(self.target.read_bytes(), standard.stdout)
+        bad = volume + b"2000-01-16,10,12,9,11\n"
+        failed = self.run_cli(bad, "--raw", "--output", str(self.target))
+        self.assertEqual(failed.returncode, 2)
+        self.assertEqual(self.target.read_bytes(), standard.stdout)
 
     def test_raw_export_and_conflicting_flags(self):
         private = self.run_cli(self.csv, "--raw", "--output", str(self.target))
