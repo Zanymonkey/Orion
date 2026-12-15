@@ -2,6 +2,132 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-14-are-credit-consolidation",
+      "published_at": "2026-12-14T19:15:00Z",
+      "title": "Aecon : consolidation des lignes de crédit à 1 Md CAD jusqu’en 2030",
+      "summary": "Aecon a regroupé ses facilités existantes en une ligne renouvelable syndiquée engagée de 1 Md CAD, échéance décembre 2030. Selon l’émetteur, coûts d’emprunt réduits et capacité accrue de lettres de crédit. Ce n’est pas un milliard de trésorerie nouvelle. Le carnet de commandes atteignait 14,559 Md CAD au 30 septembre 2026, dont de grands projets nucléaires et d’infrastructures. La souplesse financière peut faciliter leur exécution.",
+      "priority": "medium",
+      "ticker": "ARE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421126/0/en/aecon-consolidates-and-extends-credit-facilities-into-1-billion-syndicated-revolving-credit-facility-and-announces-next-quarterly-dividend.html",
+        "https://www.globenewswire.com/news-release/2026/10/29/3391891/0/en/aecon-reports-third-quarter-2026-results.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Économies d’intérêts non chiffrées, covenants, besoins en fonds de roulement et risques d’exécution des grands contrats. Vérifier conditions financières, encours tirés, conversion du carnet en flux de trésorerie et dette nette."
+    },
+    {
+      "id": "2026-12-14-venezuela-dacion-primavera-start",
+      "published_at": "2026-12-14T19:15:00Z",
+      "title": "Venezuela : Primavera confirme la prise en charge opérationnelle du bloc pétrolier Dación",
+      "summary": "Primavera, société non cotée, annonce avoir pris le contrôle opérationnel de cinq champs pétroliers et gaziers le 1er décembre, un mois en avance, sous contrat de 25 ans avec PDVSA. Le programme prévoit la remise en service de puits en 2027; le partenaire coté Weatherford avait annoncé son contrat pluriannuel à 8 h ET le même jour. Le nouveau fait est la prise en charge effective, pas le contrat Weatherford déjà public. Signal de réouverture industrielle et de demande potentielle de services pétroliers, sans production additionnelle chiffrée.",
+      "priority": "medium",
+      "ticker": "WFRD",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/primavera-begins-operations-at-dacion-block-in-eastern-venezuela-ahead-of-schedule-302966917.html",
+        "https://www.weatherford.com/investor-relations/investor-news-and-events/news/news-article/?ItemID=19051"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Risque politique et réglementaire, sanctions et autorisations, financement intégral par Primavera, installations vieillissantes et teneur en eau supérieure à 90 %. Valeur du contrat Weatherford et gains de production non communiqués. Vérifier volumes effectivement produits, investissements, paiements et conditions d’exportation."
+    },
+    {
+      "id": "2026-12-14-nxi-restructuring-housing",
+      "published_at": "2026-12-14T17:00:00Z",
+      "title": "Nexity : nouveau plan de restructuration face à la crise du logement neuf",
+      "summary": "Projet de suppression de 475 postes, économies annuelles de coûts fixes pouvant atteindre 60 M EUR à partir de 2028. Nexity cite environ 15 100 réservations de logements neufs au T3 2026 en France, en recul de 24 % sur un an (FPI). Recentrage sur les projets commercialement sécurisés et peu consommateurs de capitaux. Risque de volumes durablement faibles pour les promoteurs et sous-traitants, économies potentielles pour Nexity.",
+      "priority": "high",
+      "ticker": "NXI",
+      "sources": [
+        "https://www.globenewswire.com/fr/news-release/2026/12/14/3421057/0/fr/nexity-engage-un-nouveau-plan-d-adaptation-%C3%A0-un-march%C3%A9-descendu-%C3%A0-son-plus-bas-historique.html",
+        "https://www.boursedirect.fr/fr/actualites/categorie/actualites-financieres/nexity-face-a-la-crise-du-logement-neuf-475-postes-sur-la-sellette-zone-bourse-efd4b321d02d64121179ed1812aca6cfa641f69b"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Projet soumis à consultation sociale à compter du 5 janvier 2027 et validation administrative; coûts de restructuration, taux de crédit, demande, dette et trésorerie. Vérifier calendrier, économies effectivement réalisées, réservations et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-14-sus-impairment-buyback",
+      "published_at": "2026-12-14T17:00:00Z",
+      "title": "Surgical Science : dépréciation de 2 Md SEK et nouveau programme de rachats",
+      "summary": "Dépréciation non décaissée d’environ 2 Md SEK au T4, surtout goodwill des acquisitions antérieures, entraînant un résultat net annuel négatif. À 18h05 CET, annonce d’un programme de rachats plafonné à 350 M SEK et d’une nouvelle politique de dividendes. Au 30 septembre : 675 M SEK de liquidités, absence de dette financière selon la société. Objectifs opérationnels inchangés. Signal mixte sur la qualité des acquisitions et l’allocation future du capital.",
+      "priority": "high",
+      "ticker": "SUS",
+      "sources": [
+        "https://mfn.se/a/surgical-science-sweden/surgical-science-announces-impairment-of-approximately-sek-2-billion-in-the-fourth-quarter",
+        "https://mfn.se/a/surgical-science-sweden/surgical-sciences-board-of-directors-resolves-to-start-a-share-buyback-program-and-adopts-a-new-dividend-policy.iframe"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Montant provisoire non audité et sensible au change USD/SEK; risque de surévaluation passée des acquisitions et réduction des liquidités si rachats exécutés. Vérifier résultats du 23 février 2027, hypothèses de valorisation, flux opérationnels et rachats effectifs."
+    },
+    {
+      "id": "2026-12-14-vct-schuldschein-placement",
+      "published_at": "2026-12-14T17:00:00Z",
+      "title": "Vicat : placement privé Schuldschein de 350 M EUR",
+      "summary": "Placement annoncé à 350 M EUR contre 100 M EUR indicatifs au lancement du 3 novembre; demande supérieure à quatre fois l’offre selon le groupe. Deux tranches de 285 M EUR et 60 M CHF, taux variables indexés sur EURIBOR et SARON, échéances de 3 et 5 ans. Diversification des financements et flexibilité de liquidité, sans baisse de dette nette démontrée. Règlements prévus les 17 décembre 2026 et 8 janvier 2027.",
+      "priority": "medium",
+      "ticker": "VCT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421059/0/en/vicat-announces-the-success-of-its-schuldschein-private-placement-for-a-total-amount-of-350-million.html",
+        "https://mfn.se/one/a/vicat/vicat-annonce-le-succes-de-son-placement-prive-de-type-schuldschein-pour-un-montant-de-350-millions-deuros-f51a8c29"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Règlements à confirmer, taux variables et exposition au CHF, marges de crédit non précisées. Vérifier couverture de change et de taux, emploi des fonds, échéancier et dette nette."
+    },
+    {
+      "id": "2026-12-14-vreo-planet13-closing",
+      "published_at": "2026-12-14T16:38:00Z",
+      "title": "Vireo Growth : acquisition de Planet 13 finalisée",
+      "summary": "Vireo confirme la clôture de la fusion annoncée en juillet et amendée en novembre. L’opération ajoute 37 points de vente et trois installations actives de culture et de production, portant le réseau de Floride à environ 108 points de vente et étendant sa présence à l’Illinois. Conversion des actions Planet 13 en actions Vireo selon le ratio de 0,015383618 pour une; radiation de Planet 13 attendue. La consolidation peut accroître les économies d’échelle et la pression concurrentielle régionale, sans garantie de rentabilité.",
+      "priority": "medium",
+      "ticker": "VREO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/14/3421032/0/en/vireo-growth-inc-completes-acquisition-of-planet-13-holdings-inc.html",
+        "https://www.stocktitan.net/sec-filings/PLNH/8-k-planet-13-holdings-inc-reports-material-event-9f273fbc7501.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, intégration de plusieurs acquisitions, dette et liquidité, concurrence tarifaire, réglementation américaine et fiscalité. Vérifier les comptes consolidés, les marges, le flux de trésorerie et la radiation effective de PLTH/PLNH."
+    },
+    {
+      "id": "2026-12-14-qed-ocp-trial-delay",
+      "published_at": "2026-12-14T15:35:00Z",
+      "title": "Quadrise : nouvel ajournement de l’essai industriel avec OCP au Maroc",
+      "summary": "Communiqué RNS 2146H publié le 14 décembre à 15 h 35 GMT : OCP a informé Quadrise le 13 décembre que son site de Jorf Lasfar ne pourrait accueillir l’essai MSAR de 30 jours au T1 2027, en raison de contraintes opérationnelles. Reprise des discussions envisagée vers la fin du trimestre, sans nouvelle date ferme. En parallèle, étude de conversion d’un site minier. Au 27 novembre, la direction prévoyait une trésorerie suffisante jusqu’au 30 septembre 2027 sous hypothèses et annonçait un besoin de financement supplémentaire avant des flux de trésorerie durablement positifs. Le report augmente le risque de décalage des revenus et de refinancement.",
+      "priority": "high",
+      "ticker": "QED",
+      "sources": [
+        "https://www.lse.co.uk/rns/QED/ocp-update-viikm6m58hfy2u9.html",
+        "https://www.lse.co.uk/rns/QED/agm-statement-0fzcrjka07o6swq.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Calendrier industriel non garanti, financement et dilution, dépendance aux partenaires. Vérifier la révision du budget de trésorerie, la signature de l’accord OCP, le calendrier des autres essais et les résultats de la revue stratégique. Le projet OCP n’est pas annoncé comme annulé."
+    },
+    {
+      "id": "2026-12-14-usar-equity-capital-plan",
+      "published_at": "2026-12-14T14:00:00Z",
+      "title": "USA Rare Earth : levée de 300 M USD et plan industriel 2027 de 650 M USD",
+      "summary": "Accords définitifs pour émettre environ 55,4 millions d’actions à 5,42 USD, clôture attendue le 15 décembre sous conditions. Plan 2027 annoncé à 9 h 10 ET : environ 650 M USD d’investissements ciblant les terres rares lourdes, trésorerie pro forma d’environ 1,2 Md USD incluant les liquidités restreintes. La direction estime le plan financé sans tirage de la facilité CHIPS de 1,6 Md USD. Potentiel de diversification de l’approvisionnement hors Chine en aimants et terres rares ; dilution immédiate en contrepartie.",
+      "priority": "high",
+      "ticker": "USAR",
+      "sources": [
+        "https://www.globenewswire.com/fr/news-release/2026/12/14/3420750/0/en/usa-rare-earth-announces-equity-offering-of-300-0-million.html",
+        "https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-announces-fully-funded-2027-capital-plan-leverage"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, clôture non acquise, disponibilité des liquidités restreintes, coûts et retards industriels, contrôles chinois à l’exportation et demande. Vérifier clôture, contrats fermes, production de Serra Verde et Stillwater, flux de trésorerie et conditions des aides publiques."
+    },
+    {
+      "id": "2026-12-14-hama-akoko-option",
+      "published_at": "2026-12-14T10:00:00Z",
+      "title": "Hamak Strategy : exercice de l’option sur Akoko au Ghana",
+      "summary": "Rattrapage de l’alerte précédente, confirmé par le communiqué intégral de l’émetteur. Notification d’exercice le 11 décembre ; acquisition conditionnée à l’approbation ministérielle et au transfert de licence. Paiement prévu de 1,9 M USD et 50 000 GBP en numéraire et 1 M GBP en actions, plus redevances. Étude économique préliminaire proche de l’achèvement ; essais métallurgiques annoncés jusqu’à 93 % de récupération sur oxydes. Pas de décision de mise en production.",
+      "priority": "medium",
+      "ticker": "HAMA",
+      "sources": [
+        "https://hamakstrategy.com/regulatory-updates/exercises-akoko-gold-project-option/",
+        "https://kalkine.co.uk/news/announcements/hamak-strategy-limited-exercises-akoko-gold-project-option-at-us15oz-consideration"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, financement, permis, cours de l’or, coûts et récupération à l’échelle industrielle. Vérifier transfert de licence, étude économique, réserves exploitables et trésorerie."
+    },
+    {
       "id": "2026-12-14-ahts-november-utilisation",
       "published_at": "2026-12-14T08:15:00Z",
       "title": "AHTS Group : baisse des revenus et de l’utilisation de la flotte",
