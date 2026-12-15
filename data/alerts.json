@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:58:51Z",
+  "updated_at": "2026-12-15T16:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-15-gral-galleri-fda-approval",
+      "published_at": "2026-12-15T16:22:00Z",
+      "title": "GRAIL : annonce de l’autorisation FDA du test multicancer Galleri",
+      "summary": "GRAIL annonce l’autorisation américaine de Galleri pour le dépistage multicancer chez les adultes de 50 ans et plus, en complément des dépistages recommandés. Le prix payé directement par le patient passe de 949 à 799 USD. Pour 2026, la société prévoit au moins 239 000 tests vendus, une croissance des volumes d’au moins 28,5 % et des recettes de dépistage d’au moins 15 %. Le plafond prévisionnel de consommation de trésorerie reste de 300 M USD. L’autorisation pourrait faciliter la prise en charge par les assureurs et l’adoption, sans garantir le remboursement ni la rentabilité. Le communiqué de l’émetteur est horodaté ; la décision finale sur le site FDA n’a pas été retrouvée séparément lors de la veille.",
+      "priority": "high",
+      "ticker": "GRAL",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/fda-approves-grails-galleri-as-the-first-and-only-approved-multi-cancer-detection-test-302968104.html",
+        "https://www.stocktitan.net/news/GRAL/fda-approves-grail-s-galleri-as-the-first-and-only-approved-multi-9fjk3mhrn7eb.html",
+        "https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Remboursement non automatique, baisse du prix et pression sur les marges, consommation de trésorerie, faux négatifs, bénéfice sur la mortalité non établi par cette annonce. Vérifier la décision FDA, ses conditions, les accords assureurs, l’éventuelle couverture Medicare à partir de 2029, les marges et les besoins de financement."
+    },
+    {
+      "id": "2026-12-15-rubi-cashless-warrants-dilution",
+      "published_at": "2026-12-15T16:15:00Z",
+      "title": "Rubico : dilution effective massive par exercice de warrants sans apport de trésorerie",
+      "summary": "Rubico confirme l’exercice intégral de 8 322 000 warrants liés à l’offre clôturée le 9 décembre 2026. Du 10 au 14 décembre, ces exercices sans paiement ont créé 33 288 000 actions ordinaires, portant le total de 9 203 326 à 42 491 326, soit 4,62 fois le nombre antérieur. Aucune trésorerie supplémentaire ne provient de ces exercices. Le scénario maximal avait été décrit dans la déclaration du 9 décembre ; la nouveauté est sa réalisation complète. Les warrants concernés sont désormais épuisés, mais d’autres instruments subsistent.",
+      "priority": "high",
+      "ticker": "RUBI",
+      "sources": [
+        "https://finance.yahoo.com/markets/stocks/articles/rubico-inc-announces-full-exercise-161500233.html",
+        "https://uk.investing.com/news/stock-market-news/rubico-warrants-fully-exercised-issuing-333m-shares-at-zero-cash-93CH-5037733",
+        "https://www.stocktitan.net/sec-filings/RUBI/6-k-rubico-inc-current-report-foreign-issuer-3a796ced6fc0.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution par action, autres titres convertibles ou financements, liquidité et risque de cotation, dette et financement de la flotte. Vérifier le capital actualisé, les modalités des instruments restants et les engagements d’acquisition de navires. Les exercices ne signifient pas que la société n’a reçu aucun produit de l’offre initiale."
+    },
     {
       "id": "2026-12-15-astl-canada-plate-beam-feed-funding",
       "published_at": "2026-12-15T15:30:00Z",
