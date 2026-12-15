@@ -90,3 +90,25 @@ permission, dépendance ou artefact. Runners publics standard gratuits ;
 Suite : vérifier le SHA et la CI du candidat, tester le JSON sur Android, puis
 élargir les sources autorisées. Signature permanente et essai physique restent
 à réaliser ; ne pas activer les alertes automatiques TWSE brutes.
+
+### Test transversal Android et disponibilité du stock d’archives
+
+La CI Android existante construit 15 fichiers v3 **synthétiques** dans
+un dossier temporaire hors Git. Elle exécute la commande Python
+d’export sans transformation de sa sortie, puis importe ce JSON
+dans l’activité Android via les ressources de test. L’identifiant,
+la devise, les dates et une lacune volontaire sont vérifiés. Le
+portefeuille et la stratégie ajustée doivent rester inaccessibles
+depuis cet import. Le fichier synthétique ne fait pas partie de
+l’APK de l’application et n’est pas publié comme données de marché.
+
+La tâche GitHub 07:37 UTC écrit sur un runner temporaire et ne
+conserve pas ses sorties. Sa réussite ne construit donc pas une
+archive privée. Sans archives antérieures, avec un stockage durable
+à partir du 14 décembre inclus et aucune séance manquée, 13 séances
+au plus sont disponibles au 31 décembre (pause du 25 décembre), et
+la quinzième le 5 janvier 2027 au plus tôt, après la fermeture du
+1er janvier. Ce parcours historique n’est pas un prérequis à la V1.
+L’archive AAPL réelle autorisée et l’exercice TWSE synthétique
+valident deux choses différentes ; ni l’un ni l’autre n’est un flux
+boursier temps réel.

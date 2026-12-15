@@ -326,6 +326,39 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { runOnMainSync(other::finish); }
     }
 
+    private void checkSyntheticTwseHistoryExport() throws Exception {
+        android.content.res.AssetManager assets = getContext().getAssets();
+        String fixture = "twse-synthetic-export.json";
+        PriceHistory history;
+        try (java.io.InputStream input = assets.open(fixture)) {
+            history = PriceHistory.read(input, LocalDate.of(2026, 12, 15));
+        }
+        List<PriceResearch.Bar> bars = history.bars();
+        check("XTAI:2330".equals(history.symbol()) && "TWD".equals(history.currency())
+                && bars.size() == 15 && bars.get(0).date().equals(LocalDate.of(2021, 1, 4))
+                && bars.get(14).date().equals(LocalDate.of(2021, 1, 25))
+                && bars.get(14).close() == 125
+                && bars.stream().noneMatch(bar -> bar.date().equals(LocalDate.of(2021, 1, 11))),
+                "Python-exported synthetic TWSE series preserves ID, dates, gaps and closes");
+        check(!history.adjusted() && !history.canAssociatePosition(),
+                "Python TWSE export cannot change portfolio mark or derive adjusted strategies");
+        Context context = getTargetContext();
+        ResearchActivity screen = (ResearchActivity) startActivitySync(
+                ResearchActivity.forSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            runOnMainSync(() -> screen.readHistory(() -> assets.open(fixture), null));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Séances : 15") && containsText(root, "Plan indisponible")
+                        && !containsText(root, "Backtest historique")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled()
+                        && screen.showShareConfirmation() == null,
+                        "Synthetic exchange archive stays descriptive in the actual activity");
+            });
+        } finally { runOnMainSync(screen::finish); }
+    }
+
     private void checkSelectedHistoryFlow() throws Exception {
         Context context = getTargetContext();
         ResearchActivity activity = (ResearchActivity) startActivitySync(
@@ -1144,6 +1177,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkHistoryImport();
             checkCsvHistoryImport();
             checkLicensedHistoryFiles();
+            checkSyntheticTwseHistoryExport();
             checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();

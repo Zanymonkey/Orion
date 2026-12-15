@@ -20,6 +20,11 @@ android {
         versionName '0.1-widget'
         testInstrumentationRunner 'org.orion.radar.RuntimeSmoke'
     }
+    sourceSets {
+        androidTest {
+            assets.srcDir(project.layout.buildDirectory.dir('generated/orionTestAssets'))
+        }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
