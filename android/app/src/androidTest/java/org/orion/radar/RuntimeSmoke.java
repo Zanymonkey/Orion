@@ -936,22 +936,38 @@ public final class RuntimeSmoke extends Instrumentation {
         throw new AssertionError(failure + "; foreground=" + foregroundPackage(ui));
     }
 
-    private static boolean clickVisible(android.view.accessibility.AccessibilityNodeInfo node,
+    private static boolean clickVisible(android.app.UiAutomation ui,
+            android.view.accessibility.AccessibilityNodeInfo node,
             java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted) {
         if (node == null) return false;
         try {
-            if (node.isVisibleToUser() && node.isEnabled() && node.isClickable() && wanted.test(node))
-                return node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+            if (node.isVisibleToUser() && node.isEnabled() && node.isClickable() && wanted.test(node)) {
+                if (android.os.Build.VERSION.SDK_INT == 26) {
+                    // Looking up the button has populated Oreo's node cache again.
+                    // Clear it immediately BEFORE the selected node is clicked;
+                    // cache-critical events can still reach it during widget binding.
+                    // The already identified live node receives the normal click.
+                    ui.setServiceInfo(ui.getServiceInfo());
+                }
+                check(node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK),
+                        "The visible launcher control rejected its accessibility click");
+                return true;
+            }
             for (int i = 0; i < node.getChildCount(); i++)
-                if (clickVisible(node.getChild(i), wanted)) return true;
+                if (clickVisible(ui, node.getChild(i), wanted)) return true;
             return false;
         } finally { node.recycle(); }
     }
 
     private static void clickLauncherNode(android.app.UiAutomation ui,
             java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo> wanted, String failure) {
-        awaitLauncherNode(ui, n -> n.isEnabled() && n.isClickable() && wanted.test(n), failure);
-        check(clickVisible(launcherRoot(ui), wanted), failure + " (click rejected)");
+        long deadline = SystemClock.elapsedRealtime() + 10_000;
+        do {
+            // Search and dispatch in one traversal; never repeat a rejected click.
+            if (clickVisible(ui, launcherRoot(ui), wanted)) return;
+            SystemClock.sleep(120);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError(failure);
     }
 
     private static String nodeText(CharSequence text) { return text == null ? "" : text.toString(); }
@@ -1005,7 +1021,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 // Don't read the launcher's changing node tree with an unbound
                 // widget. Inspect it only after an OS dialog takes foreground.
                 if (!requestedBinding && systemBindWindow(foreground.get())) {
-                    requestedBinding = clickVisible(launcherRoot(ui), n -> {
+                    requestedBinding = clickVisible(ui, launcherRoot(ui), n -> {
                         String label = nodeText(n.getText()).trim().toLowerCase(java.util.Locale.ROOT);
                         return systemBindWindow(nodeText(n.getPackageName()))
                                 && (label.equals("create") || label.equals("allow") || label.equals("add widget"));

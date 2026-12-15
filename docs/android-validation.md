@@ -283,3 +283,19 @@ réelles des sélecteurs JSON et CSV restent obligatoires comme avant, mais
 pas la remise d’un URI sélectionné : la tentative de sélection n’est pas
 revenue dans ORION sur [le run API 26](https://github.com/Zanymonkey/Orion/actions/runs/49629769735/job/152847355830).
 L’import complet via le sélecteur reste à vérifier sur cette version.
+
+### Transition de confirmation sur Android 8 (candidat)
+
+Après la PR 57, [la CI principale](https://github.com/Zanymonkey/Orion/actions/runs/49632373337/job/152856669731)
+a confirmé l’import JSON sur API 35 et le démarrage release et le runtime
+sur API 26, mais le test du lanceur API 26 a de nouveau rencontré
+l’exception système de cache d’accessibilité, entre l’attente de
+confirmation et la trace « accepted ». Vider le cache avant la recherche
+du bouton ne suffit pas : cette recherche le repeuple. Sur API 26, le
+test vide désormais le cache via `UiAutomation.setServiceInfo` juste
+avant d’agir sur le bouton effectivement trouvé. La recherche et le clic
+sont faits dans une seule traversée et le test ne rejoue pas un clic
+refusé. L’accord normal, la liaison et la navigation restent obligatoires.
+Cela ne change ni l’application, ni les permissions, ni l’accessibilité
+des utilisateurs. La [source d’Oreo](https://android.googlesource.com/platform/frameworks/base/+/android-8.0.0_r1/core/java/android/app/UiAutomation.java)
+confirme l’effacement du cache, pas l’absence future d’un crash.
