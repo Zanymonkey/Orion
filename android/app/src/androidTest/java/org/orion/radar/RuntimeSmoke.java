@@ -800,7 +800,7 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { node.recycle(); }
     }
 
-    private static void clickPickerLabel(android.app.UiAutomation ui, String label) {
+    private static void clickPickerLabel(android.app.UiAutomation ui, String label, boolean preferAccessibleRow) {
         var match = (java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo>) n ->
                 documentPicker(nodeText(n.getPackageName()))
                         && (label.equals(nodeText(n.getText())) || label.equals(nodeText(n.getContentDescription())));
@@ -813,7 +813,7 @@ public final class RuntimeSmoke extends Instrumentation {
             recordPickerLabels(ui.getRootInActiveWindow(), labels, 0);
             throw new AssertionError(missing.getMessage() + "; visible labels=" + labels, missing);
         }
-        if (clickPickerRow(ui.getRootInActiveWindow(), match)) return;
+        if (preferAccessibleRow && clickPickerRow(ui.getRootInActiveWindow(), match)) return;
         // Actual tap on the visible text row, including when its text node is not clickable.
         long now = SystemClock.uptimeMillis();
         var down = android.view.MotionEvent.obtain(now, now, android.view.MotionEvent.ACTION_DOWN,
@@ -840,10 +840,19 @@ public final class RuntimeSmoke extends Instrumentation {
             check(button != null && button.isEnabled() && button.performClick(), "Open the real JSON picker");
         });
         waitForForeground(ui, RuntimeSmoke::documentPicker, "DocumentsUI for a real document selection");
-        clickPickerLabel(ui, "Show roots");
-        clickPickerLabel(ui, PickerFixtureProvider.TITLE);
-        clickPickerLabel(ui, PickerFixtureProvider.FILE);
-        waitForForeground(ui, packageName::equals, "Picker gives ORION the selected document");
+        clickPickerLabel(ui, "Show roots", true);
+        clickPickerLabel(ui, PickerFixtureProvider.TITLE, true);
+        // On stock Oreo an accessibility ACTION_CLICK on a RecyclerView row
+        // does not necessarily activate the document. Use a touchscreen tap
+        // on its visible filename so DocumentsUI handles the normal gesture.
+        clickPickerLabel(ui, PickerFixtureProvider.FILE, android.os.Build.VERSION.SDK_INT != 26);
+        try {
+            waitForForeground(ui, packageName::equals, "Picker gives ORION the selected document");
+        } catch (AssertionError notReturned) {
+            var labels = new java.util.LinkedHashSet<String>();
+            recordPickerLabels(ui.getRootInActiveWindow(), labels, 0);
+            throw new AssertionError(notReturned.getMessage() + "; visible labels=" + labels, notReturned);
+        }
         waitForIdleSync();
     }
 
