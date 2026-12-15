@@ -2,6 +2,8 @@ package org.orion.radar;
 
 import android.Manifest;
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -17,6 +19,10 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
     private static final int REQUEST_NOTIFICATIONS = 51;
+    static final String PIN_WIDGET_LABEL = "Ajouter le widget à l’écran d’accueil";
+    private static final String WIDGET_FALLBACK = "Depuis l’écran d’accueil, ouvre le sélecteur de widgets puis choisis ORION.";
+    private TextView widgetHelp;
+    private Button pinWidget;
     private TextView radar, radarDetails, alerts, fx;
     private CheckBox notifications;
     private TextView notificationState;
@@ -32,6 +38,11 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         scroll.addView(root);
         TextView title = label(root, "ORION — Prototype Android");
         title.setTextSize(24);
+        pinWidget = new Button(this);
+        pinWidget.setText(PIN_WIDGET_LABEL);
+        pinWidget.setOnClickListener(v -> requestWidgetPin());
+        root.addView(pinWidget);
+        widgetHelp = label(root, WIDGET_FALLBACK);
         radar = label(root, "");
         radarDetails = label(root, "");
         alerts = label(root, "");
@@ -86,7 +97,6 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         positions.setText("Gérer les positions locales");
         positions.setOnClickListener(v -> startActivity(new Intent(this, PositionsActivity.class)));
         root.addView(positions);
-        label(root, "Widget système : sélectionner ORION dans les widgets de l'écran d'accueil.");
         label(root, "Volets du widget (réglage commun à tous les widgets)");
         SharedPreferences settings = getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE);
         for (int i = 0; i < OrionWidget.PAGES.length; i++) {
@@ -122,6 +132,20 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         setContentView(scroll);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
     }
+    private void requestWidgetPin() {
+        AppWidgetManager manager = getSystemService(AppWidgetManager.class);
+        try {
+            if (manager != null && manager.isRequestPinAppWidgetSupported()
+                    && manager.requestPinAppWidget(new ComponentName(this, OrionWidget.class), null, null)) {
+                widgetHelp.setText("Confirme l’ajout dans le lanceur Android. " + WIDGET_FALLBACK);
+                return;
+            }
+        } catch (IllegalStateException | SecurityException ignored) {
+            // The launcher or foreground state may have changed since the button was shown.
+        }
+        widgetHelp.setText(WIDGET_FALLBACK);
+    }
+
     private void enableNotifications() {
         boolean enabled = LocalAlertNotifications.enable(this);
         notifications.setChecked(enabled);
@@ -141,6 +165,9 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
 
     @Override protected void onResume() {
         super.onResume();
+        AppWidgetManager manager = getSystemService(AppWidgetManager.class);
+        pinWidget.setVisibility(manager != null && manager.isRequestPinAppWidgetSupported()
+                ? android.view.View.VISIBLE : android.view.View.GONE);
         renderNotificationState();
     }
 

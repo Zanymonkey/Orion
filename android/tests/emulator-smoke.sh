@@ -102,6 +102,7 @@ timeout 90 adb -s "$serial" install android/app/build/outputs/apk/debug/app-debu
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 timeout 120 adb -s "$serial" shell am instrument -w -r org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1' /tmp/orion-runtime.txt
+grep -Fx 'INSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1' /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-runtime.txt
 
 # A second compile in the same disposable runner reuses the runner's debug key.

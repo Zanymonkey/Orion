@@ -25,7 +25,7 @@ case "$*" in
     install*|uninstall*) echo Success ;;
     'shell am start -W '*) echo 'Status: ok' ;;
     'shell pidof org.orion.radar') echo 12345 ;;
-    'shell am instrument -w -r '*) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+    'shell am instrument -w -r '*) printf 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1\nINSTRUMENTATION_RESULT: ORION_LAUNCHER_WIDGET_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
     'emu kill') ;;
     *) exit 98 ;;
 esac
