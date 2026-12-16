@@ -21,7 +21,7 @@ final class PublicAlertInbox {
     // The existing transport byte ceiling still applies before JSON parsing.
     private static final int WIRE_LIMIT = 256;
 
-    record Entry(String id, Instant date, String priority, String title, String summary) {}
+    record Entry(String id, Instant date, String priority, String title, String summary, List<String> hints) {}
     record Bulletin(Instant date, List<Entry> entries) {}
     private PublicAlertInbox() {}
 
@@ -46,7 +46,9 @@ final class PublicAlertInbox {
                 throw new IllegalArgumentException("Alerte publique invalide.");
             String priority = item.optString("priority", "");
             if (!priority.equals("high") && !priority.equals("medium") && !priority.equals("low")) priority = "";
-            ordered.add(new Entry(id, published, priority, title, WidgetStatus.clean(item.optString("summary", ""), 600)));
+            ordered.add(new Entry(id, published, priority, title,
+                    WidgetStatus.clean(item.optString("summary", ""), 600),
+                    AlertSecurityHints.parse(item.opt("ticker"))));
         }
         ordered.sort(Comparator.comparing(Entry::date).reversed().thenComparing(Entry::id));
         Set<String> seen = new HashSet<>();
@@ -60,9 +62,13 @@ final class PublicAlertInbox {
 
     private static String encode(Bulletin bulletin) throws JSONException {
         JSONArray alerts = new JSONArray();
-        for (Entry e : bulletin.entries()) alerts.put(new JSONObject().put("id", e.id())
-                .put("published_at", e.date().toString()).put("priority", e.priority())
-                .put("title", e.title()).put("summary", e.summary()));
+        for (Entry e : bulletin.entries()) {
+            JSONObject item = new JSONObject().put("id", e.id())
+                    .put("published_at", e.date().toString()).put("priority", e.priority())
+                    .put("title", e.title()).put("summary", e.summary());
+            if (!e.hints().isEmpty()) item.put("ticker", String.join(", ", e.hints()));
+            alerts.put(item);
+        }
         return new JSONObject().put("schema_version", 1).put("updated_at", bulletin.date().toString())
                 .put("alerts", alerts).toString();
     }
