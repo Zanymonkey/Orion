@@ -111,6 +111,10 @@ public final class RuntimeSmoke extends Instrumentation {
         check(details.indexOf("A —") < details.indexOf("B —"), "Stable source order");
         check(RadarHealth.details("", "", now).contains("indisponible"), "Legacy cache");
         check(RadarHealth.details("invalid", now.toString(), now).contains("illisible"), "Invalid cache");
+        check(RadarHealth.details(42, now.toString(), now).contains("illisible"), "Wrong detail type");
+        check(RadarHealth.details(snapshot, 42L, now).contains("illisible"), "Wrong control date type");
+        check(RadarHealth.details(snapshot, null, now).contains("illisible"), "Missing control date");
+        check(RadarHealth.details(null, null, now).contains("indisponible"), "Missing cache");
         check(RadarHealth.details(snapshot, now.plusSeconds(301).toString(), now).contains("illisible"),
                 "Future check not trusted");
     }
@@ -1923,6 +1927,18 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(containsText(content, "ORION"), "Activity title");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
                     check(containsText(content, "État détaillé des sources du radar"), "Source health visible");
+                    android.content.SharedPreferences radarCache =
+                            a.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+                    Object previousSources = radarCache.getAll().get("radar_sources");
+                    try {
+                        radarCache.edit().putInt("radar_sources", 42).apply();
+                        check(containsText(content, "Détail illisible"), "Corrupt radar detail does not crash the activity");
+                        check(containsText(content, "Devises"), "Other sections remain visible");
+                    } finally {
+                        if (previousSources instanceof String prior)
+                            radarCache.edit().putString("radar_sources", prior).apply();
+                        else radarCache.edit().remove("radar_sources").apply();
+                    }
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");

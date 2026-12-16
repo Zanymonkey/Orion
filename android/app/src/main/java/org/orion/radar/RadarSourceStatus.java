@@ -8,6 +8,14 @@ final class RadarSourceStatus {
     private static final Duration MAX_AGE = Duration.ofHours(3);
     private RadarSourceStatus() {}
 
+    // Null represents an absent preference; unexpected types are never cast by the UI.
+    static String cacheIssue(Object cached, Object checked) {
+        if (cached == null || "".equals(cached)) return "Détail indisponible : actualiser le radar.";
+        if (!(cached instanceof String) || !(checked instanceof String))
+            return "Détail illisible : actualiser le radar.";
+        return null; // The JSON and timestamp still require validation.
+    }
+
     static String lastSuccess(boolean ok, String previous, Instant checkedAt) {
         if (ok) return checkedAt.toString();
         try {

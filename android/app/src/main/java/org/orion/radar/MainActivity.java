@@ -190,8 +190,9 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     }
     private void render() {
         radar.setText("Radar public\n" + OrionWidget.body(this, 0));
-        radarDetails.setText(RadarHealth.details(cache.getString("radar_sources", ""),
-                cache.getString("radar_date", ""), java.time.Instant.now()));
+        var radarCache = cache.getAll();
+        radarDetails.setText(RadarHealth.details(radarCache.get("radar_sources"),
+                radarCache.get("radar_date"), java.time.Instant.now()));
         alerts.setText("Alertes publiques\n" + OrionWidget.body(this, 3));
         fx.setText("Devises\n" + OrionWidget.body(this, 5));
     }
