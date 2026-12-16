@@ -80,3 +80,36 @@ quota global de stockage du compte non accessible.
 Suite : contrôler les CI du SHA candidat, poursuivre les données
 autorisées et la distribution Android ; clé privée stable et téléphone
 physique non accessibles. Ne pas activer les alertes automatiques TWSE.
+
+## 16 décembre — syntaxe numérique portable des cours OHLC
+
+Le convertisseur Python applique désormais aux quatre prix la syntaxe
+décimale ASCII déjà utilisée par l'import CSV Android : chiffres, point
+suivi de chiffres facultatif, exposant e/E facultatif (signe permis
+dans l'exposant), au maximum 40 caractères après retrait des espaces
+extérieurs. Les prix positifs finis et la cohérence OHLC restent obligatoires.
+Les formats auparavant acceptés seulement par Python (p. ex. +10, 10.,
+chiffres non ASCII, séparateurs de milliers par soulignement) sont refusés.
+Corriger explicitement le format auprès du fournisseur plutôt que deviner
+une valeur. Ce contrôle ne constitue pas une parité complète des parseurs
+CSV (guillemets, espaces Unicode et limites des lignes notamment), ni une
+certification de la devise, de la séance ou de la base des prix.
+
+Reprise sur main `3e96305bb6e16ffcfd7f5113b5c042aa08b7c56f` : PR 71 et 72
+fusionnées, [CI PR 71](https://github.com/Zanymonkey/Orion/actions/runs/49722350603)
+et [CI PR 72](https://github.com/Zanymonkey/Orion/actions/runs/49728437680)
+vertes. [CI main](https://github.com/Zanymonkey/Orion/actions/runs/49729370133)
+en cours au contrôle, sans relance. Aucun PR ouvert.
+Quatre tests Python ciblés (20 sous-cas), neuf échecs reproduits avant
+correction. Empreintes Git des deux fichiers testés :
+`b1e06659f1ffcbe1c60f77d33d314abf7820fd25` et
+`8b7c35d65e099656ddf772095a09ded06ace9f8a`.
+CI Python complète requise avant fusion. Pas de nouvel horaire,
+permission, dépendance, fournisseur, licence de données ou rétention.
+176 artefacts actifs, 21 233 784 octets au contrôle ; quota global
+du compte inaccessible. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage.
+Aucun téléphone physique, certificat permanent ou nouveau cours réel
+testé. Prochaine reprise : vérifier CI exacte du candidat et de main,
+poursuivre les données autorisées et la distribution Android durable ;
+ne pas activer les alertes automatiques TWSE sur clôtures brutes.
