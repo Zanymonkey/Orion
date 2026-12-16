@@ -1840,6 +1840,14 @@ public final class RuntimeSmoke extends Instrumentation {
             check(text.contains("Aucune source") && text.contains("Périmé") && text.contains(old),
                     "Radar displays last successful date and outage status");
             check(text.contains("Dernière actualisation en échec"), "Device fetch failure is visible");
+            check(cache.edit().putString("radar_date", old).putInt("radar_ok", 2).commit(),
+                    "Seed a stale control");
+            check(OrionWidget.body(context, 0).startsWith("Contrôle périmé"), "Old coverage labelled before other text");
+            check(cache.edit().putInt("radar_ok", 5).commit(), "Seed an impossible count");
+            check(OrionWidget.body(context, 0).contains("Couverture du radar illisible"), "Impossible coverage refused");
+            check(cache.edit().putInt("radar_ok", 2).putString("radar_date", "bad").commit(),
+                    "Seed a malformed date");
+            check(OrionWidget.body(context, 0).contains("Contrôle du radar invalide"), "Malformed control refused");
         } finally {
             cache.edit().remove("radar_date").remove("radar_success").remove("radar_ok")
                     .remove("radar_total").remove("radar_error").commit();

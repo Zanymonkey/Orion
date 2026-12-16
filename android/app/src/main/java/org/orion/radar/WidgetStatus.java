@@ -61,6 +61,25 @@ final class WidgetStatus {
         return (ok == 0 ? "Aucune source disponible au dernier contrôle" : coverage) + "\n" + date;
     }
 
+    // Coverage describes a dated control, not the current network state.
+    static String radarCachedSummary(java.util.Map<String, ?> cache, Instant now) {
+        if (!cache.containsKey("radar_date")) return "Radar non synchronisé";
+        Object rawDate = cache.get("radar_date");
+        if (!(rawDate instanceof String checked)) return "Contrôle du radar illisible";
+        String control = freshness(checked, now, 3);
+        if (control.equals("Date inconnue") || control.equals("Horodatage futur invalide"))
+            return "Contrôle du radar invalide : " + control;
+        if (!(cache.get("radar_ok") instanceof Integer ok)
+                || !(cache.get("radar_total") instanceof Integer total)
+                || total < 1 || total > 100 || ok < 0 || ok > total)
+            return "Couverture du radar illisible";
+        Object success = cache.containsKey("radar_success") ? cache.get("radar_success")
+                : ok > 0 ? checked : ""; // Legacy cache only.
+        String last = cachedRadarSuccess(success, checked);
+        String prefix = control.startsWith("Périmé") ? "Contrôle périmé · " + checked + "\n" : "";
+        return prefix + radarSummary(ok, total, last, now);
+    }
+
     static String clean(String value, int limit) {
         String s = value.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
         if (s.length() <= limit) return s;
