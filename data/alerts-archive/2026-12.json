@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-vnrx-nuropi-prospective-icu-study",
+      "published_at": "2026-12-15T13:17:00Z",
+      "title": "VolitionRx : validation prospective de 1 000 patients, avec risque de financement majeur",
+      "summary": "VolitionRx annonce le lancement de NUROPI, étude prospective financée par les investigateurs à Bruxelles, visant 1 000 adultes en soins intensifs pour évaluer son test Nu.Q NETs. Le résultat pourrait faciliter les licences et l'adoption clinique, sans preuve nouvelle d'efficacité ni revenus garantis. Le 10-Q du 12 novembre indique 2,4 M USD de trésorerie au 30 septembre, 15 M USD de consommation opérationnelle sur neuf mois et une incertitude substantielle sur la continuité d'exploitation.",
+      "priority": "high",
+      "ticker": "VNRX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/volitions-nuq-nets-test-enters-1-000-patient-prospective-clinical-investigation-in-intensive-care-302966894.html",
+        "https://ir.volition.com/sec-filings/all-sec-filings/content/0001477932-26-006881/vnrx_10q.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, dette convertible, cessation d'activité faute de financement, échec de validation, remboursement et adoption. Vérifier la trésorerie actuelle, les levées postérieures, le recrutement et les résultats; les chiffres financiers sont historiques."
+    },
+    {
       "id": "2026-12-15-nvax-pfizer-matrix-m-second-field",
       "published_at": "2026-12-15T13:00:00Z",
       "title": "Novavax : Pfizer exerce sa seconde option sur la technologie Matrix-M",

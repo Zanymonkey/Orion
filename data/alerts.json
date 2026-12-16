@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:58:51Z",
+  "updated_at": "2026-12-16T15:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-16-us-nahb-housing-confidence-december",
+      "published_at": "2026-12-16T15:00:00Z",
+      "title": "États-Unis : confiance des constructeurs au plus bas depuis quinze ans",
+      "summary": "L’indice NAHB/Wells Fargo de décembre tombe à 24 contre 25 en novembre, plus bas depuis décembre 2011 selon Reuters. 42 % des constructeurs réduisent leurs prix, avec une remise moyenne de 7 % contre 6 % en novembre. La NAHB prévoit un nouveau recul de la construction individuelle en 2027. Pression possible sur les marges des promoteurs, les fournisseurs de matériaux et le crédit immobilier. Expositions sectorielles : Lennar (LEN), D.R. Horton (DHI), Builders FirstSource (BLDR), ETF ITB. Signal convergent : PMI composite américain préliminaire à 51,3 contre 53,7 et indice de production manufacturière à 49,2 contre 53,1, publiés plus tôt ce jour.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/US%2Bhomebuilder%2Bsentiment%2Bfalls%2Bto%2B15-year%2Blow%2Bin%2BDecember/27483238.html",
+        "https://www.nahb.org/news-and-economics/housing-economics/indices/NAHB-Wells-Fargo-Housing-Market-Index-Release-Dates",
+        "https://www.nahb.org/blog/2026/12/single-family-permits-decline-in-2026",
+        "https://piqmarkets.com/reuters/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-2026-12-16-14-49-22"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquêtes de sentiment, PMI provisoires et non mesures directes du PIB; taux hypothécaires, inflation et incitations commerciales. Vérifier les résultats de Lennar, les mises en chantier, les permis, les marges et les taux. Le communiqué NAHB de décembre n’a pas été retrouvé directement; les chiffres sont rapportés par Reuters."
+    },
     {
       "id": "2026-12-16-gyre-conpray-nmpa-approval",
       "published_at": "2026-12-16T14:30:00Z",
@@ -687,20 +702,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Révisions statistiques, rebond énergétique, transmission incertaine au PCE et réaction de la Fed. Vérifier les prochaines données PCE et les rendements obligataires."
-    },
-    {
-      "id": "2026-12-15-vnrx-nuropi-prospective-icu-study",
-      "published_at": "2026-12-15T13:17:00Z",
-      "title": "VolitionRx : validation prospective de 1 000 patients, avec risque de financement majeur",
-      "summary": "VolitionRx annonce le lancement de NUROPI, étude prospective financée par les investigateurs à Bruxelles, visant 1 000 adultes en soins intensifs pour évaluer son test Nu.Q NETs. Le résultat pourrait faciliter les licences et l'adoption clinique, sans preuve nouvelle d'efficacité ni revenus garantis. Le 10-Q du 12 novembre indique 2,4 M USD de trésorerie au 30 septembre, 15 M USD de consommation opérationnelle sur neuf mois et une incertitude substantielle sur la continuité d'exploitation.",
-      "priority": "high",
-      "ticker": "VNRX",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/volitions-nuq-nets-test-enters-1-000-patient-prospective-clinical-investigation-in-intensive-care-302966894.html",
-        "https://ir.volition.com/sec-filings/all-sec-filings/content/0001477932-26-006881/vnrx_10q.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dilution, dette convertible, cessation d'activité faute de financement, échec de validation, remboursement et adoption. Vérifier la trésorerie actuelle, les levées postérieures, le recrutement et les résultats; les chiffres financiers sont historiques."
     }
   ]
 }
