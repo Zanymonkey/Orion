@@ -47,15 +47,15 @@ public class OrionWidget extends AppWidgetProvider {
                     c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), StrategyWidgetSummary.KEY),
                     java.time.LocalDate.now(java.time.ZoneOffset.UTC));
             case 3:
-                if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
-                String lastAlert = p.getString("alert_title", "");
-                String published = p.getString("alert_published", "");
-                // In a short launcher slot the top line must communicate stale data before the headline.
-                return "Flux : " + WidgetStatus.freshness(p.getString("alerts_date", ""), now, 48)
-                    + (lastAlert.isEmpty() ? "" : "\n" + WidgetStatus.clean(lastAlert, 72))
-                    + suffix
-                    + "\n" + p.getInt("alerts_count", 0) + " alertes dans le flux"
-                    + (published.isEmpty() ? "" : "\nPublié : " + WidgetStatus.freshness(published, now, 48));
+                var snapshot = p.getAll();
+                if (!snapshot.containsKey(PublicAlertInbox.KEY)) return "Alertes non synchronisées" + suffix;
+                PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cachedSnapshot(snapshot, now);
+                if (bulletin == null) return "Bulletin local illisible ou date invalide" + suffix;
+                var entries = bulletin.entries();
+                PublicAlertInbox.Entry latest = entries.isEmpty() ? null : entries.get(0);
+                return WidgetStatus.alertSummary(bulletin.date(), entries.size(),
+                        latest == null ? "" : latest.title(), latest == null ? null : latest.date(),
+                        now, suffix);
             case 5:
                 if (!p.contains("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
                 try {

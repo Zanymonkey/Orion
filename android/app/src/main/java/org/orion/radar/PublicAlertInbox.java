@@ -94,7 +94,11 @@ final class PublicAlertInbox {
     }
 
     static Bulletin cached(Context context, Instant now) {
-        return parseCached(prefs(context).getAll().get(KEY), now);
+        return cachedSnapshot(prefs(context).getAll(), now);
+    }
+
+    static Bulletin cachedSnapshot(java.util.Map<String, ?> snapshot, Instant now) {
+        return parseCached(snapshot.get(KEY), now);
     }
 
     private static Bulletin parseCached(Object value, Instant now) {

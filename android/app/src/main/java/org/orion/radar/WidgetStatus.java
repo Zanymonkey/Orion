@@ -80,6 +80,19 @@ final class WidgetStatus {
         return prefix + radarSummary(ok, total, last, now);
     }
 
+    // Only the validated bulletin supplies the count, headline and dates.
+    static String alertSummary(Instant bulletin, int count, String title, Instant published,
+                               Instant now, String suffix) {
+        if (bulletin == null || bulletin.isAfter(now) || count < 0
+                || (count > 0 && (title == null || clean(title, 72).isEmpty()
+                        || published == null || published.isAfter(bulletin))))
+            return "Bulletin local illisible ou date invalide" + suffix;
+        return "Flux : " + freshness(bulletin.toString(), now, 48)
+                + (count == 0 ? "" : "\n" + clean(title, 72)) + suffix
+                + "\n" + count + " alertes dans le flux"
+                + (count == 0 ? "" : "\nPublié : " + freshness(published.toString(), now, 48));
+    }
+
     static String clean(String value, int limit) {
         String s = value.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
         if (s.length() <= limit) return s;
