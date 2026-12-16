@@ -1,4 +1,5 @@
 """Synthetic orchestration checks; real SDK verification is separate in CI."""
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
@@ -7,7 +8,9 @@ import unittest
 from unittest.mock import patch
 
 P = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-distribution.py"))
-PREPARED, SIGNED, CERT = "a" * 64, "b" * 64, "c" * 64
+PREPARED = hashlib.sha256(b"prepared fixture").hexdigest()
+SIGNED = hashlib.sha256(b"signed fixture").hexdigest()
+CERT = "c" * 64
 
 
 class DistributionCheck(unittest.TestCase):
@@ -18,8 +21,9 @@ class DistributionCheck(unittest.TestCase):
         self.unsigned = self.root / "unsigned.apk"
         self.signed = self.root / "signed.apk"
         self.previous = self.root / "previous.apk"
-        for path in (self.unsigned, self.signed, self.previous):
-            path.touch()
+        self.unsigned.write_bytes(b"prepared fixture")
+        self.signed.write_bytes(b"signed fixture")
+        self.previous.touch()
         self.signature = {"candidate": {"apk_sha256": SIGNED, "version_code": 3,
                                         "certificate_sha256": CERT, "debug": False,
                                         "package": "org.orion.radar"}, "previous": None}
@@ -88,6 +92,38 @@ class DistributionCheck(unittest.TestCase):
     def test_previous_release_and_preview_modes_cannot_mix(self):
         with self.assertRaisesRegex(ValueError, "either"):
             self.verify(previous=self.previous, legacy=self.previous)
+
+    def test_signed_change_after_alignment_is_refused(self):
+        def align(*args, **kwargs):
+            self.signed.write_bytes(b"replacement signed fixture")
+            digest = hashlib.sha256(self.signed.read_bytes()).hexdigest()
+            self.signature["candidate"]["apk_sha256"] = digest
+            self.payload["signed_sha256"] = digest
+
+        with patch.object(subprocess, "run", side_effect=align), patch.dict(
+                P["verify"].__globals__, {"run_json": unittest.mock.Mock(
+                    side_effect=[self.signature, self.payload])}):
+            # Both later receipts agree, but not with the APK checked for alignment.
+            with self.assertRaises(ValueError):
+                P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3)
+
+    def test_change_after_payload_receipt_is_refused(self):
+        for path, contents in ((self.unsigned, b"prepared fixture"),
+                               (self.signed, b"signed fixture")):
+            with self.subTest(path=path):
+                def receipt(*args):
+                    if str(args[0]).endswith("verify-release-payload.py"):
+                        path.write_bytes(b"replacement fixture")
+                        return self.payload
+                    return self.signature
+
+                try:
+                    with patch.object(subprocess, "run"), patch.dict(
+                            P["verify"].__globals__, {"run_json": receipt}):
+                        with self.assertRaises(ValueError):
+                            P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3)
+                finally:
+                    path.write_bytes(contents)
 
     def test_alignment_failure_stops_checks(self):
         with patch.object(subprocess, "run", side_effect=subprocess.CalledProcessError(1, "zipalign")):

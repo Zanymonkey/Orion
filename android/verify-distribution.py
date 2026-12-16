@@ -1,5 +1,6 @@
 """Check a locally signed ORION release against its prepared APK; never publish."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -31,6 +32,13 @@ def verified_preview(build_tools, preview):
     return observed
 
 
+def apk_digest(path):
+    if not path.is_file():
+        raise ValueError("Expected a regular APK file")
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, previous=None, legacy_preview=None):
     if not SHA256.fullmatch(prepared_sha) or not SHA256.fullmatch(trusted_cert):
         raise ValueError("Expected lowercase SHA-256 fingerprints")
@@ -42,6 +50,9 @@ def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, p
         raise ValueError("Use either the previous release or the historical preview")
     build_tools = build_tools.resolve(strict=True)
     unsigned, signed = (p.resolve(strict=True) for p in (unsigned, signed))
+    initial = (apk_digest(unsigned), apk_digest(signed))
+    if initial[0] != prepared_sha or unsigned.samefile(signed):
+        raise ValueError("Expected distinct APKs and matching prepared fingerprint")
     subprocess.run([str(build_tools / "zipalign"), "-c", "-P", "16", "4", str(signed)],
                    check=True, capture_output=True, timeout=60)
     args = [ROOT / "tests/verify-apk-update.py", "--build-tools", build_tools,
@@ -53,6 +64,7 @@ def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, p
     candidate = signature["candidate"]
     if (payload["status"] != "zip_payload_matches"
             or payload["unsigned_sha256"] != prepared_sha
+            or payload["signed_sha256"] != initial[1]
             or payload["signed_sha256"] != candidate["apk_sha256"]
             or payload["unsigned_sha256"] == payload["signed_sha256"]
             or candidate["version_code"] != version
@@ -71,6 +83,8 @@ def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, p
             "version_code": preview["version_code"], "apk_update_supported": False,
             "encrypted_positions_export": False, "preserve_existing_installation": True,
         }
+    if (apk_digest(unsigned), apk_digest(signed)) != initial:
+        raise ValueError("APK changed during distribution verification")
     return result
 
 
