@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-16T13:17:29.033825+00:00",
+  "checked_at": "2026-12-16T19:56:31.236861+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-16T13:17:29.033825+00:00"
+      "last_ok_at": "2026-12-16T19:56:31.236861+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-16T13:17:29.033825+00:00"
+      "last_ok_at": "2026-12-16T19:56:31.236861+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -20,7 +20,7 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 0,
-      "last_ok_at": "2026-12-16T13:17:29.033825+00:00",
+      "last_ok_at": "2026-12-16T19:56:31.236861+00:00",
       "edition_date": "2026-12-16"
     },
     "GlobeNewswire": {
@@ -567,7 +567,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-16",
-    "last_ok_at": "2026-12-16T13:17:29.033825+00:00",
+    "last_ok_at": "2026-12-16T19:56:31.236861+00:00",
     "distinct_issuer_codes": 62
   }
 }
