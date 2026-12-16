@@ -96,10 +96,11 @@ public class PublicFeedJob extends JobService {
                          return super.read(b, off, len);
                      }
                  }) {
-                EcbRates rates = EcbRates.parse(bounded, LocalDate.now(ZoneId.of("Europe/Paris")));
-                String old = prefs().getString("fx_date", "");
-                if (!old.isEmpty() && rates.date.isBefore(LocalDate.parse(old)))
-                    throw new IllegalArgumentException("Older fixing");
+                LocalDate today = LocalDate.now(ZoneId.of("Europe/Paris"));
+                EcbRates rates = EcbRates.parse(bounded, today);
+                Object old = prefs().getAll().get("fx_date");
+                if (!EcbRates.acceptsFixing(rates.date, old, today))
+                    throw new IllegalArgumentException("Older or unsuitable fixing");
                 if (generation == run) prefs().edit().putString("fx_date", rates.date.toString())
                     .putString("fx_summary", rates.summary()).remove("fx_error").apply();
             }

@@ -49,7 +49,7 @@ public class OrionWidget extends AppWidgetProvider {
             case 5:
                 if (!p.contains("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
                 try {
-                    java.time.LocalDate date = java.time.LocalDate.parse(p.getString("fx_date", ""));
+                    java.time.LocalDate date = EcbRates.parseDate(p.getString("fx_date", ""));
                     java.time.LocalDate today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris"));
                     if (date.isAfter(today)) return EcbRates.SOURCE + "\nDate invalide" + suffix;
                     return EcbRates.SOURCE + "\n" + p.getString("fx_summary", "") + "\n"
