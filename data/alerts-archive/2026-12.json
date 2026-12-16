@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-envipco-uk-supermarket-final-contract",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "Envipco : contrat définitif avec une grande chaîne de supermarchés britannique",
+      "summary": "Le fournisseur de consigne automatisée annonce la contractualisation définitive d’une sélection exclusive annoncée le 29 juillet, avec livraisons à partir du S1 2027. Signal convergent avec le contrat Co-op de 2 400 machines annoncé le 14 décembre, distinct de celui-ci. Le lancement réglementaire de la consigne en Angleterre, Écosse et Irlande du Nord est prévu le 1er octobre 2027. Le nouveau contrat ne précise ni volume ni montant; une hausse des ventes et services est possible mais non quantifiable.",
+      "priority": "medium",
+      "ticker": "AMS:ENVI, OSL:ENVIP",
+      "sources": [
+        "https://mfn.se/a/envipco-holding/envipco-signs-final-contract-with-leading-british-supermarket-chain",
+        "https://www.thegrocer.co.uk/news/co-op-signs-deal-for-2400-drs-machines-ahead-of-rollout/726911.article",
+        "https://www.legislation.gov.uk/uksi/2025/67/regulation/1/made?view=plain"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Retard réglementaire, capacités de livraison et d’installation, marges et besoin en fonds de roulement. Vérifier volumes, prix, calendrier et reconnaissance du chiffre d’affaires."
+    },
+    {
       "id": "2026-12-15-ptal-2027-guidance-dividend",
       "published_at": "2026-12-15T07:00:00Z",
       "title": "PetroTal : forte hausse de production visée en 2027 et rétablissement du dividende",

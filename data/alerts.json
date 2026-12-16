@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T10:58:51Z",
+  "updated_at": "2026-12-16T11:58:55Z",
   "alerts": [
+    {
+      "id": "2026-12-16-ag-exk-definitive-acquisition",
+      "published_at": "2026-12-16T11:00:00Z",
+      "title": "First Majestic : accord de rachat d’Endeavour Silver pour 2,6 Md USD",
+      "summary": "Les deux producteurs d’argent annoncent un accord définitif valorisant les capitaux propres d’Endeavour à environ 2,6 Md USD. Chaque action Endeavour serait échangée contre 0,752 action First Majestic et 0,0001 CAD, soit une prime annoncée de 32 % sur les clôtures du 15 décembre. Les anciens actionnaires d’Endeavour détiendraient environ 31 % du groupe. Sept mines au Mexique et au Pérou et une production annuelle combinée indicative de 37 millions d’onces équivalent argent (plus de 20 millions d’onces d’argent) renforceraient l’exposition au métal et la capacité de financer Pitarrilla. Cette estimation suppose notamment une production normalisée de San Dimas, actuellement en grève. Signal de consolidation pour les producteurs d’argent ; aucune hausse mécanique du cours du métal ni autre acquisition ne sont établies.",
+      "priority": "high",
+      "ticker": "NYSE:AG, NYSE:EXK, TSX:EDR",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422415/0/en/first-majestic-announces-acquisition-of-endeavour-silver-to-create-the-leading-primary-silver-producer.html",
+        "https://www.sec.gov/Archives/edgar/data/1277866/000117184326008075/exh_991.htm"
+      ],
+      "horizon": "6–48 mois",
+      "risks": "Approbations actionnariales, judiciaires et réglementaires, notamment Mexique et Canada ; clôture visée au T2 2027 non garantie. Dilution des actionnaires de First Majestic, variation de la contrepartie en actions, intégration, cours de l’argent, coûts de développement, grève de San Dimas depuis le 18 septembre et litige fiscal mexicain. Vérifier les votes attendus avant fin février, les autorisations, les synergies chiffrées, la reprise de San Dimas et les investissements de Pitarrilla."
+    },
     {
       "id": "2026-12-16-euro-area-october-trade-energy-deficit",
       "published_at": "2026-12-16T10:00:00Z",
@@ -688,21 +702,6 @@
       ],
       "horizon": "1–6 mois pour l’offre; impact durable sur la cotation",
       "risks": "Échec ou modification de l’offre, seuil d’apport, liquidité et modalités de retrait obligatoire. Vérifier les documents réglementaires définitifs, les conditions suspensives et le résultat de l’offre. Le prix d’offre n’est pas garanti."
-    },
-    {
-      "id": "2026-12-15-envipco-uk-supermarket-final-contract",
-      "published_at": "2026-12-15T07:00:00Z",
-      "title": "Envipco : contrat définitif avec une grande chaîne de supermarchés britannique",
-      "summary": "Le fournisseur de consigne automatisée annonce la contractualisation définitive d’une sélection exclusive annoncée le 29 juillet, avec livraisons à partir du S1 2027. Signal convergent avec le contrat Co-op de 2 400 machines annoncé le 14 décembre, distinct de celui-ci. Le lancement réglementaire de la consigne en Angleterre, Écosse et Irlande du Nord est prévu le 1er octobre 2027. Le nouveau contrat ne précise ni volume ni montant; une hausse des ventes et services est possible mais non quantifiable.",
-      "priority": "medium",
-      "ticker": "AMS:ENVI, OSL:ENVIP",
-      "sources": [
-        "https://mfn.se/a/envipco-holding/envipco-signs-final-contract-with-leading-british-supermarket-chain",
-        "https://www.thegrocer.co.uk/news/co-op-signs-deal-for-2400-drs-machines-ahead-of-rollout/726911.article",
-        "https://www.legislation.gov.uk/uksi/2025/67/regulation/1/made?view=plain"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Retard réglementaire, capacités de livraison et d’installation, marges et besoin en fonds de roulement. Vérifier volumes, prix, calendrier et reconnaissance du chiffre d’affaires."
     }
   ]
 }
