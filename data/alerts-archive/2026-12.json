@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-btls-biofun6-field-trials-cash-runway",
+      "published_at": "2026-12-15T06:00:00Z",
+      "title": "Biotalys : efficacité du BioFun-6 à demi-dose, mais trésorerie limitée à mars 2027",
+      "summary": "Le communiqué de Biotalys présente douze essais viticoles sur deux saisons, dans six pays. En rotation contre Botrytis, BioFun-6 obtient une efficacité comparable à EVOCA avec la moitié de sa dose et aux fongicides conventionnels testés. Un tiers de dose avec adjuvant reste préliminaire. Dépôts réglementaires envisagés au S2 2028 aux États-Unis et S1 2029 dans l’UE, sous conditions. Une dose réduite pourrait améliorer le coût par hectare et les marges. Mais la société indique ne disposer de trésorerie que jusque dans le mois de mars 2027, sans proposition concrète de financement à la date du communiqué. Le besoin de financement est immédiat au regard du calendrier industriel.",
+      "priority": "high",
+      "ticker": "EURONEXT:BTLS",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/15/3421298/0/en/biotalys-second-pipeline-asset-biofun-6-exceeds-expectations-in-recent-field-trials.html",
+        "https://live.euronext.com/pt/listview/company-press-releases-by-mkt/405/all",
+        "https://www.biotalys.com/media/news/biotalys-reports-half-year-2026-financial-results-business-highlights"
+      ],
+      "horizon": "3–48 mois",
+      "risks": "Risque de financement et de continuité d’exploitation, dilution, efficacité à confirmer sur d’autres cultures, coûts de fabrication et autorisations incertaines. Vérifier en priorité la levée de fonds, les essais 2027 à un tiers de dose et l’industrialisation ; aucun revenu BioFun-6 assuré."
+    },
+    {
+      "id": "2026-12-15-7771-epson-litigation",
+      "published_at": "2026-12-15T05:00:00Z",
+      "title": "Nihon Seimitsu : Seiko Epson réclame 648 M JPY en justice",
+      "summary": "Publication TDnet du 15 décembre à 14 h JST (05 h UTC) : Nihon Seimitsu annonce avoir reçu ce jour la notification d'une action engagée le 9 octobre devant le tribunal de district de Tokyo. Seiko Epson demande la restitution de 648 M JPY de fonds de préparation de production, plus intérêts de retard, alléguant un manquement contractuel que Nihon Seimitsu conteste. Le montant représente environ 31 % des capitaux propres de 2 115 M JPY au 30 septembre et 3,24 fois le bénéfice net annuel de 200 M JPY prévu par la société en novembre. Un paiement défavorable pourrait peser sur la liquidité, les investissements et le financement de cette petite capitalisation ; la créance est contestée, aucune condamnation ni perte certaine n'est annoncée.",
+      "priority": "high",
+      "ticker": "TSE:7771, TSE:6724",
+      "sources": [
+        "https://assets.minkabu.jp/news/article_media_content/urn:newsml:tdnet.info:20261102562869/140120261102562869.pdf",
+        "https://s.minkabu.jp/news/4685075",
+        "https://www.genbo.jp/en/companies/7771/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Issue judiciaire et calendrier inconnus ; éventuelles provisions, règlement amiable, intérêts et frais de justice, pression sur la trésorerie et relations commerciales. Vérifier les prochaines publications, la trésorerie, les engagements bancaires et toute incidence sur les commandes. Les comparaisons portent sur des chiffres historiques ou prévisionnels, non sur une perte avérée."
+    },
+    {
       "id": "2026-12-15-ina-ppc-court-approval",
       "published_at": "2026-12-15T04:23:00Z",
       "title": "Ingenia / Peet : approbation judiciaire de l’acquisition",

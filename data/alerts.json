@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T06:58:52Z",
+  "updated_at": "2026-12-16T07:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-16-avct-ava6103-focus01-dose-escalation",
+      "published_at": "2026-12-16T07:00:00Z",
+      "title": "Avacta : accélération de l’essai oncologique FOCUS-01 de phase 1",
+      "summary": "Le 16 décembre à 08 h CET, Avacta annonce une progression plus rapide que prévu de son essai de phase 1 AVA6103, après des observations de tolérance et de pharmacocinétique jugées favorables par la société. Les deux bras ont achevé le palier 6 et les données détaillées de sécurité et de pharmacocinétique sont désormais attendues début janvier 2027. Une collecte plus rapide des données pourrait faciliter les décisions de développement et les discussions de partenariat, sans preuve établie d’efficacité comparative ni contrat commercial confirmé.",
+      "priority": "medium",
+      "ticker": "AVCT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422344/0/en/dose-escalation-accelerated-in-the-focus-01-ava6103-phase-1-trial-based-on-favorable-safety-and-pharmacokinetic-data.html",
+        "https://www.investegate.co.uk/company/AVCT"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Essai précoce, ouvert, données partielles rapportées par l’émetteur ; toxicités tardives, efficacité clinique, financement et dilution restent incertains. Vérifier données détaillées de janvier, taille des cohortes, réponses tumorales et trésorerie."
+    },
+    {
+      "id": "2026-12-16-dfens-scanfiber-follow-on-orders-54m-nok",
+      "published_at": "2026-12-16T07:00:00Z",
+      "title": "Fjord Defence Group : nouvelles commandes de Scanfiber pour 54 M NOK",
+      "summary": "Le 16 décembre à 08 h CET, Scanfiber Composites, filiale détenue à 100 %, annonce de nouvelles commandes de protections composites auprès d’un client industriel européen récurrent, pour environ 54 M NOK, avec livraisons de 2027 à 2030. Ces contrats améliorent la visibilité commerciale et convergent avec une commande distincte de 52 M NOK annoncée le 13 novembre. Le segment défense avait publié un chiffre d’affaires trimestriel pro forma de 240 M NOK au T3 2026 ; les commandes ne constituent pas du chiffre d’affaires immédiatement acquis.",
+      "priority": "medium",
+      "ticker": "DFENS",
+      "sources": [
+        "https://mfn.se/ob/a/fjord-defence-group/fjord-defence-group-asa-scanfiber-composites-secures-contracts-worth-nok-54-million-for-advanced-ballistic-protection-from-major-european-oem-3a47f73c",
+        "https://www.mfn.se/ob/a/fjord-defence-group/dfens-fjord-defence-group-asa-announces-q3-2026-results-bab5bdba",
+        "https://live.euronext.com/en/listview/company-press-release/225715"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Client non nommé, marges et échéancier annuel non publiés, concentration client, capacité de production, conversion du carnet en trésorerie et risque de change. Vérifier les résultats futurs et les conditions contractuelles."
+    },
     {
       "id": "2026-12-16-nca-fy2027-outlook-electrolysis",
       "published_at": "2026-12-16T06:00:00Z",
@@ -677,36 +706,6 @@
       ],
       "horizon": "12–48 mois",
       "risks": "Retards, coûts industriels, sous-utilisation si la demande IA ralentit, concurrence et pression sur les marges. Vérifier les carnets de commandes, le taux d’utilisation et la mise en service au T1 2028 ; aucun rendement financier garanti."
-    },
-    {
-      "id": "2026-12-15-btls-biofun6-field-trials-cash-runway",
-      "published_at": "2026-12-15T06:00:00Z",
-      "title": "Biotalys : efficacité du BioFun-6 à demi-dose, mais trésorerie limitée à mars 2027",
-      "summary": "Le communiqué de Biotalys présente douze essais viticoles sur deux saisons, dans six pays. En rotation contre Botrytis, BioFun-6 obtient une efficacité comparable à EVOCA avec la moitié de sa dose et aux fongicides conventionnels testés. Un tiers de dose avec adjuvant reste préliminaire. Dépôts réglementaires envisagés au S2 2028 aux États-Unis et S1 2029 dans l’UE, sous conditions. Une dose réduite pourrait améliorer le coût par hectare et les marges. Mais la société indique ne disposer de trésorerie que jusque dans le mois de mars 2027, sans proposition concrète de financement à la date du communiqué. Le besoin de financement est immédiat au regard du calendrier industriel.",
-      "priority": "high",
-      "ticker": "EURONEXT:BTLS",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/15/3421298/0/en/biotalys-second-pipeline-asset-biofun-6-exceeds-expectations-in-recent-field-trials.html",
-        "https://live.euronext.com/pt/listview/company-press-releases-by-mkt/405/all",
-        "https://www.biotalys.com/media/news/biotalys-reports-half-year-2026-financial-results-business-highlights"
-      ],
-      "horizon": "3–48 mois",
-      "risks": "Risque de financement et de continuité d’exploitation, dilution, efficacité à confirmer sur d’autres cultures, coûts de fabrication et autorisations incertaines. Vérifier en priorité la levée de fonds, les essais 2027 à un tiers de dose et l’industrialisation ; aucun revenu BioFun-6 assuré."
-    },
-    {
-      "id": "2026-12-15-7771-epson-litigation",
-      "published_at": "2026-12-15T05:00:00Z",
-      "title": "Nihon Seimitsu : Seiko Epson réclame 648 M JPY en justice",
-      "summary": "Publication TDnet du 15 décembre à 14 h JST (05 h UTC) : Nihon Seimitsu annonce avoir reçu ce jour la notification d'une action engagée le 9 octobre devant le tribunal de district de Tokyo. Seiko Epson demande la restitution de 648 M JPY de fonds de préparation de production, plus intérêts de retard, alléguant un manquement contractuel que Nihon Seimitsu conteste. Le montant représente environ 31 % des capitaux propres de 2 115 M JPY au 30 septembre et 3,24 fois le bénéfice net annuel de 200 M JPY prévu par la société en novembre. Un paiement défavorable pourrait peser sur la liquidité, les investissements et le financement de cette petite capitalisation ; la créance est contestée, aucune condamnation ni perte certaine n'est annoncée.",
-      "priority": "high",
-      "ticker": "TSE:7771, TSE:6724",
-      "sources": [
-        "https://assets.minkabu.jp/news/article_media_content/urn:newsml:tdnet.info:20261102562869/140120261102562869.pdf",
-        "https://s.minkabu.jp/news/4685075",
-        "https://www.genbo.jp/en/companies/7771/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Issue judiciaire et calendrier inconnus ; éventuelles provisions, règlement amiable, intérêts et frais de justice, pression sur la trésorerie et relations commerciales. Vérifier les prochaines publications, la trésorerie, les engagements bancaires et toute incidence sur les commandes. Les comparaisons portent sur des chiffres historiques ou prévisionnels, non sur une perte avérée."
     }
   ]
 }
