@@ -1,7 +1,5 @@
 package org.orion.radar;
 
-import java.util.Locale;
-
 /** Explains an existing result without creating a new signal or trusting declared provenance. */
 final class PriceResearchAudit {
     private static final String PROVENANCE =
@@ -43,6 +41,11 @@ final class PriceResearchAudit {
     }
 
     static String price(double value) {
-        return Double.isFinite(value) ? String.format(Locale.FRANCE, "%.6g", value) : "—";
+        if (!Double.isFinite(value)) return "—";
+        if (value == 0.0) return "0";
+        // Preserve distinct computed levels instead of rounding them to six significant digits.
+        String text = Double.toString(value);
+        if (text.endsWith(".0")) text = text.substring(0, text.length() - 2);
+        return text.replace(".0E", "E").replace('.', ',');
     }
 }
