@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T09:58:50Z",
+  "updated_at": "2026-12-16T10:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-16-euro-area-october-trade-energy-deficit",
+      "published_at": "2026-12-16T10:00:00Z",
+      "title": "Zone euro : aggravation du déficit commercial, principalement liée à l’énergie",
+      "summary": "Eurostat publie le 16 décembre les premières estimations d’octobre 2026 : déficit des échanges de biens de 18,3 Md€ contre 10,9 Md€ en septembre et excédent de 11,8 Md€ en octobre 2025. Sur un an, exportations +9,0 %, importations +21,7 %. Le déficit énergétique passe de 18,4 à 40,0 Md€ et l’excédent machines/véhicules de 10,8 à 3,2 Md€. Sur janvier-octobre, déficit de 63,1 Md€ contre excédent de 101,8 Md€ en 2025. La facture énergétique et l’érosion de l’excédent industriel peuvent comprimer les marges des importateurs et peser sur la compétitivité ; les producteurs d’énergie et fournisseurs d’efficacité énergétique sont indirectement exposés. Signal convergent avec les PMI européens déjà signalés, mais publication statistique distincte.",
+      "priority": "medium",
+      "sources": [
+        "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/6-16122026-ap",
+        "https://live.deutsche-boerse.com/nachrichten/TAGESVORSCHAU-Termine-am-16-Dezember-2026-c354c64a-184c-4bab-bd5f-b05ed9eb6593"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Données nominales non corrigées des variations saisonnières, provisoires ; ne distinguent pas directement prix et volumes. L’effet sur EUR et taux reste incertain. Vérifier prix du gaz et du pétrole, volumes importés, marges industrielles, compte courant du 18 décembre et prochaine publication Eurostat du 15 janvier."
+    },
     {
       "id": "2026-12-16-uk-flash-pmi-sharp-slowdown",
       "published_at": "2026-12-16T09:30:00Z",
@@ -690,20 +703,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Retard réglementaire, capacités de livraison et d’installation, marges et besoin en fonds de roulement. Vérifier volumes, prix, calendrier et reconnaissance du chiffre d’affaires."
-    },
-    {
-      "id": "2026-12-15-ptal-2027-guidance-dividend",
-      "published_at": "2026-12-15T07:00:00Z",
-      "title": "PetroTal : forte hausse de production visée en 2027 et rétablissement du dividende",
-      "summary": "PetroTal vise 20 000–22 000 barils/jour en 2027 contre 13 535 attendus en 2026, prévoit 170–185 M USD d’investissements et un EBITDA ajusté de 210–230 M USD sous hypothèse de Brent à 75 USD. Le dividende annuel envisagé de 15 M USD est conditionné notamment à une trésorerie disponible minimale de 60 M USD. Les six nouveaux puits et l’expansion du traitement de l’eau pourraient accroître les flux opérationnels; les objectifs ne sont pas acquis.",
-      "priority": "high",
-      "ticker": "AIM:PTAL, TSX:TAL, OTCQX:PTALF",
-      "sources": [
-        "https://www.newsfilecorp.com/release/328640",
-        "https://www.tmxnewsfile.com/company/6344/PetroTal-Corp."
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Prix du Brent, concentration au Pérou, débits des puits, érosion, transport fluvial via le Brésil, conflits locaux et trésorerie. Vérifier la production réalisée, les dépenses et la déclaration effective du dividende."
     }
   ]
 }

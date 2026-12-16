@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-ptal-2027-guidance-dividend",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "PetroTal : forte hausse de production visée en 2027 et rétablissement du dividende",
+      "summary": "PetroTal vise 20 000–22 000 barils/jour en 2027 contre 13 535 attendus en 2026, prévoit 170–185 M USD d’investissements et un EBITDA ajusté de 210–230 M USD sous hypothèse de Brent à 75 USD. Le dividende annuel envisagé de 15 M USD est conditionné notamment à une trésorerie disponible minimale de 60 M USD. Les six nouveaux puits et l’expansion du traitement de l’eau pourraient accroître les flux opérationnels; les objectifs ne sont pas acquis.",
+      "priority": "high",
+      "ticker": "AIM:PTAL, TSX:TAL, OTCQX:PTALF",
+      "sources": [
+        "https://www.newsfilecorp.com/release/328640",
+        "https://www.tmxnewsfile.com/company/6344/PetroTal-Corp."
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Prix du Brent, concentration au Pérou, débits des puits, érosion, transport fluvial via le Brésil, conflits locaux et trésorerie. Vérifier la production réalisée, les dépenses et la déclaration effective du dividende."
+    },
+    {
       "id": "2026-12-15-uk-ons-labour-wages-december",
       "published_at": "2026-12-15T07:00:00Z",
       "title": "Royaume-Uni : ralentissement salarial et faiblesse des recrutements avant la Banque d’Angleterre",
