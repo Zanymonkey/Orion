@@ -66,6 +66,8 @@ def fetch(url):
 def collect_tpex(previous, now, retrieve):
     """Keep aggregate coverage independent of the news-feed health contract."""
     result = {"ok": False, "url": twse_disclosures.TPEX_CATALOG,
+              "attribution": ("Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — "
+                              "Important daily information for OTC companies (dataset 18418)"),
               "license": twse_disclosures.LICENSE}
     if isinstance(previous, dict):
         try:

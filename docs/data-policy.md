@@ -44,8 +44,10 @@ Reprise : PR 56 fusionnée, CI main [49627126906](https://github.com/Zanymonkey/
 
 Le même Radar lit une fois par exécution le
 [jeu officiel 18418, Important daily information for OTC companies](https://data.gov.tw/en/datasets/18418)
-de la Securities and Futures Bureau (FSC), gratuit sous
-[Open Government Data License v1.0](https://data.gov.tw/en/license).
+du Securities and Futures Bureau, Financial Supervisory Commission (Taïwan),
+publié en 2015. Ce jeu est mis à disposition gratuitement sous
+[Open Government Data License v1.0](https://data.gov.tw/en/license) ;
+sa réutilisation est soumise aux conditions de cette licence.
 Le Radar web affiche uniquement le nombre de codes émetteurs distincts et
 la date d’édition à Taipei : ni code individuel, ni nom, ni texte, ni CSV.
 Ce chiffre ne mesure ni le nombre total de sociétés cotées ni le nombre de PME
