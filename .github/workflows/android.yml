@@ -55,10 +55,11 @@ jobs:
       - name: Compare native analytics and backtest with Python
         run: |
           mkdir -p /tmp/orion-research-test
-          javac -encoding UTF-8 -d /tmp/orion-research-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/app/src/main/java/org/orion/radar/PriceResearchAudit.java android/app/src/main/java/org/orion/radar/BacktestRisk.java android/tests/PriceResearchCheck.java android/tests/PriceResearchAuditCheck.java android/tests/BacktestRiskCheck.java android/tests/PriceResearchNumericCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-research-test android/app/src/main/java/org/orion/radar/PriceResearch.java android/app/src/main/java/org/orion/radar/PriceResearchAudit.java android/app/src/main/java/org/orion/radar/BacktestRisk.java android/tests/PriceResearchCheck.java android/tests/PriceResearchAuditCheck.java android/tests/BacktestRiskCheck.java android/tests/PriceResearchNumericCheck.java android/tests/ResearchPriceFormatCheck.java
           java -cp /tmp/orion-research-test org.orion.radar.BacktestRiskCheck
           java -cp /tmp/orion-research-test org.orion.radar.PriceResearchAuditCheck
           java -cp /tmp/orion-research-test org.orion.radar.PriceResearchNumericCheck
+          java -cp /tmp/orion-research-test org.orion.radar.ResearchPriceFormatCheck
           python3 -B android/tests/research-parity.py /tmp/orion-research-test
       - name: Test offline asset index
         run: |
