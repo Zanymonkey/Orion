@@ -301,3 +301,14 @@ sans désinstallation. Seules les versions proposant effectivement
 l’export chiffré peuvent produire un `.orionb`. Une version durable
 pour un téléphone sans APK existant reste une installation distincte ;
 ne pas promettre de migration, de restauration ou de test physique.
+
+
+## Reçu de distribution cohérent de bout en bout — 16 décembre 2026
+
+Reprise sur main `fccff5b85793bd3c74d2a648fc8670732887b5d5`, PR 85 et 86 intégrées, aucune PR ouverte. [CI Android de main 49805494472](https://github.com/Zanymonkey/Orion/actions/runs/49805494472) réussie, signature jetable, API 35 et 26 ; [Python 49805725898](https://github.com/Zanymonkey/Orion/actions/runs/49805725898) et [radar 49805725981](https://github.com/Zanymonkey/Orion/actions/runs/49805725981) réussis. Six workflows et le cahier des charges relus. La publication radar suivante confirme SEC sans contact configuré et GlobeNewswire HTTP 403 ; aucune tentative de contournement.
+
+Le vérificateur de distribution calcule les deux empreintes avant zipalign et après toutes les vérifications, y compris le contrôle éventuel de l'aperçu. Le reçu d'alignement ne peut plus être associé à un APK différent dont les deux autres reçus concorderaient. L'empreinte préparée et l'identité distincte des fichiers sont contrôlées avant le SDK. Trois substitutions persistantes synthétiques reproduites en échec avant correction ; 11 tests Python réussis après correction. Les outils SDK sont simulés dans ces tests. Ce contrôle ne protège pas contre une substitution temporaire restaurée avant la lecture suivante ni contre un SDK compromis ; conserver des fichiers stables et un répertoire privé. Aucune signature permanente, installation physique ou publication de release effectuée.
+
+CI Android du SHA candidat obligatoire avant fusion. Aucun nouveau fournisseur, droit, dépendance, horaire, rétention, achat ni donnée tierce. 197 artefacts actifs, 24 706 587 octets ; quota global du compte inaccessible. [Runners standard publics gratuits](https://docs.github.com/en/actions/concepts/billing-and-usage). La gratuité ne suffit pas à autoriser un service de production permanent sur Actions : les [conditions GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) prévoient l'usage de développement/test ; ne pas étendre cette dépendance sans vérifier l'autorisation applicable. Étudier une collecte native sur appareil connecté ou un hébergement gratuit explicitement autorisé. Aucun changement de la collecte existante dans ce lot.
+
+Prochaine reprise : vérifier CI exacte du candidat, continuer les parcours financiers intégrés et la distribution avec garde privée de la clé. Ne pas désinstaller l'ancien APK sans export chiffré vérifié. Les alertes automatiques TWSE restent désactivées.
