@@ -53,12 +53,18 @@ def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, p
     initial = (apk_digest(unsigned), apk_digest(signed))
     if initial[0] != prepared_sha or unsigned.samefile(signed):
         raise ValueError("Expected distinct APKs and matching prepared fingerprint")
+    baseline = previous if previous is not None else legacy_preview
+    if baseline is not None:
+        baseline = baseline.resolve(strict=True)
+        baseline_digest = apk_digest(baseline)
+        if baseline.samefile(unsigned) or baseline.samefile(signed):
+            raise ValueError("Expected a distinct baseline APK")
     subprocess.run([str(build_tools / "zipalign"), "-c", "-P", "16", "4", str(signed)],
                    check=True, capture_output=True, timeout=60)
     args = [ROOT / "tests/verify-apk-update.py", "--build-tools", build_tools,
             "--trusted-cert", trusted_cert, "--expected-version", str(version)]
     if previous is not None:
-        args.extend(["--previous", previous.resolve(strict=True)])
+        args.extend(["--previous", baseline])
     signature = run_json(*args, signed)
     payload = run_json(ROOT / "verify-release-payload.py", unsigned, signed)
     candidate = signature["candidate"]
@@ -71,10 +77,18 @@ def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, p
             or candidate["certificate_sha256"] != trusted_cert
             or candidate["debug"] is not False):
         raise ValueError("Preparation, payload and signature receipts do not agree")
+    previous_receipt = signature["previous"]
+    if previous is not None:
+        if previous_receipt is None or previous_receipt["apk_sha256"] != baseline_digest:
+            raise ValueError("Previous release receipt does not match the baseline APK")
+    elif previous_receipt is not None:
+        raise ValueError("Unexpected previous release receipt")
     result = {"status": "distribution_checks_passed", "payload": payload,
               "signature": signature, "alignment_verified": True}
     if legacy_preview is not None:
-        preview = verified_preview(build_tools, legacy_preview)
+        preview = verified_preview(build_tools, baseline)
+        if preview["apk_sha256"] != baseline_digest:
+            raise ValueError("Historical preview receipt does not match the baseline APK")
         if candidate["package"] != preview["package"] or candidate["version_code"] <= preview["version_code"]:
             raise ValueError("The candidate package or version does not match the planned handoff")
         result["status"] = "distribution_checks_passed_preview_update_not_supported"
@@ -85,6 +99,8 @@ def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, p
         }
     if (apk_digest(unsigned), apk_digest(signed)) != initial:
         raise ValueError("APK changed during distribution verification")
+    if baseline is not None and apk_digest(baseline) != baseline_digest:
+        raise ValueError("Baseline APK changed during distribution verification")
     return result
 
 
