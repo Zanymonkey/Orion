@@ -97,3 +97,36 @@ courante, une observation actuelle de seuil ou un backtest ajusté.
 Aucune position réelle n’est écrite. Ce test n’est ni une cotation,
 ni un nouveau fournisseur, ni un essai du sélecteur système ou d’un
 téléphone physique.
+
+## 16 décembre 2026 — contrôle du nombre de colonnes CSV
+
+L'en-tête doit comporter exactement cinq champs OHLC ou six avec volume,
+avec un seul séparateur. Un en-tête mélangeant virgule et point-virgule
+pouvait être reconnu après concaténation des champs alors que le nombre
+réel de colonnes était incorrect, jusqu'à provoquer une exception d'indice
+pendant la lecture. Il est désormais refusé explicitement avant les lignes
+et avant tout calcul. Les fichiers valides OHLC/OHLCV, y compris volume
+vide, guillemets doubles non échappés autour d'un champ et point-virgule, conservent le même comportement. Cette
+correction ne certifie ni le fournisseur ni la base des cours.
+
+Reprise sur main `d9f390672b2a20911220f7ca1b1b6270c50d6e36`, PR 23, 24 et 73 à 75 intégrées ;
+[CI candidate Android 49729901916](https://github.com/Zanymonkey/Orion/actions/runs/49729901916),
+[Python 49729901944](https://github.com/Zanymonkey/Orion/actions/runs/49729901944)
+et [CI Android de main 49733697506](https://github.com/Zanymonkey/Orion/actions/runs/49733697506)
+réussies. Aucun PR ouvert au contrôle. Le dernier [APK de débogage testé](https://github.com/Zanymonkey/Orion/actions/runs/49733697506/artifacts/16969364047)
+expire le 23 décembre à 06:24 UTC ; signature de débogage, pas de garantie
+de mise à jour entre builds. Ne pas désinstaller l'ancien APK sans export
+chiffré vérifié. 21 contrôles Java locaux (5 nouveaux), défaut d'indice
+reproduit avant correction ; les quatre fichiers compilés ont les SHA Git
+`07c3f6a41a2467176322a872c53e93d81e5ce6ac`,
+`e7abb67aa5be01ab29a77152358694d368b0d6f6`,
+`d636ccc56c05926ca2826e8899b8a550c9cd35a3`,
+`30eee89c340b01eb4ce7239cd812a615e597d4bd`.
+La compilation et les tests instrumentés du candidat restent obligatoires
+avant fusion. Aucun nouveau fournisseur, jeu de données, permission,
+dépendance, horaire ou rétention. 180 artefacts actifs, 22 099 151 octets
+au contrôle ; quota global du compte inaccessible. Runners publics standard
+gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage.
+Suite : contrôler la CI exacte du candidat, puis données autorisées et
+distribution stable ; aucun téléphone physique ni clé permanente testé.
+Ne pas activer les alertes automatiques de position sur clôtures TWSE brutes.

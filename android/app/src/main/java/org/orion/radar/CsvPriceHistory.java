@@ -27,7 +27,8 @@ final class CsvPriceHistory {
         String delimiter = header.indexOf(';') >= 0 ? ";" : ",";
         String[] columns = fields(header, delimiter);
         String signature = String.join(",", columns).toLowerCase(Locale.ROOT);
-        if (!HEADER.equals(signature) && !(HEADER + ",volume").equals(signature)) {
+        if (!(columns.length == 5 && HEADER.equals(signature))
+                && !(columns.length == 6 && (HEADER + ",volume").equals(signature))) {
             throw new IOException("En-tête CSV invalide.");
         }
 
