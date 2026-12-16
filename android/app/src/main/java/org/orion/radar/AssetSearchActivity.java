@@ -30,7 +30,7 @@ public final class AssetSearchActivity extends Activity {
     private static final String ALERT_HINT = "orion_alert_security_hint";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private LocalAssetRegistry registry;
-    private Button importRegistry, searchRegistry, clearRegistry;
+    private Button importRegistry, searchRegistry, clearRegistry, searchTwse;
     private TextView registryStatus;
     private boolean busy;
 
@@ -77,6 +77,11 @@ public final class AssetSearchActivity extends Activity {
         submit.setText("Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
         content.addView(submit);
+        label(content, "Recherche locale limitée aux deux cotations TWSE vérifiées en TWD : TSMC et Hon Hai. Aucun registre ni réseau requis.");
+        searchTwse = new Button(this);
+        searchTwse.setText("Rechercher dans les deux cotations TWSE");
+        searchTwse.setOnClickListener(v -> searchTwsePilot());
+        content.addView(searchTwse);
         label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre. Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
         importRegistry = new Button(this);
         importRegistry.setText("Importer un registre local");
@@ -136,9 +141,27 @@ public final class AssetSearchActivity extends Activity {
         busy = value;
         name.setEnabled(!value);
         submit.setEnabled(!value);
+        searchTwse.setEnabled(!value);
         importRegistry.setEnabled(!value);
         searchRegistry.setEnabled(!value && registry != null);
         clearRegistry.setEnabled(!value && registry != null);
+    }
+
+    private void searchTwsePilot() {
+        if (busy) return;
+        String key = TwsePilotSearch.key(name.getText().toString());
+        String code = TwseDailyQuote.codeForRegistryKey(key);
+        results.removeAllViews();
+        if (code.isEmpty()) {
+            label(results, "Aucune correspondance exacte dans les deux cotations TWSE (TSMC 2330, Hon Hai 2317).");
+            return;
+        }
+        label(results, ("2330".equals(code) ? "TSMC" : "Hon Hai") + " · " + key
+                + " · TWD. Cotation taïwanaise, pas une autre cotation ni un ADR. Aucun cours chargé.");
+        Button quote = new Button(this);
+        quote.setText("Ouvrir la cotation TWSE " + key);
+        quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(this, key)));
+        results.addView(quote);
     }
 
     private void chooseRegistry() {

@@ -37,6 +37,11 @@ import javax.net.ssl.HttpsURLConnection;
 public final class TwseQuoteActivity extends Activity {
     static final String LABEL = "Consulter une clôture TWSE (Taïwan)";
     private static final String REGISTRY_KEY = "orion_twse_registry_key";
+    private static final String PILOT_KEY = "orion_twse_pilot_key";
+
+    static Intent forPilotSelection(Context context, String key) {
+        return new Intent(context, TwseQuoteActivity.class).putExtra(PILOT_KEY, key);
+    }
     static Intent forRegistrySelection(Context context, String key) {
         return new Intent(context, TwseQuoteActivity.class).putExtra(REGISTRY_KEY, key);
     }
@@ -63,9 +68,11 @@ public final class TwseQuoteActivity extends Activity {
         code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(8)});
         code.setId(R.id.twse_quote_code);
         String selectedCode = TwseDailyQuote.codeForRegistryKey(getIntent().getStringExtra(REGISTRY_KEY));
+        boolean pilot = selectedCode.isEmpty();
+        if (pilot) selectedCode = TwseDailyQuote.codeForRegistryKey(getIntent().getStringExtra(PILOT_KEY));
         if (!selectedCode.isEmpty()) {
             code.setText(selectedCode);
-            label(root, "Repère déclaré du registre : XTAI:" + selectedCode
+            label(root, (pilot ? "Cotation choisie dans le pilote TWSE : XTAI:" : "Repère déclaré du registre : XTAI:") + selectedCode
                     + ". Vérifiez le titre et la devise TWD. Aucune lecture avant votre action.");
         }
         root.addView(code);

@@ -2143,7 +2143,31 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Filtering cannot hide a TWSE registry collision");
                 findButton(screen, "Oublier le registre local").performClick();
                 check(!local.isEnabled() && !containsText(screen, "XBRU"), "Clear private registry");
+                var pilotQuery = (android.widget.EditText) screen.findViewById(R.id.asset_search_query);
+                var pilotButton = findButton(screen, "Rechercher dans les deux cotations TWSE");
+                check(pilotButton.isEnabled(), "Pilot lookup without a registry");
+                pilotQuery.setText("TSMC");
+                pilotButton.performClick();
+                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") != null
+                        && containsText(screen, "Aucun cours chargé"), "Exact name resolves only the selected market");
+                pilotQuery.setText("TSMC ADR");
+                pilotButton.performClick();
+                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
+                        && containsText(screen, "Aucune correspondance exacte"), "ADR is not inferred as TWSE");
+                pilotQuery.setText("Hon Hai");
+                pilotButton.performClick();
+                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2317") != null, "Second pilot listing");
                 search.finish();
+            });
+            Activity pilotQuote = startActivitySync(TwseQuoteActivity.forPilotSelection(getTargetContext(), "XTAI:2317")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View root = pilotQuote.getWindow().getDecorView();
+                check("2317".contentEquals(((android.widget.EditText) root.findViewById(R.id.twse_quote_code)).getText())
+                        && containsText(root, "Cotation choisie dans le pilote TWSE")
+                        && !findButton(root, "Associer cette clôture à une position locale").isEnabled(),
+                        "Pilot route has its own provenance and does not fetch or associate");
+                pilotQuote.finish();
             });
             Activity twse = startActivitySync(new Intent(getTargetContext(), TwseQuoteActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

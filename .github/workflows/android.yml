@@ -110,6 +110,8 @@ jobs:
           javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java android/tests/TwseRegistryRouteCheck.java android/app/src/main/java/org/orion/radar/TwseQuoteCache.java android/tests/TwseQuoteCacheCheck.java android/app/src/main/java/org/orion/radar/TwseCloseOnly.java android/tests/TwseCloseOnlyCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseDailyQuoteCheck
           java -cp /tmp/orion-twse-test org.orion.radar.TwseRegistryRouteCheck
+          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwsePilotSearch.java android/tests/TwsePilotSearchCheck.java
+          java -cp /tmp/orion-twse-test org.orion.radar.TwsePilotSearchCheck
           java -cp /tmp/orion-twse-test org.orion.radar.TwseQuoteCacheCheck
           java -cp /tmp/orion-twse-test org.orion.radar.TwseCloseOnlyCheck
           javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseRefreshPolicy.java android/tests/TwseRefreshPolicyCheck.java
