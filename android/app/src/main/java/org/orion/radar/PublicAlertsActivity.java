@@ -1,7 +1,11 @@
 package org.orion.radar;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.view.View;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
@@ -13,6 +17,8 @@ import java.time.Instant;
 public final class PublicAlertsActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
     static final String LABEL = "Consulter les alertes publiques";
     static final String VERIFY_PREFIX = "Vérifier cette valeur : ";
+    static final String SOURCES_PREFIX = "Sources de l’alerte : ";
+    static final String HIDE_SOURCES = "Masquer les sources";
     private LinearLayout entries;
     private SharedPreferences cache;
 
@@ -84,6 +90,48 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
                 verify.setOnClickListener(v -> startActivity(AssetSearchActivity.forAlertHint(this, hint)));
                 entries.addView(verify);
             }
+            if (!e.sources().isEmpty()) addSources(e);
+        }
+    }
+
+    private void addSources(PublicAlertInbox.Entry alert) {
+        String title = SOURCES_PREFIX + alert.sources().size();
+        Button toggle = new Button(this);
+        toggle.setAllCaps(false);
+        toggle.setText(title);
+        // Distinguish repeated identical buttons for screen-reader navigation.
+        toggle.setContentDescription(title + " · " + alert.title());
+        entries.addView(toggle);
+        LinearLayout links = new LinearLayout(this);
+        links.setOrientation(LinearLayout.VERTICAL);
+        links.setVisibility(View.GONE);
+        entries.addView(links);
+        label(links, "Liens du bulletin, non vérifiés ici. Ouverture externe.");
+        int number = 0;
+        for (AlertSourceLink source : alert.sources()) {
+            Button open = new Button(this);
+            open.setAllCaps(false);
+            open.setText("Source " + ++number + " · " + source.host());
+            open.setOnClickListener(v -> openSource(source));
+            links.addView(open);
+        }
+        toggle.setOnClickListener(v -> {
+            boolean show = links.getVisibility() == View.GONE;
+            links.setVisibility(show ? View.VISIBLE : View.GONE);
+            String next = show ? HIDE_SOURCES : title;
+            toggle.setText(next);
+            toggle.setContentDescription(next + " · " + alert.title());
+        });
+    }
+
+    private void openSource(AlertSourceLink source) {
+        Uri uri = Uri.parse(source.url());
+        if (!"https".equals(uri.getScheme()) || !source.host().equalsIgnoreCase(uri.getHost())) return;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
+        } catch (ActivityNotFoundException | SecurityException ignored) {
+            android.widget.Toast.makeText(this, "Aucune application pour ouvrir ce lien.",
+                    android.widget.Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -21,3 +21,15 @@ navigation n’ajoute aucune position, ne fournit pas de cours et ne
 déclenche aucune notification. Les alertes macro sans symbole restent
 lisibles sans bouton. Un bulletin en cache peut conserver jusqu’à trois
 repères compatibles par alerte ; les anciens caches restent lisibles.
+
+## Consulter les sources d’une alerte Android
+
+Sous une alerte, **Sources de l’alerte** ouvre un volet replié par défaut.
+Il liste jusqu’à trois premières adresses HTTPS distinctes compatibles,
+dans l’ordre du bulletin, avec leur domaine réel. Les adresses incomplètes
+ou non prises en charge sont ignorées ; l’alerte reste lisible. Un ancien
+cache sans liens reste lisible aussi. L’appui sur un lien ouvre l’application
+externe compatible avec ce lien ; afficher le volet ne contacte aucun site.
+Les liens sont ceux fournis par le bulletin, pas des articles dont
+l’application aurait vérifié la fiabilité, l’accès ou l’absence de redirection.
+Aucun nouveau fournisseur, suivi de clic ni changement des notifications.

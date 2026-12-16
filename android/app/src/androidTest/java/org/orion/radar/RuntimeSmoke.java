@@ -1490,9 +1490,18 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Seed deterministic prior opt-in and publication cursor");
             JSONObject old = alertFixture("fixture-old", now.minusSeconds(2), "Première alerte fictive");
             JSONObject latestA = alertFixture("fixture-a", now, "Priorité fictive A")
-                    .put("ticker", "XPAR:ef, XBRU:EF, XPAR:ef");
+                    .put("ticker", "XPAR:ef, XBRU:EF, XPAR:ef")
+                    .put("sources", new org.json.JSONArray()
+                            .put("http://not-https.example/page")
+                            .put("https://readable.example@other.example/page")
+                            .put("https://news.example/fixture-a")
+                            .put("https://NEWS.example/fixture-a")
+                            .put("https://news.example/fixture-b")
+                            .put("https://other.example/filing")
+                            .put("https://skipped.example/fourth"));
             JSONObject latestB = alertFixture("fixture-b", now, "Priorité fictive B")
-                    .put("ticker", new org.json.JSONArray().put("INVALID"));
+                    .put("ticker", new org.json.JSONArray().put("INVALID"))
+                    .put("sources", new JSONObject().put("url", "https://not-a-list.example/"));
             JSONObject medium = alertFixture("fixture-medium", now, "Niveau moyen fictif")
                     .put("priority", "medium").put("ticker", "bad / value");
             JSONObject seen = alertFixture("fixture-seen", now.minusSeconds(10), "Déjà signalée");
@@ -1533,6 +1542,18 @@ public final class RuntimeSmoke extends Instrumentation {
             check(java.util.Arrays.asList("XPAR:EF", "XBRU:EF").equals(saved.entries().get(0).hints())
                             && saved.entries().get(1).hints().isEmpty(),
                     "Cache retains only validated, deduplicated optional public hints");
+            for (Object bad : new Object[] {null, Integer.valueOf(1), "file:///test", "intent://news.example",
+                    "https://127.0.0.1/x", "https://localhost/", "https://news.example:8443/path",
+                    "https://a%2eb.example/x", "https://news.example/space here",
+                    "https://news.example/evil" + new String(new char[2048]).replace('\0', 'x')}) {
+                check(AlertSourceLink.parse(bad) == null, "Unsupported optional link ignored");
+            }
+            check(saved.entries().get(0).sources().size() == 3
+                            && saved.entries().get(0).sources().get(1).url().equals("https://news.example/fixture-b")
+                            && saved.entries().get(0).sources().get(2).host().equals("other.example")
+                            && saved.entries().get(1).sources().isEmpty()
+                            && saved.entries().get(2).sources().isEmpty(),
+                    "Cache retains only bounded distinct HTTPS links; malformed and legacy fields are optional");
             Activity screen = startActivitySync(new Intent(context, PublicAlertsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
@@ -1542,6 +1563,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         "The native bulletin retains priority and non-priority entries");
                 check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
             });
+            checkAlertSources(screen);
             LocalAssetRegistry lookupRegistry = localRegistryFixture();
             ActivityMonitor lookup = addMonitor(AssetSearchActivity.class.getName(), null, false);
             Activity searched = null;
@@ -1604,6 +1626,38 @@ public final class RuntimeSmoke extends Instrumentation {
             android.content.SharedPreferences.Editor cleanup = cache.edit();
             for (String key : keys) cleanup.remove(key);
             cleanup.commit();
+        }
+    }
+
+    private void checkAlertSources(Activity screen) {
+        android.content.IntentFilter expected = new android.content.IntentFilter(Intent.ACTION_VIEW);
+        expected.addCategory(Intent.CATEGORY_BROWSABLE);
+        expected.addDataScheme("https");
+        expected.addDataAuthority("news.example", null);
+        expected.addDataPath("/fixture-a", android.os.PatternMatcher.PATTERN_LITERAL);
+        ActivityMonitor open = addMonitor(expected, new ActivityResult(Activity.RESULT_CANCELED, null), true);
+        try {
+            checkUi(() -> {
+                View root = screen.getWindow().getDecorView();
+                var toggle = findButton(root, PublicAlertsActivity.SOURCES_PREFIX + "3");
+                var source = findButton(root, "Source 1 · news.example");
+                check(toggle != null && source != null && !source.isShown() && open.getHits() == 0,
+                        "Links are collapsed and have not opened");
+                check(toggle.performClick() && source.isShown() && open.getHits() == 0
+                                && containsShownText(root, "Liens du bulletin, non vérifiés ici")
+                                && findButton(root, "Source 2 · news.example") != null
+                                && findButton(root, "Source 3 · other.example") != null
+                                && findButton(root, "Source 4 · skipped.example") == null,
+                        "Expansion shows actual hosts and opens nothing");
+                check(source.performClick() && open.getHits() == 1, "Explicit tap sends the exact external HTTPS intent");
+                check(toggle.performClick() && !source.isShown() && open.getHits() == 1,
+                        "Closing sources sends no external intent");
+            });
+            Bundle evidence = new Bundle();
+            evidence.putInt("ORION_ALERT_SOURCES_OK", android.os.Build.VERSION.SDK_INT);
+            sendStatus(0, evidence);
+        } finally {
+            removeMonitor(open);
         }
     }
 
