@@ -958,20 +958,31 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { node.recycle(); }
     }
 
-    private static void clickPickerLabel(android.app.UiAutomation ui, String label) {
-        var match = (java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo>) n ->
-                documentPicker(nodeText(n.getPackageName()))
-                        && (label.equals(nodeText(n.getText())) || label.equals(nodeText(n.getContentDescription())));
-        android.graphics.Rect bounds;
+    private static java.util.function.Predicate<android.view.accessibility.AccessibilityNodeInfo>
+            pickerMatch(String label) {
+        return n -> documentPicker(nodeText(n.getPackageName()))
+                && (label.equals(nodeText(n.getText())) || label.equals(nodeText(n.getContentDescription())));
+    }
+
+    private static android.graphics.Rect awaitPickerLabel(android.app.UiAutomation ui, String label) {
         try {
-            bounds = awaitLauncherNode(ui, match, "DocumentsUI control not visible: " + label);
+            return awaitLauncherNode(ui, pickerMatch(label), "DocumentsUI control not visible: " + label);
         } catch (AssertionError missing) {
             // Bounded labels from DocumentsUI on the fresh, synthetic CI emulator only.
             var labels = new java.util.LinkedHashSet<String>();
             recordPickerLabels(ui.getRootInActiveWindow(), labels, 0);
             throw new AssertionError(missing.getMessage() + "; visible labels=" + labels, missing);
         }
-        if (clickPickerRow(ui.getRootInActiveWindow(), match)) return;
+    }
+
+    private static void clickPickerLabel(android.app.UiAutomation ui, String label) {
+        clickPickerLabel(ui, label, false);
+    }
+
+    private static void clickPickerLabel(android.app.UiAutomation ui, String label, boolean touchOnly) {
+        android.graphics.Rect bounds = awaitPickerLabel(ui, label);
+        if (!touchOnly && clickPickerRow(ui.getRootInActiveWindow(), pickerMatch(label))) return;
+        check(documentPicker(foregroundPackage(ui)), "DocumentsUI foreground before tapping " + label);
         // Actual tap on the visible text row, including when its text node is not clickable.
         long now = SystemClock.uptimeMillis();
         var down = android.view.MotionEvent.obtain(now, now, android.view.MotionEvent.ACTION_DOWN,
@@ -998,9 +1009,18 @@ public final class RuntimeSmoke extends Instrumentation {
             check(button != null && button.isEnabled() && button.performClick(), "Open the real JSON picker");
         });
         waitForForeground(ui, RuntimeSmoke::documentPicker, "DocumentsUI for a real document selection");
-        clickPickerLabel(ui, "Show roots");
-        clickPickerLabel(ui, PickerFixtureProvider.TITLE);
-        clickPickerLabel(ui, PickerFixtureProvider.FILE);
+        PickerRootNavigation.select(
+                () -> clickPickerLabel(ui, "Show roots"),
+                () -> clickPickerLabel(ui, PickerFixtureProvider.TITLE),
+                () -> clickPickerLabel(ui, PickerFixtureProvider.TITLE, true),
+                () -> awaitPickerLabel(ui, PickerFixtureProvider.FILE),
+                () -> documentPicker(foregroundPackage(ui)),
+                first -> {
+                    Bundle diagnostic = new Bundle();
+                    diagnostic.putString("ORION_PICKER_ROOT_RECOVERY", first.getMessage());
+                    sendStatus(0, diagnostic);
+                },
+                () -> clickPickerLabel(ui, PickerFixtureProvider.FILE));
         try {
             waitForForeground(ui, packageName::equals, "Picker gives ORION the selected document");
         } catch (AssertionError notReturned) {
