@@ -41,6 +41,11 @@ jobs:
           mkdir -p /tmp/orion-picker-navigation
           javac -encoding UTF-8 -d /tmp/orion-picker-navigation android/app/src/androidTest/java/org/orion/radar/PickerRootNavigation.java android/tests/PickerRootNavigationCheck.java
           java -cp /tmp/orion-picker-navigation org.orion.radar.PickerRootNavigationCheck
+      - name: Test bounded system picker cancellation
+        run: |
+          mkdir -p /tmp/orion-picker-cancel
+          javac -encoding UTF-8 -d /tmp/orion-picker-cancel android/app/src/androidTest/java/org/orion/radar/PickerCancellation.java android/tests/PickerCancellationCheck.java
+          java -cp /tmp/orion-picker-cancel org.orion.radar.PickerCancellationCheck
       - name: Test pure Java widget logic
         run: |
           mkdir -p /tmp/orion-widget-test

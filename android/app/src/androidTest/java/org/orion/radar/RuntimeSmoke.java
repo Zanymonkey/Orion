@@ -1048,9 +1048,20 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(open != null && open.isEnabled() && open.performClick(), "Open the real picker: " + label);
             });
             waitForForeground(ui, RuntimeSmoke::documentPicker, "System DocumentsUI visible for " + label);
-            check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK),
-                    "Cancel the system picker with Back");
-            waitForForeground(ui, ownPackage::equals, "Return to ORION without a file selection");
+            PickerCancellation.cancel(
+                    () -> {
+                        check(documentPicker(foregroundPackage(ui)), "DocumentsUI foreground before Back");
+                        check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK),
+                                "Cancel the system picker with Back");
+                    },
+                    () -> waitForForeground(ui, ownPackage::equals, "Return to ORION without a file selection"),
+                    () -> documentPicker(foregroundPackage(ui)),
+                    () -> ownPackage.equals(foregroundPackage(ui)),
+                    first -> {
+                        Bundle diagnostic = new Bundle();
+                        diagnostic.putString("ORION_PICKER_CANCEL_RECOVERY", label + ": " + first.getMessage());
+                        sendStatus(0, diagnostic);
+                    });
             waitForIdleSync();
             checkUi(() -> {
                 View content = activity.getWindow().getDecorView();
