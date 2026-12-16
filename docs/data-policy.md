@@ -60,3 +60,18 @@ remplace pas la dernière édition validée. En cas d’indisponibilité, la
 ligne web conserve la date et le nombre précédents en les indiquant
 comme historiques. Aucun nouvel horaire, compteur privé ni stockage des
 réponses brutes.
+
+## Diagnostic des sources du radar
+
+Les états publics distinguent une réponse HTTP (code numérique si valide),
+un échec de transport, un flux invalide ou trop grand et une source non
+configurée. Ni URL issue d’une exception, ni message, en-tête ou corps de
+réponse ne sont publiés. Les autres flux et la dernière collecte réussie
+restent indépendants. Une erreur HTTP ne déclenche pas un second appel.
+
+L’entrée **SEC filings** reste visible mais n’est pas interrogée par le
+Radar tant qu’un client et un contact technique légitime ne sont pas
+configurés conformément aux [règles d’accès EDGAR](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data#fair-access).
+Aucun contact n’est ajouté ici. Cette décision ne déduit pas le code HTTP
+ni la cause des erreurs antérieures, et ne modifie pas le registre SEC
+privé, les tâches existantes, les alertes ni leur horaire.

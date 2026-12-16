@@ -94,3 +94,50 @@ class CollectorTests(unittest.TestCase):
             with self.assertRaises(json.JSONDecodeError):
                 run(out, FIRST, self.ok, SOURCES)
             self.assertEqual(out.read_text(), "invalid")
+
+    def test_sanitized_http_transport_and_parse_diagnostics(self):
+        from http.client import IncompleteRead
+        from io import BytesIO
+        from urllib.error import HTTPError
+        for failure, kind, status in (
+                (HTTPError("https://private.example/hint", 403, "private reason",
+                           {"X-Private": "private key"}, BytesIO(b"private body")), "http", 403),
+                (HTTPError("https://private.example/hint", 429, "private reason", {}, None), "http", 429),
+                (TimeoutError("private reason"), "transport", None),
+                (IncompleteRead(b"private body"), "transport", None),
+                (b"<invalid>private body</invalid>", "parse", None),
+                (b"x" * (MAX_BYTES + 1), "limit", None)):
+            with self.subTest(kind=kind, status=status):
+                calls = []
+                base = simulate({SOURCES["first"]: failure, SOURCES["second"]: rss("new")})
+                def retrieve(url):
+                    calls.append(url)
+                    return base(url)
+                result = collect(self.seed, LATER, retrieve, SOURCES)
+                self.assertEqual(calls, list(SOURCES.values()))
+                error = result["sources"]["first"]
+                self.assertEqual(error["error_kind"], kind)
+                self.assertEqual(error.get("http_status"), status)
+                self.assertEqual(error["last_ok_at"], FIRST.isoformat())
+                self.assertNotIn("private", json.dumps(result))
+                self.assertTrue(result["sources"]["second"]["ok"])
+                self.assertIn("new", [item["title"] for item in result["items"]])
+                if isinstance(failure, HTTPError) and failure.fp is not None:
+                    self.assertTrue(failure.fp.closed)
+
+    def test_sec_without_contact_retains_existing_cache_without_request(self):
+        from collector import SEC_SOURCE
+        previous = {"items": self.seed["items"],
+                    "sources": {SEC_SOURCE: {"last_ok_at": FIRST.isoformat()}}}
+        calls = []
+        feeds = {SEC_SOURCE: "https://www.sec.gov/unused", "first": SOURCES["first"]}
+        def retrieve(url):
+            calls.append(url)
+            self.assertEqual(url, SOURCES["first"])
+            return rss("new")
+        result = collect(previous, LATER, retrieve, feeds)
+        self.assertEqual(calls, [SOURCES["first"]])
+        self.assertEqual(result["sources"][SEC_SOURCE],
+                         {"ok": False, "last_ok_at": FIRST.isoformat(),
+                          "error": "client_contact_required", "error_kind": "configuration"})
+        self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})

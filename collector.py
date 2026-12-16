@@ -8,15 +8,19 @@ import pathlib
 import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
+from contextlib import suppress
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException
+from urllib.error import HTTPError
 
 import twse_disclosures
+
+SEC_SOURCE = "SEC filings"
 
 SOURCES = {
     "Federal Reserve": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ECB": "https://www.ecb.europa.eu/rss/press.html",
-    "SEC filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom",
+    SEC_SOURCE: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom",
     twse_disclosures.SOURCE: twse_disclosures.URL,
     "GlobeNewswire": "https://www.globenewswire.com/RssFeed/subjectcode/01-Financial%20Information/feedTitle/GlobeNewswire%20-%20Financial%20Information"
 }
@@ -104,17 +108,37 @@ def collect(previous, now, retrieve=fetch, sources=None):
     health = {}
     for source, url in sources.items():
         last_ok_at = old_health.get(source, {}).get("last_ok_at")
+        # No accountable contact was configured for this public job. Keep
+        # the source visible as unavailable without making a generic request.
+        failed = {"ok": False, "last_ok_at": last_ok_at}
+        if source == SEC_SOURCE:
+            health[source] = dict(failed, error="client_contact_required", error_kind="configuration")
+            continue
         try:
             raw = retrieve(url)
-            if len(raw) > MAX_BYTES:
-                raise ValueError("Feed too large")
-            edition = None
+        except HTTPError as exc:
+            status = exc.code
+            health[source] = dict(failed, error="HTTPError", error_kind="http")
+            if type(status) is int and 100 <= status <= 599:
+                health[source]["http_status"] = status
+            # Never include the reason, response headers, body or exception URL.
+            with suppress(OSError):
+                exc.close()
+            continue
+        except (OSError, HTTPException) as exc:
+            health[source] = dict(failed, error=type(exc).__name__, error_kind="transport")
+            continue
+        if len(raw) > MAX_BYTES:
+            health[source] = dict(failed, error="feed_too_large", error_kind="limit")
+            continue
+        edition = None
+        try:
             if source == twse_disclosures.SOURCE and url == twse_disclosures.URL:
                 found, edition = twse_disclosures.parse(raw, now)
             else:
                 found = list(parse(raw, source))
-        except (OSError, ValueError, ET.ParseError, csv.Error) as exc:
-            health[source] = {"ok": False, "error": type(exc).__name__, "last_ok_at": last_ok_at}
+        except (ValueError, ET.ParseError, csv.Error, OverflowError) as exc:
+            health[source] = dict(failed, error=type(exc).__name__, error_kind="parse")
             continue
         for item in found:
             items.setdefault(item["id"], item)
