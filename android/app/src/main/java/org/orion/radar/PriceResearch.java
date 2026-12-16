@@ -35,6 +35,11 @@ final class PriceResearch {
         return Double.isFinite(value) && value > 0;
     }
 
+    private static double finite(double value) {
+        if (!Double.isFinite(value)) throw new IllegalArgumentException("Calcul hors plage numerique.");
+        return value;
+    }
+
     /** Updates Wilder averages once per bar so the backtest never reprocesses a prefix. */
     private static final class History {
         private final List<Bar> bars;
@@ -58,16 +63,16 @@ final class PriceResearch {
         }
 
         private double smooth(double old, double value) {
-            if (size < PERIOD) return old + value;
-            if (size == PERIOD) return (old + value) / PERIOD;
-            return (old * (PERIOD - 1) + value) / PERIOD;
+            if (size < PERIOD) return finite(old + value);
+            if (size == PERIOD) return finite((old + value) / PERIOD);
+            return finite((old * (PERIOD - 1) + value) / PERIOD);
         }
 
         private double average(int length) {
             if (size < length) return Double.NaN;
             double sum = 0;
             for (int i = size - length; i < size; i++) sum += bars.get(i).close();
-            return sum / length;
+            return finite(sum / length);
         }
 
         Indicators indicators() {
@@ -96,7 +101,7 @@ final class PriceResearch {
                 trace.reason = CandidateReason.CANDIDATE;
                 trace.support = support;
             }
-            return new Plan(entry, stop, entry + 2 * (entry - stop), resistance);
+            return new Plan(entry, stop, finite(entry + 2 * (entry - stop)), resistance);
         }
     }
 
@@ -147,10 +152,10 @@ final class PriceResearch {
                 Plan plan = history.candidate();
                 if (plan != null && plan.stop() < bar.open() && bar.open() < plan.target()
                         && (plan.target() - bar.open()) / (bar.open() - plan.stop()) >= 2) {
-                    double units = Math.min(Math.floor(cash * risk / (bar.open() - plan.stop())),
-                            Math.floor(cash / (bar.open() * (1 + fee))));
+                    double units = Math.min(Math.floor(finite(cash * risk / (bar.open() - plan.stop()))),
+                            Math.floor(finite(cash / (bar.open() * (1 + fee)))));
                     if (units > 0) {
-                        double cost = units * bar.open() * (1 + fee);
+                        double cost = finite(units * bar.open() * (1 + fee));
                         position = new Position(units, plan.stop(), plan.target(), cost, bar.date());
                         cash -= cost;
                     }
@@ -159,21 +164,21 @@ final class PriceResearch {
             if (position != null) {
                 double price = exitPrice(position, bar);
                 if (price > 0) {
-                    double proceeds = position.units() * price * (1 - fee);
-                    cash += proceeds;
+                    double proceeds = finite(position.units() * price * (1 - fee));
+                    cash = finite(cash + proceeds);
                     trades.add(new Trade(position.opened(), bar.date(), proceeds - position.cost()));
                     position = null;
                 }
             }
-            equity = cash + (position == null ? 0 : position.units() * bar.close() * (1 - fee));
+            equity = finite(cash + (position == null ? 0 : position.units() * bar.close() * (1 - fee)));
             equityPath.add(equity);
             peak = Math.max(peak, equity);
             drawdown = Math.max(drawdown, 1 - equity / peak);
             history.advance();
         }
-        double benchmark = bars.get(bars.size() - 1).close() / bars.get(60).open()
-                * (1 - fee) / (1 + fee) - 1;
-        return new Backtest(equity / capital - 1, benchmark, drawdown, Collections.unmodifiableList(trades),
+        double benchmark = finite(bars.get(bars.size() - 1).close() / bars.get(60).open()
+                * (1 - fee) / (1 + fee) - 1);
+        return new Backtest(finite(equity / capital - 1), benchmark, finite(drawdown), Collections.unmodifiableList(trades),
                 position != null, bars.size() - 60, Collections.unmodifiableList(equityPath));
     }
 
