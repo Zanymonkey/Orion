@@ -1532,6 +1532,29 @@ public final class RuntimeSmoke extends Instrumentation {
             check(WidgetStatus.freshness(saved.date().toString(), now.plusSeconds(49 * 3600), 48).startsWith("Périmé"),
                     "Dated cache becomes stale");
 
+            String stored = cache.getString(PublicAlertInbox.KEY, "");
+            JSONObject older = new JSONObject().put("schema_version", 1)
+                    .put("updated_at", now.minusSeconds(1).toString())
+                    .put("alerts", new org.json.JSONArray());
+            check(cache.edit().putInt(PublicAlertInbox.KEY, 42).commit(), "Corrupt bulletin type");
+            check(PublicAlertInbox.cached(context, now) == null, "Wrong bulletin type is unavailable");
+            try {
+                PublicAlertInbox.accept(context, older, now);
+                throw new AssertionError("Rollback accepted with valid metadata");
+            } catch (IllegalArgumentException expected) { /* preserve the dated bound */ }
+            check(cache.edit().putString(PublicAlertInbox.KEY, stored).putInt("alerts_date", 42).commit(),
+                    "Restore bulletin but corrupt metadata type");
+            try {
+                PublicAlertInbox.accept(context, older, now);
+                throw new AssertionError("Rollback accepted with valid embedded date");
+            } catch (IllegalArgumentException expected) { /* preserve the embedded bound */ }
+            check(saved.equals(PublicAlertInbox.cached(context, now)), "Valid bulletin survives either rollback");
+            PublicAlertInbox.accept(context, data, now);
+            check(saved.equals(PublicAlertInbox.cached(context, now))
+                    && now.toString().equals(cache.getString("alerts_date", "")),
+                    "Equal-date validated refresh repairs metadata");
+            check(cache.edit().putInt(PublicAlertInbox.ERROR, 42).commit(), "Corrupt refresh error type");
+
             for (Object bad : new Object[] {null, "AB,,CD", "AB,CD,EF,GH", "AB\n", new String(new char[81]).replace('\0', 'A'),
                     "https://example.test", "XPAR:EF, mal formé", Integer.valueOf(123)}) {
                 check(AlertSecurityHints.parse(bad).isEmpty(), "Unsupported optional code ignored");

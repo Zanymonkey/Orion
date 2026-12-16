@@ -48,3 +48,14 @@ parcours manuel avec une surveillance automatique ; poursuivre ensuite
 l'opt-in de surveillance, le traitement des opérations sur titres et les
 notifications privées. Runners Linux standard du dépôt public, rétention
 existante, quotas du compte non accessibles.
+
+
+## 16 décembre — intégrité du bulletin Android
+
+Reprise sur main `3de18fdfd3c64d78bc0bb86b2fbc12667ec3b00c`. PR 23, 24, 80 et 81 confirmées fusionnées ; CI Android main [49774761472](https://github.com/Zanymonkey/Orion/actions/runs/49774761472) réussie. Aucune PR ouverte lors du contrôle. Six workflows et le cahier des charges d'exécution relus.
+
+Un bulletin local de type inattendu est désormais indisponible plutôt que de faire planter l'écran. Pour une nouvelle actualisation, les dates valides des métadonnées et du bulletin conservé sont deux bornes indépendantes : aucune ne peut reculer, même si l'autre est corrompue. La date interne d'un bulletin précédemment conservé reste une borne après recul de l'horloge, sans rendre ce bulletin visible ni notifier. Une actualisation valide de date égale ou plus récente peut réparer les métadonnées ; un indicateur d'erreur de type inattendu est présenté comme échec sur l'écran des alertes. Le consentement, le curseur anti-rejeu et le repli du widget restent inchangés.
+
+30 contrôles Java locaux sur la politique exacte (fixtures synthétiques) réussis ; comportement de recul avec métadonnées invalides reproduit avant correction au niveau de la politique. Tests instrumentés ajoutés pour les préférences Android réelles et l'écran. CI Android complète requise avant fusion ; aucun appareil physique ni nouvelle donnée réelle testés. Si les deux dates sont irrécupérables, une actualisation valide peut reconstruire le cache ; une date valide mais future peut nécessiter la vérification de l'horloge. Pas de protection contre une réécriture cohérente malveillante de toutes les préférences.
+
+Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; 191 artefacts actifs, 23 639 043 octets, quota global inaccessible. Aucun achat, nouveau fournisseur, droit, dépendance, horaire ou rétention. Aucun déclenchement automatique de seuil TWSE. Prochaine reprise : vérifier CI exacte du candidat, puis données et parcours financiers autorisés et distribution durable. La signature permanente et l'essai physique restent distincts des tests sur émulateur ; ne pas désinstaller l'ancien APK sans sauvegarde vérifiée.
