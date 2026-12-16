@@ -36,6 +36,11 @@ jobs:
       - run: sdkmanager --version
       - name: Test isolated emulator routing with fake ADB
         run: python3 -B android/tests/emulator-routing-check.py
+      - name: Test bounded synthetic picker root recovery
+        run: |
+          mkdir -p /tmp/orion-picker-navigation
+          javac -encoding UTF-8 -d /tmp/orion-picker-navigation android/app/src/androidTest/java/org/orion/radar/PickerRootNavigation.java android/tests/PickerRootNavigationCheck.java
+          java -cp /tmp/orion-picker-navigation org.orion.radar.PickerRootNavigationCheck
       - name: Test pure Java widget logic
         run: |
           mkdir -p /tmp/orion-widget-test
