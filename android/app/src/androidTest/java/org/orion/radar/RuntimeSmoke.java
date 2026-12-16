@@ -115,6 +115,41 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Future check not trusted");
     }
 
+    private static void checkFxWidgetCache(Context context) {
+        android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+        String[] keys = {"fx_date", "fx_summary", "fx_error"};
+        String[] before = new String[keys.length];
+        for (int i = 0; i < keys.length; i++) before[i] = cache.getString(keys[i], null);
+        LocalDate today = LocalDate.now(java.time.ZoneId.of("Europe/Paris"));
+        try {
+            check(cache.edit().putString("fx_summary", "Fixture FX").remove("fx_error")
+                    .putString("fx_date", "0000-01-01").commit(), "Invalid FX date fixture");
+            check(OrionWidget.body(context, 5).contains("Date inconnue")
+                    && !OrionWidget.body(context, 5).contains("Fixture FX"), "Invalid year hidden");
+            check(cache.edit().putInt("fx_date", 42).commit(), "Invalid FX type fixture");
+            check(OrionWidget.body(context, 5).contains("Date inconnue")
+                    && !OrionWidget.body(context, 5).contains("Fixture FX"), "Invalid type hidden");
+            check(cache.edit().putString("fx_date", today.plusDays(2).toString()).commit(), "Future FX fixture");
+            check(OrionWidget.body(context, 5).contains("Date invalide")
+                    && !OrionWidget.body(context, 5).contains("Fixture FX"), "Future fixing hidden");
+            check(cache.edit().putString("fx_date", today.minusDays(5).toString())
+                    .putString("fx_error", "fetch").commit(), "Last valid stale FX fixture");
+            String stale = OrionWidget.body(context, 5);
+            check(stale.contains("Fixture FX") && stale.contains("Périmé")
+                    && stale.contains("Dernière actualisation en échec"), "Stale cache and failure shown");
+            check(cache.edit().putString("fx_date", today.toString()).remove("fx_error").commit(), "Valid FX fixture");
+            String valid = OrionWidget.body(context, 5);
+            check(valid.contains("Fixture FX") && valid.contains("Fixing du")
+                    && !valid.contains("Dernière actualisation en échec"), "Recovered cache displayed");
+        } finally {
+            android.content.SharedPreferences.Editor restore = cache.edit();
+            for (int i = 0; i < keys.length; i++) {
+                if (before[i] == null) restore.remove(keys[i]); else restore.putString(keys[i], before[i]);
+            }
+            restore.commit();
+        }
+    }
+
     private static void checkHistoryImport() throws Exception {
         LocalDate start = LocalDate.of(2026, 1, 1);
         StringBuilder json = new StringBuilder("{\"symbol\":\"TEST\",\"currency\":\"EUR\","
@@ -1666,6 +1701,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkUi(() -> {
                 checkRadarDuringOutage(getTargetContext());
                 checkCompactWidgetLayout(getTargetContext());
+                checkFxWidgetCache(getTargetContext());
             });
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);

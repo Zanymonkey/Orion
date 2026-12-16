@@ -30,6 +30,24 @@ public class EcbRatesCheck {
         reject(XML + " ".repeat(262145));
         reject(XML.replace("2026-12-11", "not-a-date"));
         reject(XML.replace("http://www.ecb.int/vocabulary/2002-08-01/eurofxref", "https://example.invalid"));
-        System.out.println("13 ECB reference rate checks passed (synthetic XML)");
+        reject(XML.replace("2026-12-11", "0000-01-01"));
+        reject(XML.replace("2026-12-11", "-0001-01-01"));
+        reject(XML.replace("2026-12-11", "2026-02-29"));
+        check(parse(XML.replace("2026-12-11", "2024-02-29")).date.equals(LocalDate.of(2024, 2, 29)));
+        check(EcbRates.acceptsFixing(r.date, null, TODAY));
+        check(EcbRates.acceptsFixing(r.date, "", TODAY));
+        check(EcbRates.acceptsFixing(r.date, "2026-12-11", TODAY));
+        check(EcbRates.acceptsFixing(r.date, "2026-12-10", TODAY));
+        check(!EcbRates.acceptsFixing(r.date, "2026-12-12", TODAY));
+        check(!EcbRates.acceptsFixing(r.date, "2026-12-14", TODAY));
+        check(EcbRates.acceptsFixing(r.date, "broken", TODAY));
+        check(EcbRates.acceptsFixing(r.date, 42, TODAY));
+        check(EcbRates.acceptsFixing(r.date, "0000-01-01", TODAY));
+        check(EcbRates.acceptsFixing(TODAY.minusDays(4), "broken", TODAY));
+        check(!EcbRates.acceptsFixing(TODAY.minusDays(5), "broken", TODAY));
+        check(!EcbRates.acceptsFixing(TODAY.minusDays(5), 42, TODAY));
+        check(!EcbRates.acceptsFixing(TODAY.plusDays(1), null, TODAY));
+        check(!EcbRates.acceptsFixing(LocalDate.of(0, 1, 1), null, TODAY));
+        System.out.println("30 ECB reference rate checks passed (synthetic XML and cache)");
     }
 }

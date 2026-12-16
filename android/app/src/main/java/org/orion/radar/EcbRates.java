@@ -52,7 +52,7 @@ final class EcbRates {
                 String rate = attrs.getValue("rate");
                 if (time != null) {
                     if (day[0] != null || currency != null || rate != null) throw new SAXException("Unexpected date");
-                    day[0] = LocalDate.parse(time);
+                    day[0] = parseDate(time);
                     if (day[0].isAfter(today)) throw new SAXException("Future date");
                     dayDepth = depth;
                 } else if (currency != null || rate != null) {
@@ -75,6 +75,30 @@ final class EcbRates {
             throw new IllegalArgumentException("Incomplete rates");
         return new EcbRates(day[0], rates);
     }
+    static LocalDate parseDate(String value) {
+        if (value == null || !value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))
+            throw new IllegalArgumentException("Invalid fixing date");
+        LocalDate date = LocalDate.parse(value);
+        if (date.getYear() < 1) throw new IllegalArgumentException("Invalid fixing year");
+        return date;
+    }
+
+    /** Keep a valid cache monotonic; repair a malformed date only with a recent fixing. */
+    static boolean acceptsFixing(LocalDate candidate, Object cached, LocalDate today) {
+        if (candidate == null || today == null || candidate.getYear() < 1
+                || candidate.getYear() > 9999 || candidate.isAfter(today)) return false;
+        if (cached == null || "".equals(cached)) return true;
+        if (!(cached instanceof String)) return !stale(candidate, today);
+        final LocalDate previous;
+        try {
+            previous = parseDate((String) cached);
+        } catch (IllegalArgumentException | java.time.DateTimeException e) {
+            return !stale(candidate, today);
+        }
+        // A syntactically valid future cache may indicate a wrong device clock.
+        return !candidate.isBefore(previous);
+    }
+
     static boolean stale(LocalDate date, LocalDate today) { return date.isBefore(today.minusDays(4)); }
     String summary() {
         return "1 EUR = " + rates.get("USD").toPlainString() + " USD · "
