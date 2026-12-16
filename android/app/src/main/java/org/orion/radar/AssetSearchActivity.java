@@ -214,6 +214,12 @@ public final class AssetSearchActivity extends Activity {
                 selected.setText("Analyser " + key);
                 selected.setOnClickListener(v -> startActivity(ResearchActivity.forSelection(this, key)));
                 results.addView(selected);
+                if (!TwseDailyQuote.codeForRegistryKey(key).isEmpty()) {
+                    Button quote = new Button(this);
+                    quote.setText("Consulter la clôture officielle " + key);
+                    quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forRegistrySelection(this, key)));
+                    results.addView(quote);
+                }
             } else if (!HistorySelection.key(entry.market(), entry.ticker()).isEmpty()) {
                 label(results, "Clé ambiguë dans le registre : vérifier le titre et le fournisseur avant un import libre.");
             }

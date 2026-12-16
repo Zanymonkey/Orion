@@ -62,6 +62,15 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     static boolean hasVerifiedTwd(String code) { return isPositionPilot(code) || "2317".equals(code); }
     static boolean isPositionPilot(String code) { return "2330".equals(code); }
 
+    // A registry identity is only a declared hint. Never infer the exchange
+    // from a ticker, a name, or a loosely matching market string.
+    static String codeForRegistryKey(String key) {
+        if (key == null || !key.startsWith("XTAI:")) return "";
+        String code = key.substring(5);
+        return hasVerifiedTwd(code) ? code : "";
+    }
+
+
     static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Clôtures TWD : 2330 (TSMC) et 2317 (Hon Hai).";
 
     static TwseDailyQuote lookup(Reader input, String code, LocalDate today) throws IOException {

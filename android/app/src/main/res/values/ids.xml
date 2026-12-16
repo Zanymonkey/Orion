@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item type="id" name="asset_search_query"/>
+    <item type="id" name="twse_quote_code"/>
 </resources>

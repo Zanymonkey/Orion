@@ -2057,6 +2057,25 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(screen, "Clé ambiguë dans le registre")
                         && findButton(screen, "Analyser XPAR:EF") == null,
                         "Filtering to one ISIN cannot erase the collision in the full registry");
+                var twseEntries = new java.util.ArrayList<LocalAssetIndex.Entry>();
+                twseEntries.add(new LocalAssetIndex.Entry("Fixture Alpha", "2330", "XTAI", "", ""));
+                twseEntries.add(new LocalAssetIndex.Entry("Fixture Beta", "2317", "XTAI", "", ""));
+                twseEntries.add(new LocalAssetIndex.Entry("Fixture autre place", "2330", "XNYS", "", ""));
+                twseEntries.add(new LocalAssetIndex.Entry("Fixture non vérifiée", "9999", "XTAI", "", ""));
+                var twseRegistry = new LocalAssetRegistry(new LocalAssetIndex(twseEntries), "Fixture synthétique", "");
+                assetScreen.installRegistry(twseRegistry);
+                assetScreen.showLocalResults(twseRegistry.index().search("Fixture"));
+                check(findButton(screen, "Consulter la clôture officielle XTAI:2330") != null
+                        && findButton(screen, "Consulter la clôture officielle XTAI:2317") != null
+                        && findButton(screen, "Consulter la clôture officielle XNYS:2330") == null
+                        && findButton(screen, "Consulter la clôture officielle XTAI:9999") == null,
+                        "Only declared, supported TWSE listing keys offer the official quote route");
+                twseEntries.add(new LocalAssetIndex.Entry("Fixture collision", "2330", "XTAI", "", ""));
+                var twseCollision = new LocalAssetRegistry(new LocalAssetIndex(twseEntries), "Fixture synthétique", "");
+                assetScreen.installRegistry(twseCollision);
+                assetScreen.showLocalResults(twseCollision.index().search("Alpha"));
+                check(findButton(screen, "Consulter la clôture officielle XTAI:2330") == null,
+                        "Filtering cannot hide a TWSE registry collision");
                 findButton(screen, "Oublier le registre local").performClick();
                 check(!local.isEnabled() && !containsText(screen, "XBRU"), "Clear private registry");
                 search.finish();
@@ -2071,6 +2090,20 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(association != null && !association.isEnabled(), "No association before a verified quote");
                 twse.finish();
             });
+            for (String key : new String[]{"XTAI:2330", "XTAI:2317", "XNYS:2330"}) {
+                Activity routed = startActivitySync(TwseQuoteActivity.forRegistrySelection(getTargetContext(), key)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                runOnMainSync(() -> {
+                    View screen = routed.getWindow().getDecorView();
+                    var field = (android.widget.EditText) screen.findViewById(R.id.twse_quote_code);
+                    String expected = key.startsWith("XTAI:") ? key.substring(5) : "";
+                    check(field.getText().toString().equals(expected), "Exact TWSE selection prefill");
+                    check(findButton(screen, "Lire la dernière séance publiée").isEnabled()
+                            && !findButton(screen, "Associer cette clôture à une position locale").isEnabled(),
+                            "Route opens without fetching or associating a quote");
+                    routed.finish();
+                });
+            }
             Activity positions = startActivitySync(new Intent(getTargetContext(), PositionsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
