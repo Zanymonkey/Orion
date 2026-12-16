@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T15:58:53Z",
+  "updated_at": "2026-12-16T17:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-16-armani-loreal-essilorluxottica-stakes-license",
+      "published_at": "2026-12-16T17:05:00Z",
+      "title": "L’Oréal / EssilorLuxottica : entrée au capital d’Armani et prolongation de la licence lunettes",
+      "summary": "La Fondation Armani annonce une cession de 15 % du capital : 10 % à L’Oréal avec un siège au conseil, 2 % à EssilorLuxottica et 3 % aux héritiers. Le prix n’est pas communiqué. À 18 h 10 CET, EssilorLuxottica annonce aussi l’extension de cinq ans de sa licence mondiale de lunettes Armani, jusqu’au 31 décembre 2042. Les deux opérations confortent les relations commerciales de long terme et réduisent le risque de renouvellement de licence, sans garantir une hausse des ventes. La Fondation et les héritiers conservent le contrôle.",
+      "priority": "medium",
+      "ticker": "EURONEXT:OR, EURONEXT:EL",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases/408",
+        "https://live.euronext.com/en/financial-news/giorgio-armani-sells-10-stake-loreal-2-essilorluxottica",
+        "https://mfn.se/one/a/essilorluxottica/essilorluxottica-et-le-groupe-armani-etendent-leur-partenariat-jusquen-2042-ca6fccbc"
+      ],
+      "horizon": "12–60 mois et au-delà",
+      "risks": "Prix et conditions financières de la licence non divulgués, participation minoritaire sans contrôle, demande de luxe, risque de valorisation. Vérifier la finalisation et les effets financiers dans les prochains comptes."
+    },
+    {
+      "id": "2026-12-16-adocia-biochaperone-research-collaboration",
+      "published_at": "2026-12-16T17:00:00Z",
+      "title": "Adocia : collaboration de recherche avec un groupe pharmaceutique mondial",
+      "summary": "Adocia signe un accord non exclusif permettant à un partenaire pharmaceutique non nommé d’évaluer BioChaperone sur un nombre illimité de composés jusqu’à la preuve de concept in vitro. La plateforme vise notamment à améliorer les formulations de peptides thérapeutiques. L’accord constitue un signal d’intérêt industriel et une voie potentielle vers des licences, sans engagement de développement in vivo ni revenu de licence garanti. Un accord distinct serait nécessaire pour poursuivre le développement in vivo.",
+      "priority": "medium",
+      "ticker": "EURONEXT:ADOC",
+      "sources": [
+        "https://fr.finance.yahoo.com/actualites/adocia-signe-accord-collaboration-recherche-170000794.html",
+        "https://www.abcbourse.com/marches/adocia-signe-une-collaboration-de-recherche-non-exclusive-autour-de-biochaperone_707773",
+        "https://live.euronext.com/en/markets/paris/company-news"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Partenaire, durée et conditions financières non révélés. Risques scientifiques, de financement et de dilution. Vérifier résultats in vitro, éventuelle signature d’une licence et autonomie financière ; ne pas assimiler cette recherche à une licence commerciale."
+    },
     {
       "id": "2026-12-16-us-nahb-housing-confidence-december",
       "published_at": "2026-12-16T15:00:00Z",
@@ -675,33 +705,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Conversion et annulations du carnet, cyclicité des travaux routiers, financement public américain, coûts industriels. Vérifier la loi pluriannuelle de financement routier et les prochaines marges."
-    },
-    {
-      "id": "2026-12-15-vxrt-medigen-norovirus-license",
-      "published_at": "2026-12-15T14:00:00Z",
-      "title": "Vaxart / Medigen : licence asiatique et phase 2 financée par le partenaire",
-      "summary": "Medigen (TPEx 6547) obtient des droits régionaux sur le candidat vaccin oral contre le norovirus et doit financer un essai de phase 2 à Taïwan attendu en 2027. Une souscription de 2 M USD au capital est prévue sous conditions ; environ 100 M USD de paiements d’étapes sont possibles mais non garantis, hors redevances. Vaxart conserve les droits hors territoires concédés. Le rapport trimestriel antérieur indiquait une autonomie financière jusqu’au deuxième trimestre 2027.",
-      "priority": "high",
-      "ticker": "VXRT",
-      "sources": [
-        "https://rss.globenewswire.com/news-release/2026/12/15/3421614/25416/en/vaxart-and-medigen-vaccine-biologics-announce-exclusive-regional-licensing-agreement-to-advance-oral-norovirus-vaccine-candidate-into-phase-2-development.html",
-        "https://www.sec.gov/Archives/edgar/data/72444/000143774926035291/vxrt20260930_10q.htm"
-      ],
-      "horizon": "6–60 mois",
-      "risks": "Risque de continuité d’exploitation, dilution, clôture de la souscription, échec clinique ou réglementaire. Vérifier financement complémentaire et démarrage de l’essai. Les paiements conditionnels ne sont pas des revenus acquis."
-    },
-    {
-      "id": "2026-12-15-us-ppi-november-core-persistence",
-      "published_at": "2026-12-15T13:30:00Z",
-      "title": "États-Unis : baisse des prix à la production, mais inflation sous-jacente persistante",
-      "summary": "Le BLS publie pour novembre un IPP de -0,1 % sur un mois et +5,7 % sur un an. L'énergie recule de 6,8 % sur un mois, tandis que les services progressent de 0,5 %. Hors alimentation, énergie et services de commerce, l'indice augmente de 0,4 % sur un mois et de 4,9 % sur un an. La détente énergétique masque des pressions persistantes, susceptibles de maintenir des conditions de financement restrictives et d'affecter les obligations longues, les PME endettées et l'immobilier.",
-      "priority": "high",
-      "sources": [
-        "https://www.bls.gov/news.release/ppi.htm",
-        "https://apnews.com/article/10e4144b7cafa0c7118e7bed8a536383"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Révisions statistiques, rebond énergétique, transmission incertaine au PCE et réaction de la Fed. Vérifier les prochaines données PCE et les rendements obligataires."
     }
   ]
 }

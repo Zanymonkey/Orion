@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-vxrt-medigen-norovirus-license",
+      "published_at": "2026-12-15T14:00:00Z",
+      "title": "Vaxart / Medigen : licence asiatique et phase 2 financée par le partenaire",
+      "summary": "Medigen (TPEx 6547) obtient des droits régionaux sur le candidat vaccin oral contre le norovirus et doit financer un essai de phase 2 à Taïwan attendu en 2027. Une souscription de 2 M USD au capital est prévue sous conditions ; environ 100 M USD de paiements d’étapes sont possibles mais non garantis, hors redevances. Vaxart conserve les droits hors territoires concédés. Le rapport trimestriel antérieur indiquait une autonomie financière jusqu’au deuxième trimestre 2027.",
+      "priority": "high",
+      "ticker": "VXRT",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/15/3421614/25416/en/vaxart-and-medigen-vaccine-biologics-announce-exclusive-regional-licensing-agreement-to-advance-oral-norovirus-vaccine-candidate-into-phase-2-development.html",
+        "https://www.sec.gov/Archives/edgar/data/72444/000143774926035291/vxrt20260930_10q.htm"
+      ],
+      "horizon": "6–60 mois",
+      "risks": "Risque de continuité d’exploitation, dilution, clôture de la souscription, échec clinique ou réglementaire. Vérifier financement complémentaire et démarrage de l’essai. Les paiements conditionnels ne sont pas des revenus acquis."
+    },
+    {
+      "id": "2026-12-15-us-ppi-november-core-persistence",
+      "published_at": "2026-12-15T13:30:00Z",
+      "title": "États-Unis : baisse des prix à la production, mais inflation sous-jacente persistante",
+      "summary": "Le BLS publie pour novembre un IPP de -0,1 % sur un mois et +5,7 % sur un an. L'énergie recule de 6,8 % sur un mois, tandis que les services progressent de 0,5 %. Hors alimentation, énergie et services de commerce, l'indice augmente de 0,4 % sur un mois et de 4,9 % sur un an. La détente énergétique masque des pressions persistantes, susceptibles de maintenir des conditions de financement restrictives et d'affecter les obligations longues, les PME endettées et l'immobilier.",
+      "priority": "high",
+      "sources": [
+        "https://www.bls.gov/news.release/ppi.htm",
+        "https://apnews.com/article/10e4144b7cafa0c7118e7bed8a536383"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Révisions statistiques, rebond énergétique, transmission incertaine au PCE et réaction de la Fed. Vérifier les prochaines données PCE et les rendements obligataires."
+    },
+    {
       "id": "2026-12-15-vnrx-nuropi-prospective-icu-study",
       "published_at": "2026-12-15T13:17:00Z",
       "title": "VolitionRx : validation prospective de 1 000 patients, avec risque de financement majeur",
