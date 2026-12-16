@@ -33,3 +33,18 @@ externe compatible avec ce lien ; afficher le volet ne contacte aucun site.
 Les liens sont ceux fournis par le bulletin, pas des articles dont
 l’application aurait vérifié la fiabilité, l’accès ou l’absence de redirection.
 Aucun nouveau fournisseur, suivi de clic ni changement des notifications.
+
+## 16 décembre — recherche locale vers une clôture officielle TWSE
+
+Pour une identité non ambiguë du registre local portant exactement la clé
+`XTAI:2330` ou `XTAI:2317`, le bouton **Consulter la clôture officielle**
+ouvre la consultation native TWSE et préremplit le code. L'utilisateur
+vérifie l'identité et la devise TWD, puis choisit **Lire la dernière séance
+publiée**. Le registre est une déclaration, pas une preuve de cotation.
+Aucun appel réseau n'est déclenché par la recherche ou l'ouverture de cette
+page. Les autres places, les codes non vérifiés, les collisions même masquées
+par un filtre et les résultats Wikidata non résolus ne proposent pas cette
+route. L'analyse OHLC importée reste disponible séparément. La clôture brute
+est descriptive ; 2330 reste le seul pilote d'association manuelle et 2317
+reste en consultation seule. Aucun signal automatique, aucune extension de
+couverture, de fournisseur, de licence ou de redistribution.

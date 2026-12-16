@@ -67,3 +67,31 @@ Reprise sur main `7595e0a101c0befbfad315077ffdf53b2776fc05`, PR [91](https://git
 Le volet Alertes et le résumé de l'accueil utilisent désormais le même bulletin validé que la liste d'alertes : date, nombre dédupliqué et dernier titre proviennent du contenu conservé, non de métadonnées indépendantes. Un bulletin absent, illisible ou futur ne présente plus un ancien titre orphelin. Une métadonnée de titre, compte ou date corrompue ne masque plus un bulletin valide. La fraîcheur de 48 heures reste affichée en première ligne et le statut d'échec de collecte reste conservé. Pas de modification des notifications, consentements, curseurs ni bornes anti-recul ; les anciens caches sans bulletin nécessitent une actualisation. La lecture JSON du cache borné peut coûter davantage qu'une lecture de métadonnées ; vérifier le rendu intégré sur émulateur et téléphone.
 
 14 contrôles Java locaux sur le rendu pur réussis avec --release 17, fichiers de logique et de test comparés aux empreintes Git. Défaut identifié par revue de code, tests Android de corruption et cohérence ajoutés ; exécution instrumentée à vérifier par la CI exacte avant fusion. Pas de téléphone, de certificat permanent ni de nouvelle donnée réelle testés. Aucun fournisseur, droit de redistribution, permission, dépendance, horaire ni rétention ajouté ; un test supplémentaire dans le workflow existant. Dépôt public, runners standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; 207 artefacts actifs, 26 470 513 octets au relevé, quota global inaccessible. Suite : vérifier CI main et candidate, continuer parcours financiers intégrés et distribution Android durable. Les alertes automatiques TWSE brutes restent désactivées.
+
+## 16 décembre — liaison recherche locale / clôture TWSE
+
+PR [92](https://github.com/Zanymonkey/Orion/pull/92) fusionnée sur le SHA revu
+`545d75fd59a79eb7d0c4821eb46b78ec54be662b` après [CI Android candidate réussie](https://github.com/Zanymonkey/Orion/actions/runs/49878344734) ;
+[CI main précédente](https://github.com/Zanymonkey/Orion/actions/runs/49877750371) réussie. Les deux commits intermédiaires ne touchaient que les données publiques radar/alertes, sans conflit. Base de ce lot : `3afd6117d6ae9c6b7d0d2e5397267b55c136d662`. PR 23 et 24 déjà fusionnées, aucun autre PR ouvert au contrôle. Six workflows et exigences d'exécution relus.
+
+La recherche locale propose maintenant la consultation officielle TWSE pour
+les deux seules clés exactes déjà vérifiées en TWD, sans déduire une place
+ou une devise d'un ticker. L'ouverture préremplit uniquement le code ; le
+bouton de lecture reste une action explicite. Les collisions de registre
+restent bloquantes, y compris si un filtre masque la seconde identité. Pas
+de nouveau prix réel lu ni de changement des règles d'association : 2330
+uniquement, manuelle ; 2317 descriptive. L'historique ajusté et le backtest
+restent distincts des clôtures brutes. 14 contrôles Java locaux sur les fichiers
+exactement testés (`ff0eb3a21c71c32df9fca4ad12888582fd435194`,
+`5c9dad76376c8a0912844d3938ff6df409c1801a`) réussis avec JDK 17 ; tests
+Android de navigation et de refus de collision ajoutés à la CI existante,
+à valider avant fusion. Pas de test physique ni clé permanente.
+
+Aucun achat, dépendance, permission, horaire, rétention, nouveau fournisseur
+ou droit de redistribution présumé. Dépôt public, runners standard gratuits
+selon https://docs.github.com/en/billing/concepts/product-billing/github-actions ;
+les pages d'artefacts évoluaient pendant le relevé (environ 27 Mo), quota
+agrégé du compte inaccessible. Git direct échoue (DNS), connecteur actif.
+Suite : vérifier CI exacte du candidat, puis données et analyse intégrées,
+distribution sous clé privée durable et validation physique ; aucune alerte
+automatique TWSE sur clôtures brutes.

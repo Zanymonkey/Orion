@@ -2,6 +2,8 @@ package org.orion.radar;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -31,6 +33,11 @@ import javax.net.ssl.HttpsURLConnection;
 
 public final class TwseQuoteActivity extends Activity {
     static final String LABEL = "Consulter une clôture TWSE (Taïwan)";
+    private static final String REGISTRY_KEY = "orion_twse_registry_key";
+    static Intent forRegistrySelection(Context context, String key) {
+        return new Intent(context, TwseQuoteActivity.class).putExtra(REGISTRY_KEY, key);
+    }
+
     private static final int MAX_BYTES = 1_000_000;
     private static final String ERROR = "Impossible de lire l’export officiel TWSE. Réessaie plus tard.";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -51,6 +58,13 @@ public final class TwseQuoteActivity extends Activity {
         code.setSingleLine(true);
         code.setHint("Code TWSE, par exemple 2330");
         code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(8)});
+        code.setId(R.id.twse_quote_code);
+        String selectedCode = TwseDailyQuote.codeForRegistryKey(getIntent().getStringExtra(REGISTRY_KEY));
+        if (!selectedCode.isEmpty()) {
+            code.setText(selectedCode);
+            label(root, "Repère déclaré du registre : XTAI:" + selectedCode
+                    + ". Vérifiez le titre et la devise TWD. Aucune lecture avant votre action.");
+        }
         root.addView(code);
         Button load = new Button(this);
         load.setText("Lire la dernière séance publiée");
