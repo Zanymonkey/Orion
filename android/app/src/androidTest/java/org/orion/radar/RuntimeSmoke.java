@@ -697,6 +697,51 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Delete local position");
         }
     }
+    private static void checkCorruptPositionRecords(Context context) throws Exception {
+        LocalDate day = LocalDate.of(2026, 12, 14);
+        PositionBook.Asset asset = new PositionBook.Asset("TEST:INTEGRITY", "EUR");
+        PositionBook.Quote quote = new PositionBook.Quote(new BigDecimal("89"), day,
+                "Synthetic integrity fixture", hexFixture('a'), TwseDailyQuote.ComparisonHint.UNKNOWN, true);
+        PositionBook.Position value = new PositionBook.Position(asset, BigDecimal.ONE,
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), quote);
+        PositionBook book = new PositionBook(context);
+        var prefs = context.getSharedPreferences("private_positions", Context.MODE_PRIVATE);
+        String alias = "TEST:ALIAS EUR", wrongType = "TEST:WRONGTYPE EUR", badDate = "TEST:BADDATE EUR";
+        try {
+            check(book.save(value), "Save valid isolated position");
+            String valid = prefs.getString(asset.key(), null);
+            JSONObject invalidDate = new JSONObject(valid);
+            invalidDate.put("symbol", "TEST:BADDATE");
+            invalidDate.getJSONObject("quote").put("date", "2026-02-30");
+            check(prefs.edit().putString(alias, valid).putInt(wrongType, 7)
+                    .putString(badDate, invalidDate.toString()).commit(), "Seed corrupt private records");
+            for (String key : new String[]{alias, wrongType, badDate}) {
+                try {
+                    book.get(key);
+                    throw new AssertionError("Corrupt position record accepted");
+                } catch (org.json.JSONException expected) {
+                    // A corrupt record is unavailable, not a financial observation.
+                }
+            }
+            check(value.equals(book.get(asset.key())), "Valid position remains available");
+            String summary = book.widgetSummary(atNoonUtc(day));
+            check(summary.contains("4 positions locales") && summary.contains("1 stop / 0 objectif / 0 entre seuils")
+                    && summary.contains("3 sans clôture récente"), "Widget isolates corrupt records without duplicating stops");
+            try {
+                book.exportPositions();
+                throw new AssertionError("Corrupt record silently exported");
+            } catch (org.json.JSONException expected) {
+                // Refuse an incomplete or misidentified backup.
+            }
+            check(valid.equals(prefs.getString(asset.key(), null)) && valid.equals(prefs.getString(alias, null))
+                    && prefs.getInt(wrongType, 0) == 7
+                    && invalidDate.toString().equals(prefs.getString(badDate, null)), "No record silently rewritten");
+        } finally {
+            check(prefs.edit().remove(asset.key()).remove(alias).remove(wrongType).remove(badDate).commit(),
+                    "Remove synthetic corrupt records");
+        }
+    }
+
     private void checkTwsePositionAssociation(Context context) throws Exception {
         LocalDate day = TwseDailyQuote.marketDate(java.time.Instant.now());
         PositionBook.Asset asset = new PositionBook.Asset("XTAI:2330", "TWD");
@@ -1666,6 +1711,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkAssetSearch();
             checkLocalRegistry();
             checkPositions(getTargetContext());
+            checkCorruptPositionRecords(getTargetContext());
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
             checkTwsePositionAssociation(getTargetContext());

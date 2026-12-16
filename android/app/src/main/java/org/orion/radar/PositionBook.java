@@ -136,9 +136,16 @@ final class PositionBook {
     }
 
     Position get(String key) throws JSONException {
-        String saved = preferences.getString(key, null);
-        if (saved == null) return null;
-        return decode(new JSONObject(saved));
+        try {
+            String saved = preferences.getString(key, null);
+            if (saved == null) return null;
+            Position position = decode(new JSONObject(saved));
+            if (!position.asset().key().equals(key))
+                throw new JSONException("Identité de position locale incohérente.");
+            return position;
+        } catch (RuntimeException e) {
+            throw new JSONException("Position locale illisible.");
+        }
     }
 
     private static Position decode(JSONObject data) throws JSONException {
