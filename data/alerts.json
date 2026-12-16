@@ -1,7 +1,38 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T17:58:53Z",
+  "updated_at": "2026-12-16T18:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-16-avnt-flowr-eu-gmp-certification",
+      "published_at": "2026-12-16T18:15:00Z",
+      "title": "Avant Brands : certification EU GMP de son principal site de production",
+      "summary": "Avant Brands annonce la certification EU GMP de Flowr, son site de 80 000 pieds carrés à Kelowna, après un audit en juillet 2026 et près de 2 M CAD de modernisation selon la société. Cette conformité pharmaceutique peut faciliter les exportations de cannabis médical vers l’Europe et réduire la dépendance aux installations tierces, sans garantir les ventes. Les exportations de gros avaient reculé de 4,269 à 2,141 M CAD au trimestre clos le 31 août 2026 ; un financement par débentures convertibles de 3,5 M CAD a été annoncé le 8 décembre.",
+      "priority": "medium",
+      "ticker": "TSX:AVNT, OTCQX:AVTBF",
+      "sources": [
+        "https://www.stockwatch.com/News/Item/Z-C%21AVNT-3893913/C/AVNT",
+        "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/avant-brands-receives-eu-gmp-certification-at-flowr-expanding-access-to-eur-1554592",
+        "https://financialfilings.com/filings/avant-brands-inc/interim-quarterly-report/2026/72772082/",
+        "https://avantbrands.ca/news"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Certificat de l'autorité compétente non consulté directement ; contrats, volumes, marges et autorisations d’importation non acquis. Risques réglementaires, maintien de conformité, concurrence et dilution des débentures. Vérifier certificat, commandes européennes, revenus export et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-16-intg-hilton-cash-management-mezzanine-payment",
+      "published_at": "2026-12-16T18:08:00Z",
+      "title": "InterGroup : déblocage de réserves et remboursement mezzanine de 6,9 M USD",
+      "summary": "Le 16 décembre, InterGroup publie et dépose auprès de la SEC une information sur son hôtel Hilton San Francisco Financial District : le 8 décembre, le prêteur senior a confirmé le respect des ratios contractuels pendant deux trimestres et libéré environ 6,9 M USD, intégralement versés au prêteur mezzanine. La fin du contrôle initial de trésorerie peut améliorer les flux opérationnels, mais le paiement sert principalement aux intérêts accumulés et ne crée pas de trésorerie libre. Portsmouth Square est la filiale concernée.",
+      "priority": "medium",
+      "ticker": "NASDAQ:INTG, OTC:PRSI",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3423025/0/en/the-intergroup-corporation-announces-financial-milestone-at-its-hilton-san-francisco-financial-district-hotel-investment.html",
+        "https://www.sec.gov/Archives/edgar/data/69422/000149315226056995/form8-k.htm",
+        "https://www.stocktitan.net/news/INTG/the-inter-group-corporation-announces-financial-milestone-at-its-phmgt0fken9a.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Le prêt senior de 67 M USD et la dette mezzanine arrivent initialement à échéance le 9 avril 2027 ; taux mezzanine passant de 7,25 % à 11,25 % en mars 2027. Extension conditionnelle, faible liquidité boursière, risque de rétablissement du contrôle de trésorerie. Vérifier affectation finale du paiement, refinancement et exploitation de l'hôtel."
+    },
     {
       "id": "2026-12-16-armani-loreal-essilorluxottica-stakes-license",
       "published_at": "2026-12-16T17:05:00Z",
@@ -676,35 +707,6 @@
       ],
       "horizon": "12–60 mois",
       "risks": "Financement de la construction non sécurisé, dette ou dilution, droits de douane américains, montée en cadence des fours électriques, coûts et demande cyclique. Vérifier la décision finale d’investissement, le financement fédéral et provincial, les commandes et la trésorerie."
-    },
-    {
-      "id": "2026-12-15-fofo-first-robot-training-data-acceptance",
-      "published_at": "2026-12-15T14:00:00Z",
-      "title": "Hang Feng : première livraison de données robotiques acceptée par un client",
-      "summary": "Advance JV Group a accepté le 15 décembre une première livraison de données d’entraînement robotique. Les contrats annoncés les 4 et 8 décembre avec Advance JV et U Power totalisent 2,5 M USD fermes sur un maximum de 8 M USD. Le nouvel élément est l’acceptation effective, pas la signature des contrats. Le chiffre d’affaires semestriel de Hang Feng était de 362 511 USD au 30 juin 2026 ; la diversification pourrait donc être significative.",
-      "priority": "medium",
-      "ticker": "FOFO",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html",
-        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026097662/ea030376201ex99-1.htm",
-        "https://www.sec.gov/Archives/edgar/data/2060083/000121390026126459/ea0314033-424b5_hang.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Microcapitalisation spéculative, concentration clients, acceptation des lots restants, encaissement, marges inconnues et dilution potentielle via programme ATM de 4,79 M USD. Vérifier paiement de la première phase prévu au 15 janvier 2027 et livraison U Power prévue au 29 janvier."
-    },
-    {
-      "id": "2026-12-15-genc-fy2026-backlog-surge",
-      "published_at": "2026-12-15T14:00:00Z",
-      "title": "Gencor : carnet de commandes multiplié par 3,7 et amélioration des marges",
-      "summary": "Le fabricant de machines pour infrastructures routières annonce un carnet de 87,3 M USD au 1er décembre 2026 contre 23,6 M USD un an plus tôt. Le chiffre d’affaires annuel atteint 119,2 M USD (+3,3 %) et le résultat opérationnel 18,5 M USD contre 14,0 M USD. Au quatrième trimestre, les ventes progressent de 48,9 %. La visibilité commerciale et le levier opérationnel s’améliorent, sous réserve de conversion du carnet en ventes.",
-      "priority": "high",
-      "ticker": "GENC",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/15/3421655/10148/en/gencor-releases-fourth-quarter-and-fiscal-year-2026-results.html",
-        "https://www.quiverquant.com/news/Gencor%2BIndustries%2BReports%2BHigher%2BFourth-Quarter%2BRevenue%2C%2BFull-Year%2BProfit%2BGrowth%2Band%2BRecord%2BBacklog"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Conversion et annulations du carnet, cyclicité des travaux routiers, financement public américain, coûts industriels. Vérifier la loi pluriannuelle de financement routier et les prochaines marges."
     }
   ]
 }
