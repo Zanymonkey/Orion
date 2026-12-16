@@ -1,7 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T21:58:51Z",
+  "updated_at": "2026-12-16T22:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-16-edit-beam-cas9-option",
+      "published_at": "2026-12-16T22:14:00Z",
+      "title": "Editas Medicine : Beam exerce une option de licence Cas9 de 30 M USD",
+      "summary": "Communiqué du 16 décembre à 17 h 14 EST : Beam exerce une option prévue par le contrat de 2018 pour certains brevets Cas9 et choisit de régler 30 M USD en actions Beam. Editas disposait de 190,2 M USD de trésorerie et titres au 30 septembre et avait déjà annoncé une autonomie financière jusqu'au second semestre 2028. L'opération renforce la monétisation de ses brevets et la flexibilité financière pour le développement d'EDIT-401, sans garantir un allongement de l'autonomie ni de nouveaux revenus récurrents.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EDIT, NASDAQ:BEAM",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3423181/0/en/editas-medicine-announces-beam-therapeutics-exercise-of-cas9-patent-option.html",
+        "https://www.stocktitan.net/news/EDIT/editas-medicine-announces-beam-therapeutics-exercise-of-cas9-patent-o61i6bzy0ygc.html",
+        "https://ir.editasmedicine.com/node/13456"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Paiement en titres et non en espèces, volatilité de Beam, éventuelles restrictions de cession, dilution chez Beam, risque clinique d'EDIT-401. Vérifier réception et liquidité des titres, trésorerie actualisée, données cliniques et éventuelles licences supplémentaires."
+    },
+    {
+      "id": "2026-12-16-cemx-new-contract-awards",
+      "published_at": "2026-12-16T22:01:00Z",
+      "title": "CEMATRIX : 7,1 M de nouveaux marchés de béton cellulaire",
+      "summary": "Communiqué du 16 décembre à 17 h 01 EST : 7,1 M de nouveaux marchés au Canada et aux États-Unis, portant les attributions 2026 à 50,3 M dans la devise de présentation de l'émetteur. Une majorité des travaux est attendue en 2027 ; les attributions comprennent des contrats signés et en cours de finalisation. Prévisions 2026 de chiffre d'affaires maintenues à 56–60 M. Les travaux de ponts, routes et stabilisation de sols améliorent la visibilité commerciale, sans garantir les marges. Au T3, la marge brute avait reculé de 34 % à 23 % sur un an.",
+      "priority": "medium",
+      "ticker": "TSX:CEMX, OTCQB:CTXXF",
+      "sources": [
+        "https://www.newsfilecorp.com/release/329077/CEMATRIX-Announces-7.1-Million-in-New-Contract-Awards",
+        "https://www.stocktitan.net/news/CTXXF/cematrix-announces-7-1-million-in-new-contract-5iei979i7me5.html",
+        "https://www.nasdaq.com/press-release/cematrix-announces-2026-third-quarter-financial-results-2026-10-28"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Contrats encore en cours de finalisation, travaux déjà partiellement réalisés, météo, coûts de chantier, pression sur les marges, faible liquidité boursière. Vérifier signatures, carnet restant, résultats du T4, marge et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-16-hpp-google-rincon-lease",
+      "published_at": "2026-12-16T22:00:00Z",
+      "title": "Hudson Pacific : Google renouvelle et étend son bail de bureaux jusqu'en 2038",
+      "summary": "Communiqué du 16 décembre à 17 h EST : Google signe un bail de 519 000 pieds carrés couvrant tous les bureaux des deux bâtiments Rincon Center à San Francisco jusqu'en 2038. Il couvre toutes les échéances locatives jusqu'en 2028 dans ce complexe. Le bail améliore la visibilité des flux locatifs et réduit le risque de vacance de l'actif ; les loyers et concessions ne sont pas publiés. Signal convergent avec le taux d'occupation de bureaux du groupe de 85,6 % au T3, en hausse pour le cinquième trimestre consécutif. Ce cas isolé ne démontre pas une reprise générale de l'immobilier de bureaux.",
+      "priority": "medium",
+      "ticker": "NYSE:HPP, NASDAQ:GOOGL",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261216368282/en/",
+        "https://www.stocktitan.net/news/HPP/hudson-pacific-signs-renewal-and-expansion-lease-with-google-at-22otbxqf3xrd.html",
+        "https://www.sec.gov/Archives/edgar/data/1482512/000148251226000081/q32026ex991.htm"
+      ],
+      "horizon": "12 à 60 mois et au-delà",
+      "risks": "Loyers, franchises et dépenses d'aménagement inconnus, concentration locative sur Google, dette et refinancement, valorisation des bureaux. Vérifier prise d'effet, loyer net, FFO, occupation et échéances financières."
+    },
     {
       "id": "2026-12-16-kbr-trinzic-spin-off-board-approval",
       "published_at": "2026-12-16T21:15:00Z",
@@ -663,49 +708,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Dilution, contrôle concentré, faible liquidité OTC, activité historique marginale, incertitude sur la seconde tranche et la stratégie du nouvel actionnaire. Vérifier la clôture du 18 décembre, le capital pleinement dilué et les futurs comptes."
-    },
-    {
-      "id": "2026-12-15-cuen-q3-going-concern",
-      "published_at": "2026-12-15T20:15:00Z",
-      "title": "Cuentas (CUEN) : perte de 2,395 M USD et continuité d’exploitation menacée",
-      "summary": "Le rapport 10-Q publié le 15 décembre à 20:15 UTC présente une perte nette sur neuf mois de 2,395 M USD contre 317 000 USD en 2025, un déficit de fonds de roulement de 5,446 M USD et environ 179 USD de trésorerie au 30 septembre. La consommation opérationnelle a néanmoins baissé à 457 000 USD contre 967 000 USD. Le rapport confirme un besoin de financement pour un projet de minage de bitcoin de 24 MW au maximum, dont le déploiement complet nécessiterait environ 5,9 M USD de dépenses initiales et dépôts, avec une obligation d’utilisation minimale de 80 % pour chaque unité déployée. Le contrat date de septembre ; les nouveaux éléments sont les comptes trimestriels publiés et les contraintes de financement.",
-      "priority": "high",
-      "ticker": "CUEN",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1424657/000121390026129658/ea0313356-10q_cuentas.htm",
-        "https://www.stocktitan.net/sec-filings/CUEN/10-q-cuentas-inc-quarterly-earnings-report-1cab7eaf6410.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Incertitude substantielle de continuité d’exploitation, dilution, dépendance au bitcoin et aux coûts énergétiques, contrôles internes déficients. Vérifier la trésorerie actuelle, les financements fermes et le déploiement réel des installations."
-    },
-    {
-      "id": "2026-12-15-supa-s1-chardan-resale-registration",
-      "published_at": "2026-12-15T19:23:00Z",
-      "title": "Superplanet (SUPA) : dépôt S-1 pour 60,87 millions d’actions, risque de dilution",
-      "summary": "Le 15 décembre à 19:23 UTC, le prospectus préliminaire S-1 devient public sur EDGAR, étape distincte de l’accord Chardan du 14 décembre déjà divulgué. Il couvre jusqu’à 60 869 565 actions revendables, contre 48 897 963 actions en circulation au 9 décembre. Une émission intégrale représenterait environ 55,45 % du capital après émission. La ligne de financement peut procurer jusqu’à 210 M USD bruts sous conditions, mais le dépôt n’est ni une émission effective ni un encaissement. Les ventes à Chardan peuvent être décotées de 2 à 4 % par rapport au VWAP. L’opération peut financer cette filiale de Metaplanet (3350) exposée au bitcoin, mais augmente le risque de dilution et de pression vendeuse.",
-      "priority": "high",
-      "ticker": "SUPA",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1621672/000143774926039840/slgg20261212_s1.htm",
-        "https://www.stocktitan.net/sec-filings/SUPA/s-1-superplanet-inc-files-s-1-registration-statement-24f589075669.html",
-        "https://www.sec.gov/Archives/edgar/data/1621672/000143774926039771/slgg20261214_8k.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Enregistrement non encore effectif, volatilité du bitcoin, décotes, liquidité et dilution. Plafond Nasdaq initial de 9 774 703 actions sauf exceptions ou approbation des actionnaires. Vérifier prise d’effet du S-1, vote, tirages et nombre d’actions effectifs; 210 M USD non garantis."
-    },
-    {
-      "id": "2026-12-15-btq-30m-offering-close",
-      "published_at": "2026-12-15T18:06:00Z",
-      "title": "BTQ Technologies : levée de 30 M USD finalisée, dilution et risque de financement",
-      "summary": "BTQ confirme le bouclage du placement institutionnel annoncé le 14 décembre : 30 M USD bruts, environ 27,4 M USD nets estimés au prospectus. 15 748 031 actions et autant de warrants à 2,286 USD émis. Le nombre d'actions passe selon le prospectus de 152,53 à 168,28 millions, soit 9,36 % de dilution relative pour un actionnaire non participant, hors warrants. Le financement soutient la commercialisation et la R&D en cryptographie post-quantique, mais ne garantit ni revenus ni rentabilité.",
-      "priority": "high",
-      "ticker": "BTQ",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/btq-technologies-announces-closing-of-us30-million-registered-direct-offering-302968202.html",
-        "https://www.sec.gov/Archives/edgar/data/1821866/000106299326006526/formsuppl.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Pertes récurrentes, flux opérationnels négatifs, incertitude sur la continuité d'exploitation, dilution supplémentaire et nouveaux financements. Vérifier trésorerie après clôture, contrats payants, consommation de trésorerie et exécution des jalons technologiques."
     }
   ]
 }
