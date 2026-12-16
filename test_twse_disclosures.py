@@ -52,3 +52,80 @@ class DisclosuresTests(unittest.TestCase):
         self.assertFalse(result["sources"][SOURCE]["ok"])
         self.assertEqual(prev["items"], result["items"])
         self.assertEqual(result["sources"][SOURCE]["last_ok_at"], NOW.isoformat())
+
+
+class TpexCoverageTests(unittest.TestCase):
+    def test_only_dated_aggregate_and_no_article(self):
+        from unittest.mock import patch
+        from twse_disclosures import TPEX_CATALOG, TPEX_URL
+        other = ROW[:3] + ("1111",) + ROW[4:]
+        calls = []
+        def retrieve(url):
+            calls.append(url)
+            if url == URL:
+                return fixture(ROW)
+            self.assertEqual(url, TPEX_URL)
+            return fixture(ROW, ROW, other)
+        with patch("collector.SOURCES", {SOURCE: URL}):
+            snapshot = collect({}, NOW, retrieve)
+        self.assertEqual(calls, [URL, TPEX_URL])
+        self.assertEqual(len(snapshot["items"]), 1)
+        self.assertEqual(list(snapshot["sources"]), [SOURCE])
+        otc = snapshot["tpex_coverage"]
+        self.assertEqual(otc["distinct_issuer_codes"], 2)
+        self.assertEqual(otc["edition_date"], "2026-12-14")
+        self.assertEqual(otc["url"], TPEX_CATALOG)
+        self.assertEqual(otc["last_ok_at"], NOW.isoformat())
+        self.assertTrue(otc["ok"])
+        self.assertNotIn("fixture", repr(otc))
+        self.assertNotIn("1111", repr(otc))
+
+    def test_failure_retains_last_valid_count_and_recovers(self):
+        from http.client import IncompleteRead
+        from collector import collect_tpex
+        seed = collect_tpex({}, NOW, lambda _: fixture(ROW))
+        later = NOW + dt.timedelta(hours=1)
+        previous_day = ("1151213",) + ROW[1:]
+        tomorrow = ("1151216",) + ROW[1:]
+        malformed_code = ROW[:3] + ("private name",) + ROW[4:]
+        for raw in (fixture(), b"<html>not CSV</html>", fixture(previous_day),
+                    fixture(tomorrow), fixture(ROW, previous_day),
+                    fixture(malformed_code), b"x" * 4_000_001, IncompleteRead(b"")):
+            def retrieve(_):
+                if isinstance(raw, Exception):
+                    raise raw
+                return raw
+            with self.subTest(case=type(raw).__name__, start=str(raw)[:18]):
+                failed = collect_tpex(seed, later, retrieve)
+                self.assertEqual(failed, dict(seed, ok=False))
+        recovered = collect_tpex(failed, later, lambda _: fixture(ROW))
+        self.assertEqual(recovered, dict(seed, last_ok_at=later.isoformat()))
+
+    def test_invalid_cached_coverage_is_not_forwarded(self):
+        from collector import collect_tpex
+        def unavailable(_):
+            raise TimeoutError
+        previous = {"last_ok_at": "private text", "edition_date": "bad",
+                    "distinct_issuer_codes": 3, "raw": "never copied"}
+        result = collect_tpex(previous, NOW, unavailable)
+        self.assertEqual(set(result), {"ok", "url", "license"})
+        self.assertFalse(result["ok"])
+
+    def test_aggregate_cannot_turn_news_outage_into_success(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from collector import run
+        from twse_disclosures import TPEX_URL
+        def retrieve(url):
+            if url == TPEX_URL:
+                return fixture(ROW)
+            raise TimeoutError
+        with TemporaryDirectory() as folder, patch("collector.SOURCES", {SOURCE: URL}):
+            path = Path(folder) / "radar.json"
+            self.assertFalse(run(path, NOW, retrieve))
+            data = json.loads(path.read_text())
+        self.assertTrue(data["tpex_coverage"]["ok"])
+        self.assertFalse(data["sources"][SOURCE]["ok"])
+        self.assertEqual(data["items"], [])

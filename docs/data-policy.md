@@ -39,3 +39,22 @@ un adversaire modifiant simultanément le système de fichiers, ni un coffre
 chiffré. Toujours conserver le contact et les données hors GitHub.
 
 Reprise : PR 56 fusionnée, CI main [49627126906](https://github.com/Zanymonkey/Orion/actions/runs/49627126906) verte ; PR 57 fusionnée après [CI candidate 49631121098](https://github.com/Zanymonkey/Orion/actions/runs/49631121098) réussie. La sélection JSON positive via le sélecteur système est vérifiée sur API 35 uniquement, pas sur API 26 ni téléphone physique. CI main [49632373337](https://github.com/Zanymonkey/Orion/actions/runs/49632373337) en cours lors du contrôle, ne pas relancer. Base 1b8dad92d6ab775ea4e5eeef63652568e271b318. Onze tests locaux du registre réussis (quatre nouveaux), HTTP simulé, aucun contact réel. Blobs testés e0cc6edffb8a61b23710a35fdff1a42fb901aedd et bfb39c18b883872d0105de548008514bd7e4d0ea. CI Python exacte requise avant fusion. Pas de nouvelle source, permission, dépendance, horaire ni rétention. 148 artefacts actifs, 16 972 893 octets ; quota global inaccessible. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage. Vérifier ensuite les CI, poursuivre le sélecteur, la distribution durable et les données autorisées. Aucun signal automatique sur clôtures TWSE brutes. Ni clé permanente ni appareil physique accessibles.
+
+## Pilote : couverture des déclarations TPEx OTC
+
+Le même Radar lit une fois par exécution le
+[jeu officiel 18418, Important daily information for OTC companies](https://data.gov.tw/en/datasets/18418)
+de la Securities and Futures Bureau (FSC), gratuit sous
+[Open Government Data License v1.0](https://data.gov.tw/en/license).
+Le Radar web affiche uniquement le nombre de codes émetteurs distincts et
+la date d’édition à Taipei : ni code individuel, ni nom, ni texte, ni CSV.
+Ce chiffre ne mesure ni le nombre total de sociétés cotées ni le nombre de PME
+et ne couvre pas toutes les catégories du TPEx. Ce n’est ni un cours, ni
+une alerte, ni une source de signal ; la santé des flux de nouvelles
+existants, l’APK et son widget ne changent pas.
+
+Une réponse vide, mal formée, mixte, antidatée ou trop ancienne ne
+remplace pas la dernière édition validée. En cas d’indisponibilité, la
+ligne web conserve la date et le nombre précédents en les indiquant
+comme historiques. Aucun nouvel horaire, compteur privé ni stockage des
+réponses brutes.
