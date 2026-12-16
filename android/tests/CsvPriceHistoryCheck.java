@@ -20,6 +20,14 @@ public final class CsvPriceHistoryCheck {
         String quoted = values.toString().replace(HEADER, "\ufeff\"DATE\",OPEN,HIGH,LOW,CLOSE,VOLUME\n")
                 .replace(",10,12,9,11\n", ",\"10\",12,9,11,100\n").replace(',', ';');
         require(CsvPriceHistory.parse(bytes(quoted), TODAY).size() == 15, "BOM, volume, quotes, semicolon");
+        String semicolon = values.toString().replace(',', ';');
+        require(CsvPriceHistory.parse(bytes(semicolon), TODAY).equals(parsed), "semicolon OHLC");
+        String volume = values.toString().replace(HEADER, "date,open,high,low,close,volume\n")
+                .replace(",10,12,9,11\n", ",10,12,9,11,\n");
+        require(CsvPriceHistory.parse(bytes(volume), TODAY).equals(parsed), "comma OHLCV empty volume");
+        rejectHeader("date,open;high;low;close\n2026-01-16;10;12;9\n");
+        rejectHeader("date;open;high;low;close,volume\n" + semicolon.substring(HEADER.length()));
+        rejectHeader("\"date,open\";high;low;close;volume\n" + semicolon.substring(HEADER.length()));
         for (String bad : new String[]{values + "2026-01-01,10,12,9,11\n", values + "2026-01-16,13,12,9,11\n",
                 values + "2026-01-16,10,NaN,9,11\n", values + "2026-01-16,10,1e309,9,11\n",
                 values + "2026-02-29,10,12,9,11\n", values + "2026-12-15,10,12,9,11\n",
@@ -32,12 +40,20 @@ public final class CsvPriceHistoryCheck {
         LocalDate first = TODAY.minusDays(20_000);
         for (int i = 0; i < 20_001; i++) tooMany.append(first.plusDays(i)).append(",10,12,9,11\n");
         reject(bytes(tooMany.toString()));
-        System.out.println("CSV OHLC: 3 positive checks, 13 rejection cases");
+        System.out.println("CSV OHLC: 5 positive checks, 16 rejection cases");
     }
 
     private static byte[] bytes(String s) { return s.getBytes(StandardCharsets.UTF_8); }
     private static void require(boolean valid, String label) {
         if (!valid) throw new AssertionError(label);
+    }
+    private static void rejectHeader(String data) throws Exception {
+        try {
+            CsvPriceHistory.parse(bytes(data), TODAY);
+            throw new AssertionError("En-tête mixte accepté");
+        } catch (IOException expected) {
+            require(expected.getMessage().equals("En-tête CSV invalide."), "header rejected before rows");
+        }
     }
     private static void reject(byte[] data) throws Exception {
         try {
