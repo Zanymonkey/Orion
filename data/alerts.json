@@ -1,7 +1,34 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T07:58:51Z",
+  "updated_at": "2026-12-16T08:59:04Z",
   "alerts": [
+    {
+      "id": "2026-12-16-fr-de-flash-pmi-deceleration",
+      "published_at": "2026-12-16T08:30:00Z",
+      "title": "France et Allemagne : dégradation simultanée des PMI de décembre",
+      "summary": "Les estimations flash S&P Global du 16 décembre (09 h 15 et 09 h 30 CET) indiquent un PMI composite français de 46,0 contre 47,1 en novembre, et allemand de 53,1 contre 55,9 et 55,4 attendu selon Reuters. En France, les services reculent à 45,9 contre 47,7 et les nouvelles commandes baissent pour le 13e mois consécutif. En Allemagne, les nouvelles commandes manufacturières se contractent pour la première fois en sept mois. Le ralentissement simultané peut peser sur les revenus des entreprises cycliques, le crédit et les investissements ; il pourrait aussi modérer les anticipations de taux, sans présager de la décision de la BCE. Actifs exposés : actions cycliques européennes, obligations OAT et Bund, euro.",
+      "priority": "medium",
+      "sources": [
+        "https://www.zonebourse.com/actualite-bourse/le-secteur-prive-francais-se-contracte-a-son-rythme-le-plus-rapide-depuis-mai-selon-le-pmi-ce7850dfde8af62d",
+        "https://www.zonebourse.com/actualite-bourse/le-rythme-de-croissance-de-la-activite-des-entreprises-allemandes-ralentit-en-decembre-selon-le-pm-ce7850dfde8df427",
+        "https://www.zew.de/presse/pressearchiv/konjunkturerwartungen-sinken-zum-jahresende"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquêtes préliminaires et non mesure du PIB ; l'Allemagne reste en expansion et le PMI manufacturier français s'améliore. Inflation, énergie et politique budgétaire peuvent contredire le signal. Vérifier les PMI définitifs, les commandes, la décision de la BCE du 17 décembre et les résultats des entreprises. Communiqués S&P Global originaux non retrouvés."
+    },
+    {
+      "id": "2026-12-16-se-riksbank-rate-path-revision",
+      "published_at": "2026-12-16T08:30:00Z",
+      "title": "Suède : la Riksbank maintient son taux à 2 % et révise sa trajectoire 2027",
+      "summary": "Le 16 décembre à 09 h 30 CET, la Riksbank maintient son taux directeur à 2 %, comme attendu, mais réduit sa prévision moyenne pour 2027 à 2,2 % contre 2,3 % en septembre. Elle juge moins probable une hausse en début d'année, tout en anticipant un resserrement plus tard en 2027 si les perspectives se réalisent. Une trajectoire moins restrictive à court terme pourrait soutenir le financement immobilier et les obligations suédoises, mais peser sur la couronne ; les banques sont exposées à l'évolution des marges et du crédit.",
+      "priority": "medium",
+      "sources": [
+        "https://www.riksbank.se/sv/press-och-publicerat/nyheter-och-pressmeddelanden/pressmeddelanden/2026/styrrantan-oforandrad-pa-2-procent/",
+        "https://omni.se/riksbanken-lamnar-rantan-oforandrad-pa-2-procent/a/wd8gGG"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Révision modeste, non engagement de taux ; inflation énergétique, faiblesse de la couronne et coûts des entreprises peuvent provoquer des hausses. Vérifier les données CPIF, le procès-verbal du 22 décembre, le refinancement immobilier et les prochaines décisions."
+    },
     {
       "id": "2026-12-16-avct-ava6103-focus01-dose-escalation",
       "published_at": "2026-12-16T07:00:00Z",
@@ -677,35 +704,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "L’ONS estime un biais possible de sous-estimation de la croissance des salaires d’environ 0,2 point en 2026. Inflation, énergie et décision de la Banque d’Angleterre peuvent contredire le signal. Vérifier les prochaines statistiques et la décision du 17 décembre."
-    },
-    {
-      "id": "2026-12-15-uu-ofwat-cost-change-final",
-      "published_at": "2026-12-15T07:00:00Z",
-      "title": "United Utilities : Ofwat autorise environ 750 M GBP d’investissements supplémentaires",
-      "summary": "La décision définitive du régulateur approuve environ 750 M GBP en prix nominaux (622 M GBP en prix 2022/23) d’investissements complémentaires pour AMP8. Le programme global visé reste d’environ 11,5 Md GBP. Les projets liés à certains besoins numériques et d’énergie propre restent exclus de cette décision. Soutien potentiel à la base d’actifs régulés et aux fournisseurs d’équipements hydrauliques, sans commandes nouvelles confirmées.",
-      "priority": "medium",
-      "ticker": "LSE:UU.",
-      "sources": [
-        "https://www.lse.co.uk/rns/UU./2026-cost-change-final-decision-3ofrpxap4sgj3s5.html",
-        "https://www.ofwat.gov.uk/regulated-companies/price-review/cost-change-process/"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Coût du financement, exécution, pénalités réglementaires, dépenses non approuvées. Vérifier le financement, la réalisation des travaux et le prochain dossier réglementaire de 2027."
-    },
-    {
-      "id": "2026-12-15-abb-europe-low-voltage-capacity",
-      "published_at": "2026-12-15T06:05:00Z",
-      "title": "ABB : 200 M USD pour développer les capacités européennes d’électrification",
-      "summary": "ABB annonce 200 M USD d’investissements dans huit pays européens, dont environ 110 M USD en Italie pour développer les disjoncteurs et 90 M USD sur les autres sites. Le nouveau bâtiment de Frosinone est prévu au T1 2028. Le programme cible notamment les centres de données et les architectures AC/DC ; il est distinct du programme de moyenne tension annoncé en mai 2026. Signal convergent avec les investissements IA récemment annoncés par Oracle et Macquarie Technology : la demande d’équipements électriques pourrait bénéficier aux fabricants et à leur chaîne d’approvisionnement, sans nouvelles commandes confirmées chez les concurrents.",
-      "priority": "medium",
-      "ticker": "SIX:ABBN, STO:ABB",
-      "sources": [
-        "https://via.ritzau.dk/pressemeddelelse/15350336/abb-electrification?publisherId=90446",
-        "https://mfn.se/one/a/abb/abb-invests-200-million-in-european-production-to-support-data-centers-and-industrial-electrification-9f89c578",
-        "https://new.streetinsider.com/Reuters/ABB%2Bto%2Bspend%2B%24200%2Bmillion%2Bexpanding%2Bfactories%2Bfor%2Bdata%2Bcentres%2C%2Belectrification%2Bcomponents/27474503.html"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Retards, coûts industriels, sous-utilisation si la demande IA ralentit, concurrence et pression sur les marges. Vérifier les carnets de commandes, le taux d’utilisation et la mise en service au T1 2028 ; aucun rendement financier garanti."
     }
   ]
 }
