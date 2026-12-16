@@ -1,6 +1,39 @@
 # ORION — Surveillance automatique du portefeuille
 
-Tout achat confirmé, manuel ou importé, déclenche automatiquement une surveillance persistante de l'actif identifié par ticker, marché et ISIN si disponible. Les achats supplémentaires actualisent quantité, prix de revient et exposition; les ventes partielles réduisent la position; une liquidation complète clôt la surveillance de position, avec possibilité de conserver une watchlist distincte.
+La surveillance automatique est un objectif, pas un comportement livré.
+La V1 sait enregistrer une position à seuils saisis explicitement ; elle ne
+possède pas encore de journal natif des exécutions. Une clôture périmée ou
+non comparable ne doit jamais provoquer une alerte de position.
+
+## Saisie d’un achat déjà exécuté (après validation de la distribution Android)
+
+1. **Prévisualiser localement** une phrase de saisie : titre tel que saisi,
+   quantité, prix unitaire, devise explicite et date/heure avec fuseau.
+   Les virgules décimales peuvent être lues sans changer la valeur.
+   Ne pas déduire une place de marché d’un ticker seul, ni assimiler
+   un signe `$` à une devise ou l’absence de date à la date du jour.
+   Marquer les champs manquants ou ambigus et permettre leur correction.
+   Annuler ferme l’aperçu sans rien écrire.
+2. **Confirmer l’enregistrement d’un fait** seulement lorsque l’identité et
+   les champs d’exécution sont confirmés. Afficher « Achat enregistré ·
+   surveillance non active ». Distinguer une répétition de la confirmation
+   d’un second achat réellement identique. Ce journal, non encore livré,
+   doit rester séparé de la position agrégée, sans modifier une position
+   déjà suivie. Établir et tester sa sauvegarde chiffrée, sa restauration
+   et le traitement des doublons avant de permettre cet enregistrement.
+3. **Configurer la surveillance séparément** après vérification de la
+   place, du titre, de la devise et des cours comparables, puis validation
+   explicite des seuils. Ne jamais inventer un stop ni un objectif. Une
+   position suivie doit respecter `0 < stop < entrée < objectif`. Ni un
+   aperçu ni un fait enregistré ne peuvent produire un signal, envoyer une
+   notification, déclencher un ordre ou apparaître comme position suivie
+   dans le widget. Le renforcement, la vente partielle et la liquidation
+   relèvent d’une gestion des lots ultérieure.
+
+Aucun modèle en ligne, courtier ou service distant n’est nécessaire à
+l’aperçu. Le journal web privé et la sauvegarde Android des positions ne
+sont pas des formats interchangeables. Ne pas demander d’export à un
+service tiers pour réaliser les tests ; utiliser des données fictives.
 
 ## Analyse et alertes
 Surveiller cours horodatés, seuils, résultats, fondamentaux, annonces, concurrents, clients, fournisseurs, macro et géopolitique. Réévaluer la thèse et la stratégie à chaque événement matériel. Signaux: renforcer, conserver, surveillance renforcée, alléger, envisager une sortie. Ne jamais renforcer sur une baisse seule: vérifier thèse, valorisation, liquidité, concentration, corrélations, budget de risque et scénario défavorable. Fournir motifs, sources, date, niveaux conditionnels, incertitudes et invalidation; aucune transaction automatique. Ne pas inventer de prix. Stop non garanti. Dédupliquer les alertes et journaliser les révisions.
