@@ -115,3 +115,9 @@ La notice confirme la devise : elle n’est ni stockée ni utilisée comme flux.
 Aucune modification de la collecte, de l’export historique, du portefeuille
 ou des alertes automatiques. Pas de nouvelle requête : la même réponse
 11549 est filtrée localement. Les tests de CI utilisent des prix fictifs.
+
+## Copie locale descriptive (16 décembre, candidat)
+
+Après une lecture principale 11549 validée, ORION conserve uniquement les quatre prix, le code, la séance, le marqueur de comparaison et l’empreinte du CSV d’origine dans deux emplacements privés bornés (2330 et 2317). Le CSV intégral n’est pas enregistré. **Voir la dernière clôture conservée** fonctionne sans Internet et sans relancer la collecte. Une réponse indisponible ou de secours peut également montrer cette copie, séparément et explicitement non actualisée. La date de séance et le seuil existant de quatre jours restent visibles ; une date future ou une copie illisible est masquée. Une réponse principale plus ancienne ne remplace pas la copie, même après un recul de l’horloge ; une correction de même séance reste permise. Une copie future peut nécessiter la correction de l’horloge ou un effacement volontaire.
+
+La copie ne permet jamais d’associer un cours, de calculer un signal, de modifier les positions ni de déclencher une notification. Relire le flux officiel pour une association manuelle. L’empreinte identifie l’export initial, elle ne certifie pas l’intégrité cryptographique de l’extrait local. Modifier le code efface le résultat affiché. **Effacer les clôtures conservées** supprime les deux emplacements de ce cache indépendant du portefeuille. Une autre lecture explicite encore en cours pourrait ensuite le remplir. Aucun transfert, export de sauvegarde, nouvelle requête, permission ou source. Le catalogue 11549 confirme la gratuité et la licence Open Government Data v1.0 ; aucun jeu réel publié dans GitHub. Les essais locaux utilisent uniquement des valeurs fictives.

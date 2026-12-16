@@ -4,10 +4,13 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.InputFilter;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.text.util.Linkify;
 import android.widget.Button;
 import android.widget.EditText;
@@ -69,11 +72,38 @@ public final class TwseQuoteActivity extends Activity {
         Button load = new Button(this);
         load.setText("Lire la dernière séance publiée");
         root.addView(load);
+        Button cached = new Button(this);
+        cached.setText("Voir la dernière clôture conservée");
+        root.addView(cached);
+        Button forget = new Button(this);
+        forget.setText("Effacer les clôtures conservées");
+        root.addView(forget);
         TextView result = label(root, "");
         Button associate = new Button(this);
         associate.setText("Associer cette clôture à une position locale");
         associate.setEnabled(false);
         root.addView(associate);
+        code.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                associate.setEnabled(false);
+                associate.setOnClickListener(null);
+                result.setText("");
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+        cached.setOnClickListener(v -> {
+            associate.setEnabled(false);
+            associate.setOnClickListener(null);
+            String symbol = code.getText().toString().trim().toUpperCase(Locale.ROOT);
+            String text = cacheText(this, symbol, TwseDailyQuote.marketDate(Instant.now()));
+            result.setText(text.isEmpty() ? "Aucune copie locale exploitable pour ce code." : text);
+        });
+        forget.setOnClickListener(v -> {
+            associate.setEnabled(false);
+            associate.setOnClickListener(null);
+            result.setText(clearCache(this) ? "Clôtures conservées effacées." : "Effacement non confirmé.");
+        });
         TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
                 + "Daily Trading Information of Listed Stocks, jeu nº 11549 (année de la séance)\n"
                 + TwseDailyQuote.DATASET + "\nSecours clôture seule : " + TwseCloseOnly.DATASET + "\nOpen Government Data License v1.0 : " + TwseDailyQuote.LICENSE
@@ -93,15 +123,24 @@ public final class TwseQuoteActivity extends Activity {
             }
             load.setEnabled(false);
             code.setEnabled(false);
+            cached.setEnabled(false);
+            forget.setEnabled(false);
             result.setText("Lecture de la dernière séance disponible…");
             worker.execute(() -> {
-                Fetched value = lookup(symbol, TwseQuoteActivity::fetch, Clock.systemUTC());
+                Fetched online = lookup(symbol, TwseQuoteActivity::fetch, Clock.systemUTC());
+                Fetched value = withLocalCache(this, symbol, online, TwseDailyQuote.marketDate(Instant.now()));
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
                     result.setText(value.text());
                     load.setEnabled(true);
                     code.setEnabled(true);
+                    cached.setEnabled(true);
+                    forget.setEnabled(true);
                     TwseDailyQuote q = value.quote();
+                    if (q != null && q.session().isAfter(TwseDailyQuote.marketDate(Instant.now()))) {
+                        result.setText("Date de séance future : vérifier l’horloge et relire le flux.");
+                        return;
+                    }
                     if (q == null || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) return;
                     associate.setEnabled(true);
                     associate.setOnClickListener(button -> {
@@ -127,6 +166,46 @@ public final class TwseQuoteActivity extends Activity {
     }
 
     private static Fetched failure(String text) { return new Fetched(null, "", text); }
+
+    static SharedPreferences cachePrefs(Context context) {
+        return context.getSharedPreferences("twse_primary_cache_v1", Context.MODE_PRIVATE);
+    }
+
+    static synchronized boolean clearCache(Context context) {
+        try { return cachePrefs(context).edit().clear().commit(); }
+        catch (RuntimeException unavailable) { return false; }
+    }
+
+    static String cacheText(Context context, String symbol, LocalDate today) {
+        if (!TwseDailyQuote.hasVerifiedTwd(symbol)) return "";
+        try {
+            var entry = TwseQuoteCache.visible(cachePrefs(context).getAll().get(symbol), symbol, today);
+            return entry == null ? "" : entry.display(today);
+        } catch (RuntimeException unavailable) { return ""; }
+    }
+
+    private static Fetched readOnlyWithCache(Context context, String symbol, String message, LocalDate today) {
+        String previous = cacheText(context, symbol, today);
+        return failure(message + (previous.isEmpty() ? "" : "\n\n" + previous));
+    }
+
+    // Only a primary response may enter the cache. Reading the cache never
+    // returns a quote object to the association handler or the positions book.
+    static synchronized Fetched withLocalCache(Context context, String symbol, Fetched value, LocalDate today) {
+        if (value.quote() == null) return readOnlyWithCache(context, symbol, value.text(), today);
+        TwseDailyQuote quote = value.quote();
+        if (!symbol.equals(quote.code()) || quote.session().isAfter(today))
+            return failure("Identité ou date de séance incohérente. Relire le flux officiel.");
+        var incoming = new TwseQuoteCache.Entry(quote, value.hash());
+        try {
+            SharedPreferences store = cachePrefs(context);
+            if (!TwseQuoteCache.canReplace(store.getAll().get(symbol), incoming, today))
+                return readOnlyWithCache(context, symbol,
+                        "Réponse principale antérieure à la copie conservée ou invalide. Vérifier la date et l’horloge.", today);
+            if (store.edit().putString(symbol, incoming.encode()).commit()) return value;
+        } catch (RuntimeException unavailable) { /* Valid live quote remains usable. */ }
+        return new Fetched(quote, value.hash(), value.text() + "\nCopie locale non confirmée.");
+    }
 
     record Csv(String text, String hash) {}
 
