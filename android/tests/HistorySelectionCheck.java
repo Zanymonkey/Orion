@@ -17,6 +17,16 @@ public final class HistorySelectionCheck {
         check(!HistorySelection.accepts("XPAR:EF", "xpar:EF"));
         check(HistorySelection.accepts("", "ANY"));
         check(HistorySelection.accepts(null, "ANY"));
-        System.out.println("12 history selection checks passed");
+        check(HistorySelection.pilotCurrency("XTAI:2330").equals("TWD"));
+        check(HistorySelection.pilotCurrency("XTAI:2317").equals("TWD"));
+        check(HistorySelection.pilotCurrency("NYSE:TSM").isEmpty());
+        check(HistorySelection.pilotCurrency("XTAI:9999").isEmpty());
+        check(HistorySelection.pilotCurrency("xtai:2330").isEmpty());
+        check(HistorySelection.pilotCurrency(null).isEmpty());
+        check(HistorySelection.accepts(HistorySelection.pilotCurrency("XTAI:2330"), "TWD"));
+        check(!HistorySelection.accepts(HistorySelection.pilotCurrency("XTAI:2330"), "USD"));
+        check(!HistorySelection.accepts(HistorySelection.pilotCurrency("XTAI:2317"), "EUR"));
+        check(!HistorySelection.accepts(HistorySelection.pilotCurrency("XTAI:2317"), null));
+        System.out.println("22 history selection checks passed");
     }
 }

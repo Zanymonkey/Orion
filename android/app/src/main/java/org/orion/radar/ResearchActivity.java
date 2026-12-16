@@ -64,6 +64,14 @@ public final class ResearchActivity extends Activity {
     private String widgetSnapshot = "";
     private static final String EXPECTED_SYMBOL = "org.orion.radar.expected_symbol";
     private String expectedSymbol;
+    private static final String EXPECTED_CURRENCY = "org.orion.radar.expected_currency";
+    private String expectedCurrency;
+
+    static Intent forPilotSelection(android.content.Context context, String key) {
+        String currency = HistorySelection.pilotCurrency(key);
+        if (currency.isEmpty()) throw new IllegalArgumentException("Unknown pilot listing");
+        return forSelection(context, key).putExtra(EXPECTED_CURRENCY, currency);
+    }
 
     static Intent forSelection(android.content.Context context, String key) {
         return new Intent(context, ResearchActivity.class).putExtra(EXPECTED_SYMBOL, key);
@@ -85,9 +93,11 @@ public final class ResearchActivity extends Activity {
                 + "Le fichier est lu localement, sans être copié ni transmis.");
         content.addView(instructions);
         expectedSymbol = getIntent().getStringExtra(EXPECTED_SYMBOL);
+        expectedCurrency = getIntent().getStringExtra(EXPECTED_CURRENCY);
         if (expectedSymbol != null && !expectedSymbol.isEmpty()) {
             TextView selected = new TextView(this);
             selected.setText("Identité déclarée sélectionnée : " + expectedSymbol
+                    + (expectedCurrency == null ? "" : "\nDevise requise : " + expectedCurrency)
                     + "\nVérifiez auprès du fournisseur ce titre, sa place et sa devise. Aucun rapprochement automatique entre identifiants différents.");
             content.addView(selected);
         }
@@ -192,6 +202,7 @@ public final class ResearchActivity extends Activity {
         EditText symbol = field(metadata, "Titre vérifié (ex. XPAR:TEST)", 100);
         if (expectedSymbol != null && !expectedSymbol.isEmpty()) symbol.setText(expectedSymbol);
         EditText currency = field(metadata, "Devise (ex. EUR)", 3);
+        if (expectedCurrency != null) currency.setText(expectedCurrency);
         EditText source = field(metadata, "Fournisseur et type d’export", 500);
         CheckBox adjusted = new CheckBox(this);
         adjusted.setText("Le fournisseur documente l’ajustement des quatre prix OHLC");
@@ -214,6 +225,9 @@ public final class ResearchActivity extends Activity {
                 symbol.setError("Le titre doit correspondre exactement à la sélection."); return;
             }
             if (!unit.matches("[A-Z]{3}")) { currency.setError("Trois lettres requises"); return; }
+            if (!HistorySelection.accepts(expectedCurrency, unit)) {
+                currency.setError("La devise doit correspondre à la sélection."); return;
+            }
             if (provenance.isEmpty()) { source.setError("Provenance requise"); return; }
             if (raw.isChecked() && adjusted.isChecked()) {
                 raw.setError("Choisissez une seule base de prix."); return;
@@ -281,6 +295,8 @@ public final class ResearchActivity extends Activity {
                                 metadata.adjusted(), metadata.declaredRaw(), today);
                 if (!HistorySelection.accepts(expectedSymbol, history.symbol())) {
                     report = "Historique refusé : le titre déclaré ne correspond pas exactement à la sélection. Vérifiez le fichier et sa place.";
+                } else if (!HistorySelection.accepts(expectedCurrency, history.currency())) {
+                    report = "Historique refusé : la devise déclarée ne correspond pas à la sélection. Vérifiez la devise du fichier.";
                 } else {
                     PriceResearch.Analysis analysis = PriceResearch.analyze(history.bars());
                     report = summarize(history, today, analysis);

@@ -13,4 +13,10 @@ final class HistorySelection {
     static boolean accepts(String expected, String actual) {
         return expected == null || expected.isEmpty() || expected.equals(actual);
     }
+
+    // Only the two individually verified pilot listings have a fixed unit.
+    static String pilotCurrency(String key) {
+        if ("XTAI:2330".equals(key) || "XTAI:2317".equals(key)) return "TWD";
+        return "";
+    }
 }
