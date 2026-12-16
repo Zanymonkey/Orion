@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-16T06:19:14.484400+00:00",
+  "checked_at": "2026-12-16T06:20:50.470753+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-16T06:19:14.484400+00:00"
+      "last_ok_at": "2026-12-16T06:20:50.470753+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-16T06:19:14.484400+00:00"
+      "last_ok_at": "2026-12-16T06:20:50.470753+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -19,16 +19,88 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 0,
-      "last_ok_at": "2026-12-16T06:19:14.484400+00:00",
+      "last_ok_at": "2026-12-16T06:20:50.470753+00:00",
       "edition_date": "2026-12-16"
     },
     "GlobeNewswire": {
-      "ok": false,
-      "error": "HTTPError",
-      "last_ok_at": "2026-12-14T23:50:10.237543+00:00"
+      "ok": true,
+      "entries": 20,
+      "last_ok_at": "2026-12-16T06:20:50.470753+00:00"
     }
   },
   "items": [
+    {
+      "id": "e4bd2666f6df43fb56401579bc3b8d76ae61e3cabea6e109b5063a2f56a787f6",
+      "title": "Sabi is Building Consumer BCI in a Cap, Leveraging Qualcomm’s Snapdragon START",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3422214/0/en/sabi-is-building-consumer-bci-in-a-cap-leveraging-qualcomm-s-snapdragon-start.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T22:19:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "1b240ac17c81a2b2e176631c9b3b8d0da06137a4fec88ead18ef9318813118cf",
+      "title": "Air-to-Water Heat Pumps 101: What Homeowners Need to Know",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3422063/0/en/air-to-water-heat-pumps-101-what-homeowners-need-to-know.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T18:22:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ae9218e771e9b47acc9c9d00ddd652afb496461f518c0c4394f5fcd0baf2d46a",
+      "title": "RoyaLand (RLNDF) Extends Its Mobile Lineup on Apple Devices With Regalia: Crazy 8 Card Game",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3422057/0/en/royaland-rlndf-extends-its-mobile-lineup-on-apple-devices-with-regalia-crazy-8-card-game.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T18:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "66538bcf0380616caba23b9a992edb648ffbf436f8020a2cf45028d48652cc99",
+      "title": "Foxx Development Holdings Adjourns Annual Meeting of Stockholders to December 16, 2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3422037/0/en/foxx-development-holdings-adjourns-annual-meeting-of-stockholders-to-december-16-2026.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T17:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ebbf4ba4fd0a9958243f701b5f5b31ead3d377165f664616fc091eddcf1dee37",
+      "title": "SEDA Expands Its Energy and Commodities and Risk Management Practices with the Addition of Jake Dunn",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421813/0/en/seda-expands-its-energy-and-commodities-and-risk-management-practices-with-the-addition-of-jake-dunn.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T15:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "eb1e6c46b343a8e7978f82ec60972d83068ec1d8a11ce1594c7c7e3c1ed1887f",
+      "title": "Edible Garden Builds on Strong Thanksgiving Sales Momentum with Major Fresh-Cut Herb Program Award from Stop & Shop",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421552/0/en/edible-garden-builds-on-strong-thanksgiving-sales-momentum-with-major-fresh-cut-herb-program-award-from-stop-shop.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T13:18:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "f39ea3237bb62345bba745b642184af94bb18e04b418c80b5c3268d046b3fbf9",
+      "title": "TURBO ENERGY SHAREHOLDERS APPROVE ACQUISITION TO EXPAND ITS INTEGRATED SOLAR, STORAGE AND ENERGY MANAGEMENT PLATFORM",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421548/0/en/turbo-energy-shareholders-approve-acquisition-to-expand-its-integrated-solar-storage-and-energy-management-platform.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T13:15:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "2da51b7f59343018a2cd30f2a7ecc12d62980dab84e7e40994fdd9b4e615d12f",
+      "title": "Magic Empire Global Receives Second Timber Purchase Order Under Framework Targeting Up to US$500 Million in Trade Volume",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421421/0/en/magic-empire-global-receives-second-timber-purchase-order-under-framework-targeting-up-to-us-500-million-in-trade-volume.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T12:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "2784fd8646e16447da785967dd433fc9fe9e5d6f44f8aa510d28bd6bc7635cef",
+      "title": "EU9 Lists Live Casino, Slots, and a December Vault Event in Singapore Dollars",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421291/0/en/eu9-lists-live-casino-slots-and-a-december-vault-event-in-singapore-dollars.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-15T05:03:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "4bb6f4adac4e21a7fa92b82bdd85ce3f7bc392e0e4d6cc5b2497f9f6fd4c25bb",
       "title": "DeFi Development Corp. Highlights Its Longest SOL Accumulation Streak and CHAD’s First Close at Par in October & November 2026 Recap",
@@ -489,9 +561,10 @@
   "tpex_coverage": {
     "ok": true,
     "url": "https://data.gov.tw/en/datasets/18418",
+    "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
-    "last_ok_at": "2026-12-16T06:19:14.484400+00:00",
     "edition_date": "2026-12-16",
+    "last_ok_at": "2026-12-16T06:20:50.470753+00:00",
     "distinct_issuer_codes": 62
   }
 }
