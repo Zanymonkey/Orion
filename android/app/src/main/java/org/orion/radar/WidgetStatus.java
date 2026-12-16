@@ -32,6 +32,16 @@ final class WidgetStatus {
                     ? "Périmé · " : "Daté du ") + time.toString();
         } catch (RuntimeException e) { return "Date inconnue"; }
     }
+    // An aggregate success is historical: retain it across a valid outage bulletin,
+    // but never trust a malformed date or one later than its own cached control.
+    static String cachedRadarSuccess(Object last, Object checked) {
+        if (!(last instanceof String success) || !(checked instanceof String control)) return "";
+        try {
+            Instant date = Instant.parse(success);
+            return date.isAfter(Instant.parse(control)) ? "" : date.toString();
+        } catch (RuntimeException e) { return ""; }
+    }
+
     static String radarLastSuccess(String known, String sourceDate, boolean ok, Instant checkedAt) {
         if (ok) return checkedAt.toString();
         try {
