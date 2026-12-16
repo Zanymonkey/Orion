@@ -2,6 +2,63 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-nvax-pfizer-matrix-m-second-field",
+      "published_at": "2026-12-15T13:00:00Z",
+      "title": "Novavax : Pfizer exerce sa seconde option sur la technologie Matrix-M",
+      "summary": "Pfizer (PFE) exerce la seconde option de sa licence non exclusive Matrix-M. Novavax est désormais éligible aux paiements d'étapes et redevances dans deux domaines. Le contrat initial prévoit jusqu'à 500 M USD de paiements conditionnels au total, dont 250 M par domaine selon le 10-Q, et des redevances sur les ventes. Aucun paiement initial supplémentaire n'est dû. L'élargissement soutient le modèle de licences à moindre intensité capitalistique, sans garantir les revenus futurs.",
+      "priority": "medium",
+      "ticker": "NVAX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/novavax-announces-that-pfizer-has-exercised-its-second-field-option-under-matrix-m-adjuvant-license-agreement-302966922.html",
+        "https://www.sec.gov/Archives/edgar/data/1000694/000100069426000022/nvax-20260930.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Échecs cliniques, autorisations, dépendance à Pfizer, délais et volumes de ventes. Vérifier les indications choisies, les étapes de développement et les paiements effectivement reçus."
+    },
+    {
+      "id": "2026-12-15-qnt-monarch-photonics-convertible-note",
+      "published_at": "2026-12-15T13:00:00Z",
+      "title": "Quantinuum : 40 M USD pour industrialiser la photonique quantique américaine",
+      "summary": "Quantinuum investit 40 M USD dans Monarch Quantum via une dette convertible senior garantie, avec option de 20 M USD supplémentaires. Le partenariat vise les systèmes laser intégrés d'Apollo, prévu en 2029, et de Lumos, envisagé au début des années 2030. Le financement sur bilan, distinct de l'aide CHIPS de 100 M USD annoncée en septembre, soutient la capacité industrielle américaine et la réduction des goulets d'étranglement optiques.",
+      "priority": "medium",
+      "ticker": "QNT",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/quantinuum-announces-strategic-investment-in-monarch-quantum-to-strengthen-us-supply-chain-for-utility-scale-quantum-computing-302966981.html"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Retards technologiques, industrialisation, consommation de trésorerie, risque de crédit du partenaire. Vérifier les prototypes, rendements de fabrication et jalons Apollo; aucune commande à d'autres fournisseurs n'est confirmée."
+    },
+    {
+      "id": "2026-12-15-arevon-cormorant-storage-financial-close",
+      "published_at": "2026-12-15T12:00:00Z",
+      "title": "Arevon : financement bouclé de 566 M USD pour le stockage électrique Cormorant",
+      "summary": "Arevon, non cotée, annonce la clôture du financement d'environ 566 M USD de son projet de stockage californien Cormorant (250 MW / 1 000 MWh), en construction depuis mars et couvert par un contrat de long terme avec MCE. Le financement réduit le risque de réalisation du projet et confirme l'accès au crédit pour le stockage stationnaire. Primoris Services (PRIM) est le contractant EPC déjà désigné; CIBC, Crédit Agricole CIB, Intesa Sanpaolo et Banque Nationale du Canada sont arrangeurs. Le nouvel élément est le bouclage financier, pas une nouvelle commande à Primoris. Signal convergent avec les investissements récents dans les infrastructures électriques.",
+      "priority": "medium",
+      "ticker": "PRIM",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/arevon-closes-566-million-in-financing-for-its-1-000-megawatt-hour-cormorant-energy-storage-project-in-california-302967352.html",
+        "https://finance.yahoo.com/energy/articles/arevon-closes-566-million-financing-120000776.html",
+        "https://arevonenergy.com/news/releases/arevon-begins-construction-on-600-million-cormorant-energy-storage-project-in-california/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Retards, dépassements de coûts, fiscalité des crédits d'impôt et sécurité des batteries. Vérifier la mise en service prévue en 2027, les marges du contractant et la rentabilité réelle; aucun nouveau revenu chiffré de Primoris n'est confirmé."
+    },
+    {
+      "id": "2026-12-15-bp-strategy-2030-capital-allocation",
+      "published_at": "2026-12-15T12:00:00Z",
+      "title": "BP : nouvelle stratégie 2030, désendettement et discipline du capital",
+      "summary": "BP annonce une nouvelle stratégie visant une croissance annuelle composée du bénéfice ajusté par action supérieure à 10 % entre 2025 et 2030, un flux de trésorerie disponible ajusté en croissance annuelle d'environ 10 % et une baisse des coûts de 22 à 16 Md USD. Investissements annuels de maintien d'environ 12 Md USD et de croissance de 1 à 3 Md USD. Hausse du dividende envisagée d'au moins 4 % par an et reprise des rachats d'au moins 2 Md USD par an conditionnée à un ratio d'endettement ajusté de 15–25 %. Le scénario repose notamment sur un Brent à 70 USD en dollars constants de 2025. Le désendettement pourrait soutenir le crédit et la rémunération des actionnaires, tandis que la sélectivité des investissements pourrait limiter certains débouchés des prestataires pétroliers.",
+      "priority": "high",
+      "ticker": "BP",
+      "sources": [
+        "https://www.bp.com/bp-strategy-and-outlook-update-december-2026",
+        "https://www.bp.com/investors/results-reporting-and-presentations/strategy-and-outlook-update-2026",
+        "https://www.lse.co.uk/rns/BP./bp-outlook-and-guidance-2026-and-2027-gszy25ccsy5nnyu.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Objectifs non garantis, prix du pétrole et du gaz, marges de raffinage, cessions, exécution et sécurité industrielle. Vérifier la trajectoire d'endettement, la reprise effective des rachats, les résultats du 9 février 2027 et les nouvelles définitions des indicateurs."
+    },
+    {
       "id": "2026-12-15-kod-keyzelody-peak-phase3",
       "published_at": "2026-12-15T11:42:00Z",
       "title": "Kodiak Sciences : critères principaux et secondaires clés atteints en phase 3 PEAK",
