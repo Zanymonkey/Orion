@@ -24,14 +24,18 @@ function addTrade(x){if(!validTrade(x))return alert('Transaction invalide');db.t
 show('Analyse');if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 function showTpexCoverage(el,c){
   if(!c||typeof c.ok!=='boolean')return;
-  const p=document.createElement('p'),a=document.createElement('a');
-  a.textContent='Déclarations TPEx OTC (source officielle)';
+  const p=document.createElement('p'),a=document.createElement('a'),license=document.createElement('a');
+  a.textContent='Securities and Futures Bureau (FSC, Taïwan), 2015 — Important daily information for OTC companies (jeu 18418)';
   a.href='https://data.gov.tw/en/datasets/18418';
   a.target='_blank';a.rel='noopener noreferrer';
   const edition=Number.isInteger(c.distinct_issuer_codes)&&c.distinct_issuer_codes>0&&/^\d{4}-\d{2}-\d{2}$/.test(c.edition_date)
     ?c.distinct_issuer_codes+' codes émetteurs dans l’édition du '+c.edition_date:'';
   const status=c.ok&&edition?edition:'indisponible'+(!c.ok&&edition?' · dernière édition validée : '+edition:'');
   p.append(a,document.createTextNode(' : '+status));
+  license.textContent='Open Government Data License 1.0';
+  license.href='https://data.gov.tw/en/license';
+  license.target='_blank';license.rel='noopener noreferrer';
+  p.append(document.createTextNode(' · Réutilisation selon les conditions de la '),license);
   el.append(p);
 }
 async function loadRadar(el){try{const res=await fetch('https://raw.githubusercontent.com/Zanymonkey/Orion/main/data/radar.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const d=await res.json();el.innerHTML='<h3>Collecte automatique — informations à vérifier</h3><p>Dernière collecte : '+esc(d.checked_at)+'</p>'+Object.entries(d.sources).map(([k,v])=>'<p>'+esc(k)+' : '+(v.ok?'OK ('+esc(v.entries)+')':'indisponible')+'</p>').join('');showTpexCoverage(el,d.tpex_coverage);for(const x of d.items.slice(0,50)){const a=document.createElement('article'),h=document.createElement('a');h.textContent=x.title;const u=new URL(x.url);if(!['http:','https:'].includes(u.protocol))continue;h.href=u.href;h.target='_blank';h.rel='noopener noreferrer';a.append(h,document.createElement('br'),document.createTextNode(x.source+' · '+(x.published||'Date inconnue')));el.append(a)}}catch(e){el.textContent='Flux automatique indisponible : '+e.message}}

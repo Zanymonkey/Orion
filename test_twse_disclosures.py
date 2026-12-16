@@ -75,6 +75,8 @@ class TpexCoverageTests(unittest.TestCase):
         self.assertEqual(otc["distinct_issuer_codes"], 2)
         self.assertEqual(otc["edition_date"], "2026-12-14")
         self.assertEqual(otc["url"], TPEX_CATALOG)
+        self.assertIn("2015", otc["attribution"])
+        self.assertIn("Important daily information for OTC companies", otc["attribution"])
         self.assertEqual(otc["last_ok_at"], NOW.isoformat())
         self.assertTrue(otc["ok"])
         self.assertNotIn("fixture", repr(otc))
@@ -108,7 +110,7 @@ class TpexCoverageTests(unittest.TestCase):
         previous = {"last_ok_at": "private text", "edition_date": "bad",
                     "distinct_issuer_codes": 3, "raw": "never copied"}
         result = collect_tpex(previous, NOW, unavailable)
-        self.assertEqual(set(result), {"ok", "url", "license"})
+        self.assertEqual(set(result), {"ok", "url", "license", "attribution"})
         self.assertFalse(result["ok"])
 
     def test_aggregate_cannot_turn_news_outage_into_success(self):
