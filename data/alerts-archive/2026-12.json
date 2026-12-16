@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-rubi-cashless-warrants-dilution",
+      "published_at": "2026-12-15T16:15:00Z",
+      "title": "Rubico : dilution effective massive par exercice de warrants sans apport de trésorerie",
+      "summary": "Rubico confirme l’exercice intégral de 8 322 000 warrants liés à l’offre clôturée le 9 décembre 2026. Du 10 au 14 décembre, ces exercices sans paiement ont créé 33 288 000 actions ordinaires, portant le total de 9 203 326 à 42 491 326, soit 4,62 fois le nombre antérieur. Aucune trésorerie supplémentaire ne provient de ces exercices. Le scénario maximal avait été décrit dans la déclaration du 9 décembre ; la nouveauté est sa réalisation complète. Les warrants concernés sont désormais épuisés, mais d’autres instruments subsistent.",
+      "priority": "high",
+      "ticker": "RUBI",
+      "sources": [
+        "https://finance.yahoo.com/markets/stocks/articles/rubico-inc-announces-full-exercise-161500233.html",
+        "https://uk.investing.com/news/stock-market-news/rubico-warrants-fully-exercised-issuing-333m-shares-at-zero-cash-93CH-5037733",
+        "https://www.stocktitan.net/sec-filings/RUBI/6-k-rubico-inc-current-report-foreign-issuer-3a796ced6fc0.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution par action, autres titres convertibles ou financements, liquidité et risque de cotation, dette et financement de la flotte. Vérifier le capital actualisé, les modalités des instruments restants et les engagements d’acquisition de navires. Les exercices ne signifient pas que la société n’a reçu aucun produit de l’offre initiale."
+    },
+    {
+      "id": "2026-12-15-astl-canada-plate-beam-feed-funding",
+      "published_at": "2026-12-15T15:30:00Z",
+      "title": "Algoma Steel : soutien fédéral de 31,5 M CAD pour deux projets sidérurgiques potentiels de 1,7 Md CAD",
+      "summary": "Le Canada apporte jusqu’à 31,5 M CAD pour les études d’ingénierie détaillées de deux projets à Sault Ste. Marie : extension des capacités de tôles traitées thermiquement et nouvelle usine de poutrelles. Investissement total potentiel de 1,7 Md CAD, sous réserve d’approbation et de financement. La diversification vers les infrastructures, la construction navale et la défense pourrait réduire la dépendance aux exportations et améliorer l’utilisation des fours électriques. Au T3 2026, perte nette de 129,6 M CAD et liquidités disponibles de 428 M CAD, dont 152,4 M CAD en trésorerie. Le soutien ne finance pas la construction complète.",
+      "priority": "high",
+      "ticker": "ASTL",
+      "sources": [
+        "https://www.stocktitan.net/news/ASTL/algoma-steel-group-inc-advances-detailed-engineering-of-plate-and-kfraqpk89z4d.html",
+        "https://wvva.marketminute.com/article/gnwcq-2026-12-15-algoma-steel-group-inc-advances-detailed-engineering-of-plate-and-beam-mill-projects-with-government-of-canada-investment",
+        "https://ir.algoma.com/news-releases/news-release-details/algoma-steel-group-inc-reports-financial-results-three-months-1"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Financement de la construction non sécurisé, dette ou dilution, droits de douane américains, montée en cadence des fours électriques, coûts et demande cyclique. Vérifier la décision finale d’investissement, le financement fédéral et provincial, les commandes et la trésorerie."
+    },
+    {
       "id": "2026-12-15-fofo-first-robot-training-data-acceptance",
       "published_at": "2026-12-15T14:00:00Z",
       "title": "Hang Feng : première livraison de données robotiques acceptée par un client",
