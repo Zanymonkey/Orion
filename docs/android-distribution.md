@@ -210,6 +210,12 @@ signature privée. Aucun signal automatique TWSE activé.
   Essayer la mise à jour normale ; si Android la refuse, ne pas forcer et ne
   pas désinstaller l’ancien APK. Sans sauvegarde native vérifiée, conserver
   l’installation qui contient les données.
+- **Aperçu Android initial `7d9913b`** : cette version de test ne
+  sait pas exporter les positions et désactive la sauvegarde Android.
+  Si elle contient des positions à conserver, ne pas la désinstaller et
+  ne pas supposer qu’un fichier `.orionb` existe. Une installation
+  contenant des données doit rester intacte tant qu’une solution de
+  récupération acceptable n’a pas été vérifiée.
 - **Aucune installation Android existante** : installer l’APK de
   distribution vérifié au moyen des invites normales d’Android. La
   première ouverture est indépendante du site et de ChatGPT. Ajouter
@@ -266,3 +272,32 @@ Le vérificateur de certificat et de manifeste exige maintenant un fichier régu
 Six tests Python locaux réussis sur les fichiers exacts, dont un nouveau test avec deux mutations synthétiques reproduites en échec avant correction. Les outils SDK y sont simulés ; CI Android API 26/35 requise avant fusion. Aucun essai physique, certificat permanent ou nouveau cours réel. Aucun changement de fournisseur, droit, dépendance, horaire, rétention ou publication d'APK. [Runners standard publics gratuits](https://docs.github.com/en/actions/concepts/billing-and-usage). Stockage du dépôt : 165 artefacts actifs, 19 682 621 octets ; quota global du compte inaccessible.
 
 Prochaine reprise : vérifier la CI exacte du candidat, puis poursuivre la distribution avec garde privée de la clé et les parcours financiers intégrés. Les alertes automatiques TWSE restent désactivées.
+
+
+## Contrôle du premier passage de l’aperçu à une version signée
+
+L’[artefact Android `7d9913b`](https://github.com/Zanymonkey/Orion/actions/runs/49289299149/artifacts/16753725797)
+a le paquet `org.orion.radar`, la version Android interne 1 et une
+signature de débogage. Le SHA-256 de l’APK est
+`c3fb31a12cd05af38c1fc302706beab3bc9c6677f124956813213faaa10abc29`,
+et l’empreinte publique de son certificat est
+`a0bf4699cab6e0fc501d6f4f0ba2643a1d03dfb84507a16251f23a79b5e2497b`.
+Ce sont des empreintes distinctes de celle du ZIP GitHub. Elles ne
+prouvent pas une installation sur un téléphone.
+
+Avec la version durable effectivement signée et vérifiée, passer
+`--legacy-preview chemin/ORION-Android-7d9913b.apk` à
+`verify-distribution.py` en plus des paramètres normaux. Le vérificateur
+refuse le certificat de débogage historique comme clé de distribution
+et vérifie l’identité exacte du fichier d’aperçu. Le reçu
+`distribution_checks_passed_preview_update_not_supported` valide les
+fichiers du candidat, **pas** une mise à jour sur cet aperçu. Ce mode
+n’est pas interchangeable avec `--previous`, réservé à la vraie
+continuité entre versions de distribution. Un APK inconnu n’est pas
+classé comme cet aperçu.
+
+Si l’aperçu contenant des positions ne peut être remplacé, le conserver
+sans désinstallation. Seules les versions proposant effectivement
+l’export chiffré peuvent produire un `.orionb`. Une version durable
+pour un téléphone sans APK existant reste une installation distincte ;
+ne pas promettre de migration, de restauration ou de test physique.
