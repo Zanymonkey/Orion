@@ -46,3 +46,12 @@ peuvent occuper un worker dans le processus, sans file d’attente. Si
 elles sont encore bloquées, l’app refuse une nouvelle lecture plutôt
 que d’accumuler des tâches. Une réponse tardive ne peut pas remplacer
 le résultat du nouvel import ni réactiver un ancien consentement.
+
+
+## 16 décembre — isolation des réglages et des caches du widget
+
+PR 70 fusionnée sur main `98c88a0bf27cef77c91872c6db5ba78c16a39f1b` après revue de son SHA et succès des CI [Android](https://github.com/Zanymonkey/Orion/actions/runs/49714139909) et [Python](https://github.com/Zanymonkey/Orion/actions/runs/49714139874). Aucun autre PR ouvert au contrôle.
+
+Le widget et l'écran de configuration refusent un consentement portefeuille de type incorrect, et masquent un résumé Stratégies non textuel. Un masque de volets présent mais invalide ne sélectionne que le radar jusqu'à modification explicite ; l'absence de réglage conserve le défaut initial (tous les volets). Une page sélectionnée de type incorrect revient au premier volet autorisé. Les erreurs des flux publics ne sont plus lues par les volets privés ou Assistant ; un type de cache inattendu ne doit pas faire tomber le widget. Aucun changement de confidentialité par défaut, aucune réparation ni suppression automatique.
+
+82 contrôles Java locaux sur les réglages (constante ALL_PAGES simulée à sa valeur exacte) ; tests instrumentés de corruption et isolation ajoutés au parcours existant. CI Android complète requise avant fusion ; intégration Android non exécutée localement. Le contrôle ne répare pas les caches corrompus et ne garantit pas la résilience de toutes les lectures de préférences dans les autres écrans. Aucun téléphone physique, certificat permanent ou nouveau cours réel testé. Aucun achat, nouvelle source, permission, dépendance, horaire ou rétention. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global inaccessible. Suite : vérifier la CI exacte du candidat, puis poursuivre les parcours financiers intégrés et la distribution Android durable ; aucune alerte automatique sur clôtures TWSE brutes.

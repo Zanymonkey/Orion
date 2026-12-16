@@ -19,11 +19,24 @@ public class OrionWidget extends AppWidgetProvider {
     static final int JOB_ID = 1042;
 
     static String body(Context c, int page) {
+        try {
+            return pageBody(c, WidgetStatus.page(page));
+        } catch (ClassCastException corruptCache) {
+            return "Données locales illisibles. Actualiser dans ORION.";
+        }
+    }
+
+    private static String pageBody(Context c, int page) {
         SharedPreferences p = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE);
-        String error = p.getString(page == 0 ? "radar_error" : page == 5 ? "fx_error" : "alerts_error", "");
+        String error = switch (page) {
+            case 0 -> p.getString("radar_error", "");
+            case 3 -> p.getString("alerts_error", "");
+            case 5 -> p.getString("fx_error", "");
+            default -> "";
+        };
         String suffix = error.isEmpty() ? "" : "\nDernière actualisation en échec";
         Instant now = Instant.now();
-        switch (WidgetStatus.page(page)) {
+        switch (page) {
             case 0:
                 if (!p.contains("radar_date")) return "Radar non synchronisé" + suffix;
                 int ok = p.getInt("radar_ok", 0);
@@ -31,11 +44,12 @@ public class OrionWidget extends AppWidgetProvider {
                 return WidgetStatus.radarSummary(ok, p.getInt("radar_total", 0),
                         p.getString("radar_success", legacy), now) + suffix;
             case 1:
-                if (!c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getBoolean(PORTFOLIO_VISIBLE, false))
+                if (!WidgetSettings.consent(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PORTFOLIO_VISIBLE))
                     return "Ouvrir les positions locales dans ORION.";
                 return new PositionBook(c).widgetSummary(now);
-            case 2: return StrategyWidgetSummary.render(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE)
-                    .getString(StrategyWidgetSummary.KEY, ""), java.time.LocalDate.now(java.time.ZoneOffset.UTC));
+            case 2: return StrategyWidgetSummary.render(WidgetSettings.snapshot(
+                    c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), StrategyWidgetSummary.KEY),
+                    java.time.LocalDate.now(java.time.ZoneOffset.UTC));
             case 3:
                 if (!p.contains("alerts_date")) return "Alertes non synchronisées" + suffix;
                 String lastAlert = p.getString("alert_title", "");
@@ -108,8 +122,9 @@ public class OrionWidget extends AppWidgetProvider {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, OrionWidget.class));
         SharedPreferences p = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
-        int enabled = p.getInt(PAGE_MASK, WidgetStatus.ALL_PAGES);
-        for (int id : ids) render(c, m, id, WidgetStatus.selectedPage(p.getInt("p" + id, 0), enabled));
+        var settings = p.getAll();
+        int enabled = WidgetSettings.enabled(settings, PAGE_MASK);
+        for (int id : ids) render(c, m, id, WidgetStatus.selectedPage(WidgetSettings.selected(settings, "p" + id), enabled));
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
@@ -134,7 +149,8 @@ public class OrionWidget extends AppWidgetProvider {
         }
         if (!valid) return;
         SharedPreferences p = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
-        int next = WidgetStatus.nextPage(p.getInt("p" + id, 0), p.getInt(PAGE_MASK, WidgetStatus.ALL_PAGES));
+        var settings = p.getAll();
+        int next = WidgetStatus.nextPage(WidgetSettings.selected(settings, "p" + id), WidgetSettings.enabled(settings, PAGE_MASK));
         p.edit().putInt("p" + id, next).apply();
         render(c, m, id, next);
     }

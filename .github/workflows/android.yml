@@ -39,8 +39,9 @@ jobs:
       - name: Test pure Java widget logic
         run: |
           mkdir -p /tmp/orion-widget-test
-          javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/WidgetStatus.java android/tests/WidgetStatusCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/WidgetStatus.java android/app/src/main/java/org/orion/radar/WidgetSettings.java android/tests/WidgetStatusCheck.java android/tests/WidgetSettingsCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.WidgetStatusCheck
+          java -cp /tmp/orion-widget-test org.orion.radar.WidgetSettingsCheck
           javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/EcbRates.java android/tests/EcbRatesCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.EcbRatesCheck
           javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/AlertPolicy.java android/tests/AlertPolicyCheck.java
