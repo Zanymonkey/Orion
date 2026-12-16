@@ -587,7 +587,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && saved.quote().date().equals(today)
                         && saved.quote().source().equals("Synthetic raw CSV")
                         && saved.quote().sha256().equals(expected.sha256()), "Stored close retains date and file provenance");
-                check(saved.unrealized().signum() == 0
+                check(saved.unrealized(atNoonUtc(today)).signum() == 0
                         && saved.status(atNoonUtc(today)).contains("entre le stop")
                         && book.widgetSummary(atNoonUtc(today)).contains("0 stop / 0 objectif / 1 entre seuils"),
                         "Raw close gives zero P/L and no stop on the paired fixture");
@@ -752,14 +752,22 @@ public final class RuntimeSmoke extends Instrumentation {
             } finally {
                 settings.edit().remove(OrionWidget.PORTFOLIO_VISIBLE).commit();
             }
-            check(stored.unrealized().compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
+            check(stored.unrealized(atNoonUtc(date)).compareTo(new BigDecimal("-32.25")) == 0, "P/L at imported close");
             check(stored.status(atNoonUtc(date)).contains("sous le stop"), "Stop observation from recent close");
             check(stored.status(atNoonUtc(date.plusDays(8))).contains("hors fenêtre"), "No current observation from stale close");
+            check(stored.unrealized(atNoonUtc(date.plusDays(8))).compareTo(new BigDecimal("-32.25")) == 0,
+                    "Old valid close retains historical P/L");
+            check(stored.unrealized(atNoonUtc(date.minusDays(1))) == null
+                    && stored.status(atNoonUtc(date.minusDays(1))).contains("future ou invalide")
+                    && book.widgetSummary(atNoonUtc(date.minusDays(1))).contains("0 stop"),
+                    "Clock rollback blocks P/L and threshold without deleting the stored close");
+            check(stored.unrealized(atNoonUtc(date)).compareTo(new BigDecimal("-32.25")) == 0,
+                    "Correct clock restores historical comparison");
             PositionBook.Quote legacy = new PositionBook.Quote(quote.close(), quote.date(), quote.source(), quote.sha256());
             check(book.save(new PositionBook.Position(asset, position.quantity(), position.entry(),
                     position.stop(), position.target(), legacy)), "Store legacy-format position");
             PositionBook.Position restored = book.get(asset.key());
-            check(restored.quote().equals(legacy) && restored.unrealized() == null
+            check(restored.quote().equals(legacy) && restored.unrealized(atNoonUtc(date)) == null
                     && restored.status(atNoonUtc(date)).contains("Base de prix non confirmée")
                     && book.widgetSummary(atNoonUtc(date)).contains("0 stop"),
                     "Legacy mark keeps date, amount and provenance without P/L or threshold");
@@ -853,7 +861,7 @@ public final class RuntimeSmoke extends Instrumentation {
             check(stored.quote().close().equals(close) && stored.quote().sha256().equals(hash)
                     && stored.quote().source().equals(TwseDailyQuote.POSITION_SOURCE), "Exact TWSE quote provenance stored");
             check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
-            check(stored.twseBasisSession() == null && stored.unrealized() == null,
+            check(stored.twseBasisSession() == null && stored.unrealized(atNoonUtc(stored.quote().date())) == null,
                     "Association alone does not confirm the close");
             checkUi(() -> {
                 var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
@@ -1238,12 +1246,12 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Refresh preserves quantities and thresholds");
             check(updated.quote().close().equals(incoming.close()) && updated.quote().sha256().equals(hexFixture('b'))
                     && updated.status(now).contains("Comparabilité de la séance TWSE inconnue")
-                    && updated.unrealized() == null && book.widgetSummary(now).contains("0 stop")
+                    && updated.unrealized(now) == null && book.widgetSummary(now).contains("0 stop")
                     && !book.confirmTwseBasis(updated, now), "Unknown comparison preserves the refreshed close only");
             JSONObject backup = book.exportPositions();
             backup.getJSONArray("positions").getJSONObject(0).getJSONObject("quote").remove("twse_comparison");
             PositionBook.Position legacy = PositionBook.decodeBackup(backup, now).get(0);
-            check(legacy.quote().equals(updated.quote()) && legacy.unrealized() == null,
+            check(legacy.quote().equals(updated.quote()) && legacy.unrealized(now) == null,
                     "Legacy absent comparison marker behaves as UNKNOWN");
             check(!book.refreshTwse(updated, incoming, hexFixture('c'), now), "Same session cannot overwrite");
             check(!book.refreshTwse(old, incoming, hexFixture('c'), now), "Changed snapshot cannot overwrite");
@@ -1293,7 +1301,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     && stored.quote().close().equals(flagged.close()) && stored.quote().sha256().equals(hexFixture('b')),
                     "Raw close, marker and provenance survive storage");
             check(stored.status(atNoonUtc(next)).contains("Aucun constat de seuil")
-                    && stored.unrealized() == null && !book.confirmTwseBasis(stored, atNoonUtc(next))
+                    && stored.unrealized(atNoonUtc(next)) == null && !book.confirmTwseBasis(stored, atNoonUtc(next))
                     && book.widgetSummary(atNoonUtc(next)).contains("1 sans clôture récente ou exploitable"),
                     "No threshold for the flagged quote in the app or widget");
             check(PositionBook.decodeBackup(book.exportPositions(), atNoonUtc(next))
@@ -1301,14 +1309,16 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.save(confirmed) && book.refreshTwse(confirmed, incoming, hexFixture('c'), atNoonUtc(next)),
                     "Read the later numeric session after a prior confirmation");
             stored = book.get(asset.key());
-            check(nine.equals(stored.twseBasisSession()) && stored.unrealized() == null
+            check(nine.equals(stored.twseBasisSession()) && stored.unrealized(atNoonUtc(next)) == null
                     && stored.status(atNoonUtc(next)).contains("Base de prix à confirmer")
                     && book.widgetSummary(atNoonUtc(next)).contains("0 stop"),
                     "Previous confirmation does not authorize later TWSE P/L or observation");
             check(book.confirmTwseBasis(stored, atNoonUtc(next))
-                    && book.get(asset.key()).unrealized().compareTo(new BigDecimal("-15")) == 0
+                    && book.get(asset.key()).unrealized(atNoonUtc(next)).compareTo(new BigDecimal("-15")) == 0
                     && book.widgetSummary(atNoonUtc(next)).contains("1 stop"),
                     "Manual re-confirmation enables only the current numeric session");
+            check(book.get(asset.key()).unrealized(atNoonUtc(next.minusDays(1))) == null,
+                    "A confirmed TWSE session cannot produce P/L after clock rollback");
         } finally { book.remove(asset.key()); }
     }
 

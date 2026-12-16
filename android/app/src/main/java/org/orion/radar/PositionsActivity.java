@@ -131,8 +131,8 @@ public final class PositionsActivity extends Activity {
                 status.setText("Clôture TWSE non récente ou identité incompatible.");
                 return;
             }
-            if (quote.date().isAfter(quote.referenceDate(now))) {
-                status.setText("Clôture future. Association refusée.");
+            if (!quote.historical(now)) {
+                status.setText("Date de clôture future ou invalide. Association refusée.");
                 return;
             }
             importedAsset = candidate;
@@ -158,7 +158,12 @@ public final class PositionsActivity extends Activity {
             PositionBook.Position old = book.get(asset.key());
             PositionBook.Quote mark = old == null ? null : old.quote();
             if (asset.equals(importedAsset)) {
-                if (importedQuote.isTwse() && !importedQuote.fresh(Instant.now())) {
+                Instant now = Instant.now();
+                if (!importedQuote.historical(now)) {
+                    status.setText("Date de clôture future ou invalide. Position inchangée.");
+                    return;
+                }
+                if (importedQuote.isTwse() && !importedQuote.fresh(now)) {
                     status.setText("Clôture TWSE devenue ancienne. Relire la séance.");
                     return;
                 }
@@ -308,12 +313,13 @@ public final class PositionsActivity extends Activity {
     }
 
     private static String snapshot(PositionBook.Position position) {
+        Instant now = Instant.now();
         String text = position.asset().key() + " · " + position.quantity().toPlainString() + " unités"
                 + "\nEntrée " + position.entry().toPlainString() + " · Stop " + position.stop().toPlainString()
-                + " · Objectif " + position.target().toPlainString() + "\n" + position.status(Instant.now());
+                + " · Objectif " + position.target().toPlainString() + "\n" + position.status(now);
         PositionBook.Quote quote = position.quote();
         if (quote == null) return text;
-        BigDecimal pnl = position.unrealized();
+        BigDecimal pnl = position.unrealized(now);
         return text + "\nClôture " + quote.close().toPlainString() + " · " + quote.date()
                 + (pnl == null ? "\nP/L non affiché."
                     : "\nP/L à cette clôture : " + pnl.setScale(4, RoundingMode.HALF_UP)
