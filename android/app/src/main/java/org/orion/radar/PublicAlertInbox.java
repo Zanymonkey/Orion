@@ -94,8 +94,11 @@ final class PublicAlertInbox {
     }
 
     static Bulletin cached(Context context, Instant now) {
-        String stored = prefs(context).getString(KEY, "");
-        if (stored.isEmpty()) return null;
+        return parseCached(prefs(context).getAll().get(KEY), now);
+    }
+
+    private static Bulletin parseCached(Object value, Instant now) {
+        if (!(value instanceof String stored) || stored.isEmpty()) return null;
         try { return parse(new JSONObject(stored), now, CACHE_LIMIT); }
         catch (JSONException | RuntimeException ignored) { return null; }
     }
@@ -103,7 +106,12 @@ final class PublicAlertInbox {
     static synchronized void accept(Context context, JSONObject data, Instant now) throws JSONException {
         SharedPreferences store = prefs(context);
         Bulletin bulletin = parse(data, now, WIRE_LIMIT);
-        if (!AlertPolicy.notOlder(bulletin.date(), store.getString("alerts_date", "")))
+        var previous = store.getAll();
+        // Keep the embedded date as a rollback bound even after a clock correction.
+        // This does not make a future bulletin visible or eligible for notifications.
+        Bulletin retained = parseCached(previous.get(KEY), Instant.MAX);
+        if (!AlertPolicy.notOlder(bulletin.date(), previous.get("alerts_date"),
+                retained == null ? null : retained.date()))
             throw new IllegalArgumentException("Flux plus ancien que le cache.");
         List<Entry> entries = bulletin.entries();
         Entry latest = entries.isEmpty() ? null : entries.get(0);

@@ -46,9 +46,19 @@ final class AlertPolicy {
     }
 
     static boolean notOlder(Instant incoming, String cached) {
-        if (cached == null || cached.isEmpty()) return true;
-        try { return !incoming.isBefore(Instant.parse(cached)); }
+        return notOlder(incoming, cached, null);
+    }
+
+    // Preserve both independently readable dates; a corrupt preference is not a rollback permit.
+    static boolean notOlder(Instant incoming, Object cached, Instant bulletinDate) {
+        if (incoming == null || (bulletinDate != null && incoming.isBefore(bulletinDate))) return false;
+        if (!(cached instanceof String text) || text.isEmpty()) return true;
+        try { return !incoming.isBefore(Instant.parse(text)); }
         catch (RuntimeException e) { return true; }
+    }
+
+    static boolean hasRefreshError(Object value) {
+        return value != null && (!(value instanceof String text) || !text.isEmpty());
     }
 
     static String deliveryStatus(boolean optedIn, boolean systemAllowed, boolean channelAllowed, boolean scheduled) {

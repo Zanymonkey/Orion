@@ -62,7 +62,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         entries.removeAllViews();
         Instant now = Instant.now();
         PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cached(this, now);
-        boolean failed = !cache.getString(PublicAlertInbox.ERROR, "").isEmpty();
+        boolean failed = AlertPolicy.hasRefreshError(cache.getAll().get(PublicAlertInbox.ERROR));
         if (failed) label(entries, "Dernière actualisation en échec.");
         if (bulletin == null) {
             label(entries, "Aucun bulletin disponible sur cet appareil.");

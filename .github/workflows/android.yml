@@ -44,8 +44,9 @@ jobs:
           java -cp /tmp/orion-widget-test org.orion.radar.WidgetSettingsCheck
           javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/EcbRates.java android/tests/EcbRatesCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.EcbRatesCheck
-          javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/AlertPolicy.java android/tests/AlertPolicyCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-widget-test android/app/src/main/java/org/orion/radar/AlertPolicy.java android/tests/AlertPolicyCheck.java android/tests/AlertCachePolicyCheck.java
           java -cp /tmp/orion-widget-test org.orion.radar.AlertPolicyCheck
+          java -cp /tmp/orion-widget-test org.orion.radar.AlertCachePolicyCheck
       - name: Test individual radar source health
         run: |
           mkdir -p /tmp/orion-radar-health
