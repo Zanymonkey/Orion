@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T00:58:53Z",
+  "updated_at": "2026-12-16T05:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-16-in-december-flash-pmi-acceleration",
+      "published_at": "2026-12-16T05:05:00Z",
+      "title": "Inde : accélération de l’activité privée, PMI composite au plus haut depuis sept mois",
+      "summary": "Reuters rapporte le 16 décembre à 05 h 05 UTC que le PMI composite préliminaire HSBC/S&P Global de décembre atteint 58,2 contre 56,6 en novembre et 56,5 attendu. Les commandes nouvelles progressent au rythme le plus rapide depuis plus d’un an, les commandes étrangères depuis avril. Le PMI des services atteint 57,6 contre 56,0 selon Reuters. La demande accrue et les accords commerciaux récents avec les États-Unis et le Canada pourraient soutenir les revenus des industriels exportateurs et des prestataires de services indiens. L’amélioration des commandes ne se traduit pas encore par une accélération comparable de l’emploi et la confiance des entreprises recule.",
+      "priority": "medium",
+      "sources": [
+        "https://ca.marketscreener.com/news/india-business-growth-hits-7-month-high-but-confidence-dips-pmi-shows-ce7850dfdf89f721",
+        "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/resilient-growth-and-stubborn-inflation-five-things-to-watch-in-the-december-pmis"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquête préliminaire et non mesure du PIB; communiqué chiffré original non retrouvé, seconde source confirme le calendrier mais pas les nouveaux chiffres. Vérifier PMI définitifs, commandes réalisées, exportations, marges, inflation, politique monétaire et mise en œuvre effective des accords commerciaux. Exposition des ETF indiens aux secteurs domestiques et risque de change; aucune performance garantie."
+    },
     {
       "id": "2026-12-16-jp-november-trade-deficit-surprise",
       "published_at": "2026-12-16T00:00:00Z",
@@ -696,22 +709,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Possible relance budgétaire ou immobilière, effets de base, révisions et divergences sectorielles. Les volumes industriels ne garantissent pas les marges ; vérifier les importations de minerai, stocks, prix immobiliers, crédit, annonces budgétaires et résultats des entreprises exposées. Aucune prévision de cours."
-    },
-    {
-      "id": "2026-12-15-maq-anthropic-ic3-superwest-lease",
-      "published_at": "2026-12-15T01:07:00Z",
-      "title": "Macquarie Technology : contrat Anthropic de 15 ans et financement de 950 M AUD",
-      "summary": "Macquarie Technology Group (ASX: MAQ) annonce la location de la totalité du centre de données IC3 SuperWest à Sydney à une filiale d’Anthropic pour 15 ans. Coût de construction estimé : 1,1 Md AUD hors financement. La direction vise environ 230 M AUD d’EBITDA comptable annuel lorsque les trois phases seront facturées, contre 115,9 M AUD d’EBITDA consolidé réalisé en FY26. Nouvelles facilités de dette de 950 M AUD, soit 450 M AUD de plus que précédemment, sous conditions de clôture. Première facturation prévue en juin 2027, deuxième phase en septembre 2027, dernière phase d’ici fin FY28. Le contrat renforce la visibilité de la demande d’infrastructure IA australienne, avec retombées potentielles pour les équipements électriques, le refroidissement et la construction, sans commande fournisseur nouvelle confirmée.",
-      "priority": "high",
-      "ticker": "MAQ",
-      "sources": [
-        "https://www.asx.com.au/markets/trade-our-cash-market/announcements.fms",
-        "https://kalkine.com.au/news/announcements/macquarie-technology-group-signs-15-year-anthropic-contract-for-ic3-superwest-and-secures-950m-debt-facilities",
-        "https://au.marketscreener.com/news/macquarie-technology-signs-anthropic-lease-for-709-5-million-data-centre-shares-jump-ce7850dedc81f320",
-        "https://financialfilings.com/filings/macquarie-technology-group-limited/earnings-release/2026/57599965/"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Concentration sur un locataire, exécution et dépassement des coûts, endettement, taux, clôture financière et calendrier de facturation. L’EBITDA annoncé est comptable et prévisionnel, non un flux de trésorerie garanti; la direction prévoit environ 190 M AUD de loyers de base en trésorerie sur les douze premiers mois où les trois phases seront facturées. Vérifier la clôture du financement, les mises en service, les loyers encaissés et la dette nette."
     }
   ]
 }
