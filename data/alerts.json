@@ -1,7 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:58:52Z",
+  "updated_at": "2026-12-16T21:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-16-kbr-trinzic-spin-off-board-approval",
+      "published_at": "2026-12-16T21:15:00Z",
+      "title": "KBR : approbation définitive par le conseil de la scission de Trinzic",
+      "summary": "Le 16 décembre à 16 h 15 EST, le conseil approuve la scission de Mission Technology Solutions. Distribution prévue de 80,1 % du capital de Trinzic le 4 janvier 2027, à raison d'une action pour deux KBR ; date de référence le 28 décembre. Cotation NYSE TZIC autorisée, négociation conditionnelle prévue dès le 29 décembre. Trinzic représente plus de 5 Md USD de chiffre d'affaires annuel selon KBR. Séparation des services de sécurité nationale et spatiaux des activités d'ingénierie et d'énergie, susceptible de différencier valorisations et allocation du capital. La dette de Trinzic comprend notamment 500 M USD d'obligations à 7,25 % échéance 2035, émises le 4 décembre.",
+      "priority": "medium",
+      "ticker": "NYSE:KBR, NYSE:TZIC",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3423140/0/en/kbr-board-of-directors-approves-spin-off-of-trinzic.html",
+        "https://www.sec.gov/Archives/edgar/data/2101664/000114036126048341/ny20061458x14_8k.htm",
+        "https://www.globenewswire.com/news-release/2026/12/04/3415876/0/en/kbr-announces-closing-of-trinzic-s-senior-notes-offering.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Scission encore conditionnelle, dette et coûts autonomes, dépendance aux budgets publics, fiscalité locale, cession ultérieure de la participation résiduelle de KBR (19,9 %). Vérifier réalisation, bilan d'ouverture, carnet de commandes et marges des deux sociétés."
+    },
+    {
+      "id": "2026-12-16-aglt-commercial-pipeline-update",
+      "published_at": "2026-12-16T21:05:00Z",
+      "title": "Agility Robotics : progression du portefeuille commercial et diversification des robots humanoïdes",
+      "summary": "Le 16 décembre à 16 h 05 EST, Agility annonce 40 clients et prospects dans son programme commercial contre 30 début octobre, huit nouveaux sites sous accord en 2026 dont cinq depuis début octobre. Déploiements GXO et AGCO prévus en 2027, collaboration Asylon pour l'inspection aéronautique. Plus de 300 M USD de commandes pluriannuelles Digit 5 annoncées, conditionnées à des jalons et spécifications ; il ne s'agit pas de revenus acquis. La mise à jour confirme une adoption industrielle progressive et une diversification au-delà de la logistique. Expositions indirectes GXO, AGCO et NVIDIA ; aucun revenu supplémentaire chiffré pour eux.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AGLT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3423124/0/en/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai.html",
+        "https://www.stocktitan.net/sec-filings/AGLT/8-k-agility-robotics-inc-reports-material-event-da5a17411e4b.html"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Conversion des prospects, jalons contractuels, coût unitaire, cadence de fabrication, sécurité et financement. Vérifier livraisons initiales au premier semestre 2027, disponibilité générale fin 2027, revenus reconnus et marge. Les engagements annoncés ne garantissent pas la réalisation des ventes."
+    },
+    {
+      "id": "2026-12-16-mlkn-fy2027-guidance-cut",
+      "published_at": "2026-12-16T21:05:00Z",
+      "title": "MillerKnoll : abaissement des perspectives annuelles et demande de mobilier sous pression",
+      "summary": "Le 16 décembre à 16 h 05 EST, publication des résultats du T2 fiscal 2027. Chiffre d'affaires 940,1 M USD (-1,6 % sur un an), marge brute 38,1 % contre 39 %, BPA dilué ajusté 0,43 USD stable. Prévisions annuelles abaissées à 3,76-3,86 Md USD de ventes contre 3,88-4,03 Md et 1,65-1,85 USD de BPA ajusté contre 1,85-2,15 USD. La direction vise environ 20 M USD d'économies annualisées supplémentaires. Signal de faiblesse de la demande d'aménagement, mais commandes totales +0,4 % ; les concurrents du mobilier professionnel et fournisseurs de composants peuvent être exposés aux mêmes conditions, sans effet individuel établi.",
+      "priority": "medium",
+      "ticker": "NASDAQ:MLKN",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/millerknoll-inc-reports-second-quarter-fiscal-2027-results-302969777.html",
+        "https://www.sec.gov/Archives/edgar/data/66382/000006638226000180/mlkn8k_11282026ex991.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Inflation des coûts, faiblesse de la demande, exécution des restructurations, levier net/EBITDA ajusté de 2,84 selon la convention de crédit. Vérifier conversion des commandes, marges internationales, flux de trésorerie et économies effectivement réalisées."
+    },
     {
       "id": "2026-12-16-asts-firstnet-satellite-handoff",
       "published_at": "2026-12-16T20:00:00Z",
@@ -663,47 +706,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Pertes récurrentes, flux opérationnels négatifs, incertitude sur la continuité d'exploitation, dilution supplémentaire et nouveaux financements. Vérifier trésorerie après clôture, contrats payants, consommation de trésorerie et exécution des jalons technologiques."
-    },
-    {
-      "id": "2026-12-15-aca-leasys-goodwill-impairment",
-      "published_at": "2026-12-15T17:01:00Z",
-      "title": "Crédit Agricole / Stellantis : dépréciation intégrale de 372 M EUR de l'écart d'acquisition Leasys",
-      "summary": "Le conseil de Crédit Agricole SA décide de déprécier intégralement l'écart d'acquisition de sa participation de 50 % dans Leasys, coentreprise de location longue durée avec Stellantis. Les pertes sur valeurs résiduelles et coûts de revente des véhicules pèsent sur la valeur d'utilité. Charge non déductible au T4 2026, sans décaissement, impact prudentiel ou effet sur le dividende 2026 selon la banque. Signal de risque pour les loueurs et financeurs automobiles ; aucune charge équivalente chez Stellantis n'est confirmée.",
-      "priority": "medium",
-      "ticker": "ACA",
-      "sources": [
-        "https://mfn.se/one/a/credit-agricole/credit-agricole-sa-depreciation-de-la-totalite-de-lecart-dacquisition-sur-leasys-dun-montant-de-372-millions-deuros-sans-impact-sur-la-solvabilite-ni-le-dividende-d55de498.iframe",
-        "https://www.teleborsa.it/News/2026/12/15/credit-agricole-svaluta-interamente-l-avviamento-di-leasys-oneri-per-372-milioni-di-euro-229.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Valeurs résiduelles, pertes sur revente, coûts de financement et rentabilité de Leasys. Vérifier les résultats du 4 février 2027, les mesures de redressement et les éventuels effets comptables chez Stellantis (STLAM)."
-    },
-    {
-      "id": "2026-12-15-alalo-debt-waiver-restructuring",
-      "published_at": "2026-12-15T17:00:00Z",
-      "title": "Acheter-Louer.fr : abandon conditionnel de 4,708 M EUR de créances et restructuration obligataire",
-      "summary": "Digital Ventures I abandonne 4,708 M EUR de créances après rachat pour annulation de 3 388 000 ORA et 264 OCEANE, sans décaissement initial. La dette pourrait renaître pendant dix ans si certains seuils ou événements sont atteints, avec indemnité simple de 5 % par an. Un prêt RETO est prolongé à 60 mois à partir du tirage des tranches, contre 100 000 EUR de commission en actions. Au S1 2026, le chiffre d'affaires était de 292 000 EUR et la perte nette de 3,375 M EUR (non audités). Allègement immédiat du passif, sans apport de trésorerie ni preuve de redressement opérationnel.",
-      "priority": "high",
-      "ticker": "ALALO",
-      "sources": [
-        "https://www.boursorama.com/bourse/actualites/acheter-louer-fr-communique-de-presse-du-15-12-2026-acheter-louer-fr-annonce-la-restructuration-de-sa-dette-obligataire-et-financiere-avec-un-abandon-de-creances-d-un-montant-de-4-708-000-eur-dc72cfc06729739cf60b2ff1e95b3070",
-        "https://www.actusnews.com/fr/acheter-louer/cp/2026/10/30/communique-de-presse-acheter-louer_fr-du-30-10-2026-resultats-semestriels-2026"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dilution, liquidité, pertes opérationnelles, exposition aux cryptoactifs, retour à meilleure fortune notamment si capitalisation au-delà de 10 M EUR pendant 20 séances, capitaux propres au-delà de 15 M EUR hors abandon, financement cumulé de 10 M EUR ou changement de contrôle. Vérifier trésorerie, passifs résiduels et évolution du capital."
-    },
-    {
-      "id": "2026-12-15-edf-framatome-creusot-forge-approval",
-      "published_at": "2026-12-15T17:00:00Z",
-      "title": "EDF / Framatome : autorisation du conseil pour une nouvelle forge nucléaire au Creusot",
-      "summary": "Le flux réglementaire Euronext annonce à 18 h CET que le conseil d'EDF autorise Framatome à investir dans la construction d'une nouvelle forge au Creusot. Le projet Forge+ était déjà évoqué, mais l'autorisation du conseil est nouvelle. Renforcement potentiel de la capacité de production de grosses pièces nucléaires et de la souveraineté industrielle, avec débouchés possibles pour équipements, aciers et ingénierie. EDF n'est plus cotée en actions ; exposition possible via obligations EDF ou fournisseurs, sans contrat fournisseur nouveau confirmé. Le montant définitif n'a pas été vérifié dans le communiqué intégral.",
-      "priority": "high",
-      "sources": [
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt/408/all",
-        "https://www.creusot-infos.com/news/bourgogne-franche-comte/bourgogne-franche-comte/sebastien-martin-salue-des-perspectives-pour-toute-une-generation-avec-l-annon-de-8-epr-supplementaires-1796684400.html"
-      ],
-      "horizon": "24–60 mois et au-delà",
-      "risks": "Coût définitif, financement, calendrier, qualification nucléaire, dépassements de coûts et demande EPR2. Vérifier communiqué détaillé, décision d'exécution, appels d'offres et contrats ; effet sur la dette EDF non chiffré."
     }
   ]
 }
