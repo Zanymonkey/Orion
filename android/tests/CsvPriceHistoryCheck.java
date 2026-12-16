@@ -25,6 +25,17 @@ public final class CsvPriceHistoryCheck {
         String volume = values.toString().replace(HEADER, "date,open,high,low,close,volume\n")
                 .replace(",10,12,9,11\n", ",10,12,9,11,\n");
         require(CsvPriceHistory.parse(bytes(volume), TODAY).equals(parsed), "comma OHLCV empty volume");
+        String grouped = volume.replace(",11,\n", ",11,\"1,000\"\n");
+        require(CsvPriceHistory.parse(bytes(grouped), TODAY).equals(parsed), "quoted comma in ignored volume");
+        String groupedSemicolon = volume.replace(',', ';').replace(";11;\n", ";11; \"1;000\" \n");
+        require(CsvPriceHistory.parse(bytes(groupedSemicolon), TODAY).equals(parsed), "quoted semicolon in ignored volume");
+        require(CsvPriceHistory.parse(bytes(volume.replace(",11,\n", ",11,\"\"\n")), TODAY).equals(parsed), "quoted empty volume");
+        reject(bytes(grouped.replace("\"1,000\"", "1,000")));
+        reject(bytes(grouped.replace("\"1,000\"", "\"1,000")));
+        reject(bytes(grouped.replace("\"1,000\"", "\"1,000\"extra")));
+        reject(bytes(grouped.replace("\"1,000\"", "\"1\"\"000\"")));
+        reject(bytes(grouped.replace(",10,12,", ",\"1,0\",12,")));
+        reject(bytes(grouped.replace("\"1,000\"", "\"1,\n000\"")));
         rejectHeader("date,open;high;low;close\n2026-01-16;10;12;9\n");
         rejectHeader("date;open;high;low;close,volume\n" + semicolon.substring(HEADER.length()));
         rejectHeader("\"date,open\";high;low;close;volume\n" + semicolon.substring(HEADER.length()));
@@ -40,7 +51,7 @@ public final class CsvPriceHistoryCheck {
         LocalDate first = TODAY.minusDays(20_000);
         for (int i = 0; i < 20_001; i++) tooMany.append(first.plusDays(i)).append(",10,12,9,11\n");
         reject(bytes(tooMany.toString()));
-        System.out.println("CSV OHLC: 5 positive checks, 16 rejection cases");
+        System.out.println("CSV OHLC: 8 positive checks, 22 rejection cases");
     }
 
     private static byte[] bytes(String s) { return s.getBytes(StandardCharsets.UTF_8); }

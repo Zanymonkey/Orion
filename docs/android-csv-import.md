@@ -12,7 +12,9 @@ quotidiennes d’un seul titre, chacune avec des prix OHLC positifs et
 cohérents. L’en-tête est **date,open,high,low,close**, avec une éventuelle
 colonne finale **volume** ignorée. Dates ISO AAAA-MM-JJ, point décimal,
 séparateur virgule ou point-virgule ; guillemets doubles autour des champs
-sans échappement ni champ multiligne. Les dates peuvent être dans le
+sans échappement ni champ multiligne. Un séparateur entre guillemets dans
+la colonne volume ignorée est accepté ; les prix doivent toujours utiliser
+le point décimal. Les dates peuvent être dans le
 désordre, mais ni futures ni en double. Taille maximale de 5 Mo.
 
 Le fichier est lu localement depuis le sélecteur Android, sans copie
@@ -130,3 +132,36 @@ gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage.
 Suite : contrôler la CI exacte du candidat, puis données autorisées et
 distribution stable ; aucun téléphone physique ni clé permanente testé.
 Ne pas activer les alertes automatiques de position sur clôtures TWSE brutes.
+
+
+## 16 décembre 2026 — volume CSV entre guillemets
+
+Le parseur Android distingue maintenant un séparateur situé dans un champ
+entre guillemets d'une limite de colonne. Les CSV OHLCV dont le volume
+ignoré contient par exemple `"1,000"` sont importables sans modifier les
+cours. Les guillemets non fermés, échappés ou suivis de texte, les champs
+multilignes et les virgules décimales dans les prix restent refusés. Les
+contrôles de date, de cardinalité et d'ordre OHLC restent inchangés.
+
+Reprise : PR 76 fusionnée, [CI candidate 49739914562](https://github.com/Zanymonkey/Orion/actions/runs/49739914562)
+et [CI Android main 49743273143](https://github.com/Zanymonkey/Orion/actions/runs/49743273143)
+vertes (API 26/35, publication de l'APK après tests). [APK debug](https://github.com/Zanymonkey/Orion/actions/runs/49743273143/artifacts/16974005951)
+expirant le 23 décembre 2026 à 07:29 UTC ; ne pas le considérer comme une
+distribution stable. Main actualisée à `2e0aa1cfd06d886da7f9a4721ad89049b37ecd37`
+après un commit indépendant de données d'alertes ; aucun PR ouvert au
+contrôle. Les six workflows ont été lus sans modification.
+
+30 contrôles Java locaux avec JDK 17, dont 9 nouveaux ; le rejet du volume
+entre guillemets a été reproduit avec le parseur précédent. Blobs testés :
+`4d7c574e54e88a525299dbee162ddcec4399c87b`,
+`0feedc0b26835393509f9f86cef52a450c256751`,
+`d636ccc56c05926ca2826e8899b8a550c9cd35a3`,
+`30eee89c340b01eb4ce7239cd812a615e597d4bd`.
+CI Android complète du candidat requise avant fusion. Pas de nouveau
+fournisseur, donnée tierce, permission, dépendance, horaire ni rétention.
+181 artefacts actifs, 22 101 159 octets au contrôle ; quota global
+inaccessible. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage.
+Prochaine reprise : vérifier CI exacte du candidat, puis données autorisées,
+parcours intégrés et distribution stable. Aucun téléphone physique, clé
+permanente ni cours réel testé ; alertes automatiques TWSE désactivées.
