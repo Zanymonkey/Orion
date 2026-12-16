@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T05:58:52Z",
+  "updated_at": "2026-12-16T06:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-16-nca-fy2027-outlook-electrolysis",
+      "published_at": "2026-12-16T06:00:00Z",
+      "title": "thyssenkrupp nucera : nouvelles perspectives 2026/27 et pertes persistantes dans l’hydrogène",
+      "summary": "Le 16 décembre à 07 h CET, l’électrolyseur allemand prévoit pour 2026/27 un chiffre d’affaires de 450 à 650 M EUR, des commandes de 450 à 800 M EUR et un EBIT de −35 à +20 M EUR. L’EBIT hydrogène vert est attendu entre −80 et −30 M EUR malgré le redressement prévu ; l’EBIT chlore-alcali est attendu entre 35 et 65 M EUR. Pour 2025/26, le groupe confirme un chiffre d’affaires de 444 M EUR, un EBIT de −139 M EUR, des commandes de 559 M EUR et des actifs financiers nets de 668 M EUR. Les principales données historiques étaient déjà préannoncées le 20 novembre ; la nouveauté retenue est la fourchette de perspectives 2026/27 et l’investissement envisagé de 10 à 14 M EUR dans un centre d’assemblage au Portugal. Le redressement dépend de la conversion des commandes et de la maîtrise des coûts.",
+      "priority": "medium",
+      "ticker": "NCA",
+      "sources": [
+        "https://www.eqs-news.com/de/news/corporate/thyssenkrupp-nucera-significantly-increases-order-intake-in-fiscal-year-2025-2026/b0a684d9-7bd2-47c7-948a-5a67ff1fea5f_en",
+        "https://investors.thyssenkrupp-nucera.com/news/thyssenkrupp-nucera-ag-und-co-kgaa-vorlaeufige-zahlen-fuer-gj-202526-auftragseingang-ueber-vorjahr-free/1ef5da78-e3ff-4c83-8020-866ec6c64d9f"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Prévisions de direction et non résultats garantis. Vérifier coûts de mise en service, décisions d’investissement des clients, rentabilité par segment, trésorerie et conversion du carnet de commandes. Les projets hydrogène restent exposés au prix de l’électricité, aux subventions et aux reports de projets."
+    },
+    {
+      "id": "2026-12-16-stm-almae-optical-connectivity",
+      "published_at": "2026-12-16T06:00:00Z",
+      "title": "STMicroelectronics : accord Almae et plateforme photonique ST Lumiere pour les infrastructures IA",
+      "summary": "Communiqué du 16 décembre à 07 h CET : accord portant sur l’intégration de talents R&D, une licence technologique concédée uniquement à ST et des capacités de production d’Almae, spécialiste français des lasers en phosphure d’indium. ST lance ST Lumiere, qui associe lasers, photonique sur silicium, BiCMOS et mémoire embarquée, et prévoit une montée en capacité à Tours. L’intégration des technologies pourrait réduire la complexité de conception des interconnexions optiques et renforcer la position de ST auprès des opérateurs de centres de données. Elle complète l’acquisition récente de PICadvanced. Les retombées pour les équipementiers et fournisseurs de photonique restent conditionnelles.",
+      "priority": "high",
+      "ticker": "STM",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422336/0/en/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-the-industry-s-most-comprehensive-semiconductor-technology-platform-to-tackle-the-ai-infrastructure.html",
+        "https://sa.marketscreener.com/news/stmicro-to-buy-almae-laser-chip-technology-capacity-ce7850dfdf8bf12c"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Montant de l’accord et calendrier de production de masse non communiqués. Vérifier qualifications clients, commandes, rendement industriel, dépenses d’investissement, marges et concurrence. Transition optique progressive ; le cuivre reste utilisé à courte distance. Il ne s’agit pas de l’acquisition annoncée de l’intégralité d’Almae."
+    },
     {
       "id": "2026-12-16-in-december-flash-pmi-acceleration",
       "published_at": "2026-12-16T05:05:00Z",
@@ -679,36 +707,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Issue judiciaire et calendrier inconnus ; éventuelles provisions, règlement amiable, intérêts et frais de justice, pression sur la trésorerie et relations commerciales. Vérifier les prochaines publications, la trésorerie, les engagements bancaires et toute incidence sur les commandes. Les comparaisons portent sur des chiffres historiques ou prévisionnels, non sur une perte avérée."
-    },
-    {
-      "id": "2026-12-15-ina-ppc-court-approval",
-      "published_at": "2026-12-15T04:23:00Z",
-      "title": "Ingenia / Peet : approbation judiciaire de l’acquisition",
-      "summary": "Le 15 décembre à 04:23 UTC, les annonces ASX indiquent que la Cour fédérale australienne a approuvé l’acquisition de 100 % de Peet par Ingenia. Le dépôt de l’ordonnance auprès de l’ASIC est prévu le 16 décembre, la suspension de cotation de Peet le même jour et la réalisation le 4 janvier 2027. Le projet initial prévoit 0,68 AUD en numéraire et 0,3367 titre Ingenia par action Peet, sous réserve des modalités d’élection. Ingenia estime que 5 000 à 7 000 lots de Peet pourraient être convertis en communautés résidentielles sur terrains loués, avec une valeur finale estimée à environ 1 Md AUD. L’approbation réduit le risque d’exécution juridique et ouvre la voie à l’intégration ; la valeur future et les synergies ne sont pas garanties.",
-      "priority": "medium",
-      "ticker": "ASX:INA, ASX:PPC",
-      "sources": [
-        "https://j4red.net/lab2/asx",
-        "https://kalkine.com.au/news/announcements/peet-limited-receives-federal-court-approval-for-ingenia-communities-scheme-of-arrangement",
-        "https://www.peet.com.au/about-us/news-and-events/ingenias-proposed-acquisition-of-peet-limited/",
-        "https://www.marketindex.com.au/asx/ppc/announcements/results-of-scheme-meeting-6A1359241"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Dépôt ASIC et réalisation encore à confirmer ; intégration, endettement, dilution, coût du capital, autorisations d’aménagement et demande immobilière. Vérifier la finalisation, les synergies effectivement réalisées et les flux de trésorerie. La contrepartie en titres varie avec le cours d’Ingenia."
-    },
-    {
-      "id": "2026-12-15-china-november-activity-fixed-investment",
-      "published_at": "2026-12-15T02:00:00Z",
-      "title": "Chine : ralentissement industriel et aggravation du recul de l’investissement en novembre",
-      "summary": "Le Bureau national des statistiques publie le 15 décembre les données de novembre : production industrielle +4,6 % sur un an (octobre +4,8 %, consensus Reuters +5 %), ventes au détail de biens +0,5 % (octobre +0,4 %, consensus +0,7 %), investissement fixe janvier-novembre −8,9 % (janvier-octobre −8,1 %, consensus −8,3 %), investissement immobilier −22,1 % sur onze mois. La production manufacturière de haute technologie croît de 18,3 % sur un an en novembre tandis que la production de ciment recule de 11,9 %. La faiblesse du bâtiment et de la demande intérieure peut peser sur les producteurs de minerai de fer, matériaux et biens de consommation exposés à la Chine ; le dynamisme des batteries, de l’électronique et de l’automatisation constitue un contre-signal industriel, sans garantie de rentabilité.",
-      "priority": "high",
-      "sources": [
-        "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html",
-        "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966083.html",
-        "https://www.marketscreener.com/news/china-s-factory-output-slows-in-november-retail-sales-pick-up-slightly-ce7850dedc80f426"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Possible relance budgétaire ou immobilière, effets de base, révisions et divergences sectorielles. Les volumes industriels ne garantissent pas les marges ; vérifier les importations de minerai, stocks, prix immobiliers, crédit, annonces budgétaires et résultats des entreprises exposées. Aucune prévision de cours."
     }
   ]
 }
