@@ -112,12 +112,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$APK" | grep -F android.permission.ACCESS_NETWORK_STATE
-      - uses: actions/upload-artifact@v4
-        with:
-          name: orion-android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
+          sha256sum "$APK" > "$RUNNER_TEMP/orion-debug.sha256"
       - name: Export a synthetic private TWSE archive for Android tests
         run: |
           scratch="$(mktemp -d "$RUNNER_TEMP/orion-twse-smoke.XXXXXXXX")"
@@ -157,6 +152,7 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx orion-ci
       - name: Test installation, widget and update continuity on API 35
         run: |
+          sha256sum --check --strict "$RUNNER_TEMP/orion-debug.sha256"
           export ORION_CI_RELEASE_FIXTURE="$RUNNER_TEMP/orion-release-install/signed.apk"
           bash android/tests/emulator-smoke.sh "$RUNNER_TEMP/orion-upgrade/update.apk"
       - name: Test declared Android 8 minimum (API 26)
@@ -167,9 +163,18 @@ jobs:
         run: |
           sdkmanager "system-images;android-26;google_apis;x86_64"
           printf 'no\n' | avdmanager create avd --force -n "$ORION_AVD" -k "system-images;android-26;google_apis;x86_64" -p "$ANDROID_AVD_HOME/$ORION_AVD.avd"
+          sha256sum --check --strict "$RUNNER_TEMP/orion-debug.sha256"
           export ORION_CI_RELEASE_FIXTURE="$RUNNER_TEMP/orion-release-install/signed.apk"
           bash android/tests/emulator-smoke.sh
       - name: Discard temporary release APKs
         if: always()
         run: |
           rm -f -- "$RUNNER_TEMP/orion-release-unsigned.apk" "$RUNNER_TEMP/orion-release-install/signed.apk"
+      - name: Verify tested baseline before publishing
+        run: sha256sum --check --strict "$RUNNER_TEMP/orion-debug.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orion-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
