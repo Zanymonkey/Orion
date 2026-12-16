@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T23:58:51Z",
+  "updated_at": "2026-12-16T00:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-16-jp-november-trade-deficit-surprise",
+      "published_at": "2026-12-16T00:00:00Z",
+      "title": "Japon : déficit commercial de novembre environ deux fois supérieur aux attentes",
+      "summary": "Reuters rapporte le 16 décembre les données du ministère japonais des Finances : déficit commercial de novembre de 1 220 milliards JPY contre 602,1 milliards attendus selon son sondage; exportations +11,5 % sur un an contre +15,1 % attendus, importations +27,5 % contre +25,7 % attendus. La croissance des exportations reste positive, mais la facture des importations peut peser sur les marges des entreprises importatrices et le pouvoir d'achat. Expositions indirectes : yen, obligations souveraines japonaises, industrie exportatrice et acheteurs d'énergie. Effet sur les taux et le change non univoque.",
+      "priority": "medium",
+      "sources": [
+        "https://hk.marketscreener.com/news/japan-exports-rise-11-5-year-year-in-november-ce7850dfdd80f124",
+        "https://www.customs.go.jp/toukei/calendar/calend_e.htm"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Un seul mois, données nominales et potentiellement révisables; communiqué chiffré officiel non accessible au moment du contrôle, chiffres attribués au ministère par Reuters. Vérifier volumes, prix de l'énergie, ventilation sectorielle, compte courant, inflation et décision de la Banque du Japon. Ne pas extrapoler une trajectoire certaine du yen ou des taux."
+    },
     {
       "id": "2026-12-16-cxu-yanrey-uranium-resource-increase",
       "published_at": "2026-12-15T23:58:00Z",
@@ -699,21 +712,6 @@
       ],
       "horizon": "12–60 mois",
       "risks": "Concentration sur un locataire, exécution et dépassement des coûts, endettement, taux, clôture financière et calendrier de facturation. L’EBITDA annoncé est comptable et prévisionnel, non un flux de trésorerie garanti; la direction prévoit environ 190 M AUD de loyers de base en trésorerie sur les douze premiers mois où les trois phases seront facturées. Vérifier la clôture du financement, les mises en service, les loyers encaissés et la dette nette."
-    },
-    {
-      "id": "2026-12-15-e25-butcherbird-main-construction-contract",
-      "published_at": "2026-12-15T00:21:00Z",
-      "title": "Element 25 : contrat principal de construction signé pour Butcherbird",
-      "summary": "Element 25 annonce un contrat d'environ 20 M AUD hors taxes avec Qetra pour l'extension du site de manganèse de Butcherbird, en Australie-Occidentale. Objectif de capacité : 1,1 million de tonnes de concentré par an. Achèvement des travaux civils visé en avril 2027, des travaux structurels et mécaniques en mai 2027. Le démarrage des travaux substantiels reste conditionné au financement NAIF. L'accord d'enlèvement avec OM Materials (groupe OM Holdings) annoncé en août et le projet de raffinage de manganèse pour batteries en Louisiane constituent des signaux convergents, mais ne garantissent pas la production ni la rentabilité.",
-      "priority": "medium",
-      "ticker": "E25",
-      "sources": [
-        "https://element25.com.au/announcements/pQD5w8-main-butcherbird-project-construction-contract-signed",
-        "https://boldinvestors.com.au/asx/e25/announcements/61360604/main-butcherbird-project-construction-contract-signed",
-        "https://element25.com.au/announcements/GKXDQ9-quarterly-activities-appendix-5b-cash-flow-report"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Condition de financement NAIF non levée selon le communiqué; coûts, calendrier, mise en service, montée en cadence, cours du manganèse et besoins de capitaux. Vérifier la clôture financière, le lancement effectif des travaux, les jalons d'avril et mai 2027 et le calendrier de production."
     }
   ]
 }
