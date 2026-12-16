@@ -12,6 +12,7 @@ import java.time.Instant;
 
 public final class PublicAlertsActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
     static final String LABEL = "Consulter les alertes publiques";
+    static final String VERIFY_PREFIX = "Vérifier cette valeur : ";
     private LinearLayout entries;
     private SharedPreferences cache;
 
@@ -77,6 +78,12 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
             label(entries, "\n" + e.title()).setTextSize(18);
             label(entries, priority + " · Publiée " + e.date());
             if (!e.summary().isEmpty()) label(entries, e.summary());
+            for (String hint : e.hints()) {
+                Button verify = new Button(this);
+                verify.setText(VERIFY_PREFIX + hint);
+                verify.setOnClickListener(v -> startActivity(AssetSearchActivity.forAlertHint(this, hint)));
+                entries.addView(verify);
+            }
         }
     }
 

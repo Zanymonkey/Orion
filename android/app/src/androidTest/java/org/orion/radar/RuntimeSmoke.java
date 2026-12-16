@@ -1489,9 +1489,12 @@ public final class RuntimeSmoke extends Instrumentation {
                             .putString("seen_publication", now.minusSeconds(10).toString()).commit(),
                     "Seed deterministic prior opt-in and publication cursor");
             JSONObject old = alertFixture("fixture-old", now.minusSeconds(2), "Première alerte fictive");
-            JSONObject latestA = alertFixture("fixture-a", now, "Priorité fictive A");
-            JSONObject latestB = alertFixture("fixture-b", now, "Priorité fictive B");
-            JSONObject medium = alertFixture("fixture-medium", now, "Niveau moyen fictif").put("priority", "medium");
+            JSONObject latestA = alertFixture("fixture-a", now, "Priorité fictive A")
+                    .put("ticker", "XPAR:ef, XBRU:EF, XPAR:ef");
+            JSONObject latestB = alertFixture("fixture-b", now, "Priorité fictive B")
+                    .put("ticker", new org.json.JSONArray().put("INVALID"));
+            JSONObject medium = alertFixture("fixture-medium", now, "Niveau moyen fictif")
+                    .put("priority", "medium").put("ticker", "bad / value");
             JSONObject seen = alertFixture("fixture-seen", now.minusSeconds(10), "Déjà signalée");
             JSONObject data = new JSONObject().put("schema_version", 1).put("updated_at", now.toString())
                     .put("alerts", new org.json.JSONArray().put(old).put(latestB).put(medium)
@@ -1520,6 +1523,16 @@ public final class RuntimeSmoke extends Instrumentation {
             check(WidgetStatus.freshness(saved.date().toString(), now.plusSeconds(49 * 3600), 48).startsWith("Périmé"),
                     "Dated cache becomes stale");
 
+            for (Object bad : new Object[] {null, "AB,,CD", "AB,CD,EF,GH", "AB\n", new String(new char[81]).replace('\0', 'A'),
+                    "https://example.test", "XPAR:EF, mal formé", Integer.valueOf(123)}) {
+                check(AlertSecurityHints.parse(bad).isEmpty(), "Unsupported optional code ignored");
+            }
+            check(AlertSecurityHints.parse("tse:9163").equals(java.util.Collections.singletonList("TSE:9163"))
+                            && "9163".equals(AlertSecurityHints.query("TSE:9163")),
+                    "Provider venue labels are not forced onto the search");
+            check(java.util.Arrays.asList("XPAR:EF", "XBRU:EF").equals(saved.entries().get(0).hints())
+                            && saved.entries().get(1).hints().isEmpty(),
+                    "Cache retains only validated, deduplicated optional public hints");
             Activity screen = startActivitySync(new Intent(context, PublicAlertsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
@@ -1528,8 +1541,59 @@ public final class RuntimeSmoke extends Instrumentation {
                                 && containsText(root, "Niveau moyen fictif") && containsText(root, "Première alerte fictive"),
                         "The native bulletin retains priority and non-priority entries");
                 check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
-                screen.finish();
             });
+            LocalAssetRegistry lookupRegistry = localRegistryFixture();
+            ActivityMonitor lookup = addMonitor(AssetSearchActivity.class.getName(), null, false);
+            Activity searched = null;
+            try {
+                checkUi(() -> {
+                    View root = screen.getWindow().getDecorView();
+                    check(findButton(root, PublicAlertsActivity.VERIFY_PREFIX + "XBRU:EF") != null
+                                    && findButton(root, PublicAlertsActivity.VERIFY_PREFIX + "INVALID") == null,
+                            "Distinct codes have actions; invalid optional hints do not");
+                    var verify = findButton(root, PublicAlertsActivity.VERIFY_PREFIX + "XPAR:EF");
+                    check(verify != null && verify.performClick(), "Open the verification action from the cached card");
+                });
+                searched = waitForMonitorWithTimeout(lookup, 10_000);
+                check(searched instanceof AssetSearchActivity, "Verification opens asset search, not an analysis");
+                AssetSearchActivity assetSearch = (AssetSearchActivity) searched;
+                checkUi(() -> {
+                    View root = assetSearch.getWindow().getDecorView();
+                    var query = (android.widget.EditText) root.findViewById(R.id.asset_search_query);
+                    check("EF".contentEquals(query.getText())
+                                    && containsText(root, "Repère du bulletin : XPAR:EF")
+                                    && findButton(root, "Rechercher dans Wikidata").isEnabled()
+                                    && !findButton(root, "Rechercher hors ligne").isEnabled()
+                                    && findButton(root, "Analyser XPAR:EF") == null,
+                            "Ticker is prefilled without a lookup or an automatic listing selection");
+                    query.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+                    check(findButton(root, "Rechercher dans Wikidata").isEnabled()
+                                    && query.getError() != null,
+                            "IME does not send an alert hint to Wikidata without a deliberate choice");
+                    assetSearch.installRegistry(lookupRegistry);
+                    check(findButton(root, "Rechercher hors ligne").performClick(), "Use the prefilled term offline");
+                });
+                long timeout = SystemClock.elapsedRealtime() + 8_000;
+                var bothVenues = new java.util.concurrent.atomic.AtomicBoolean();
+                do {
+                    runOnMainSync(() -> {
+                        View root = assetSearch.getWindow().getDecorView();
+                        bothVenues.set(findButton(root, "Analyser XPAR:EF") != null
+                                && findButton(root, "Analyser XBRU:EF") != null);
+                    });
+                    if (bothVenues.get()) break;
+                    SystemClock.sleep(50);
+                } while (SystemClock.elapsedRealtime() < timeout);
+                check(bothVenues.get(), "Offline search offers both markets for explicit selection");
+                Bundle evidence = new Bundle();
+                evidence.putInt("ORION_ALERT_ASSET_SEARCH_OK", android.os.Build.VERSION.SDK_INT);
+                sendStatus(0, evidence);
+            } finally {
+                removeMonitor(lookup);
+                Activity opened = searched;
+                if (opened != null) runOnMainSync(opened::finish);
+                runOnMainSync(screen::finish);
+            }
             data.put("alerts", new org.json.JSONArray().put(seen).put(latestA).put(old).put(medium).put(latestB));
             PublicAlertInbox.accept(context, data, Instant.now());
             SystemClock.sleep(250);

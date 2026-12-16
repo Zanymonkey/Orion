@@ -2,6 +2,7 @@ package org.orion.radar;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -26,11 +27,16 @@ public final class AssetSearchActivity extends Activity {
     private Button submit;
     private LinearLayout results;
     private static final int IMPORT_REGISTRY = 3;
+    private static final String ALERT_HINT = "orion_alert_security_hint";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private LocalAssetRegistry registry;
     private Button importRegistry, searchRegistry, clearRegistry;
     private TextView registryStatus;
     private boolean busy;
+
+    static Intent forAlertHint(Context context, String hint) {
+        return new Intent(context, AssetSearchActivity.class).putExtra(ALERT_HINT, hint);
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -41,16 +47,29 @@ public final class AssetSearchActivity extends Activity {
         content.setPadding(padding, padding, padding, padding);
         TextView heading = label(content, "Recherche d’actifs par nom");
         heading.setTextSize(24);
+        String hint = getIntent().getStringExtra(ALERT_HINT);
+        String prefill = AlertSecurityHints.query(hint);
+        if (!prefill.isEmpty()) {
+            label(content, "Repère du bulletin : " + hint
+                    + ". Confirmez le titre, la place de cotation et la devise avant toute analyse.");
+        }
         label(content, "Le nom recherché est envoyé à Wikidata. Les correspondances et identifiants sont indicatifs. "
                 + "Confirmez la place et le titre auprès d’une source officielle.");
         name = new EditText(this);
         name.setHint("Nom, ticker ou ISIN");
         name.setSingleLine();
+        name.setId(R.id.asset_search_query);
         name.setFilters(new InputFilter[] { new InputFilter.LengthFilter(100) });
         name.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        if (!prefill.isEmpty()) {
+            name.setText(prefill);
+            name.setSelection(prefill.length());
+        }
         name.setOnEditorActionListener((view, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
-            if (registry != null) searchLocal(); else search();
+            if (registry != null) searchLocal();
+            else if (prefill.isEmpty()) search();
+            else name.setError("Choisissez la recherche Wikidata ou importez un registre local.");
             return true;
         });
         content.addView(name);
