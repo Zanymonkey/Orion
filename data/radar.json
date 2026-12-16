@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-15T21:45:19.951359+00:00",
+  "checked_at": "2026-12-16T06:19:14.484400+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-15T21:45:19.951359+00:00"
+      "last_ok_at": "2026-12-16T06:19:14.484400+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-15T21:45:19.951359+00:00"
+      "last_ok_at": "2026-12-16T06:19:14.484400+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -19,7 +19,7 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 0,
-      "last_ok_at": "2026-12-15T21:45:19.951359+00:00",
+      "last_ok_at": "2026-12-16T06:19:14.484400+00:00",
       "edition_date": "2026-12-16"
     },
     "GlobeNewswire": {
@@ -485,5 +485,13 @@
       "published": "2026-10-29T20:30:00+00:00",
       "status": "unreviewed"
     }
-  ]
+  ],
+  "tpex_coverage": {
+    "ok": true,
+    "url": "https://data.gov.tw/en/datasets/18418",
+    "license": "https://data.gov.tw/en/license",
+    "last_ok_at": "2026-12-16T06:19:14.484400+00:00",
+    "edition_date": "2026-12-16",
+    "distinct_issuer_codes": 62
+  }
 }
