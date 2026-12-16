@@ -64,6 +64,23 @@ final class LocalAssetIndexCheck {
         check(index.analysisKey(ambiguous).isEmpty() && index.analysisKey(null).isEmpty());
         var invalidKey = new LocalAssetIndex.Entry("Test", "A:B", "XPAR", "", "");
         check(new LocalAssetIndex(List.of(invalidKey)).analysisKey(invalidKey).isEmpty());
-        System.out.println("Local asset index: 38 checks passed");
+        // A CIK identifies an issuer, not one listing: preserve all matches.
+        check(index.search("CIK=123").entries().equals(List.of(b, a)));
+        check(index.search("cik=0000000123 @XPAR").entries().equals(List.of(a)));
+        check(index.search("cik=123 @XNYS").total() == 0);
+        check(index.search("cik=12").total() == 0);
+        check(index.search("cik=0").total() == 0);
+        check(index.search("cik=00000000000").total() == 0);
+        check(index.search("cik=+123").total() == 0);
+        check(index.search("cik=").total() == 0);
+        var padded = new LocalAssetIndex.Entry("Autre action", "AB", "XNAS", "", "0000000123");
+        var numericTicker = new LocalAssetIndex.Entry("Ticker numérique", "123", "XNAS", "", "456");
+        var issuerIndex = new LocalAssetIndex(List.of(a, b, padded, numericTicker));
+        check(issuerIndex.search("CIK=123").total() == 3);
+        check(issuerIndex.search("123").entries().equals(List.of(numericTicker)));
+        check(forward.search("CIK=123").entries().equals(List.of(a))
+                && forward.analysisKey(a).isEmpty());
+        check(issuerIndex.search("CIK=0000000123 @XNAS").entries().equals(List.of(padded)));
+        System.out.println("Local asset index: 50 checks passed");
     }
 }

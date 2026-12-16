@@ -74,11 +74,16 @@ final class LocalAssetIndex {
             key = key.substring(0, separator).trim();
             if (key.isEmpty() || market.isEmpty()) return new Results(Collections.emptyList(), 0);
         }
+        // Explicit issuer lookup, distinct from a numeric ticker or market:ticker.
+        boolean issuerLookup = key.startsWith("cik=");
+        long issuer = issuerLookup ? issuerNumber(key.substring(4)) : 0;
+        if (issuerLookup && issuer == 0) return new Results(Collections.emptyList(), 0);
         String[] terms = key.split("\\s+");
         List<Ranked> found = new ArrayList<>();
         for (Indexed row : entries) {
             if (!market.isEmpty() && !row.market().equals(market)) continue;
-            int rank = rank(row, key, terms);
+            int rank = issuerLookup ? (issuerNumber(row.entry().cik()) == issuer ? 0 : -1)
+                    : rank(row, key, terms);
             if (rank >= 0) found.add(new Ranked(row, rank));
         }
         found.sort(Comparator.comparingInt(Ranked::rank)
@@ -92,6 +97,10 @@ final class LocalAssetIndex {
         List<Entry> result = new ArrayList<>();
         for (int i = 0; i < Math.min(found.size(), MAX_RESULTS); i++) result.add(found.get(i).indexed().entry());
         return new Results(Collections.unmodifiableList(result), found.size());
+    }
+
+    private static long issuerNumber(String value) {
+        return value.matches("[0-9]{1,10}") ? Long.parseLong(value) : 0;
     }
 
     private static int rank(Indexed row, String key, String[] terms) {

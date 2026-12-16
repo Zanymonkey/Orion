@@ -113,3 +113,35 @@ Aucun registre réel, téléphone physique ou clé permanente utilisés.
 Suite : contrôler les CI du SHA exact et poursuivre les historiques
 autorisés, les alertes et la distribution Android. Aucun signal automatique
 sur clôtures TWSE brutes.
+
+
+## 16 décembre 2026 — recherche locale par émetteur SEC
+
+Dans un registre privé chargé, `CIK=123` recherche exactement le numéro
+CIK déclaré, avec ou sans zéros initiaux ; `CIK=0000000123 @XPAR` limite
+les résultats au marché déclaré. Un CIK est un identifiant d'émetteur,
+pas de titre : les différentes cotations et classes restent distinctes,
+aucune sélection automatique, et les clés ambiguës restent bloquées pour
+l'analyse liée. La syntaxe explicite CIK= est réservée à cette recherche
+locale ; un ticker numérique sans préfixe reste recherché comme auparavant.
+Le bouton Wikidata reste distinct. Aucune donnée envoyée par la recherche
+locale, aucun fournisseur ajouté. Les numéros ne sont pas vérifiés auprès
+de la SEC par cette fonctionnalité.
+
+Reprise sur main `cb88448da8ca504fa2d269726b5110d313a66a73`, PR 77 fusionnée,
+[CI Android main 49754237969](https://github.com/Zanymonkey/Orion/actions/runs/49754237969)
+réussie (API 26/35, widget et continuité) ; aucune PR ouverte, six workflows
+examinés. 50 contrôles Java locaux sur fixtures fictives (12 nouveaux),
+absence de recherche CIK reproduite avant correction ; blobs testés :
+`d67870eeca4c718140f573fcfa34cde4926ab001`,
+`e7df456caa10dd6fe8e535c39b6c1ac04b57e03f` et
+`f6a0a35726ffe7f6667df0587818939d240788ef`.
+La compilation Android et la CI du candidat restent obligatoires avant
+fusion ; aucun registre réel, téléphone physique, clé permanente ou cours
+réel testé. Pas de nouvelle licence présumée, permission, dépendance,
+horaire ou rétention. 183 artefacts actifs, 22 416 965 octets au contrôle ;
+quota global inaccessible. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage.
+Suite : vérifier le SHA exact du candidat et ses CI, poursuivre les données
+autorisées, le parcours intégré et la distribution Android durable.
+Ne pas activer les alertes automatiques de position sur clôtures TWSE brutes.
