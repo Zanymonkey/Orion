@@ -6,6 +6,8 @@ import android.content.SharedPreferences;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Collections;
+import java.net.URI;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -21,7 +23,8 @@ final class PublicAlertInbox {
     // The existing transport byte ceiling still applies before JSON parsing.
     private static final int WIRE_LIMIT = 256;
 
-    record Entry(String id, Instant date, String priority, String title, String summary, List<String> hints) {}
+    record Entry(String id, Instant date, String priority, String title, String summary,
+                 List<String> hints, List<AlertSourceLink> sources) {}
     record Bulletin(Instant date, List<Entry> entries) {}
     private PublicAlertInbox() {}
 
@@ -48,7 +51,7 @@ final class PublicAlertInbox {
             if (!priority.equals("high") && !priority.equals("medium") && !priority.equals("low")) priority = "";
             ordered.add(new Entry(id, published, priority, title,
                     WidgetStatus.clean(item.optString("summary", ""), 600),
-                    AlertSecurityHints.parse(item.opt("ticker"))));
+                    AlertSecurityHints.parse(item.opt("ticker")), sources(item.optJSONArray("sources"))));
         }
         ordered.sort(Comparator.comparing(Entry::date).reversed().thenComparing(Entry::id));
         Set<String> seen = new HashSet<>();
@@ -60,6 +63,18 @@ final class PublicAlertInbox {
         return new Bulletin(date, unique);
     }
 
+    private static List<AlertSourceLink> sources(JSONArray values) {
+        if (values == null) return Collections.emptyList();
+        List<AlertSourceLink> links = new ArrayList<>();
+        Set<URI> seen = new HashSet<>();
+        for (int i = 0; i < Math.min(values.length(), AlertSourceLink.MAX_FIELDS_TO_CHECK)
+                && links.size() < AlertSourceLink.MAX_LINKS; i++) {
+            AlertSourceLink source = AlertSourceLink.parse(values.opt(i));
+            if (source != null && seen.add(URI.create(source.url()))) links.add(source);
+        }
+        return Collections.unmodifiableList(links);
+    }
+
     private static String encode(Bulletin bulletin) throws JSONException {
         JSONArray alerts = new JSONArray();
         for (Entry e : bulletin.entries()) {
@@ -67,6 +82,11 @@ final class PublicAlertInbox {
                     .put("published_at", e.date().toString()).put("priority", e.priority())
                     .put("title", e.title()).put("summary", e.summary());
             if (!e.hints().isEmpty()) item.put("ticker", String.join(", ", e.hints()));
+            if (!e.sources().isEmpty()) {
+                JSONArray sources = new JSONArray();
+                for (AlertSourceLink source : e.sources()) sources.put(source.url());
+                item.put("sources", sources);
+            }
             alerts.put(item);
         }
         return new JSONObject().put("schema_version", 1).put("updated_at", bulletin.date().toString())
