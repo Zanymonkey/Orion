@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T19:58:51Z",
+  "updated_at": "2026-12-16T20:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-16-asts-firstnet-satellite-handoff",
+      "published_at": "2026-12-16T20:00:00Z",
+      "title": "AST SpaceMobile et AT&T : continuité voix et données par satellite sur FirstNet",
+      "summary": "Communiqué conjoint du 16 décembre à 15 h EST : démonstration du transfert sans interruption des appels et données entre le réseau terrestre FirstNet et les satellites BlueBird sur des smartphones standards avec SIM FirstNet. Sept passerelles américaines sont intégrées au cœur de réseau dédié. Cette étape distincte prolonge la démonstration commerciale du 10 décembre et réduit un risque technique pour les communications des secours hors couverture terrestre. Elle pourrait ouvrir des revenus institutionnels et renforcer la différenciation d'AST SpaceMobile ; aucun nouveau contrat chiffré ni lancement commercial n'est annoncé.",
+      "priority": "medium",
+      "ticker": "NASDAQ:ASTS, NYSE:T",
+      "sources": [
+        "https://www.stocktitan.net/news/T/ast-space-mobile-and-first-net-built-with-at-t-advance-public-safety-u5axnpv6og6u.html",
+        "https://www.businesswire.com/news/home/20261216444151/en/",
+        "https://about.att.com/blogs/2026/ast-volte-call.html"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Calendrier de déploiement des satellites, financement et dilution, autorisations, couverture et capacité réelles, concurrence, tarification et fiabilité opérationnelle. Vérifier les essais en conditions réelles, l'ouverture commerciale FirstNet Satellite, les fonctions de priorité et les contrats rémunérés. Le communiqué original Business Wire est relayé intégralement par StockTitan mais sa page directe n'était pas lisible."
+    },
     {
       "id": "2026-12-16-bnkr-offering-pricing-liquidity-risk",
       "published_at": "2026-12-16T19:05:00Z",
@@ -689,21 +704,6 @@
       ],
       "horizon": "24–60 mois et au-delà",
       "risks": "Coût définitif, financement, calendrier, qualification nucléaire, dépassements de coûts et demande EPR2. Vérifier communiqué détaillé, décision d'exécution, appels d'offres et contrats ; effet sur la dette EDF non chiffré."
-    },
-    {
-      "id": "2026-12-15-gral-galleri-fda-approval",
-      "published_at": "2026-12-15T16:22:00Z",
-      "title": "GRAIL : annonce de l’autorisation FDA du test multicancer Galleri",
-      "summary": "GRAIL annonce l’autorisation américaine de Galleri pour le dépistage multicancer chez les adultes de 50 ans et plus, en complément des dépistages recommandés. Le prix payé directement par le patient passe de 949 à 799 USD. Pour 2026, la société prévoit au moins 239 000 tests vendus, une croissance des volumes d’au moins 28,5 % et des recettes de dépistage d’au moins 15 %. Le plafond prévisionnel de consommation de trésorerie reste de 300 M USD. L’autorisation pourrait faciliter la prise en charge par les assureurs et l’adoption, sans garantir le remboursement ni la rentabilité. Le communiqué de l’émetteur est horodaté ; la décision finale sur le site FDA n’a pas été retrouvée séparément lors de la veille.",
-      "priority": "high",
-      "ticker": "GRAL",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/fda-approves-grails-galleri-as-the-first-and-only-approved-multi-cancer-detection-test-302968104.html",
-        "https://www.stocktitan.net/news/GRAL/fda-approves-grail-s-galleri-as-the-first-and-only-approved-multi-9fjk3mhrn7eb.html",
-        "https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Remboursement non automatique, baisse du prix et pression sur les marges, consommation de trésorerie, faux négatifs, bénéfice sur la mortalité non établi par cette annonce. Vérifier la décision FDA, ses conditions, les accords assureurs, l’éventuelle couverture Medicare à partir de 2029, les marges et les besoins de financement."
     }
   ]
 }
