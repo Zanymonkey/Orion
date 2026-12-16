@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-uk-ons-labour-wages-december",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "Royaume-Uni : ralentissement salarial et faiblesse des recrutements avant la Banque d’Angleterre",
+      "summary": "L’ONS indique une croissance annuelle de la rémunération totale de 3,3 % en août–octobre (3,7 % auparavant), au plus bas depuis 2020, et de 3,4 % hors primes. Le chômage de 4,7 % a baissé de 0,3 point par rapport au trimestre non chevauchant; les postes vacants diminuent à 704 000. Le tableau est mixte. Une consommation et des pressions salariales plus faibles peuvent peser sur les entreprises domestiques et modifier les anticipations de taux, de livre et de gilts.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
+        "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/averageweeklyearningsingreatbritain/december2026",
+        "https://www.ons.gov.uk/releases/uklabourmarketdecember2026"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "L’ONS estime un biais possible de sous-estimation de la croissance des salaires d’environ 0,2 point en 2026. Inflation, énergie et décision de la Banque d’Angleterre peuvent contredire le signal. Vérifier les prochaines statistiques et la décision du 17 décembre."
+    },
+    {
       "id": "2026-12-15-uu-ofwat-cost-change-final",
       "published_at": "2026-12-15T07:00:00Z",
       "title": "United Utilities : Ofwat autorise environ 750 M GBP d’investissements supplémentaires",
