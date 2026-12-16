@@ -9,6 +9,7 @@ import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 
 import twse_disclosures
 
@@ -62,8 +63,38 @@ def fetch(url):
         return res.read(MAX_BYTES + 1)
 
 
+def collect_tpex(previous, now, retrieve):
+    """Keep aggregate coverage independent of the news-feed health contract."""
+    result = {"ok": False, "url": twse_disclosures.TPEX_CATALOG,
+              "license": twse_disclosures.LICENSE}
+    if isinstance(previous, dict):
+        try:
+            edition = dt.date.fromisoformat(previous["edition_date"])
+            last = dt.datetime.fromisoformat(previous["last_ok_at"])
+            count = previous["distinct_issuer_codes"]
+            if type(count) is int and 0 < count <= twse_disclosures.MAX_ROWS and last.tzinfo:
+                if last <= now and edition <= last.astimezone(twse_disclosures.TAIPEI).date():
+                    result.update(edition_date=edition.isoformat(),
+                                  last_ok_at=last.astimezone(UTC).isoformat(),
+                                  distinct_issuer_codes=count)
+        except (KeyError, TypeError, ValueError, OverflowError):
+            pass
+    try:
+        raw = retrieve(twse_disclosures.TPEX_URL)
+        if len(raw) > MAX_BYTES:
+            raise ValueError("Feed too large")
+        edition, count = twse_disclosures.tpex_coverage(raw, now)
+        if edition < result.get("edition_date", ""):
+            raise ValueError("Edition older than last accepted")
+    except (OSError, ValueError, csv.Error, HTTPException):
+        return result
+    return dict(result, ok=True, last_ok_at=now.astimezone(UTC).isoformat(),
+                edition_date=edition, distinct_issuer_codes=count)
+
+
 def collect(previous, now, retrieve=fetch, sources=None):
     """Reuse the last good items; advance each source clock only on success."""
+    use_tpex = sources is None
     sources = SOURCES if sources is None else sources
     checked_at = now.astimezone(UTC).isoformat()
     items = {x["id"]: x for x in previous.get("items", [])}
@@ -89,7 +120,10 @@ def collect(previous, now, retrieve=fetch, sources=None):
         if edition is not None:
             health[source]["edition_date"] = edition
     ordered = sorted(items.values(), key=lambda x: x["published"] or "", reverse=True)[:MAX_ITEMS]
-    return {"checked_at": checked_at, "sources": health, "items": ordered}
+    snapshot = {"checked_at": checked_at, "sources": health, "items": ordered}
+    if use_tpex:
+        snapshot["tpex_coverage"] = collect_tpex(previous.get("tpex_coverage", {}), now, retrieve)
+    return snapshot
 
 
 def write_atomic(path, payload):
