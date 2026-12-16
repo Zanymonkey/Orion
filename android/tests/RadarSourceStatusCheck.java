@@ -22,6 +22,13 @@ final class RadarSourceStatusCheck {
         check(RadarSourceStatus.line("A\nB", true, "", checked, now).startsWith("A B"));
         check(RadarSourceStatus.line("\n", true, "", checked, now).startsWith("Source sans nom"));
         check(RadarSourceStatus.line("a".repeat(119) + "😀b", true, "", checked, now).startsWith("a".repeat(119) + "…"));
-        System.out.println("Radar source health: 14 checks passed");
+        check(RadarSourceStatus.cacheIssue(null, null).contains("indisponible"));
+        check(RadarSourceStatus.cacheIssue("", checked.toString()).contains("indisponible"));
+        check(RadarSourceStatus.cacheIssue(42, checked.toString()).contains("illisible"));
+        check(RadarSourceStatus.cacheIssue(true, null).contains("illisible"));
+        check(RadarSourceStatus.cacheIssue("[]", 42L).contains("illisible"));
+        check(RadarSourceStatus.cacheIssue("[]", null).contains("illisible"));
+        check(RadarSourceStatus.cacheIssue("[]", checked.toString()) == null);
+        System.out.println("Radar source health: 21 checks passed");
     }
 }

@@ -27,9 +27,12 @@ final class RadarHealth {
         return result.toString();
     }
 
-    static String details(String cached, String checked, Instant now) {
+    static String details(Object cachedValue, Object checkedValue, Instant now) {
         String heading = "État détaillé des sources du radar";
-        if (cached.isEmpty()) return heading + "\nDétail indisponible : actualiser le radar.";
+        String issue = RadarSourceStatus.cacheIssue(cachedValue, checkedValue);
+        if (issue != null) return heading + "\n" + issue;
+        String cached = (String) cachedValue;
+        String checked = (String) checkedValue;
         try {
             Instant date = Instant.parse(checked);
             if (date.isAfter(now.plusSeconds(300))) throw new IllegalArgumentException("Future");
