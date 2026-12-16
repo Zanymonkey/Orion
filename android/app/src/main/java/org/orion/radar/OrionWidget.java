@@ -38,11 +38,7 @@ public class OrionWidget extends AppWidgetProvider {
         Instant now = Instant.now();
         switch (page) {
             case 0:
-                if (!p.contains("radar_date")) return "Radar non synchronisé" + suffix;
-                int ok = p.getInt("radar_ok", 0);
-                String legacy = ok > 0 ? p.getString("radar_date", "") : "";
-                return WidgetStatus.radarSummary(ok, p.getInt("radar_total", 0),
-                        p.getString("radar_success", legacy), now) + suffix;
+                return WidgetStatus.radarCachedSummary(p.getAll(), now) + suffix;
             case 1:
                 if (!WidgetSettings.consent(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PORTFOLIO_VISIBLE))
                     return "Ouvrir les positions locales dans ORION.";

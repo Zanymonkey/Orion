@@ -37,6 +37,41 @@ public class WidgetStatusCheck {
         check(WidgetStatus.radarLastSuccess(outage, "2026-12-13T06:00:00Z", false, now).equals("2026-12-13T06:00:00Z"));
         check(WidgetStatus.radarLastSuccess(outage, "", true, now).equals(now.toString()));
         check(WidgetStatus.radarSummary(0, 4, outage, now).contains("Périmé"));
+        java.util.Map<String, Object> cache = new java.util.HashMap<>();
+        check(WidgetStatus.radarCachedSummary(cache, now).equals("Radar non synchronisé"));
+        cache.put("radar_date", cachedControl);
+        cache.put("radar_ok", 2);
+        cache.put("radar_total", 4);
+        check(WidgetStatus.radarCachedSummary(cache, now).startsWith("Contrôle périmé"));
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("2/4"));
+        check(WidgetStatus.radarCachedSummary(cache, now).contains(cachedControl));
+        cache.put("radar_success", now.toString());
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("réussie : inconnue"));
+        cache.put("radar_success", prior);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains(prior));
+        cache.put("radar_date", "2026-12-13T07:00:00Z");
+        check(!WidgetStatus.radarCachedSummary(cache, now).startsWith("Contrôle périmé"));
+        cache.put("radar_date", now.plusSeconds(301).toString());
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("invalide"));
+        check(!WidgetStatus.radarCachedSummary(cache, now).contains("2/4"));
+        cache.put("radar_date", 42);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("illisible"));
+        cache.put("radar_date", "bad");
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("invalide"));
+        cache.put("radar_date", now.toString());
+        cache.put("radar_ok", 5);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("illisible"));
+        cache.put("radar_ok", -1);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("illisible"));
+        cache.remove("radar_ok");
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("illisible"));
+        cache.put("radar_ok", 0);
+        cache.put("radar_total", 101);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("illisible"));
+        cache.put("radar_total", 4);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("Aucune source"));
+        cache.put("radar_success", 42);
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("réussie : inconnue"));
         // Exhaustively check every nonempty page configuration and starting page.
         for (int mask = 1; mask <= WidgetStatus.ALL_PAGES; mask++) {
             for (int page = -6; page <= 12; page++) {
