@@ -20,6 +20,23 @@ public class WidgetStatusCheck {
         check(WidgetStatus.radarSummary(0, 4, prior, now).contains("Périmé"));
         check(WidgetStatus.radarSummary(0, 4, "", now).contains("inconnue"));
         check(WidgetStatus.radarSummary(2, 4, now.toString(), now).contains("2/4"));
+        String cachedControl = "2026-12-13T05:00:00Z";
+        String remembered = WidgetStatus.cachedRadarSuccess(prior, cachedControl);
+        check(remembered.equals(prior));
+        check(WidgetStatus.cachedRadarSuccess(cachedControl, cachedControl).equals(cachedControl));
+        check(WidgetStatus.cachedRadarSuccess("bad", cachedControl).isEmpty());
+        check(WidgetStatus.cachedRadarSuccess(prior, "bad").isEmpty());
+        check(WidgetStatus.cachedRadarSuccess(42, cachedControl).isEmpty());
+        check(WidgetStatus.cachedRadarSuccess(prior, 42).isEmpty());
+        check(WidgetStatus.cachedRadarSuccess(null, cachedControl).isEmpty());
+        check(WidgetStatus.cachedRadarSuccess(prior, null).isEmpty());
+        check(WidgetStatus.cachedRadarSuccess(now.toString(), cachedControl).isEmpty());
+        String outage = WidgetStatus.radarLastSuccess(remembered, "", false, now);
+        check(outage.equals(prior));
+        check(WidgetStatus.radarLastSuccess(outage, "2026-12-13T03:00:00Z", false, now).equals(prior));
+        check(WidgetStatus.radarLastSuccess(outage, "2026-12-13T06:00:00Z", false, now).equals("2026-12-13T06:00:00Z"));
+        check(WidgetStatus.radarLastSuccess(outage, "", true, now).equals(now.toString()));
+        check(WidgetStatus.radarSummary(0, 4, outage, now).contains("Périmé"));
         // Exhaustively check every nonempty page configuration and starting page.
         for (int mask = 1; mask <= WidgetStatus.ALL_PAGES; mask++) {
             for (int page = -6; page <= 12; page++) {

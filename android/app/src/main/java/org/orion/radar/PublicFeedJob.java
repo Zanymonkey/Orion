@@ -120,14 +120,19 @@ public class PublicFeedJob extends JobService {
         try {
             JSONObject data = read("radar.json");
             String date = validDate(data.getString("checked_at"));
-            if (!AlertPolicy.notOlder(Instant.parse(date), prefs().getString("radar_date", "")))
+            java.util.Map<String, ?> cached = prefs().getAll();
+            Object cachedDate = cached.get("radar_date");
+            if (!AlertPolicy.notOlder(Instant.parse(date), cachedDate instanceof String value ? value : ""))
                 throw new IllegalArgumentException("Older radar");
             JSONObject sources = data.getJSONObject("sources");
             int total = sources.length(), ok = 0;
             if (total == 0 || total > 100) throw new IllegalArgumentException("Sources");
             Instant checkedAt = Instant.parse(date);
             String sourceSnapshot = RadarHealth.snapshot(sources, checkedAt);
-            String latestSuccess = "";
+            Object previousSuccess = cached.get("radar_success");
+            if (!cached.containsKey("radar_success") && cached.get("radar_ok") instanceof Integer count && count > 0)
+                previousSuccess = cachedDate; // Legacy cache without a separate success date.
+            String latestSuccess = WidgetStatus.cachedRadarSuccess(previousSuccess, cachedDate);
             for (Iterator<String> it = sources.keys(); it.hasNext();) {
                 JSONObject source = sources.getJSONObject(it.next());
                 boolean success = source.getBoolean("ok");
