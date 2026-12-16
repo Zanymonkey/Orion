@@ -56,7 +56,21 @@ final class CsvPriceHistory {
     }
 
     private static String[] fields(String line, String delimiter) throws IOException {
-        String[] cells = line.split(delimiter, -1);
+        // A delimiter inside a quoted field is data, not a column boundary.
+        List<String> parts = new ArrayList<>();
+        boolean quoted = false;
+        int start = 0;
+        for (int i = 0; i < line.length(); i++) {
+            char ch = line.charAt(i);
+            if (ch == '"') quoted = !quoted;
+            if (!quoted && ch == delimiter.charAt(0)) {
+                parts.add(line.substring(start, i));
+                start = i + 1;
+            }
+        }
+        if (quoted) throw new IOException("Guillemets CSV invalides.");
+        parts.add(line.substring(start));
+        String[] cells = parts.toArray(new String[0]);
         for (int i = 0; i < cells.length; i++) {
             String cell = cells[i].trim();
             if (cell.length() >= 2 && cell.startsWith("\"") && cell.endsWith("\"")) {
