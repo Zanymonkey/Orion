@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T22:58:52Z",
+  "updated_at": "2026-12-16T23:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-16-gte-mau-colombia-ecuador-sale-close",
+      "published_at": "2026-12-16T23:08:00Z",
+      "title": "Gran Tierra / Maurel & Prom : cession de 1,33 Md USD finalisée, transfert de dette",
+      "summary": "Communiqué du 16 décembre à 18 h 08 EST (17 décembre 00 h 08 CET) : Gran Tierra confirme la vente de ses activités colombiennes et équatoriennes à une filiale de Maurel & Prom pour environ 1,33 Md USD, dette reprise comprise. Les obligations garanties 2029 et 2031 et le prépaiement pétrolier sont repris par l'acquéreur ; les obligations 2027 sont remboursées. Gran Tierra annonce zéro dette, environ 260 M USD de trésorerie attendue après ajustements et une créance différée non garantie de 65 M USD. Budget 2027 : 60–80 M USD, production 11 000–12 000 bep/j et flux de trésorerie disponible négatif de 47–57 M USD, selon ses hypothèses. Le désendettement réduit le risque financier du vendeur mais concentre son activité sur le Canada et l'Azerbaïdjan ; l'acquéreur gagne des actifs producteurs et reprend des engagements financiers. Le nouveau fait est la clôture effective, distincte de l'accord d'août et des autorisations de décembre.",
+      "priority": "high",
+      "ticker": "NYSE American:GTE, TSX:GTE, LSE:GTE, EURONEXT:MAU",
+      "sources": [
+        "https://mfn.se/one/a/gran-tierra-energy/gran-tierra-energy-inc-completes-sale-of-colombian-and-ecuadorian-businesses-and-announces-fully-funded-debt-free-2027-program-0809407f",
+        "https://www.stocktitan.net/news/GTE/gran-tierra-energy-inc-completes-sale-of-colombian-and-ecuadorian-6h7oyvbcjd4z.html",
+        "https://www.sec.gov/Archives/edgar/data/1273441/000110465926090711/tm2622187d1_ex99-1.htm"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Prix du pétrole et du gaz non couverts en 2027 chez GTE, consommation de trésorerie, échec des forages en Azerbaïdjan, créance différée non garantie exigible le 15 décembre 2027 ; chez M&P, intégration, risque pays, service et refinancement des dettes reprises. Vérifier bilan post-clôture de chaque groupe, production, résultats des deux forages prévus en 2027 et encaissement de la créance."
+    },
     {
       "id": "2026-12-16-edit-beam-cas9-option",
       "published_at": "2026-12-16T22:14:00Z",
@@ -693,21 +708,6 @@
       ],
       "horizon": "24–60 mois",
       "risks": "Acquisition VAC non finalisée, autorisations, financement public non engagé définitivement, faisabilité, contrats d’achat non fermes et concurrence. Vérifier clôture, engagements de financement et contrats."
-    },
-    {
-      "id": "2026-12-15-odrs-first-closing-change-control",
-      "published_at": "2026-12-15T20:49:00Z",
-      "title": "Outdoor Specialty Products (ODRS) : prise de contrôle effective et dilution massive",
-      "summary": "Le formulaire 8-K rendu public le 15 décembre à 20:49 UTC confirme le premier versement de 1 M USD par Quantum Qualified Opportunity Fund le 9 décembre et l’émission de 16 268 028 actions le 10 décembre, entraînant un changement de contrôle. Une seconde tranche de 500 000 USD moins 41 000 USD de frais prépayés est prévue le 18 décembre contre 8 134 014 actions supplémentaires. Si elle aboutit, le fonds détiendrait 95 % des actions ordinaires avant les émissions liées aux actions préférentielles de série A. La recapitalisation réduit la contrainte de liquidité mais concentre le capital. Le nouvel élément est la confirmation réglementaire de la réalisation de la première tranche, distincte du projet annoncé en octobre.",
-      "priority": "high",
-      "ticker": "ODRS",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1610718/000109690626001986/odrs-20261209_8k.htm",
-        "https://www.stocktitan.net/sec-filings/ODRS/8-k-outdoor-specialty-products-inc-reports-material-event-7e6704645d14.html",
-        "https://www.stocktitan.net/sec-filings/ODRS/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dilution, contrôle concentré, faible liquidité OTC, activité historique marginale, incertitude sur la seconde tranche et la stratégie du nouvel actionnaire. Vérifier la clôture du 18 décembre, le capital pleinement dilué et les futurs comptes."
     }
   ]
 }

@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-odrs-first-closing-change-control",
+      "published_at": "2026-12-15T20:49:00Z",
+      "title": "Outdoor Specialty Products (ODRS) : prise de contrôle effective et dilution massive",
+      "summary": "Le formulaire 8-K rendu public le 15 décembre à 20:49 UTC confirme le premier versement de 1 M USD par Quantum Qualified Opportunity Fund le 9 décembre et l’émission de 16 268 028 actions le 10 décembre, entraînant un changement de contrôle. Une seconde tranche de 500 000 USD moins 41 000 USD de frais prépayés est prévue le 18 décembre contre 8 134 014 actions supplémentaires. Si elle aboutit, le fonds détiendrait 95 % des actions ordinaires avant les émissions liées aux actions préférentielles de série A. La recapitalisation réduit la contrainte de liquidité mais concentre le capital. Le nouvel élément est la confirmation réglementaire de la réalisation de la première tranche, distincte du projet annoncé en octobre.",
+      "priority": "high",
+      "ticker": "ODRS",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1610718/000109690626001986/odrs-20261209_8k.htm",
+        "https://www.stocktitan.net/sec-filings/ODRS/8-k-outdoor-specialty-products-inc-reports-material-event-7e6704645d14.html",
+        "https://www.stocktitan.net/sec-filings/ODRS/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, contrôle concentré, faible liquidité OTC, activité historique marginale, incertitude sur la seconde tranche et la stratégie du nouvel actionnaire. Vérifier la clôture du 18 décembre, le capital pleinement dilué et les futurs comptes."
+    },
+    {
       "id": "2026-12-15-cuen-q3-going-concern",
       "published_at": "2026-12-15T20:15:00Z",
       "title": "Cuentas (CUEN) : perte de 2,395 M USD et continuité d’exploitation menacée",
