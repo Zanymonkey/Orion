@@ -1563,6 +1563,9 @@ public final class RuntimeSmoke extends Instrumentation {
             PublicAlertInbox.Bulletin saved = PublicAlertInbox.cached(context, now);
             check(saved != null && saved.date().equals(now) && saved.entries().size() == 5,
                     "Invalid fetch preserves last valid dated bulletin and deduplicated IDs");
+            check(OrionWidget.body(context, 3).contains("Priorité fictive A")
+                            && OrionWidget.body(context, 3).contains("5 alertes dans le flux"),
+                    "Widget reads the same deduplicated bulletin as the inbox");
             check(WidgetStatus.freshness(saved.date().toString(), now.plusSeconds(49 * 3600), 48).startsWith("Périmé"),
                     "Dated cache becomes stale");
 
@@ -1572,6 +1575,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     .put("alerts", new org.json.JSONArray());
             check(cache.edit().putInt(PublicAlertInbox.KEY, 42).commit(), "Corrupt bulletin type");
             check(PublicAlertInbox.cached(context, now) == null, "Wrong bulletin type is unavailable");
+            check(OrionWidget.body(context, 3).contains("illisible")
+                            && !OrionWidget.body(context, 3).contains("Priorité fictive A"),
+                    "Corrupt bulletin hides orphaned widget headline");
             try {
                 PublicAlertInbox.accept(context, older, now);
                 throw new AssertionError("Rollback accepted with valid metadata");
@@ -1583,6 +1589,12 @@ public final class RuntimeSmoke extends Instrumentation {
                 throw new AssertionError("Rollback accepted with valid embedded date");
             } catch (IllegalArgumentException expected) { /* preserve the embedded bound */ }
             check(saved.equals(PublicAlertInbox.cached(context, now)), "Valid bulletin survives either rollback");
+            check(cache.edit().putString("alert_title", "Métadonnée fictive divergente")
+                            .putInt("alerts_count", 99).commit(), "Seed inconsistent widget metadata");
+            check(OrionWidget.body(context, 3).contains("Priorité fictive A")
+                            && OrionWidget.body(context, 3).contains("5 alertes dans le flux")
+                            && !OrionWidget.body(context, 3).contains("divergente"),
+                    "Valid canonical bulletin is independent of corrupt display metadata");
             PublicAlertInbox.accept(context, data, now);
             check(saved.equals(PublicAlertInbox.cached(context, now))
                     && now.toString().equals(cache.getString("alerts_date", "")),
@@ -1856,14 +1868,19 @@ public final class RuntimeSmoke extends Instrumentation {
 
     private static void checkCompactWidgetLayout(Context context) {
         android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
-        String[] keys = {"alerts_date", "alert_title", "alert_published", "alerts_error"};
+        String[] keys = {PublicAlertInbox.KEY, "alerts_date", "alert_title", "alert_published", "alerts_error"};
         String[] before = new String[keys.length];
         for (int i = 0; i < keys.length; i++) before[i] = cache.getString(keys[i], null);
         String old = Instant.now().minusSeconds(49 * 3600).toString();
         try {
-            check(cache.edit().putString("alerts_date", old).putString("alert_published", old)
-                    .putString("alert_title", "Un long titre fictif doit céder de la place à la fraîcheur "
-                            + "des données et ne doit jamais chasser la navigation du widget.")
+            String title = "Un long titre fictif doit céder de la place à la fraîcheur "
+                    + "des données et ne doit jamais chasser la navigation du widget.";
+            String bulletin = "{\"schema_version\":1,\"updated_at\":\"" + old + "\",\"alerts\":["
+                    + "{\"id\":\"compact-fixture\",\"published_at\":\"" + old + "\",\"title\":\""
+                    + title + "\"}]}";
+            check(cache.edit().putString(PublicAlertInbox.KEY, bulletin)
+                    .putString("alerts_date", old).putString("alert_published", old)
+                    .putString("alert_title", title)
                     .putString("alerts_error", "fetch").commit(), "Seed compact widget");
             for (float scale : new float[]{1.0f, 1.5f}) {
                 android.content.res.Configuration config =
