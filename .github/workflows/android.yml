@@ -41,6 +41,11 @@ jobs:
           mkdir -p /tmp/orion-picker-navigation
           javac -encoding UTF-8 -d /tmp/orion-picker-navigation android/app/src/androidTest/java/org/orion/radar/PickerRootNavigation.java android/tests/PickerRootNavigationCheck.java
           java -cp /tmp/orion-picker-navigation org.orion.radar.PickerRootNavigationCheck
+      - name: Test bounded system picker cancellation
+        run: |
+          mkdir -p /tmp/orion-picker-cancel
+          javac -encoding UTF-8 -d /tmp/orion-picker-cancel android/app/src/androidTest/java/org/orion/radar/PickerCancellation.java android/tests/PickerCancellationCheck.java
+          java -cp /tmp/orion-picker-cancel org.orion.radar.PickerCancellationCheck
       - name: Test pure Java widget logic
         run: |
           mkdir -p /tmp/orion-widget-test
@@ -102,9 +107,10 @@ jobs:
       - name: Validate TWSE CSV with synthetic data
         run: |
           mkdir -p /tmp/orion-twse-test
-          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java android/tests/TwseRegistryRouteCheck.java android/app/src/main/java/org/orion/radar/TwseCloseOnly.java android/tests/TwseCloseOnlyCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseDailyQuote.java android/tests/TwseDailyQuoteCheck.java android/tests/TwseRegistryRouteCheck.java android/app/src/main/java/org/orion/radar/TwseQuoteCache.java android/tests/TwseQuoteCacheCheck.java android/app/src/main/java/org/orion/radar/TwseCloseOnly.java android/tests/TwseCloseOnlyCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseDailyQuoteCheck
           java -cp /tmp/orion-twse-test org.orion.radar.TwseRegistryRouteCheck
+          java -cp /tmp/orion-twse-test org.orion.radar.TwseQuoteCacheCheck
           java -cp /tmp/orion-twse-test org.orion.radar.TwseCloseOnlyCheck
           javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseRefreshPolicy.java android/tests/TwseRefreshPolicyCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseRefreshPolicyCheck

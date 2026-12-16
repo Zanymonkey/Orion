@@ -1048,9 +1048,20 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(open != null && open.isEnabled() && open.performClick(), "Open the real picker: " + label);
             });
             waitForForeground(ui, RuntimeSmoke::documentPicker, "System DocumentsUI visible for " + label);
-            check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK),
-                    "Cancel the system picker with Back");
-            waitForForeground(ui, ownPackage::equals, "Return to ORION without a file selection");
+            PickerCancellation.cancel(
+                    () -> {
+                        check(documentPicker(foregroundPackage(ui)), "DocumentsUI foreground before Back");
+                        check(ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK),
+                                "Cancel the system picker with Back");
+                    },
+                    () -> waitForForeground(ui, ownPackage::equals, "Return to ORION without a file selection"),
+                    () -> documentPicker(foregroundPackage(ui)),
+                    () -> ownPackage.equals(foregroundPackage(ui)),
+                    first -> {
+                        Bundle diagnostic = new Bundle();
+                        diagnostic.putString("ORION_PICKER_CANCEL_RECOVERY", label + ": " + first.getMessage());
+                        sendStatus(0, diagnostic);
+                    });
             waitForIdleSync();
             checkUi(() -> {
                 View content = activity.getWindow().getDecorView();
@@ -1798,6 +1809,59 @@ public final class RuntimeSmoke extends Instrumentation {
         check(calls[0] == 1 && failure.quote() == null, "Hon Hai does not use a fallback not validated for this listing");
     }
 
+    private void checkTwseQuoteCache() {
+        Context context = getTargetContext();
+        var store = TwseQuoteActivity.cachePrefs(context);
+        check(TwseQuoteActivity.clearCache(context), "Clear synthetic TWSE cache");
+        LocalDate today = TwseDailyQuote.marketDate(Instant.now());
+        var quote = new TwseDailyQuote("2330", today, new BigDecimal("10"),
+                new BigDecimal("12"), new BigDecimal("9"), new BigDecimal("11"));
+        String hash = hexFixture('a');
+        var online = new TwseQuoteActivity.Fetched(quote, hash, quote.display(today, hash));
+        try {
+            check(TwseQuoteActivity.withLocalCache(context, "2330", online, today).quote() != null,
+                    "Primary reading remains associable under existing rules");
+            var unavailable = new TwseQuoteActivity.Fetched(null, "", "Source indisponible");
+            var retained = TwseQuoteActivity.withLocalCache(context, "2330", unavailable, today);
+            check(retained.quote() == null && retained.text().contains("Source indisponible")
+                    && retained.text().contains("lecture seule") && retained.text().contains(hash),
+                    "Outage keeps a descriptive cache with original provenance");
+            check(TwseQuoteActivity.withLocalCache(context, "2317", unavailable, today).text().equals(unavailable.text()),
+                    "No cross-listing substitution");
+            var old = new TwseDailyQuote("2330", today.minusDays(1), quote.open(), quote.high(), quote.low(), quote.close());
+            var older = new TwseQuoteActivity.Fetched(old, hash, old.display(today, hash));
+            check(TwseQuoteActivity.withLocalCache(context, "2330", older, today).quote() == null
+                    && TwseQuoteActivity.cacheText(context, "2330", today).contains(today.toString()),
+                    "An older export does not replace the retained session");
+            check(TwseQuoteActivity.cacheText(context, "2330", today.minusDays(1)).isEmpty(),
+                    "A future cache is not displayed after a clock correction");
+            Activity routed = startActivitySync(TwseQuoteActivity.forRegistrySelection(context, "XTAI:2330")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            try {
+                runOnMainSync(() -> {
+                    View screen = routed.getWindow().getDecorView();
+                    findButton(screen, "Voir la dernière clôture conservée").performClick();
+                    check(containsText(screen, "lecture seule") && containsText(screen, hash)
+                            && !findButton(screen, "Associer cette clôture à une position locale").isEnabled(),
+                            "Cached quote is read-only on the native screen");
+                    var field = (android.widget.EditText) screen.findViewById(R.id.twse_quote_code);
+                    field.setText("2317");
+                    check(!containsText(screen, hash), "Editing the code removes the old result");
+                    findButton(screen, "Voir la dernière clôture conservée").performClick();
+                    check(containsText(screen, "Aucune copie locale exploitable"), "Other listing has no cache");
+                    findButton(screen, "Effacer les clôtures conservées").performClick();
+                    check(containsText(screen, "Clôtures conservées effacées."), "Explicit cache erasure");
+                });
+            } finally { runOnMainSync(routed::finish); }
+            check(store.getAll().isEmpty(), "Erasure removed the entire dedicated store");
+            check(store.edit().putInt("2330", 42).commit(), "Inject a corrupt cache");
+            check(TwseQuoteActivity.cacheText(context, "2330", today).isEmpty()
+                    && TwseQuoteActivity.withLocalCache(context, "2330", online, today).quote() != null
+                    && TwseQuoteActivity.cacheText(context, "2330", today).contains(hash),
+                    "Corrupt cache is ignored and a valid response restores it");
+        } finally { TwseQuoteActivity.clearCache(context); }
+    }
+
     private static String hexFixture(char digit) {
         char[] chars = new char[64];
         java.util.Arrays.fill(chars, digit);
@@ -2000,6 +2064,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkCorruptPositionRecords(getTargetContext());
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
+            checkTwseQuoteCache();
             checkTwsePositionAssociation(getTargetContext());
             checkTwseRefresh(getTargetContext());
             checkTwseBasis(getTargetContext());
