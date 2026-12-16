@@ -31,6 +31,21 @@ class ApkUpdateCheck(unittest.TestCase):
         self.assertEqual(receipt["certificate_sha256"], CERT)
         self.assertEqual(receipt["apk_sha256"], hashlib.sha256(b"not an APK; SDK output is mocked").hexdigest())
 
+    def test_mutation_during_sdk_checks(self):
+        for changed_by in ("apksigner", "aapt"):
+            with self.subTest(tool=changed_by), tempfile.TemporaryDirectory() as tmp:
+                apk = Path(tmp) / "fixture.apk"
+                apk.write_bytes(b"original fixture")
+
+                def sdk_output(sdk, tool, *args):
+                    if tool == changed_by:
+                        apk.write_bytes(b"modified fixture")
+                    return REPORT if tool == "apksigner" else BADGING
+
+                with patch.dict(P["apk_details"].__globals__, {"sdk_output": sdk_output}):
+                    with self.assertRaisesRegex(ValueError, "APK changed during SDK verification"):
+                        P["apk_details"](Path(tmp), apk)
+
     def test_invalid_manifest(self):
         for bad in (BADGING.replace("'35'", "'34'"), BADGING.replace("targetSdkVersion:'35'\n", ""),
                     BADGING + "targetSdkVersion:'35'\n", BADGING.replace("'26'", "'25'"),

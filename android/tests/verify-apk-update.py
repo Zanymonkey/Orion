@@ -21,6 +21,10 @@ def sdk_output(build_tools, tool, *args):
 
 
 def apk_details(build_tools, apk):
+    if not apk.is_file():
+        raise ValueError("Expected a regular APK file")
+    with apk.open("rb") as stream:
+        initial_digest = hashlib.file_digest(stream, "sha256").hexdigest()
     cert_report = sdk_output(build_tools, "apksigner", "verify", "--print-certs", apk)
     signers = re.findall(r"^Signer #[0-9]+ certificate SHA-256 digest: (\S+)$",
                          cert_report, re.MULTILINE)
@@ -45,6 +49,8 @@ def apk_details(build_tools, apk):
     debug = "application-debuggable" in badging.splitlines()
     with apk.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if digest != initial_digest:
+        raise ValueError("APK changed during SDK verification")
     return dict(package=PACKAGE, version_code=version, min_sdk=26, target_sdk=35, debug=debug,
                 apk_sha256=digest, certificate_sha256=signers[0])
 

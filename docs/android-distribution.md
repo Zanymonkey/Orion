@@ -255,3 +255,14 @@ Le comparateur de contenu exige deux fichiers réguliers distincts, y compris au
 Les cinq tests synthétiques du comparateur sont désormais exécutés avant la répétition de signature CI. Deux nouveaux tests reproduisent trois refus auparavant manquants (lien physique, modification de chacun des APK après inventaire). Échecs reproduits avant correction ; cinq tests locaux réussis après correction. Aucune clé permanente, aucun appareil physique ni donnée de marché réelle utilisés. Pas de nouvelle permission, source, licence, dépendance, tâche, rétention ou publication d'APK. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; quota global du compte inaccessible.
 
 Prochaine reprise : vérifier la CI exacte du candidat avant fusion, puis poursuivre les parcours financiers autorisés et la distribution Android durable. Les alertes automatiques sur clôtures TWSE brutes restent désactivées.
+
+
+## Stabilité du reçu SDK — 16 décembre 2026
+
+PR 66 intégrée ; [CI candidate 49678394753](https://github.com/Zanymonkey/Orion/actions/runs/49678394753) et [CI main 49687838601](https://github.com/Zanymonkey/Orion/actions/runs/49687838601) réussies. Reprise depuis main `0e1e379c9d927f822774418e0322797e95e82cf1`, qui ajoute une publication macro indépendante ; aucune PR ouverte au contrôle. Aucun relancement des CI existantes.
+
+Le vérificateur de certificat et de manifeste exige maintenant un fichier régulier et calcule le SHA-256 avant les outils SDK, puis après leur lecture. Un changement persistant pendant apksigner ou aapt invalide le reçu, aussi bien pour le candidat que pour l'APK précédent. Les contrôles de certificat indépendant, de manifeste, de version, d'alignement et de contenu restent obligatoires. Ce contrôle ne garantit pas la résistance aux substitutions temporaires ou concurrentes malveillantes : utiliser des APK stables dans un répertoire privé.
+
+Six tests Python locaux réussis sur les fichiers exacts, dont un nouveau test avec deux mutations synthétiques reproduites en échec avant correction. Les outils SDK y sont simulés ; CI Android API 26/35 requise avant fusion. Aucun essai physique, certificat permanent ou nouveau cours réel. Aucun changement de fournisseur, droit, dépendance, horaire, rétention ou publication d'APK. [Runners standard publics gratuits](https://docs.github.com/en/actions/concepts/billing-and-usage). Stockage du dépôt : 165 artefacts actifs, 19 682 621 octets ; quota global du compte inaccessible.
+
+Prochaine reprise : vérifier la CI exacte du candidat, puis poursuivre la distribution avec garde privée de la clé et les parcours financiers intégrés. Les alertes automatiques TWSE restent désactivées.
