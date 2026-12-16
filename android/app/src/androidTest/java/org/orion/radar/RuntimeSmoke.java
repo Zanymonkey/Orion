@@ -150,6 +150,43 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static void checkWidgetSettingsIsolation(Context context) {
+        var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+        var cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+        // Use separate keys and restore the original typed values, even after a failure.
+        var old = settings.getAll();
+        var oldCache = cache.getAll();
+        try {
+            check(settings.edit().putString(OrionWidget.PAGE_MASK, "63")
+                    .putString(OrionWidget.PORTFOLIO_VISIBLE, "true")
+                    .putInt(StrategyWidgetSummary.KEY, 42).commit(), "Corrupt settings fixture");
+            check(cache.edit().putInt("alerts_error", 42).commit(), "Corrupt alert cache fixture");
+            check(WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK) == 1, "Only radar on corrupt mask");
+            check(OrionWidget.body(context, 1).equals("Ouvrir les positions locales dans ORION."), "Consent fails closed");
+            check(OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY), "Unreadable strategy snapshot hidden");
+            check(OrionWidget.body(context, 3).contains("illisibles"), "Alert failure isolated");
+            check(OrionWidget.body(context, 4).equals("Assistant local non intégré."), "Unrelated page remains accessible");
+            check(settings.getString(OrionWidget.PORTFOLIO_VISIBLE, "").equals("true"), "No implicit consent repair");
+            check(cache.getInt("alerts_error", 0) == 42, "Cache not silently overwritten");
+        } finally {
+            var restore = settings.edit();
+            for (String key : new String[] {OrionWidget.PAGE_MASK, OrionWidget.PORTFOLIO_VISIBLE, StrategyWidgetSummary.KEY}) {
+                Object value = old.get(key);
+                if (value == null) restore.remove(key);
+                else if (value instanceof Integer n) restore.putInt(key, n);
+                else if (value instanceof Boolean b) restore.putBoolean(key, b);
+                else if (value instanceof String v) restore.putString(key, v);
+            }
+            restore.commit();
+            Object value = oldCache.get("alerts_error");
+            var restoreCache = cache.edit();
+            if (value == null) restoreCache.remove("alerts_error");
+            else if (value instanceof String v) restoreCache.putString("alerts_error", v);
+            else if (value instanceof Integer n) restoreCache.putInt("alerts_error", n);
+            restoreCache.commit();
+        }
+    }
+
     private static void checkHistoryImport() throws Exception {
         LocalDate start = LocalDate.of(2026, 1, 1);
         StringBuilder json = new StringBuilder("{\"symbol\":\"TEST\",\"currency\":\"EUR\","
@@ -1702,6 +1739,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 checkRadarDuringOutage(getTargetContext());
                 checkCompactWidgetLayout(getTargetContext());
                 checkFxWidgetCache(getTargetContext());
+                checkWidgetSettingsIsolation(getTargetContext());
             });
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);

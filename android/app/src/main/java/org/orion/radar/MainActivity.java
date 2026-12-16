@@ -104,9 +104,9 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             CheckBox option = new CheckBox(this);
             option.setText(OrionWidget.PAGES[i]);
             option.setTextColor(Color.WHITE);
-            option.setChecked((WidgetStatus.mask(settings.getInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES)) & bit) != 0);
+            option.setChecked((WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK) & bit) != 0);
             option.setOnCheckedChangeListener((button, checked) -> {
-                int oldMask = WidgetStatus.mask(settings.getInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES));
+                int oldMask = WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK);
                 int updated = checked ? oldMask | bit : oldMask & ~bit;
                 if (updated == 0) {
                     button.setChecked(true);
@@ -121,7 +121,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         CheckBox portfolio = new CheckBox(this);
         portfolio.setText("Afficher le résumé du portefeuille dans le widget");
         portfolio.setTextColor(Color.WHITE);
-        portfolio.setChecked(settings.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false));
+        portfolio.setChecked(WidgetSettings.consent(settings.getAll(), OrionWidget.PORTFOLIO_VISIBLE));
         portfolio.setOnCheckedChangeListener((button, checked) -> {
             settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, checked).apply();
             OrionWidget.renderAll(this);
