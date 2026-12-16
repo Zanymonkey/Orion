@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-de-zew-december-industrial-divergence",
+      "published_at": "2026-12-15T10:05:00Z",
+      "title": "Allemagne : recul marqué du ZEW et divergence de la production industrielle européenne",
+      "summary": "Le ZEW de décembre chute de 35,6 à 24,0 points, sous les prévisions consultées (environ 31–31,5), et la situation actuelle allemande recule à −38,1. Les attentes pour la zone euro passent de 26,5 à 21,6. Eurostat indique, dans son communiqué daté du 15 décembre, une production industrielle en octobre de +0,2 % sur un mois dans la zone euro, mais −3,2 % en Allemagne et −3,0 % pour les biens de consommation durables de la zone euro, contre +1,4 % pour les biens d’équipement. Cette divergence suggère une reprise fragile et hétérogène, avec risque sur les cycliques allemandes, le crédit et les marges, malgré la résilience relative des biens d’équipement. L’enquête ZEW ne constitue pas une prévision certaine.",
+      "priority": "medium",
+      "sources": [
+        "https://www.zew.de/en/press/latest-press-releases/indicator-of-economic-sentiment-experiences-year-end-decline",
+        "https://www.zew.de/en/press/latest-press-releases/2026-release-dates-for-zew-indicator-of-economic-sentiment-fixed",
+        "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-15122026-ap",
+        "https://www.globalinstituteoftrading.com/research/economic-calendar?currency=EUR&date=2026-12-04&days=0"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquête volatile et révisions statistiques; commandes, énergie, demande extérieure et politique monétaire peuvent inverser le signal. Vérifier PMI du 16 décembre, décision BCE du 17 décembre, commandes et résultats des industriels. Les effets sur actions, obligations et euro ne sont pas garantis. Le calendrier Eurostat consulté diverge de la date du communiqué; le ZEW est le déclencheur horodaté."
+    },
+    {
+      "id": "2026-12-15-9163-nareru-mbo-tender",
+      "published_at": "2026-12-15T07:00:00Z",
+      "title": "Nareru Group : offre de rachat à 3 220 JPY par action et projet de retrait de cote",
+      "summary": "AP97 annonce une offre publique sur Nareru Group à 3 220 JPY par action, du 16 décembre 2026 au 2 février 2027. Le conseil de la cible soutient l’opération; la sortie de cote est envisagée si l’offre réussit. La privatisation modifierait durablement l’accès au capital de cette société de services et l’exposition des actionnaires minoritaires.",
+      "priority": "high",
+      "ticker": "TSE:9163",
+      "sources": [
+        "https://ufocatch.com/document/TD2026121500323",
+        "https://komori.app/company/9163/disclosure/20261214596407"
+      ],
+      "horizon": "1–6 mois pour l’offre; impact durable sur la cotation",
+      "risks": "Échec ou modification de l’offre, seuil d’apport, liquidité et modalités de retrait obligatoire. Vérifier les documents réglementaires définitifs, les conditions suspensives et le résultat de l’offre. Le prix d’offre n’est pas garanti."
+    },
+    {
       "id": "2026-12-15-envipco-uk-supermarket-final-contract",
       "published_at": "2026-12-15T07:00:00Z",
       "title": "Envipco : contrat définitif avec une grande chaîne de supermarchés britannique",

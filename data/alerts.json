@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T11:58:55Z",
+  "updated_at": "2026-12-16T12:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-16-elo-iska-iska-dsb97-stepout",
+      "published_at": "2026-12-16T12:00:00Z",
+      "title": "Eloro Resources : extension minéralisée argent-plomb-zinc à Iska Iska",
+      "summary": "Le forage d’extension DSB-97 en Bolivie recoupe 76,50 m à 127,29 g/t d’argent, 2,28 % de plomb et 1,16 % de zinc, dont 10 m à 903,43 g/t d’argent. Le forage se situe en bordure de la fosse initiale envisagée à Santa Barbara. L’extension pourrait améliorer les ressources et l’économie de la future fosse ; le groupe annonce aussi une inclusion récente dans l’indice sous-jacent de l’ETF Amplify Junior Silver Miners. Le rapprochement First Majestic–Endeavour annoncé plus tôt est un signal sectoriel distinct, sans lien contractuel établi avec Eloro.",
+      "priority": "medium",
+      "ticker": "TSX:ELO, OTCQX:ELRRF",
+      "sources": [
+        "https://www.newsfilecorp.com/release/328938/Eloro-Resources-Drill-Hole-DSB97-Intersects-76.50-metres-Grading-127.29-gt-Silver-2.28-Lead-and-1.16-Zn-169.74-g-Ag-eqt-Including-10.00-metres-Grading-903.43-gt-Silver-15.66-Lead-and-3.09-Zinc-1048.12-g-Ag-eqt-in-Expansion-Drilling-at-Its-I?k=",
+        "https://www.stockwatch.com/News/Item/Z-C%21ELO-3893758/C/ELO"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Longueurs de forage et non épaisseurs vraies démontrées ; continuité géologique, récupération métallurgique, permis boliviens, financement et dilution. Aucun gain de réserves ni rentabilité démontré. Vérifier étude économique préliminaire, ressources révisées, ratio de décapage et coûts."
+    },
+    {
+      "id": "2026-12-16-xene-x-nova2-phase3-mdd",
+      "published_at": "2026-12-16T12:00:00Z",
+      "title": "Xenon : résultat positif de phase 3 dans la dépression, avec un risque de tolérance",
+      "summary": "Xenon annonce que X-NOVA2 (357 participants) atteint son critère principal : différence de −3,94 points contre placebo sur HAMD-17 à six semaines (p=0,00000052). Un effet statistiquement significatif est observé dès la première semaine. L’azetukalner, déjà en cours d’évaluation réglementaire américaine pour les crises focales, pourrait ouvrir un marché supplémentaire en psychiatrie. Réunion FDA prévue au T1 2027 pour discuter de la suite et de la reprise des recrutements.",
+      "priority": "high",
+      "ticker": "NASDAQ:XENE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422469/33485/en/xenon-announces-positive-topline-data-from-phase-3-x-nova2-trial-of-azetukalner-in-major-depressive-disorder.html",
+        "https://investor.xenon-pharma.com/news-releases/news-release-details/xenon-reports-q3-2026-financial-results-and-provides-business",
+        "https://clinicaltrials.gov/study/NCT06775379"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Arrêts pour événements indésirables : 19,8 % sous traitement contre 1,7 % sous placebo ; hallucinations 3,4 % contre 0,6 %. Données préliminaires de l’émetteur, bénéfice clinique durable et autorisation non établis. Vérifier données intégrales, reproductibilité, réunion FDA, reprise des essais et conditions de commercialisation."
+    },
     {
       "id": "2026-12-16-ag-exk-definitive-acquisition",
       "published_at": "2026-12-16T11:00:00Z",
@@ -673,35 +702,6 @@
       ],
       "horizon": "12–60 mois",
       "risks": "Montant et marges inconnus; migration des systèmes, sécurité, conformité bancaire, intégration d’Ohpen et transfert de personnel prévu au T4 2027. Vérifier réalisation de la participation Rabobank, autres clients et rentabilité effective."
-    },
-    {
-      "id": "2026-12-15-de-zew-december-industrial-divergence",
-      "published_at": "2026-12-15T10:05:00Z",
-      "title": "Allemagne : recul marqué du ZEW et divergence de la production industrielle européenne",
-      "summary": "Le ZEW de décembre chute de 35,6 à 24,0 points, sous les prévisions consultées (environ 31–31,5), et la situation actuelle allemande recule à −38,1. Les attentes pour la zone euro passent de 26,5 à 21,6. Eurostat indique, dans son communiqué daté du 15 décembre, une production industrielle en octobre de +0,2 % sur un mois dans la zone euro, mais −3,2 % en Allemagne et −3,0 % pour les biens de consommation durables de la zone euro, contre +1,4 % pour les biens d’équipement. Cette divergence suggère une reprise fragile et hétérogène, avec risque sur les cycliques allemandes, le crédit et les marges, malgré la résilience relative des biens d’équipement. L’enquête ZEW ne constitue pas une prévision certaine.",
-      "priority": "medium",
-      "sources": [
-        "https://www.zew.de/en/press/latest-press-releases/indicator-of-economic-sentiment-experiences-year-end-decline",
-        "https://www.zew.de/en/press/latest-press-releases/2026-release-dates-for-zew-indicator-of-economic-sentiment-fixed",
-        "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-15122026-ap",
-        "https://www.globalinstituteoftrading.com/research/economic-calendar?currency=EUR&date=2026-12-04&days=0"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquête volatile et révisions statistiques; commandes, énergie, demande extérieure et politique monétaire peuvent inverser le signal. Vérifier PMI du 16 décembre, décision BCE du 17 décembre, commandes et résultats des industriels. Les effets sur actions, obligations et euro ne sont pas garantis. Le calendrier Eurostat consulté diverge de la date du communiqué; le ZEW est le déclencheur horodaté."
-    },
-    {
-      "id": "2026-12-15-9163-nareru-mbo-tender",
-      "published_at": "2026-12-15T07:00:00Z",
-      "title": "Nareru Group : offre de rachat à 3 220 JPY par action et projet de retrait de cote",
-      "summary": "AP97 annonce une offre publique sur Nareru Group à 3 220 JPY par action, du 16 décembre 2026 au 2 février 2027. Le conseil de la cible soutient l’opération; la sortie de cote est envisagée si l’offre réussit. La privatisation modifierait durablement l’accès au capital de cette société de services et l’exposition des actionnaires minoritaires.",
-      "priority": "high",
-      "ticker": "TSE:9163",
-      "sources": [
-        "https://ufocatch.com/document/TD2026121500323",
-        "https://komori.app/company/9163/disclosure/20261214596407"
-      ],
-      "horizon": "1–6 mois pour l’offre; impact durable sur la cotation",
-      "risks": "Échec ou modification de l’offre, seuil d’apport, liquidité et modalités de retrait obligatoire. Vérifier les documents réglementaires définitifs, les conditions suspensives et le résultat de l’offre. Le prix d’offre n’est pas garanti."
     }
   ]
 }
