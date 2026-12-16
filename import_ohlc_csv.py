@@ -15,6 +15,8 @@ import unicodedata
 MAX_BYTES = 5_000_000
 MAX_BARS = 20_000
 FIELDS = ("date", "open", "high", "low", "close")
+# Match the native Android CSV price grammar before binary-float conversion.
+DECIMAL = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
 REPO = pathlib.Path(__file__).resolve().parent
 
 
@@ -51,8 +53,11 @@ def convert(raw, *, symbol, currency, source, adjusted=False, declared_raw=False
             raise ValueError(f"Ligne {rows.line_num} : date invalide.") from exc
         if session > today or day in bars:
             raise ValueError(f"Ligne {rows.line_num} : date future ou en double.")
+        cells = [cell.strip() for cell in row[1:5]]
+        if any(len(cell) > 40 or DECIMAL.fullmatch(cell) is None for cell in cells):
+            raise ValueError(f"Ligne {rows.line_num} : prix invalide.")
         try:
-            opening, high, low, close = prices = [float(cell.strip()) for cell in row[1:5]]
+            opening, high, low, close = prices = [float(cell) for cell in cells]
         except ValueError as exc:
             raise ValueError(f"Ligne {rows.line_num} : prix invalide.") from exc
         if not all(math.isfinite(p) and p > 0 for p in prices) or not (

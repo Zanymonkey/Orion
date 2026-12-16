@@ -16,6 +16,7 @@ on:
       - export_twse_history.py
       - test_export_twse_history.py
       - test_import_ohlc_csv.py
+      - test_csv_price_grammar.py
       - collector.py
       - twse_disclosures.py
       - test_twse_disclosures.py
