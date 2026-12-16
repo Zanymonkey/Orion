@@ -50,8 +50,13 @@ final class PositionBook {
             return isTwse() ? TwseDailyQuote.marketDate(now) : now.atZone(ZoneOffset.UTC).toLocalDate();
         }
 
+        boolean historical(Instant now) {
+            return PositionQuoteDates.historical(date, referenceDate(now));
+        }
+
         boolean fresh(Instant now) {
             LocalDate today = referenceDate(now);
+            if (!PositionQuoteDates.historical(date, today)) return false;
             if (isTwse()) return TwseDailyQuote.recent(date, today);
             long age = ChronoUnit.DAYS.between(date, today);
             return age >= 0 && age <= 7;
@@ -92,12 +97,14 @@ final class PositionBook {
                     && !quote.date().equals(twseBasisSession);
         }
 
-        BigDecimal unrealized() {
-            return comparisonBlock() == null ? quote.close().subtract(entry).multiply(quantity) : null;
+        BigDecimal unrealized(Instant now) {
+            return comparisonBlock() == null && quote.historical(now)
+                    ? quote.close().subtract(entry).multiply(quantity) : null;
         }
 
         String status(Instant now) {
             if (quote == null) return "Aucune clôture associée.";
+            if (!quote.historical(now)) return "Date de clôture future ou invalide. Aucun constat de seuil.";
             if (!quote.fresh(now)) return "Clôture hors fenêtre de " + (quote.isTwse() ? "4" : "7") + " jours. Aucun constat de seuil actuel.";
             String block = comparisonBlock();
             if (block != null) return block + " Aucun constat de seuil.";
@@ -247,7 +254,7 @@ final class PositionBook {
         for (int i = 0; i < rows.length(); i++) {
             Position position = decode(rows.getJSONObject(i));
             Quote quote = position.quote();
-            if (quote != null && (quote.date().isAfter(quote.referenceDate(now))
+            if (quote != null && (!quote.historical(now)
                     || quote.source().chars().anyMatch(Character::isISOControl)))
                 throw new IllegalArgumentException("Clôture invalide.");
             if (unique.put(position.asset().key(), position) != null)

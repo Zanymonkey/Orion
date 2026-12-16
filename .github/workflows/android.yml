@@ -91,6 +91,8 @@ jobs:
           mkdir -p /tmp/orion-portfolio-test
           javac -encoding UTF-8 -d /tmp/orion-portfolio-test android/app/src/main/java/org/orion/radar/PortfolioSummary.java android/tests/PortfolioSummaryCheck.java
           java -cp /tmp/orion-portfolio-test org.orion.radar.PortfolioSummaryCheck
+          javac -encoding UTF-8 -d /tmp/orion-portfolio-test android/app/src/main/java/org/orion/radar/PositionQuoteDates.java android/tests/PositionQuoteDatesCheck.java
+          java -cp /tmp/orion-portfolio-test org.orion.radar.PositionQuoteDatesCheck
       - name: Validate TWSE CSV with synthetic data
         run: |
           mkdir -p /tmp/orion-twse-test
