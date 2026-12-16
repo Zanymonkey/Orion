@@ -24,6 +24,11 @@ class DistributionCheck(unittest.TestCase):
         self.unsigned.write_bytes(b"prepared fixture")
         self.signed.write_bytes(b"signed fixture")
         self.previous.touch()
+        self.previous_digest = hashlib.sha256(b"").hexdigest()
+        # Only the synthetic preview fingerprint is substituted; the real pin is unchanged.
+        fixture_pin = patch.dict(P["PREVIEW_7D9913B"], {"apk_sha256": self.previous_digest})
+        fixture_pin.start()
+        self.addCleanup(fixture_pin.stop)
         self.signature = {"candidate": {"apk_sha256": SIGNED, "version_code": 3,
                                         "certificate_sha256": CERT, "debug": False,
                                         "package": "org.orion.radar"}, "previous": None}
@@ -43,7 +48,56 @@ class DistributionCheck(unittest.TestCase):
 
     def test_first_release_and_update(self):
         self.assertEqual(self.verify()["status"], "distribution_checks_passed")
+        self.signature["previous"] = self.previous_receipt()
         self.assertTrue(self.verify(self.previous)["alignment_verified"])
+
+    def previous_receipt(self):
+        return dict(self.signature["candidate"], apk_sha256=self.previous_digest, version_code=2)
+
+    def test_previous_receipt_must_match_requested_file(self):
+        for receipt in (None, dict(self.previous_receipt(), apk_sha256="d" * 64)):
+            with self.subTest(receipt=receipt):
+                self.signature["previous"] = receipt
+                with self.assertRaises(ValueError):
+                    self.verify(self.previous)
+        self.signature["previous"] = self.previous_receipt()
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_previous_change_during_verification_is_refused(self):
+        for phase in ("alignment", "payload"):
+            with self.subTest(phase=phase):
+                self.previous.write_bytes(b"")
+                self.signature["previous"] = self.previous_receipt()
+
+                def align(*args, **kwargs):
+                    if phase == "alignment":
+                        self.previous.write_bytes(b"replacement previous")
+                        self.signature["previous"]["apk_sha256"] = hashlib.sha256(
+                            self.previous.read_bytes()).hexdigest()
+
+                def receipt(*args):
+                    if str(args[0]).endswith("verify-release-payload.py"):
+                        if phase == "payload":
+                            self.previous.write_bytes(b"replacement previous")
+                        return self.payload
+                    return self.signature
+
+                with patch.object(subprocess, "run", side_effect=align), patch.dict(
+                        P["verify"].__globals__, {"run_json": receipt}):
+                    with self.assertRaises(ValueError):
+                        P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3,
+                                    previous=self.previous)
+
+    def test_preview_change_after_receipt_is_refused(self):
+        def preview(*args):
+            self.previous.write_bytes(b"replacement preview")
+            return P["PREVIEW_7D9913B"]
+
+        with patch.dict(P["verify"].__globals__, {"verified_preview": preview}):
+            with self.assertRaises(ValueError):
+                self.verify(legacy=self.previous)
+
 
     def test_wrong_preparation_digest(self):
         with self.assertRaises(ValueError):
