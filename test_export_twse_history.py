@@ -222,6 +222,61 @@ class MergeHistoryTests(unittest.TestCase):
             merge_main()
         self.assertEqual(self.a.read_bytes(), original_a)
 
+    def test_merge_adds_partial_private_archive(self):
+        from merge_twse_history import merge
+        for path in self.folder.glob("*.json"):
+            if path != self.last:
+                path.unlink()
+        day = (TODAY - timedelta(days=1)).isoformat()
+        obj = json.loads(self.last.read_text())
+        obj["date"] = day
+        (self.folder / f"twse-v3-{day}.json").write_text(json.dumps(obj))
+        # Standalone exports still need 15 sessions.
+        with self.assertRaises(ValueError):
+            history(self.folder, TODAY)
+        data = merge([self.a], "2330", TODAY, archive_dir=self.folder)
+        self.assertEqual(len(data["bars"]), 16)
+        self.assertTrue(all(type(row[k]) is float for row in data["bars"]
+                            for k in ("open", "high", "low", "close")))
+        with self.assertRaises(ValueError):
+            merge([self.a], "2330", TODAY)
+        self.assertEqual(data["bars"][-2]["date"], day)
+        self.assertFalse(data["adjusted"])
+        self.assertNotIn("price_basis", data)
+        self.assertEqual(data["bars"][-2]["csv_sha256"], "a" * 64)
+        for path in self.folder.glob("*.json"):
+            path.unlink()
+        with self.assertRaises(ValueError):
+            merge([self.a], "2330", TODAY, archive_dir=self.folder)
+
+    def test_partial_archive_conflict_and_invalid_price_refused(self):
+        from merge_twse_history import merge
+        obj = json.loads(self.last.read_text())
+        obj["rows"][0]["close"] = 10
+        self.last.write_text(json.dumps(obj))
+        with self.assertRaisesRegex(ValueError, "conflictuelle"):
+            merge([self.a], "2330", TODAY, archive_dir=self.folder)
+        obj["rows"][0].update(open=9007199254740993, high=9007199254740993,
+                              low=9007199254740993, close=9007199254740993)
+        self.last.write_text(json.dumps(obj))
+        with self.assertRaisesRegex(ValueError, "précision"):
+            history(self.folder, TODAY)
+        with self.assertRaisesRegex(ValueError, "précision"):
+            merge([self.a], "2330", TODAY, archive_dir=self.folder)
+
+    def test_merge_archive_cli_and_destination_guard(self):
+        from merge_twse_history import main as merge_main
+        argv = ["merge", "--code", "2330", "--input", str(self.a),
+                "--archive-dir", str(self.folder), "--output", str(self.out)]
+        with patch("merge_twse_history.taipei_today", return_value=TODAY):
+            with patch("sys.argv", argv):
+                merge_main()
+            self.assertEqual(len(json.loads(self.out.read_text())["bars"]), 15)
+            bad = self.folder / "result.json"
+            with patch("sys.argv", argv[:-1] + [str(bad)]), self.assertRaises(SystemExit):
+                merge_main()
+            self.assertFalse(bad.exists())
+
     def test_merge_refuses_invalid_paths(self):
         from merge_twse_history import merge
         link = self.folder.parent / "link.json"

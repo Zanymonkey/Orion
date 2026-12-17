@@ -203,3 +203,17 @@ empreintes, ni une autorisation de signaux automatiques. Ne pas publier ces
 fichiers ; utiliser une destination privée distincte des entrées. L'écriture
 est atomique sur le système de fichiers local ; aucun prix ou chemin privé
 n'est affiché par le programme. Tests synthétiques dans la CI Python existante.
+
+
+### Compléter un historique Android avec un petit stock de séances v3 (candidat)
+
+    python3 merge_twse_history.py --code 2330 --input /chemin/prive/android.json --archive-dir /chemin/prive/archives --output /chemin/prive/fusion.json
+
+Le dossier peut contenir de 1 à 2 000 séances valides pour le pilote sélectionné.
+Il compte comme une des deux à seize sources ; au moins un historique JSON
+complet est toujours nécessaire. Le seuil de 15 séances reste obligatoire pour
+l'export autonome, les entrées JSON et le résultat importable sur Android.
+La sortie doit rester hors du dossier des archives et distincte des entrées.
+Conflits, lacunes, dates, précision des nombres et provenance sont contrôlés
+sans requête supplémentaire. Aucun ajustement, signal automatique, portefeuille
+ou publication de cours. Tests synthétiques, CI exacte requise avant fusion.
