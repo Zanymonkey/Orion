@@ -2021,6 +2021,17 @@ public final class RuntimeSmoke extends Instrumentation {
         LocalDate today = LocalDate.of(2021, 1, 25);
         try {
             for (String code : new String[]{"2330", "2317"}) {
+                ResearchActivity emptyScreen = (ResearchActivity) startActivitySync(
+                        ResearchActivity.forPilotSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                try {
+                    runOnMainSync(() -> {
+                        View root = emptyScreen.getWindow().getDecorView();
+                        var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
+                        check(button != null && !button.isEnabled()
+                                && containsText(root, "0 / 250") && containsText(root, "Encore 15"),
+                                "Empty local history is explained and cannot launch an import");
+                    });
+                } finally { runOnMainSync(emptyScreen::finish); }
                 for (int i = 14; i >= 0; i--) {
                     var quote = new TwseDailyQuote(code, today.minusDays(i * 2), new BigDecimal("10"),
                             new BigDecimal("12"), new BigDecimal("9"), new BigDecimal(code.equals("2330") ? "11" : "10"));
@@ -2041,7 +2052,10 @@ public final class RuntimeSmoke extends Instrumentation {
                         ResearchActivity.forPilotSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 try {
                     runOnMainSync(() -> {
-                        var button = findButton(screen.getWindow().getDecorView(), ResearchActivity.LOCAL_TWSE_LABEL);
+                        View root = screen.getWindow().getDecorView();
+                        var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
+                        check(containsText(root, "15 / 250") && containsText(root, "2021-01-25")
+                                && containsText(root, "2020-12-28"), "Show actual retained dates before reading");
                         check(button != null && button.isEnabled() && button.performClick(), "Open the saved history locally");
                     });
                     awaitHistoryImport(screen);
@@ -2052,7 +2066,21 @@ public final class RuntimeSmoke extends Instrumentation {
                                 && !findButton(root, "Associer la clôture à une position").isEnabled()
                                 && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                                 "Local history opens the descriptive analysis without enabling trading features");
+                        check(findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled(),
+                                "Local import can be repeated after completion");
                     });
+                    // Simulate another screen deleting local data: the stale enabled
+                    // button must not launch an import on the next tap.
+                    if (code.equals("2317")) {
+                        check(TwseQuoteActivity.clearCache(context), "Erase retained data while screen is open");
+                        runOnMainSync(() -> {
+                            View root = screen.getWindow().getDecorView();
+                            var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
+                            button.performClick();
+                            check(!button.isEnabled() && containsText(root, "0 / 250"),
+                                    "Refresh readiness on tap after another screen clears the cache");
+                        });
+                    }
                 } finally { runOnMainSync(screen::finish); }
             }
         } finally { check(TwseQuoteActivity.clearCache(context), "Erase both local histories"); }

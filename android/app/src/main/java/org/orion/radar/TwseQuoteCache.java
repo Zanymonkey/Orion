@@ -71,6 +71,35 @@ final class TwseQuoteCache {
         return Collections.unmodifiableList(entries);
     }
 
+    // The local history may be incomplete, old or corrupt; never infer trading
+    // sessions or freshness from the count. The analysis remains descriptive.
+    static final int MIN_HISTORY = 15;
+    record HistoryStatus(boolean ready, String text) {}
+
+    static HistoryStatus unavailableHistory() {
+        return new HistoryStatus(false, "Historique local indisponible : données ou horloge incohérentes, ou stockage inaccessible.");
+    }
+
+    static HistoryStatus historyStatus(Object raw, String symbol, LocalDate today) {
+        try {
+            List<Entry> entries = history(raw, symbol, today);
+            int count = entries.size();
+            String description = "Historique local : " + count + " / " + MAX_HISTORY + " séances conservées.";
+            if (count > 0) {
+                LocalDate first = entries.get(0).quote().session();
+                LocalDate last = entries.get(count - 1).quote().session();
+                description += "\nDu " + first + " au " + last + " (dates de séance, Taïwan).";
+            }
+            if (count < MIN_HISTORY)
+                description += "\nEncore " + (MIN_HISTORY - count) + " séance(s) conservée(s) requise(s) pour analyser.";
+            else
+                description += "\nAnalyse descriptive disponible hors connexion.";
+            return new HistoryStatus(count >= MIN_HISTORY, description);
+        } catch (IllegalArgumentException invalid) {
+            return unavailableHistory();
+        }
+    }
+
     static String appendHistory(Object raw, Entry incoming, LocalDate today) {
         if (incoming == null || visible(incoming.encode(), incoming.quote().code(), today) == null)
             throw new IllegalArgumentException("Invalid incoming history entry");
