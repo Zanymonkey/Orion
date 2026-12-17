@@ -19,4 +19,11 @@ final class HistorySelection {
         if ("XTAI:2330".equals(key) || "XTAI:2317".equals(key)) return "TWD";
         return "";
     }
+
+    // A manually entered quote code identifies only an exact pilot listing.
+    static String pilotKeyForCode(String code) {
+        if (code == null) return "";
+        String candidate = "XTAI:" + code.trim();
+        return pilotCurrency(candidate).isEmpty() ? "" : candidate;
+    }
 }

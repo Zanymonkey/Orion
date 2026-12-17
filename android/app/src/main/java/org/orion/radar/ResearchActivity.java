@@ -64,13 +64,12 @@ public final class ResearchActivity extends Activity {
     private String widgetSnapshot = "";
     private static final String EXPECTED_SYMBOL = "org.orion.radar.expected_symbol";
     private String expectedSymbol;
-    private static final String EXPECTED_CURRENCY = "org.orion.radar.expected_currency";
     private String expectedCurrency;
 
     static Intent forPilotSelection(android.content.Context context, String key) {
         String currency = HistorySelection.pilotCurrency(key);
         if (currency.isEmpty()) throw new IllegalArgumentException("Unknown pilot listing");
-        return forSelection(context, key).putExtra(EXPECTED_CURRENCY, currency);
+        return forSelection(context, key);
     }
 
     static Intent forSelection(android.content.Context context, String key) {
@@ -93,11 +92,12 @@ public final class ResearchActivity extends Activity {
                 + "Le fichier est lu localement, sans être copié ni transmis.");
         content.addView(instructions);
         expectedSymbol = getIntent().getStringExtra(EXPECTED_SYMBOL);
-        expectedCurrency = getIntent().getStringExtra(EXPECTED_CURRENCY);
+        // The known unit belongs to the exact selected listing, not to the navigation route.
+        expectedCurrency = HistorySelection.pilotCurrency(expectedSymbol);
         if (expectedSymbol != null && !expectedSymbol.isEmpty()) {
             TextView selected = new TextView(this);
             selected.setText("Identité déclarée sélectionnée : " + expectedSymbol
-                    + (expectedCurrency == null ? "" : "\nDevise requise : " + expectedCurrency)
+                    + (expectedCurrency.isEmpty() ? "" : "\nDevise requise : " + expectedCurrency)
                     + "\nVérifiez auprès du fournisseur ce titre, sa place et sa devise. Aucun rapprochement automatique entre identifiants différents.");
             content.addView(selected);
         }
@@ -202,7 +202,7 @@ public final class ResearchActivity extends Activity {
         EditText symbol = field(metadata, "Titre vérifié (ex. XPAR:TEST)", 100);
         if (expectedSymbol != null && !expectedSymbol.isEmpty()) symbol.setText(expectedSymbol);
         EditText currency = field(metadata, "Devise (ex. EUR)", 3);
-        if (expectedCurrency != null) currency.setText(expectedCurrency);
+        if (!expectedCurrency.isEmpty()) currency.setText(expectedCurrency);
         EditText source = field(metadata, "Fournisseur et type d’export", 500);
         CheckBox adjusted = new CheckBox(this);
         adjusted.setText("Le fournisseur documente l’ajustement des quatre prix OHLC");

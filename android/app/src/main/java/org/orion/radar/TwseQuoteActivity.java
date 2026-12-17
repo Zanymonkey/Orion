@@ -76,6 +76,15 @@ public final class TwseQuoteActivity extends Activity {
                     + ". Vérifiez le titre et la devise TWD. Aucune lecture avant votre action.");
         }
         root.addView(code);
+        Button analysis = new Button(this);
+        analysis.setText("Analyser un historique autorisé pour ce code");
+        analysis.setEnabled(!HistorySelection.pilotKeyForCode(code.getText().toString()).isEmpty());
+        analysis.setOnClickListener(v -> {
+            String key = HistorySelection.pilotKeyForCode(code.getText().toString());
+            if (!key.isEmpty()) startActivity(ResearchActivity.forPilotSelection(this, key));
+        });
+        root.addView(analysis);
+        label(root, "Import OHLC séparé en TWD. Aucun cours affiché ou conservé n’est transmis à l’analyse.");
         Button load = new Button(this);
         load.setText("Lire la dernière séance publiée");
         root.addView(load);
@@ -95,6 +104,7 @@ public final class TwseQuoteActivity extends Activity {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 associate.setEnabled(false);
                 associate.setOnClickListener(null);
+                analysis.setEnabled(code.isEnabled() && !HistorySelection.pilotKeyForCode(s.toString()).isEmpty());
                 result.setText("");
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -130,6 +140,7 @@ public final class TwseQuoteActivity extends Activity {
             }
             load.setEnabled(false);
             code.setEnabled(false);
+            analysis.setEnabled(false);
             cached.setEnabled(false);
             forget.setEnabled(false);
             result.setText("Lecture de la dernière séance disponible…");
@@ -141,6 +152,7 @@ public final class TwseQuoteActivity extends Activity {
                     result.setText(value.text());
                     load.setEnabled(true);
                     code.setEnabled(true);
+                    analysis.setEnabled(!HistorySelection.pilotKeyForCode(code.getText().toString()).isEmpty());
                     cached.setEnabled(true);
                     forget.setEnabled(true);
                     TwseDailyQuote q = value.quote();
