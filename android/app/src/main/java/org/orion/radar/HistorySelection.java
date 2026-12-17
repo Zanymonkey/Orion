@@ -28,6 +28,12 @@ final class HistorySelection {
         return accepts(known, actual);
     }
 
+    // Keep incompatible legacy positions readable, but never compare their prices.
+    static String positionCurrencyBlock(String symbol, String currency) {
+        return acceptsCurrency("", symbol, currency) ? null
+                : "Devise incompatible avec la cotation connue.";
+    }
+
     // A manually entered quote code identifies only an exact pilot listing.
     static String pilotKeyForCode(String code) {
         if (code == null) return "";

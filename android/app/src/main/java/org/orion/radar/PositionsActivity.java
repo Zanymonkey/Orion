@@ -113,6 +113,11 @@ public final class PositionsActivity extends Activity {
         try {
             PositionBook.Asset candidate = new PositionBook.Asset(
                     intent.getStringExtra("symbol").trim().toUpperCase(Locale.ROOT), intent.getStringExtra("currency"));
+            String currencyBlock = HistorySelection.positionCurrencyBlock(candidate.symbol(), candidate.currency());
+            if (currencyBlock != null) {
+                status.setText(currencyBlock + " Association refusée.");
+                return;
+            }
             boolean twse = intent.hasExtra("twseClose");
             if (!twse && (!intent.getBooleanExtra("rawHistory", false)
                     || TwseDailyQuote.POSITION_SOURCE.equals(intent.getStringExtra("source")))) {
@@ -156,6 +161,11 @@ public final class PositionsActivity extends Activity {
             PositionBook.Asset asset = new PositionBook.Asset(symbol.getText().toString().trim().toUpperCase(Locale.ROOT),
                     currency.getText().toString().trim().toUpperCase(Locale.ROOT));
             PositionBook.Position old = book.get(asset.key());
+            String currencyBlock = HistorySelection.positionCurrencyBlock(asset.symbol(), asset.currency());
+            if (old == null && currencyBlock != null) {
+                status.setText(currencyBlock + " Nouvelle position refusée.");
+                return;
+            }
             PositionBook.Quote mark = old == null ? null : old.quote();
             if (asset.equals(importedAsset)) {
                 Instant now = Instant.now();
@@ -183,7 +193,8 @@ public final class PositionsActivity extends Activity {
                 status.setText("Échec de l’enregistrement local.");
                 return;
             }
-            status.setText("Position enregistrée.");
+            status.setText(currencyBlock == null ? "Position enregistrée."
+                    : "Position existante conservée. " + currencyBlock + " Aucun constat de seuil.");
             renderPositions();
             OrionWidget.renderAll(this);
         } catch (IllegalArgumentException e) {
