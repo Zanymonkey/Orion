@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-dar-tesb-collagen-jv-cancelled",
+      "published_at": "2026-12-15T22:15:00Z",
+      "title": "Darling Ingredients / Tessenderlo : abandon de la coentreprise collagène et gélatine",
+      "summary": "Les deux groupes renoncent au rapprochement de Rousselot et PB Leiner après discussions avec les autorités de concurrence; les conditions réglementaires potentielles auraient compromis l'intérêt économique de l'opération. Aucun frais de résiliation. Perte des synergies potentielles; maintien de deux acteurs indépendants et poursuite des investissements propres de Darling.",
+      "priority": "medium",
+      "ticker": "DAR",
+      "sources": [
+        "https://www.stocktitan.net/news/DAR/darling-ingredients-announces-mutual-decision-to-conclude-joint-xhjnmlul61kl.html",
+        "https://www.stocktitan.net/sec-filings/DAR/8-k-darling-ingredients-inc-reports-material-event-a9078302ed0a.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Concurrence, marges, dépenses d'expansion et demande de peptides de collagène. Vérifier investissements autonomes, croissance et rentabilité des divisions; synergies abandonnées non chiffrées."
+    },
+    {
+      "id": "2026-12-15-glxy-445m-exchangeable-notes-repaid",
+      "published_at": "2026-12-15T22:15:00Z",
+      "title": "Galaxy Digital : remboursement intégral de 445 M USD d'obligations échangeables",
+      "summary": "Le 15 décembre, Galaxy Digital Holdings LP rembourse à échéance les 445 M USD de principal restant sur ses obligations échangeables à 3 %, en utilisant sa trésorerie. La dette arrivant à échéance est éteinte, mais le décaissement réduit les liquidités disponibles; impact net sur la flexibilité financière à apprécier face aux investissements dans les centres de données et aux activités numériques.",
+      "priority": "medium",
+      "ticker": "GLXY",
+      "sources": [
+        "https://www.stocktitan.net/sec-filings/GLXY/8-k-galaxy-digital-inc-reports-material-event-6ab57365aeb1.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Trésorerie résiduelle, endettement consolidé, financement des projets, volatilité crypto. Vérifier prochain bilan et flux de trésorerie; aucune amélioration de la dette nette déduite automatiquement."
+    },
+    {
       "id": "2026-12-15-eght-2031-credit-refinancing",
       "published_at": "2026-12-15T22:10:00Z",
       "title": "8x8 : refinancement sécurisé de 100 M USD et tranche conditionnelle de 200 M USD",

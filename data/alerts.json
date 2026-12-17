@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T08:58:51Z",
+  "updated_at": "2026-12-17T09:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-1sn-taronga-development-consent",
+      "published_at": "2026-12-17T09:10:00Z",
+      "title": "First Tin / Metals X : autorisation de développement accordée pour la mine d'étain de Taronga",
+      "summary": "Le 17 décembre à 09 h 10 GMT, First Tin annonce que sa filiale a obtenu l'autorisation de développement de la Nouvelle-Galles du Sud pour Taronga. Cette étape réduit le risque réglementaire et pourrait diversifier l'offre d'étain pour les soudures électroniques et l'électrification. L'étude d'août 2026 estime les investissements avant production à 297,2 M AUD. Metals X (ASX:MLX) a annoncé le 20 novembre une offre en numéraire valorisant First Tin à environ 89,4 M GBP, toujours conditionnelle; l'enjeu industriel concerne donc aussi l'acquéreur potentiel. Le permis ne vaut pas décision de construire.",
+      "priority": "medium",
+      "ticker": "1SN",
+      "sources": [
+        "https://www.lse.co.uk/rns/1SN/development-consent-granted-for-taronga-4yyl1ija7fq9qu0.html",
+        "https://www.lse.co.uk/rns/1SN/recommended-cash-offer-for-first-tin-plc-avym0fbgtmcg18n.html",
+        "https://www.investormeetcompany.com/companies/first-tin-plc/rns/4835123/view"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Autorisations secondaires et fédérales, financement, décision finale d'investissement, inflation des coûts, prix de l'étain et réalisation de l'offre Metals X. Vérifier la décision du régulateur, le budget et le calendrier actualisés; la page du régulateur consultée n'affichait pas encore la décision."
+    },
+    {
+      "id": "2026-12-17-norges-bank-hawkish-december-policy-path",
+      "published_at": "2026-12-17T09:00:00Z",
+      "title": "Norvège : taux maintenu à 4,5 %, risque de nouvelle hausse renforcé pour 2027",
+      "summary": "Le 17 décembre à 10 h CET, Norges Bank maintient comme attendu son taux à 4,5 %, mais relève sa trajectoire prévisionnelle et signale plus explicitement la possibilité d'une nouvelle hausse. Selon E24, l'inflation sous-jacente de novembre atteint 3 % contre une cible de 2 %; la prévision de hausse des prix immobiliers en 2027 passe de 3,6 % à 2,3 % et celle des investissements résidentiels de 2,7 % à 1,2 %. Le maintien prolongé de taux élevés peut peser sur les obligations à duration longue, l'immobilier, la construction et le crédit; effet potentiel de soutien à la couronne, non garanti.",
+      "priority": "medium",
+      "sources": [
+        "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
+        "https://e24.no/norsk-oekonomi/i/KLp8ky/norges-bank-holder-renten-uendret",
+        "https://e24.no/norsk-oekonomi/i/0v4pJJ/venter-boligprisvekst-paa-2-3-prosent-i-2027",
+        "https://www.wsj.com/pro/central-banking/norways-central-bank-holds-key-interest-rate-keeps-options-open-for-further-hikes-7bf25048"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Hausse non décidée, inflation, salaires, énergie, taux étrangers et évolution NOK; effets bancaires ambivalents entre marges et défauts. Vérifier le rapport monétaire intégral, les prochains chiffres d'inflation et la décision du 21 janvier 2027. Les chiffres de prévision sont rapportés par E24; rapport officiel intégral non accessible lors de la veille."
+    },
     {
       "id": "2026-12-17-gr1t-anfa-orbit-binding-disposals",
       "published_at": "2026-12-17T08:36:00Z",
@@ -686,33 +716,6 @@
       ],
       "horizon": "18–60 mois",
       "risks": "Propositions non contraignantes, prix du cuivre, permis, dépassements de coûts et crédits fiscaux conditionnels. Vérifier étude de faisabilité définitive et décision d'investissement mi-2027, contrats et conditions de dette."
-    },
-    {
-      "id": "2026-12-15-dar-tesb-collagen-jv-cancelled",
-      "published_at": "2026-12-15T22:15:00Z",
-      "title": "Darling Ingredients / Tessenderlo : abandon de la coentreprise collagène et gélatine",
-      "summary": "Les deux groupes renoncent au rapprochement de Rousselot et PB Leiner après discussions avec les autorités de concurrence; les conditions réglementaires potentielles auraient compromis l'intérêt économique de l'opération. Aucun frais de résiliation. Perte des synergies potentielles; maintien de deux acteurs indépendants et poursuite des investissements propres de Darling.",
-      "priority": "medium",
-      "ticker": "DAR",
-      "sources": [
-        "https://www.stocktitan.net/news/DAR/darling-ingredients-announces-mutual-decision-to-conclude-joint-xhjnmlul61kl.html",
-        "https://www.stocktitan.net/sec-filings/DAR/8-k-darling-ingredients-inc-reports-material-event-a9078302ed0a.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Concurrence, marges, dépenses d'expansion et demande de peptides de collagène. Vérifier investissements autonomes, croissance et rentabilité des divisions; synergies abandonnées non chiffrées."
-    },
-    {
-      "id": "2026-12-15-glxy-445m-exchangeable-notes-repaid",
-      "published_at": "2026-12-15T22:15:00Z",
-      "title": "Galaxy Digital : remboursement intégral de 445 M USD d'obligations échangeables",
-      "summary": "Le 15 décembre, Galaxy Digital Holdings LP rembourse à échéance les 445 M USD de principal restant sur ses obligations échangeables à 3 %, en utilisant sa trésorerie. La dette arrivant à échéance est éteinte, mais le décaissement réduit les liquidités disponibles; impact net sur la flexibilité financière à apprécier face aux investissements dans les centres de données et aux activités numériques.",
-      "priority": "medium",
-      "ticker": "GLXY",
-      "sources": [
-        "https://www.stocktitan.net/sec-filings/GLXY/8-k-galaxy-digital-inc-reports-material-event-6ab57365aeb1.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Trésorerie résiduelle, endettement consolidé, financement des projets, volatilité crypto. Vérifier prochain bilan et flux de trésorerie; aucune amélioration de la dette nette déduite automatiquement."
     }
   ]
 }
