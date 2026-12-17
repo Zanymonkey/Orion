@@ -225,8 +225,8 @@ public final class ResearchActivity extends Activity {
                 symbol.setError("Le titre doit correspondre exactement à la sélection."); return;
             }
             if (!unit.matches("[A-Z]{3}")) { currency.setError("Trois lettres requises"); return; }
-            if (!HistorySelection.accepts(expectedCurrency, unit)) {
-                currency.setError("La devise doit correspondre à la sélection."); return;
+            if (!HistorySelection.acceptsCurrency(expectedCurrency, instrument, unit)) {
+                currency.setError("La devise doit correspondre à la sélection ou à la cotation connue."); return;
             }
             if (provenance.isEmpty()) { source.setError("Provenance requise"); return; }
             if (raw.isChecked() && adjusted.isChecked()) {
@@ -295,8 +295,8 @@ public final class ResearchActivity extends Activity {
                                 metadata.adjusted(), metadata.declaredRaw(), today);
                 if (!HistorySelection.accepts(expectedSymbol, history.symbol())) {
                     report = "Historique refusé : le titre déclaré ne correspond pas exactement à la sélection. Vérifiez le fichier et sa place.";
-                } else if (!HistorySelection.accepts(expectedCurrency, history.currency())) {
-                    report = "Historique refusé : la devise déclarée ne correspond pas à la sélection. Vérifiez la devise du fichier.";
+                } else if (!HistorySelection.acceptsCurrency(expectedCurrency, history.symbol(), history.currency())) {
+                    report = "Historique refusé : la devise déclarée ne correspond pas à la sélection ou à la cotation connue. Vérifiez la devise du fichier.";
                 } else {
                     PriceResearch.Analysis analysis = PriceResearch.analyze(history.bars());
                     report = summarize(history, today, analysis);

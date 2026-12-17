@@ -514,6 +514,46 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Compatible adjusted synthetic CSV recovers the local analysis and opt-in widget route");
             });
+            checkFreeHistoryCurrency(wrong, csvBytes);
+        } finally { runOnMainSync(screen::finish); }
+    }
+
+    private void checkFreeHistoryCurrency(byte[] wrong, byte[] csv) throws Exception {
+        LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
+        PriceHistory incompatible = PriceHistory.readCsv(new ByteArrayInputStream(csv),
+                "XTAI:2330", "USD", "Synthetic CSV", false, true, today);
+        check(!incompatible.canAssociatePosition(), "Known wrong currency cannot feed a position directly");
+        ResearchActivity screen = (ResearchActivity) startActivitySync(
+                new Intent(getTargetContext(), ResearchActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Historique refusé : la devise")
+                        && !containsText(root, "Backtest historique")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled()
+                        && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Free JSON cannot bypass the known price unit");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
+                    new ResearchActivity.CsvMetadata("xtai:2317", "EUR", "Synthetic CSV", false, true)));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Historique refusé : la devise")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "Free CSV cannot bypass the known unit with lower-case key");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
+                    new ResearchActivity.CsvMetadata("XTAI:2317", "TWD", "Synthetic CSV", true, false)));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Backtest historique")
+                        && findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Free CSV with compatible currency remains usable");
+            });
         } finally { runOnMainSync(screen::finish); }
     }
 

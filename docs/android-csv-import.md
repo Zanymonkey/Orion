@@ -165,3 +165,8 @@ https://docs.github.com/en/actions/concepts/billing-and-usage.
 Prochaine reprise : vérifier CI exacte du candidat, puis données autorisées,
 parcours intégrés et distribution stable. Aucun téléphone physique, clé
 permanente ni cours réel testé ; alertes automatiques TWSE désactivées.
+
+
+## 17 décembre 2026 — contrôle de devise lors d’un import libre (candidat)
+
+Même sans sélection préalable, un historique JSON ou CSV déclaré XTAI:2330 ou XTAI:2317 doit indiquer TWD. La casse du symbole ne permet pas de contourner ce contrôle ; elle ne constitue pas un rapprochement d’identité. Le contrôle s'applique avant analyse/backtest et avant association d'une clôture à une position, avec un message explicite. Aucun taux de conversion ni devise des autres cotations n’est déduit. Les autres imports restent soumis aux contrôles existants. Un historique converti en devise différente est refusé pour ces deux clés ; fournir les prix dans leur unité officielle. Les positions déjà enregistrées ne sont pas modifiées. La déclaration des métadonnées ne certifie pas les données, ni la couverture des opérations sur titres ; aucune alerte automatique TWSE brute n’est activée. Tests synthétiques uniquement.
