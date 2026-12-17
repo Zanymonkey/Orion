@@ -57,6 +57,8 @@ def read_history(path, code, today):
         values = [row[field] for field in FIELDS]
         if not all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in values):
             raise ValueError("Prix invalide.")
+        if any(float(v) != v for v in values):
+            raise ValueError("Prix hors précision représentable sur Android.")
         opening, high, low, close = values
         if not low <= min(opening, close) <= max(opening, close) <= high:
             raise ValueError("OHLC incohérent.")

@@ -147,7 +147,7 @@ class MergeHistoryTests(unittest.TestCase):
         # Android writer emits floating point OHLC and can omit terminal newline.
         # Distinct earlier date and overlap, still 15 ascending sessions.
         self.second["bars"] = [dict(self.first["bars"][0],
-                                    date=str(TODAY - timedelta(days=29)))] + self.first["bars"][1:]
+                                    date=str(TODAY - timedelta(days=29)))] + self.second["bars"][1:]
         for row in self.second["bars"]:
             for key in ("open", "high", "low", "close"):
                 row[key] = float(row[key])
@@ -180,6 +180,14 @@ class MergeHistoryTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "conflictuelle"):
                 merge([self.a, self.b], "2330", TODAY)
             self.second["bars"][-1][key] = original
+
+    def test_merge_rejects_lossy_integer_conversion(self):
+        from merge_twse_history import merge
+        self.second["bars"][-1].update(open=9007199254740993, high=9007199254740993,
+                                       low=9007199254740993, close=9007199254740993)
+        self.save_inputs()
+        with self.assertRaisesRegex(ValueError, "précision"):
+            merge([self.a, self.b], "2330", TODAY)
 
     def test_merge_refuses_wrong_contract_and_duplicate_dates(self):
         from merge_twse_history import merge
