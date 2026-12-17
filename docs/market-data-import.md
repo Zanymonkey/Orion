@@ -113,3 +113,7 @@ Aucun téléphone physique, certificat permanent ou nouveau cours réel
 testé. Prochaine reprise : vérifier CI exacte du candidat et de main,
 poursuivre les données autorisées et la distribution Android durable ;
 ne pas activer les alertes automatiques TWSE sur clôtures brutes.
+
+## 17 décembre — contrôle de devise avant conversion privée
+
+Comme Android, le convertisseur refuse une devise autre que TWD pour les deux cotations vérifiées XTAI:2330 et XTAI:2317, quelle que soit la base de prix. La casse est ignorée uniquement pour ce contrôle, sans renommer le titre ni assimiler un ADR. Aucune conversion monétaire implicite. Les autres instruments restent soumis aux déclarations du fournisseur ; cette règle ne vérifie ni identité ni licence. Un refus ne remplace pas un export privé existant et ne produit aucun JSON sur stdout. Aucun cours ni alerte automatique ajouté.

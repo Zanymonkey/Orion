@@ -32,6 +32,9 @@ def convert(raw, *, symbol, currency, source, adjusted=False, declared_raw=False
             raise ValueError("Symbole ou provenance invalide.")
     if not re.fullmatch(r"[A-Z]{3}", currency):
         raise ValueError("Devise attendue : code à trois lettres majuscules.")
+    # Same narrow currency restriction as Android HistorySelection; never infer identity.
+    if symbol.strip().upper() in ("XTAI:2330", "XTAI:2317") and currency != "TWD":
+        raise ValueError("Devise incompatible avec la cotation connue : TWD requis.")
     rows = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""),
                       delimiter=delimiter, strict=True)
     header = tuple(cell.strip().lower() for cell in next(rows, ()))
