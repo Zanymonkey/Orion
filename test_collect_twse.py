@@ -184,3 +184,36 @@ class BatchTests(unittest.TestCase):
                 paths = list(Path(folder).glob("*.json"))
                 self.assertEqual(len(paths), 1)
                 self.assertEqual(json.loads(paths[0].read_text())["rows"][0]["symbol"], f"XTAI:{code}")
+
+    def test_group_control_report_has_only_metadata_and_correct_exit(self):
+        from datetime import datetime, timezone
+        for raw, expected, valid in ((fixture(ROW, self.HON), "ok", {"2317", "2330"}),
+                                     (fixture(ROW), "partial", {"2330"}),
+                                     (fixture(), "refused", set())):
+            with self.subTest(status=expected), tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=raw) as fetch, patch("collect_twse.datetime") as clock:
+                clock.now.return_value = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+                output = io.StringIO()
+                with patch("sys.argv", ["collect", "--archive-dir", folder, "--all-pilots"]), patch("sys.stdout", output):
+                    if expected == "ok":
+                        collect_twse.main()
+                    else:
+                        with self.assertRaises(SystemExit) as exc:
+                            collect_twse.main()
+                        self.assertEqual(exc.exception.code, 2)
+                fetch.assert_called_once_with()
+                report = json.loads(output.getvalue())
+                self.assertEqual(set(report), {"status", "pilots"})
+                self.assertEqual(report["status"], expected)
+                self.assertEqual([x["code"] for x in report["pilots"]], ["2317", "2330"])
+                for item in report["pilots"]:
+                    if item["code"] in valid:
+                        self.assertEqual(set(item), {"code", "status", "date", "session_age_days", "session_status", "csv_sha256"})
+                        self.assertEqual(item["status"], "archived")
+                        self.assertEqual(item["date"], "2026-12-14")
+                        self.assertEqual(item["session_age_days"], 0)
+                        self.assertEqual(item["session_status"], "same_day")
+                        self.assertEqual(item["csv_sha256"], collect_twse.sha256(raw).hexdigest())
+                    else:
+                        self.assertEqual(set(item), {"code", "status", "error_type"})
+                        self.assertEqual(item["status"], "refused")
+                self.assertEqual(len(list(Path(folder).glob("*.json"))), len(valid))

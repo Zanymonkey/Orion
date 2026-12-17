@@ -144,3 +144,20 @@ Pour collecter les deux pilotes en une seule requête autorisée, à la place de
 Chaque archive conserve le format v3 et le nom de fichier existants ; les deux empreintes du CSV sont identiques si les deux réussissent. Un titre absent, invalide ou en conflit ne supprime pas le résultat valide de l'autre. Une réponse globalement invalide (date mixte, doublon, en-tête) refuse les deux. Le bilan JSON indique `ok`, `partial` ou `refused`, avec code, état et provenance par pilote valide ; code de sortie 2 si au moins un pilote est refusé. Une panne de transport utilise le refus CLI existant. Pas de transaction globale sur les deux archives : une interruption peut laisser une seule archive valide. Une nouvelle exécution à l'occasion de la prochaine collecte autorisée conserve les archives identiques et refuse les conflits ; pas de nouvelle tentative automatique. Ne pas cumuler cette commande avec les commandes individuelles. `--code` et `--all-pilots` sont exclusifs ; mode par défaut et tâche GitHub 2330 inchangés. Aucun historique réel ni fichier privé publié ; données brutes descriptives uniquement, aucune alerte automatique.
 
 Correction de compatibilité Python 3.12 : la valeur 2330 par défaut est appliquée après validation des arguments, jamais dans le groupe exclusif. Les deux options explicites sont donc refusées avant toute requête, quel que soit leur ordre ; le mode individuel sans option conserve 2330. Vérification CI du candidat requise.
+
+### 17 décembre — contrôle hébergé des deux pilotes (candidat)
+
+Après fusion de la PR 105, la tâche existante doit exercer le mode groupé
+sur une réponse réelle plutôt que contrôler uniquement 2330. Une seule
+requête par exécution, même horaire, timeout, runner et permission en
+lecture seule ; aucun artefact. Le JSON du journal contient désormais
+`status` et `pilots` : chaque pilote valide indique seulement le code,
+l'état d'archivage, la date, l'âge, la classe calendaire et le SHA-256 du CSV.
+Aucun prix ni ligne CSV dans ce bilan. Si un pilote est refusé, l'autre
+reste contrôlé et le job se termine en échec explicite (code 2), sans
+nouvelle tentative automatique. Le test synthétique verrouille les champs
+du rapport et les trois issues `ok`, `partial`, `refused`, avec une requête
+simulée unique. La commande locale sans option reste 2330.
+La réussite CI du SHA candidat est requise avant fusion ; même après
+validation réelle, le runner temporaire ne constitue pas un historique
+durable. Aucune qualification de prix ajusté ni alerte automatique.
