@@ -43,6 +43,14 @@ public final class TwseQuoteCacheCheck {
         check(TwseQuoteCache.canReplace("corrupt", current, today));
         check(TwseQuoteCache.canReplace(entry("2317", today).encode(), current, today));
         check(TwseQuoteCache.visible(entry("2317", today).encode(), "2317", today) != null);
+        for (String code : new String[]{"2330", "2317"}) {
+            var outside = entry(code, LocalDate.of(2017, 5, 22));
+            var boundary = entry(code, LocalDate.of(2017, 5, 23));
+            check(TwseQuoteCache.visible(outside.encode(), code, today) == null);
+            check(!TwseQuoteCache.canReplace(null, outside, today));
+            check(TwseQuoteCache.visible(boundary.encode(), code, today) != null);
+            check(TwseQuoteCache.canReplace(outside.encode(), boundary, today));
+        }
         System.out.println("TWSE quote cache: " + checks + " checks passed");
     }
 }

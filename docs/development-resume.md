@@ -237,3 +237,16 @@ Candidat code 4 gelé sur fusion #100, aucune reconstruction ni signature
 concurrente, aucun téléphone physique ni certificat permanent testé.
 Suite : vérifier toutes les CI du SHA candidat avant fusion, puis poursuivre
 les parcours privés et les historiques autorisés sans alerte TWSE brute.
+
+
+### 17 décembre — intégrité de séance Android 11549 (candidat)
+
+PR [107](https://github.com/Zanymonkey/Orion/pull/107) fusionnée sur le SHA revu
+après succès des CI [Android](https://github.com/Zanymonkey/Orion/actions/runs/50046379294),
+[Python](https://github.com/Zanymonkey/Orion/actions/runs/50046379363) et
+[TWSE](https://github.com/Zanymonkey/Orion/actions/runs/50046379467).
+Base de ce lot : `78699d15a082de3b05dada8724bf8c9301f094af`. Aucun PR ouvert au contrôle après fusion ; six workflows et exigences runtime relus. CI main déjà lancées, sans relance.
+
+La lecture Android du jeu 11549 vérifie la date et l'identité de toutes les lignes avant d'accepter un titre sélectionné : pas de mélange de séances, de code dupliqué ou de date hors couverture (23 mai 2017). Le cache masque aussi les copies antérieures sans les effacer ; le prochain téléchargement valide peut les remplacer. Tests Java synthétiques des deux pilotes, des lignes non sélectionnées et du cache ajoutés à la CI existante. Pas de modification du secours 11548, des positions stockées, des alertes automatiques ni de la signature de distribution. Git direct DNS indisponible ; tests locaux complets non revendiqués, CI du SHA candidat requise avant fusion.
+
+232 artefacts actifs / 31 280 085 octets au relevé ; quota global inaccessible. Runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage ; jeu 11549 gratuit, licence v1.0, portée précisée sur https://data.gov.tw/dataset/11549. Aucun achat, nouvel horaire, fournisseur, permission ou dépendance. Candidat code 4 gelé sur fusion #100 ; aucun dossier concurrent ni relance de signature, aucun téléphone physique ni certificat permanent testé. Suite : vérifier CI main et candidate, continuer les historiques autorisés et parcours financiers privés sans alerte TWSE brute.
