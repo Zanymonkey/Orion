@@ -13,6 +13,7 @@ public final class TwseDailyQuoteCheck {
     private static final String ROW = "1151214,2330,\"Test, \"\"fiction\"\"\",10,90,9,10,8,9.5,0,9\n";
     private static final LocalDate NOW = LocalDate.of(2026, 12, 14);
 
+    private static java.math.BigDecimal qPrice(String s) { return new java.math.BigDecimal(s); }
     private static void check(boolean value, String test) { if (!value) throw new AssertionError(test); }
     private static TwseDailyQuote parse(String rows) throws Exception {
         return TwseDailyQuote.lookup(new StringReader("\uFEFF" + HEADER + rows), "2330", NOW);
@@ -77,6 +78,30 @@ public final class TwseDailyQuoteCheck {
                         && displayOnly.display(NOW, "synthetic").contains("Consultation seule"), "Verified second listing is descriptive");
         check(!displayOnly.canAssociate(NOW), "Even a fresh Hon Hai close cannot be associated");
         check(parse(ROW + second).close().toPlainString().equals("9.5"), "Second listing does not change the existing TSMC quote");
+        for (String code : new String[]{"2330", "2317"}) {
+            String selected = code.equals("2330") ? ROW : second;
+            String other = code.equals("2330") ? second : ROW;
+            for (String invalid : new String[]{
+                    selected.replace("1151214", "1060522"),
+                    selected + other.replace("1151214", "1151211"),
+                    other.replace("1151214", "1151211") + selected,
+                    selected + other.replace("1151214", "1150230"),
+                    selected + other + other,
+                    selected + other.replace("," + (code.equals("2330") ? "2317" : "2330") + ",", ",?,")
+            }) {
+                try {
+                    TwseDailyQuote.lookup(new StringReader(HEADER + invalid), code, NOW);
+                    throw new AssertionError("Invalid daily export accepted for " + code);
+                } catch (IllegalArgumentException expected) { }
+            }
+            check(TwseDailyQuote.lookup(new StringReader(HEADER +
+                    selected.replace("1151214", "1060523") + other.replace("1151214", "1060523")),
+                    code, NOW).session().equals(LocalDate.of(2017, 5, 23)), "Licensed boundary " + code);
+        }
+        check(!parse(ROW.replace("1151214", "1060523")).canAssociate(NOW), "Old licensed quote is descriptive");
+        var old = new TwseDailyQuote("2330", LocalDate.of(2017, 5, 22),
+                qPrice("9"), qPrice("10"), qPrice("8"), qPrice("9.5"));
+        check(!old.canAssociate(LocalDate.of(2017, 5, 22)), "Out-of-coverage quote never associates");
         TwseDailyQuote q = parse(ROW);
         check(q.canAssociate(NOW), "Recent quote may be associated");
         check(q.canAssociate(NOW.plusDays(4)), "Association threshold");

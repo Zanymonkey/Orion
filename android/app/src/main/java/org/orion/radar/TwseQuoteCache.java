@@ -29,7 +29,7 @@ final class TwseQuoteCache {
             if (fields.length != 9 || !"1".equals(fields[0]) || !symbol.equals(fields[1])
                     || !fields[8].matches("[0-9a-f]{64}")) return null;
             LocalDate date = LocalDate.parse(fields[2]);
-            if (date.getYear() < 1912 || date.getYear() > 2910) return null;
+            if (date.isBefore(TwseDailyQuote.FIRST_LICENSED_SESSION) || date.getYear() > 2910) return null;
             var open = TwseDailyQuote.price(fields[3]);
             var high = TwseDailyQuote.price(fields[4]);
             var low = TwseDailyQuote.price(fields[5]);

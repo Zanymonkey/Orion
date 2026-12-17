@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecimal high,
                       BigDecimal low, BigDecimal close, ComparisonHint comparison) {
@@ -40,6 +42,8 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     static final String URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data";
     static final String LICENSE = "https://data.gov.tw/en/license";
     static final String POSITION_SOURCE = "TWSE/FSC · jeu 11549 · clôture non ajustée · " + DATASET;
+    // Dataset 11549 publisher confirms coverage from May 2017. Match the private collector.
+    static final LocalDate FIRST_LICENSED_SESSION = LocalDate.of(2017, 5, 23);
     static final int MAX_AGE_DAYS = 4;
     private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
 
@@ -50,7 +54,8 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     }
 
     boolean canAssociate(LocalDate today) {
-        return isPositionPilot(code) && recent(session, today) && close.signum() > 0;
+        return isPositionPilot(code) && !session.isBefore(FIRST_LICENSED_SESSION)
+                && recent(session, today) && close.signum() > 0;
     }
     private static final List<String> HEADER = Collections.unmodifiableList(Arrays.asList("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
             "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數"));
@@ -82,6 +87,8 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
         if (header == null || !fields(header).equals(HEADER))
             throw new IllegalArgumentException("Format TWSE non reconnu.");
         TwseDailyQuote found = null;
+        LocalDate exportSession = null;
+        Set<String> seen = new HashSet<>();
         int lines = 0;
         for (String line; (line = reader.readLine()) != null;) {
             if (++lines > 5_000 || line.length() > 2_000)
@@ -89,10 +96,19 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
             if (line.trim().isEmpty()) continue;
             List<String> cells = fields(line);
             if (cells.size() != HEADER.size()) throw new IllegalArgumentException("Ligne TWSE incomplète.");
-            if (!code.equals(cells.get(1))) continue;
-            if (found != null) throw new IllegalArgumentException("Plusieurs lignes pour le même code.");
+            // Validate structural integrity for the entire daily export, even when
+            // the selected listing appeared before a malformed or duplicate row.
+            String rowCode = cells.get(1);
             LocalDate session = sessionDate(cells.get(0));
+            if (session.isBefore(FIRST_LICENSED_SESSION))
+                throw new IllegalArgumentException("Séance hors couverture autorisée du jeu 11549.");
             if (session.isAfter(today)) throw new IllegalArgumentException("Date TWSE future.");
+            if (exportSession != null && !exportSession.equals(session))
+                throw new IllegalArgumentException("Export TWSE multi-séance.");
+            exportSession = session;
+            if (!rowCode.matches("[0-9A-Z]{4,8}") || !seen.add(rowCode))
+                throw new IllegalArgumentException("Code TWSE invalide ou en double.");
+            if (!code.equals(rowCode)) continue;
             BigDecimal open = price(cells.get(5)), high = price(cells.get(6)),
                     low = price(cells.get(7)), close = price(cells.get(8));
             if (low.compareTo(open.min(close)) > 0 || open.max(close).compareTo(high) > 0)

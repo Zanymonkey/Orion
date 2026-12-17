@@ -135,3 +135,18 @@ Le résultat exact offre aussi **Analyser un historique XTAI:2330 / TWD** ou **X
 ## De la clôture à l’analyse (17 décembre, candidat)
 
 Dans l’écran de cotation TWSE, le bouton **Analyser un historique autorisé pour ce code** suit le code actuellement saisi (2330 ou 2317 uniquement). Il est indisponible pour les autres codes et pendant la lecture réseau. Il ouvre un import OHLC distinct, sans transférer ni convertir le cours affiché ou conservé. Pour ces deux clés exactes, la devise TWD est exigée aussi depuis le registre local, pas seulement depuis la recherche pilote. Les autres sélections et l’import libre restent inchangés. Aucun signal automatique ni nouvelle source ou donnée publiée.
+
+
+### 17 décembre — cohérence de l’export 11549 et du cache Android (candidat)
+
+Comme le collecteur Python, la lecture Android du jeu 11549 refuse une réponse
+multi-séance, un code dupliqué ou une séance antérieure au 23 mai 2017,
+même si l’anomalie se trouve dans une ligne non sélectionnée. La devise et
+les OHLC des titres non vérifiés ne sont toujours pas interprétés. Le cache
+local masque les copies antérieures à la borne sans effacement ; une réponse
+valide ultérieure peut les remplacer. Cette limite conservatrice provient de
+la [fiche officielle et de la réponse TWSE du 17 septembre 2025](https://data.gov.tw/dataset/11549).
+Le secours 11548 n’est pas modifié ; aucune nouvelle association automatique,
+aucun calcul ajusté, aucune alerte de position. Tests synthétiques des deux
+pilotes et du cache ; CI du candidat requise avant fusion. Pas de changement
+de la distribution code 4 en cours.
