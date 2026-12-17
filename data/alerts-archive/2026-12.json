@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-frvo-doe-cape-station-conditional-loan",
+      "published_at": "2026-12-16T14:01:00Z",
+      "title": "Fervo Energy : engagement conditionnel de prêt fédéral jusqu’à 4,8 Md USD",
+      "summary": "Le DOE américain accorde un engagement conditionnel de financement jusqu’à 4,8 Md USD pour 1 GW de géothermie améliorée à Cape Station, Utah : 400 MW en construction et sous contrats, puis 600 MW envisagés. Le financement pourrait accélérer le déploiement d’électricité pilotable pour les réseaux et centres de données et soutenir la demande en forage et équipements industriels. Le prêt n’est pas encore finalisé.",
+      "priority": "high",
+      "ticker": "NASDAQ:FRVO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422659/0/en/fervo-energy-secures-4-8-billion-conditional-commitment-from-the-u-s-department-of-energy-to-fund-1-gw-expansion-at-cape-station.html",
+        "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Audit préalable et documentation définitive, coûts et performances des forages, permis et raccordement. La phase 600 MW nécessite une décision avant le 30 septembre 2027 et un contrat d’achat d’électricité agréé par le DOE. Vérifier clôture du prêt et décaissements."
+    },
+    {
+      "id": "2026-12-16-bkv-banpu-preferred-equity-commitment",
+      "published_at": "2026-12-16T14:00:00Z",
+      "title": "BKV : engagement de Banpu de 300 M USD pour financer Eagle Ford",
+      "summary": "L’actionnaire majoritaire Banpu s’engage à investir 300 M USD en actions préférentielles convertibles pour soutenir l’acquisition des actifs Eagle Ford de SM Energy et réduire le recours au crédit-relais. Financement visé au 4 janvier 2027. Conditions indicatives : dividende annuel de 10 % et conversion obligatoire après un an. Réduction potentielle du risque de refinancement mais dilution possible et coût élevé du capital.",
+      "priority": "medium",
+      "ticker": "NYSE:BKV",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1838406/000110465926137646/tm2632053d1_8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1838406/000110465926137646/tm2632053d1_ex99-2.htm",
+        "https://6ix.com/news/bkv-corporation-announces-dollar300-million-series-a-mandatory-convertible-preferred-stock-investment-by-banpu"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Contrats définitifs et autorisations, financement permanent complémentaire, dilution et concentration du contrôle, prix du gaz et du pétrole. Vérifier clôture de l’investissement et de l’acquisition, endettement pro forma et conversion."
+    },
+    {
       "id": "2026-12-16-cady-kerr-addison-south-footwall",
       "published_at": "2026-12-16T13:00:00Z",
       "title": "Cadillac Mines : extension de la zone aurifère South Footwall à Kerr-Addison",

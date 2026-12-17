@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T16:58:51Z",
+  "updated_at": "2026-12-17T17:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-blgv-gravitio-proposed-credit-facility",
+      "published_at": "2026-12-17T17:29:00Z",
+      "title": "Belgravia Hartford : projet de crédit de 5,5 M CAD pour Bitcoin et intelligence artificielle",
+      "summary": "Gravitio, filiale détenue intégralement, négocie une ligne de crédit privée de 5,5 M CAD, extensible à 8 M CAD sous conditions. Les fonds viseraient des achats de Bitcoin et la commercialisation de logiciels prédictifs. Le taux proposé est de 8 % par an sur les sommes tirées, avec paiement des intérêts en actions Belgravia sur la base du cours moyen pondéré sur dix jours. La ligne pourrait accroître fortement les moyens financiers de cette microcapitalisation, mais aussi son exposition au Bitcoin et le risque de dilution. Aucun financement définitif ni encaissement assuré.",
+      "priority": "medium",
+      "ticker": "CSE:BLGV / OTCQB:BLGVF",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/belgravia-hartford-announces-proposed-5-5-million-credit-facility-expandable-to-8-million-to-advance-gravitioais-bitcoin-prediction-ecosystem-302971070.html",
+        "https://thecse.com/listings/belgravia-hartford-capital-inc/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier signature définitive, conditions de tirage et garanties, autorisations, trésorerie et dette, dilution, cours du Bitcoin, revenus et validation indépendante du logiciel. Faible liquidité potentielle. Aucune rentabilité ni précision prédictive démontrée par cette annonce."
+    },
+    {
+      "id": "2026-12-17-dge-rcspl-disposal-completed",
+      "published_at": "2026-12-17T17:07:00Z",
+      "title": "Diageo : finalisation de la cession de Royal Challengers Sports pour 166,6 Md INR",
+      "summary": "À 17 h 07 GMT, Diageo confirme par RNS la réalisation de la cession par United Spirits de 100 % de Royal Challengers Sports à un consortium Aditya Birla, Times of India, Bolt Ventures et Blackstone BXPE. Le prix total annoncé est de 166,6 Md INR. L'accord initial remonte à mars 2026 ; la nouveauté retenue est la confirmation réglementaire britannique de sa finalisation. L'opération libère des capitaux pour United Spirits et permet un recentrage sur les boissons ; un éventuel désendettement ou retour de capital dépendra de l'allocation des recettes nettes.",
+      "priority": "medium",
+      "ticker": "LSE:DGE / NYSE:DEO / NSE:UNITDSPR",
+      "sources": [
+        "https://www.lse.co.uk/rns/DGE/diageo-subsidiary-usl-completes-disposal-of-rcspl-h9qv22kbw1s6apt.html",
+        "https://www.blackstone.com/news/press/aditya-birla-group-the-times-of-india-group-bolt-ventures-and-blackstone-acquire-cricket-franchise-royal-challengers-bengaluru/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier produit net après fiscalité et ajustements, affectation des liquidités, effet sur dette et résultats consolidés, intérêts minoritaires de United Spirits et perte des revenus de franchise. L'accord était déjà public et la clôture pouvait être anticipée ; heure de première diffusion en Inde non confirmée."
+    },
     {
       "id": "2026-12-17-vinci-november-traffic-energy-pressure",
       "published_at": "2026-12-17T16:45:00Z",
@@ -687,35 +715,6 @@
       ],
       "horizon": "24–60 mois",
       "risks": "Calendrier de montée en cadence, coûts et rendements industriels, cyclicité de la DRAM et concentration client. Vérifier conditions contractuelles, répartition des achats, marge et calendrier des investissements ; engagement total non assimilable à un chiffre d’affaires annuel."
-    },
-    {
-      "id": "2026-12-16-frvo-doe-cape-station-conditional-loan",
-      "published_at": "2026-12-16T14:01:00Z",
-      "title": "Fervo Energy : engagement conditionnel de prêt fédéral jusqu’à 4,8 Md USD",
-      "summary": "Le DOE américain accorde un engagement conditionnel de financement jusqu’à 4,8 Md USD pour 1 GW de géothermie améliorée à Cape Station, Utah : 400 MW en construction et sous contrats, puis 600 MW envisagés. Le financement pourrait accélérer le déploiement d’électricité pilotable pour les réseaux et centres de données et soutenir la demande en forage et équipements industriels. Le prêt n’est pas encore finalisé.",
-      "priority": "high",
-      "ticker": "NASDAQ:FRVO",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3422659/0/en/fervo-energy-secures-4-8-billion-conditional-commitment-from-the-u-s-department-of-energy-to-fund-1-gw-expansion-at-cape-station.html",
-        "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Audit préalable et documentation définitive, coûts et performances des forages, permis et raccordement. La phase 600 MW nécessite une décision avant le 30 septembre 2027 et un contrat d’achat d’électricité agréé par le DOE. Vérifier clôture du prêt et décaissements."
-    },
-    {
-      "id": "2026-12-16-bkv-banpu-preferred-equity-commitment",
-      "published_at": "2026-12-16T14:00:00Z",
-      "title": "BKV : engagement de Banpu de 300 M USD pour financer Eagle Ford",
-      "summary": "L’actionnaire majoritaire Banpu s’engage à investir 300 M USD en actions préférentielles convertibles pour soutenir l’acquisition des actifs Eagle Ford de SM Energy et réduire le recours au crédit-relais. Financement visé au 4 janvier 2027. Conditions indicatives : dividende annuel de 10 % et conversion obligatoire après un an. Réduction potentielle du risque de refinancement mais dilution possible et coût élevé du capital.",
-      "priority": "medium",
-      "ticker": "NYSE:BKV",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1838406/000110465926137646/tm2632053d1_8k.htm",
-        "https://www.sec.gov/Archives/edgar/data/1838406/000110465926137646/tm2632053d1_ex99-2.htm",
-        "https://6ix.com/news/bkv-corporation-announces-dollar300-million-series-a-mandatory-convertible-preferred-stock-investment-by-banpu"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Contrats définitifs et autorisations, financement permanent complémentaire, dilution et concentration du contrôle, prix du gaz et du pétrole. Vérifier clôture de l’investissement et de l’acquisition, endettement pro forma et conversion."
     }
   ]
 }
