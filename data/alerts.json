@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T01:58:51Z",
+  "updated_at": "2026-12-17T02:58:59Z",
   "alerts": [
+    {
+      "id": "2026-12-17-azj-ut5-plus-regulatory-approval",
+      "published_at": "2026-12-17T02:18:00Z",
+      "title": "Aurizon : approbation réglementaire du cadre ferroviaire UT5+",
+      "summary": "Une annonce Aurizon indexée par deux diffuseurs ASX à 13 h 18 AEDT (03 h 18 CET) indique l'approbation par la Queensland Competition Authority du cadre d'accès UT5+. Le dossier réglementaire antérieur prévoyait une prolongation de dix ans, de juillet 2027 à juin 2037. Une approbation réduit l'incertitude sur les revenus régulés et la planification des capacités du réseau charbonnier du Queensland, avec effets potentiels pour les clients miniers et les créanciers. Le texte définitif du régulateur n'est pas encore accessible dans les sources consultées.",
+      "priority": "medium",
+      "ticker": "ASX:AZJ",
+      "sources": [
+        "https://boldinvestors.com.au/asx/azj/announcements/21717528/qca-approves-aurizon-network-s-ut5-plus-access-undertaking",
+        "https://j4red.net/lab2/asx",
+        "https://www.qca.org.au/project/aurizon-network/developing-regulatory-arrangements-for-ut6/"
+      ],
+      "horizon": "12 à 60 mois et au-delà",
+      "risks": "Vérifier la décision intégrale, les tarifs, le coût du capital autorisé, les mécanismes de protection des revenus et la date d'entrée en vigueur. Risques de volumes de charbon, transition énergétique, coûts d'entretien et refinancement."
+    },
+    {
+      "id": "2026-12-17-sks-data-centre-early-works-100m",
+      "published_at": "2026-12-17T02:10:00Z",
+      "title": "SKS Technologies : contrat de 100 M AUD pour des travaux préparatoires de centre de données",
+      "summary": "Deux index publics des annonces ASX concordent sur un nouveau contrat de travaux préparatoires de 100 M AUD, publié le 17 décembre à 13 h 10 AEDT (03 h 10 CET). Ce montant représente 20 % du chiffre d'affaires FY27 d'environ 500 M AUD précédemment anticipé par le groupe, sans constituer un revenu intégral de cet exercice ni un relèvement des prévisions. Signal de demande pour les installations électriques et numériques des centres de données. Le communiqué intégral n'a pas pu être consulté.",
+      "priority": "medium",
+      "ticker": "ASX:SKS",
+      "sources": [
+        "https://boldinvestors.com.au/asx-announcements",
+        "https://j4red.net/lab2/asx",
+        "https://www.marketindex.com.au/asx/sks/announcements/sks-clarifies-nextdc-exposure-and-reaffirms-fy27-guidance-3A704827"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Vérifier le communiqué intégral, le client, le calendrier, le périmètre, la part réellement additionnelle au carnet, les marges, les besoins de trésorerie et les conditions contractuelles. Aucune commande ultérieure ni hausse de bénéfice garantie."
+    },
     {
       "id": "2026-12-17-kr-green-book-consumption-slowdown",
       "published_at": "2026-12-17T01:00:00Z",
@@ -685,34 +715,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Liquidité, dilution, absence de calendrier de cession et rentabilité incertaine. Vérifier trésorerie, dépenses effectives et offres fermes. Effet indirect sur Nauticus (KITT)."
-    },
-    {
-      "id": "2026-12-15-cvi-refineries-acquisition-close",
-      "published_at": "2026-12-15T21:21:00Z",
-      "title": "CVR Energy : acquisition de deux raffineries finalisée pour 4,2 Md USD hors ajustements",
-      "summary": "Finalisation du rachat auprès de Marathon Petroleum et MPLX pour environ 4,2 Md USD plus 644 M USD de stocks et fonds de roulement net. Capacité de raffinage de 207 000 à 384 000 barils par jour. Financement sécurisé par 2,8 Md USD de dette, dont 1,25 Md USD d’obligations à 9,25 % échéance 2032, et apports en capital. La hausse de capacité s’accompagne d’un endettement accru.",
-      "priority": "high",
-      "ticker": "CVI",
-      "sources": [
-        "https://www.stocktitan.net/news/CVI/cvr-energy-completes-transformative-acquisition-of-st-paul-park-and-0lvfxc93845s.html",
-        "https://investors.cvrenergy.com/news/news-details/2026/CVR-Energy-Announces-Transformative-Transaction-to-Acquire-2-Refineries-and-Marketing-Platform-From-Marathon-Petroleum/default.aspx"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Marges de raffinage cycliques, intégration, levier, service de la dette, réglementation et dilution. Vérifier dette nette, flux disponibles et désendettement annoncé. MPC et MPLX directement concernés."
-    },
-    {
-      "id": "2026-12-15-pyyx-debt-exchange-close",
-      "published_at": "2026-12-15T21:20:00Z",
-      "title": "Pyxus : restructuration financière finalisée, échéances prolongées à 2031",
-      "summary": "Échange de la totalité des deux prêts à terme et d’environ 88 % des obligations sécurisées 2027; nouvelles obligations à taux variable échéance 2031 et émission privée de 32,04 millions d’actions. Économie annuelle d’intérêts estimée par la direction à 18 M USD. Les anciennes obligations non échangées perdent notamment leur collatéral.",
-      "priority": "high",
-      "ticker": "PYYX",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/pyxus-announces-successful-completion-of-previously-announced-transactions-302968401.html",
-        "https://www.prnewswire.com/news-releases/pyxus-announces-expiration-and-final-results-of-its-previously-announced-exchange-offer-and-consent-solicitation-302964479.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dilution, taux variables, risque de crédit résiduel, liquidité OTC, exécution de la restructuration. Vérifier dette nette, coupons, rang des créanciers et flux de trésorerie."
     }
   ]
 }

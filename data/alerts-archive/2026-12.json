@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-cvi-refineries-acquisition-close",
+      "published_at": "2026-12-15T21:21:00Z",
+      "title": "CVR Energy : acquisition de deux raffineries finalisée pour 4,2 Md USD hors ajustements",
+      "summary": "Finalisation du rachat auprès de Marathon Petroleum et MPLX pour environ 4,2 Md USD plus 644 M USD de stocks et fonds de roulement net. Capacité de raffinage de 207 000 à 384 000 barils par jour. Financement sécurisé par 2,8 Md USD de dette, dont 1,25 Md USD d’obligations à 9,25 % échéance 2032, et apports en capital. La hausse de capacité s’accompagne d’un endettement accru.",
+      "priority": "high",
+      "ticker": "CVI",
+      "sources": [
+        "https://www.stocktitan.net/news/CVI/cvr-energy-completes-transformative-acquisition-of-st-paul-park-and-0lvfxc93845s.html",
+        "https://investors.cvrenergy.com/news/news-details/2026/CVR-Energy-Announces-Transformative-Transaction-to-Acquire-2-Refineries-and-Marketing-Platform-From-Marathon-Petroleum/default.aspx"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Marges de raffinage cycliques, intégration, levier, service de la dette, réglementation et dilution. Vérifier dette nette, flux disponibles et désendettement annoncé. MPC et MPLX directement concernés."
+    },
+    {
+      "id": "2026-12-15-pyyx-debt-exchange-close",
+      "published_at": "2026-12-15T21:20:00Z",
+      "title": "Pyxus : restructuration financière finalisée, échéances prolongées à 2031",
+      "summary": "Échange de la totalité des deux prêts à terme et d’environ 88 % des obligations sécurisées 2027; nouvelles obligations à taux variable échéance 2031 et émission privée de 32,04 millions d’actions. Économie annuelle d’intérêts estimée par la direction à 18 M USD. Les anciennes obligations non échangées perdent notamment leur collatéral.",
+      "priority": "high",
+      "ticker": "PYYX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/pyxus-announces-successful-completion-of-previously-announced-transactions-302968401.html",
+        "https://www.prnewswire.com/news-releases/pyxus-announces-expiration-and-final-results-of-its-previously-announced-exchange-offer-and-consent-solicitation-302964479.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, taux variables, risque de crédit résiduel, liquidité OTC, exécution de la restructuration. Vérifier dette nette, coupons, rang des créanciers et flux de trésorerie."
+    },
+    {
       "id": "2026-12-15-gnss-fy2026-profit-liquidity",
       "published_at": "2026-12-15T21:17:00Z",
       "title": "Genasys : retour au bénéfice opérationnel, risque de liquidité persistant",
