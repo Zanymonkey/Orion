@@ -437,7 +437,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Python TWSE export cannot change portfolio mark or derive adjusted strategies");
         Context context = getTargetContext();
         ResearchActivity screen = (ResearchActivity) startActivitySync(
-                ResearchActivity.forPilotSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                ResearchActivity.forSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         try {
             boolean verifySelectedUri = android.os.Build.VERSION.SDK_INT >= 35;
             if (verifySelectedUri) {
@@ -2132,9 +2132,20 @@ public final class RuntimeSmoke extends Instrumentation {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
                 View screen = selectedResearch.getWindow().getDecorView();
-                check(containsText(screen, "Identité déclarée sélectionnée : XPAR:EF"), "Selected research identity displayed");
+                check(containsText(screen, "Identité déclarée sélectionnée : XPAR:EF")
+                        && !containsText(screen, "Devise requise :"), "Other selected research identity has no inferred currency");
                 check(!findButton(screen, "Associer la clôture à une position").isEnabled(), "No position association before import");
                 selectedResearch.finish();
+            });
+            Activity pilotResearch = startActivitySync(ResearchActivity.forPilotSelection(getTargetContext(), "XTAI:2317")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View screen = pilotResearch.getWindow().getDecorView();
+                check(containsText(screen, "Identité déclarée sélectionnée : XTAI:2317")
+                        && containsText(screen, "Devise requise : TWD")
+                        && !findButton(screen, "Associer la clôture à une position").isEnabled(),
+                        "Pilot research still requires the known currency before import");
+                pilotResearch.finish();
             });
             LocalAssetRegistry localFixture = localRegistryFixture();
             Activity search = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
@@ -2214,6 +2225,15 @@ public final class RuntimeSmoke extends Instrumentation {
                         && containsText(root, "Cotation choisie dans le pilote TWSE")
                         && !findButton(root, "Associer cette clôture à une position locale").isEnabled(),
                         "Pilot route has its own provenance and does not fetch or associate");
+                var field = (android.widget.EditText) root.findViewById(R.id.twse_quote_code);
+                var analysis = findButton(root, "Analyser un historique autorisé pour ce code");
+                check(analysis != null && analysis.isEnabled(), "Selected quote offers a separate history import");
+                field.setText("9999");
+                check(!analysis.isEnabled(), "Edited unsupported code cannot open pilot analysis");
+                field.setText("2330");
+                check(analysis.isEnabled(), "Edited supported code enables the current listing");
+                field.setText("");
+                check(!analysis.isEnabled(), "Clearing quote code removes the history route");
                 pilotQuote.finish();
             });
             Activity twse = startActivitySync(new Intent(getTargetContext(), TwseQuoteActivity.class)
@@ -2224,6 +2244,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "Open Government Data License v1.0"), "TWSE attribution in app");
                 android.widget.Button association = findButton(content, "Associer cette clôture à une position locale");
                 check(association != null && !association.isEnabled(), "No association before a verified quote");
+                check(!findButton(content, "Analyser un historique autorisé pour ce code").isEnabled(),
+                        "No history route before a supported code is entered");
                 twse.finish();
             });
             for (String key : new String[]{"XTAI:2330", "XTAI:2317", "XNYS:2330"}) {

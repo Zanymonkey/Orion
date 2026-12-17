@@ -130,3 +130,8 @@ Dans Recherche d’actifs par nom, saisir TSMC, Taiwan Semiconductor Manufacturi
 ## Analyse locale depuis la recherche pilote (17 décembre, candidat)
 
 Le résultat exact offre aussi **Analyser un historique XTAI:2330 / TWD** ou **XTAI:2317 / TWD**. Importer volontairement un fichier JSON ou CSV autorisé : le titre et la devise doivent correspondre à la sélection, y compris au moment de la lecture effective. Le CSV propose la devise TWD ; une autre devise est refusée. Une erreur remplace le rapport et désactive les actions de ce rapport ; elle ne supprime pas un résumé déjà partagé volontairement. Les règles existantes d’analyse, de déclaration des ajustements, de backtest et de consentement au widget demeurent. La clôture officielle ou son cache ne sont jamais transformés en historique. Ce contrôle vérifie les métadonnées déclarées, pas la véracité du fichier ni les opérations sur titres ; aucune nouvelle couverture, collecte automatique ou alerte TWSE. Les imports libres et depuis le registre restent inchangés.
+
+
+## De la clôture à l’analyse (17 décembre, candidat)
+
+Dans l’écran de cotation TWSE, le bouton **Analyser un historique autorisé pour ce code** suit le code actuellement saisi (2330 ou 2317 uniquement). Il est indisponible pour les autres codes et pendant la lecture réseau. Il ouvre un import OHLC distinct, sans transférer ni convertir le cours affiché ou conservé. Pour ces deux clés exactes, la devise TWD est exigée aussi depuis le registre local, pas seulement depuis la recherche pilote. Les autres sélections et l’import libre restent inchangés. Aucun signal automatique ni nouvelle source ou donnée publiée.
