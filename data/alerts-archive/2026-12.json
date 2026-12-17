@@ -2,6 +2,51 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-armani-loreal-essilorluxottica-stakes-license",
+      "published_at": "2026-12-16T17:05:00Z",
+      "title": "L’Oréal / EssilorLuxottica : entrée au capital d’Armani et prolongation de la licence lunettes",
+      "summary": "La Fondation Armani annonce une cession de 15 % du capital : 10 % à L’Oréal avec un siège au conseil, 2 % à EssilorLuxottica et 3 % aux héritiers. Le prix n’est pas communiqué. À 18 h 10 CET, EssilorLuxottica annonce aussi l’extension de cinq ans de sa licence mondiale de lunettes Armani, jusqu’au 31 décembre 2042. Les deux opérations confortent les relations commerciales de long terme et réduisent le risque de renouvellement de licence, sans garantir une hausse des ventes. La Fondation et les héritiers conservent le contrôle.",
+      "priority": "medium",
+      "ticker": "EURONEXT:OR, EURONEXT:EL",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases/408",
+        "https://live.euronext.com/en/financial-news/giorgio-armani-sells-10-stake-loreal-2-essilorluxottica",
+        "https://mfn.se/one/a/essilorluxottica/essilorluxottica-et-le-groupe-armani-etendent-leur-partenariat-jusquen-2042-ca6fccbc"
+      ],
+      "horizon": "12–60 mois et au-delà",
+      "risks": "Prix et conditions financières de la licence non divulgués, participation minoritaire sans contrôle, demande de luxe, risque de valorisation. Vérifier la finalisation et les effets financiers dans les prochains comptes."
+    },
+    {
+      "id": "2026-12-16-adocia-biochaperone-research-collaboration",
+      "published_at": "2026-12-16T17:00:00Z",
+      "title": "Adocia : collaboration de recherche avec un groupe pharmaceutique mondial",
+      "summary": "Adocia signe un accord non exclusif permettant à un partenaire pharmaceutique non nommé d’évaluer BioChaperone sur un nombre illimité de composés jusqu’à la preuve de concept in vitro. La plateforme vise notamment à améliorer les formulations de peptides thérapeutiques. L’accord constitue un signal d’intérêt industriel et une voie potentielle vers des licences, sans engagement de développement in vivo ni revenu de licence garanti. Un accord distinct serait nécessaire pour poursuivre le développement in vivo.",
+      "priority": "medium",
+      "ticker": "EURONEXT:ADOC",
+      "sources": [
+        "https://fr.finance.yahoo.com/actualites/adocia-signe-accord-collaboration-recherche-170000794.html",
+        "https://www.abcbourse.com/marches/adocia-signe-une-collaboration-de-recherche-non-exclusive-autour-de-biochaperone_707773",
+        "https://live.euronext.com/en/markets/paris/company-news"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Partenaire, durée et conditions financières non révélés. Risques scientifiques, de financement et de dilution. Vérifier résultats in vitro, éventuelle signature d’une licence et autonomie financière ; ne pas assimiler cette recherche à une licence commerciale."
+    },
+    {
+      "id": "2026-12-16-us-nahb-housing-confidence-december",
+      "published_at": "2026-12-16T15:00:00Z",
+      "title": "États-Unis : confiance des constructeurs au plus bas depuis quinze ans",
+      "summary": "L’indice NAHB/Wells Fargo de décembre tombe à 24 contre 25 en novembre, plus bas depuis décembre 2011 selon Reuters. 42 % des constructeurs réduisent leurs prix, avec une remise moyenne de 7 % contre 6 % en novembre. La NAHB prévoit un nouveau recul de la construction individuelle en 2027. Pression possible sur les marges des promoteurs, les fournisseurs de matériaux et le crédit immobilier. Expositions sectorielles : Lennar (LEN), D.R. Horton (DHI), Builders FirstSource (BLDR), ETF ITB. Signal convergent : PMI composite américain préliminaire à 51,3 contre 53,7 et indice de production manufacturière à 49,2 contre 53,1, publiés plus tôt ce jour.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/US%2Bhomebuilder%2Bsentiment%2Bfalls%2Bto%2B15-year%2Blow%2Bin%2BDecember/27483238.html",
+        "https://www.nahb.org/news-and-economics/housing-economics/indices/NAHB-Wells-Fargo-Housing-Market-Index-Release-Dates",
+        "https://www.nahb.org/blog/2026/12/single-family-permits-decline-in-2026",
+        "https://piqmarkets.com/reuters/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-2026-12-16-14-49-22"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquêtes de sentiment, PMI provisoires et non mesures directes du PIB; taux hypothécaires, inflation et incitations commerciales. Vérifier les résultats de Lennar, les mises en chantier, les permis, les marges et les taux. Le communiqué NAHB de décembre n’a pas été retrouvé directement; les chiffres sont rapportés par Reuters."
+    },
+    {
       "id": "2026-12-16-gyre-conpray-nmpa-approval",
       "published_at": "2026-12-16T14:30:00Z",
       "title": "Gyre Therapeutics : autorisation chinoise de CONPRAY contre la fibrose hépatique",

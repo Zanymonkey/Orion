@@ -1,7 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T19:58:52Z",
+  "updated_at": "2026-12-17T21:02:27Z",
   "alerts": [
+    {
+      "id": "2026-12-17-gofl-reinstatement-financing-risk",
+      "published_at": "2026-12-17T20:47:00Z",
+      "title": "Goldflare Exploration : retour en cotation accepté, risque de financement important",
+      "summary": "Goldflare (TSXV: GOFL) annonce l'acceptation de sa prochaine réintégration à la cote. Au 31 août 2026, trésorerie de 3 750 CAD et déficit de fonds de roulement de 301 671 CAD. La société prévoit un placement privé et envisage de régler des dettes en actions, sous réserve d'approbations. Le retour en cotation peut faciliter le financement, mais ne résout pas la fragilité de trésorerie. Des avances de dirigeants soutiennent les dépenses courantes.",
+      "priority": "high",
+      "ticker": "GOFL",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373320-goldflare-exploration-announces-reinstatement-to-trading-and-provides-corporate-update/",
+        "https://www.newsfilecorp.com/company/3238/Goldflare-Exploration-Inc."
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Trésorerie historique et non actuelle, financement non garanti, dilution potentiellement importante, transactions avec parties liées, liquidité réduite. Vérifier date effective de reprise, derniers comptes, montant et conditions du financement, acceptation réglementaire. Communiqué Newsfile reproduit par Stock Analysis; original du jour non retrouvé sur le fil de l'émetteur."
+    },
+    {
+      "id": "2026-12-17-figr-agora-faast-auto-abs",
+      "published_at": "2026-12-17T20:23:00Z",
+      "title": "Figure / Agora : émission de titrisation adossée à environ 200 M USD de prêts automobiles tokenisés",
+      "summary": "Figure Technology Solutions et Agora Data annoncent l'émission FAAST, adossée à environ 200 M USD de prêts automobiles inscrits sur blockchain. La tranche senior est notée AA par S&P selon le communiqué. Après le partenariat de février, l'opération concrétise l'accès des prêteurs automobiles à la titrisation via l'infrastructure Figure. Diversification possible des revenus et du financement, effets indirects sur les marchés ABS et la concurrence des intermédiaires. Ne signifie pas que toutes les obligations ont été émises sur blockchain.",
+      "priority": "medium",
+      "ticker": "FIGR",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373303-tokenized-auto-loans-reach-wall-street-figure-and-agora-data-issue-industry-s-first-securitization-of-on-chain-auto-loans/",
+        "https://investors.figure.com/news-releases/news-release-details/figure-announces-strategic-partnership-agora-data-bring-ai",
+        "https://thedefiant.io/converge/tradfi-and-fintech/figure-markets-192m-bond-backed-by-tokenized-auto-loans"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Prêts automobiles notamment non-prime, défauts, recouvrements, coûts et liquidité de refinancement, réglementation, risques techniques. Vérifier documentation ABS, notation indépendante, structure des tranches, volumes récurrents et commissions. Montant et note issus du communiqué, pas de rendement garanti."
+    },
+    {
+      "id": "2026-12-17-novelis-bay-minette-first-ingots",
+      "published_at": "2026-12-17T20:06:00Z",
+      "title": "Novelis / Hindalco : premiers lingots d'aluminium coulés à Bay Minette",
+      "summary": "Novelis annonce les premiers lingots coulés dans sa nouvelle usine intégrée de recyclage et laminage en Alabama, après la première bobine laminée à froid en septembre. Projet de 5 Md USD, capacité nominale de 600 000 tonnes/an, démarrage commercial toujours visé au T2 2027. La mise en service réduit progressivement le risque d'exécution et pourrait augmenter l'offre nord-américaine de produits laminés pour emballages et automobile. Exposition de la maison mère Hindalco (Inde), ainsi que de la dette Novelis. Effets indirects possibles sur la concurrence, les primes régionales et l'approvisionnement en aluminium recyclé.",
+      "priority": "medium",
+      "ticker": "HINDALCO",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/novelis-reaches-new-milestone-at-alabama-manufacturing-facility-302971205.html",
+        "https://novelis.com/news/bay-minette-aluminum-plant-first-coil/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Jalon technique prévu, pas encore de production commerciale ni de rentabilité démontrée. Vérifier qualification clients, laminage à chaud, cadence, coûts, dette, prix de l'énergie et disponibilité des déchets d'aluminium."
+    },
     {
       "id": "2026-12-17-inx-second-2027-sow",
       "published_at": "2026-12-17T18:59:00Z",
@@ -673,51 +716,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Le prêt senior de 67 M USD et la dette mezzanine arrivent initialement à échéance le 9 avril 2027 ; taux mezzanine passant de 7,25 % à 11,25 % en mars 2027. Extension conditionnelle, faible liquidité boursière, risque de rétablissement du contrôle de trésorerie. Vérifier affectation finale du paiement, refinancement et exploitation de l'hôtel."
-    },
-    {
-      "id": "2026-12-16-armani-loreal-essilorluxottica-stakes-license",
-      "published_at": "2026-12-16T17:05:00Z",
-      "title": "L’Oréal / EssilorLuxottica : entrée au capital d’Armani et prolongation de la licence lunettes",
-      "summary": "La Fondation Armani annonce une cession de 15 % du capital : 10 % à L’Oréal avec un siège au conseil, 2 % à EssilorLuxottica et 3 % aux héritiers. Le prix n’est pas communiqué. À 18 h 10 CET, EssilorLuxottica annonce aussi l’extension de cinq ans de sa licence mondiale de lunettes Armani, jusqu’au 31 décembre 2042. Les deux opérations confortent les relations commerciales de long terme et réduisent le risque de renouvellement de licence, sans garantir une hausse des ventes. La Fondation et les héritiers conservent le contrôle.",
-      "priority": "medium",
-      "ticker": "EURONEXT:OR, EURONEXT:EL",
-      "sources": [
-        "https://live.euronext.com/en/listview/company-press-releases/408",
-        "https://live.euronext.com/en/financial-news/giorgio-armani-sells-10-stake-loreal-2-essilorluxottica",
-        "https://mfn.se/one/a/essilorluxottica/essilorluxottica-et-le-groupe-armani-etendent-leur-partenariat-jusquen-2042-ca6fccbc"
-      ],
-      "horizon": "12–60 mois et au-delà",
-      "risks": "Prix et conditions financières de la licence non divulgués, participation minoritaire sans contrôle, demande de luxe, risque de valorisation. Vérifier la finalisation et les effets financiers dans les prochains comptes."
-    },
-    {
-      "id": "2026-12-16-adocia-biochaperone-research-collaboration",
-      "published_at": "2026-12-16T17:00:00Z",
-      "title": "Adocia : collaboration de recherche avec un groupe pharmaceutique mondial",
-      "summary": "Adocia signe un accord non exclusif permettant à un partenaire pharmaceutique non nommé d’évaluer BioChaperone sur un nombre illimité de composés jusqu’à la preuve de concept in vitro. La plateforme vise notamment à améliorer les formulations de peptides thérapeutiques. L’accord constitue un signal d’intérêt industriel et une voie potentielle vers des licences, sans engagement de développement in vivo ni revenu de licence garanti. Un accord distinct serait nécessaire pour poursuivre le développement in vivo.",
-      "priority": "medium",
-      "ticker": "EURONEXT:ADOC",
-      "sources": [
-        "https://fr.finance.yahoo.com/actualites/adocia-signe-accord-collaboration-recherche-170000794.html",
-        "https://www.abcbourse.com/marches/adocia-signe-une-collaboration-de-recherche-non-exclusive-autour-de-biochaperone_707773",
-        "https://live.euronext.com/en/markets/paris/company-news"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Partenaire, durée et conditions financières non révélés. Risques scientifiques, de financement et de dilution. Vérifier résultats in vitro, éventuelle signature d’une licence et autonomie financière ; ne pas assimiler cette recherche à une licence commerciale."
-    },
-    {
-      "id": "2026-12-16-us-nahb-housing-confidence-december",
-      "published_at": "2026-12-16T15:00:00Z",
-      "title": "États-Unis : confiance des constructeurs au plus bas depuis quinze ans",
-      "summary": "L’indice NAHB/Wells Fargo de décembre tombe à 24 contre 25 en novembre, plus bas depuis décembre 2011 selon Reuters. 42 % des constructeurs réduisent leurs prix, avec une remise moyenne de 7 % contre 6 % en novembre. La NAHB prévoit un nouveau recul de la construction individuelle en 2027. Pression possible sur les marges des promoteurs, les fournisseurs de matériaux et le crédit immobilier. Expositions sectorielles : Lennar (LEN), D.R. Horton (DHI), Builders FirstSource (BLDR), ETF ITB. Signal convergent : PMI composite américain préliminaire à 51,3 contre 53,7 et indice de production manufacturière à 49,2 contre 53,1, publiés plus tôt ce jour.",
-      "priority": "medium",
-      "sources": [
-        "https://new.streetinsider.com/Reuters/US%2Bhomebuilder%2Bsentiment%2Bfalls%2Bto%2B15-year%2Blow%2Bin%2BDecember/27483238.html",
-        "https://www.nahb.org/news-and-economics/housing-economics/indices/NAHB-Wells-Fargo-Housing-Market-Index-Release-Dates",
-        "https://www.nahb.org/blog/2026/12/single-family-permits-decline-in-2026",
-        "https://piqmarkets.com/reuters/us-business-activity-slows-sharply-as-factory-output-contracts-survey-shows-2026-12-16-14-49-22"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquêtes de sentiment, PMI provisoires et non mesures directes du PIB; taux hypothécaires, inflation et incitations commerciales. Vérifier les résultats de Lennar, les mises en chantier, les permis, les marges et les taux. Le communiqué NAHB de décembre n’a pas été retrouvé directement; les chiffres sont rapportés par Reuters."
     }
   ]
 }
