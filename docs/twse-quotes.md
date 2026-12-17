@@ -150,3 +150,8 @@ Le secours 11548 n’est pas modifié ; aucune nouvelle association automatique,
 aucun calcul ajusté, aucune alerte de position. Tests synthétiques des deux
 pilotes et du cache ; CI du candidat requise avant fusion. Pas de changement
 de la distribution code 4 en cours.
+
+
+### 17 décembre — contrat de l’archive privée sur Android (candidat)
+
+Le JSON généré par `export_twse_history.py` conserve sa source déclarée. Pour ce format exact, Android contrôle XTAI:2330 ou XTAI:2317, TWD, `adjusted: false`, absence de `price_basis`, dates depuis le 23 mai 2017, empreintes SHA-256 en minuscules et marqueurs de comparaison reconnus sur chaque séance. Un fichier incompatible est refusé ; la source exacte de cet export ne peut pas être déclarée sur un CSV. Le rapport indique explicitement que l’origine et l’exactitude ne sont pas authentifiées : les CSV sources ne sont pas inclus et les empreintes ne peuvent donc pas être recalculées depuis ce seul JSON. Les autres imports restent des déclarations utilisateur. Pas de backtest ajusté, de signal automatique ni de transfert vers une position à partir de cet export. Tests synthétiques des deux pilotes, CI candidate requise.

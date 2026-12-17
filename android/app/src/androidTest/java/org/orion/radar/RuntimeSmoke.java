@@ -419,9 +419,40 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { runOnMainSync(other::finish); }
     }
 
+    private void checkTwseArchiveMetadata(android.content.res.AssetManager assets, String fixture) throws Exception {
+        byte[] raw;
+        try (java.io.InputStream input = assets.open(fixture);
+             java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            for (int n; (n = input.read(buffer)) != -1;) output.write(buffer, 0, n);
+            raw = output.toByteArray();
+        }
+        LocalDate today = LocalDate.of(2026, 12, 15);
+        String original = new String(raw, StandardCharsets.UTF_8);
+        PriceHistory valid = PriceHistory.read(new ByteArrayInputStream(raw), today);
+        check(!valid.adjusted() && !valid.canAssociatePosition()
+                && ResearchActivity.summarize(valid, today).contains("origine et exactitude non authentifiées"),
+                "Recognized archive remains descriptive and identifies the limit of provenance checks");
+        for (String mutation : new String[]{"adjusted", "raw", "currency", "symbol", "hash", "hint", "date"}) {
+            JSONObject obj = new JSONObject(original);
+            JSONObject first = obj.getJSONArray("bars").getJSONObject(0);
+            switch (mutation) {
+                case "adjusted": obj.put("adjusted", true); break;
+                case "raw": obj.put("price_basis", "raw"); break;
+                case "currency": obj.put("currency", "USD"); break;
+                case "symbol": obj.put("symbol", "XTAI:9999"); break;
+                case "hash": first.remove("csv_sha256"); break;
+                case "hint": first.put("comparison_hint", "certified"); break;
+                case "date": first.put("date", "2017-05-22"); break;
+            }
+            rejectHistory(obj.toString().getBytes(StandardCharsets.UTF_8), today);
+        }
+    }
+
     private void checkSyntheticTwseHistoryExport() throws Exception {
         android.content.res.AssetManager assets = getContext().getAssets();
         String fixture = "twse-synthetic-export.json";
+        checkTwseArchiveMetadata(assets, fixture);
         PriceHistory history;
         try (java.io.InputStream input = assets.open(fixture)) {
             history = PriceHistory.read(input, LocalDate.of(2026, 12, 15));
@@ -521,6 +552,7 @@ public final class RuntimeSmoke extends Instrumentation {
     private void checkHonHaiHistoryExport() throws Exception {
         android.content.res.AssetManager assets = getContext().getAssets();
         String fixture = "twse-hon-hai-synthetic-export.json";
+        checkTwseArchiveMetadata(assets, fixture);
         PriceHistory history;
         try (java.io.InputStream input = assets.open(fixture)) {
             history = PriceHistory.read(input, LocalDate.of(2026, 12, 15));
