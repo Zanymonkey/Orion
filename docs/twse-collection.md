@@ -120,3 +120,13 @@ Le test transversal de la PR 47 est confirmé sur main
 réussie sur API 26 et 35. Archives synthétiques uniquement, pas de
 stock historique réel durable. Pour la sortie privée, choisir un fichier
 direct, non un lien symbolique ; voir [protection de la destination](market-data-import.md).
+
+
+## 17 décembre — archivage privé Hon Hai sur sélection explicite (candidat)
+
+Le même collecteur accepte désormais une sélection explicite de la cotation locale 2317, en TWD, déjà vérifiée dans [twse-quotes.md](twse-quotes.md). Le mode par défaut reste 2330, avec les mêmes fichiers v3 et le même contenu. Pour Hon Hai :
+
+    python3 collect_twse.py --code 2317 --archive-dir "$HOME/orion-archives-twse"
+    python3 export_twse_history.py --code 2317 --archive-dir "$HOME/orion-archives-twse" --output "$HOME/orion-hon-hai-history.json"
+
+Une commande de collecte sélectionne un seul code, effectue au plus une requête et ne substitue jamais l’autre cotation. Les archives 2317 sont nommées twse-2317-v3-AAAA-MM-JJ.json ; celles de 2330 restent twse-v3-AAAA-MM-JJ.json. Elles peuvent cohabiter sans écrasement ni mélange. Le compteur historique unverified_currency compte les codes exclus du pilote sélectionné, pas une mesure de toutes les devises de la bourse. Le convertisseur exige 15 à 2 000 séances du titre sélectionné, la devise et la provenance existantes, et refuse un fichier mal étiqueté. Importer le JSON dans l’analyse Android de XTAI:2317 / TWD. Comme pour 2330, adjusted reste false et price_basis est absent : historique descriptif uniquement, sans association aux positions ni stratégie ajustée ni alerte automatique. Aucun rattrapage des séances manquantes, aucune archive réelle préexistante supposée. La tâche de contrôle GitHub continue de sélectionner 2330 ; aucun nouvel horaire ni appel supplémentaire par exécution. Le catalogue https://data.gov.tw/en/datasets/11549 confirme gratuité et licence Open Government Data v1.0 ; aucun cours publié. Ne pas augmenter la fréquence de téléchargement pour constituer les deux séries.
