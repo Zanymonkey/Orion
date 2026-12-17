@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T12:59:06Z",
+  "updated_at": "2026-12-17T13:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-bnkk-gbb-litigation-recovery-allocation",
+      "published_at": "2026-12-17T13:30:00Z",
+      "title": "Bonk Inc. : confirmation d’une participation financière au jugement GBB de 95,8 M USD",
+      "summary": "Le 17 décembre à 08 h 30 ET, Bonk Inc. (NASDAQ BNKK) annonce une quote-part contractuelle de 30 % des sommes récupérées dans le litige GBB contre FSD Pharma (Quantum BioPharma, QNTM), plus remboursement prioritaire des frais juridiques avancés. Le verdict de 95,8 M USD était public depuis le 10 décembre : la nouveauté retenue est la communication de Bonk sur son droit économique, dont la quote-part brute indicative est 28,74 M USD avant recours et recouvrement. Un encaissement effectif pourrait améliorer la liquidité sans émission d’actions ; la charge potentielle pèse sur QNTM.",
+      "priority": "medium",
+      "ticker": "BNKK",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423498/0/en/bonk-inc-announces-95-8-million-federal-jury-verdict-against-fsd-pharma-and-fsd-biosciences-for-trade-secret-misappropriation.html",
+        "https://www.gmlaw.com/news/greenspoon-marder-secures-95-8-million-federal-jury-verdict-for-gbb-drink-lab/",
+        "https://rocalaw.com/insights/gbb-fsd-trade-secrets-verdict/"
+      ],
+      "horizon": "12–36 mois et au-delà",
+      "risks": "Montant non encaissé et non garanti ; Quantum BioPharma conteste le verdict. Risques de réduction, appel, insolvabilité ou difficulté de recouvrement, frais et délais. Vérifier les documents judiciaires, les clauses contractuelles et les comptes de Bonk ; ne pas assimiler l’action BNKK au jeton BONK."
+    },
+    {
+      "id": "2026-12-17-ecb-deposit-rate-275-energy-inflation",
+      "published_at": "2026-12-17T13:15:00Z",
+      "title": "BCE : hausse du taux de dépôt à 2,75 % et choc énergétique persistant",
+      "summary": "Le 17 décembre à 14 h 15 CET, la BCE relève ses trois taux de 25 points de base, portant le taux de dépôt à 2,75 %. Inflation de novembre : 3,7 % selon AP. La hausse était largement anticipée ; le signal matériel est la confirmation par le Conseil d’un choc énergétique plus durable, avec risque de transmission aux autres prix malgré une croissance ralentie. Exposition : obligations souveraines et d’entreprises en euros, immobilier, sociétés endettées et banques ; les marges bancaires peuvent bénéficier de taux plus élevés mais le risque de crédit augmente.",
+      "priority": "medium",
+      "sources": [
+        "https://apnews.com/article/59351b1c2d7fcb6d5c946516bd9c9164",
+        "https://www.theguardian.com/business/live/2026/dec/17/bank-of-england-interest-rates-european-central-bank-water-industry-latest-news-updates",
+        "https://sa.marketscreener.com/news/ecb-to-hike-rates-again-as-investors-look-ahead-to-2027-ce7850dcdc81f521",
+        "https://www.ecb.europa.eu/press/press_conference/html/index.en.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Décision déjà intégrée aux anticipations ; nouvelle hausse non acquise. Vérifier les projections détaillées, les salaires, les prix énergétiques, les écarts souverains et le refinancement. Le communiqué officiel actualisé n’était pas accessible lors du contrôle ; décision corroborée par la presse."
+    },
     {
       "id": "2026-12-17-fcel-fy26-backlog-margin",
       "published_at": "2026-12-17T12:30:00Z",
@@ -685,34 +715,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Données nominales non corrigées des variations saisonnières, provisoires ; ne distinguent pas directement prix et volumes. L’effet sur EUR et taux reste incertain. Vérifier prix du gaz et du pétrole, volumes importés, marges industrielles, compte courant du 18 décembre et prochaine publication Eurostat du 15 janvier."
-    },
-    {
-      "id": "2026-12-16-uk-flash-pmi-sharp-slowdown",
-      "published_at": "2026-12-16T09:30:00Z",
-      "title": "Royaume-Uni : fort ralentissement de l’activité avant la décision de la Banque d’Angleterre",
-      "summary": "Le 16 décembre à 10 h 30 CET, le PMI composite flash britannique chute à 50,5 contre 53,4 en novembre, sous toutes les prévisions du sondage Reuters. Les services (50,5) et l’industrie (51,5) ralentissent, les nouvelles commandes reculent pour la première fois depuis juin, tandis que les coûts des entreprises accélèrent et leur pouvoir de fixation des prix s’affaiblit. La croissance fragile et la pression sur les marges peuvent affecter les entreprises domestiques, le crédit et l’immobilier ; une révision des anticipations de taux pourrait affecter les gilts et la livre. Signal convergent distinct : le PMI composite de la zone euro, publié à 10 h CET, recule à 51,3 contre 51,9, mais les commandes et la confiance s’améliorent. L’alerte porte principalement sur le nouveau chiffre britannique, sans répéter l’alerte France-Allemagne.",
-      "priority": "medium",
-      "sources": [
-        "https://www.lse.co.uk/news/uk-private-sector-growth-slows-to-a-crawl-in-december-pmi-shows-863vyzop1j2lrth.html",
-        "https://www.theguardian.com/business/live/2026/dec/16/uk-inflation-interest-rate-economy-energy-prices-business-live-news-latest-updates",
-        "https://www.marketscreener.com/news/euro-zone-growth-slows-to-six-month-low-in-december-but-new-orders-confidence-improve-pmi-shows-ce7850dfde8ef021"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquête préliminaire, effets saisonniers et énergie ; les indices restent au-dessus de 50 et la confiance britannique remonte. Inflation britannique à 3,6 % en novembre, risque de resserrement monétaire. Vérifier la décision de la Banque d’Angleterre du 17 décembre, PMI définitifs, commandes, marges et défauts de crédit. Le communiqué original S&P Global n’a pas été retrouvé."
-    },
-    {
-      "id": "2026-12-16-fr-de-flash-pmi-deceleration",
-      "published_at": "2026-12-16T08:30:00Z",
-      "title": "France et Allemagne : dégradation simultanée des PMI de décembre",
-      "summary": "Les estimations flash S&P Global du 16 décembre (09 h 15 et 09 h 30 CET) indiquent un PMI composite français de 46,0 contre 47,1 en novembre, et allemand de 53,1 contre 55,9 et 55,4 attendu selon Reuters. En France, les services reculent à 45,9 contre 47,7 et les nouvelles commandes baissent pour le 13e mois consécutif. En Allemagne, les nouvelles commandes manufacturières se contractent pour la première fois en sept mois. Le ralentissement simultané peut peser sur les revenus des entreprises cycliques, le crédit et les investissements ; il pourrait aussi modérer les anticipations de taux, sans présager de la décision de la BCE. Actifs exposés : actions cycliques européennes, obligations OAT et Bund, euro.",
-      "priority": "medium",
-      "sources": [
-        "https://www.zonebourse.com/actualite-bourse/le-secteur-prive-francais-se-contracte-a-son-rythme-le-plus-rapide-depuis-mai-selon-le-pmi-ce7850dfde8af62d",
-        "https://www.zonebourse.com/actualite-bourse/le-rythme-de-croissance-de-la-activite-des-entreprises-allemandes-ralentit-en-decembre-selon-le-pm-ce7850dfde8df427",
-        "https://www.zew.de/presse/pressearchiv/konjunkturerwartungen-sinken-zum-jahresende"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquêtes préliminaires et non mesure du PIB ; l'Allemagne reste en expansion et le PMI manufacturier français s'améliore. Inflation, énergie et politique budgétaire peuvent contredire le signal. Vérifier les PMI définitifs, les commandes, la décision de la BCE du 17 décembre et les résultats des entreprises. Communiqués S&P Global originaux non retrouvés."
     }
   ]
 }

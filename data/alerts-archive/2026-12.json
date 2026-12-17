@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-uk-flash-pmi-sharp-slowdown",
+      "published_at": "2026-12-16T09:30:00Z",
+      "title": "Royaume-Uni : fort ralentissement de l’activité avant la décision de la Banque d’Angleterre",
+      "summary": "Le 16 décembre à 10 h 30 CET, le PMI composite flash britannique chute à 50,5 contre 53,4 en novembre, sous toutes les prévisions du sondage Reuters. Les services (50,5) et l’industrie (51,5) ralentissent, les nouvelles commandes reculent pour la première fois depuis juin, tandis que les coûts des entreprises accélèrent et leur pouvoir de fixation des prix s’affaiblit. La croissance fragile et la pression sur les marges peuvent affecter les entreprises domestiques, le crédit et l’immobilier ; une révision des anticipations de taux pourrait affecter les gilts et la livre. Signal convergent distinct : le PMI composite de la zone euro, publié à 10 h CET, recule à 51,3 contre 51,9, mais les commandes et la confiance s’améliorent. L’alerte porte principalement sur le nouveau chiffre britannique, sans répéter l’alerte France-Allemagne.",
+      "priority": "medium",
+      "sources": [
+        "https://www.lse.co.uk/news/uk-private-sector-growth-slows-to-a-crawl-in-december-pmi-shows-863vyzop1j2lrth.html",
+        "https://www.theguardian.com/business/live/2026/dec/16/uk-inflation-interest-rate-economy-energy-prices-business-live-news-latest-updates",
+        "https://www.marketscreener.com/news/euro-zone-growth-slows-to-six-month-low-in-december-but-new-orders-confidence-improve-pmi-shows-ce7850dfde8ef021"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquête préliminaire, effets saisonniers et énergie ; les indices restent au-dessus de 50 et la confiance britannique remonte. Inflation britannique à 3,6 % en novembre, risque de resserrement monétaire. Vérifier la décision de la Banque d’Angleterre du 17 décembre, PMI définitifs, commandes, marges et défauts de crédit. Le communiqué original S&P Global n’a pas été retrouvé."
+    },
+    {
+      "id": "2026-12-16-fr-de-flash-pmi-deceleration",
+      "published_at": "2026-12-16T08:30:00Z",
+      "title": "France et Allemagne : dégradation simultanée des PMI de décembre",
+      "summary": "Les estimations flash S&P Global du 16 décembre (09 h 15 et 09 h 30 CET) indiquent un PMI composite français de 46,0 contre 47,1 en novembre, et allemand de 53,1 contre 55,9 et 55,4 attendu selon Reuters. En France, les services reculent à 45,9 contre 47,7 et les nouvelles commandes baissent pour le 13e mois consécutif. En Allemagne, les nouvelles commandes manufacturières se contractent pour la première fois en sept mois. Le ralentissement simultané peut peser sur les revenus des entreprises cycliques, le crédit et les investissements ; il pourrait aussi modérer les anticipations de taux, sans présager de la décision de la BCE. Actifs exposés : actions cycliques européennes, obligations OAT et Bund, euro.",
+      "priority": "medium",
+      "sources": [
+        "https://www.zonebourse.com/actualite-bourse/le-secteur-prive-francais-se-contracte-a-son-rythme-le-plus-rapide-depuis-mai-selon-le-pmi-ce7850dfde8af62d",
+        "https://www.zonebourse.com/actualite-bourse/le-rythme-de-croissance-de-la-activite-des-entreprises-allemandes-ralentit-en-decembre-selon-le-pm-ce7850dfde8df427",
+        "https://www.zew.de/presse/pressearchiv/konjunkturerwartungen-sinken-zum-jahresende"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquêtes préliminaires et non mesure du PIB ; l'Allemagne reste en expansion et le PMI manufacturier français s'améliore. Inflation, énergie et politique budgétaire peuvent contredire le signal. Vérifier les PMI définitifs, les commandes, la décision de la BCE du 17 décembre et les résultats des entreprises. Communiqués S&P Global originaux non retrouvés."
+    },
+    {
       "id": "2026-12-16-se-riksbank-rate-path-revision",
       "published_at": "2026-12-16T08:30:00Z",
       "title": "Suède : la Riksbank maintient son taux à 2 % et révise sa trajectoire 2027",
