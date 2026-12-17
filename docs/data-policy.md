@@ -75,3 +75,8 @@ configurés conformément aux [règles d’accès EDGAR](https://www.sec.gov/sea
 Aucun contact n’est ajouté ici. Cette décision ne déduit pas le code HTTP
 ni la cause des erreurs antérieures, et ne modifie pas le registre SEC
 privé, les tâches existantes, les alertes ni leur horaire.
+
+
+## Continuité du jeu 18415 (17 décembre 2026, candidat)
+
+La dernière édition TWSE validée reste enregistrée comme date historique en cas d'échec. Une édition antérieure ne rafraîchit pas la santé du flux et n'ajoute pas d'avis ; une correction de même édition et une édition plus récente restent admises. La date conservée ne signifie pas que le flux fonctionne actuellement : vérifier `ok` et `last_ok_at`. Une ancienne date absente ou invalide n'est pas reconstruite. Aucun changement de source, de licence, de contenu publié, de fréquence ni de signal automatique. Tests synthétiques uniquement.
