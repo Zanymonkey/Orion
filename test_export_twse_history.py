@@ -244,6 +244,10 @@ class MergeHistoryTests(unittest.TestCase):
         self.assertFalse(data["adjusted"])
         self.assertNotIn("price_basis", data)
         self.assertEqual(data["bars"][-2]["csv_sha256"], "a" * 64)
+        for path in self.folder.glob("*.json"):
+            path.unlink()
+        with self.assertRaises(ValueError):
+            merge([self.a], "2330", TODAY, archive_dir=self.folder)
 
     def test_partial_archive_conflict_and_invalid_price_refused(self):
         from merge_twse_history import merge

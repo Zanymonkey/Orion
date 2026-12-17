@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from collect_twse import ARCHIVE_PREFIX, FIRST_LICENSED_SESSION, taipei_today
-from export_twse_history import MAX_SESSIONS, SOURCE, history, unique_object
+from export_twse_history import MAX_SESSIONS, SOURCE, read_archive_bars, unique_object
 from import_ohlc_csv import MAX_BYTES, REPO, write_private_output
 
 MAX_INPUTS = 16
@@ -79,8 +79,7 @@ def merge(inputs, code, today, archive_dir=None):
     if archive_dir is not None:
         # A partial archive can supplement an already validated history; it
         # never becomes a standalone import with fewer than 15 sessions.
-        sources.append(history(archive_dir, today, selected_code=code,
-                               minimum_sessions=1)["bars"])
+        sources.append(read_archive_bars(archive_dir, today, selected_code=code))
     for rows in sources:
         for row in rows:
             # Both archive snapshots and JSON exports use the same binary64 form.

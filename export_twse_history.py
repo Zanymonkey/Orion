@@ -25,9 +25,8 @@ def unique_object(pairs):
     return obj
 
 
-def history(directory, today, selected_code="2330", *, minimum_sessions=15):
-    if minimum_sessions not in (1, 15):
-        raise ValueError("Minimum de séances non pris en charge.")
+def read_archive_bars(directory, today, selected_code="2330"):
+    """Read validated v3 snapshots, not a standalone Android history."""
     if selected_code not in ARCHIVE_PREFIX:
         raise ValueError("Cotation TWD non vérifiée.")
     prefix = ARCHIVE_PREFIX[selected_code]
@@ -74,9 +73,16 @@ def history(directory, today, selected_code="2330", *, minimum_sessions=15):
             raise ValueError("OHLC incohérent.")
         bars.append(dict(date=day, open=opening, high=high, low=low, close=close,
                          csv_sha256=source["csv_sha256"], comparison_hint=row["comparison_hint"]))
-    if len(bars) < minimum_sessions:
-        raise ValueError(f"Au moins {minimum_sessions} séances v3 distinctes requises.")
+    if not bars:
+        raise ValueError("Au moins une séance v3 valide requise.")
     bars.sort(key=lambda bar: bar["date"])
+    return bars
+
+
+def history(directory, today, selected_code="2330"):
+    bars = read_archive_bars(directory, today, selected_code)
+    if len(bars) < 15:
+        raise ValueError("Au moins 15 séances v3 distinctes requises.")
     # Deliberately omit price_basis: not safe for position association or adjusted strategies.
     return dict(symbol=f"XTAI:{selected_code}", currency="TWD", source=SOURCE, adjusted=False, bars=bars)
 
