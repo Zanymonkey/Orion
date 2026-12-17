@@ -125,6 +125,50 @@ class TwseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archive(parse(fixture(ROW), TODAY), Path(folder) / "data")
 
+    def test_refuses_unsafe_archive_paths_before_network(self):
+        item = parse(fixture(ROW), TODAY)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            real = root / "real"
+            real.mkdir()
+            link = root / "link"
+            link.symlink_to(real, target_is_directory=True)
+            plain = root / "file"
+            plain.write_text("unchanged")
+            checkout = root / "checkout"
+            checkout.mkdir()
+            git = root / "git"
+            git.mkdir()
+            (git / ".git").mkdir()
+            unsafe = (link, plain, plain / "child", checkout / "archive", git / "archive")
+            with patch("collect_twse.REPO", checkout), patch("collect_twse.fetch") as fetch:
+                for destination in unsafe:
+                    with self.subTest(destination=destination):
+                        with self.assertRaises((ValueError, OSError)):
+                            archive(item, destination)
+                        with self.assertRaises((ValueError, OSError)):
+                            collect_twse.collect_pilots(destination, TODAY)
+                        for selection in ([], ["--all-pilots"]):
+                            with patch("sys.argv", ["collect", "--archive-dir", str(destination), *selection]):
+                                with self.assertRaises(SystemExit) as exc:
+                                    collect_twse.main()
+                                self.assertEqual(exc.exception.code, 2)
+                fetch.assert_not_called()
+            self.assertEqual(list(real.iterdir()), [])
+            self.assertEqual(plain.read_text(), "unchanged")
+            self.assertFalse((checkout / "archive").exists())
+            self.assertFalse((git / "archive").exists())
+
+    def test_non_regular_archive_is_refused_without_reading(self):
+        item = parse(fixture(ROW), TODAY)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "twse-v3-2026-12-14.json"
+            path.mkdir()
+            with self.assertRaises(ValueError):
+                archive(item, folder)
+            self.assertTrue(path.is_dir())
+            self.assertEqual(list(Path(folder).iterdir()), [path])
+
 
 class BatchTests(unittest.TestCase):
     HON = (ROW[0], "2317", "Synthetic", "1", "1", "20", "22", "19", "21", "1", "1")

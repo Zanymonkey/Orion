@@ -21,6 +21,7 @@ CSV_URL = "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_da
 DATASET = "https://data.gov.tw/en/datasets/11549"
 LICENSE = "https://data.gov.tw/license"
 PROVIDER = "Taiwan Stock Exchange (TWSE); Securities and Futures Bureau, Financial Supervisory Commission, Taiwan; Daily Trading Information of Listed Stocks, dataset 11549 (2017)"
+REPO = Path(__file__).resolve().parent
 MAX_BYTES = 2_000_000
 MAX_ROWS = 10_000
 # The publisher confirms automated download is permitted for this dataset from May 2017.
@@ -110,6 +111,23 @@ def parse(raw, today, selected_code="2330"):
                 missing_ohlc=missing, unverified_currency=unverified, rows=sorted(bars, key=lambda row: row["symbol"]))
 
 
+def private_archive_directory(directory):
+    """Validate a local destination before fetching or writing any market data."""
+    requested = Path(directory).expanduser()
+    if requested.is_symlink():
+        raise ValueError("Lien symbolique de dossier refusé.")
+    resolved = requested.resolve()
+    if resolved == REPO or REPO in resolved.parents:
+        raise ValueError("Choisir un dossier d’archives en dehors du code ORION.")
+    for level in (resolved, *resolved.parents):
+        marker = level / ".git"
+        if marker.exists() or marker.is_symlink():
+            raise ValueError("Choisir un dossier d’archives en dehors de tout dépôt Git.")
+        if level.exists() and not level.is_dir():
+            raise ValueError("Le chemin d’archives doit être un dossier.")
+    return resolved
+
+
 def archive(snapshot, directory, selected_code="2330"):
     if (selected_code not in VERIFIED_TWD_CODES
             or [row.get("symbol") for row in snapshot["rows"]] != [f"XTAI:{selected_code}"]):
@@ -118,10 +136,7 @@ def archive(snapshot, directory, selected_code="2330"):
     if (not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day)
             or date.fromisoformat(day) < FIRST_LICENSED_SESSION):
         raise ValueError("Date d’archive invalide ou antérieure à la couverture autorisée.")
-    directory = Path(directory).expanduser().resolve()
-    markers = (level / ".git" for level in (directory, *directory.parents))
-    if any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers):
-        raise ValueError("Choisir un dossier d’archives en dehors de tout dépôt Git.")
+    directory = private_archive_directory(directory)
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = directory / f"{ARCHIVE_PREFIX[selected_code]}{snapshot['date']}.json"
     payload = (json.dumps(snapshot, ensure_ascii=False, allow_nan=False, sort_keys=True,
@@ -135,7 +150,8 @@ def archive(snapshot, directory, selected_code="2330"):
         try:
             os.link(temporary, path)
         except FileExistsError:
-            if path.is_symlink() or path.stat().st_size != len(payload) or path.read_bytes() != payload:
+            if (path.is_symlink() or not path.is_file()
+                    or path.stat().st_size != len(payload) or path.read_bytes() != payload):
                 raise ValueError("Une archive différente existe déjà pour cette séance; rien n’a été remplacé.")
             return "already_archived"
         return "archived"
@@ -145,6 +161,7 @@ def archive(snapshot, directory, selected_code="2330"):
 
 def collect_pilots(directory, today):
     """One request, independently validated immutable archives for each pilot."""
+    directory = private_archive_directory(directory)
     raw = fetch()
     results = []
     for code in sorted(VERIFIED_TWD_CODES):
@@ -181,8 +198,9 @@ def main():
         # argparse on Python 3.12 can ignore an explicit value equal to its default
         # when checking a mutually exclusive group. Apply the default only after parsing.
         code = args.code if args.code is not None else "2330"
+        directory = private_archive_directory(args.archive_dir)
         snapshot = parse(fetch(), today, selected_code=code)
-        status = archive(snapshot, args.archive_dir, selected_code=code)
+        status = archive(snapshot, directory, selected_code=code)
     except (ValueError, OSError, csv.Error, urllib.error.URLError) as exc:
         parser.exit(2, f"TWSE : {exc}\n")
     session = date.fromisoformat(snapshot["date"])

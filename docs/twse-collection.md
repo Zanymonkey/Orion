@@ -222,3 +222,8 @@ ou publication de cours. Tests synthétiques, CI exacte requise avant fusion.
 ### Contrôle des chemins privés et couverture CI (candidat)
 
 Utiliser un dossier d’archives réel, hors de tout dépôt Git et hors du dossier du code ORION, même si ce dernier provient d’un ZIP sans `.git`. Un lien symbolique direct vers un dossier d’archives est refusé ; choisir son chemin réel. La CI Python existante doit se déclencher également lorsque le fusionneur, le collecteur, le calendrier TWSE ou leurs tests changent. Aucun nouvel horaire ou droit ; tests synthétiques uniquement, CI exacte requise avant fusion.
+
+
+### 17 décembre — validation avant téléchargement (candidat)
+
+Le collecteur applique désormais les protections du dossier privé avant toute requête, en mode individuel comme groupé, puis à nouveau avant chaque écriture. Un dossier dans le code ORION même sans `.git`, un marqueur Git dans les ancêtres, un lien symbolique direct ou un chemin traversant un fichier sont refusés. Un fichier d’archive existant non régulier est refusé sans lecture. Les anciens fichiers restent intacts ; aucun changement de format, de source, de fréquence ni de signal. Ce contrôle n’est pas une protection contre un processus hostile qui modifierait simultanément les chemins locaux : utiliser un dossier privé sous son contrôle. Tests synthétiques et CI exacte requise.
