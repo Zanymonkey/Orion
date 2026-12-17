@@ -80,6 +80,8 @@ final class PositionBook {
 
         // The exchange marker alone does not establish that the user's prices are comparable.
         String comparisonBlock() {
+            String currencyBlock = HistorySelection.positionCurrencyBlock(asset.symbol(), asset.currency());
+            if (currencyBlock != null) return currencyBlock;
             if (quote == null) return "Aucune clôture associée.";
             if (!quote.isTwse()) return quote.rawHistory() ? null : "Base de prix non confirmée.";
             if (quote.comparison() == TwseDailyQuote.ComparisonHint.NOT_COMPARED)

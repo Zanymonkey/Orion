@@ -77,8 +77,9 @@ jobs:
           mkdir -p /tmp/orion-local-index
           javac -encoding UTF-8 -d /tmp/orion-local-index android/app/src/main/java/org/orion/radar/LocalAssetIndex.java android/app/src/main/java/org/orion/radar/HistorySelection.java android/tests/LocalAssetIndexCheck.java
           java -cp /tmp/orion-local-index org.orion.radar.LocalAssetIndexCheck
-          javac -encoding UTF-8 -d /tmp/orion-local-index android/app/src/main/java/org/orion/radar/HistorySelection.java android/tests/HistorySelectionCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-local-index android/app/src/main/java/org/orion/radar/HistorySelection.java android/tests/HistorySelectionCheck.java android/tests/PositionCurrencyCheck.java
           java -cp /tmp/orion-local-index org.orion.radar.HistorySelectionCheck
+          java -cp /tmp/orion-local-index org.orion.radar.PositionCurrencyCheck
       - name: Test native OHLC CSV parser
         run: |
           mkdir -p /tmp/orion-csv-test

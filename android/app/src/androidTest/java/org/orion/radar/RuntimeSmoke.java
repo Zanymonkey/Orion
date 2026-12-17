@@ -865,6 +865,41 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.remove(asset.key()), "Delete local position");
         }
     }
+    private static void checkKnownPositionCurrency(Context context) throws Exception {
+        LocalDate day = LocalDate.of(2026, 12, 1);
+        Instant now = atNoonUtc(day);
+        PositionBook.Asset wrong = new PositionBook.Asset("XTAI:2330", "USD");
+        PositionBook.Asset correct = new PositionBook.Asset("XTAI:2330", "TWD");
+        PositionBook.Asset adr = new PositionBook.Asset("NYSE:TSM", "USD");
+        PositionBook.Quote mark = new PositionBook.Quote(new BigDecimal("89"), day,
+                "Synthetic legacy import", hexFixture('a'), TwseDailyQuote.ComparisonHint.UNKNOWN, true);
+        PositionBook.Position legacy = new PositionBook.Position(wrong, BigDecimal.ONE,
+                new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), mark);
+        PositionBook.Position valid = new PositionBook.Position(correct, legacy.quantity(),
+                legacy.entry(), legacy.stop(), legacy.target(), mark);
+        PositionBook.Position separate = new PositionBook.Position(adr, legacy.quantity(),
+                legacy.entry(), legacy.stop(), legacy.target(), mark);
+        PositionBook book = new PositionBook(context);
+        try {
+            check(book.save(legacy), "Seed legacy incompatible currency without relabeling");
+            PositionBook.Position stored = book.get(wrong.key());
+            check(stored.equals(legacy) && stored.unrealized(now) == null
+                    && stored.status(now).contains("Devise incompatible")
+                    && book.widgetSummary(now).contains("0 stop")
+                    && book.widgetSummary(now).contains("1 sans clôture récente"),
+                    "Legacy currency mismatch cannot produce P/L or a widget stop");
+            check(PositionBook.decodeBackup(book.exportPositions(), now)
+                    .equals(java.util.Collections.singletonList(legacy)),
+                    "Backup retains legacy position unchanged");
+            check(valid.unrealized(now).compareTo(new BigDecimal("-11")) == 0
+                    && valid.status(now).contains("sous le stop")
+                    && separate.unrealized(now).compareTo(new BigDecimal("-11")) == 0,
+                    "Compatible TWD and separate ADR keep local observations");
+        } finally {
+            check(book.remove(wrong.key()), "Remove synthetic legacy position");
+        }
+    }
+
     private static void checkCorruptPositionRecords(Context context) throws Exception {
         LocalDate day = LocalDate.of(2026, 12, 14);
         PositionBook.Asset asset = new PositionBook.Asset("TEST:INTEGRITY", "EUR");
@@ -2145,6 +2180,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkAssetSearch();
             checkLocalRegistry();
             checkPositions(getTargetContext());
+            checkKnownPositionCurrency(getTargetContext());
             checkCorruptPositionRecords(getTargetContext());
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
