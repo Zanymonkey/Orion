@@ -26,6 +26,31 @@ class HistoryTests(unittest.TestCase):
                                   comparison_hint="not_compared")])
             (self.folder / f"twse-v3-{day}.json").write_text(json.dumps(obj), encoding="utf-8")
         self.last = self.folder / f"twse-v3-{TODAY}.json"
+        self.clock = patch("export_twse_history.taipei_today", return_value=TODAY)
+        self.clock.start()
+        self.addCleanup(self.clock.stop)
+
+    def test_licensed_boundary_in_imported_archives(self):
+        original = json.loads(self.last.read_text())
+        self.last.unlink()
+        for day in ("2017-05-22", "2017-05-23"):
+            path = self.folder / f"twse-v3-{day}.json"
+            path.write_text(json.dumps(dict(original, date=day)), encoding="utf-8")
+            if day.endswith("22"):
+                with self.assertRaises(ValueError):
+                    history(self.folder, TODAY)
+                path.unlink()
+            else:
+                self.assertEqual(history(self.folder, TODAY)["bars"][0]["date"], day)
+
+    def test_cli_uses_taipei_date_for_both_pilots(self):
+        for code in ("2330", "2317"):
+            output = self.folder.parent / f"history-{code}.json"
+            with patch("export_twse_history.history", return_value={"bars": []}) as convert:
+                with patch("sys.argv", ["export", "--archive-dir", str(self.folder),
+                                        "--output", str(output), "--code", code]):
+                    main()
+                convert.assert_called_once_with(self.folder.resolve(), TODAY, selected_code=code)
 
     def test_sorted_read_only_contract_and_gaps(self):
         data = history(self.folder, TODAY)

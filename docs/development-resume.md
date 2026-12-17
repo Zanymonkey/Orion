@@ -216,3 +216,24 @@ Reprise sur main `b4091eef1106a15df3d02384667f26ba79a5d66b`, PR 23, 24 et 105 fe
 La tâche TWSE existante utilise maintenant --all-pilots en lieu et place du contrôle individuel : une seule requête, même planification, permission, timeout et runner. Pas d'artefact ni de prix dans le rapport. Nouveau test synthétique des trois issues CLI et liste exhaustive des champs publics, exécuté localement sur Python 3.13.5 avec les blobs de production inchangés ad43fbb5673f50dd60091848d07ebae9bd07098c et 6df7b918cc4d80290409052821391d3536144afa (un test, trois sous-cas réussis). Les dépendances et la CI complète sont à vérifier sur le SHA candidat. Pas de nouveau prix réel téléchargé localement. Un résultat partiel est désormais un échec du job mais ne supprime pas le résultat valide du second pilote. Les anciens journaux individuels restent tels quels. Pas de stockage durable ni de signal automatique TWSE brut.
 
 231 artefacts actifs / 30 634 098 octets au relevé, quota global inaccessible ; runners publics standard gratuits selon https://docs.github.com/en/actions/concepts/billing-and-usage. Licence et accès gratuit du jeu 11549 confirmés sur https://data.gov.tw/en/datasets/11549 ; aucun achat, dépendance, fournisseur, permission ou horaire supplémentaire. Git direct DNS indisponible, connecteur actif. Suite : vérifier CI exacte du candidat, y compris les deux résultats officiels, ne pas relancer si en cours ; poursuivre ensuite les historiques autorisés et leur intégration privée. Ne pas activer les alertes automatiques TWSE brutes.
+
+
+### 17 décembre — bornes d'autorisation et cohérence de la date TWSE (candidat)
+
+Reprise sur main `de380dddfaa071d69e3ce82ed83c979cbbf9f5f0`, PR 106 fusionnée,
+[CI TWSE main 50037525254](https://github.com/Zanymonkey/Orion/actions/runs/50037525254)
+et [Pages 50037526110](https://github.com/Zanymonkey/Orion/actions/runs/50037526110) réussies.
+Aucun PR ouvert au contrôle ; six workflows et exigences runtime relus.
+Collecte et export partagent la borne prudente du 23 mai 2017 et le jour de
+Taipei. Refus avant écriture pour les dates hors couverture ou malformées ;
+les fichiers existants ne sont pas effacés. Tests synthétiques ajoutés, CI
+exacte requise avant fusion. Git direct DNS indisponible, connecteur actif.
+231 artefacts recensés / 30 748 359 octets non expirés au relevé ; quota global
+inaccessible. Runners publics standard gratuits selon
+https://docs.github.com/en/actions/concepts/billing-and-usage ; jeu 11549
+gratuit, licence v1.0, précision de portée dans https://data.gov.tw/dataset/11549.
+Pas de nouvel achat, horaire, permission, dépendance, fournisseur ou rétention.
+Candidat code 4 gelé sur fusion #100, aucune reconstruction ni signature
+concurrente, aucun téléphone physique ni certificat permanent testé.
+Suite : vérifier toutes les CI du SHA candidat avant fusion, puis poursuivre
+les parcours privés et les historiques autorisés sans alerte TWSE brute.

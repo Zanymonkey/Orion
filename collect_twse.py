@@ -23,6 +23,8 @@ LICENSE = "https://data.gov.tw/license"
 PROVIDER = "Taiwan Stock Exchange (TWSE); Securities and Futures Bureau, Financial Supervisory Commission, Taiwan; Daily Trading Information of Listed Stocks, dataset 11549 (2017)"
 MAX_BYTES = 2_000_000
 MAX_ROWS = 10_000
+# The publisher confirms automated download is permitted for this dataset from May 2017.
+FIRST_LICENSED_SESSION = date(2017, 5, 23)
 # Keep in sync with TwseDailyQuote. This CSV does not provide a currency field.
 VERIFIED_TWD_CODES = frozenset({"2330", "2317"})
 ARCHIVE_PREFIX = {"2330": "twse-v3-", "2317": "twse-2317-v3-"}
@@ -43,6 +45,10 @@ def fetch():
         if result.status != 200 or result.headers.get_content_type() != "text/csv":
             raise ValueError("Réponse TWSE inattendue : CSV HTTP 200 requis.")
         return result.read(MAX_BYTES + 1)
+
+
+def taipei_today():
+    return datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Taipei")).date()
 
 
 def comparison_hint(value):
@@ -72,6 +78,8 @@ def parse(raw, today, selected_code="2330"):
         if not re.fullmatch(r"[0-9]{7}", roc) or not re.fullmatch(r"[0-9A-Z]{4,8}", code):
             raise ValueError(f"Date ou code invalide à la ligne {reader.line_num}.")
         item_day = date(int(roc[:3]) + 1911, int(roc[3:5]), int(roc[5:7]))
+        if item_day < FIRST_LICENSED_SESSION:
+            raise ValueError("Séance antérieure à la couverture autorisée du jeu 11549.")
         if item_day > today or (day is not None and item_day != day) or code in seen:
             raise ValueError("CSV multi-séance, séance future ou code en double.")
         day = item_day
@@ -106,6 +114,10 @@ def archive(snapshot, directory, selected_code="2330"):
     if (selected_code not in VERIFIED_TWD_CODES
             or [row.get("symbol") for row in snapshot["rows"]] != [f"XTAI:{selected_code}"]):
         raise ValueError("Titre de l’archive incompatible avec la sélection.")
+    day = snapshot.get("date")
+    if (not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day)
+            or date.fromisoformat(day) < FIRST_LICENSED_SESSION):
+        raise ValueError("Date d’archive invalide ou antérieure à la couverture autorisée.")
     directory = Path(directory).expanduser().resolve()
     markers = (level / ".git" for level in (directory, *directory.parents))
     if any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers):
@@ -157,7 +169,7 @@ def main():
     selection.add_argument("--all-pilots", action="store_true", help="Deux pilotes, une seule requête.")
     args = parser.parse_args()
     try:
-        today = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Taipei")).date()
+        today = taipei_today()
         if args.all_pilots:
             results = collect_pilots(args.archive_dir, today)
             refused = sum(item["status"] == "refused" for item in results)

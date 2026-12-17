@@ -25,6 +25,30 @@ TODAY = date(2026, 12, 14)
 
 
 class TwseTests(unittest.TestCase):
+    def test_licensed_date_boundary_and_archive_refusal(self):
+        for code in ("2330", "2317"):
+            with self.subTest(code=code):
+                for roc in ("1051230", "1060522"):
+                    with self.assertRaisesRegex(ValueError, "couverture autorisée"):
+                        parse(fixture((roc, code, *ROW[2:])), TODAY, selected_code=code)
+                item = parse(fixture(("1060523", code, *ROW[2:])), TODAY, selected_code=code)
+                self.assertEqual(item["date"], "2017-05-23")
+                with tempfile.TemporaryDirectory() as folder:
+                    for invalid in ("2017-05-22", "../other", "2017-02-30", None):
+                        with self.assertRaises(ValueError):
+                            archive(dict(item, date=invalid), folder, selected_code=code)
+                    self.assertEqual(list(Path(folder).iterdir()), [])
+                    self.assertEqual(archive(item, folder, selected_code=code), "archived")
+
+    def test_taipei_day_rollover(self):
+        from datetime import datetime, timezone
+        with patch("collect_twse.datetime") as clock:
+            for hour, minute, expected in ((15, 59, date(2026, 12, 14)),
+                                            (16, 0, date(2026, 12, 15))):
+                clock.now.return_value = datetime(2026, 12, 14, hour, minute, tzinfo=timezone.utc)
+                self.assertEqual(collect_twse.taipei_today(), expected)
+                clock.now.assert_called_with(timezone.utc)
+
     def test_explicit_session_and_source(self):
         item = parse(fixture(ROW), TODAY)
         self.assertEqual(item["date"], "2026-12-14")

@@ -161,3 +161,21 @@ simulée unique. La commande locale sans option reste 2330.
 La réussite CI du SHA candidat est requise avant fusion ; même après
 validation réelle, le runner temporaire ne constitue pas un historique
 durable. Aucune qualification de prix ajusté ni alerte automatique.
+
+
+### 17 décembre — cohérence de la période autorisée et du jour de Taipei (candidat)
+
+Le [catalogue officiel en chinois](https://data.gov.tw/dataset/11549) confirme
+(réponse TWSE du 17 septembre 2025) que le téléchargement automatisé du jeu
+est autorisé et que les historiques antérieurs à mai 2017 ne sont pas inclus
+dans cette licence. ORION applique la borne prudente du 23 mai 2017 (date de
+publication du catalogue) aux deux pilotes, dès la lecture et avant l'écriture
+d'une archive, ainsi qu'à l'export. Le format v3 et les archives existantes
+valides restent inchangés. Le collecteur et l'exporteur utilisent désormais
+le même jour civil de Taipei, notamment au changement de date à 16 h UTC.
+Ce contrôle n'autorise aucun autre jeu ni une récupération historique externe.
+Les fichiers déjà archivés hors période ne sont ni effacés ni exportés.
+Tests synthétiques de frontière, dates malformées, changement de jour et
+routage CLI ; validation du SHA candidat en CI avant fusion. Pas de prix
+publié, nouvelle requête, fréquence, permission ou dépendance. Les alertes
+sur clôtures brutes restent interdites.
