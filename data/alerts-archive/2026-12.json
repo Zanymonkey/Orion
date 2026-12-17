@@ -2,6 +2,62 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-se-riksbank-rate-path-revision",
+      "published_at": "2026-12-16T08:30:00Z",
+      "title": "Suède : la Riksbank maintient son taux à 2 % et révise sa trajectoire 2027",
+      "summary": "Le 16 décembre à 09 h 30 CET, la Riksbank maintient son taux directeur à 2 %, comme attendu, mais réduit sa prévision moyenne pour 2027 à 2,2 % contre 2,3 % en septembre. Elle juge moins probable une hausse en début d'année, tout en anticipant un resserrement plus tard en 2027 si les perspectives se réalisent. Une trajectoire moins restrictive à court terme pourrait soutenir le financement immobilier et les obligations suédoises, mais peser sur la couronne ; les banques sont exposées à l'évolution des marges et du crédit.",
+      "priority": "medium",
+      "sources": [
+        "https://www.riksbank.se/sv/press-och-publicerat/nyheter-och-pressmeddelanden/pressmeddelanden/2026/styrrantan-oforandrad-pa-2-procent/",
+        "https://omni.se/riksbanken-lamnar-rantan-oforandrad-pa-2-procent/a/wd8gGG"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Révision modeste, non engagement de taux ; inflation énergétique, faiblesse de la couronne et coûts des entreprises peuvent provoquer des hausses. Vérifier les données CPIF, le procès-verbal du 22 décembre, le refinancement immobilier et les prochaines décisions."
+    },
+    {
+      "id": "2026-12-16-avct-ava6103-focus01-dose-escalation",
+      "published_at": "2026-12-16T07:00:00Z",
+      "title": "Avacta : accélération de l’essai oncologique FOCUS-01 de phase 1",
+      "summary": "Le 16 décembre à 08 h CET, Avacta annonce une progression plus rapide que prévu de son essai de phase 1 AVA6103, après des observations de tolérance et de pharmacocinétique jugées favorables par la société. Les deux bras ont achevé le palier 6 et les données détaillées de sécurité et de pharmacocinétique sont désormais attendues début janvier 2027. Une collecte plus rapide des données pourrait faciliter les décisions de développement et les discussions de partenariat, sans preuve établie d’efficacité comparative ni contrat commercial confirmé.",
+      "priority": "medium",
+      "ticker": "AVCT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422344/0/en/dose-escalation-accelerated-in-the-focus-01-ava6103-phase-1-trial-based-on-favorable-safety-and-pharmacokinetic-data.html",
+        "https://www.investegate.co.uk/company/AVCT"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Essai précoce, ouvert, données partielles rapportées par l’émetteur ; toxicités tardives, efficacité clinique, financement et dilution restent incertains. Vérifier données détaillées de janvier, taille des cohortes, réponses tumorales et trésorerie."
+    },
+    {
+      "id": "2026-12-16-dfens-scanfiber-follow-on-orders-54m-nok",
+      "published_at": "2026-12-16T07:00:00Z",
+      "title": "Fjord Defence Group : nouvelles commandes de Scanfiber pour 54 M NOK",
+      "summary": "Le 16 décembre à 08 h CET, Scanfiber Composites, filiale détenue à 100 %, annonce de nouvelles commandes de protections composites auprès d’un client industriel européen récurrent, pour environ 54 M NOK, avec livraisons de 2027 à 2030. Ces contrats améliorent la visibilité commerciale et convergent avec une commande distincte de 52 M NOK annoncée le 13 novembre. Le segment défense avait publié un chiffre d’affaires trimestriel pro forma de 240 M NOK au T3 2026 ; les commandes ne constituent pas du chiffre d’affaires immédiatement acquis.",
+      "priority": "medium",
+      "ticker": "DFENS",
+      "sources": [
+        "https://mfn.se/ob/a/fjord-defence-group/fjord-defence-group-asa-scanfiber-composites-secures-contracts-worth-nok-54-million-for-advanced-ballistic-protection-from-major-european-oem-3a47f73c",
+        "https://www.mfn.se/ob/a/fjord-defence-group/dfens-fjord-defence-group-asa-announces-q3-2026-results-bab5bdba",
+        "https://live.euronext.com/en/listview/company-press-release/225715"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Client non nommé, marges et échéancier annuel non publiés, concentration client, capacité de production, conversion du carnet en trésorerie et risque de change. Vérifier les résultats futurs et les conditions contractuelles."
+    },
+    {
+      "id": "2026-12-16-nca-fy2027-outlook-electrolysis",
+      "published_at": "2026-12-16T06:00:00Z",
+      "title": "thyssenkrupp nucera : nouvelles perspectives 2026/27 et pertes persistantes dans l’hydrogène",
+      "summary": "Le 16 décembre à 07 h CET, l’électrolyseur allemand prévoit pour 2026/27 un chiffre d’affaires de 450 à 650 M EUR, des commandes de 450 à 800 M EUR et un EBIT de −35 à +20 M EUR. L’EBIT hydrogène vert est attendu entre −80 et −30 M EUR malgré le redressement prévu ; l’EBIT chlore-alcali est attendu entre 35 et 65 M EUR. Pour 2025/26, le groupe confirme un chiffre d’affaires de 444 M EUR, un EBIT de −139 M EUR, des commandes de 559 M EUR et des actifs financiers nets de 668 M EUR. Les principales données historiques étaient déjà préannoncées le 20 novembre ; la nouveauté retenue est la fourchette de perspectives 2026/27 et l’investissement envisagé de 10 à 14 M EUR dans un centre d’assemblage au Portugal. Le redressement dépend de la conversion des commandes et de la maîtrise des coûts.",
+      "priority": "medium",
+      "ticker": "NCA",
+      "sources": [
+        "https://www.eqs-news.com/de/news/corporate/thyssenkrupp-nucera-significantly-increases-order-intake-in-fiscal-year-2025-2026/b0a684d9-7bd2-47c7-948a-5a67ff1fea5f_en",
+        "https://investors.thyssenkrupp-nucera.com/news/thyssenkrupp-nucera-ag-und-co-kgaa-vorlaeufige-zahlen-fuer-gj-202526-auftragseingang-ueber-vorjahr-free/1ef5da78-e3ff-4c83-8020-866ec6c64d9f"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Prévisions de direction et non résultats garantis. Vérifier coûts de mise en service, décisions d’investissement des clients, rentabilité par segment, trésorerie et conversion du carnet de commandes. Les projets hydrogène restent exposés au prix de l’électricité, aux subventions et aux reports de projets."
+    },
+    {
       "id": "2026-12-16-stm-almae-optical-connectivity",
       "published_at": "2026-12-16T06:00:00Z",
       "title": "STMicroelectronics : accord Almae et plateforme photonique ST Lumiere pour les infrastructures IA",

@@ -1,7 +1,59 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T11:58:51Z",
+  "updated_at": "2026-12-17T12:59:06Z",
   "alerts": [
+    {
+      "id": "2026-12-17-fcel-fy26-backlog-margin",
+      "published_at": "2026-12-17T12:30:00Z",
+      "title": "FuelCell Energy : traction des centres de données mais forte dégradation des marges",
+      "summary": "Résultats FY2026 : CA 151,8 M USD, perte brute 69,6 M contre 26,4 M en FY2025, perte opérationnelle 202 M. Trésorerie non restreinte 638,6 M USD. Livraisons de 8,75 MW à Fit Energy, rythme annualisé de fabrication de 100 MW en décembre. Carnet ferme de 1,18 Md USD ; plus de 4 Md USD en incluant les attributions et réservations non fermes. Prévisions T1 FY2027 : CA 20–24 M USD, EBITDA ajusté négatif de 21–24 M USD. Demande énergétique de l’IA confirmée, mais rentabilité industrielle non démontrée.",
+      "priority": "medium",
+      "ticker": "FCEL",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423420/8041/en/fuelcell-energy-reports-full-year-and-fourth-fiscal-quarter-2026-results-advances-data-center-deliveries-and-manufacturing-scale.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Coûts unitaires supérieurs au prix contractuel actuel, consommation de trésorerie, dilution, conversion des réservations en contrats fermes et montée en cadence ; vérifier les marges et les flux de trésorerie futurs."
+    },
+    {
+      "id": "2026-12-17-smxt-us-solar-panel-jv",
+      "published_at": "2026-12-17T12:30:00Z",
+      "title": "SolarMax Technology : création d’une coentreprise américaine de fabrication photovoltaïque",
+      "summary": "SolarMax (65 %) et AI Solar Energy (35 %) créent SolarMax Panel Manufacturing en Californie. La direction vise jusqu’à 120 M USD de revenus de cette activité sur ses douze premiers mois complets ; le partenaire fournit la majorité du capital initial selon le communiqué. Diversification vers l’assemblage domestique pour des marques tierces. SolarMax a annoncé un CA de 6,7 M USD et une perte nette de 4,2 M USD au T3 2026 ; l’objectif du projet n’est ni un carnet ferme ni une prévision de bénéfice.",
+      "priority": "medium",
+      "ticker": "SMXT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423418/0/en/solarmax-technology-expands-into-u-s-solar-panel-manufacturing-with-formation-of-majority-owned-venture.html",
+        "https://www.globenewswire.com/news-release/2026/11/16/3404210/0/en/solarmax-technology-reports-third-quarter-2026-financial-results.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Clients et commandes non détaillés, capacité, calendrier de démarrage, marges de sous-traitance, financement, droits de douane et dilution ; vérifier dépôts SEC et contrats fermes."
+    },
+    {
+      "id": "2026-12-17-ar-fertil-pampa-urea-idb-financing",
+      "published_at": "2026-12-17T12:00:00Z",
+      "title": "Argentine : financement multilatéral du complexe d’urée Fertil Pampa",
+      "summary": "IDB Invest annonce jusqu’à 792,5 M USD de financement d’un complexe d’engrais de 2,7 Md USD à Bahía Blanca ; IFC devrait apporter un financement parallèle équivalent, pour un total jusqu’à 1,585 Md USD. Capacité projetée de 2,1 Mt d’urée par an ; environ 65 % destinés aux marchés régionaux. Substitution potentielle des importations, commandes industrielles et demande de gaz, concurrence accrue pour les exportateurs d’engrais ; aucune attribution de marché fournisseur confirmée.",
+      "priority": "medium",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423387/0/en/new-2-7-billion-fertilizer-project-in-argentina-receives-nearly-800-million-in-financing-from-idb-invest.html"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Décaissements et apport de fonds propres, coûts du gaz, construction, prix de l’urée, change et politique argentine ; vérifier calendrier de mise en service et contrats d’achat."
+    },
+    {
+      "id": "2026-12-17-boe-bank-rate-hold-4pct",
+      "published_at": "2026-12-17T12:00:00Z",
+      "title": "Banque d’Angleterre : maintien surprise du taux directeur à 4 %",
+      "summary": "Le 17 décembre à midi GMT, le MPC maintient le taux à 4 % par 5 voix contre 4, alors que le marché anticipait largement une hausse à 4,25 %. Inflation de novembre à 3,6 %, pic désormais attendu autour de 4 % mi-2027. Une hausse dès février reste possible. Soutien relatif aux emprunteurs et actifs sensibles aux taux britanniques ; risque de pression sur GBP et d’inflation durable. Exposition : gilts, immobilier et banques britanniques.",
+      "priority": "high",
+      "sources": [
+        "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+        "https://apnews.com/article/e59bc5a2204dde2a0505c7ff15b7b144"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Prix du pétrole et du gaz, salaires, inflation des services, change et divergence avec la Fed/BCE ; vérifier décision du 4 février 2027 et courbe des gilts. Ce maintien n’est pas un cycle de baisse."
+    },
     {
       "id": "2026-12-17-sei-uruguay-off1-injunction-seismic-pause",
       "published_at": "2026-12-17T11:24:00Z",
@@ -661,62 +713,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Enquêtes préliminaires et non mesure du PIB ; l'Allemagne reste en expansion et le PMI manufacturier français s'améliore. Inflation, énergie et politique budgétaire peuvent contredire le signal. Vérifier les PMI définitifs, les commandes, la décision de la BCE du 17 décembre et les résultats des entreprises. Communiqués S&P Global originaux non retrouvés."
-    },
-    {
-      "id": "2026-12-16-se-riksbank-rate-path-revision",
-      "published_at": "2026-12-16T08:30:00Z",
-      "title": "Suède : la Riksbank maintient son taux à 2 % et révise sa trajectoire 2027",
-      "summary": "Le 16 décembre à 09 h 30 CET, la Riksbank maintient son taux directeur à 2 %, comme attendu, mais réduit sa prévision moyenne pour 2027 à 2,2 % contre 2,3 % en septembre. Elle juge moins probable une hausse en début d'année, tout en anticipant un resserrement plus tard en 2027 si les perspectives se réalisent. Une trajectoire moins restrictive à court terme pourrait soutenir le financement immobilier et les obligations suédoises, mais peser sur la couronne ; les banques sont exposées à l'évolution des marges et du crédit.",
-      "priority": "medium",
-      "sources": [
-        "https://www.riksbank.se/sv/press-och-publicerat/nyheter-och-pressmeddelanden/pressmeddelanden/2026/styrrantan-oforandrad-pa-2-procent/",
-        "https://omni.se/riksbanken-lamnar-rantan-oforandrad-pa-2-procent/a/wd8gGG"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Révision modeste, non engagement de taux ; inflation énergétique, faiblesse de la couronne et coûts des entreprises peuvent provoquer des hausses. Vérifier les données CPIF, le procès-verbal du 22 décembre, le refinancement immobilier et les prochaines décisions."
-    },
-    {
-      "id": "2026-12-16-avct-ava6103-focus01-dose-escalation",
-      "published_at": "2026-12-16T07:00:00Z",
-      "title": "Avacta : accélération de l’essai oncologique FOCUS-01 de phase 1",
-      "summary": "Le 16 décembre à 08 h CET, Avacta annonce une progression plus rapide que prévu de son essai de phase 1 AVA6103, après des observations de tolérance et de pharmacocinétique jugées favorables par la société. Les deux bras ont achevé le palier 6 et les données détaillées de sécurité et de pharmacocinétique sont désormais attendues début janvier 2027. Une collecte plus rapide des données pourrait faciliter les décisions de développement et les discussions de partenariat, sans preuve établie d’efficacité comparative ni contrat commercial confirmé.",
-      "priority": "medium",
-      "ticker": "AVCT",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3422344/0/en/dose-escalation-accelerated-in-the-focus-01-ava6103-phase-1-trial-based-on-favorable-safety-and-pharmacokinetic-data.html",
-        "https://www.investegate.co.uk/company/AVCT"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Essai précoce, ouvert, données partielles rapportées par l’émetteur ; toxicités tardives, efficacité clinique, financement et dilution restent incertains. Vérifier données détaillées de janvier, taille des cohortes, réponses tumorales et trésorerie."
-    },
-    {
-      "id": "2026-12-16-dfens-scanfiber-follow-on-orders-54m-nok",
-      "published_at": "2026-12-16T07:00:00Z",
-      "title": "Fjord Defence Group : nouvelles commandes de Scanfiber pour 54 M NOK",
-      "summary": "Le 16 décembre à 08 h CET, Scanfiber Composites, filiale détenue à 100 %, annonce de nouvelles commandes de protections composites auprès d’un client industriel européen récurrent, pour environ 54 M NOK, avec livraisons de 2027 à 2030. Ces contrats améliorent la visibilité commerciale et convergent avec une commande distincte de 52 M NOK annoncée le 13 novembre. Le segment défense avait publié un chiffre d’affaires trimestriel pro forma de 240 M NOK au T3 2026 ; les commandes ne constituent pas du chiffre d’affaires immédiatement acquis.",
-      "priority": "medium",
-      "ticker": "DFENS",
-      "sources": [
-        "https://mfn.se/ob/a/fjord-defence-group/fjord-defence-group-asa-scanfiber-composites-secures-contracts-worth-nok-54-million-for-advanced-ballistic-protection-from-major-european-oem-3a47f73c",
-        "https://www.mfn.se/ob/a/fjord-defence-group/dfens-fjord-defence-group-asa-announces-q3-2026-results-bab5bdba",
-        "https://live.euronext.com/en/listview/company-press-release/225715"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Client non nommé, marges et échéancier annuel non publiés, concentration client, capacité de production, conversion du carnet en trésorerie et risque de change. Vérifier les résultats futurs et les conditions contractuelles."
-    },
-    {
-      "id": "2026-12-16-nca-fy2027-outlook-electrolysis",
-      "published_at": "2026-12-16T06:00:00Z",
-      "title": "thyssenkrupp nucera : nouvelles perspectives 2026/27 et pertes persistantes dans l’hydrogène",
-      "summary": "Le 16 décembre à 07 h CET, l’électrolyseur allemand prévoit pour 2026/27 un chiffre d’affaires de 450 à 650 M EUR, des commandes de 450 à 800 M EUR et un EBIT de −35 à +20 M EUR. L’EBIT hydrogène vert est attendu entre −80 et −30 M EUR malgré le redressement prévu ; l’EBIT chlore-alcali est attendu entre 35 et 65 M EUR. Pour 2025/26, le groupe confirme un chiffre d’affaires de 444 M EUR, un EBIT de −139 M EUR, des commandes de 559 M EUR et des actifs financiers nets de 668 M EUR. Les principales données historiques étaient déjà préannoncées le 20 novembre ; la nouveauté retenue est la fourchette de perspectives 2026/27 et l’investissement envisagé de 10 à 14 M EUR dans un centre d’assemblage au Portugal. Le redressement dépend de la conversion des commandes et de la maîtrise des coûts.",
-      "priority": "medium",
-      "ticker": "NCA",
-      "sources": [
-        "https://www.eqs-news.com/de/news/corporate/thyssenkrupp-nucera-significantly-increases-order-intake-in-fiscal-year-2025-2026/b0a684d9-7bd2-47c7-948a-5a67ff1fea5f_en",
-        "https://investors.thyssenkrupp-nucera.com/news/thyssenkrupp-nucera-ag-und-co-kgaa-vorlaeufige-zahlen-fuer-gj-202526-auftragseingang-ueber-vorjahr-free/1ef5da78-e3ff-4c83-8020-866ec6c64d9f"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Prévisions de direction et non résultats garantis. Vérifier coûts de mise en service, décisions d’investissement des clients, rentabilité par segment, trésorerie et conversion du carnet de commandes. Les projets hydrogène restent exposés au prix de l’électricité, aux subventions et aux reports de projets."
     }
   ]
 }
