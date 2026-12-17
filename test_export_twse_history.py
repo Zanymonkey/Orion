@@ -82,6 +82,59 @@ class HistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             read_archive_bars(self.folder, TODAY)
 
+    def test_inspect_both_pilots_read_only(self):
+        import io
+        before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+        with patch("sys.argv", ["export", "--archive-dir", str(self.folder), "--inspect"]), \
+                patch("sys.stdout", new_callable=io.StringIO) as output, \
+                patch("collect_twse.fetch") as fetch, \
+                patch("export_twse_history.write_private_output") as write:
+            main()
+        fetch.assert_not_called()
+        write.assert_not_called()
+        self.assertEqual(json.loads(output.getvalue()), {"pilots": [
+            dict(code="2317", status="empty", sessions=0, sessions_missing=15,
+                 first_date=None, last_date=None),
+            dict(code="2330", status="ready", sessions=15, sessions_missing=0,
+                 first_date=str(TODAY - timedelta(days=28)), last_date=str(TODAY))]})
+        self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, before)
+
+    def test_inspect_insufficient_selection_and_conflict(self):
+        import io
+        self.last.unlink()
+        with patch("sys.argv", ["export", "--archive-dir", str(self.folder), "--inspect",
+                                "--code", "2330"]), patch("sys.stdout", new_callable=io.StringIO) as output:
+            main()
+        report = json.loads(output.getvalue())["pilots"]
+        self.assertEqual(len(report), 1)
+        self.assertEqual((report[0]["status"], report[0]["sessions_missing"]), ("insufficient", 1))
+        with self.assertRaises(ValueError):
+            history(self.folder, TODAY)
+        with patch("sys.argv", ["export", "--archive-dir", str(self.folder), "--inspect",
+                                "--output", str(self.last)]), self.assertRaises(SystemExit) as exc:
+            main()
+        self.assertEqual(exc.exception.code, 2)
+        self.assertFalse(self.last.exists())
+
+    def test_inspect_invalid_pilot_isolated_and_no_paths(self):
+        import io
+        self.last.write_text("invalid")
+        with patch("sys.argv", ["export", "--archive-dir", str(self.folder), "--inspect"]), \
+                patch("sys.stdout", new_callable=io.StringIO) as output:
+            with self.assertRaises(SystemExit) as exc:
+                main()
+        self.assertEqual(exc.exception.code, 2)
+        report = json.loads(output.getvalue())["pilots"]
+        self.assertEqual(report[0]["status"], "empty")
+        self.assertEqual(report[1], dict(code="2330", status="refused", error_type="JSONDecodeError"))
+        self.assertNotIn(str(self.folder), output.getvalue())
+
+    def test_inspect_refuses_broken_git_marker(self):
+        from export_twse_history import inspect_archives
+        (self.folder / ".git").symlink_to(self.folder / "nonexistent")
+        reports = inspect_archives(self.folder, TODAY, ["2317", "2330"])
+        self.assertTrue(all(item["status"] == "refused" for item in reports))
+
     def test_python_ci_covers_twse_dependencies(self):
         from pathlib import Path
         workflow = (Path(__file__).resolve().parent / ".github/workflows/tests.yml").read_text(encoding="utf-8")
