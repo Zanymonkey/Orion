@@ -98,7 +98,10 @@ def main():
     parser.add_argument("--code", choices=sorted(ARCHIVE_PREFIX), default="2330")
     args = parser.parse_args()
     try:
-        directory = Path(args.archive_dir).expanduser().resolve(strict=True)
+        requested_directory = Path(args.archive_dir).expanduser()
+        if requested_directory.is_symlink():
+            raise ValueError("Lien symbolique de dossier refusé.")
+        directory = requested_directory.resolve(strict=True)
         output = Path(args.output).expanduser()
         resolved_output = output.resolve()
         if (resolved_output == directory or directory in resolved_output.parents

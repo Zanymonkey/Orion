@@ -68,6 +68,12 @@ class HistoryTests(unittest.TestCase):
         link.symlink_to(self.folder, target_is_directory=True)
         with self.assertRaises(ValueError):
             read_archive_bars(link, TODAY)
+        output = self.folder.parent / "link-output.json"
+        with patch("sys.argv", ["export", "--archive-dir", str(link), "--output", str(output)]):
+            with self.assertRaises(SystemExit) as exc:
+                main()
+            self.assertEqual(exc.exception.code, 2)
+        self.assertFalse(output.exists())
         with patch("export_twse_history.REPO", self.folder.parent):
             with self.assertRaises(ValueError):
                 read_archive_bars(self.folder, TODAY)
