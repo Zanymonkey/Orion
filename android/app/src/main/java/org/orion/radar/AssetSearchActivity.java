@@ -162,6 +162,11 @@ public final class AssetSearchActivity extends Activity {
         quote.setText("Ouvrir la cotation TWSE " + key);
         quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(this, key)));
         results.addView(quote);
+        Button analysis = new Button(this);
+        analysis.setText("Analyser un historique " + key + " / TWD");
+        analysis.setOnClickListener(v -> startActivity(ResearchActivity.forPilotSelection(this, key)));
+        results.addView(analysis);
+        label(results, "Import d’un historique autorisé séparé. La dernière clôture ne constitue pas un historique.");
     }
 
     private void chooseRegistry() {

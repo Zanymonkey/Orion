@@ -437,7 +437,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Python TWSE export cannot change portfolio mark or derive adjusted strategies");
         Context context = getTargetContext();
         ResearchActivity screen = (ResearchActivity) startActivitySync(
-                ResearchActivity.forSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                ResearchActivity.forPilotSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         try {
             boolean verifySelectedUri = android.os.Build.VERSION.SDK_INT >= 35;
             if (verifySelectedUri) {
@@ -450,7 +450,8 @@ public final class RuntimeSmoke extends Instrumentation {
             awaitHistoryImport(screen);
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
-                check(containsText(root, "Séances : 15") && containsText(root, "Plan indisponible")
+                check(containsText(root, "Devise requise : TWD")
+                        && containsText(root, "Séances : 15") && containsText(root, "Plan indisponible")
                         && !containsText(root, "Backtest historique")
                         && !findButton(root, "Associer la clôture à une position").isEnabled()
                         && screen.showShareConfirmation() == null,
@@ -470,6 +471,49 @@ public final class RuntimeSmoke extends Instrumentation {
                 evidence.putInt("ORION_SYSTEM_PICKER_JSON_OK", android.os.Build.VERSION.SDK_INT);
                 sendStatus(0, evidence);
             }
+            // Same exact symbol but an incompatible price unit must not yield an actionable result.
+            StringBuilder wrongJson = new StringBuilder("{\"symbol\":\"XTAI:2330\",\"currency\":\"USD\","
+                    + "\"source\":\"Synthetic currency mismatch\",\"adjusted\":true,\"bars\":[");
+            StringBuilder csv = new StringBuilder("date,open,high,low,close\n");
+            LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
+            for (int i = 0; i < 62; i++) {
+                String day = today.minusDays(61 - i).toString();
+                if (i > 0) wrongJson.append(',');
+                wrongJson.append("{\"date\":\"").append(day)
+                        .append("\",\"open\":100,\"high\":101,\"low\":99,\"close\":100}");
+                csv.append(day).append(",100,101,99,100\n");
+            }
+            byte[] wrong = wrongJson.append("]}").toString().getBytes(StandardCharsets.UTF_8);
+            byte[] csvBytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Historique refusé : la devise")
+                        && !containsText(root, "Backtest historique")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled()
+                        && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Pilot JSON currency mismatch clears actionable results");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csvBytes),
+                    new ResearchActivity.CsvMetadata("XTAI:2330", "USD", "Synthetic CSV", true, false)));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Historique refusé : la devise")
+                        && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Pilot CSV currency mismatch is refused at import boundary");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csvBytes),
+                    new ResearchActivity.CsvMetadata("XTAI:2330", "TWD", "Synthetic CSV", true, false)));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Backtest historique")
+                        && findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled()
+                        && !findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "Compatible adjusted synthetic CSV recovers the local analysis and opt-in widget route");
+            });
         } finally { runOnMainSync(screen::finish); }
     }
 
@@ -2149,14 +2193,17 @@ public final class RuntimeSmoke extends Instrumentation {
                 pilotQuery.setText("TSMC");
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") != null
+                        && findButton(screen, "Analyser un historique XTAI:2330 / TWD") != null
                         && containsText(screen, "Aucun cours chargé"), "Exact name resolves only the selected market");
                 pilotQuery.setText("TSMC ADR");
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
+                        && findButton(screen, "Analyser un historique XTAI:2330 / TWD") == null
                         && containsText(screen, "Aucune correspondance exacte"), "ADR is not inferred as TWSE");
                 pilotQuery.setText("Hon Hai");
                 pilotButton.performClick();
-                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2317") != null, "Second pilot listing");
+                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2317") != null
+                        && findButton(screen, "Analyser un historique XTAI:2317 / TWD") != null, "Second pilot listing");
                 search.finish();
             });
             Activity pilotQuote = startActivitySync(TwseQuoteActivity.forPilotSelection(getTargetContext(), "XTAI:2317")
