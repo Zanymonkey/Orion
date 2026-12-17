@@ -133,3 +133,14 @@ Une commande de collecte sélectionne un seul code, effectue au plus une requêt
 
 
 Le candidat de test transversal Hon Hai utilise le même exporteur CLI dans la CI Android, avec 15 séances entièrement synthétiques, puis vérifie la lecture sur les deux API Android, le rejet d'un fichier TSMC pour une sélection Hon Hai et le retour à l'affichage descriptif après import correct. Pas de deuxième parcours DocumentsUI revendiqué : le flux Hon Hai est injecté au point de lecture habituel, tandis que le parcours DocumentsUI TSMC reste couvert. Validation CI requise ; pas de données réelles ni de modification du comportement de production.
+
+
+### 17 décembre — collecte privée groupée (candidat)
+
+Pour collecter les deux pilotes en une seule requête autorisée, à la place des deux commandes individuelles :
+
+    python3 collect_twse.py --all-pilots --archive-dir "$HOME/orion-archives-twse"
+
+Chaque archive conserve le format v3 et le nom de fichier existants ; les deux empreintes du CSV sont identiques si les deux réussissent. Un titre absent, invalide ou en conflit ne supprime pas le résultat valide de l'autre. Une réponse globalement invalide (date mixte, doublon, en-tête) refuse les deux. Le bilan JSON indique `ok`, `partial` ou `refused`, avec code, état et provenance par pilote valide ; code de sortie 2 si au moins un pilote est refusé. Une panne de transport utilise le refus CLI existant. Pas de transaction globale sur les deux archives : une interruption peut laisser une seule archive valide. Une nouvelle exécution à l'occasion de la prochaine collecte autorisée conserve les archives identiques et refuse les conflits ; pas de nouvelle tentative automatique. Ne pas cumuler cette commande avec les commandes individuelles. `--code` et `--all-pilots` sont exclusifs ; mode par défaut et tâche GitHub 2330 inchangés. Aucun historique réel ni fichier privé publié ; données brutes descriptives uniquement, aucune alerte automatique.
+
+Correction de compatibilité Python 3.12 : la valeur 2330 par défaut est appliquée après validation des arguments, jamais dans le groupe exclusif. Les deux options explicites sont donc refusées avant toute requête, quel que soit leur ordre ; le mode individuel sans option conserve 2330. Vérification CI du candidat requise.

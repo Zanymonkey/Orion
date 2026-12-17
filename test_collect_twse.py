@@ -4,6 +4,10 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import json
+
+import collect_twse
 
 from collect_twse import HEADER, archive, parse
 
@@ -96,3 +100,87 @@ class TwseTests(unittest.TestCase):
             (Path(folder) / ".git").touch()
             with self.assertRaises(ValueError):
                 archive(parse(fixture(ROW), TODAY), Path(folder) / "data")
+
+
+class BatchTests(unittest.TestCase):
+    HON = (ROW[0], "2317", "Synthetic", "1", "1", "20", "22", "19", "21", "1", "1")
+
+    def test_single_fetch_distinct_archives_and_replay(self):
+        raw = fixture(ROW, self.HON)
+        with tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=raw) as fetch:
+            results = collect_twse.collect_pilots(folder, TODAY)
+            fetch.assert_called_once_with()
+            self.assertEqual({x["code"]: x["status"] for x in results},
+                             {"2317": "archived", "2330": "archived"})
+            paths = sorted(Path(folder).glob("*.json"))
+            self.assertEqual(len(paths), 2)
+            items = [json.loads(p.read_text()) for p in paths]
+            self.assertEqual({x["rows"][0]["symbol"]: x["rows"][0]["close"] for x in items},
+                             {"XTAI:2317": 21, "XTAI:2330": 11})
+            self.assertEqual(items[0]["source"]["csv_sha256"], items[1]["source"]["csv_sha256"])
+            self.assertTrue(all(x["adjusted"] is False for x in items))
+            before = [p.read_bytes() for p in paths]
+            replay = collect_twse.collect_pilots(folder, TODAY)
+            self.assertTrue(all(x["status"] == "already_archived" for x in replay))
+            self.assertEqual([p.read_bytes() for p in paths], before)
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_missing_or_invalid_pilot_is_isolated(self):
+        for raw in (fixture(ROW), fixture(ROW, (*self.HON[:5], "bad", *self.HON[6:]))):
+            with self.subTest(raw=raw), tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=raw) as fetch:
+                results = collect_twse.collect_pilots(folder, TODAY)
+                fetch.assert_called_once_with()
+                self.assertEqual({x["code"]: x["status"] for x in results},
+                                 {"2317": "refused", "2330": "archived"})
+                self.assertEqual([p.name for p in Path(folder).iterdir()], ["twse-v3-2026-12-14.json"])
+
+    def test_common_invalid_response_refuses_both(self):
+        for raw in (fixture(ROW, ROW, self.HON), b"not csv", fixture(ROW, ("1151213", *self.HON[1:]))):
+            with self.subTest(raw=raw), tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=raw) as fetch:
+                results = collect_twse.collect_pilots(folder, TODAY)
+                fetch.assert_called_once_with()
+                self.assertTrue(all(x["status"] == "refused" for x in results))
+                self.assertEqual(list(Path(folder).iterdir()), [])
+
+    def test_conflict_preserves_existing_and_other_pilot(self):
+        with tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=fixture(ROW, self.HON)):
+            existing = Path(folder) / "twse-2317-v3-2026-12-14.json"
+            existing.write_text("previous")
+            results = collect_twse.collect_pilots(folder, TODAY)
+            self.assertEqual({x["code"]: x["status"] for x in results},
+                             {"2317": "refused", "2330": "archived"})
+            self.assertEqual(existing.read_text(), "previous")
+
+    def test_cli_partial_nonzero_and_options_exclusive(self):
+        with tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=fixture(ROW)) as fetch, patch("collect_twse.datetime") as clock:
+            from datetime import datetime, timezone
+            clock.now.return_value = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+            output = io.StringIO()
+            with patch("sys.argv", ["collect", "--archive-dir", folder, "--all-pilots"]), patch("sys.stdout", output):
+                with self.assertRaises(SystemExit) as exc:
+                    collect_twse.main()
+                self.assertEqual(exc.exception.code, 2)
+            self.assertEqual(json.loads(output.getvalue())["status"], "partial")
+            fetch.assert_called_once_with()
+            for code in ("2330", "2317"):
+                for options in (["--all-pilots", "--code", code], ["--code", code, "--all-pilots"]):
+                    with self.subTest(options=options), patch("sys.argv", ["collect", "--archive-dir", folder, *options]), patch("sys.stderr", io.StringIO()) as error, patch("sys.stdout", io.StringIO()) as invalid_output:
+                        with self.assertRaises(SystemExit) as exc:
+                            collect_twse.main()
+                        self.assertEqual(exc.exception.code, 2)
+                        self.assertIn("not allowed with argument", error.getvalue())
+                        self.assertEqual(invalid_output.getvalue(), "")
+                    fetch.assert_called_once_with()
+
+    def test_cli_default_and_explicit_single_pilot(self):
+        from datetime import datetime, timezone
+        for options, code in (([], "2330"), (["--code", "2330"], "2330"), (["--code", "2317"], "2317")):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=fixture(ROW, self.HON)) as fetch, patch("collect_twse.datetime") as clock:
+                clock.now.return_value = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+                with patch("sys.argv", ["collect", "--archive-dir", folder, *options]), patch("sys.stdout", io.StringIO()) as output:
+                    collect_twse.main()
+                self.assertEqual(json.loads(output.getvalue())["status"], "archived")
+                fetch.assert_called_once_with()
+                paths = list(Path(folder).glob("*.json"))
+                self.assertEqual(len(paths), 1)
+                self.assertEqual(json.loads(paths[0].read_text())["rows"][0]["symbol"], f"XTAI:{code}")
