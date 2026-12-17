@@ -518,6 +518,60 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { runOnMainSync(screen::finish); }
     }
 
+    private void checkHonHaiHistoryExport() throws Exception {
+        android.content.res.AssetManager assets = getContext().getAssets();
+        String fixture = "twse-hon-hai-synthetic-export.json";
+        PriceHistory history;
+        try (java.io.InputStream input = assets.open(fixture)) {
+            history = PriceHistory.read(input, LocalDate.of(2026, 12, 15));
+        }
+        List<PriceResearch.Bar> bars = history.bars();
+        check("XTAI:2317".equals(history.symbol()) && "TWD".equals(history.currency())
+                && bars.size() == 15 && bars.get(0).date().equals(LocalDate.of(2021, 1, 4))
+                && bars.get(14).date().equals(LocalDate.of(2021, 1, 25))
+                && bars.get(14).close() == 225
+                && bars.stream().noneMatch(bar -> bar.date().equals(LocalDate.of(2021, 1, 11))),
+                "Hon Hai Python export preserves the independent listing, dates and synthetic prices");
+        check(!history.adjusted() && !history.canAssociatePosition(),
+                "Raw Hon Hai history is descriptive only");
+        ResearchActivity screen = (ResearchActivity) startActivitySync(
+                ResearchActivity.forPilotSelection(getTargetContext(), "XTAI:2317")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            // Use the real imported byte stream on both APIs, not a second picker claim.
+            runOnMainSync(() -> screen.readHistory(() -> assets.open(fixture), null));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Devise requise : TWD")
+                        && containsText(root, "Séances : 15") && containsText(root, "Clôture : 225")
+                        && containsText(root, "Plan indisponible")
+                        && !containsText(root, "Backtest historique")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled()
+                        && screen.showShareConfirmation() == null,
+                        "Hon Hai selected history stays descriptive in the research screen");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> assets.open("twse-synthetic-export.json"), null));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Historique refusé : le titre")
+                        && !containsText(root, "Clôture :")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled()
+                        && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "A TSMC file in the Hon Hai selection clears the prior result");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> assets.open(fixture), null));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Clôture : 225") && containsText(root, "Plan indisponible")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "Correct Hon Hai file restores only the descriptive result");
+            });
+        } finally { runOnMainSync(screen::finish); }
+    }
+
     private void checkFreeHistoryCurrency(byte[] wrong, byte[] csv) throws Exception {
         LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
         PriceHistory incompatible = PriceHistory.readCsv(new ByteArrayInputStream(csv),
@@ -2176,6 +2230,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkCsvHistoryImport();
             checkLicensedHistoryFiles();
             checkSyntheticTwseHistoryExport();
+            checkHonHaiHistoryExport();
             checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();
