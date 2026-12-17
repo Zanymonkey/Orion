@@ -33,6 +33,14 @@ public final class PositionsActivity extends Activity {
     private boolean refreshing;
     static final String TWSE_REFRESH_LABEL = "Actualiser cette clôture officielle TWSE";
 
+    private static final String PILOT_SELECTION = "orion_position_pilot_selection";
+
+    static Intent forPilotSelection(Context context, String key) {
+        if (HistorySelection.pilotCurrency(key).isEmpty())
+            throw new IllegalArgumentException("Cotation pilote inconnue.");
+        return new Intent(context, PositionsActivity.class).putExtra(PILOT_SELECTION, key);
+    }
+
     static Intent forTwse(Context context, TwseDailyQuote quote, String hash) {
         if (!quote.canAssociate(TwseDailyQuote.marketDate(Instant.now())) || !hash.matches("[0-9a-f]{64}"))
             throw new IllegalArgumentException("Clôture TWSE non récente ou provenance invalide.");
@@ -89,7 +97,32 @@ public final class PositionsActivity extends Activity {
         content.addView(saved);
         scroll.addView(content);
         setContentView(scroll);
-        readImport();
+        if (getIntent().hasExtra("sha256")) readImport();
+        else readPilotSelection();
+    }
+
+    private void readPilotSelection() {
+        String key = getIntent().getStringExtra(PILOT_SELECTION);
+        if (key == null) return;
+        String unit = HistorySelection.pilotCurrency(key);
+        if (unit.isEmpty()) {
+            status.setText("Cotation pilote inconnue. Aucune position modifiée.");
+            return;
+        }
+        try {
+            PositionBook.Asset asset = new PositionBook.Asset(key, unit);
+            PositionBook.Position old = book.get(asset.key());
+            if (old == null) {
+                symbol.setText(asset.symbol());
+                currency.setText(asset.currency());
+            } else populate(old);
+            status.setText(asset.key() + " · " + (old == null
+                    ? "Saisissez vos quantités et seuils réels."
+                    : "Position existante chargée pour modification.")
+                    + "\nAucune nouvelle clôture associée. Aucun enregistrement ni surveillance automatique.");
+        } catch (IllegalArgumentException | JSONException e) {
+            status.setText("Position locale illisible. Aucune position modifiée.");
+        }
     }
 
     @Override protected void onResume() {

@@ -84,3 +84,8 @@ Prochaine reprise : vérifier la CI exacte du candidat, puis poursuivre les parc
 ### 17 décembre 2026 — cohérence des positions existantes (candidat)
 
 Les deux clés pilotes XTAI:2330 et XTAI:2317 exigent TWD pour une nouvelle position ou association. Une ancienne position incompatible reste lisible, modifiable, exportable et restaurable sans conversion ni suppression implicite ; son P/L et ses constats de seuil sont bloqués, y compris dans le widget. Corriger volontairement l'identité et les montants à partir des documents d'exécution, sans renommer automatiquement une position ni présumer d'un taux de change. Les autres clés ne sont pas assimilées aux pilotes (NYSE:TSM reste distincte). Aucune surveillance ou notification de position n'est activée ; notamment aucune alerte automatique sur clôtures TWSE brutes. Contrôles sur données fictives, CI Android complète requise.
+
+
+### 17 décembre — préparer une position depuis la recherche (candidat)
+
+Les deux cotations TWD vérifiées proposent un accès explicite au formulaire de position depuis la recherche hors ligne ou une clé de registre non ambiguë. Une position existante de même titre et devise est chargée ; à défaut seuls le titre et la devise sont renseignés. Les montants et seuils restent à saisir volontairement. L’ouverture n’écrit rien, n’associe aucun cours et ne déclenche aucune surveillance. La lecture de cours et l’import d’historique restent séparés. Aucune extension de l’association officielle 11549 (toujours limitée à 2330) ni des alertes automatiques. Tests instrumentés synthétiques requis avant fusion.

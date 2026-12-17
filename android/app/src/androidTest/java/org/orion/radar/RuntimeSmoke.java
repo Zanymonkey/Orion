@@ -2264,7 +2264,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(findButton(screen, "Consulter la clôture officielle XTAI:2330") != null
                         && findButton(screen, "Consulter la clôture officielle XTAI:2317") != null
                         && findButton(screen, "Consulter la clôture officielle XNYS:2330") == null
-                        && findButton(screen, "Consulter la clôture officielle XTAI:9999") == null,
+                        && findButton(screen, "Consulter la clôture officielle XTAI:9999") == null
+                        && findButton(screen, "Préparer une position XTAI:2330 / TWD") != null
+                        && findButton(screen, "Préparer une position XTAI:2317 / TWD") != null
+                        && findButton(screen, "Préparer une position XNYS:2330 / TWD") == null
+                        && findButton(screen, "Préparer une position XTAI:9999 / TWD") == null,
                         "Only declared, supported TWSE listing keys offer the official quote route");
                 twseEntries.add(new LocalAssetIndex.Entry("Fixture collision", "2330", "XTAI", "", ""));
                 var twseCollision = new LocalAssetRegistry(new LocalAssetIndex(twseEntries), "Fixture synthétique", "");
@@ -2281,18 +2285,38 @@ public final class RuntimeSmoke extends Instrumentation {
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") != null
                         && findButton(screen, "Analyser un historique XTAI:2330 / TWD") != null
+                        && findButton(screen, "Préparer une position XTAI:2330 / TWD") != null
                         && containsText(screen, "Aucun cours chargé"), "Exact name resolves only the selected market");
                 pilotQuery.setText("TSMC ADR");
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
                         && findButton(screen, "Analyser un historique XTAI:2330 / TWD") == null
+                        && findButton(screen, "Préparer une position XTAI:2330 / TWD") == null
                         && containsText(screen, "Aucune correspondance exacte"), "ADR is not inferred as TWSE");
                 pilotQuery.setText("Hon Hai");
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2317") != null
-                        && findButton(screen, "Analyser un historique XTAI:2317 / TWD") != null, "Second pilot listing");
+                        && findButton(screen, "Analyser un historique XTAI:2317 / TWD") != null
+                        && findButton(screen, "Préparer une position XTAI:2317 / TWD") != null, "Second pilot listing");
                 search.finish();
             });
+            var selectionPrefs = getTargetContext().getSharedPreferences("private_positions", Context.MODE_PRIVATE);
+            var positionsBeforeSelection = selectionPrefs.getAll();
+            Activity pilotPosition = startActivitySync(PositionsActivity.forPilotSelection(getTargetContext(), "XTAI:2317")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View root = pilotPosition.getWindow().getDecorView();
+                check(containsText(root, "XTAI:2317 TWD")
+                        && containsText(root, "Aucune nouvelle clôture associée")
+                        && findButton(root, "Enregistrer la position") != null,
+                        "Position route opens explicit form without automatic association");
+                check(selectionPrefs.getAll().equals(positionsBeforeSelection), "Opening position route writes nothing");
+                pilotPosition.finish();
+            });
+            boolean invalidPilotPosition = false;
+            try { PositionsActivity.forPilotSelection(getTargetContext(), "NYSE:TSM"); }
+            catch (IllegalArgumentException expected) { invalidPilotPosition = true; }
+            check(invalidPilotPosition, "ADR cannot enter position pilot route");
             Activity pilotQuote = startActivitySync(TwseQuoteActivity.forPilotSelection(getTargetContext(), "XTAI:2317")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
