@@ -1,7 +1,64 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T14:58:53Z",
+  "updated_at": "2026-12-17T16:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-vinci-november-traffic-energy-pressure",
+      "published_at": "2026-12-17T16:45:00Z",
+      "title": "VINCI : recul du trafic routier et aérien en novembre, signal de transmission du choc énergétique",
+      "summary": "VINCI annonce un recul annuel de 6,2 % du trafic autoroutier en novembre (véhicules légers −8,1 %, poids lourds +3,5 %) et de 1,7 % des passagers de ses aéroports. Sur onze mois, le trafic autoroutier baisse de 3,7 % et les passagers de 0,4 %. Le groupe évoque les carburants chers et des effets calendaires pour la route, et les ajustements de capacité aérienne liés au kérosène. En France, les passagers des aéroports VINCI baissent de 5,4 % en novembre. Signal concret de pression sur la mobilité et les recettes des concessions, convergent avec les tensions énergétiques et le resserrement monétaire européen. Pas de révision de bénéfice annoncée dans ce communiqué.",
+      "priority": "medium",
+      "ticker": "EURONEXT:DG",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423893/0/en/vinci-autoroutes-and-vinci-airports-traffic-in-november-2026.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Effets calendaires, tempête au Portugal, mix de trafic, tarifs de péage et capacité des compagnies aériennes. Vérifier prochains volumes, marges de concessions, couverture carburant des transporteurs et persistance de la demande faible. Ne pas extrapoler un seul mois à l'ensemble de VINCI."
+    },
+    {
+      "id": "2026-12-17-glxy-ercot-caspian-selene-confirmation",
+      "published_at": "2026-12-17T16:02:00Z",
+      "title": "Galaxy Digital : confirmation ERCOT de deux projets de centres de données totalisant jusqu’à 1,6 GW",
+      "summary": "À 11 h 02 ET, Galaxy annonce avoir reçu la confirmation écrite de la classification Studied Load de Caspian (jusqu’à 700 MW) et Selene (jusqu’à 900 MW). Cette étape confirme les classifications conditionnelles de septembre. Les cinq projets Batch Zero sont désormais confirmés : Helios I et II (1,63 GW) en Base Load, Helios III (jusqu’à 1 GW), Caspian et Selene en Studied Load. Ces trois derniers restent soumis à une allocation de puissance et à un calendrier de raccordement à préciser en 2027. Le franchissement de cette étape réduit une incertitude administrative ; les infrastructures électriques, refroidissement et construction pourraient bénéficier de la demande si les projets se concrétisent. Signal convergent avec les annonces de production électrique pour centres de données.",
+      "priority": "medium",
+      "ticker": "NASDAQ:GLXY",
+      "sources": [
+        "https://www.newswire.ca/news-releases/ercot-confirms-studied-load-classifications-for-galaxy-s-caspian-and-selene-projects-883613129.html",
+        "https://www.newswire.ca/news-releases/ercot-confirms-1-63-gw-of-base-load-power-capacity-at-galaxy-s-helios-data-center-campus-829743459.html",
+        "https://investor.galaxy.com/news-releases/news-release-details/galaxy-provides-update-ercot-batch-zero-large-load"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "La classification Studied Load n'est ni une attribution ferme de puissance ni une mise en service. Vérifier étude ERCOT, décisions PUCT, contrats clients, financement, permis, calendrier et coûts de construction. Aucun contrat fournisseur confirmé."
+    },
+    {
+      "id": "2026-12-17-bera-q3-deleveraging",
+      "published_at": "2026-12-17T15:43:00Z",
+      "title": "Bera : désendettement marqué, mais croissance trimestrielle principalement acquise",
+      "summary": "Ventes trimestrielles de 13,838 Md ISK (+14 %), EBITDA de 1,529 Md ISK (+21 %) et bénéfice net de 649 M ISK (+14 %). Sur neuf mois, EBITDA +36 % à 5,206 Md ISK. La dette nette incluant les locations baisse de 13 % depuis le début de l’exercice à 11,479 Md ISK et le ratio dette nette/EBITDA passe de 2,6 à 1,8. Hors deux acquisitions, l’EBITDA trimestriel recule de 1 % et les ventes stagnent. Le désendettement améliore potentiellement la résilience, sans démontrer une accélération organique. Prévision annuelle d’EBITDA maintenue à 6,3–6,6 Md ISK.",
+      "priority": "medium",
+      "ticker": "NASDAQ Iceland:BERA",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423776/0/is/bera-hf-afkomutilkynning-fyrir-1-mars-2026-til-30-n%C3%B3vember-2026.html",
+        "https://view.news.eu.nasdaq.com/view?id=b0dac4602a65c8ae07b9d9b881eb22a55&lang=en"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Croissance organique faible, coût moyen des dettes en ISK de 9,9 %, intégration, liquidité et change. Enquête de concurrence sur Ölgerðin ouverte le 9 octobre, sans conclusion annoncée. Vérifier flux de trésorerie disponible, marges hors acquisitions et issue de l’enquête."
+    },
+    {
+      "id": "2026-12-17-hlf-umios-court-approval",
+      "published_at": "2026-12-17T15:13:00Z",
+      "title": "High Liner Foods : feu vert judiciaire au rachat par Umios",
+      "summary": "High Liner Foods annonce que la Cour suprême de Nouvelle-Écosse a rendu l’ordonnance finale approuvant son rachat par le japonais Umios. Le prix contractuel annoncé en octobre est de 27 CAD par action, soit environ 804 M CAD de capitaux propres et 1,25 Md CAD de valeur d’entreprise. Les actionnaires ont approuvé l’opération le 15 décembre. Cette étape réduit le risque juridique d’exécution et rapproche Umios d’une intégration de son approvisionnement mondial en produits de la mer avec la transformation et la distribution nord-américaines. Clôture visée au T1 2027, sans condition de financement.",
+      "priority": "medium",
+      "ticker": "TSX:HLF, TSE:1333",
+      "sources": [
+        "https://www.newswire.ca/news-releases/high-liner-foods-receives-final-court-approval-for-acquisition-by-umios-832742779.html",
+        "https://highlinerfoods.com/news/item/122794",
+        "https://markets.ft.markitdigital.com/data/announce/detail?dockey=600-202612151428CANADANWCANADAPR_C6434-1"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Autorisations réglementaires restantes, autres conditions de clôture, intégration, coûts des matières premières et droits de douane. Vérifier clôture et synergies. Le prix contractuel n’est pas un cours actuel ni une garantie de paiement."
+    },
     {
       "id": "2026-12-17-avn-sweetgrass-well-deliverability",
       "published_at": "2026-12-17T14:13:00Z",
@@ -659,64 +716,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Contrats définitifs et autorisations, financement permanent complémentaire, dilution et concentration du contrôle, prix du gaz et du pétrole. Vérifier clôture de l’investissement et de l’acquisition, endettement pro forma et conversion."
-    },
-    {
-      "id": "2026-12-16-cady-kerr-addison-south-footwall",
-      "published_at": "2026-12-16T13:00:00Z",
-      "title": "Cadillac Mines : extension de la zone aurifère South Footwall à Kerr-Addison",
-      "summary": "Cadillac Mines publie les résultats de 64 forages totalisant 29 252 m, dont 39 dans la zone South Footwall en Ontario. La zone s’étend sur environ 900 m et un intervalle atteint 1,28 g/t d’or sur 34,4 m d’épaisseur vraie estimée. Les nouvelles analyses ne figurent pas dans l’estimation de ressources de février 2026. La continuité de la minéralisation en périphérie de la fosse pourrait accroître les ressources et améliorer l’économie du projet, sans démontrer à ce stade de nouvelles réserves exploitables.",
-      "priority": "medium",
-      "ticker": "TSX:CADY",
-      "sources": [
-        "https://www.globenewswire.com/fr/news-release/2026/12/16/3422537/0/en/cadillac-mines-defines-significant-zone-of-footwall-mineralization-the-south-footwall-zone-at-kerr-addison-intersecting-1-28-grams-per-tonne-gold-over-34-4-metres.html",
-        "https://www.cadillacmines.com/news/cadillac-mines-intersects-3-39-grams-per-tonne-gold-over-8-4-metres-at-the-chesterville-east-extension-supporting-potential-northeast-expansion-of-the-open-pit-resource/"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Continuité des lentilles à préciser, profondeur et ratio de décapage, métallurgie, permis, financement et dilution. Vérifier les prochaines ressources NI 43-101, les études économiques et les coûts. Résultats publiés par l’émetteur, non validation indépendante de la rentabilité."
-    },
-    {
-      "id": "2026-12-16-2317-emp-jaworzno-ev-jv",
-      "published_at": "2026-12-16T12:59:00Z",
-      "title": "Foxconn et EMP : accord de coentreprise pour une usine de véhicules électriques en Pologne",
-      "summary": "La signature de l’accord de coentreprise EMP Auto concrétise le partenariat annoncé en mai. Le capital prévu atteint 1,8 Md EUR selon Rzeczpospolita, dont 600 M EUR apportés par Foxconn. EMP détiendrait 67,4 % et Foxconn 32,6 %. La capacité initiale visée à Jaworzno est de 120 000 véhicules par an, avec une première sortie de chaîne fin 2029 et au moins 70 % de fournisseurs locaux selon Reuters. L’investissement pourrait soutenir les équipementiers, l’automatisation et la métallurgie européens ; aucun contrat fournisseur spécifique n’est confirmé.",
-      "priority": "high",
-      "ticker": "TWSE:2317",
-      "sources": [
-        "https://www.rp.pl/biznes/art45645861-jest-umowa-na-polskie-auto-elektryczne-z-jaworzna-ma-wyjezdzac-120-tys-aut-rocznie",
-        "https://y94.com/2026/12/16/polands-emp-and-taiwans-foxconn-sign-ev-production-hub-joint-venture/",
-        "https://www.honhai.com/en-us/press-center/press-releases/latest-news?category=ev"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Autorisations réglementaires, réalisation des apports, calendrier de construction, demande de véhicules électriques et concurrence. Vérifier la clôture de la transaction, les commandes d’équipements, les dépenses effectives et les contrats fournisseurs. Le communiqué original du jour n’a pas été retrouvé."
-    },
-    {
-      "id": "2026-12-16-elo-iska-iska-dsb97-stepout",
-      "published_at": "2026-12-16T12:00:00Z",
-      "title": "Eloro Resources : extension minéralisée argent-plomb-zinc à Iska Iska",
-      "summary": "Le forage d’extension DSB-97 en Bolivie recoupe 76,50 m à 127,29 g/t d’argent, 2,28 % de plomb et 1,16 % de zinc, dont 10 m à 903,43 g/t d’argent. Le forage se situe en bordure de la fosse initiale envisagée à Santa Barbara. L’extension pourrait améliorer les ressources et l’économie de la future fosse ; le groupe annonce aussi une inclusion récente dans l’indice sous-jacent de l’ETF Amplify Junior Silver Miners. Le rapprochement First Majestic–Endeavour annoncé plus tôt est un signal sectoriel distinct, sans lien contractuel établi avec Eloro.",
-      "priority": "medium",
-      "ticker": "TSX:ELO, OTCQX:ELRRF",
-      "sources": [
-        "https://www.newsfilecorp.com/release/328938/Eloro-Resources-Drill-Hole-DSB97-Intersects-76.50-metres-Grading-127.29-gt-Silver-2.28-Lead-and-1.16-Zn-169.74-g-Ag-eqt-Including-10.00-metres-Grading-903.43-gt-Silver-15.66-Lead-and-3.09-Zinc-1048.12-g-Ag-eqt-in-Expansion-Drilling-at-Its-I?k=",
-        "https://www.stockwatch.com/News/Item/Z-C%21ELO-3893758/C/ELO"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Longueurs de forage et non épaisseurs vraies démontrées ; continuité géologique, récupération métallurgique, permis boliviens, financement et dilution. Aucun gain de réserves ni rentabilité démontré. Vérifier étude économique préliminaire, ressources révisées, ratio de décapage et coûts."
-    },
-    {
-      "id": "2026-12-16-xene-x-nova2-phase3-mdd",
-      "published_at": "2026-12-16T12:00:00Z",
-      "title": "Xenon : résultat positif de phase 3 dans la dépression, avec un risque de tolérance",
-      "summary": "Xenon annonce que X-NOVA2 (357 participants) atteint son critère principal : différence de −3,94 points contre placebo sur HAMD-17 à six semaines (p=0,00000052). Un effet statistiquement significatif est observé dès la première semaine. L’azetukalner, déjà en cours d’évaluation réglementaire américaine pour les crises focales, pourrait ouvrir un marché supplémentaire en psychiatrie. Réunion FDA prévue au T1 2027 pour discuter de la suite et de la reprise des recrutements.",
-      "priority": "high",
-      "ticker": "NASDAQ:XENE",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3422469/33485/en/xenon-announces-positive-topline-data-from-phase-3-x-nova2-trial-of-azetukalner-in-major-depressive-disorder.html",
-        "https://investor.xenon-pharma.com/news-releases/news-release-details/xenon-reports-q3-2026-financial-results-and-provides-business",
-        "https://clinicaltrials.gov/study/NCT06775379"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Arrêts pour événements indésirables : 19,8 % sous traitement contre 1,7 % sous placebo ; hallucinations 3,4 % contre 0,6 %. Données préliminaires de l’émetteur, bénéfice clinique durable et autorisation non établis. Vérifier données intégrales, reproductibilité, réunion FDA, reprise des essais et conditions de commercialisation."
     }
   ]
 }

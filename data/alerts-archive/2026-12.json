@@ -2,6 +2,64 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-cady-kerr-addison-south-footwall",
+      "published_at": "2026-12-16T13:00:00Z",
+      "title": "Cadillac Mines : extension de la zone aurifère South Footwall à Kerr-Addison",
+      "summary": "Cadillac Mines publie les résultats de 64 forages totalisant 29 252 m, dont 39 dans la zone South Footwall en Ontario. La zone s’étend sur environ 900 m et un intervalle atteint 1,28 g/t d’or sur 34,4 m d’épaisseur vraie estimée. Les nouvelles analyses ne figurent pas dans l’estimation de ressources de février 2026. La continuité de la minéralisation en périphérie de la fosse pourrait accroître les ressources et améliorer l’économie du projet, sans démontrer à ce stade de nouvelles réserves exploitables.",
+      "priority": "medium",
+      "ticker": "TSX:CADY",
+      "sources": [
+        "https://www.globenewswire.com/fr/news-release/2026/12/16/3422537/0/en/cadillac-mines-defines-significant-zone-of-footwall-mineralization-the-south-footwall-zone-at-kerr-addison-intersecting-1-28-grams-per-tonne-gold-over-34-4-metres.html",
+        "https://www.cadillacmines.com/news/cadillac-mines-intersects-3-39-grams-per-tonne-gold-over-8-4-metres-at-the-chesterville-east-extension-supporting-potential-northeast-expansion-of-the-open-pit-resource/"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Continuité des lentilles à préciser, profondeur et ratio de décapage, métallurgie, permis, financement et dilution. Vérifier les prochaines ressources NI 43-101, les études économiques et les coûts. Résultats publiés par l’émetteur, non validation indépendante de la rentabilité."
+    },
+    {
+      "id": "2026-12-16-2317-emp-jaworzno-ev-jv",
+      "published_at": "2026-12-16T12:59:00Z",
+      "title": "Foxconn et EMP : accord de coentreprise pour une usine de véhicules électriques en Pologne",
+      "summary": "La signature de l’accord de coentreprise EMP Auto concrétise le partenariat annoncé en mai. Le capital prévu atteint 1,8 Md EUR selon Rzeczpospolita, dont 600 M EUR apportés par Foxconn. EMP détiendrait 67,4 % et Foxconn 32,6 %. La capacité initiale visée à Jaworzno est de 120 000 véhicules par an, avec une première sortie de chaîne fin 2029 et au moins 70 % de fournisseurs locaux selon Reuters. L’investissement pourrait soutenir les équipementiers, l’automatisation et la métallurgie européens ; aucun contrat fournisseur spécifique n’est confirmé.",
+      "priority": "high",
+      "ticker": "TWSE:2317",
+      "sources": [
+        "https://www.rp.pl/biznes/art45645861-jest-umowa-na-polskie-auto-elektryczne-z-jaworzna-ma-wyjezdzac-120-tys-aut-rocznie",
+        "https://y94.com/2026/12/16/polands-emp-and-taiwans-foxconn-sign-ev-production-hub-joint-venture/",
+        "https://www.honhai.com/en-us/press-center/press-releases/latest-news?category=ev"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Autorisations réglementaires, réalisation des apports, calendrier de construction, demande de véhicules électriques et concurrence. Vérifier la clôture de la transaction, les commandes d’équipements, les dépenses effectives et les contrats fournisseurs. Le communiqué original du jour n’a pas été retrouvé."
+    },
+    {
+      "id": "2026-12-16-elo-iska-iska-dsb97-stepout",
+      "published_at": "2026-12-16T12:00:00Z",
+      "title": "Eloro Resources : extension minéralisée argent-plomb-zinc à Iska Iska",
+      "summary": "Le forage d’extension DSB-97 en Bolivie recoupe 76,50 m à 127,29 g/t d’argent, 2,28 % de plomb et 1,16 % de zinc, dont 10 m à 903,43 g/t d’argent. Le forage se situe en bordure de la fosse initiale envisagée à Santa Barbara. L’extension pourrait améliorer les ressources et l’économie de la future fosse ; le groupe annonce aussi une inclusion récente dans l’indice sous-jacent de l’ETF Amplify Junior Silver Miners. Le rapprochement First Majestic–Endeavour annoncé plus tôt est un signal sectoriel distinct, sans lien contractuel établi avec Eloro.",
+      "priority": "medium",
+      "ticker": "TSX:ELO, OTCQX:ELRRF",
+      "sources": [
+        "https://www.newsfilecorp.com/release/328938/Eloro-Resources-Drill-Hole-DSB97-Intersects-76.50-metres-Grading-127.29-gt-Silver-2.28-Lead-and-1.16-Zn-169.74-g-Ag-eqt-Including-10.00-metres-Grading-903.43-gt-Silver-15.66-Lead-and-3.09-Zinc-1048.12-g-Ag-eqt-in-Expansion-Drilling-at-Its-I?k=",
+        "https://www.stockwatch.com/News/Item/Z-C%21ELO-3893758/C/ELO"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Longueurs de forage et non épaisseurs vraies démontrées ; continuité géologique, récupération métallurgique, permis boliviens, financement et dilution. Aucun gain de réserves ni rentabilité démontré. Vérifier étude économique préliminaire, ressources révisées, ratio de décapage et coûts."
+    },
+    {
+      "id": "2026-12-16-xene-x-nova2-phase3-mdd",
+      "published_at": "2026-12-16T12:00:00Z",
+      "title": "Xenon : résultat positif de phase 3 dans la dépression, avec un risque de tolérance",
+      "summary": "Xenon annonce que X-NOVA2 (357 participants) atteint son critère principal : différence de −3,94 points contre placebo sur HAMD-17 à six semaines (p=0,00000052). Un effet statistiquement significatif est observé dès la première semaine. L’azetukalner, déjà en cours d’évaluation réglementaire américaine pour les crises focales, pourrait ouvrir un marché supplémentaire en psychiatrie. Réunion FDA prévue au T1 2027 pour discuter de la suite et de la reprise des recrutements.",
+      "priority": "high",
+      "ticker": "NASDAQ:XENE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422469/33485/en/xenon-announces-positive-topline-data-from-phase-3-x-nova2-trial-of-azetukalner-in-major-depressive-disorder.html",
+        "https://investor.xenon-pharma.com/news-releases/news-release-details/xenon-reports-q3-2026-financial-results-and-provides-business",
+        "https://clinicaltrials.gov/study/NCT06775379"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Arrêts pour événements indésirables : 19,8 % sous traitement contre 1,7 % sous placebo ; hallucinations 3,4 % contre 0,6 %. Données préliminaires de l’émetteur, bénéfice clinique durable et autorisation non établis. Vérifier données intégrales, reproductibilité, réunion FDA, reprise des essais et conditions de commercialisation."
+    },
+    {
       "id": "2026-12-16-ag-exk-definitive-acquisition",
       "published_at": "2026-12-16T11:00:00Z",
       "title": "First Majestic : accord de rachat d’Endeavour Silver pour 2,6 Md USD",
