@@ -217,3 +217,8 @@ La sortie doit rester hors du dossier des archives et distincte des entrées.
 Conflits, lacunes, dates, précision des nombres et provenance sont contrôlés
 sans requête supplémentaire. Aucun ajustement, signal automatique, portefeuille
 ou publication de cours. Tests synthétiques, CI exacte requise avant fusion.
+
+
+### Contrôle des chemins privés et couverture CI (candidat)
+
+Utiliser un dossier d’archives réel, hors de tout dépôt Git et hors du dossier du code ORION, même si ce dernier provient d’un ZIP sans `.git`. Un lien symbolique direct vers un dossier d’archives est refusé ; choisir son chemin réel. La CI Python existante doit se déclencher également lorsque le fusionneur, le collecteur, le calendrier TWSE ou leurs tests changent. Aucun nouvel horaire ou droit ; tests synthétiques uniquement, CI exacte requise avant fusion.

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import re
 
-from import_ohlc_csv import write_private_output
+from import_ohlc_csv import REPO, write_private_output
 from collect_twse import ARCHIVE_PREFIX, FIRST_LICENSED_SESSION, taipei_today
 
 MAX_SESSIONS = 2000
@@ -30,8 +30,12 @@ def read_archive_bars(directory, today, selected_code="2330"):
     if selected_code not in ARCHIVE_PREFIX:
         raise ValueError("Cotation TWD non vérifiée.")
     prefix = ARCHIVE_PREFIX[selected_code]
-    directory = Path(directory).expanduser().resolve(strict=True)
-    if not directory.is_dir() or any((p / ".git").exists() for p in (directory, *directory.parents)):
+    requested = Path(directory).expanduser()
+    if requested.is_symlink():
+        raise ValueError("Lien symbolique de dossier refusé.")
+    directory = requested.resolve(strict=True)
+    if (not directory.is_dir() or directory == REPO or REPO in directory.parents
+            or any((p / ".git").exists() for p in (directory, *directory.parents))):
         raise ValueError("Dossier d’archives privé hors Git requis.")
     bars = []
     for path in directory.glob(f"{prefix}*.json"):
