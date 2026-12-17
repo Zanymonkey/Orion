@@ -1,7 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T02:58:59Z",
+  "updated_at": "2026-12-17T07:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-ph-bsp-fifth-rate-hike",
+      "published_at": "2026-12-17T07:40:00Z",
+      "title": "Philippines : cinquième hausse consécutive des taux malgré le ralentissement",
+      "summary": "Reuters à 15 h 40 heure de Manille confirme la hausse de 25 points de base du taux directeur à 5,75 %, soit 150 points de base cumulés dans le cycle. Inflation de novembre à 7,4 % contre 7,8 % en octobre et croissance du T3 à 2,1 %. La hausse attendue par la majorité des économistes accentue néanmoins le risque de stagflation, de crédit et de refinancement pour les entreprises et l'immobilier, avec effets sur les obligations souveraines et le peso.",
+      "priority": "medium",
+      "sources": [
+        "https://interaksyon.philstar.com/politics-issues/2026/12/17/323649/bsp-raises-key-interest-rate-by-25-basis-points/",
+        "https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Inflation alimentaire et énergétique, trajectoire du pétrole, dégradation de la croissance, créances douteuses et réaction du peso. Vérifier les projections officielles et le rapport monétaire de la BSP."
+    },
+    {
+      "id": "2026-12-17-groc-horizon-europe-graphite-grant",
+      "published_at": "2026-12-17T07:15:00Z",
+      "title": "GreenRoc : subvention européenne pour industrialiser le graphite groenlandais",
+      "summary": "Le projet SEGADER Horizon Europe prévoit jusqu'à 1,33 M EUR de subvention à GreenRoc, soit 70 % de sa part du budget de 1,9 M EUR. Le programme d'avril 2027 à mars 2031 étudiera le recyclage des réactifs et de l'eau, le dimensionnement industriel et la validation de graphite pour batteries et usages industriels. Le consortium vise notamment une capacité européenne pouvant atteindre 5 000 tonnes annuelles de matière pour graphite flexible. Réduction potentielle des dépendances aux importations et du risque technologique, sans décision de construction commerciale.",
+      "priority": "medium",
+      "ticker": "AIM:GROC",
+      "sources": [
+        "https://www.lse.co.uk/rns/GROC/award-of-16311m-horizon-europe-grant-5mpqijh06jkah8r.html",
+        "https://www.investegate.co.uk/"
+      ],
+      "horizon": "24 à 60 mois",
+      "risks": "Cofinancement, échelle industrielle, permis miniers groenlandais, coûts d'énergie, qualification client et financement d'usine. Vérifier convention de subvention et résultats pilotes."
+    },
+    {
+      "id": "2026-12-17-hex-rudyard-commercial-ramp",
+      "published_at": "2026-12-17T07:03:00Z",
+      "title": "Helix Exploration : premières données de production continue d'hélium à Rudyard",
+      "summary": "Le producteur annonce environ 1 394 Mcf d'hélium vendus sur 97 jours de fonctionnement au 16 décembre, cinq remorques remplies en novembre, premier mois complet de fonctionnement commercial continu. Débit de gaz brut d'environ 2 300 Mcf/j pour une capacité nominale de 6 000 Mcf/j. Une membrane supplémentaire financée et planifiée pourrait doubler la capacité de traitement. La montée en régime peut améliorer les revenus et diversifier l'offre américaine d'hélium pour des industries de pointe.",
+      "priority": "medium",
+      "ticker": "AIM:HEX / OTCQB:HEXFF",
+      "sources": [
+        "https://www.lse.co.uk/rns/HEX/rudyard-operations-and-strategic-update-5t87crc9t1jndfp.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Débit des puits, concentration en hélium, prix de vente, coûts d'exploitation et calendrier d'expansion. Vérifier marges, flux de trésorerie et commandes fermes; capacité nominale ne signifie pas production effective."
+    },
+    {
+      "id": "2026-12-17-tmo-capital-strategy-going-concern",
+      "published_at": "2026-12-17T07:00:00Z",
+      "title": "Time Out Group : 50 à 55 M GBP de besoins de financement et incertitude sur la continuité d'exploitation",
+      "summary": "Résultats annuels et revue du capital : 45 M GBP de dette à refinancer, 5 M GBP de fonds de roulement et jusqu'à 5 M GBP de renforcement du bilan. La société examine un financement de 20 à 25 M GBP adossé aux activités Markets, une conversion de dette actionnariale et d'autres financements dont des fonds propres. Elle envisage aussi la pertinence du maintien sur AIM. Malgré un EBITDA ajusté hors activités abandonnées de 8,3 M GBP (+15 %), les comptes audités mentionnent une incertitude significative de continuité si les financements ne se réalisent pas. Objectif de résolution en mai 2027.",
+      "priority": "high",
+      "ticker": "AIM:TMO",
+      "sources": [
+        "https://www.lse.co.uk/rns/TMO/full-year-results-and-review-of-capital-strategy-zvkez0i077vxun3.html",
+        "https://www.lse.co.uk/rns/TMO/convertible-loan-note-conversion-mechanic-tu91su3jdtu2djh.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Dilution, retrait éventuel de la cote, coûts de financement, échec de refinancement avant échéance d'août 2027. Vérifier accords fermes, cash-flow et conditions de conversion."
+    },
+    {
+      "id": "2026-12-17-vrci-fy26-trading-update",
+      "published_at": "2026-12-17T07:00:00Z",
+      "title": "Verici Dx : progression des diagnostics de transplantation et objectif d'équilibre EBITDA",
+      "summary": "La microcapitalisation prévoit au moins 1 900 commandes de tests Tutivia en 2026 (+62 % selon l'émetteur), au moins 4,1 M USD de revenus liés à ce produit (+43 %) et une marge brute attendue de 72 %. 39 centres utilisent le test. La société maintient son objectif d'équilibre EBITDA à décembre 2027. L'adoption commerciale peut améliorer l'absorption des coûts fixes après la levée de fonds d'octobre.",
+      "priority": "medium",
+      "ticker": "AIM:VRCI",
+      "sources": [
+        "https://www.lse.co.uk/rns/VRCI/fy26-trading-update-1mtf5yeem6aw1ll.html"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Remboursement des tests, conversion des commandes en revenus, trésorerie, dépenses commerciales et dilution. Vérifier commandes définitives en janvier 2027 et comptes en mai; équilibre EBITDA non assimilable à un cash-flow positif."
+    },
     {
       "id": "2026-12-17-azj-ut5-plus-regulatory-approval",
       "published_at": "2026-12-17T02:18:00Z",
@@ -646,75 +713,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Restrictions d'accès OTC, spreads, dette et dilution, financement du développement. Vérifier date, segment et symbole OTC, conditions des créanciers et éventuelle séparation de Precision Health."
-    },
-    {
-      "id": "2026-12-15-dan-pcar-driveline-jv",
-      "published_at": "2026-12-15T21:30:00Z",
-      "title": "Dana / PACCAR : coentreprise industrielle au Mexique",
-      "summary": "Création d’une coentreprise de fabrication de composants de transmission pour véhicules industriels nord-américains, détenue à 51 % par Dana et 49 % par PACCAR. Production dédiée à Kenworth et Peterbilt à Escobedo, démarrage prévu mi-2027. Dana consolidera les résultats; potentiel de gains de parts de marché et de mutualisation des investissements.",
-      "priority": "medium",
-      "ticker": "DAN",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/dana-and-paccar-announce-formation-of-joint-venture-for-commercial-vehicle-axle-and-driveline-manufacturing-302968296.html",
-        "https://www.stocktitan.net/news/PCAR/paccar-and-dana-form-joint-venture-to-strengthen-axle-manufacturing-sscbxmybhu4m.html"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Montants et volumes non communiqués, droits de douane, cycle poids lourds et montée en cadence. Vérifier investissements, commandes et marges."
-    },
-    {
-      "id": "2026-12-15-dmc-costa-rica-farm-closures",
-      "published_at": "2026-12-15T21:30:00Z",
-      "title": "Del Monte : fermeture de 11 exploitations bananières au Costa Rica",
-      "summary": "Fermetures supplémentaires sur environ 4 000 hectares, près de 3 000 emplois permanents concernés. Charges estimées de 55 à 60 M USD et économies annuelles à terme d’environ 10 M USD. Pluies, maladies des cultures, change et coûts de production fragilisent la filière; diversification des sources d’approvisionnement.",
-      "priority": "medium",
-      "ticker": "DMC",
-      "sources": [
-        "https://www.stocktitan.net/news/DMC/del-monte-corporation-takes-decisive-steps-to-optimize-global-osyhz9hjwioi.html",
-        "https://www.businesswire.com/news/home/20261215039696/en/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Charges finales, obligations sociales, prix agricoles et capacité des fournisseurs de substitution. Vérifier volumes, économies réalisées et évolution des marges."
-    },
-    {
-      "id": "2026-12-15-lpth-19-9m-optics-order",
-      "published_at": "2026-12-15T21:30:00Z",
-      "title": "LightPath : nouvelle commande optique de 19,9 M USD",
-      "summary": "Commande additionnelle ferme de composants optiques pour un client industriel de la défense, livraison prévue en exercice 2028. Le chiffre d’affaires du T1 2027 était de 20,8 M USD et le carnet de 132,9 M USD au 30 septembre. Visibilité commerciale accrue, sans reconnaissance immédiate du chiffre d’affaires.",
-      "priority": "high",
-      "ticker": "LPTH",
-      "sources": [
-        "https://www.stocktitan.net/news/LPTH/light-path-technologies-receives-19-9-million-follow-on-optical-7qa9lccth2hb.html",
-        "https://www.newswire.com/newsroom/en/computers-technology-and-internet/lightpath-technologies-reports-fiscal-2027-first-quarter-financial-resu-1249333"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Concentration client, montée en capacité, délais, marges et financement du fonds de roulement. Vérifier intégration au carnet et conversion en ventes."
-    },
-    {
-      "id": "2026-12-15-ntz-restructuring-nyse-reinstatement",
-      "published_at": "2026-12-15T21:30:00Z",
-      "title": "Natuzzi : reprise de cotation envisagée malgré une forte dégradation financière",
-      "summary": "Le NYSE retire sa décision de radiation liée au seuil de 15 M USD; reprise de cotation prévue le 21 décembre. CA T3 de 57,5 M EUR contre 74,4 M EUR, perte opérationnelle de 11,6 M EUR, trésorerie de 14,8 M EUR au 30 septembre. Le groupe demande six mois supplémentaires pour sa restructuration extrajudiciaire.",
-      "priority": "high",
-      "ticker": "NTZ",
-      "sources": [
-        "https://www.stocktitan.net/news/NTZ/natuzzi-announces-third-quarter-2026-financial-results-and-outlines-1sp5dsoqkq6t.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Risque de dilution, demande faible, financement et nouvelle radiation; seuil distinct de 50 M USD toujours non respecté. Vérifier reprise effective, conférence du 17 décembre, financements et conformité au 6 juillet 2027."
-    },
-    {
-      "id": "2026-12-15-optt-kitt-exclusivity-ended",
-      "published_at": "2026-12-15T21:30:00Z",
-      "title": "Ocean Power Technologies : fin de l’exclusivité Nauticus sans accord définitif",
-      "summary": "Les négociations exclusives pour la cession de l’activité WAM-V se terminent sans contrat définitif. Ocean Power annonce une baisse de 65 % de ses charges opérationnelles récurrentes et poursuit sa revue stratégique. Le produit de cession éventuel demeure incertain; la société peut discuter avec d’autres parties.",
-      "priority": "high",
-      "ticker": "OPTT",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/15/3422174/0/en/ocean-power-technologies-advances-strategic-alternatives-process.html",
-        "https://www.stocktitan.net/news/OPTT/ocean-power-technologies-advances-strategic-alternatives-kt9v4pbggwq3.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Liquidité, dilution, absence de calendrier de cession et rentabilité incertaine. Vérifier trésorerie, dépenses effectives et offres fermes. Effet indirect sur Nauticus (KITT)."
     }
   ]
 }

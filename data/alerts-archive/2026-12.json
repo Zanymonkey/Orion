@@ -2,6 +2,75 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-dan-pcar-driveline-jv",
+      "published_at": "2026-12-15T21:30:00Z",
+      "title": "Dana / PACCAR : coentreprise industrielle au Mexique",
+      "summary": "Création d’une coentreprise de fabrication de composants de transmission pour véhicules industriels nord-américains, détenue à 51 % par Dana et 49 % par PACCAR. Production dédiée à Kenworth et Peterbilt à Escobedo, démarrage prévu mi-2027. Dana consolidera les résultats; potentiel de gains de parts de marché et de mutualisation des investissements.",
+      "priority": "medium",
+      "ticker": "DAN",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/dana-and-paccar-announce-formation-of-joint-venture-for-commercial-vehicle-axle-and-driveline-manufacturing-302968296.html",
+        "https://www.stocktitan.net/news/PCAR/paccar-and-dana-form-joint-venture-to-strengthen-axle-manufacturing-sscbxmybhu4m.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Montants et volumes non communiqués, droits de douane, cycle poids lourds et montée en cadence. Vérifier investissements, commandes et marges."
+    },
+    {
+      "id": "2026-12-15-dmc-costa-rica-farm-closures",
+      "published_at": "2026-12-15T21:30:00Z",
+      "title": "Del Monte : fermeture de 11 exploitations bananières au Costa Rica",
+      "summary": "Fermetures supplémentaires sur environ 4 000 hectares, près de 3 000 emplois permanents concernés. Charges estimées de 55 à 60 M USD et économies annuelles à terme d’environ 10 M USD. Pluies, maladies des cultures, change et coûts de production fragilisent la filière; diversification des sources d’approvisionnement.",
+      "priority": "medium",
+      "ticker": "DMC",
+      "sources": [
+        "https://www.stocktitan.net/news/DMC/del-monte-corporation-takes-decisive-steps-to-optimize-global-osyhz9hjwioi.html",
+        "https://www.businesswire.com/news/home/20261215039696/en/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Charges finales, obligations sociales, prix agricoles et capacité des fournisseurs de substitution. Vérifier volumes, économies réalisées et évolution des marges."
+    },
+    {
+      "id": "2026-12-15-lpth-19-9m-optics-order",
+      "published_at": "2026-12-15T21:30:00Z",
+      "title": "LightPath : nouvelle commande optique de 19,9 M USD",
+      "summary": "Commande additionnelle ferme de composants optiques pour un client industriel de la défense, livraison prévue en exercice 2028. Le chiffre d’affaires du T1 2027 était de 20,8 M USD et le carnet de 132,9 M USD au 30 septembre. Visibilité commerciale accrue, sans reconnaissance immédiate du chiffre d’affaires.",
+      "priority": "high",
+      "ticker": "LPTH",
+      "sources": [
+        "https://www.stocktitan.net/news/LPTH/light-path-technologies-receives-19-9-million-follow-on-optical-7qa9lccth2hb.html",
+        "https://www.newswire.com/newsroom/en/computers-technology-and-internet/lightpath-technologies-reports-fiscal-2027-first-quarter-financial-resu-1249333"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Concentration client, montée en capacité, délais, marges et financement du fonds de roulement. Vérifier intégration au carnet et conversion en ventes."
+    },
+    {
+      "id": "2026-12-15-ntz-restructuring-nyse-reinstatement",
+      "published_at": "2026-12-15T21:30:00Z",
+      "title": "Natuzzi : reprise de cotation envisagée malgré une forte dégradation financière",
+      "summary": "Le NYSE retire sa décision de radiation liée au seuil de 15 M USD; reprise de cotation prévue le 21 décembre. CA T3 de 57,5 M EUR contre 74,4 M EUR, perte opérationnelle de 11,6 M EUR, trésorerie de 14,8 M EUR au 30 septembre. Le groupe demande six mois supplémentaires pour sa restructuration extrajudiciaire.",
+      "priority": "high",
+      "ticker": "NTZ",
+      "sources": [
+        "https://www.stocktitan.net/news/NTZ/natuzzi-announces-third-quarter-2026-financial-results-and-outlines-1sp5dsoqkq6t.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Risque de dilution, demande faible, financement et nouvelle radiation; seuil distinct de 50 M USD toujours non respecté. Vérifier reprise effective, conférence du 17 décembre, financements et conformité au 6 juillet 2027."
+    },
+    {
+      "id": "2026-12-15-optt-kitt-exclusivity-ended",
+      "published_at": "2026-12-15T21:30:00Z",
+      "title": "Ocean Power Technologies : fin de l’exclusivité Nauticus sans accord définitif",
+      "summary": "Les négociations exclusives pour la cession de l’activité WAM-V se terminent sans contrat définitif. Ocean Power annonce une baisse de 65 % de ses charges opérationnelles récurrentes et poursuit sa revue stratégique. Le produit de cession éventuel demeure incertain; la société peut discuter avec d’autres parties.",
+      "priority": "high",
+      "ticker": "OPTT",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/15/3422174/0/en/ocean-power-technologies-advances-strategic-alternatives-process.html",
+        "https://www.stocktitan.net/news/OPTT/ocean-power-technologies-advances-strategic-alternatives-kt9v4pbggwq3.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Liquidité, dilution, absence de calendrier de cession et rentabilité incertaine. Vérifier trésorerie, dépenses effectives et offres fermes. Effet indirect sur Nauticus (KITT)."
+    },
+    {
       "id": "2026-12-15-cvi-refineries-acquisition-close",
       "published_at": "2026-12-15T21:21:00Z",
       "title": "CVR Energy : acquisition de deux raffineries finalisée pour 4,2 Md USD hors ajustements",
