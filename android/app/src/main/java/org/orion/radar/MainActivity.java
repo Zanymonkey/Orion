@@ -27,6 +27,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private CheckBox notifications;
     private TextView notificationState;
     private SharedPreferences cache;
+    private CheckBox twseArchive;
+    private TextView twseArchiveState;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
         ScrollView scroll = new ScrollView(this);
@@ -93,6 +95,18 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         twse.setText(TwseQuoteActivity.LABEL);
         twse.setOnClickListener(v -> startActivity(new Intent(this, TwseQuoteActivity.class)));
         root.addView(twse);
+        twseArchive = new CheckBox(this);
+        twseArchive.setText(TwseArchiveRefresh.LABEL);
+        twseArchive.setTextColor(Color.WHITE);
+        twseArchive.setChecked(TwseArchiveRefresh.enabled(this));
+        twseArchive.setOnClickListener(v -> {
+            boolean saved = TwseArchiveRefresh.setEnabled(this, twseArchive.isChecked());
+            renderTwseArchive();
+            if (!saved) android.widget.Toast.makeText(this, "Réglage de collecte non confirmé.", android.widget.Toast.LENGTH_LONG).show();
+        });
+        root.addView(twseArchive);
+        twseArchiveState = label(root, TwseArchiveRefresh.status(this));
+        label(root, "Option désactivée par défaut. Une tentative officielle au plus par jour ouvré de Taipei, après 15 h 37, lors de l’actualisation existante. Android peut la différer. Utilise Internet ; aucune position, alerte ou transmission de données privées.");
         Button positions = new Button(this);
         positions.setText("Gérer les positions locales");
         positions.setOnClickListener(v -> startActivity(new Intent(this, PositionsActivity.class)));
@@ -158,6 +172,11 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         renderNotificationState();
     }
 
+    private void renderTwseArchive() {
+        twseArchive.setChecked(TwseArchiveRefresh.enabled(this));
+        twseArchiveState.setText(TwseArchiveRefresh.status(this));
+    }
+
     private void renderNotificationState() {
         notifications.setChecked(LocalAlertNotifications.enabled(this));
         notificationState.setText(LocalAlertNotifications.status(this));
@@ -199,12 +218,18 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     @Override protected void onStart() {
         super.onStart();
         cache.registerOnSharedPreferenceChangeListener(this);
+        TwseArchiveRefresh.prefs(this).registerOnSharedPreferenceChangeListener(this);
+        renderTwseArchive();
         render();
         OrionWidget.requestRefresh(this);
     }
     @Override protected void onStop() {
         cache.unregisterOnSharedPreferenceChangeListener(this);
+        TwseArchiveRefresh.prefs(this).unregisterOnSharedPreferenceChangeListener(this);
         super.onStop();
     }
-    @Override public void onSharedPreferenceChanged(SharedPreferences p, String key) { render(); }
+    @Override public void onSharedPreferenceChanged(SharedPreferences p, String key) {
+        if (p == TwseArchiveRefresh.prefs(this)) renderTwseArchive();
+        else render();
+    }
 }
