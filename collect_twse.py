@@ -131,13 +131,41 @@ def archive(snapshot, directory, selected_code="2330"):
         os.unlink(temporary)
 
 
+def collect_pilots(directory, today):
+    """One request, independently validated immutable archives for each pilot."""
+    raw = fetch()
+    results = []
+    for code in sorted(VERIFIED_TWD_CODES):
+        try:
+            snapshot = parse(raw, today, selected_code=code)
+            status = archive(snapshot, directory, selected_code=code)
+            session = date.fromisoformat(snapshot["date"])
+            results.append(dict(code=code, status=status, date=snapshot["date"],
+                                session_age_days=(today - session).days,
+                                session_status=session_status(session, today),
+                                csv_sha256=snapshot["source"]["csv_sha256"]))
+        except (ValueError, OSError, csv.Error) as exc:
+            results.append(dict(code=code, status="refused", error_type=type(exc).__name__))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True, help="Dossier privé, en dehors du dépôt.")
-    parser.add_argument("--code", choices=sorted(VERIFIED_TWD_CODES), default="2330")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--code", choices=sorted(VERIFIED_TWD_CODES), default="2330")
+    selection.add_argument("--all-pilots", action="store_true", help="Deux pilotes, une seule requête.")
     args = parser.parse_args()
     try:
         today = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Taipei")).date()
+        if args.all_pilots:
+            results = collect_pilots(args.archive_dir, today)
+            refused = sum(item["status"] == "refused" for item in results)
+            status = "refused" if refused == len(results) else "partial" if refused else "ok"
+            print(json.dumps(dict(status=status, pilots=results)))
+            if refused:
+                parser.exit(2)
+            return
         snapshot = parse(fetch(), today, selected_code=args.code)
         status = archive(snapshot, args.archive_dir, selected_code=args.code)
     except (ValueError, OSError, csv.Error, urllib.error.URLError) as exc:
