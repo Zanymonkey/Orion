@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-gnss-fy2026-profit-liquidity",
+      "published_at": "2026-12-15T21:17:00Z",
+      "title": "Genasys : retour au bénéfice opérationnel, risque de liquidité persistant",
+      "summary": "CA annuel de 61,2 M USD (+50 %), résultat opérationnel de 3,7 M USD contre -16,8 M USD et bénéfice net de 1,5 M USD. Liquidités et titres de 5,6 M USD au 30 septembre. Les retards de paiement du projet de Porto Rico pèsent sur la liquidité; carnet à 12 mois de 46,2 M USD.",
+      "priority": "high",
+      "ticker": "GNSS",
+      "sources": [
+        "https://www.stocktitan.net/news/GNSS/genasys-inc-reports-fiscal-fourth-quarter-and-full-year-2026-hcrnvzuonn99.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Concentration client, décalages de paiement, covenants et besoins potentiels de capitaux. Vérifier recouvrement, flux de trésorerie, dette et conversion du carnet."
+    },
+    {
       "id": "2026-12-15-uuuu-eu-rare-earth-magnet-mou",
       "published_at": "2026-12-15T21:15:00Z",
       "title": "Energy Fuels : projet européen de doublement de capacité d’aimants de terres rares",

@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T00:58:52Z",
+  "updated_at": "2026-12-17T01:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-kr-green-book-consumption-slowdown",
+      "published_at": "2026-12-17T01:00:00Z",
+      "title": "Corée du Sud : le gouvernement abaisse son appréciation de la consommation malgré le boom des exportations",
+      "summary": "Le Green Book de décembre, publié le 17 décembre à 10 h KST (02 h CET), maintient un diagnostic de croissance solide mais signale désormais un essoufflement de la consommation. Les ventes au détail d'octobre reculent de 4,2 % sur un mois ; en novembre, les paiements par carte progressent de 0,7 % sur un an contre 5,9 % en octobre, tandis que les exportations augmentent de 100,2 % et celles de semi-conducteurs de 265 %. La nouvelle appréciation officielle met en évidence un découplage entre la demande intérieure et le cycle des puces. Expositions indirectes : Samsung Electronics (KRX:005930), SK Hynix (KRX:000660), distributeurs locaux, banques et obligations souveraines coréennes. Les exportations singapouriennes de produits électroniques (+149,2 % sur un an en novembre, publiées plus tôt ce matin) constituent un signal convergent de demande liée à l'IA, sans prouver sa pérennité.",
+      "priority": "medium",
+      "sources": [
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794209",
+        "https://en.sedaily.com/economy/2026/12/17/korea-keeps-solid-growth-call-but-flags-softer-consumption",
+        "https://nwww.newsis.com/view/NISX20261217_0003912400",
+        "https://biz.chosun.com/policy/policy_sub/2026/12/17/LYFAQRDCR5GJZGPFOQCXTFQYKI/?outputType=amp",
+        "https://www.channelnewsasia.com/singapore/nodx-november-rise-ai-demand-electronics-growth-6721676"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Concentration sur le cycle des semi-conducteurs, effets de base et de prix, énergie chère, taux élevés, inflation sous-jacente à 2,9 % en novembre, risque de crédit des ménages. Vérifier les volumes exportés, les marges des fabricants de mémoire, les ventes au détail et la politique de la Banque de Corée. Le rapport réinterprète notamment des statistiques antérieures ; aucune récession ni inflexion monétaire n'est annoncée."
+    },
     {
       "id": "2026-12-17-au-nov-labour-full-time-weakness",
       "published_at": "2026-12-17T00:30:00Z",
@@ -697,19 +713,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Dilution, taux variables, risque de crédit résiduel, liquidité OTC, exécution de la restructuration. Vérifier dette nette, coupons, rang des créanciers et flux de trésorerie."
-    },
-    {
-      "id": "2026-12-15-gnss-fy2026-profit-liquidity",
-      "published_at": "2026-12-15T21:17:00Z",
-      "title": "Genasys : retour au bénéfice opérationnel, risque de liquidité persistant",
-      "summary": "CA annuel de 61,2 M USD (+50 %), résultat opérationnel de 3,7 M USD contre -16,8 M USD et bénéfice net de 1,5 M USD. Liquidités et titres de 5,6 M USD au 30 septembre. Les retards de paiement du projet de Porto Rico pèsent sur la liquidité; carnet à 12 mois de 46,2 M USD.",
-      "priority": "high",
-      "ticker": "GNSS",
-      "sources": [
-        "https://www.stocktitan.net/news/GNSS/genasys-inc-reports-fiscal-fourth-quarter-and-full-year-2026-hcrnvzuonn99.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Concentration client, décalages de paiement, covenants et besoins potentiels de capitaux. Vérifier recouvrement, flux de trésorerie, dette et conversion du carnet."
     }
   ]
 }
