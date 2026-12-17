@@ -1,7 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T09:58:51Z",
+  "updated_at": "2026-12-17T10:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-94bd-incommunities-bank-funding-credit",
+      "published_at": "2026-12-17T10:34:00Z",
+      "title": "Incommunities Treasury : projet de financement bancaire de 150 M GBP et transition de notation",
+      "summary": "Le rapport semestriel de l'émetteur obligataire annonce des démarches avancées pour 150 M GBP de financements bancaires additionnels, susceptibles de prolonger sa liquidité jusqu'en juillet 2031 sous réserve de finalisation. Excédent net semestriel de 9,9 M GBP, 1,3 M GBP au-dessus du budget ; dépenses d'investissement annuelles ciblées de 116,3 M GBP. Moody's A3 stable publié le 16 décembre et abandon prévu de S&P (A- perspective négative en février) : agences distinctes, pas une hausse de note comparable. Une diversification du financement pourrait réduire le risque de refinancement.",
+      "priority": "medium",
+      "ticker": "94BD",
+      "sources": [
+        "https://www.lse.co.uk/rns/94BD/half-year-financial-report-ip1an6mz110gp1s.html",
+        "https://www.incommunities.co.uk/investors/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Financements non finalisés, coûts de rénovation et de sécurité incendie, conditions bancaires et sûretés, dépendance aux ventes d'actifs et subventions ; vérifier signature des lignes, covenants et présentation investisseurs de janvier 2027."
+    },
+    {
+      "id": "2026-12-17-ccep-nordic-franchise-letter-of-intent",
+      "published_at": "2026-12-17T10:30:00Z",
+      "title": "Coca-Cola Europacific Partners : projet de reprise des franchises danoise et finlandaise",
+      "summary": "CCEP et Coca-Cola signent une lettre d'intention non contraignante visant le transfert à CCEP des droits d'embouteillage au Danemark et en Finlande, y compris Groenland et îles Féroé, au 1er janvier 2029. CCEP deviendrait l'embouteilleur unique du réseau Coca-Cola dans les pays nordiques, avec des économies d'échelle potentielles et des investissements locaux. Carlsberg avait déjà annoncé le basculement vers PepsiCo ; la nouveauté est l'identité du repreneur proposé et la lettre d'intention.",
+      "priority": "medium",
+      "ticker": "CCEP",
+      "sources": [
+        "https://www.lse.co.uk/rns/CCEP/proposed-denmark-and-finland-franchise-transition-6ntch8q2catqach.html",
+        "https://www.carlsberggroup.com/investor-relations/investor-home/faq/"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Lettre non contraignante, vérifications préalables, accords définitifs, dépenses d'investissement et marges inconnues. Vérifier conditions financières, volumes et calendrier ; aucun effet chiffré sur le bénéfice n'est annoncé."
+    },
+    {
+      "id": "2026-12-17-chp-interim-liquidity-going-concern",
+      "published_at": "2026-12-17T10:30:00Z",
+      "title": "Caledonian Holdings : besoin de financement et incertitude sur la continuité d'exploitation",
+      "summary": "Les résultats semestriels non audités indiquent 396 000 GBP de trésorerie au 30 septembre, 1,239 M GBP de sorties nettes de trésorerie opérationnelle sur six mois (contre 416 000 GBP) et 1,143 M GBP de financement par émissions d'actions. La note 3 indique un besoin de fonds supplémentaires sur les douze prochains mois et une incertitude significative si ces fonds ne sont pas obtenus. AlbaCo attend encore son agrément bancaire ; Aspire développe le financement du commerce. Le risque de dilution ou de cession d'actifs est matériel ; les chiffres de trésorerie sont historiques, non actuels.",
+      "priority": "high",
+      "ticker": "CHP",
+      "sources": [
+        "https://www.lse.co.uk/rns/CHP/interim-results-8hya2iyo5ef535x.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier liquidité actuelle, financement de remplacement, recouvrement des créances, décision de la PRA concernant Alba et financement d'Aspire. Prévisions non auditées et microcapitalisation peu liquide. L'extension du prêt convertible annoncée le 7 décembre n'est pas nouvelle."
+    },
     {
       "id": "2026-12-17-1sn-taronga-development-consent",
       "published_at": "2026-12-17T09:10:00Z",
@@ -674,48 +715,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Un seul mois, données nominales et potentiellement révisables; communiqué chiffré officiel non accessible au moment du contrôle, chiffres attribués au ministère par Reuters. Vérifier volumes, prix de l'énergie, ventilation sectorielle, compte courant, inflation et décision de la Banque du Japon. Ne pas extrapoler une trajectoire certaine du yen ou des taux."
-    },
-    {
-      "id": "2026-12-16-cxu-yanrey-uranium-resource-increase",
-      "published_at": "2026-12-15T23:58:00Z",
-      "title": "Cauldron Energy : hausse annoncée de 33 % des ressources en uranium de Yanrey",
-      "summary": "Annonce ASX horodatée du 16 décembre à 09 h 58 AEDT : ajout de 18,5 millions de livres d’équivalent U3O8 (+33 %) au projet Yanrey en Australie-Occidentale. La base antérieure publiée par la société était de 55,6 millions de livres, ce qui implique environ 74,1 millions de livres au total, sous réserve de confirmation du détail. L’accroissement de la base minérale pourrait améliorer la taille et la valeur potentielle du projet, sans garantir sa mise en production.",
-      "priority": "medium",
-      "ticker": "CXU",
-      "sources": [
-        "https://boldinvestors.com.au/asx/cxu/announcements/61360801/cxu-adds-18-5mlbs-eu3o8-at-yanrey-a-33-increase",
-        "https://www.cauldronenergy.com.au/yanrey-uranium-project"
-      ],
-      "horizon": "24–60 mois et au-delà",
-      "risks": "Annonce nouvelle vérifiée par son intitulé horodaté, document intégral non accessible lors du contrôle. Vérifier classification des ressources, teneurs, récupération, études économiques, politique et autorisations minières en Australie-Occidentale, financement et dilution. Ressources distinctes des réserves exploitables."
-    },
-    {
-      "id": "2026-12-16-snt-snt9465-scar-development-stop",
-      "published_at": "2026-12-15T23:44:00Z",
-      "title": "Syntara : arrêt du développement de SNT-9465 pour les cicatrices cutanées",
-      "summary": "Annonce ASX du 16 décembre à 09 h 44 AEDT : arrêt du développement de SNT-9465 dans les cicatrices cutanées, après la suspension du recrutement de phase 1b annoncée le 10 novembre à la suite de signalements d’irritations locales légères à modérées dans une population encore en aveugle. La décision réduit le potentiel commercial de cette indication et pourrait permettre une réallocation des ressources vers d’autres programmes.",
-      "priority": "high",
-      "ticker": "SNT",
-      "sources": [
-        "https://boldinvestors.com.au/asx/snt/announcements/21717225/syntara-stops-development-of-snt-9465-for-skin-scarring",
-        "https://www.listcorp.com/asx/snt/syntara-limited/news/syntara-pauses-snt-9465-phase-1b-recruitment-3434974.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Document intégral de l’arrêt non accessible lors du contrôle; la causalité médicamenteuse des irritations et les résultats détaillés ne sont pas établis. Vérifier motifs définitifs, coûts d’arrêt, économies éventuelles, financement et avancement des autres programmes, notamment amsulostat."
-    },
-    {
-      "id": "2026-12-15-ffm-green-bay-debt-offtake-indications",
-      "published_at": "2026-12-15T22:27:00Z",
-      "title": "FireFly Metals : offres indicatives de financement et d'achat de cuivre pour Green Bay",
-      "summary": "Des banques et acheteurs de concentré ont remis des propositions indicatives, et des agences de crédit export ont fourni des lettres de soutien. La capacité d'endettement estimée, déjà annoncée en août, dépasse 350 M USD; elle est désormais étayée par plusieurs propositions. Liquidités et placements de 349,7 M AUD au 30 septembre, coût initial préliminaire de 516 M AUD. Potentiel de financement moins dilutif et de diversification de l'offre de cuivre canadien. Aucun crédit ni contrat d'achat définitif signé.",
-      "priority": "high",
-      "ticker": "FFM",
-      "sources": [
-        "https://markets.chroniclejournal.com/chroniclejournal/article/gnwcq-2026-12-15-firefly-receives-favourable-indicative-offers-for-debt-and-offtake",
-        "https://www.stocktitan.net/news/FFMFF/fire-fly-receives-favourable-indicative-offers-for-debt-and-tri53jkljw4i.html"
-      ],
-      "horizon": "18–60 mois",
-      "risks": "Propositions non contraignantes, prix du cuivre, permis, dépassements de coûts et crédits fiscaux conditionnels. Vérifier étude de faisabilité définitive et décision d'investissement mi-2027, contrats et conditions de dette."
     }
   ]
 }
