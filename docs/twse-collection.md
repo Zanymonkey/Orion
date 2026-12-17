@@ -179,3 +179,27 @@ Tests synthétiques de frontière, dates malformées, changement de jour et
 routage CLI ; validation du SHA candidat en CI avant fusion. Pas de prix
 publié, nouvelle requête, fréquence, permission ou dépendance. Les alertes
 sur clôtures brutes restent interdites.
+
+
+## Fusion privée des historiques exportés (candidat, 17 décembre 2026)
+
+Sur Mac, Windows (Python 3.9+ et fuseaux IANA disponibles) ou Linux, copier
+volontairement les JSON Android et/ou Python dans un dossier privé hors Git.
+Exemple, avec deux exports de la même cotation :
+
+    python3 merge_twse_history.py --code 2330 --input /chemin/prive/a.json --input /chemin/prive/b.json --output /chemin/prive/fusion.json
+
+Sous Windows utiliser des chemins locaux entre guillemets. Choisir 2317 pour
+Hon Hai ; ne jamais mélanger les deux titres. Le programme vérifie le contrat
+descriptif exact, la devise, les dates de Taipei, les OHLC et les marqueurs.
+Deux à seize fichiers, chacun de 15 à 2 000 séances et au plus 5 Mo ; maximum
+2 000 séances distinctes en sortie, sans suppression silencieuse. Les séances
+identiques sont dédupliquées, les conflits de prix, de marqueur ou d'empreinte
+refusent toute la fusion. Les lacunes restent visibles. Le fichier résultat
+peut être importé dans l'analyse du titre correspondant sur Android.
+Aucune fusion automatique, aucune écriture du tampon Android ou des positions.
+Le résultat ne constitue ni un historique ajusté, ni une authentification des
+empreintes, ni une autorisation de signaux automatiques. Ne pas publier ces
+fichiers ; utiliser une destination privée distincte des entrées. L'écriture
+est atomique sur le système de fichiers local ; aucun prix ou chemin privé
+n'est affiché par le programme. Tests synthétiques dans la CI Python existante.

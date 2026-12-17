@@ -136,5 +136,97 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(self.last.read_bytes(), before)
 
 
+class MergeHistoryTests(unittest.TestCase):
+    def setUp(self):
+        HistoryTests.setUp(self)
+        self.a = self.folder.parent / "a.json"
+        self.b = self.folder.parent / "b.json"
+        self.out = self.folder.parent / "merged.json"
+        self.first = history(self.folder, TODAY)
+        self.second = json.loads(json.dumps(self.first))
+        # Android writer emits floating point OHLC and can omit terminal newline.
+        # Distinct earlier date and overlap, still 15 ascending sessions.
+        self.second["bars"] = [dict(self.first["bars"][0],
+                                    date=str(TODAY - timedelta(days=29)))] + self.first["bars"][1:]
+        for row in self.second["bars"]:
+            for key in ("open", "high", "low", "close"):
+                row[key] = float(row[key])
+        self.save_inputs()
+
+    def save_inputs(self):
+        self.a.write_text(json.dumps(self.first), encoding="utf-8")
+        self.b.write_text(json.dumps(self.second), encoding="utf-8")
+
+    def test_merge_overlap_order_and_both_pilots(self):
+        from merge_twse_history import merge
+        for code in ("2330", "2317"):
+            self.first["symbol"] = self.second["symbol"] = "XTAI:" + code
+            self.save_inputs()
+            data = merge([self.a, self.b], code, TODAY)
+            self.assertEqual(data, merge([self.b, self.a], code, TODAY))
+            self.assertEqual(len(data["bars"]), 16)
+            self.assertEqual(data["bars"][0]["date"], str(TODAY - timedelta(days=29)))
+            self.assertEqual(data["bars"][-1]["csv_sha256"], "a" * 64)
+            self.assertFalse(data["adjusted"])
+            self.assertNotIn("price_basis", data)
+
+    def test_merge_refuses_conflicts_in_price_hash_or_hint(self):
+        from merge_twse_history import merge
+        for key, value in (("close", 10), ("csv_sha256", "b" * 64),
+                           ("comparison_hint", "unknown")):
+            original = self.second["bars"][-1][key]
+            self.second["bars"][-1][key] = value
+            self.save_inputs()
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "conflictuelle"):
+                merge([self.a, self.b], "2330", TODAY)
+            self.second["bars"][-1][key] = original
+
+    def test_merge_refuses_wrong_contract_and_duplicate_dates(self):
+        from merge_twse_history import merge
+        for key, value in (("currency", "USD"), ("symbol", "XTAI:2317"),
+                           ("adjusted", True), ("price_basis", "raw"),
+                           ("position", "private")):
+            bad = dict(self.second, **{key: value})
+            self.b.write_text(json.dumps(bad))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                merge([self.a, self.b], "2330", TODAY)
+        self.second["bars"][1]["date"] = self.second["bars"][0]["date"]
+        self.save_inputs()
+        with self.assertRaises(ValueError):
+            merge([self.a, self.b], "2330", TODAY)
+
+    def test_merge_cli_preserves_output_and_inputs(self):
+        from merge_twse_history import main as merge_main
+        argv = ["merge", "--code", "2330", "--input", str(self.a),
+                "--input", str(self.b), "--output", str(self.out)]
+        original_a = self.a.read_bytes()
+        with patch("merge_twse_history.taipei_today", return_value=TODAY), patch("sys.argv", argv):
+            merge_main()
+            previous = self.out.read_bytes()
+            self.assertEqual(len(json.loads(previous)["bars"]), 16)
+            self.b.write_text('{"bars": [], "bars": []}')
+            with self.assertRaises(SystemExit) as exc:
+                merge_main()
+            self.assertEqual(exc.exception.code, 2)
+            self.assertEqual(self.out.read_bytes(), previous)
+        self.assertEqual(self.a.read_bytes(), original_a)
+        with patch("sys.argv", argv[:-1] + [str(self.a)]), self.assertRaises(SystemExit):
+            merge_main()
+        self.assertEqual(self.a.read_bytes(), original_a)
+
+    def test_merge_refuses_invalid_paths(self):
+        from merge_twse_history import merge
+        link = self.folder.parent / "link.json"
+        link.symlink_to(self.a)
+        checkout = self.folder.parent / "git"
+        checkout.mkdir()
+        (checkout / ".git").touch()
+        inside = checkout / "history.json"
+        inside.write_bytes(self.a.read_bytes())
+        for paths in ([self.a, self.a], [self.a, link], [self.a, inside]):
+            with self.assertRaises(ValueError):
+                merge(paths, "2330", TODAY)
+
+
 if __name__ == "__main__":
     unittest.main()
