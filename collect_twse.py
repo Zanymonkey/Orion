@@ -24,7 +24,8 @@ PROVIDER = "Taiwan Stock Exchange (TWSE); Securities and Futures Bureau, Financi
 MAX_BYTES = 2_000_000
 MAX_ROWS = 10_000
 # Keep in sync with TwseDailyQuote. This CSV does not provide a currency field.
-VERIFIED_TWD_CODES = frozenset({"2330"})
+VERIFIED_TWD_CODES = frozenset({"2330", "2317"})
+ARCHIVE_PREFIX = {"2330": "twse-v3-", "2317": "twse-2317-v3-"}
 HEADER = ("日期", "證券代號", "證券名稱", "成交股數", "成交金額", "開盤價", "最高價",
           "最低價", "收盤價", "漲跌價差", "成交筆數")
 
@@ -53,7 +54,9 @@ def comparison_hint(value):
     return "unknown"
 
 
-def parse(raw, today):
+def parse(raw, today, selected_code="2330"):
+    if selected_code not in VERIFIED_TWD_CODES:
+        raise ValueError("Cotation TWD non vérifiée.")
     if len(raw) > MAX_BYTES:
         raise ValueError("CSV TWSE supérieur à 2 Mo.")
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
@@ -73,7 +76,7 @@ def parse(raw, today):
             raise ValueError("CSV multi-séance, séance future ou code en double.")
         day = item_day
         seen.add(code)
-        if code not in VERIFIED_TWD_CODES:
+        if code != selected_code:
             unverified += 1
             continue
         values = row[5:9]
@@ -99,13 +102,16 @@ def parse(raw, today):
                 missing_ohlc=missing, unverified_currency=unverified, rows=sorted(bars, key=lambda row: row["symbol"]))
 
 
-def archive(snapshot, directory):
+def archive(snapshot, directory, selected_code="2330"):
+    if (selected_code not in VERIFIED_TWD_CODES
+            or [row.get("symbol") for row in snapshot["rows"]] != [f"XTAI:{selected_code}"]):
+        raise ValueError("Titre de l’archive incompatible avec la sélection.")
     directory = Path(directory).expanduser().resolve()
     markers = (level / ".git" for level in (directory, *directory.parents))
     if any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers):
         raise ValueError("Choisir un dossier d’archives en dehors de tout dépôt Git.")
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    path = directory / f"twse-v3-{snapshot['date']}.json"
+    path = directory / f"{ARCHIVE_PREFIX[selected_code]}{snapshot['date']}.json"
     payload = (json.dumps(snapshot, ensure_ascii=False, allow_nan=False, sort_keys=True,
                           separators=(",", ":")) + "\n").encode()
     fd, temporary = tempfile.mkstemp(prefix=".twse-", dir=directory)
@@ -128,11 +134,12 @@ def archive(snapshot, directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True, help="Dossier privé, en dehors du dépôt.")
+    parser.add_argument("--code", choices=sorted(VERIFIED_TWD_CODES), default="2330")
     args = parser.parse_args()
     try:
         today = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Taipei")).date()
-        snapshot = parse(fetch(), today)
-        status = archive(snapshot, args.archive_dir)
+        snapshot = parse(fetch(), today, selected_code=args.code)
+        status = archive(snapshot, args.archive_dir, selected_code=args.code)
     except (ValueError, OSError, csv.Error, urllib.error.URLError) as exc:
         parser.exit(2, f"TWSE : {exc}\n")
     session = date.fromisoformat(snapshot["date"])

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from import_ohlc_csv import write_private_output
+from collect_twse import ARCHIVE_PREFIX
 
 MAX_SESSIONS = 2000
 MAX_SNAPSHOT_BYTES = 16384
@@ -24,12 +25,15 @@ def unique_object(pairs):
     return obj
 
 
-def history(directory, today):
+def history(directory, today, selected_code="2330"):
+    if selected_code not in ARCHIVE_PREFIX:
+        raise ValueError("Cotation TWD non vérifiée.")
+    prefix = ARCHIVE_PREFIX[selected_code]
     directory = Path(directory).expanduser().resolve(strict=True)
     if not directory.is_dir() or any((p / ".git").exists() for p in (directory, *directory.parents)):
         raise ValueError("Dossier d’archives privé hors Git requis.")
     bars = []
-    for path in directory.glob("twse-v3-*.json"):
+    for path in directory.glob(f"{prefix}*.json"):
         if len(bars) >= MAX_SESSIONS or path.is_symlink() or not path.is_file():
             raise ValueError("Archive non régulière ou plus de 2 000 séances.")
         with path.open("rb") as stream:
@@ -41,7 +45,7 @@ def history(directory, today):
             raise ValueError("Objet d’archive requis.")
         day = obj.get("date")
         if (not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day)
-                or path.name != f"twse-v3-{day}.json" or date.fromisoformat(day) > today
+                or path.name != f"{prefix}{day}.json" or date.fromisoformat(day) > today
                 or date.fromisoformat(day) < date(2017, 5, 23)):
             raise ValueError("Séance invalide ou incompatible avec le nom de fichier.")
         source, rows = obj.get("source"), obj.get("rows")
@@ -55,7 +59,7 @@ def history(directory, today):
                 or not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict)):
             raise ValueError("Schéma ou provenance de l’archive incompatible.")
         row = rows[0]
-        if row.get("symbol") != "XTAI:2330" or row.get("comparison_hint") not in (
+        if row.get("symbol") != f"XTAI:{selected_code}" or row.get("comparison_hint") not in (
                 "unknown", "not_compared", "unflagged_numeric"):
             raise ValueError("Titre ou marqueur de comparaison non reconnu.")
         values = [row.get(k) for k in ("open", "high", "low", "close")]
@@ -70,22 +74,23 @@ def history(directory, today):
         raise ValueError("Au moins 15 séances v3 distinctes requises.")
     bars.sort(key=lambda bar: bar["date"])
     # Deliberately omit price_basis: not safe for position association or adjusted strategies.
-    return dict(symbol="XTAI:2330", currency="TWD", source=SOURCE, adjusted=False, bars=bars)
+    return dict(symbol=f"XTAI:{selected_code}", currency="TWD", source=SOURCE, adjusted=False, bars=bars)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True)
     parser.add_argument("--output", required=True, help="JSON privé hors Git, distinct des archives")
+    parser.add_argument("--code", choices=sorted(ARCHIVE_PREFIX), default="2330")
     args = parser.parse_args()
     try:
         directory = Path(args.archive_dir).expanduser().resolve(strict=True)
         output = Path(args.output).expanduser()
         resolved_output = output.resolve()
         if (resolved_output == directory or directory in resolved_output.parents
-                or resolved_output.name.startswith("twse-v3-")):
+                or resolved_output.name.startswith(tuple(ARCHIVE_PREFIX.values()))):
             raise ValueError("Utiliser un fichier de sortie distinct, hors du dossier d’archives.")
-        data = history(directory, datetime.now(timezone.utc).date())
+        data = history(directory, datetime.now(timezone.utc).date(), selected_code=args.code)
         payload = (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
         write_private_output(output, payload)
     except (ValueError, OSError, RuntimeError, OverflowError) as exc:

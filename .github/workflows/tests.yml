@@ -15,6 +15,7 @@ on:
       - import_ohlc_csv.py
       - export_twse_history.py
       - test_export_twse_history.py
+      - test_twse_pilot_history.py
       - test_import_ohlc_csv.py
       - test_import_currency.py
       - test_csv_price_grammar.py
