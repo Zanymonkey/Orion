@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-17T08:31:34.010885+00:00",
+  "checked_at": "2026-12-17T15:51:12.204739+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-17T08:31:34.010885+00:00"
+      "last_ok_at": "2026-12-17T15:51:12.204739+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-17T08:31:34.010885+00:00"
+      "last_ok_at": "2026-12-17T15:51:12.204739+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -20,7 +20,7 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 1,
-      "last_ok_at": "2026-12-17T08:31:34.010885+00:00",
+      "last_ok_at": "2026-12-17T15:51:12.204739+00:00",
       "edition_date": "2026-12-17"
     },
     "GlobeNewswire": {
@@ -32,6 +32,22 @@
     }
   },
   "items": [
+    {
+      "id": "15e8520af5cd8c4c2dfaba1c78a291de83221b32c5e4d04689578347ad016def",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement",
+      "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+      "source": "ECB",
+      "published": "2026-12-17T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "1c186776980674c942284f50b142f1fdb71cd1c01982d1363725ba6995b5b5f2",
+      "title": "Monetary policy decisions",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "source": "ECB",
+      "published": "2026-12-17T13:15:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "830ed9bb0c5cbd56d8cc4f850340630dc33c056d874f9ad5bb84c12c1a2a08a9",
       "title": "TSMC (2330) : déclaration réglementaire publiée (clause 18)",
@@ -576,7 +592,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-17",
-    "last_ok_at": "2026-12-17T08:31:34.010885+00:00",
+    "last_ok_at": "2026-12-17T15:51:12.204739+00:00",
     "distinct_issuer_codes": 58
   }
 }
