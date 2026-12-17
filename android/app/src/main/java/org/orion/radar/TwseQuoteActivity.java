@@ -18,6 +18,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONException;
 import java.io.InputStream;
 import java.io.IOException;
 import java.io.StringReader;
@@ -84,7 +88,7 @@ public final class TwseQuoteActivity extends Activity {
             if (!key.isEmpty()) startActivity(ResearchActivity.forPilotSelection(this, key));
         });
         root.addView(analysis);
-        label(root, "Import OHLC séparé en TWD. Aucun cours affiché ou conservé n’est transmis à l’analyse.");
+        label(root, "Import OHLC séparé en TWD. Les lectures principales réussies conservent aussi jusqu’à 250 séances par titre sur cet appareil, sans requête supplémentaire. Analyse locale à partir de 15 séances, sans plan ni alerte automatique.");
         Button load = new Button(this);
         load.setText("Lire la dernière séance publiée");
         root.addView(load);
@@ -94,6 +98,7 @@ public final class TwseQuoteActivity extends Activity {
         Button forget = new Button(this);
         forget.setText("Effacer les clôtures conservées");
         root.addView(forget);
+        label(root, "L’effacement supprime aussi les historiques TWSE conservés sur cet appareil.");
         TextView result = label(root, "");
         Button associate = new Button(this);
         associate.setText("Associer cette clôture à une position locale");
@@ -208,6 +213,30 @@ public final class TwseQuoteActivity extends Activity {
         return failure(message + (previous.isEmpty() ? "" : "\n\n" + previous));
     }
 
+    private static String historyKey(String symbol) { return "history:" + symbol; }
+
+    // Same descriptive JSON contract as the private Python exporter. No network,
+    // no file publication, and no association to the portfolio.
+    static InputStream historyInput(Context context, String symbol, LocalDate today) throws IOException {
+        try {
+            var entries = TwseQuoteCache.history(cachePrefs(context).getAll().get(historyKey(symbol)), symbol, today);
+            JSONArray bars = new JSONArray();
+            for (var entry : entries) {
+                TwseDailyQuote q = entry.quote();
+                bars.put(new JSONObject().put("date", q.session().toString())
+                        .put("open", q.open().doubleValue()).put("high", q.high().doubleValue())
+                        .put("low", q.low().doubleValue()).put("close", q.close().doubleValue())
+                        .put("csv_sha256", entry.hash())
+                        .put("comparison_hint", q.comparison().name().toLowerCase(Locale.ROOT)));
+            }
+            JSONObject data = new JSONObject().put("symbol", "XTAI:" + symbol).put("currency", "TWD")
+                    .put("source", PriceHistory.TWSE_ARCHIVE_SOURCE).put("adjusted", false).put("bars", bars);
+            return new ByteArrayInputStream(data.toString().getBytes(StandardCharsets.UTF_8));
+        } catch (JSONException | RuntimeException invalid) {
+            throw new IOException("Historique local indisponible.");
+        }
+    }
+
     // Only a primary response may enter the cache. Reading the cache never
     // returns a quote object to the association handler or the positions book.
     static synchronized Fetched withLocalCache(Context context, String symbol, Fetched value, LocalDate today) {
@@ -221,7 +250,19 @@ public final class TwseQuoteActivity extends Activity {
             if (!TwseQuoteCache.canReplace(store.getAll().get(symbol), incoming, today))
                 return readOnlyWithCache(context, symbol,
                         "Réponse principale antérieure à la copie conservée ou invalide. Vérifier la date et l’horloge.", today);
-            if (store.edit().putString(symbol, incoming.encode()).commit()) return value;
+            var editor = store.edit().putString(symbol, incoming.encode());
+            String note;
+            try {
+                String history = TwseQuoteCache.appendHistory(store.getAll().get(historyKey(symbol)), incoming, today);
+                int count = TwseQuoteCache.history(history, symbol, today).size();
+                editor.putString(historyKey(symbol), history);
+                note = "\nHistorique local : " + count + " séance(s) conservée(s), 250 maximum.";
+            } catch (IllegalArgumentException invalid) {
+                // Preserve the last historical state on conflicts or corruption;
+                // do not change the existing live quote and cache contract.
+                note = "\nHistorique local non modifié : conflit, date ou données conservées invalides.";
+            }
+            if (editor.commit()) return new Fetched(quote, value.hash(), value.text() + note);
         } catch (RuntimeException unavailable) { /* Valid live quote remains usable. */ }
         return new Fetched(quote, value.hash(), value.text() + "\nCopie locale non confirmée.");
     }

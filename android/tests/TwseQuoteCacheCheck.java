@@ -16,6 +16,35 @@ public final class TwseQuoteCacheCheck {
                 TwseDailyQuote.ComparisonHint.NOT_COMPARED), "a".repeat(64));
     }
 
+    private static void rejects(Runnable operation) {
+        try { operation.run(); }
+        catch (IllegalArgumentException expected) { check(true); return; }
+        check(false);
+    }
+
+    private static void historyChecks(LocalDate today) {
+        for (String code : new String[]{"2330", "2317"}) {
+            var last = entry(code, today);
+            String first = TwseQuoteCache.appendHistory(null, entry(code, today.minusDays(2)), today);
+            String two = TwseQuoteCache.appendHistory(first, last, today);
+            check(TwseQuoteCache.history(two, code, today).size() == 2);
+            check(TwseQuoteCache.appendHistory(two, last, today).equals(two));
+            rejects(() -> TwseQuoteCache.appendHistory(two, entry(code, today.minusDays(1)), today));
+            rejects(() -> TwseQuoteCache.appendHistory(two, new TwseQuoteCache.Entry(last.quote(), "b".repeat(64)), today));
+            rejects(() -> TwseQuoteCache.history(two, code, today.minusDays(1)));
+            rejects(() -> TwseQuoteCache.history(two + "\n" + last.encode(), code, today));
+            rejects(() -> TwseQuoteCache.appendHistory("corrupt", last, today));
+            rejects(() -> TwseQuoteCache.history(two, code.equals("2330") ? "2317" : "2330", today));
+            String rolling = null;
+            for (int i = TwseQuoteCache.MAX_HISTORY; i >= 0; i--)
+                rolling = TwseQuoteCache.appendHistory(rolling, entry(code, today.minusDays(i)), today);
+            var retained = TwseQuoteCache.history(rolling, code, today);
+            check(retained.size() == TwseQuoteCache.MAX_HISTORY);
+            check(retained.get(0).quote().session().equals(today.minusDays(TwseQuoteCache.MAX_HISTORY - 1)));
+            check(retained.get(retained.size() - 1).quote().session().equals(today));
+        }
+    }
+
     public static void main(String[] args) {
         LocalDate today = LocalDate.of(2026, 12, 16);
         var current = entry("2330", today);
@@ -51,6 +80,7 @@ public final class TwseQuoteCacheCheck {
             check(TwseQuoteCache.visible(boundary.encode(), code, today) != null);
             check(TwseQuoteCache.canReplace(outside.encode(), boundary, today));
         }
+        historyChecks(today);
         System.out.println("TWSE quote cache: " + checks + " checks passed");
     }
 }
