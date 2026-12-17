@@ -99,7 +99,7 @@ public final class TwseQuoteActivity extends Activity {
         Button forget = new Button(this);
         forget.setText("Effacer les clôtures conservées");
         root.addView(forget);
-        label(root, "L’effacement supprime aussi les historiques TWSE conservés sur cet appareil.");
+        label(root, "L’effacement désactive aussi la collecte automatique et supprime les historiques TWSE conservés sur cet appareil.");
         TextView result = label(root, "");
         Button associate = new Button(this);
         associate.setText("Associer cette clôture à une position locale");
@@ -197,7 +197,11 @@ public final class TwseQuoteActivity extends Activity {
     }
 
     static synchronized boolean clearCache(Context context) {
-        try { return cachePrefs(context).edit().clear().commit(); }
+        try {
+            // Revoke collection before erasing so a pending background read cannot restore it.
+            if (!TwseArchiveRefresh.setEnabled(context, false)) return false;
+            return cachePrefs(context).edit().clear().commit();
+        }
         catch (RuntimeException unavailable) { return false; }
     }
 

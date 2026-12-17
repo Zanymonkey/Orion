@@ -2015,6 +2015,68 @@ public final class RuntimeSmoke extends Instrumentation {
         check(calls[0] == 1 && failure.quote() == null, "Hon Hai does not use a fallback not validated for this listing");
     }
 
+    private void checkTwseArchiveRefresh() throws Exception {
+        Context context = getTargetContext();
+        var prefs = TwseArchiveRefresh.prefs(context);
+        check(TwseQuoteActivity.clearCache(context) && prefs.edit().clear().commit(), "Reset auto archive test");
+        java.time.Clock fixed = java.time.Clock.fixed(java.time.Instant.parse("2026-12-14T08:00:00Z"),
+                java.time.ZoneOffset.UTC);
+        LocalDate day = TwseDailyQuote.marketDate(fixed.instant());
+        String csv = "日期,證券代號,證券名稱,成交股數,成交金額,開盤價,最高價,最低價,收盤價,漲跌價差,成交筆數\n"
+                + "1151214,2330,Fictif,10,90,9,10,8,9.5,0,9\n"
+                + "1151214,2317,Fictif,10,90,9,10,8,9.5,0,9\n";
+        int[] calls = {0};
+        TwseQuoteActivity.QuoteReader reader = (url, primary) -> {
+            calls[0]++;
+            check(primary && url.equals(TwseDailyQuote.URL), "One official archive source, no fallback");
+            return new TwseQuoteActivity.Csv(csv, hexFixture('a'));
+        };
+        try {
+            TwseArchiveRefresh.refresh(context, reader, fixed, () -> true);
+            check(calls[0] == 0, "No automatic traffic without opt-in");
+            check(TwseArchiveRefresh.setEnabled(context, true), "Enable archive consent");
+            TwseArchiveRefresh.refresh(context, reader, java.time.Clock.offset(fixed, java.time.Duration.ofHours(-1)), () -> true);
+            TwseArchiveRefresh.refresh(context, reader, java.time.Clock.offset(fixed, java.time.Duration.ofDays(-1)), () -> true);
+            check(calls[0] == 0, "No pre-window or Sunday collection");
+            TwseArchiveRefresh.refresh(context, reader, fixed, () -> true);
+            TwseArchiveRefresh.refresh(context, reader, fixed, () -> true);
+            check(calls[0] == 1, "Single shared request per Taipei day");
+            for (String code : new String[]{"2330", "2317"}) {
+                check(TwseQuoteActivity.historyStatus(context, code, day).text().contains("1 / 250"),
+                        "Both descriptive archives populated");
+                check(TwseQuoteActivity.cacheText(context, code, day).isEmpty(),
+                        "No automatic manual quote cache or association");
+            }
+            check(TwseArchiveRefresh.status(context).contains("Deux historiques"), "Confirmed status");
+            java.time.Clock next = java.time.Clock.offset(fixed, java.time.Duration.ofDays(1));
+            TwseArchiveRefresh.refresh(context, reader, next, () -> true);
+            check(calls[0] == 2 && TwseArchiveRefresh.status(context).contains("Aucun historique"),
+                    "Older session is not treated as fresh");
+            check(TwseQuoteActivity.historyStatus(context, "2330", day.plusDays(1)).text().contains("1 / 250"),
+                    "Older response leaves history unchanged");
+            java.time.Clock later = java.time.Clock.offset(next, java.time.Duration.ofDays(1));
+            TwseArchiveRefresh.refresh(context, (url, primary) -> {
+                check(TwseQuoteActivity.clearCache(context), "Erase revokes consent during request");
+                return new TwseQuoteActivity.Csv(csv.replace("1151214", "1151216"), hexFixture('a'));
+            }, later, () -> true);
+            check(!TwseArchiveRefresh.enabled(context) && TwseQuoteActivity.historyStatus(context, "2330",
+                    day.plusDays(2)).text().contains("0 / 250"), "In-flight result cannot restore erased history");
+            check(TwseArchiveRefresh.setEnabled(context, true), "Re-enable voluntarily");
+            TwseArchiveRefresh.refresh(context, reader, later, () -> true);
+            check(calls[0] == 2, "Re-enable cannot repeat a reserved attempt");
+            java.time.Clock last = java.time.Clock.offset(later, java.time.Duration.ofDays(1));
+            TwseArchiveRefresh.refresh(context, (url, primary) -> {
+                calls[0]++;
+                throw new java.io.IOException("Synthetic failure");
+            }, last, () -> true);
+            TwseArchiveRefresh.refresh(context, reader, last, () -> true);
+            check(calls[0] == 3 && TwseArchiveRefresh.status(context).contains("Aucun historique"),
+                    "Failure remains isolated with no retry");
+        } finally {
+            check(TwseQuoteActivity.clearCache(context) && prefs.edit().clear().commit(), "Clean synthetic archive state");
+        }
+    }
+
     private void checkTwseLocalHistory() throws Exception {
         Context context = getTargetContext();
         check(TwseQuoteActivity.clearCache(context), "Clear local synthetic history");
@@ -2388,6 +2450,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
             checkTwseQuoteCache();
+            checkTwseArchiveRefresh();
             checkTwsePositionAssociation(getTargetContext());
             checkTwseRefresh(getTargetContext());
             checkTwseBasis(getTargetContext());

@@ -29,6 +29,8 @@ public class PublicFeedJob extends JobService {
                 fetchRadar(run);
                 fetchAlerts(run);
                 fetchRates(run);
+                TwseArchiveRefresh.refresh(this, TwseQuoteActivity::fetch, java.time.Clock.systemUTC(),
+                        () -> generation == run && !Thread.currentThread().isInterrupted());
             } finally {
                 if (generation == run) {
                     OrionWidget.renderAll(this);
