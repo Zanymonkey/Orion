@@ -98,6 +98,19 @@ def collect_tpex(previous, now, retrieve):
                 edition_date=edition, distinct_issuer_codes=count)
 
 
+def retained_disclosure_edition(previous):
+    """Keep only a canonical edition supported by a dated prior success."""
+    try:
+        text = previous["edition_date"]
+        edition = dt.date.fromisoformat(text)
+        last = dt.datetime.fromisoformat(previous["last_ok_at"])
+        if text == edition.isoformat() and last.tzinfo and edition <= last.astimezone(twse_disclosures.TAIPEI).date():
+            return text
+    except (KeyError, TypeError, ValueError, OverflowError):
+        pass
+    return None
+
+
 def collect(previous, now, retrieve=fetch, sources=None):
     """Reuse the last good items; advance each source clock only on success."""
     use_tpex = sources is None
@@ -111,6 +124,10 @@ def collect(previous, now, retrieve=fetch, sources=None):
         # No accountable contact was configured for this public job. Keep
         # the source visible as unavailable without making a generic request.
         failed = {"ok": False, "last_ok_at": last_ok_at}
+        is_disclosure = source == twse_disclosures.SOURCE and url == twse_disclosures.URL
+        previous_edition = retained_disclosure_edition(old_health.get(source, {})) if is_disclosure else None
+        if previous_edition is not None:
+            failed["edition_date"] = previous_edition
         if source == SEC_SOURCE:
             health[source] = dict(failed, error="client_contact_required", error_kind="configuration")
             continue
@@ -133,8 +150,10 @@ def collect(previous, now, retrieve=fetch, sources=None):
             continue
         edition = None
         try:
-            if source == twse_disclosures.SOURCE and url == twse_disclosures.URL:
+            if is_disclosure:
                 found, edition = twse_disclosures.parse(raw, now)
+                if previous_edition is not None and edition < previous_edition:
+                    raise ValueError("Edition older than last accepted")
             else:
                 found = list(parse(raw, source))
         except (ValueError, ET.ParseError, csv.Error, OverflowError) as exc:

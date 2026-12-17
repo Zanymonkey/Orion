@@ -54,6 +54,49 @@ class DisclosuresTests(unittest.TestCase):
         self.assertEqual(result["sources"][SOURCE]["last_ok_at"], NOW.isoformat())
 
 
+    def test_edition_cannot_regress_after_outage(self):
+        previous = collect({}, NOW, lambda _: fixture(ROW), {SOURCE: URL})
+        later = NOW + dt.timedelta(hours=1)
+        older = ("1151213", "1151213") + ROW[2:]
+        other_url = "https://example.invalid/rss"
+        feeds = {SOURCE: URL, "other": other_url}
+        rss = b'<rss><channel><item><title>Other</title><link>https://example.invalid/news</link></item></channel></rss>'
+        for response in (TimeoutError(), b"invalid", fixture(older), fixture(older)):
+            def retrieve(url):
+                if url == other_url:
+                    return rss
+                if isinstance(response, Exception):
+                    raise response
+                return response
+            previous = collect(previous, later, retrieve, feeds)
+            status = previous["sources"][SOURCE]
+            self.assertFalse(status["ok"])
+            self.assertEqual(status["last_ok_at"], NOW.isoformat())
+            self.assertEqual(status["edition_date"], "2026-12-14")
+            self.assertTrue(previous["sources"]["other"]["ok"])
+            self.assertEqual(len(previous["items"]), 2)
+        corrected = ROW[:6] + ("第11款",) + ROW[7:]
+        previous = collect(previous, later, lambda _: fixture(ROW, corrected), {SOURCE: URL})
+        self.assertTrue(previous["sources"][SOURCE]["ok"])
+        self.assertEqual(previous["sources"][SOURCE]["last_ok_at"], later.isoformat())
+        self.assertEqual(len(previous["items"]), 3)
+        tomorrow = ("1151215", "1151215") + ROW[2:]
+        result = collect(previous, NOW + dt.timedelta(days=1), lambda _: fixture(tomorrow), {SOURCE: URL})
+        self.assertEqual(result["sources"][SOURCE]["edition_date"], "2026-12-15")
+        self.assertTrue(result["sources"][SOURCE]["ok"])
+
+    def test_invalid_cached_edition_is_not_forwarded(self):
+        for edition, last in (("private text", NOW.isoformat()), ("2026-12-16", NOW.isoformat()),
+                              ("2026-12-14", "2026-12-14T17:00:00"), ("20261214", NOW.isoformat())):
+            with self.subTest(edition=edition):
+                previous = {"sources": {SOURCE: {"edition_date": edition, "last_ok_at": last}}}
+                def down(_):
+                    raise TimeoutError()
+                result = collect(previous, NOW, down, {SOURCE: URL})
+                self.assertNotIn("edition_date", result["sources"][SOURCE])
+                recovered = collect(result, NOW, lambda _: fixture(ROW), {SOURCE: URL})
+                self.assertTrue(recovered["sources"][SOURCE]["ok"])
+
 class TpexCoverageTests(unittest.TestCase):
     def test_only_dated_aggregate_and_no_article(self):
         from unittest.mock import patch
