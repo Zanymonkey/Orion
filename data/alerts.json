@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:58:52Z",
+  "updated_at": "2026-12-17T22:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-nvo-glemway-fda-approval",
+      "published_at": "2026-12-17T22:15:00Z",
+      "title": "Novo Nordisk : autorisation américaine de Glemway (CagriSema)",
+      "summary": "Novo annonce le 17 décembre à 17 h 15 EST l'autorisation FDA de sa combinaison semaglutide-cagrilintide pour la gestion du poids chez les adultes éligibles. Lancement américain prévu début janvier 2027. Dans REDEFINE 1, perte moyenne de poids de 22,7 % à 68 semaines sous hypothèse d'adhésion complète, contre 2,3 % sous placebo. Le lancement pourrait diversifier les recettes et renforcer la concurrence avec Eli Lilly, sans garantir de gain de parts de marché.",
+      "priority": "high",
+      "ticker": "NYSE:NVO, CPH:NOVO-B",
+      "sources": [
+        "https://www.stocktitan.net/news/NVO/fda-approves-novo-s-glemway-cagri-sema-the-first-dual-glp-1-and-m70k2tdyk7c4.html",
+        "https://www.wsj.com/health/pharma/novo-nordisks-next-big-weight-loss-bet-is-here-e4428d77"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Concurrence de Lilly (LLY), prix nets, remboursement, capacités de production, tolérance et adoption. Vérifier le libellé FDA directement, les ventes nettes et la cannibalisation de Wegovy. Le bénéfice cardiovasculaire propre à la combinaison n'est pas établi."
+    },
+    {
+      "id": "2026-12-17-bb-q3-fy2027-qnx-growth",
+      "published_at": "2026-12-17T22:05:00Z",
+      "title": "BlackBerry : accélération des redevances QNX et relèvement des perspectives",
+      "summary": "Résultats publiés à 17 h 05 EST : chiffre d'affaires de 163,7 M USD (+15 %), QNX à 92,7 M USD (+35 %), EBITDA ajusté du groupe à 52,6 M USD (+81 %) et flux opérationnels à 53,1 M USD. Prévision annuelle de BPA ajusté de 0,25 à 0,26 USD. La mise en production des programmes automobiles transforme les contrats de conception en redevances ; les communications sécurisées reculent de 9 %. Signal favorable aux logiciels embarqués, notamment à l'écosystème de partenaires comme Valeo.",
+      "priority": "medium",
+      "ticker": "NYSE:BB, TSX:BB",
+      "sources": [
+        "https://www.finanzwire.com/press-release/blackberry-qnx-nasdaq-bb-blackberry-reports-third-quarter-fiscal-year-2027-results-VLlWzbc6Yw4",
+        "https://www.stocktitan.net/news/BB/black-berry-reports-third-quarter-fiscal-year-2027-l9s3jg6gezhg.html",
+        "https://www.wsj.com/business/earnings/blackberry-lifts-outlook-as-demand-fuels-jump-in-profit-revenue-cc03ab15"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Cycle automobile, conversion des programmes en volumes, concurrence des systèmes embarqués et recul des communications sécurisées. Carnet de redevances supérieur à 1,2 Md USD déjà annoncé au T2, pas un revenu garanti. Vérifier la prévision annuelle définitive, les sources divergent légèrement sur le chiffre d'affaires."
+    },
+    {
+      "id": "2026-12-17-csci-ceapro-largest-customer-renewal",
+      "published_at": "2026-12-17T22:05:00Z",
+      "title": "COSCIENS : renouvellement sur trois ans du principal client de Ceapro",
+      "summary": "À 17 h 05 EST, COSCIENS confirme la prolongation du contrat de fourniture et distribution de sa filiale Ceapro avec son plus gros client, du 1er janvier 2027 au 31 décembre 2029. Le renouvellement réduit le risque de rupture de revenus du fabricant d'ingrédients végétaux destinés aux cosmétiques, sans montant ni volumes garantis divulgués. Le financement obligataire convertible à 15 % annoncé en novembre reste un contre-signal financier.",
+      "priority": "medium",
+      "ticker": "TSX:CSCI, OTCQB:CSCIF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3424102/0/en/cosciens-announces-renewal-of-significant-supply-and-distribution-agreement.html",
+        "https://cosciensbio.com/cosciens-biopharma-inc-reports-q3-2026-results-and-provides-update-on-convertible-debenture-offering/",
+        "https://www.stocktitan.net/news/CSCIF/cosciens-announces-renewal-of-significant-supply-and-distribution-hlxm0mc3s6f6.html"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Concentration client, conditions de résiliation, marges et quantités non divulguées, coût de la dette, dilution et intégration de Nualtis. Vérifier la contribution du contrat au chiffre d'affaires et la génération de trésorerie."
+    },
+    {
+      "id": "2026-12-17-sobo-grand-rapids-petrochina-buyout",
+      "published_at": "2026-12-17T22:00:00Z",
+      "title": "South Bow : accord pour racheter la participation de PetroChina dans Grand Rapids",
+      "summary": "Communiqué à 17 h EST : accord de rachat de 50 % du réseau de transport de brut Grand Rapids pour environ 640 M USD (920 M CAD), donnant à South Bow 100 % du réseau si la transaction aboutit. Engagements contractuels jusqu'en 2043 ; la direction vise 75 M USD d'EBITDA normalisé et 60 M USD de flux distribuable supplémentaires annualisés lors de la première année complète. Règlement des litiges conditionné à la clôture prévue au T1 2027. Renforce le contrôle canadien de cet actif et la visibilité des flux, sans accroissement immédiat de capacité physique.",
+      "priority": "medium",
+      "ticker": "NYSE:SOBO, TSX:SOBO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3424098/0/en/south-bow-to-acquire-remaining-50-interest-in-grand-rapids-pipeline-system.html",
+        "https://www.stocktitan.net/news/SOBO/south-bow-to-acquire-remaining-50-interest-in-grand-rapids-pipeline-tjyx8qwrs96y.html"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Autorisations, risque de clôture, financement court terme, hausse temporaire du levier, risque de contrepartie et de prix du pétrole. Vérifier les conditions définitives, la notation de crédit, les flux effectifs et le retour visé à 4,3 fois dette nette/EBITDA normalisé fin 2027."
+    },
     {
       "id": "2026-12-17-nke-q2-fy2027-turnaround",
       "published_at": "2026-12-17T21:15:00Z",
@@ -660,63 +718,6 @@
       ],
       "horizon": "6 à 36 mois",
       "risks": "Scission encore conditionnelle, dette et coûts autonomes, dépendance aux budgets publics, fiscalité locale, cession ultérieure de la participation résiduelle de KBR (19,9 %). Vérifier réalisation, bilan d'ouverture, carnet de commandes et marges des deux sociétés."
-    },
-    {
-      "id": "2026-12-16-aglt-commercial-pipeline-update",
-      "published_at": "2026-12-16T21:05:00Z",
-      "title": "Agility Robotics : progression du portefeuille commercial et diversification des robots humanoïdes",
-      "summary": "Le 16 décembre à 16 h 05 EST, Agility annonce 40 clients et prospects dans son programme commercial contre 30 début octobre, huit nouveaux sites sous accord en 2026 dont cinq depuis début octobre. Déploiements GXO et AGCO prévus en 2027, collaboration Asylon pour l'inspection aéronautique. Plus de 300 M USD de commandes pluriannuelles Digit 5 annoncées, conditionnées à des jalons et spécifications ; il ne s'agit pas de revenus acquis. La mise à jour confirme une adoption industrielle progressive et une diversification au-delà de la logistique. Expositions indirectes GXO, AGCO et NVIDIA ; aucun revenu supplémentaire chiffré pour eux.",
-      "priority": "medium",
-      "ticker": "NASDAQ:AGLT",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3423124/0/en/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai.html",
-        "https://www.stocktitan.net/sec-filings/AGLT/8-k-agility-robotics-inc-reports-material-event-da5a17411e4b.html"
-      ],
-      "horizon": "12 à 48 mois",
-      "risks": "Conversion des prospects, jalons contractuels, coût unitaire, cadence de fabrication, sécurité et financement. Vérifier livraisons initiales au premier semestre 2027, disponibilité générale fin 2027, revenus reconnus et marge. Les engagements annoncés ne garantissent pas la réalisation des ventes."
-    },
-    {
-      "id": "2026-12-16-mlkn-fy2027-guidance-cut",
-      "published_at": "2026-12-16T21:05:00Z",
-      "title": "MillerKnoll : abaissement des perspectives annuelles et demande de mobilier sous pression",
-      "summary": "Le 16 décembre à 16 h 05 EST, publication des résultats du T2 fiscal 2027. Chiffre d'affaires 940,1 M USD (-1,6 % sur un an), marge brute 38,1 % contre 39 %, BPA dilué ajusté 0,43 USD stable. Prévisions annuelles abaissées à 3,76-3,86 Md USD de ventes contre 3,88-4,03 Md et 1,65-1,85 USD de BPA ajusté contre 1,85-2,15 USD. La direction vise environ 20 M USD d'économies annualisées supplémentaires. Signal de faiblesse de la demande d'aménagement, mais commandes totales +0,4 % ; les concurrents du mobilier professionnel et fournisseurs de composants peuvent être exposés aux mêmes conditions, sans effet individuel établi.",
-      "priority": "medium",
-      "ticker": "NASDAQ:MLKN",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/millerknoll-inc-reports-second-quarter-fiscal-2027-results-302969777.html",
-        "https://www.sec.gov/Archives/edgar/data/66382/000006638226000180/mlkn8k_11282026ex991.htm"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Inflation des coûts, faiblesse de la demande, exécution des restructurations, levier net/EBITDA ajusté de 2,84 selon la convention de crédit. Vérifier conversion des commandes, marges internationales, flux de trésorerie et économies effectivement réalisées."
-    },
-    {
-      "id": "2026-12-16-asts-firstnet-satellite-handoff",
-      "published_at": "2026-12-16T20:00:00Z",
-      "title": "AST SpaceMobile et AT&T : continuité voix et données par satellite sur FirstNet",
-      "summary": "Communiqué conjoint du 16 décembre à 15 h EST : démonstration du transfert sans interruption des appels et données entre le réseau terrestre FirstNet et les satellites BlueBird sur des smartphones standards avec SIM FirstNet. Sept passerelles américaines sont intégrées au cœur de réseau dédié. Cette étape distincte prolonge la démonstration commerciale du 10 décembre et réduit un risque technique pour les communications des secours hors couverture terrestre. Elle pourrait ouvrir des revenus institutionnels et renforcer la différenciation d'AST SpaceMobile ; aucun nouveau contrat chiffré ni lancement commercial n'est annoncé.",
-      "priority": "medium",
-      "ticker": "NASDAQ:ASTS, NYSE:T",
-      "sources": [
-        "https://www.stocktitan.net/news/T/ast-space-mobile-and-first-net-built-with-at-t-advance-public-safety-u5axnpv6og6u.html",
-        "https://www.businesswire.com/news/home/20261216444151/en/",
-        "https://about.att.com/blogs/2026/ast-volte-call.html"
-      ],
-      "horizon": "12 à 48 mois",
-      "risks": "Calendrier de déploiement des satellites, financement et dilution, autorisations, couverture et capacité réelles, concurrence, tarification et fiabilité opérationnelle. Vérifier les essais en conditions réelles, l'ouverture commerciale FirstNet Satellite, les fonctions de priorité et les contrats rémunérés. Le communiqué original Business Wire est relayé intégralement par StockTitan mais sa page directe n'était pas lisible."
-    },
-    {
-      "id": "2026-12-16-bnkr-offering-pricing-liquidity-risk",
-      "published_at": "2026-12-16T19:05:00Z",
-      "title": "Bunker Hill Silver : financement de 14,1 M CAD et risque de liquidité persistant",
-      "summary": "Le 16 décembre à 14 h 05 EST, l'émetteur confirme 11 371 000 unités à 1,24 CAD, chacune avec une action et un bon à 1,55 CAD sur 48 mois. Produit brut de 14,1 M CAD, net estimé à 12,45 M CAD ; environ 70 % pour la montée en production de la mine d'Idaho. Le nombre d'actions passerait de 83,67 à 95,04 millions hors option de surallocation et exercice des bons (+13,6 %). Le prospectus définitif du jour révèle un fonds de roulement négatif de 137,3 M USD au 30 septembre et une incertitude substantielle sur la continuité d'exploitation. Le financement soutient la production américaine de zinc, plomb et argent mais ne résout pas nécessairement les échéances de dette.",
-      "priority": "high",
-      "ticker": "TSX:BNKR, OTCQB:BHLL",
-      "sources": [
-        "https://www.globenewswire.com/de/news-release/2026/12/16/3423058/0/en/bunker-hill-announces-pricing-of-overnight-marketed-public-offering-of-units.html",
-        "https://www.sec.gov/Archives/edgar/data/1407583/000149315226057003/form424b5.htm"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Dilution supplémentaire, défauts et dérogations de covenants, risque de continuité d'exploitation, volatilité des métaux et montée en production. Vérifier la clôture prévue autour du 23 décembre, les dérogations expirant au 31 décembre, les flux opérationnels et le refinancement du prêt argent échéant le 7 août 2027."
     }
   ]
 }
