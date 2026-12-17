@@ -1,7 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:02:27Z",
+  "updated_at": "2026-12-17T21:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-17-nke-q2-fy2027-turnaround",
+      "published_at": "2026-12-17T21:15:00Z",
+      "title": "Nike : ventes en baisse de 11 %, redressement encore fragile",
+      "summary": "Nike (NYSE: NKE) publie le T2 2027 : ventes de 11,0 Md USD (-11 %), résultat opérationnel de 820 M USD (-18 %), bénéfice net de 543 M USD (-31 %). Les ventes reculent de 29 % en Grande Chine selon le WSJ. La marge brute progresse néanmoins de 20 points de base à 40,8 %. Le groupe maintient ses prévisions annuelles de baisse des ventes dans le haut de la plage à un chiffre. Risque pour les volumes des fabricants sous-traitants et distributeurs; la faiblesse de Nike ne prouve pas une baisse équivalente de la demande sectorielle. Heure approximative selon le calendrier officiel.",
+      "priority": "medium",
+      "ticker": "NKE",
+      "sources": [
+        "https://about.nike.com/en/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results",
+        "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/q2fy27exhibit991er.htm",
+        "https://www.wsj.com/business/earnings/nike-sales-profit-fall-as-turnaround-continues-at-slow-pace-d7ddf0e5",
+        "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Concurrence, promotions, demande chinoise, droits de douane, exécution du redressement. Vérifier commandes des distributeurs, croissance à taux de change constants, volumes, stocks et marges des fournisseurs; prévisions annuelles inchangées."
+    },
+    {
+      "id": "2026-12-17-orka-920m-offering-close",
+      "published_at": "2026-12-17T21:05:00Z",
+      "title": "Oruka Therapeutics : clôture de la levée de 920 M USD bruts",
+      "summary": "Oruka Therapeutics (NASDAQ: ORKA) confirme la clôture de l'émission de 9,2 millions d'actions à 100 USD chacune, dont 1,2 million au titre de l'option intégralement exercée. L'offre principale de 800 M USD était connue depuis le 15 décembre; la nouveauté est la clôture effective et les 120 M USD supplémentaires. Réduction du risque de financement à court terme et moyens pour poursuivre le développement clinique des traitements dermatologiques, au prix d'une dilution.",
+      "priority": "medium",
+      "ticker": "ORKA",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/907654/000121390026130514/ea0315846-8k_oruka.htm",
+        "https://www.globenewswire.com/Search?runSearchId=35497383",
+        "https://www.globenewswire.com/news-release/2026/12/16/3422323/0/en/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Échec clinique, autorisations, concurrence, dilution, dépenses de R&D et produit net inférieur au brut. Vérifier trésorerie nette post-opération, consommation de trésorerie et prochains jalons cliniques. Horaire issu du fil GlobeNewswire; clôture corroborée par le dépôt SEC."
+    },
+    {
+      "id": "2026-12-17-prgs-preliminary-fy2026-revenue-miss",
+      "published_at": "2026-12-17T21:05:00Z",
+      "title": "Progress Software : avertissement sur les ventes et prudence des clients",
+      "summary": "Progress Software (NASDAQ: PRGS) annonce des résultats préliminaires : chiffre d'affaires T4 estimé à 288 M USD contre une prévision de 297–305 M USD. Reports de contrats, taux de conclusion plus faible et change défavorable. Hors Domo, revenus récurrents annualisés en hausse de seulement 1 % à changes constants; rétention nette estimée à 99 %. Les flux de trésorerie et bénéfices ajustés devraient toutefois dépasser les prévisions. Signal de sélection accrue des dépenses logicielles, sans extrapolation automatique à tout le secteur IA.",
+      "priority": "medium",
+      "ticker": "PRGS",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3424048/0/en/progress-software-announces-preliminary-fourth-quarter-and-fiscal-year-2026-results.html",
+        "https://thaler.sh/filings/0000876167-26-000145"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Résultats non audités, reports pouvant être temporaires, change, intégration de Domo, écart GAAP/non-GAAP. Vérifier conversion des contrats et perspectives 2027 le 19 janvier."
+    },
     {
       "id": "2026-12-17-gofl-reinstatement-financing-risk",
       "published_at": "2026-12-17T20:47:00Z",
@@ -672,50 +717,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Dilution supplémentaire, défauts et dérogations de covenants, risque de continuité d'exploitation, volatilité des métaux et montée en production. Vérifier la clôture prévue autour du 23 décembre, les dérogations expirant au 31 décembre, les flux opérationnels et le refinancement du prêt argent échéant le 7 août 2027."
-    },
-    {
-      "id": "2026-12-16-us-ndaa-iran-negotiations-deadlock",
-      "published_at": "2026-12-16T19:04:00Z",
-      "title": "États-Unis : blocage des négociations sur le projet de loi de défense à 1 150 Md USD",
-      "summary": "Reuters rapporte le 16 décembre à 19 h 04 UTC que le chef de la majorité sénatoriale ne voit pas de voie vers un accord bipartisan sur les restrictions aux opérations américaines contre l'Iran dans le cadre du NDAA. La Chambre a échoué la veille à faire avancer le texte. Le projet prévoit 1 150 Md USD d'autorisations de dépenses militaires et des restrictions supplémentaires sur l'accès chinois aux puces IA. Un retard pourrait affecter la visibilité des nouveaux programmes de défense (LMT, RTX, NOC, GD, ITA), tandis que l'incertitude sur le conflit peut entretenir une prime de risque énergétique. Aucune annulation de contrat ni nouvelle restriction en vigueur n'est établie.",
-      "priority": "high",
-      "sources": [
-        "https://uk.marketscreener.com/news/top-us-senate-republican-sees-no-path-for-iran-war-restrictions-in-funding-talks--ce7850dcdd8dff24",
-        "https://www.streetinsider.com/Reuters/Top%2BUS%2BSenate%2BRepublican%2Bsees%2Bno%2Bpath%2Bfor%2BIran%2Bwar%2Brestrictions%2Bin%2Bfunding%2Btalks/27484329.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Compromis politique possible, autorisations distinctes des crédits effectivement votés, aucun arrêt automatique des dépenses existantes, risque géopolitique. Vérifier les prochains votes, les crédits budgétaires, les dispositions d'exportation et les perturbations énergétiques effectives."
-    },
-    {
-      "id": "2026-12-16-avnt-flowr-eu-gmp-certification",
-      "published_at": "2026-12-16T18:15:00Z",
-      "title": "Avant Brands : certification EU GMP de son principal site de production",
-      "summary": "Avant Brands annonce la certification EU GMP de Flowr, son site de 80 000 pieds carrés à Kelowna, après un audit en juillet 2026 et près de 2 M CAD de modernisation selon la société. Cette conformité pharmaceutique peut faciliter les exportations de cannabis médical vers l’Europe et réduire la dépendance aux installations tierces, sans garantir les ventes. Les exportations de gros avaient reculé de 4,269 à 2,141 M CAD au trimestre clos le 31 août 2026 ; un financement par débentures convertibles de 3,5 M CAD a été annoncé le 8 décembre.",
-      "priority": "medium",
-      "ticker": "TSX:AVNT, OTCQX:AVTBF",
-      "sources": [
-        "https://www.stockwatch.com/News/Item/Z-C%21AVNT-3893913/C/AVNT",
-        "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/avant-brands-receives-eu-gmp-certification-at-flowr-expanding-access-to-eur-1554592",
-        "https://financialfilings.com/filings/avant-brands-inc/interim-quarterly-report/2026/72772082/",
-        "https://avantbrands.ca/news"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Certificat de l'autorité compétente non consulté directement ; contrats, volumes, marges et autorisations d’importation non acquis. Risques réglementaires, maintien de conformité, concurrence et dilution des débentures. Vérifier certificat, commandes européennes, revenus export et flux de trésorerie."
-    },
-    {
-      "id": "2026-12-16-intg-hilton-cash-management-mezzanine-payment",
-      "published_at": "2026-12-16T18:08:00Z",
-      "title": "InterGroup : déblocage de réserves et remboursement mezzanine de 6,9 M USD",
-      "summary": "Le 16 décembre, InterGroup publie et dépose auprès de la SEC une information sur son hôtel Hilton San Francisco Financial District : le 8 décembre, le prêteur senior a confirmé le respect des ratios contractuels pendant deux trimestres et libéré environ 6,9 M USD, intégralement versés au prêteur mezzanine. La fin du contrôle initial de trésorerie peut améliorer les flux opérationnels, mais le paiement sert principalement aux intérêts accumulés et ne crée pas de trésorerie libre. Portsmouth Square est la filiale concernée.",
-      "priority": "medium",
-      "ticker": "NASDAQ:INTG, OTC:PRSI",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3423025/0/en/the-intergroup-corporation-announces-financial-milestone-at-its-hilton-san-francisco-financial-district-hotel-investment.html",
-        "https://www.sec.gov/Archives/edgar/data/69422/000149315226056995/form8-k.htm",
-        "https://www.stocktitan.net/news/INTG/the-inter-group-corporation-announces-financial-milestone-at-its-phmgt0fken9a.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Le prêt senior de 67 M USD et la dette mezzanine arrivent initialement à échéance le 9 avril 2027 ; taux mezzanine passant de 7,25 % à 11,25 % en mars 2027. Extension conditionnelle, faible liquidité boursière, risque de rétablissement du contrôle de trésorerie. Vérifier affectation finale du paiement, refinancement et exploitation de l'hôtel."
     }
   ]
 }
