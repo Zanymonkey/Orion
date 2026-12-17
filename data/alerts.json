@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T23:58:51Z",
+  "updated_at": "2026-12-17T00:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-17-au-nov-labour-full-time-weakness",
+      "published_at": "2026-12-17T00:30:00Z",
+      "title": "Australie : recul marqué de l'emploi à temps plein malgré la baisse du chômage",
+      "summary": "Statistiques de novembre publiées le 17 décembre à 11 h 30 AEDT (01 h 30 CET), rapportées par The Guardian et news.com.au : chômage à 4,8 % contre 4,9 %, emploi total en hausse d'environ 18 000, mais 41 800 emplois à temps plein perdus et 59 700 emplois à temps partiel gagnés. Le PMI composite préliminaire de décembre, publié précédemment, recule à 42,4 contre 46,3. La composition de l'emploi et le PMI signalent une fragilité persistante de la demande intérieure malgré le rebond de l'emploi total, susceptible de peser sur les revenus des ménages, le crédit et les secteurs cycliques. Une politique monétaire moins restrictive pourrait soutenir les obligations souveraines australiennes, sous réserve de l'inflation. Les données détaillées ABS de novembre n'étaient pas directement accessibles lors de la vérification.",
+      "priority": "medium",
+      "sources": [
+        "https://www.theguardian.com/business/2026/dec/17/australia-unemployment-rate-figures-december-economy-jobs-interest-rates-cost-of-living",
+        "https://www.news.com.au/finance/work/unemployment-drops-to-48-per-cent-as-australian-workforce-recovers-in-november/news-story/b776bf4e23310c4abe19d82a25f5309c",
+        "https://www.abs.gov.au/release-calendar/future-releases/202612/rcc_labour",
+        "https://tradingeconomics.com/australia/composite-pmi/news/609933"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Volatilité et révisions de l'enquête emploi, évolution des heures travaillées et de la participation, inflation persistante, réaction incertaine de la RBA. Expositions indirectes : obligations souveraines australiennes, AUD, banques et consommation. Vérifier les tableaux ABS définitifs, les prochains PMI, l'inflation et les décisions de la RBA."
+    },
     {
       "id": "2026-12-16-gte-mau-colombia-ecuador-sale-close",
       "published_at": "2026-12-16T23:08:00Z",
@@ -695,19 +710,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Concentration client, décalages de paiement, covenants et besoins potentiels de capitaux. Vérifier recouvrement, flux de trésorerie, dette et conversion du carnet."
-    },
-    {
-      "id": "2026-12-15-uuuu-eu-rare-earth-magnet-mou",
-      "published_at": "2026-12-15T21:15:00Z",
-      "title": "Energy Fuels : projet européen de doublement de capacité d’aimants de terres rares",
-      "summary": "Protocole principalement non contraignant avec Allemagne, Pays-Bas et industriels européens pour porter la capacité de Vacuumschmelze à Hanau de 1 000 à 2 000 tonnes par an d’ici fin 2029. Berlin envisage jusqu’à 150 M EUR de fonds propres, et les industriels envisagent des achats d’environ 1 000 tonnes supplémentaires par an. Signal de diversification des chaînes d’approvisionnement hors Chine.",
-      "priority": "high",
-      "ticker": "UUUU",
-      "sources": [
-        "https://www.stocktitan.net/news/UUUU/energy-fuels-signs-memorandum-of-understanding-with-german-and-dutch-kkd3i6bjje2o.html"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Acquisition VAC non finalisée, autorisations, financement public non engagé définitivement, faisabilité, contrats d’achat non fermes et concurrence. Vérifier clôture, engagements de financement et contrats."
     }
   ]
 }

@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-uuuu-eu-rare-earth-magnet-mou",
+      "published_at": "2026-12-15T21:15:00Z",
+      "title": "Energy Fuels : projet européen de doublement de capacité d’aimants de terres rares",
+      "summary": "Protocole principalement non contraignant avec Allemagne, Pays-Bas et industriels européens pour porter la capacité de Vacuumschmelze à Hanau de 1 000 à 2 000 tonnes par an d’ici fin 2029. Berlin envisage jusqu’à 150 M EUR de fonds propres, et les industriels envisagent des achats d’environ 1 000 tonnes supplémentaires par an. Signal de diversification des chaînes d’approvisionnement hors Chine.",
+      "priority": "high",
+      "ticker": "UUUU",
+      "sources": [
+        "https://www.stocktitan.net/news/UUUU/energy-fuels-signs-memorandum-of-understanding-with-german-and-dutch-kkd3i6bjje2o.html"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Acquisition VAC non finalisée, autorisations, financement public non engagé définitivement, faisabilité, contrats d’achat non fermes et concurrence. Vérifier clôture, engagements de financement et contrats."
+    },
+    {
       "id": "2026-12-15-odrs-first-closing-change-control",
       "published_at": "2026-12-15T20:49:00Z",
       "title": "Outdoor Specialty Products (ODRS) : prise de contrôle effective et dilution massive",
