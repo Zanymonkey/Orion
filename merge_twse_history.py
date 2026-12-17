@@ -83,6 +83,8 @@ def merge(inputs, code, today, archive_dir=None):
                                minimum_sessions=1)["bars"])
     for rows in sources:
         for row in rows:
+            # Both archive snapshots and JSON exports use the same binary64 form.
+            row = dict(row, **{field: float(row[field]) for field in FIELDS})
             day = row["date"]
             if day in bars and bars[day] != row:
                 raise ValueError("Séance conflictuelle ; aucune révision automatique.")

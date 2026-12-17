@@ -236,6 +236,10 @@ class MergeHistoryTests(unittest.TestCase):
             history(self.folder, TODAY)
         data = merge([self.a], "2330", TODAY, archive_dir=self.folder)
         self.assertEqual(len(data["bars"]), 16)
+        self.assertTrue(all(type(row[k]) is float for row in data["bars"]
+                            for k in ("open", "high", "low", "close")))
+        with self.assertRaises(ValueError):
+            merge([self.a], "2330", TODAY)
         self.assertEqual(data["bars"][-2]["date"], day)
         self.assertFalse(data["adjusted"])
         self.assertNotIn("price_basis", data)
