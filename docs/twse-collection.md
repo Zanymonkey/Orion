@@ -227,3 +227,24 @@ Utiliser un dossier d’archives réel, hors de tout dépôt Git et hors du doss
 ### 17 décembre — validation avant téléchargement (candidat)
 
 Le collecteur applique désormais les protections du dossier privé avant toute requête, en mode individuel comme groupé, puis à nouveau avant chaque écriture. Un dossier dans le code ORION même sans `.git`, un marqueur Git dans les ancêtres, un lien symbolique direct ou un chemin traversant un fichier sont refusés. Un fichier d’archive existant non régulier est refusé sans lecture. Les anciens fichiers restent intacts ; aucun changement de format, de source, de fréquence ni de signal. Ce contrôle n’est pas une protection contre un processus hostile qui modifierait simultanément les chemins locaux : utiliser un dossier privé sous son contrôle. Tests synthétiques et CI exacte requise.
+
+
+### 17 décembre — disponibilité du stock privé sur ordinateur (candidat)
+
+Sur Mac, Windows ou Linux, vérifier les deux titres avant un export :
+
+    python3 export_twse_history.py --archive-dir "$HOME/orion-archives-twse" --inspect
+
+Sous Windows, remplacer le chemin par celui du dossier privé. Ajouter
+`--code 2317` ou `--code 2330` pour limiter le contrôle à un titre. Le bilan
+JSON local indique le nombre de séances v3 valides, la première et la dernière
+date, et le nombre manquant pour atteindre 15. `empty` et `insufficient`
+sont des états normaux ; `ready` indique uniquement que le seuil d'export
+descriptif est atteint, sans garantir la continuité, la fraîcheur ni la
+couverture des opérations sur titres. `refused` indique une archive ou
+destination invalide, sans afficher de prix ou chemin privé ; code de sortie
+2 si un pilote est refusé. L'autre pilote reste contrôlé. Aucun fichier
+écrit, aucune requête réseau. `--inspect` et `--output` sont exclusifs.
+La commande d'export existante conserve le pilote 2330 par défaut et le
+minimum de 15 séances ; les alertes automatiques restent désactivées.
+Tests synthétiques et CI exacte requise.

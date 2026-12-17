@@ -25,7 +25,7 @@ def unique_object(pairs):
     return obj
 
 
-def read_archive_bars(directory, today, selected_code="2330"):
+def read_archive_bars(directory, today, selected_code="2330", *, allow_empty=False):
     """Read validated v3 snapshots, not a standalone Android history."""
     if selected_code not in ARCHIVE_PREFIX:
         raise ValueError("Cotation TWD non vérifiée.")
@@ -35,7 +35,8 @@ def read_archive_bars(directory, today, selected_code="2330"):
         raise ValueError("Lien symbolique de dossier refusé.")
     directory = requested.resolve(strict=True)
     if (not directory.is_dir() or directory == REPO or REPO in directory.parents
-            or any((p / ".git").exists() for p in (directory, *directory.parents))):
+            or any((p / ".git").exists() or (p / ".git").is_symlink()
+                   for p in (directory, *directory.parents))):
         raise ValueError("Dossier d’archives privé hors Git requis.")
     bars = []
     for path in directory.glob(f"{prefix}*.json"):
@@ -77,7 +78,7 @@ def read_archive_bars(directory, today, selected_code="2330"):
             raise ValueError("OHLC incohérent.")
         bars.append(dict(date=day, open=opening, high=high, low=low, close=close,
                          csv_sha256=source["csv_sha256"], comparison_hint=row["comparison_hint"]))
-    if not bars:
+    if not bars and not allow_empty:
         raise ValueError("Au moins une séance v3 valide requise.")
     bars.sort(key=lambda bar: bar["date"])
     return bars
@@ -91,13 +92,40 @@ def history(directory, today, selected_code="2330"):
     return dict(symbol=f"XTAI:{selected_code}", currency="TWD", source=SOURCE, adjusted=False, bars=bars)
 
 
+def inspect_archives(directory, today, codes):
+    """Report export readiness without writing, networking or revealing prices."""
+    reports = []
+    for code in codes:
+        try:
+            bars = read_archive_bars(directory, today, selected_code=code, allow_empty=True)
+            count = len(bars)
+            reports.append(dict(code=code, status="ready" if count >= 15 else
+                                "insufficient" if count else "empty",
+                                sessions=count, sessions_missing=max(0, 15 - count),
+                                first_date=bars[0]["date"] if count else None,
+                                last_date=bars[-1]["date"] if count else None))
+        except (ValueError, OSError, RuntimeError, OverflowError, RecursionError) as exc:
+            # One invalid pilot must not hide the status of the other.
+            reports.append(dict(code=code, status="refused", error_type=type(exc).__name__))
+    return reports
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True)
-    parser.add_argument("--output", required=True, help="JSON privé hors Git, distinct des archives")
-    parser.add_argument("--code", choices=sorted(ARCHIVE_PREFIX), default="2330")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", help="JSON privé hors Git, distinct des archives")
+    mode.add_argument("--inspect", action="store_true", help="Bilan local sans export ni cours")
+    parser.add_argument("--code", choices=sorted(ARCHIVE_PREFIX))
     args = parser.parse_args()
     try:
+        if args.inspect:
+            codes = [args.code] if args.code else sorted(ARCHIVE_PREFIX)
+            reports = inspect_archives(args.archive_dir, taipei_today(), codes)
+            print(json.dumps(dict(pilots=reports), ensure_ascii=False))
+            if any(item["status"] == "refused" for item in reports):
+                parser.exit(2)
+            return
         requested_directory = Path(args.archive_dir).expanduser()
         if requested_directory.is_symlink():
             raise ValueError("Lien symbolique de dossier refusé.")
@@ -107,7 +135,7 @@ def main():
         if (resolved_output == directory or directory in resolved_output.parents
                 or resolved_output.name.startswith(tuple(ARCHIVE_PREFIX.values()))):
             raise ValueError("Utiliser un fichier de sortie distinct, hors du dossier d’archives.")
-        data = history(directory, taipei_today(), selected_code=args.code)
+        data = history(directory, taipei_today(), selected_code=args.code or "2330")
         payload = (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
         write_private_output(output, payload)
     except (ValueError, OSError, RuntimeError, OverflowError) as exc:
