@@ -1,15 +1,17 @@
 {
-  "checked_at": "2026-12-16T19:56:31.236861+00:00",
+  "checked_at": "2026-12-17T01:26:58.857184+00:00",
   "sources": {
     "Federal Reserve": {
-      "ok": true,
-      "entries": 20,
-      "last_ok_at": "2026-12-16T19:56:31.236861+00:00"
+      "ok": false,
+      "last_ok_at": "2026-12-16T19:56:31.236861+00:00",
+      "error": "HTTPError",
+      "error_kind": "http",
+      "http_status": 404
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-16T19:56:31.236861+00:00"
+      "last_ok_at": "2026-12-17T01:26:58.857184+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -19,9 +21,9 @@
     },
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
-      "entries": 0,
-      "last_ok_at": "2026-12-16T19:56:31.236861+00:00",
-      "edition_date": "2026-12-16"
+      "entries": 1,
+      "last_ok_at": "2026-12-17T01:26:58.857184+00:00",
+      "edition_date": "2026-12-17"
     },
     "GlobeNewswire": {
       "ok": false,
@@ -32,6 +34,15 @@
     }
   },
   "items": [
+    {
+      "id": "830ed9bb0c5cbd56d8cc4f850340630dc33c056d874f9ad5bb84c12c1a2a08a9",
+      "title": "TSMC (2330) : déclaration réglementaire publiée (clause 18)",
+      "url": "https://data.gov.tw/en/datasets/18415",
+      "source": "TWSE/FSC — informations réglementaires (jeu 18415)",
+      "published": "2026-12-16T09:07:40+00:00",
+      "status": "unreviewed",
+      "license": "https://data.gov.tw/en/license"
+    },
     {
       "id": "e4bd2666f6df43fb56401579bc3b8d76ae61e3cabea6e109b5063a2f56a787f6",
       "title": "Sabi is Building Consumer BCI in a Cap, Leveraging Qualcomm’s Snapdragon START",
@@ -566,8 +577,8 @@
     "url": "https://data.gov.tw/en/datasets/18418",
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
-    "edition_date": "2026-12-16",
-    "last_ok_at": "2026-12-16T19:56:31.236861+00:00",
-    "distinct_issuer_codes": 62
+    "edition_date": "2026-12-17",
+    "last_ok_at": "2026-12-17T01:26:58.857184+00:00",
+    "distinct_issuer_codes": 58
   }
 }
