@@ -153,7 +153,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True, help="Dossier privé, en dehors du dépôt.")
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--code", choices=sorted(VERIFIED_TWD_CODES), default="2330")
+    selection.add_argument("--code", choices=sorted(VERIFIED_TWD_CODES))
     selection.add_argument("--all-pilots", action="store_true", help="Deux pilotes, une seule requête.")
     args = parser.parse_args()
     try:
@@ -166,8 +166,11 @@ def main():
             if refused:
                 parser.exit(2)
             return
-        snapshot = parse(fetch(), today, selected_code=args.code)
-        status = archive(snapshot, args.archive_dir, selected_code=args.code)
+        # argparse on Python 3.12 can ignore an explicit value equal to its default
+        # when checking a mutually exclusive group. Apply the default only after parsing.
+        code = args.code if args.code is not None else "2330"
+        snapshot = parse(fetch(), today, selected_code=code)
+        status = archive(snapshot, args.archive_dir, selected_code=code)
     except (ValueError, OSError, csv.Error, urllib.error.URLError) as exc:
         parser.exit(2, f"TWSE : {exc}\n")
     session = date.fromisoformat(snapshot["date"])

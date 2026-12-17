@@ -162,8 +162,25 @@ class BatchTests(unittest.TestCase):
                 self.assertEqual(exc.exception.code, 2)
             self.assertEqual(json.loads(output.getvalue())["status"], "partial")
             fetch.assert_called_once_with()
-            with patch("sys.argv", ["collect", "--archive-dir", folder, "--all-pilots", "--code", "2330"]):
-                with self.assertRaises(SystemExit) as exc:
+            for code in ("2330", "2317"):
+                for options in (["--all-pilots", "--code", code], ["--code", code, "--all-pilots"]):
+                    with self.subTest(options=options), patch("sys.argv", ["collect", "--archive-dir", folder, *options]), patch("sys.stderr", io.StringIO()) as error, patch("sys.stdout", io.StringIO()) as invalid_output:
+                        with self.assertRaises(SystemExit) as exc:
+                            collect_twse.main()
+                        self.assertEqual(exc.exception.code, 2)
+                        self.assertIn("not allowed with argument", error.getvalue())
+                        self.assertEqual(invalid_output.getvalue(), "")
+                    fetch.assert_called_once_with()
+
+    def test_cli_default_and_explicit_single_pilot(self):
+        from datetime import datetime, timezone
+        for options, code in (([], "2330"), (["--code", "2330"], "2330"), (["--code", "2317"], "2317")):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as folder, patch("collect_twse.fetch", return_value=fixture(ROW, self.HON)) as fetch, patch("collect_twse.datetime") as clock:
+                clock.now.return_value = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+                with patch("sys.argv", ["collect", "--archive-dir", folder, *options]), patch("sys.stdout", io.StringIO()) as output:
                     collect_twse.main()
-                self.assertEqual(exc.exception.code, 2)
-            fetch.assert_called_once_with()
+                self.assertEqual(json.loads(output.getvalue())["status"], "archived")
+                fetch.assert_called_once_with()
+                paths = list(Path(folder).glob("*.json"))
+                self.assertEqual(len(paths), 1)
+                self.assertEqual(json.loads(paths[0].read_text())["rows"][0]["symbol"], f"XTAI:{code}")
