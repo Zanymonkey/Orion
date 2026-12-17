@@ -166,7 +166,16 @@ public final class AssetSearchActivity extends Activity {
         analysis.setText("Analyser un historique " + key + " / TWD");
         analysis.setOnClickListener(v -> startActivity(ResearchActivity.forPilotSelection(this, key)));
         results.addView(analysis);
+        addPilotPositionButton(key);
         label(results, "Import d’un historique autorisé séparé. La dernière clôture ne constitue pas un historique.");
+    }
+
+    private void addPilotPositionButton(String key) {
+        if (HistorySelection.pilotCurrency(key).isEmpty()) return;
+        Button position = new Button(this);
+        position.setText("Préparer une position " + key + " / TWD");
+        position.setOnClickListener(v -> startActivity(PositionsActivity.forPilotSelection(this, key)));
+        results.addView(position);
     }
 
     private void chooseRegistry() {
@@ -247,6 +256,7 @@ public final class AssetSearchActivity extends Activity {
                     quote.setText("Consulter la clôture officielle " + key);
                     quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forRegistrySelection(this, key)));
                     results.addView(quote);
+                    addPilotPositionButton(key);
                 }
             } else if (!HistorySelection.key(entry.market(), entry.ticker()).isEmpty()) {
                 label(results, "Clé ambiguë dans le registre : vérifier le titre et le fournisseur avant un import libre.");
