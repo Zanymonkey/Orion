@@ -26,5 +26,5 @@ jobs:
           persist-credentials: false
       - name: Test du parseur et de la provenance
         run: python3 -B -m unittest -v test_collect_twse test_twse_calendar
-      - name: Vérifier une séance officielle, sans publier les prix
-        run: timeout 60s python3 -B collect_twse.py --archive-dir "$RUNNER_TEMP/orion-twse"
+      - name: Vérifier les deux pilotes officiels, sans publier les prix
+        run: timeout 60s python3 -B collect_twse.py --all-pilots --archive-dir "$RUNNER_TEMP/orion-twse"
