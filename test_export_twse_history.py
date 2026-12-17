@@ -62,6 +62,34 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(data["bars"][-1]["comparison_hint"], "not_compared")
         self.assertEqual(data["bars"][-1]["csv_sha256"], "a" * 64)
 
+    def test_archive_directory_rejects_git_and_symlink(self):
+        from export_twse_history import read_archive_bars
+        link = self.folder.parent / "archive-link"
+        link.symlink_to(self.folder, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            read_archive_bars(link, TODAY)
+        output = self.folder.parent / "link-output.json"
+        with patch("sys.argv", ["export", "--archive-dir", str(link), "--output", str(output)]):
+            with self.assertRaises(SystemExit) as exc:
+                main()
+            self.assertEqual(exc.exception.code, 2)
+        self.assertFalse(output.exists())
+        with patch("export_twse_history.REPO", self.folder.parent):
+            with self.assertRaises(ValueError):
+                read_archive_bars(self.folder, TODAY)
+        marker = self.folder / ".git"
+        marker.mkdir()
+        with self.assertRaises(ValueError):
+            read_archive_bars(self.folder, TODAY)
+
+    def test_python_ci_covers_twse_dependencies(self):
+        from pathlib import Path
+        workflow = (Path(__file__).resolve().parent / ".github/workflows/tests.yml").read_text(encoding="utf-8")
+        paths = {line.strip()[2:] for line in workflow.splitlines() if line.startswith("      - ")}
+        self.assertTrue({"merge_twse_history.py", "export_twse_history.py", "collect_twse.py",
+                         "test_collect_twse.py", "twse_calendar.py", "test_twse_calendar.py",
+                         "test_export_twse_history.py"}.issubset(paths))
+
     def test_invalid_archive_fails_entire_export(self):
         original = self.last.read_text()
         for key, value in (("adjusted", True), ("currency", "USD"), ("schema", "orion.twse.session.v2"),

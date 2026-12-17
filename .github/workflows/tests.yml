@@ -14,6 +14,11 @@ on:
       - test_asset_registry.py
       - import_ohlc_csv.py
       - export_twse_history.py
+      - merge_twse_history.py
+      - collect_twse.py
+      - test_collect_twse.py
+      - twse_calendar.py
+      - test_twse_calendar.py
       - test_export_twse_history.py
       - test_twse_pilot_history.py
       - test_import_ohlc_csv.py
