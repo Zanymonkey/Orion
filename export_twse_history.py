@@ -25,7 +25,9 @@ def unique_object(pairs):
     return obj
 
 
-def history(directory, today, selected_code="2330"):
+def history(directory, today, selected_code="2330", *, minimum_sessions=15):
+    if minimum_sessions not in (1, 15):
+        raise ValueError("Minimum de séances non pris en charge.")
     if selected_code not in ARCHIVE_PREFIX:
         raise ValueError("Cotation TWD non vérifiée.")
     prefix = ARCHIVE_PREFIX[selected_code]
@@ -65,13 +67,15 @@ def history(directory, today, selected_code="2330"):
         values = [row.get(k) for k in ("open", "high", "low", "close")]
         if not all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in values):
             raise ValueError("Prix non numérique ou non positif.")
+        if any(float(v) != v for v in values):
+            raise ValueError("Prix hors précision représentable sur Android.")
         opening, high, low, close = values
         if not low <= min(opening, close) <= max(opening, close) <= high:
             raise ValueError("OHLC incohérent.")
         bars.append(dict(date=day, open=opening, high=high, low=low, close=close,
                          csv_sha256=source["csv_sha256"], comparison_hint=row["comparison_hint"]))
-    if len(bars) < 15:
-        raise ValueError("Au moins 15 séances v3 distinctes requises.")
+    if len(bars) < minimum_sessions:
+        raise ValueError(f"Au moins {minimum_sessions} séances v3 distinctes requises.")
     bars.sort(key=lambda bar: bar["date"])
     # Deliberately omit price_basis: not safe for position association or adjusted strategies.
     return dict(symbol=f"XTAI:{selected_code}", currency="TWD", source=SOURCE, adjusted=False, bars=bars)

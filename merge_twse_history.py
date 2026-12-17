@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from collect_twse import ARCHIVE_PREFIX, FIRST_LICENSED_SESSION, taipei_today
-from export_twse_history import MAX_SESSIONS, SOURCE, unique_object
+from export_twse_history import MAX_SESSIONS, SOURCE, history, unique_object
 from import_ohlc_csv import MAX_BYTES, REPO, write_private_output
 
 MAX_INPUTS = 16
@@ -67,21 +67,30 @@ def read_history(path, code, today):
                    csv_sha256=digest, comparison_hint=row["comparison_hint"])
 
 
-def merge(inputs, code, today):
-    if code not in ARCHIVE_PREFIX or not 2 <= len(inputs) <= MAX_INPUTS:
-        raise ValueError("Deux à seize historiques du même pilote requis.")
+def merge(inputs, code, today, archive_dir=None):
+    count = len(inputs) + (archive_dir is not None)
+    if code not in ARCHIVE_PREFIX or not 2 <= count <= MAX_INPUTS:
+        raise ValueError("Deux à seize sources du même pilote requises.")
     paths = [private_input(p) for p in inputs]
     if len(set(paths)) != len(paths):
         raise ValueError("Fichier répété.")
     bars = {}
-    for path in paths:
-        for row in read_history(path, code, today):
+    sources = [read_history(path, code, today) for path in paths]
+    if archive_dir is not None:
+        # A partial archive can supplement an already validated history; it
+        # never becomes a standalone import with fewer than 15 sessions.
+        sources.append(history(archive_dir, today, selected_code=code,
+                               minimum_sessions=1)["bars"])
+    for rows in sources:
+        for row in rows:
             day = row["date"]
             if day in bars and bars[day] != row:
                 raise ValueError("Séance conflictuelle ; aucune révision automatique.")
             bars[day] = row
             if len(bars) > MAX_SESSIONS:
                 raise ValueError("Plus de 2 000 séances distinctes.")
+    if len(bars) < 15:
+        raise ValueError("Au moins 15 séances distinctes requises en sortie.")
     return dict(symbol=f"XTAI:{code}", currency="TWD", source=SOURCE,
                 adjusted=False, bars=[bars[day] for day in sorted(bars)])
 
@@ -91,15 +100,20 @@ def main():
     parser.add_argument("--code", required=True, choices=sorted(ARCHIVE_PREFIX))
     parser.add_argument("--input", action="append", required=True,
                         help="JSON privé Android/Python, option répétée")
+    parser.add_argument("--archive-dir", help="Dossier privé de séances v3, même incomplet")
     parser.add_argument("--output", required=True, help="Nouveau chemin privé distinct des entrées")
     args = parser.parse_args()
     try:
         output = Path(args.output).expanduser()
         if output.resolve() in [private_input(p) for p in args.input]:
             raise ValueError("La sortie doit être distincte des entrées.")
+        if args.archive_dir is not None:
+            directory = Path(args.archive_dir).expanduser().resolve(strict=True)
+            if output.resolve() == directory or directory in output.resolve().parents:
+                raise ValueError("Sortie hors du dossier d’archives requise.")
         if output.name.startswith(tuple(ARCHIVE_PREFIX.values())):
             raise ValueError("Nom d’archive de collecte réservé.")
-        data = merge(args.input, args.code, taipei_today())
+        data = merge(args.input, args.code, taipei_today(), archive_dir=args.archive_dir)
         payload = (json.dumps(data, ensure_ascii=False, allow_nan=False,
                               separators=(",", ":")) + "\n").encode("utf-8")
         if len(payload) > MAX_BYTES:
