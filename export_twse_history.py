@@ -1,13 +1,13 @@
 """Convert local TWSE v3 snapshots to a read-only Android history (no network)."""
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date
 import json
 import math
 from pathlib import Path
 import re
 
 from import_ohlc_csv import write_private_output
-from collect_twse import ARCHIVE_PREFIX
+from collect_twse import ARCHIVE_PREFIX, FIRST_LICENSED_SESSION, taipei_today
 
 MAX_SESSIONS = 2000
 MAX_SNAPSHOT_BYTES = 16384
@@ -46,7 +46,7 @@ def history(directory, today, selected_code="2330"):
         day = obj.get("date")
         if (not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day)
                 or path.name != f"{prefix}{day}.json" or date.fromisoformat(day) > today
-                or date.fromisoformat(day) < date(2017, 5, 23)):
+                or date.fromisoformat(day) < FIRST_LICENSED_SESSION):
             raise ValueError("Séance invalide ou incompatible avec le nom de fichier.")
         source, rows = obj.get("source"), obj.get("rows")
         if (obj.get("schema") != "orion.twse.session.v3" or obj.get("currency") != "TWD"
@@ -90,7 +90,7 @@ def main():
         if (resolved_output == directory or directory in resolved_output.parents
                 or resolved_output.name.startswith(tuple(ARCHIVE_PREFIX.values()))):
             raise ValueError("Utiliser un fichier de sortie distinct, hors du dossier d’archives.")
-        data = history(directory, datetime.now(timezone.utc).date(), selected_code=args.code)
+        data = history(directory, taipei_today(), selected_code=args.code)
         payload = (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
         write_private_output(output, payload)
     except (ValueError, OSError, RuntimeError, OverflowError) as exc:
