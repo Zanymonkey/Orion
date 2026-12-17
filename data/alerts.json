@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T13:58:51Z",
+  "updated_at": "2026-12-17T14:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-17-avn-sweetgrass-well-deliverability",
+      "published_at": "2026-12-17T14:13:00Z",
+      "title": "Avanti Helium : capacité des puits supérieure de 17 % à la capacité initiale de l’usine Sweetgrass",
+      "summary": "Le 17 décembre à 09 h 13 ET, le fil Cision annonce que la capacité de débit des puits dépasse de 17 % la capacité initiale de l’usine et que le projet Sweetgrass entre dans sa dernière phase d’installation. Le communiqué du 19 novembre avait confirmé l’arrivée des équipements de récupération d’hélium sur le site au Montana. Nouveau signal de réduction du risque technique d’alimentation et de diversification potentielle de l’offre américaine, convergent avec le développement de Helix Exploration. Il ne prouve ni production commerciale ni rentabilité.",
+      "priority": "medium",
+      "ticker": "TSXV:AVN, OTC:ARGYF",
+      "sources": [
+        "https://www.newswire.ca/news-releases/all-public-company-news/",
+        "https://www.prnewswire.com/news-releases/avanti-helium-moves-sweetgrass-closer-to-production-reaching-major-milestone-as-helium-recovery-equipment-arrives-on-site-302944701.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Débit soutenu, teneur en hélium, mise en service, financement, contrats de vente et coûts unitaires à vérifier ; la capacité annoncée n’est pas un volume produit. Le communiqué du jour n’était accessible que sous forme de titre et de résumé dans le fil de diffusion."
+    },
+    {
+      "id": "2026-12-17-rklb-irdm-acquisition-close",
+      "published_at": "2026-12-17T14:01:00Z",
+      "title": "Rocket Lab : finalisation de l’acquisition d’Iridium",
+      "summary": "Le 17 décembre à 09 h 01 ET, le fil de communiqués Cision annonce la finalisation du rachat d’Iridium par Rocket Lab, après l’approbation du 15 décembre documentée auprès de la SEC. La valeur d’entreprise annoncée antérieurement était d’environ 8 Md USD. L’intégration du lancement, de la fabrication de satellites et de services de communication récurrents transforme le périmètre industriel et concurrentiel de Rocket Lab. La clôture est le nouvel événement ; les synergies ne sont pas acquises.",
+      "priority": "high",
+      "ticker": "RKLB, IRDM",
+      "sources": [
+        "https://www.newswire.ca/news-releases/all-public-company-news/",
+        "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Intégration, endettement, dilution, dépenses de renouvellement de la constellation, concurrence et obligations réglementaires ; vérifier le dépôt SEC de clôture et les comptes pro forma. La nouvelle annonce est accessible dans le fil de communiqués, pas dans son texte intégral lors du contrôle."
+    },
     {
       "id": "2026-12-17-bnkk-gbb-litigation-recovery-allocation",
       "published_at": "2026-12-17T13:30:00Z",
@@ -688,33 +717,6 @@
       ],
       "horizon": "12–48 mois",
       "risks": "Arrêts pour événements indésirables : 19,8 % sous traitement contre 1,7 % sous placebo ; hallucinations 3,4 % contre 0,6 %. Données préliminaires de l’émetteur, bénéfice clinique durable et autorisation non établis. Vérifier données intégrales, reproductibilité, réunion FDA, reprise des essais et conditions de commercialisation."
-    },
-    {
-      "id": "2026-12-16-ag-exk-definitive-acquisition",
-      "published_at": "2026-12-16T11:00:00Z",
-      "title": "First Majestic : accord de rachat d’Endeavour Silver pour 2,6 Md USD",
-      "summary": "Les deux producteurs d’argent annoncent un accord définitif valorisant les capitaux propres d’Endeavour à environ 2,6 Md USD. Chaque action Endeavour serait échangée contre 0,752 action First Majestic et 0,0001 CAD, soit une prime annoncée de 32 % sur les clôtures du 15 décembre. Les anciens actionnaires d’Endeavour détiendraient environ 31 % du groupe. Sept mines au Mexique et au Pérou et une production annuelle combinée indicative de 37 millions d’onces équivalent argent (plus de 20 millions d’onces d’argent) renforceraient l’exposition au métal et la capacité de financer Pitarrilla. Cette estimation suppose notamment une production normalisée de San Dimas, actuellement en grève. Signal de consolidation pour les producteurs d’argent ; aucune hausse mécanique du cours du métal ni autre acquisition ne sont établies.",
-      "priority": "high",
-      "ticker": "NYSE:AG, NYSE:EXK, TSX:EDR",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3422415/0/en/first-majestic-announces-acquisition-of-endeavour-silver-to-create-the-leading-primary-silver-producer.html",
-        "https://www.sec.gov/Archives/edgar/data/1277866/000117184326008075/exh_991.htm"
-      ],
-      "horizon": "6–48 mois",
-      "risks": "Approbations actionnariales, judiciaires et réglementaires, notamment Mexique et Canada ; clôture visée au T2 2027 non garantie. Dilution des actionnaires de First Majestic, variation de la contrepartie en actions, intégration, cours de l’argent, coûts de développement, grève de San Dimas depuis le 18 septembre et litige fiscal mexicain. Vérifier les votes attendus avant fin février, les autorisations, les synergies chiffrées, la reprise de San Dimas et les investissements de Pitarrilla."
-    },
-    {
-      "id": "2026-12-16-euro-area-october-trade-energy-deficit",
-      "published_at": "2026-12-16T10:00:00Z",
-      "title": "Zone euro : aggravation du déficit commercial, principalement liée à l’énergie",
-      "summary": "Eurostat publie le 16 décembre les premières estimations d’octobre 2026 : déficit des échanges de biens de 18,3 Md€ contre 10,9 Md€ en septembre et excédent de 11,8 Md€ en octobre 2025. Sur un an, exportations +9,0 %, importations +21,7 %. Le déficit énergétique passe de 18,4 à 40,0 Md€ et l’excédent machines/véhicules de 10,8 à 3,2 Md€. Sur janvier-octobre, déficit de 63,1 Md€ contre excédent de 101,8 Md€ en 2025. La facture énergétique et l’érosion de l’excédent industriel peuvent comprimer les marges des importateurs et peser sur la compétitivité ; les producteurs d’énergie et fournisseurs d’efficacité énergétique sont indirectement exposés. Signal convergent avec les PMI européens déjà signalés, mais publication statistique distincte.",
-      "priority": "medium",
-      "sources": [
-        "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/6-16122026-ap",
-        "https://live.deutsche-boerse.com/nachrichten/TAGESVORSCHAU-Termine-am-16-Dezember-2026-c354c64a-184c-4bab-bd5f-b05ed9eb6593"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Données nominales non corrigées des variations saisonnières, provisoires ; ne distinguent pas directement prix et volumes. L’effet sur EUR et taux reste incertain. Vérifier prix du gaz et du pétrole, volumes importés, marges industrielles, compte courant du 18 décembre et prochaine publication Eurostat du 15 janvier."
     }
   ]
 }
