@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-mu-aapl-manassas-memory-agreement",
+      "published_at": "2026-12-16T14:15:00Z",
+      "title": "Micron et Apple : 8,5 Md USD d’engagements pour la mémoire américaine",
+      "summary": "Accords stratégiques d’environ 8,5 Md USD d’engagements financiers directs portant sur des achats de mémoires pour les modems 5G internes d’Apple, produits à Manassas en Virginie. Micron prévoit plus de 1 Md USD d’investissement supplémentaire et un démarrage en 2028, au-delà de 2030. Visibilité commerciale accrue pour Micron et relocalisation de la chaîne de semi-conducteurs d’Apple ; exposition indirecte possible des équipementiers de fabrication sans nouveau contrat confirmé.",
+      "priority": "high",
+      "ticker": "NASDAQ:MU, NASDAQ:AAPL",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422694/0/en/micron-and-apple-expand-partnership-with-american-made-memory.html",
+        "https://investor.wedbush.com/wedbush/article/bizwire-2026-12-16-micron-and-apple-expand-partnership-with-american-made-memory"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Calendrier de montée en cadence, coûts et rendements industriels, cyclicité de la DRAM et concentration client. Vérifier conditions contractuelles, répartition des achats, marge et calendrier des investissements ; engagement total non assimilable à un chiffre d’affaires annuel."
+    },
+    {
       "id": "2026-12-16-frvo-doe-cape-station-conditional-loan",
       "published_at": "2026-12-16T14:01:00Z",
       "title": "Fervo Energy : engagement conditionnel de prêt fédéral jusqu’à 4,8 Md USD",
