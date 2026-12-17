@@ -1,6 +1,9 @@
 package org.orion.radar;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /** A bounded, descriptive copy of the primary extract; never an association source. */
 final class TwseQuoteCache {
@@ -43,6 +46,52 @@ final class TwseQuoteCache {
     static Entry visible(Object raw, String symbol, LocalDate today) {
         Entry entry = decode(raw, symbol);
         return entry == null || today == null || entry.quote().session().isAfter(today) ? null : entry;
+    }
+
+    // A rolling, descriptive history of successful primary readings only.
+    static final int MAX_HISTORY = 250;
+
+    static List<Entry> history(Object raw, String symbol, LocalDate today) {
+        if (!TwseDailyQuote.hasVerifiedTwd(symbol) || today == null)
+            throw new IllegalArgumentException("Invalid history selection");
+        if (raw == null) return Collections.emptyList();
+        if (!(raw instanceof String value) || value.isEmpty()
+                || value.length() > MAX_HISTORY * 257)
+            throw new IllegalArgumentException("Invalid stored history");
+        String[] rows = value.split("\n", -1);
+        if (rows.length > MAX_HISTORY) throw new IllegalArgumentException("Oversized history");
+        List<Entry> entries = new ArrayList<>(rows.length);
+        for (String row : rows) {
+            Entry item = visible(row, symbol, today);
+            if (item == null || (!entries.isEmpty() && !item.quote().session()
+                    .isAfter(entries.get(entries.size() - 1).quote().session())))
+                throw new IllegalArgumentException("Invalid or unordered history");
+            entries.add(item);
+        }
+        return Collections.unmodifiableList(entries);
+    }
+
+    static String appendHistory(Object raw, Entry incoming, LocalDate today) {
+        if (incoming == null || visible(incoming.encode(), incoming.quote().code(), today) == null)
+            throw new IllegalArgumentException("Invalid incoming history entry");
+        List<Entry> entries = new ArrayList<>(history(raw, incoming.quote().code(), today));
+        if (!entries.isEmpty()) {
+            Entry last = entries.get(entries.size() - 1);
+            if (incoming.quote().session().equals(last.quote().session())) {
+                if (incoming.encode().equals(last.encode())) return (String) raw;
+                throw new IllegalArgumentException("Conflicting history entry");
+            }
+            if (incoming.quote().session().isBefore(last.quote().session()))
+                throw new IllegalArgumentException("Older history entry");
+        }
+        entries.add(incoming);
+        if (entries.size() > MAX_HISTORY) entries.remove(0);
+        StringBuilder encoded = new StringBuilder();
+        for (Entry entry : entries) {
+            if (encoded.length() > 0) encoded.append('\n');
+            encoded.append(entry.encode());
+        }
+        return encoded.toString();
     }
 
     static boolean canReplace(Object retained, Entry incoming, LocalDate today) {

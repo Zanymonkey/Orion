@@ -2014,6 +2014,55 @@ public final class RuntimeSmoke extends Instrumentation {
         check(calls[0] == 1 && failure.quote() == null, "Hon Hai does not use a fallback not validated for this listing");
     }
 
+    private void checkTwseLocalHistory() throws Exception {
+        Context context = getTargetContext();
+        check(TwseQuoteActivity.clearCache(context), "Clear local synthetic history");
+        LocalDate today = LocalDate.of(2021, 1, 25);
+        try {
+            for (String code : new String[]{"2330", "2317"}) {
+                for (int i = 14; i >= 0; i--) {
+                    var quote = new TwseDailyQuote(code, today.minusDays(i * 2), new BigDecimal("10"),
+                            new BigDecimal("12"), new BigDecimal("9"), new BigDecimal(code.equals("2330") ? "11" : "10"));
+                    var item = new TwseQuoteActivity.Fetched(quote, hexFixture('a'), "Synthetic primary");
+                    var result = TwseQuoteActivity.withLocalCache(context, code, item, today);
+                    check(result.quote() != null && result.text().contains("Historique local : " + (15-i)),
+                            "Save only successful primary readings, independent by code");
+                }
+                try (var stream = TwseQuoteActivity.historyInput(context, code, today)) {
+                    PriceHistory parsed = PriceHistory.read(stream, today);
+                    check(parsed.symbol().equals("XTAI:" + code) && parsed.bars().size() == 15
+                            && parsed.bars().get(0).date().equals(today.minusDays(28))
+                            && parsed.bars().get(14).close() == (code.equals("2330") ? 11 : 10)
+                            && !parsed.adjusted() && !parsed.canAssociatePosition(),
+                            "Private local history preserves gaps, price and listing without position association");
+                }
+                ResearchActivity screen = (ResearchActivity) startActivitySync(
+                        ResearchActivity.forPilotSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                try {
+                    runOnMainSync(() -> {
+                        var button = findButton(screen.getWindow().getDecorView(), ResearchActivity.LOCAL_TWSE_LABEL);
+                        check(button != null && button.isEnabled() && button.performClick(), "Open the saved history locally");
+                    });
+                    awaitHistoryImport(screen);
+                    runOnMainSync(() -> {
+                        View root = screen.getWindow().getDecorView();
+                        check(containsText(root, "Séances : 15") && containsText(root, "Plan indisponible")
+                                && !containsText(root, "Backtest historique")
+                                && !findButton(root, "Associer la clôture à une position").isEnabled()
+                                && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                                "Local history opens the descriptive analysis without enabling trading features");
+                    });
+                } finally { runOnMainSync(screen::finish); }
+            }
+        } finally { check(TwseQuoteActivity.clearCache(context), "Erase both local histories"); }
+        try (var stream = TwseQuoteActivity.historyInput(context, "2330", today)) {
+            boolean refused = false;
+            try { PriceHistory.read(stream, today); }
+            catch (JSONException | IllegalArgumentException expected) { refused = true; }
+            check(refused, "Erased history cannot be analyzed");
+        }
+    }
+
     private void checkTwseQuoteCache() {
         Context context = getTargetContext();
         var store = TwseQuoteActivity.cachePrefs(context);
@@ -2263,6 +2312,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkLicensedHistoryFiles();
             checkSyntheticTwseHistoryExport();
             checkHonHaiHistoryExport();
+            checkTwseLocalHistory();
             checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();

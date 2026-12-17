@@ -51,6 +51,8 @@ public final class ResearchActivity extends Activity {
     private long consentVersion;
     private Button selectFile;
     private Button selectCsv;
+    private Button localTwse;
+    static final String LOCAL_TWSE_LABEL = "Analyser les séances TWSE conservées";
     record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
     @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
     private TextView result;
@@ -109,6 +111,17 @@ public final class ResearchActivity extends Activity {
         selectCsv.setText("Importer un CSV de cours");
         selectCsv.setOnClickListener(v -> chooseFile(true));
         content.addView(selectCsv);
+        String twseCode = TwseDailyQuote.codeForRegistryKey(expectedSymbol);
+        if (!twseCode.isEmpty()) {
+            localTwse = new Button(this);
+            localTwse.setText(LOCAL_TWSE_LABEL);
+            localTwse.setOnClickListener(v -> readHistory(() -> TwseQuoteActivity.historyInput(
+                    this, twseCode, TwseDailyQuote.marketDate(java.time.Instant.now())), null));
+            content.addView(localTwse);
+            TextView historyHelp = new TextView(this);
+            historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. Séances manquantes possibles ; aucune récupération automatique ni série ajustée.");
+            content.addView(historyHelp);
+        }
         cancelImport = new Button(this);
         cancelImport.setText("Annuler l’import");
         cancelImport.setVisibility(android.view.View.GONE);
@@ -278,6 +291,7 @@ public final class ResearchActivity extends Activity {
         assessPosition.setEnabled(false);
         selectFile.setEnabled(false);
         selectCsv.setEnabled(false);
+        if (localTwse != null) localTwse.setEnabled(false);
         cancelImport.setVisibility(android.view.View.VISIBLE);
         run.timeout = () -> {
             if (activeImport == run)
@@ -342,6 +356,7 @@ public final class ResearchActivity extends Activity {
         ui.removeCallbacks(run.timeout);
         selectFile.setEnabled(true);
         selectCsv.setEnabled(true);
+        if (localTwse != null) localTwse.setEnabled(true);
         cancelImport.setVisibility(android.view.View.GONE);
     }
 
