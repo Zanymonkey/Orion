@@ -37,6 +37,18 @@ public final class HistorySelectionCheck {
         check(HistorySelection.pilotKeyForCode("").isEmpty());
         check(HistorySelection.pilotKeyForCode(null).isEmpty());
         check(HistorySelection.pilotCurrency(HistorySelection.pilotKeyForCode("2317")).equals("TWD"));
-        System.out.println("32 history selection checks passed");
+        check(!HistorySelection.acceptsCurrency("", "XTAI:2330", "USD"));
+        check(!HistorySelection.acceptsCurrency(null, "XTAI:2317", "EUR"));
+        check(!HistorySelection.acceptsCurrency("", "xtai:2330", "USD"));
+        check(!HistorySelection.acceptsCurrency("USD", "XTAI:2330", "USD"));
+        check(HistorySelection.acceptsCurrency("", "XTAI:2330", "TWD"));
+        check(HistorySelection.acceptsCurrency(null, "xtai:2317", "TWD"));
+        check(HistorySelection.acceptsCurrency("USD", "NYSE:TSM", "USD"));
+        check(HistorySelection.acceptsCurrency("", "XTAI:9999", "EUR"));
+        check(!HistorySelection.acceptsCurrency("EUR", "XPAR:EF", "USD"));
+        check(!HistorySelection.acceptsCurrency("", "XPAR:EF", null));
+        check(!HistorySelection.acceptsCurrency("", "XPAR:EF", "usd"));
+        check(HistorySelection.acceptsCurrency("", "XPAR:EF", "EUR"));
+        System.out.println("44 history selection checks passed");
     }
 }

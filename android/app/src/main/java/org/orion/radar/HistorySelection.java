@@ -20,6 +20,14 @@ final class HistorySelection {
         return "";
     }
 
+    // Free imports must not bypass a known price unit. Case folding is used only
+    // to enforce the currency restriction, not to establish instrument identity.
+    static boolean acceptsCurrency(String expected, String symbol, String actual) {
+        if (actual == null || !actual.matches("[A-Z]{3}") || !accepts(expected, actual)) return false;
+        String known = pilotCurrency(symbol == null ? null : symbol.toUpperCase(java.util.Locale.ROOT));
+        return accepts(known, actual);
+    }
+
     // A manually entered quote code identifies only an exact pilot listing.
     static String pilotKeyForCode(String code) {
         if (code == null) return "";

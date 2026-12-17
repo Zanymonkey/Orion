@@ -67,7 +67,8 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
     }
 
     boolean canAssociatePosition() {
-        return declaredRaw && !adjusted && !TwseDailyQuote.POSITION_SOURCE.equals(source);
+        return declaredRaw && !adjusted && !TwseDailyQuote.POSITION_SOURCE.equals(source)
+                && HistorySelection.acceptsCurrency("", symbol, currency);
     }
 
     private static byte[] readBytes(InputStream input) throws IOException {
