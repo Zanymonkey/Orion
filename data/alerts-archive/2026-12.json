@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-gyre-conpray-nmpa-approval",
+      "published_at": "2026-12-16T14:30:00Z",
+      "title": "Gyre Therapeutics : autorisation chinoise de CONPRAY contre la fibrose hépatique",
+      "summary": "Gyre annonce avoir reçu la notification d’une autorisation complète de la NMPA pour CONPRAY (hydropirfénidone) dans la fibrose hépatique significative et la cirrhose précoce liées à l’hépatite B chronique, en complément des antiviraux. Lancement envisagé au premier semestre 2027, demande de remboursement national à l’été 2027. La diversification commerciale pourrait soutenir les revenus de sa filiale chinoise détenue à 69,7 %. Le certificat officiel reste attendu.",
+      "priority": "high",
+      "ticker": "NASDAQ:GYRE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3422723/0/en/gyre-therapeutics-conpray-hydropirfenidone-granted-approval-in-china-for-the-treatment-of-significant-liver-fibrosis-and-early-stage-cirrhosis-in-adult-patients-with-chronic-hepati.html",
+        "https://www.sec.gov/Archives/edgar/data/1124105/000119312526450334/gyre-20260930.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Certificat et libellé définitifs à vérifier, prix et remboursement chinois, adoption médicale, dépenses commerciales et redevances contractuelles. Aucune autorisation américaine. Les informations actuelles sur l’approbation proviennent de l’émetteur."
+    },
+    {
       "id": "2026-12-16-mu-aapl-manassas-memory-agreement",
       "published_at": "2026-12-16T14:15:00Z",
       "title": "Micron et Apple : 8,5 Md USD d’engagements pour la mémoire américaine",

@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T18:58:53Z",
+  "updated_at": "2026-12-17T19:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-17-inx-second-2027-sow",
+      "published_at": "2026-12-17T18:59:00Z",
+      "title": "Intouch Insight : deuxième contrat de services, 5 M CAD de revenus supplémentaires attendus en 2027",
+      "summary": "Intouch annonce le 17 décembre la signature d'un second contrat de prestations avec le même client nord-américain que celui annoncé le 14 décembre. Les audits mensuels des sites américains pourraient générer 3,5 M USD, soit environ 5 M CAD en 2027, portant les revenus attendus des deux contrats à 19 M CAD. La direction visait plus de 28 M CAD de chiffre d'affaires en 2026. L'utilisation des infrastructures existantes pourrait permettre une croissance sans investissement fixe proportionnel, mais les marges brutes attendues sont inférieures aux marges actuelles. Les recettes restent prévisionnelles.",
+      "priority": "medium",
+      "ticker": "TSXV:INX / OTCQX:INXSF",
+      "sources": [
+        "https://www.newswire.ca/news-releases/intouch-insight-announces-second-statement-of-work-expected-to-generate-approximately-c-5-million-in-additional-2027-revenue-804076655.html",
+        "https://ca.finance.yahoo.com/news/intouch-insight-announces-second-statement-185900336.html",
+        "https://www.stockwatch.com/News/Item/Z-C%21INX-3893142/C/INX"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Concentration sur un même client, résiliation sans motif avec préavis de 30 jours, échéance initiale au 31 décembre 2027, volumes et marges non garantis, change USD/CAD, coûts variables et besoin en fonds de roulement. Vérifier démarrage prévu au 1er janvier 2027, bénéfices et flux de trésorerie, renouvellement et liquidité boursière."
+    },
     {
       "id": "2026-12-17-uk-vpag-2027-zero-rebate",
       "published_at": "2026-12-17T17:59:00Z",
@@ -703,20 +718,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Enquêtes de sentiment, PMI provisoires et non mesures directes du PIB; taux hypothécaires, inflation et incitations commerciales. Vérifier les résultats de Lennar, les mises en chantier, les permis, les marges et les taux. Le communiqué NAHB de décembre n’a pas été retrouvé directement; les chiffres sont rapportés par Reuters."
-    },
-    {
-      "id": "2026-12-16-gyre-conpray-nmpa-approval",
-      "published_at": "2026-12-16T14:30:00Z",
-      "title": "Gyre Therapeutics : autorisation chinoise de CONPRAY contre la fibrose hépatique",
-      "summary": "Gyre annonce avoir reçu la notification d’une autorisation complète de la NMPA pour CONPRAY (hydropirfénidone) dans la fibrose hépatique significative et la cirrhose précoce liées à l’hépatite B chronique, en complément des antiviraux. Lancement envisagé au premier semestre 2027, demande de remboursement national à l’été 2027. La diversification commerciale pourrait soutenir les revenus de sa filiale chinoise détenue à 69,7 %. Le certificat officiel reste attendu.",
-      "priority": "high",
-      "ticker": "NASDAQ:GYRE",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3422723/0/en/gyre-therapeutics-conpray-hydropirfenidone-granted-approval-in-china-for-the-treatment-of-significant-liver-fibrosis-and-early-stage-cirrhosis-in-adult-patients-with-chronic-hepati.html",
-        "https://www.sec.gov/Archives/edgar/data/1124105/000119312526450334/gyre-20260930.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Certificat et libellé définitifs à vérifier, prix et remboursement chinois, adoption médicale, dépenses commerciales et redevances contractuelles. Aucune autorisation américaine. Les informations actuelles sur l’approbation proviennent de l’émetteur."
     }
   ]
 }
