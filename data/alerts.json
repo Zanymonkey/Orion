@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T07:58:51Z",
+  "updated_at": "2026-12-17T08:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-gr1t-anfa-orbit-binding-disposals",
+      "published_at": "2026-12-17T08:36:00Z",
+      "title": "Grit Real Estate : accords contraignants de cession de deux actifs africains",
+      "summary": "Le 17 décembre à 08 h 36 GMT, Grit annonce des accords de vente de ses intérêts dans AnfaPlace Mall à Casablanca (à Aradei Capital) et du site industriel et logistique Orbit Africa à Nairobi (au locataire actuel). Les produits seront affectés aux dettes des actifs et, pour AnfaPlace, aux créanciers locaux. Nouvelles étapes distinctes des opérations de restructuration du 27 novembre, mais prix non communiqués et cessions non finalisées. Le conseil jugeait en octobre les perspectives de récupération des actionnaires ordinaires extrêmement limitées; cotation londonienne suspendue.",
+      "priority": "high",
+      "ticker": "GR1T",
+      "sources": [
+        "https://www.lse.co.uk/rns/GR1T/voluntary-announcement-further-asset-disposals-0fjlsi6vj5bxubv.html",
+        "https://www.eqs-news.com/news/corporate/update-on-strategic-transaction-further-portfolio-disposal-process-and-continued-lender-support/3648ada8-1c26-466f-9c1a-bc82e5aaa34f"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Prix et produit net inconnus, autorisations réglementaires, réalisation des ventes, priorité des créanciers, risque de perte du capital et absence de liquidité. Vérifier les comptes audités, les dettes résiduelles et le statut de la cotation."
+    },
+    {
+      "id": "2026-12-17-atc-one-media-ip-acquisition-close",
+      "published_at": "2026-12-17T08:00:00Z",
+      "title": "ATC Music Group : finalisation de l'acquisition de One Media iP",
+      "summary": "Le 17 décembre à 08 h GMT, ATC confirme la réalisation de l'acquisition annoncée le 23 novembre. Le prix initial est d'environ 15 M GBP sous réserve d'ajustements; One Media avait généré 4,8 M GBP de chiffre d'affaires en FY2025 et possède ou exploite un catalogue de plus de 400 000 actifs et droits. L'opération ajoute à ATC des revenus de droits musicaux et de distribution. Le montage initial prévoit 12 M GBP financés via une ligne d'acquisition conditionnelle pouvant atteindre 100 M GBP; admission de 2 381 274 actions nouvelles attendue autour du 22 décembre.",
+      "priority": "medium",
+      "ticker": "ATC",
+      "sources": [
+        "https://www.lse.co.uk/rns/ATC.PL/completion-of-acquisition-of-one-media-ip-limited-pt71myfuhqnl3d8.html",
+        "https://www.lse.co.uk/rns/ATC.PL/acquisition-of-one-media-ip-ltd-16331m-fundraise-ywmhw243b4ps3ai.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, dette et coûts de financement, intégration, valorisation des catalogues et dépendance aux plateformes de streaming. Vérifier prix ajusté, dette effectivement tirée, contribution aux marges et génération de trésorerie."
+    },
     {
       "id": "2026-12-17-ph-bsp-fifth-rate-hike",
       "published_at": "2026-12-17T07:40:00Z",
@@ -685,34 +713,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Trésorerie résiduelle, endettement consolidé, financement des projets, volatilité crypto. Vérifier prochain bilan et flux de trésorerie; aucune amélioration de la dette nette déduite automatiquement."
-    },
-    {
-      "id": "2026-12-15-eght-2031-credit-refinancing",
-      "published_at": "2026-12-15T22:10:00Z",
-      "title": "8x8 : refinancement sécurisé de 100 M USD et tranche conditionnelle de 200 M USD",
-      "summary": "Accord signé le 14 décembre et publié le 15 à 17 h 10 EST. Prêt à échéance décembre 2031 de 300 M USD maximum; 100 M USD tirés à la signature pour rembourser notamment 95 M USD de dette antérieure. Tranche de 200 M USD conditionnelle destinée aux obligations convertibles 2028 à 4 %. Nouveau taux SOFR avec plancher 2 % + marge initiale 6,25 %. Risque de maturité réduit, mais coût de financement et sûretés importants.",
-      "priority": "high",
-      "ticker": "EGHT",
-      "sources": [
-        "https://www.stocktitan.net/news/EGHT/8x8-secures-new-term-loan-facility-of-up-to-300-5cyp74ahc8b9.html",
-        "https://www.stocktitan.net/sec-filings/EGHT/8-k-8x8-inc-de-reports-material-event-8124b7a8acff.html"
-      ],
-      "horizon": "6–48 mois",
-      "risks": "Taux variable, sûretés sur la quasi-totalité des actifs, clauses de liquidité et levier, conditions de tirage dont ratio de levier de premier rang <=2,5. Vérifier remboursement des convertibles et couverture des intérêts."
-    },
-    {
-      "id": "2026-12-15-trib-nasdaq-otc-transition",
-      "published_at": "2026-12-15T22:06:00Z",
-      "title": "Trinity Biotech : abandon du maintien au Nasdaq et transition vers OTC",
-      "summary": "Le conseil décide de ne plus poursuivre le plan de conformité Nasdaq malgré un délai jusqu'au 31 décembre. Demande de cotation OTC déposée, transition attendue dans les prochains jours sous conditions. La société envisage des financements distincts pour le diagnostic établi et Precision Health, encore largement précommercial. Risque accru de liquidité boursière et d'accès au capital; aucun financement nouveau confirmé.",
-      "priority": "high",
-      "ticker": "TRIB",
-      "sources": [
-        "https://www.stocktitan.net/news/TRIB/trinity-biotech-announces-transition-from-nasdaq-to-otc-amgr7ml4zpxd.html",
-        "https://www.stocktitan.net/sec-filings/TRIB/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Restrictions d'accès OTC, spreads, dette et dilution, financement du développement. Vérifier date, segment et symbole OTC, conditions des créanciers et éventuelle séparation de Precision Health."
     }
   ]
 }

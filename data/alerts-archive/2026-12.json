@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-15-eght-2031-credit-refinancing",
+      "published_at": "2026-12-15T22:10:00Z",
+      "title": "8x8 : refinancement sécurisé de 100 M USD et tranche conditionnelle de 200 M USD",
+      "summary": "Accord signé le 14 décembre et publié le 15 à 17 h 10 EST. Prêt à échéance décembre 2031 de 300 M USD maximum; 100 M USD tirés à la signature pour rembourser notamment 95 M USD de dette antérieure. Tranche de 200 M USD conditionnelle destinée aux obligations convertibles 2028 à 4 %. Nouveau taux SOFR avec plancher 2 % + marge initiale 6,25 %. Risque de maturité réduit, mais coût de financement et sûretés importants.",
+      "priority": "high",
+      "ticker": "EGHT",
+      "sources": [
+        "https://www.stocktitan.net/news/EGHT/8x8-secures-new-term-loan-facility-of-up-to-300-5cyp74ahc8b9.html",
+        "https://www.stocktitan.net/sec-filings/EGHT/8-k-8x8-inc-de-reports-material-event-8124b7a8acff.html"
+      ],
+      "horizon": "6–48 mois",
+      "risks": "Taux variable, sûretés sur la quasi-totalité des actifs, clauses de liquidité et levier, conditions de tirage dont ratio de levier de premier rang <=2,5. Vérifier remboursement des convertibles et couverture des intérêts."
+    },
+    {
+      "id": "2026-12-15-trib-nasdaq-otc-transition",
+      "published_at": "2026-12-15T22:06:00Z",
+      "title": "Trinity Biotech : abandon du maintien au Nasdaq et transition vers OTC",
+      "summary": "Le conseil décide de ne plus poursuivre le plan de conformité Nasdaq malgré un délai jusqu'au 31 décembre. Demande de cotation OTC déposée, transition attendue dans les prochains jours sous conditions. La société envisage des financements distincts pour le diagnostic établi et Precision Health, encore largement précommercial. Risque accru de liquidité boursière et d'accès au capital; aucun financement nouveau confirmé.",
+      "priority": "high",
+      "ticker": "TRIB",
+      "sources": [
+        "https://www.stocktitan.net/news/TRIB/trinity-biotech-announces-transition-from-nasdaq-to-otc-amgr7ml4zpxd.html",
+        "https://www.stocktitan.net/sec-filings/TRIB/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Restrictions d'accès OTC, spreads, dette et dilution, financement du développement. Vérifier date, segment et symbole OTC, conditions des créanciers et éventuelle séparation de Precision Health."
+    },
+    {
       "id": "2026-12-15-dan-pcar-driveline-jv",
       "published_at": "2026-12-15T21:30:00Z",
       "title": "Dana / PACCAR : coentreprise industrielle au Mexique",
