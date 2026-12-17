@@ -2030,6 +2030,8 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(button != null && !button.isEnabled()
                                 && containsText(root, "0 / 250") && containsText(root, "Encore 15"),
                                 "Empty local history is explained and cannot launch an import");
+                        check(!findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
+                                "Empty local history cannot be exported");
                     });
                 } finally { runOnMainSync(emptyScreen::finish); }
                 for (int i = 14; i >= 0; i--) {
@@ -2048,6 +2050,31 @@ public final class RuntimeSmoke extends Instrumentation {
                             && !parsed.adjusted() && !parsed.canAssociatePosition(),
                             "Private local history preserves gaps, price and listing without position association");
                 }
+                var exported = new java.io.ByteArrayOutputStream();
+                TwseQuoteActivity.writeHistory(context, code, today, () -> exported);
+                try (var stream = new ByteArrayInputStream(exported.toByteArray())) {
+                    PriceHistory parsed = PriceHistory.read(stream, today);
+                    JSONObject raw = new JSONObject(exported.toString("UTF-8"));
+                    check(parsed.symbol().equals("XTAI:" + code) && parsed.currency().equals("TWD")
+                            && parsed.bars().size() == 15 && !parsed.adjusted() && !parsed.canAssociatePosition()
+                            && !raw.has("price_basis") && raw.getJSONArray("bars").getJSONObject(0)
+                                    .getString("csv_sha256").equals(hexFixture('a')),
+                            "Exported JSON can be imported without losing provenance or enabling trading");
+                    try (var original = TwseQuoteActivity.historyInput(context, code, today)) {
+                        check(parsed.sha256().equals(PriceHistory.read(original, today).sha256()),
+                                "Export and on-device analysis use identical bytes");
+                    }
+                }
+                boolean failed = false;
+                try {
+                    TwseQuoteActivity.writeHistory(context, code, today, () -> new java.io.OutputStream() {
+                        @Override public void write(int value) throws java.io.IOException {
+                            throw new java.io.IOException("synthetic write failure");
+                        }
+                    });
+                } catch (java.io.IOException expected) { failed = true; }
+                check(failed && TwseQuoteActivity.historyStatus(context, code, today).ready(),
+                        "A failed output must not erase the local archive");
                 ResearchActivity screen = (ResearchActivity) startActivitySync(
                         ResearchActivity.forPilotSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 try {
@@ -2056,6 +2083,8 @@ public final class RuntimeSmoke extends Instrumentation {
                         var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
                         check(containsText(root, "15 / 250") && containsText(root, "2021-01-25")
                                 && containsText(root, "2020-12-28"), "Show actual retained dates before reading");
+                        check(findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
+                                "A usable local history can be exported");
                         check(button != null && button.isEnabled() && button.performClick(), "Open the saved history locally");
                     });
                     awaitHistoryImport(screen);
@@ -2077,13 +2106,21 @@ public final class RuntimeSmoke extends Instrumentation {
                             View root = screen.getWindow().getDecorView();
                             var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
                             button.performClick();
-                            check(!button.isEnabled() && containsText(root, "0 / 250"),
+                            check(!button.isEnabled() && containsText(root, "0 / 250")
+                                            && !findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
                                     "Refresh readiness on tap after another screen clears the cache");
                         });
                     }
                 } finally { runOnMainSync(screen::finish); }
             }
         } finally { check(TwseQuoteActivity.clearCache(context), "Erase both local histories"); }
+        boolean refusedExport = false;
+        try {
+            TwseQuoteActivity.writeHistory(context, "2330", today, () -> {
+                throw new AssertionError("Invalid history must be rejected before opening output");
+            });
+        } catch (java.io.IOException expected) { refusedExport = true; }
+        check(refusedExport, "Erased history cannot be exported");
         try (var stream = TwseQuoteActivity.historyInput(context, "2330", today)) {
             boolean refused = false;
             try { PriceHistory.read(stream, today); }
