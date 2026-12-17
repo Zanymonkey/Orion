@@ -8,11 +8,14 @@ import sys
 DAYS = (4, 5, 6, 7, 8, 12, 13, 14, 15, 18, 19, 20, 21, 22, 25)
 
 
-def create(folder):
+def create(folder, code="2330"):
+    if code not in ("2330", "2317"):
+        raise ValueError("Unsupported synthetic pilot code")
+    prefix = "twse-v3-" if code == "2330" else "twse-2317-v3-"
     folder.mkdir()
     for i, day in enumerate(DAYS):
         session = date(2021, 1, day).isoformat()
-        close = 111 + i
+        close = (111 if code == "2330" else 211) + i
         document = {
             "fixture": "SYNTHETIC AND NOT MARKET DATA",
             "schema": "orion.twse.session.v3",
@@ -26,7 +29,7 @@ def create(folder):
                 "csv_sha256": "0" * 64,
             },
             "rows": [{
-                "symbol": "XTAI:2330",
+                "symbol": f"XTAI:{code}",
                 "open": close - 1,
                 "high": close + 2,
                 "low": close - 2,
@@ -34,8 +37,8 @@ def create(folder):
                 "comparison_hint": "not_compared" if i == 14 else "unknown",
             }],
         }
-        (folder / f"twse-v3-{session}.json").write_text(json.dumps(document), encoding="utf-8")
+        (folder / f"{prefix}{session}.json").write_text(json.dumps(document), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    create(Path(sys.argv[1]))
+    create(Path(sys.argv[1]), *sys.argv[2:])

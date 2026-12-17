@@ -143,6 +143,9 @@ jobs:
           python3 -B export_twse_history.py --archive-dir "$scratch/archives" --output "$scratch/history.json"
           mkdir -p android/app/build/generated/orionTestAssets
           cp "$scratch/history.json" android/app/build/generated/orionTestAssets/twse-synthetic-export.json
+          python3 -B android/tests/create-twse-archive-fixture.py "$scratch/hon-hai-archives" 2317
+          python3 -B export_twse_history.py --code 2317 --archive-dir "$scratch/hon-hai-archives" --output "$scratch/hon-hai.json"
+          cp "$scratch/hon-hai.json" android/app/build/generated/orionTestAssets/twse-hon-hai-synthetic-export.json
       - name: Build runtime test APK
         run: gradle -p android :app:assembleDebugAndroidTest
       - name: Build temporary higher-version APK with the same debug key
