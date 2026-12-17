@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T10:58:51Z",
+  "updated_at": "2026-12-17T11:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-17-sei-uruguay-off1-injunction-seismic-pause",
+      "published_at": "2026-12-17T11:24:00Z",
+      "title": "Sintana Energy : confirmation de la suspension des acquisitions sismiques offshore en Uruguay",
+      "summary": "Le communiqué réglementaire du 17 décembre à 11 h 24 GMT confirme l'effet opérationnel de l'injonction provisoire du 16 décembre : arrêt de l'acquisition sismique sur AREA OFF-1 ; traitement et interprétation des données déjà acquises autorisés. Sintana détient 40 % non opérés et Chevron prend en charge les coûts anticipés du programme sismique. Les acteurs préparent des recours au plus tard le 28 décembre. Risque de retard de décision de forage et de valorisation du projet ; exposition indirecte pour les opérateurs et prestataires sismiques, dont Viridien.",
+      "priority": "medium",
+      "ticker": "SEI",
+      "sources": [
+        "https://www.lse.co.uk/rns/SEI/uruguay-8211-interim-injunction-3pj4j4nggjmhc9z.html",
+        "https://www.ancap.com.uy/22332/1/posicion-de-ancap-ante-la-medida-cautelar-sobre-la-exploracion-offshore.html",
+        "https://splash247.com/uruguay-court-orders-halt-to-offshore-oil-exploration/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Injonction provisoire, pas d'annulation définitive ; durée de la procédure inconnue, calendrier sismique et forage, coûts de remobilisation, recours et conditions contractuelles ; vérifier dépôt des appels et décision de reprise. Aucune découverte commerciale établie."
+    },
+    {
+      "id": "2026-12-17-orsted-morgan-offshore-lease-auction",
+      "published_at": "2026-12-17T11:20:33Z",
+      "title": "Ørsted : droits de développement du projet éolien offshore Morgan jusqu'à 1,5 GW",
+      "summary": "Ørsted annonce avoir remporté l'enchère du Crown Estate pour un accord de location de dix ans en mer d'Irlande. Le site dispose déjà d'autorisations de développement et de transmission ainsi que d'un accord de raccordement. Redevance annuelle de 8 M GBP pendant 20 ans à compter de l'entrée en vigueur du bail. Potentiel de nouvelles commandes de câbles, turbines, fondations et services maritimes ; pas de décision finale d'investissement ni de commande de construction confirmée.",
+      "priority": "medium",
+      "ticker": "ORSTED",
+      "sources": [
+        "https://www.lse.co.uk/rns/216rsted-wins-auction-for-morgan-offshore-wind-agreement-for-lease-7a6n2h728oc37b8.html"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Signature de l'accord et du bail, contrat de soutien public et prix de l'électricité, coûts de financement et de construction, rentabilité, calendrier de raccordement ; vérifier décision finale d'investissement et contrats fournisseurs."
+    },
+    {
+      "id": "2026-12-17-br-bcb-growth-credit-outlook-revision",
+      "published_at": "2026-12-17T11:00:00Z",
+      "title": "Brésil : la banque centrale divise par deux sa prévision de croissance 2027",
+      "summary": "Le rapport de politique monétaire du 17 décembre, annoncé pour 8 h à Brasília et confirmé par deux médias brésiliens, ramène la croissance 2027 de 1,4 % à 0,7 %, celle de 2026 de 1,8 % à 1,7 % et la croissance nominale du crédit en 2027 de 8,8 % à 7,1 %. Investissement productif prévu à +0,5 % contre +1,5 % auparavant ; inflation 2027 prévue à 5,1 %, Selic maintenue à 13,75 % le 9 décembre. Risque de faiblesse de la demande et du crédit, notamment banques, immobilier, distribution et obligations locales. La nouvelle prévision de PIB rejoint déjà le consensus Focus ; elle n'est pas nécessairement une surprise de marché. Rapport intégral non consulté ; chiffres concordants de la presse.",
+      "priority": "medium",
+      "sources": [
+        "https://www1.folha.uol.com.br/mercado/2026/12/bc-reduz-pela-metade-projecao-de-crescimento-do-pib-em-2027-de-14-para-07.shtml",
+        "https://economia.uol.com.br/noticias/redacao/2026/12/17/relatorio-de-politica-monetaria-4t25.ghtm",
+        "https://www.moneytimes.com.br/ata-do-copom-e-nova-rodada-de-decisoes-de-juros-pelo-mundo-movimentam-a-semana-confira-a-agenda-jcav/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Inflation alimentaire et énergétique, El Niño, trajectoire budgétaire, change BRL, hausse des impayés ; vérifier rapport intégral, anticipations Focus, prochaine décision du Copom et résultats bancaires."
+    },
     {
       "id": "2026-12-17-94bd-incommunities-bank-funding-credit",
       "published_at": "2026-12-17T10:34:00Z",
@@ -675,46 +717,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Prévisions de direction et non résultats garantis. Vérifier coûts de mise en service, décisions d’investissement des clients, rentabilité par segment, trésorerie et conversion du carnet de commandes. Les projets hydrogène restent exposés au prix de l’électricité, aux subventions et aux reports de projets."
-    },
-    {
-      "id": "2026-12-16-stm-almae-optical-connectivity",
-      "published_at": "2026-12-16T06:00:00Z",
-      "title": "STMicroelectronics : accord Almae et plateforme photonique ST Lumiere pour les infrastructures IA",
-      "summary": "Communiqué du 16 décembre à 07 h CET : accord portant sur l’intégration de talents R&D, une licence technologique concédée uniquement à ST et des capacités de production d’Almae, spécialiste français des lasers en phosphure d’indium. ST lance ST Lumiere, qui associe lasers, photonique sur silicium, BiCMOS et mémoire embarquée, et prévoit une montée en capacité à Tours. L’intégration des technologies pourrait réduire la complexité de conception des interconnexions optiques et renforcer la position de ST auprès des opérateurs de centres de données. Elle complète l’acquisition récente de PICadvanced. Les retombées pour les équipementiers et fournisseurs de photonique restent conditionnelles.",
-      "priority": "high",
-      "ticker": "STM",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/16/3422336/0/en/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-the-industry-s-most-comprehensive-semiconductor-technology-platform-to-tackle-the-ai-infrastructure.html",
-        "https://sa.marketscreener.com/news/stmicro-to-buy-almae-laser-chip-technology-capacity-ce7850dfdf8bf12c"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Montant de l’accord et calendrier de production de masse non communiqués. Vérifier qualifications clients, commandes, rendement industriel, dépenses d’investissement, marges et concurrence. Transition optique progressive ; le cuivre reste utilisé à courte distance. Il ne s’agit pas de l’acquisition annoncée de l’intégralité d’Almae."
-    },
-    {
-      "id": "2026-12-16-in-december-flash-pmi-acceleration",
-      "published_at": "2026-12-16T05:05:00Z",
-      "title": "Inde : accélération de l’activité privée, PMI composite au plus haut depuis sept mois",
-      "summary": "Reuters rapporte le 16 décembre à 05 h 05 UTC que le PMI composite préliminaire HSBC/S&P Global de décembre atteint 58,2 contre 56,6 en novembre et 56,5 attendu. Les commandes nouvelles progressent au rythme le plus rapide depuis plus d’un an, les commandes étrangères depuis avril. Le PMI des services atteint 57,6 contre 56,0 selon Reuters. La demande accrue et les accords commerciaux récents avec les États-Unis et le Canada pourraient soutenir les revenus des industriels exportateurs et des prestataires de services indiens. L’amélioration des commandes ne se traduit pas encore par une accélération comparable de l’emploi et la confiance des entreprises recule.",
-      "priority": "medium",
-      "sources": [
-        "https://ca.marketscreener.com/news/india-business-growth-hits-7-month-high-but-confidence-dips-pmi-shows-ce7850dfdf89f721",
-        "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/resilient-growth-and-stubborn-inflation-five-things-to-watch-in-the-december-pmis"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquête préliminaire et non mesure du PIB; communiqué chiffré original non retrouvé, seconde source confirme le calendrier mais pas les nouveaux chiffres. Vérifier PMI définitifs, commandes réalisées, exportations, marges, inflation, politique monétaire et mise en œuvre effective des accords commerciaux. Exposition des ETF indiens aux secteurs domestiques et risque de change; aucune performance garantie."
-    },
-    {
-      "id": "2026-12-16-jp-november-trade-deficit-surprise",
-      "published_at": "2026-12-16T00:00:00Z",
-      "title": "Japon : déficit commercial de novembre environ deux fois supérieur aux attentes",
-      "summary": "Reuters rapporte le 16 décembre les données du ministère japonais des Finances : déficit commercial de novembre de 1 220 milliards JPY contre 602,1 milliards attendus selon son sondage; exportations +11,5 % sur un an contre +15,1 % attendus, importations +27,5 % contre +25,7 % attendus. La croissance des exportations reste positive, mais la facture des importations peut peser sur les marges des entreprises importatrices et le pouvoir d'achat. Expositions indirectes : yen, obligations souveraines japonaises, industrie exportatrice et acheteurs d'énergie. Effet sur les taux et le change non univoque.",
-      "priority": "medium",
-      "sources": [
-        "https://hk.marketscreener.com/news/japan-exports-rise-11-5-year-year-in-november-ce7850dfdd80f124",
-        "https://www.customs.go.jp/toukei/calendar/calend_e.htm"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Un seul mois, données nominales et potentiellement révisables; communiqué chiffré officiel non accessible au moment du contrôle, chiffres attribués au ministère par Reuters. Vérifier volumes, prix de l'énergie, ventilation sectorielle, compte courant, inflation et décision de la Banque du Japon. Ne pas extrapoler une trajectoire certaine du yen ou des taux."
     }
   ]
 }
