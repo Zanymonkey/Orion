@@ -32,6 +32,7 @@ import java.util.concurrent.TimeUnit;
 public final class ResearchActivity extends Activity {
     private static final int IMPORT_HISTORY = 1;
     private static final int IMPORT_CSV = 2;
+    private static final int EXPORT_TWSE = 3;
     private static final long IMPORT_TIMEOUT_MS = 15_000;
     // Process-wide cap: an unresponsive provider can ignore interruption and keep a slot.
     // No queue means a saturated provider cannot accumulate pending imports.
@@ -54,6 +55,15 @@ public final class ResearchActivity extends Activity {
     private Button localTwse;
     private TextView localTwseStatus;
     private String localTwseCode;
+    private Button exportTwse;
+    private TextView exportStatus;
+    private boolean exportPickerPending;
+    private static final class ExportRun {
+        FutureTask<Void> task;
+        Runnable timeout;
+    }
+    private ExportRun activeExport;
+    static final String EXPORT_TWSE_LABEL = "Exporter les séances TWSE en JSON";
     static final String LOCAL_TWSE_LABEL = "Analyser les séances TWSE conservées";
     record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
     @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
@@ -130,6 +140,14 @@ public final class ResearchActivity extends Activity {
             TextView historyHelp = new TextView(this);
             historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. Séances manquantes possibles ; aucune récupération automatique ni série ajustée.");
             content.addView(historyHelp);
+            exportTwse = new Button(this);
+            exportTwse.setText(EXPORT_TWSE_LABEL);
+            exportTwse.setEnabled(false);
+            exportTwse.setOnClickListener(v -> chooseTwseExport());
+            content.addView(exportTwse);
+            exportStatus = new TextView(this);
+            exportStatus.setText("Export non chiffré des cours publics conservés, sans positions. Choisissez un dossier privé sur cet appareil.");
+            content.addView(exportStatus);
         }
         cancelImport = new Button(this);
         cancelImport.setText("Annuler l’import");
@@ -190,7 +208,86 @@ public final class ResearchActivity extends Activity {
                 TwseDailyQuote.marketDate(java.time.Instant.now()));
         localTwseStatus.setText(status.text());
         localTwse.setEnabled(activeImport == null && status.ready());
+        exportTwse.setEnabled(activeImport == null && status.ready()
+                && !exportPickerPending && activeExport == null);
         return localTwse.isEnabled();
+    }
+
+    private void chooseTwseExport() {
+        refreshLocalTwse();
+        if (exportTwse == null || !exportTwse.isEnabled()) return;
+        exportPickerPending = true;
+        refreshLocalTwse();
+        exportStatus.setText("Choisissez un nouveau fichier privé. Le fournisseur de fichiers peut synchroniser ses dossiers.");
+        try {
+            startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("application/json")
+                    .putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+                    .putExtra(Intent.EXTRA_TITLE, "ORION-XTAI-" + localTwseCode + ".json"), EXPORT_TWSE);
+        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            exportPickerPending = false;
+            exportStatus.setText("Sélecteur de fichiers indisponible.");
+            refreshLocalTwse();
+        }
+    }
+
+    private void acceptTwseDestination(int resultCode, Intent data) {
+        // If Android recreated the activity while the picker was open, no
+        // pending user action is retained; never write in that case.
+        if (exportTwse == null || !exportPickerPending) return;
+        exportPickerPending = false;
+        Uri uri = data == null ? null : data.getData();
+        if (resultCode != RESULT_OK || uri == null || !"content".equals(uri.getScheme())) {
+            exportStatus.setText("Export annulé.");
+            refreshLocalTwse();
+            return;
+        }
+        refreshLocalTwse();
+        if (!exportTwse.isEnabled()) {
+            exportStatus.setText("Historique indisponible. Aucun contenu écrit ; le fichier choisi peut être vide.");
+            return;
+        }
+        ExportRun run = new ExportRun();
+        activeExport = run;
+        refreshLocalTwse();
+        exportStatus.setText("Écriture de l’historique…");
+        run.timeout = () -> {
+            if (activeExport == run) {
+                run.task.cancel(true);
+                finishTwseExport(run, "Écriture trop longue, résultat non confirmé. Ne réutilisez pas ce fichier ; choisissez un nouveau nom.");
+            }
+        };
+        run.task = new FutureTask<>(() -> {
+            String message;
+            try {
+                TwseQuoteActivity.writeHistory(this, localTwseCode,
+                        TwseDailyQuote.marketDate(java.time.Instant.now()),
+                        () -> getContentResolver().openOutputStream(uri, "wt"));
+                message = "Historique JSON enregistré. Vous pouvez l’importer dans ORION sur un autre appareil.";
+            } catch (IOException | RuntimeException failure) {
+                message = "Écriture non confirmée. Le fichier peut être vide ou incomplet ; choisissez un nouveau nom.";
+            }
+            String completed = message;
+            ui.post(() -> {
+                if (!isDestroyed() && !isFinishing()) finishTwseExport(run, completed);
+            });
+            return null;
+        });
+        try {
+            // Same process-wide bound as imports; no unbounded worker queue.
+            IMPORTS.execute(run.task);
+            ui.postDelayed(run.timeout, IMPORT_TIMEOUT_MS);
+        } catch (RejectedExecutionException saturated) {
+            finishTwseExport(run, "Deux opérations attendent leur fournisseur. Aucun contenu écrit ; réessayez avec un nouveau fichier.");
+        }
+    }
+
+    private void finishTwseExport(ExportRun run, String message) {
+        if (activeExport != run) return;
+        activeExport = null;
+        ui.removeCallbacks(run.timeout);
+        exportStatus.setText(message);
+        refreshLocalTwse();
     }
 
     private void setAudit(String details) {
@@ -284,6 +381,10 @@ public final class ResearchActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == EXPORT_TWSE) {
+            acceptTwseDestination(resultCode, data);
+            return;
+        }
         if ((requestCode != IMPORT_HISTORY && requestCode != IMPORT_CSV)
                 || resultCode != RESULT_OK || data == null) return;
         Uri uri = data.getData();
@@ -315,6 +416,7 @@ public final class ResearchActivity extends Activity {
         selectFile.setEnabled(false);
         selectCsv.setEnabled(false);
         if (localTwse != null) localTwse.setEnabled(false);
+        if (exportTwse != null) exportTwse.setEnabled(false);
         cancelImport.setVisibility(android.view.View.VISIBLE);
         run.timeout = () -> {
             if (activeImport == run)
@@ -393,6 +495,13 @@ public final class ResearchActivity extends Activity {
 
     @Override protected void onDestroy() {
         cancelImport("");
+        exportPickerPending = false;
+        if (activeExport != null) {
+            ExportRun run = activeExport;
+            activeExport = null;
+            ui.removeCallbacks(run.timeout);
+            run.task.cancel(true);
+        }
         super.onDestroy();
     }
 

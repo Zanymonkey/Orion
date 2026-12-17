@@ -23,6 +23,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.IOException;
 import java.io.StringReader;
 import java.net.URL;
@@ -224,10 +225,17 @@ public final class TwseQuoteActivity extends Activity {
     }
 
     // Same descriptive JSON contract as the private Python exporter. No network,
-    // no file publication, and no association to the portfolio.
+    // no automatic publication, and no association to the portfolio.
     static InputStream historyInput(Context context, String symbol, LocalDate today) throws IOException {
+        return new ByteArrayInputStream(historyBytes(context, symbol, today, false));
+    }
+
+    private static byte[] historyBytes(Context context, String symbol, LocalDate today,
+                                       boolean requireUsableExport) throws IOException {
         try {
             var entries = TwseQuoteCache.history(cachePrefs(context).getAll().get(historyKey(symbol)), symbol, today);
+            if (requireUsableExport && entries.size() < TwseQuoteCache.MIN_HISTORY)
+                throw new IOException("Historique local insuffisant.");
             JSONArray bars = new JSONArray();
             for (var entry : entries) {
                 TwseDailyQuote q = entry.quote();
@@ -239,9 +247,27 @@ public final class TwseQuoteActivity extends Activity {
             }
             JSONObject data = new JSONObject().put("symbol", "XTAI:" + symbol).put("currency", "TWD")
                     .put("source", PriceHistory.TWSE_ARCHIVE_SOURCE).put("adjusted", false).put("bars", bars);
-            return new ByteArrayInputStream(data.toString().getBytes(StandardCharsets.UTF_8));
+            return data.toString().getBytes(StandardCharsets.UTF_8);
         } catch (JSONException | RuntimeException invalid) {
             throw new IOException("Historique local indisponible.");
+        }
+    }
+
+    @FunctionalInterface interface HistoryOutput { OutputStream open() throws IOException; }
+
+    // Validate and capture one bounded snapshot before opening the destination.
+    // Success requires write, flush and close; a provider may leave a partial
+    // file on failure. No access to positions or other preferences.
+    static void writeHistory(Context context, String symbol, LocalDate today, HistoryOutput destination)
+            throws IOException {
+        byte[] payload = historyBytes(context, symbol, today, true);
+        if (Thread.currentThread().isInterrupted()) throw new IOException("Export interrompu.");
+        try (OutputStream output = destination.open()) {
+            if (output == null || Thread.currentThread().isInterrupted())
+                throw new IOException("Destination indisponible.");
+            output.write(payload);
+            output.flush();
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Export interrompu.");
         }
     }
 
