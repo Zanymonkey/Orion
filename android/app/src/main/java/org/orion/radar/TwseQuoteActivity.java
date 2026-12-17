@@ -215,6 +215,14 @@ public final class TwseQuoteActivity extends Activity {
 
     private static String historyKey(String symbol) { return "history:" + symbol; }
 
+    static TwseQuoteCache.HistoryStatus historyStatus(Context context, String symbol, LocalDate today) {
+        try {
+            return TwseQuoteCache.historyStatus(cachePrefs(context).getAll().get(historyKey(symbol)), symbol, today);
+        } catch (RuntimeException unavailable) {
+            return TwseQuoteCache.unavailableHistory();
+        }
+    }
+
     // Same descriptive JSON contract as the private Python exporter. No network,
     // no file publication, and no association to the portfolio.
     static InputStream historyInput(Context context, String symbol, LocalDate today) throws IOException {

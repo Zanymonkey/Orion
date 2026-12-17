@@ -52,6 +52,8 @@ public final class ResearchActivity extends Activity {
     private Button selectFile;
     private Button selectCsv;
     private Button localTwse;
+    private TextView localTwseStatus;
+    private String localTwseCode;
     static final String LOCAL_TWSE_LABEL = "Analyser les séances TWSE conservées";
     record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
     @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
@@ -111,12 +113,19 @@ public final class ResearchActivity extends Activity {
         selectCsv.setText("Importer un CSV de cours");
         selectCsv.setOnClickListener(v -> chooseFile(true));
         content.addView(selectCsv);
-        String twseCode = TwseDailyQuote.codeForRegistryKey(expectedSymbol);
-        if (!twseCode.isEmpty()) {
+        localTwseCode = TwseDailyQuote.codeForRegistryKey(expectedSymbol);
+        if (!localTwseCode.isEmpty()) {
+            localTwseStatus = new TextView(this);
+            content.addView(localTwseStatus);
             localTwse = new Button(this);
             localTwse.setText(LOCAL_TWSE_LABEL);
-            localTwse.setOnClickListener(v -> readHistory(() -> TwseQuoteActivity.historyInput(
-                    this, twseCode, TwseDailyQuote.marketDate(java.time.Instant.now())), null));
+            localTwse.setEnabled(false);
+            localTwse.setOnClickListener(v -> {
+                // Recheck because another activity may have erased the cache.
+                if (refreshLocalTwse())
+                    readHistory(() -> TwseQuoteActivity.historyInput(
+                            this, localTwseCode, TwseDailyQuote.marketDate(java.time.Instant.now())), null);
+            });
             content.addView(localTwse);
             TextView historyHelp = new TextView(this);
             historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. Séances manquantes possibles ; aucune récupération automatique ni série ajustée.");
@@ -168,6 +177,20 @@ public final class ResearchActivity extends Activity {
         content.addView(result);
         scroll.addView(content);
         setContentView(scroll);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        refreshLocalTwse();
+    }
+
+    private boolean refreshLocalTwse() {
+        if (localTwse == null) return false;
+        var status = TwseQuoteActivity.historyStatus(this, localTwseCode,
+                TwseDailyQuote.marketDate(java.time.Instant.now()));
+        localTwseStatus.setText(status.text());
+        localTwse.setEnabled(activeImport == null && status.ready());
+        return localTwse.isEnabled();
     }
 
     private void setAudit(String details) {
@@ -356,7 +379,7 @@ public final class ResearchActivity extends Activity {
         ui.removeCallbacks(run.timeout);
         selectFile.setEnabled(true);
         selectCsv.setEnabled(true);
-        if (localTwse != null) localTwse.setEnabled(true);
+        refreshLocalTwse();
         cancelImport.setVisibility(android.view.View.GONE);
     }
 
