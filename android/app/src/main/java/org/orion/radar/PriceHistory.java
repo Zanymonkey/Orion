@@ -17,6 +17,11 @@ import java.util.List;
 
 record PriceHistory(String symbol, String currency, String source, boolean adjusted,
                     List<PriceResearch.Bar> bars, String sha256, boolean declaredRaw) {
+    // Exact declared source emitted by export_twse_history.py. This is a format
+    // check, not authentication of the file or of the original exchange bytes.
+    static final String TWSE_ARCHIVE_SOURCE = "TWSE / FSC, jeu 11549 (2017), https://data.gov.tw/en/datasets/11549 ; "
+            + "Open Government Data License v1.0, https://data.gov.tw/license ; "
+            + "OHLC bruts non certifiés pour les seuils ; séances disponibles uniquement.";
     private static final int MAX_BYTES = 5_000_000;
     private static final int MAX_BARS = 20_000;
 
@@ -31,6 +36,12 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
         String currency = text(data, "currency", 3);
         String source = text(data, "source", 500);
         if (!currency.matches("[A-Z]{3}")) throw new JSONException("Devise invalide.");
+        boolean twseArchive = TWSE_ARCHIVE_SOURCE.equals(source);
+        if (twseArchive && (!("XTAI:2330".equals(symbol) || "XTAI:2317".equals(symbol))
+                || !"TWD".equals(currency) || !Boolean.FALSE.equals(data.opt("adjusted"))
+                || data.has("price_basis"))) {
+            throw new JSONException("Métadonnées de l’archive TWSE incompatibles.");
+        }
         JSONArray rows = data.getJSONArray("bars");
         if (rows.length() < 15 || rows.length() > MAX_BARS) {
             throw new JSONException("Le fichier doit contenir entre 15 et 20 000 séances.");
@@ -39,7 +50,17 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.getJSONObject(i);
             String date = text(row, "date", 10);
-            bars.add(new PriceResearch.Bar(HistoryInput.sessionDate(date, today), number(row, "open"),
+            LocalDate session = HistoryInput.sessionDate(date, today);
+            if (twseArchive) {
+                Object hash = row.opt("csv_sha256"), hint = row.opt("comparison_hint");
+                if (session.isBefore(TwseDailyQuote.FIRST_LICENSED_SESSION)
+                        || !(hash instanceof String digest && digest.matches("[0-9a-f]{64}"))
+                        || !("unknown".equals(hint) || "not_compared".equals(hint)
+                             || "unflagged_numeric".equals(hint))) {
+                    throw new JSONException("Provenance ou séance de l’archive TWSE invalide.");
+                }
+            }
+            bars.add(new PriceResearch.Bar(session, number(row, "open"),
                     number(row, "high"), number(row, "low"), number(row, "close")));
         }
         PriceResearch.validate(bars);
@@ -61,6 +82,8 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
         String cleanCurrency = text(metadata, "currency", 3);
         String cleanSource = text(metadata, "source", 500);
         if (!cleanCurrency.matches("[A-Z]{3}")) throw new JSONException("Devise invalide.");
+        if (TWSE_ARCHIVE_SOURCE.equals(cleanSource))
+            throw new JSONException("L’archive TWSE documentée doit être importée au format JSON.");
         byte[] bytes = readBytes(input);
         return new PriceHistory(cleanSymbol, cleanCurrency, cleanSource, adjusted,
                 CsvPriceHistory.parse(bytes, today), digest(bytes), declaredRaw);
@@ -68,6 +91,7 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
 
     boolean canAssociatePosition() {
         return declaredRaw && !adjusted && !TwseDailyQuote.POSITION_SOURCE.equals(source)
+                && !TWSE_ARCHIVE_SOURCE.equals(source)
                 && HistorySelection.acceptsCurrency("", symbol, currency);
     }
 

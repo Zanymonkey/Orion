@@ -375,6 +375,8 @@ public final class ResearchActivity extends Activity {
                 .append("\nRSI 14 / ATR 14 : ").append(price(indicators.rsi())).append(" / ").append(price(indicators.atr()))
                 .append("\nMM20 / MM50 / MM200 : ").append(price(indicators.sma20())).append(" / ")
                 .append(price(indicators.sma50())).append(" / ").append(price(indicators.sma200()));
+        if (PriceHistory.TWSE_ARCHIVE_SOURCE.equals(data.source()))
+            report.append("\nArchive TWSE : format des empreintes et marqueurs contrôlé ; origine et exactitude non authentifiées.");
         long age = ChronoUnit.DAYS.between(last.date(), today);
         PriceResearch.Plan plan = PriceResearchAudit.currentCandidate(data.adjusted(), age, analysis);
         if (!data.canAssociatePosition())
