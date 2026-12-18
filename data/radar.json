@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-18T21:19:05.709871+00:00",
+  "checked_at": "2026-12-18T21:53:23.764794+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-18T21:19:05.709871+00:00"
+      "last_ok_at": "2026-12-18T21:53:23.764794+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-18T21:19:05.709871+00:00"
+      "last_ok_at": "2026-12-18T21:53:23.764794+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -20,18 +20,48 @@
     "TWSE/FSC — informations réglementaires (jeu 18415)": {
       "ok": true,
       "entries": 0,
-      "last_ok_at": "2026-12-18T21:19:05.709871+00:00",
+      "last_ok_at": "2026-12-18T21:53:23.764794+00:00",
       "edition_date": "2026-12-19"
     },
     "GlobeNewswire": {
-      "ok": false,
-      "last_ok_at": "2026-12-18T06:41:50.186875+00:00",
-      "error": "HTTPError",
-      "error_kind": "http",
-      "http_status": 403
+      "ok": true,
+      "entries": 20,
+      "last_ok_at": "2026-12-18T21:53:23.764794+00:00"
     }
   },
   "items": [
+    {
+      "id": "c84703f89b43cc7ff4bd1b89d60984c2614705466cb5e7a0d7f8994a18e8749a",
+      "title": "Adjustment of full-year guidance for 2026 following the adoption of France’s 2027 Finance Bill",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424655/0/en/adjustment-of-full-year-guidance-for-2026-following-the-adoption-of-france-s-2027-finance-bill.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T20:45:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "c5bf4f7b4a44438eac60f18f25746f4bc3609ff9fbb2c8cdaf284dee7ebf0357",
+      "title": "Révision des perspectives 2026 suite à l’adoption de la loi de finances française 2027",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424655/0/fr/r%C3%A9vision-des-perspectives-2026-suite-%C3%A0-l-adoption-de-la-loi-de-finances-fran%C3%A7aise-2027.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T20:45:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "17c4aee9c48982f5f6c11a52643c2b87556b31d67982a3411c269ed4bf65bb14",
+      "title": "First Half of Fiscal Year 2026 Unaudited Financial Results",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424626/0/en/first-half-of-fiscal-year-2026-unaudited-financial-results.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T18:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "c750928dbaf852b7e2c477c081449d0ae0682bea6641d08d2ec10c929c9e8f6f",
+      "title": "CSPi Reports Fiscal 2026 Fourth Quarter and Full-Year Results; Enters Fiscal 2027 with Record Backlog and Continued Growth in AZT PROTECT",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424462/22427/en/cspi-reports-fiscal-2026-fourth-quarter-and-full-year-results-enters-fiscal-2027-with-record-backlog-and-continued-growth-in-azt-protect.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T14:38:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "b3c0dd7ff87b09e1e1eced9d3284a8de4f46c1990a536d6ba92f613fbc13c2b5",
       "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
@@ -41,11 +71,91 @@
       "status": "unreviewed"
     },
     {
+      "id": "fd6bdb5d543b96b41c73ee78402575724bf097da5af556a26beb33c41a912c20",
+      "title": "Winnebago Industries Reports First Quarter Fiscal 2027 Results",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424281/0/en/winnebago-industries-reports-first-quarter-fiscal-2027-results.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T12:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "a58774e91956a3f2e45cf5eca1532cb8b9796f8ceb35043ae15d400af6856404",
+      "title": "Update on 2026 guidance following supply chain disruption",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424265/0/en/update-on-2026-guidance-following-supply-chain-disruption.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T11:41:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "deb413627ea8badc230cfe09f4feaa83529c386da8c519c827e02dee2cd40a09",
+      "title": "Here Announces Unaudited Financial Results for the First Quarter of Fiscal Year 2027",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424220/0/en/here-announces-unaudited-financial-results-for-the-first-quarter-of-fiscal-year-2027.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T10:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
       "id": "1034956f8fa3a1d252788109c956dd511ef3a9b81fd11474bd01068ff5e35312",
       "title": "ECB wage tracker at 2.7% in 2027",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
       "source": "ECB",
       "published": "2026-12-18T09:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "8065ae5a48b062367573b8fc736f273cb1774c912957685de6f43e5ea34dc729",
+      "title": "EXEL Industries: Full-year 2025–2026 results",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424187/0/en/exel-industries-full-year-2025-2026-results.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T07:06:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "cbb25c2357639c8e223da18d5a2b8285dc51433c0180ecb34367d5006b5e694c",
+      "title": "EXEL Industries : Résultats annuels 2025–2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424187/0/fr/exel-industries-r%C3%A9sultats-annuels-2025-2026.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T07:06:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "e7b80cd67097cc09b531cce369d0af8c89f8736a155b8a1fd8d829f911349e71",
+      "title": "SkiStar AB Delårsrapport september 2026-november 2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424172/0/sv/skistar-ab-del%C3%A5rsrapport-september-2026-november-2026.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T06:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "fb7806d8aa80e64e876879a6a5a8b302328e3baafa4d386207cfc4172af3d4a3",
+      "title": "SkiStar AB Interim Report September 2026-November 2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/18/3424172/0/en/skistar-ab-interim-report-september-2026-november-2026.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-18T06:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "9d51d26c45aaf725bfab8f7af7b8b3441cd35c3d0dad526baecce3b1ed911ec7",
+      "title": "Progress Software Announces Preliminary Fourth Quarter and Fiscal Year 2026 Results",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3424048/0/en/progress-software-announces-preliminary-fourth-quarter-and-fiscal-year-2026-results.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T21:05:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ab1da34ce28f1ef822abb59cad12639d2bf07b9a3b4676cfafeba35a3089c0fd",
+      "title": "Mission Produce® Announces Fiscal 2026 Fourth Quarter and Full Year Financial Results",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3424056/0/en/mission-produce-announces-fiscal-2026-fourth-quarter-and-full-year-financial-results.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T21:05:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "8f3e6679ae088c43394320c86d388a388bdff55d1b0014dd66a98bd06efb4f2d",
+      "title": "Micron Technology, Inc. Reports Record Results for the First Quarter of Fiscal 2027",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T21:01:00+00:00",
       "status": "unreviewed"
     },
     {
@@ -62,6 +172,54 @@
       "url": "https://www.globenewswire.com/news-release/2026/12/17/3423929/0/en/ims-legal-strategies-appoints-jason-paru-as-chief-financial-officer-to-advance-growth-and-operational-excellence.html",
       "source": "GlobeNewswire",
       "published": "2026-12-17T17:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "321a848dbf4c25a6b97f05588256415acc35bd8a0bd79dce72f5c85231f8c504",
+      "title": "Haffner Energy publie ses résultats semestriels au 30/09/2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423933/0/fr/haffner-energy-publie-ses-r%C3%A9sultats-semestriels-au-30-09-2026.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T17:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "e4ba6fda9066452721b1f38e095a89dd766f9b0c27ae97934141625f4347adde",
+      "title": "Haffner Energy announces its 2026–2027 half-year results",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423933/0/en/haffner-energy-announces-its-2026-2027-half-year-results.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T17:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "f8a26e22134355b7a0c1c2d4c5311b8a85fb49516311f982edc1cf9ddc9cf55c",
+      "title": "Nextensa creates new subscription right plan",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423912/0/en/nextensa-creates-new-subscription-right-plan.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T16:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "bd5240c137a4a1f18da5915384e672cd60afa12f88bcdffb1f7ea6e57d320493",
+      "title": "Nextensa creëert nieuw inschrijvingrechtensplan",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423912/0/nl/nextensa-cre%C3%ABert-nieuw-inschrijvingrechtensplan.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T16:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "0c61d3e7ec2b432ecaf412186b8921882bfbfada5e39cefb5f2fd56d0d06f543",
+      "title": "Nextensa crée un nouveau plan de droits de souscription",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423912/0/fr/nextensa-cr%C3%A9e-un-nouveau-plan-de-droits-de-souscription.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T16:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "0e000a177ca43096b0230d4a61bc8c9b8e226a552dd7e517a2544aec2fde7c8b",
+      "title": "VINCI Autoroutes and VINCI Airports traffic in November 2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423893/0/en/vinci-autoroutes-and-vinci-airports-traffic-in-november-2026.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T16:45:00+00:00",
       "status": "unreviewed"
     },
     {
@@ -784,7 +942,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-19",
-    "last_ok_at": "2026-12-18T21:19:05.709871+00:00",
+    "last_ok_at": "2026-12-18T21:53:23.764794+00:00",
     "distinct_issuer_codes": 65
   }
 }
