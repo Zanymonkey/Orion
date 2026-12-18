@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T09:58:51Z",
+  "updated_at": "2026-12-18T10:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-18-cbr-hold-hawkish-guidance",
+      "published_at": "2026-12-18T10:30:00Z",
+      "title": "Russie : taux maintenu à 14 % et risque de resserrement en 2027",
+      "summary": "Selon le Wall Street Journal, la Banque de Russie maintient son taux à 14 % et indique que de nouvelles hausses pourraient être nécessaires selon l’évolution de l’inflation. Le maintien était attendu ; le changement de ton constitue le signal. La série officielle indique une inflation annuelle de 7,29 % en novembre contre 6,87 % en octobre. Un crédit durablement cher pourrait freiner l’investissement et accroître le risque de refinancement ; effets indirects possibles sur les exportateurs de matières premières et le rouble. L’horaire est celui de la décision prévu au calendrier officiel.",
+      "priority": "medium",
+      "sources": [
+        "https://www.wsj.com/pro/central-banking/russias-central-bank-warns-of-rate-rises-in-2027-e4788d6f",
+        "https://www.cbr.ru/eng/hd_base/infl/",
+        "https://www.cbr.ru/eng/press/keypr"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Le texte intégral de la nouvelle décision n’a pas pu être ouvert ; le changement de ton est rapporté par le WSJ. Vérifier le communiqué officiel, les anticipations d’inflation et la conférence du gouverneur. Sanctions et accès aux actifs russes ; aucune indication de hausse effective future."
+    },
+    {
+      "id": "2026-12-18-dau-barani-commissioning-delay",
+      "published_at": "2026-12-18T10:30:00Z",
+      "title": "Desert Gold : chantier Barani East à 57 % et report de la première récupération d’or",
+      "summary": "Desert Gold annonce que le génie civil de son usine gravimétrique de 200 tonnes/jour au Mali est achevé à environ 57 %. La mise en service doit débuter en janvier 2027 et la première récupération d’or est désormais visée au T1 2027, contre le T4 2026 dans le communiqué du 16 septembre. La livraison des équipements était déjà annoncée en septembre. Le décalage reporte les flux de trésorerie potentiels et augmente l’exposition aux coûts de chantier.",
+      "priority": "medium",
+      "ticker": "DAU (TSXV), DAUGF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373690-desert-gold-provides-barani-east-gravity-plant-construction-update/",
+        "https://www.newsfilecorp.com/release/329223",
+        "https://www.newsfile-prod.tmx.cloud/release/314518/Desert-Gold-Provides-Barani-Mine-Construction-Update"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Pas de réserves établies ni d’étude de faisabilité démontrant la rentabilité de cette usine autonome. Vérifier financement, sécurité au Mali, eau, combustible, rendement métallurgique, calendrier et montée en cadence. Première récupération distincte de production commerciale."
+    },
+    {
+      "id": "2026-12-18-utl-w1m-disposal",
+      "published_at": "2026-12-18T10:01:00Z",
+      "title": "UIL : annonce de cession de sa participation dans W1M",
+      "summary": "Un avis RNS annonce la cession d’intérêts dans W1M. Cette participation représentait 24,4 % des actifs du véhicule au 30 septembre selon l’AIC. Une réalisation d’actifs de cette ampleur pourrait faciliter la réduction du levier et la préparation du remboursement des actions de préférence à rendement nul de 2028, avant le projet de retrait de cote annoncé en septembre. Le titre de l’avis est vérifié ; les modalités détaillées de la nouvelle opération ne le sont pas.",
+      "priority": "medium",
+      "ticker": "UTL (LSE), UTLI",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/uil-limited-di---utl/portfolio-update-disposal-of-interests-in-w1m-/9933797",
+        "https://www.theaic.co.uk/companydata/uil/portfolio",
+        "https://www.investormeetcompany.com/companies/uil-limited/rns/4894387/view"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Vérifier prix de cession, contrepartie, conditions suspensives, calendrier, produit net, dette et affectation effective des fonds. Une cession annoncée ne garantit pas sa finalisation. Risque de liquidité et de décote sur actif net."
+    },
+    {
+      "id": "2026-12-18-here-q1fy27-revenue-loss",
+      "published_at": "2026-12-18T10:00:00Z",
+      "title": "Here Group : contraction de 30,6 % des ventes et aggravation annuelle des pertes",
+      "summary": "Au T1 de l’exercice 2027, le fabricant de jouets de collection publie un chiffre d’affaires de 88,2 M RMB contre 127,1 M RMB un an plus tôt et une perte nette des activités poursuivies de 39,5 M RMB contre 25,8 M RMB. La perte nette ajustée s’élève à 30,5 M RMB contre 17,1 M RMB. Le groupe évoque une demande faible et réduit le rythme de ses lancements. Signal de risque sur la monétisation des licences, les stocks et les distributeurs, sans extrapolation automatique à tout le secteur.",
+      "priority": "medium",
+      "ticker": "HERE (NASDAQ)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373682-here-announces-unaudited-financial-results-for-the-first-quarter-of-fiscal-year-2027/",
+        "https://www.streetinsider.com/Globe%2BNewswire/25802983.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Comptes non audités ; vérifier consommation de trésorerie, stocks, rentabilité par licence, ventes et coûts commerciaux. La perte séquentielle s’est réduite, mais le trimestre précédent comportait une dépréciation importante. Risques de concurrence et de demande."
+    },
     {
       "id": "2026-12-18-ecb-october-current-account-goods-surplus",
       "published_at": "2026-12-18T09:00:00Z",
@@ -663,60 +721,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Coûts unitaires supérieurs au prix contractuel actuel, consommation de trésorerie, dilution, conversion des réservations en contrats fermes et montée en cadence ; vérifier les marges et les flux de trésorerie futurs."
-    },
-    {
-      "id": "2026-12-17-smxt-us-solar-panel-jv",
-      "published_at": "2026-12-17T12:30:00Z",
-      "title": "SolarMax Technology : création d’une coentreprise américaine de fabrication photovoltaïque",
-      "summary": "SolarMax (65 %) et AI Solar Energy (35 %) créent SolarMax Panel Manufacturing en Californie. La direction vise jusqu’à 120 M USD de revenus de cette activité sur ses douze premiers mois complets ; le partenaire fournit la majorité du capital initial selon le communiqué. Diversification vers l’assemblage domestique pour des marques tierces. SolarMax a annoncé un CA de 6,7 M USD et une perte nette de 4,2 M USD au T3 2026 ; l’objectif du projet n’est ni un carnet ferme ni une prévision de bénéfice.",
-      "priority": "medium",
-      "ticker": "SMXT",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/17/3423418/0/en/solarmax-technology-expands-into-u-s-solar-panel-manufacturing-with-formation-of-majority-owned-venture.html",
-        "https://www.globenewswire.com/news-release/2026/11/16/3404210/0/en/solarmax-technology-reports-third-quarter-2026-financial-results.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Clients et commandes non détaillés, capacité, calendrier de démarrage, marges de sous-traitance, financement, droits de douane et dilution ; vérifier dépôts SEC et contrats fermes."
-    },
-    {
-      "id": "2026-12-17-ar-fertil-pampa-urea-idb-financing",
-      "published_at": "2026-12-17T12:00:00Z",
-      "title": "Argentine : financement multilatéral du complexe d’urée Fertil Pampa",
-      "summary": "IDB Invest annonce jusqu’à 792,5 M USD de financement d’un complexe d’engrais de 2,7 Md USD à Bahía Blanca ; IFC devrait apporter un financement parallèle équivalent, pour un total jusqu’à 1,585 Md USD. Capacité projetée de 2,1 Mt d’urée par an ; environ 65 % destinés aux marchés régionaux. Substitution potentielle des importations, commandes industrielles et demande de gaz, concurrence accrue pour les exportateurs d’engrais ; aucune attribution de marché fournisseur confirmée.",
-      "priority": "medium",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/17/3423387/0/en/new-2-7-billion-fertilizer-project-in-argentina-receives-nearly-800-million-in-financing-from-idb-invest.html"
-      ],
-      "horizon": "24–60 mois et au-delà",
-      "risks": "Décaissements et apport de fonds propres, coûts du gaz, construction, prix de l’urée, change et politique argentine ; vérifier calendrier de mise en service et contrats d’achat."
-    },
-    {
-      "id": "2026-12-17-boe-bank-rate-hold-4pct",
-      "published_at": "2026-12-17T12:00:00Z",
-      "title": "Banque d’Angleterre : maintien surprise du taux directeur à 4 %",
-      "summary": "Le 17 décembre à midi GMT, le MPC maintient le taux à 4 % par 5 voix contre 4, alors que le marché anticipait largement une hausse à 4,25 %. Inflation de novembre à 3,6 %, pic désormais attendu autour de 4 % mi-2027. Une hausse dès février reste possible. Soutien relatif aux emprunteurs et actifs sensibles aux taux britanniques ; risque de pression sur GBP et d’inflation durable. Exposition : gilts, immobilier et banques britanniques.",
-      "priority": "high",
-      "sources": [
-        "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
-        "https://apnews.com/article/e59bc5a2204dde2a0505c7ff15b7b144"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Prix du pétrole et du gaz, salaires, inflation des services, change et divergence avec la Fed/BCE ; vérifier décision du 4 février 2027 et courbe des gilts. Ce maintien n’est pas un cycle de baisse."
-    },
-    {
-      "id": "2026-12-17-sei-uruguay-off1-injunction-seismic-pause",
-      "published_at": "2026-12-17T11:24:00Z",
-      "title": "Sintana Energy : confirmation de la suspension des acquisitions sismiques offshore en Uruguay",
-      "summary": "Le communiqué réglementaire du 17 décembre à 11 h 24 GMT confirme l'effet opérationnel de l'injonction provisoire du 16 décembre : arrêt de l'acquisition sismique sur AREA OFF-1 ; traitement et interprétation des données déjà acquises autorisés. Sintana détient 40 % non opérés et Chevron prend en charge les coûts anticipés du programme sismique. Les acteurs préparent des recours au plus tard le 28 décembre. Risque de retard de décision de forage et de valorisation du projet ; exposition indirecte pour les opérateurs et prestataires sismiques, dont Viridien.",
-      "priority": "medium",
-      "ticker": "SEI",
-      "sources": [
-        "https://www.lse.co.uk/rns/SEI/uruguay-8211-interim-injunction-3pj4j4nggjmhc9z.html",
-        "https://www.ancap.com.uy/22332/1/posicion-de-ancap-ante-la-medida-cautelar-sobre-la-exploracion-offshore.html",
-        "https://splash247.com/uruguay-court-orders-halt-to-offshore-oil-exploration/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Injonction provisoire, pas d'annulation définitive ; durée de la procédure inconnue, calendrier sismique et forage, coûts de remobilisation, recours et conditions contractuelles ; vérifier dépôt des appels et décision de reprise. Aucune découverte commerciale établie."
     }
   ]
 }
