@@ -81,7 +81,21 @@ function priceImportView(){
   const lines=[d.symbol+' · '+d.currency,'Source déclarée : '+d.source,d.bars.length+' séances · Dernière séance : '+d.bars.at(-1).date,'Cours : '+format(r.close),'RSI : '+format(r.rsi),'ATR : '+format(r.atr),'MM20 / MM50 : '+format(r.sma20)+' / '+format(r.sma50),'Support / résistance (séances disponibles, hors dernière) : '+format(r.support)+' / '+format(r.resistance)];
   if(PrivateHistory.planAllowed(d,r,now))lines.push('Candidat expérimental : entrée '+format(r.close)+' · SL '+format(r.stop)+' · TP1 '+format(r.tp1)+' · TP2 '+format(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');
   if(d.twse)lines.push('Archive TWSE brute : consultation descriptive seulement. Séances manquantes possibles ; aucune comparabilité certifiée.');
-  lines.push('Données déclarées par utilisateur, non vérifiées. Pas de validation fondamentale ni de backtest.');out.replaceChildren();for(const line of lines){const p=document.createElement('p');p.textContent=line;out.append(p)}
+  lines.push('Données déclarées par utilisateur, non vérifiées. Pas de validation fondamentale.');out.replaceChildren();for(const line of lines){const p=document.createElement('p');p.textContent=line;out.append(p)}
+  const note=document.createElement('p');note.textContent='Backtest historique expérimental : 62 à 2 000 séances ajustées déclarées, hors archives TWSE brutes. Ni prévision ni ordre.';out.append(note);
+  if(PrivateHistory.backtestAllowed(d)){
+   const button=document.createElement('button'),report=document.createElement('article');
+   button.textContent='Simuler le backtest local';out.append(button,report);
+   button.onclick=()=>{try{const b=PrivateHistory.backtest(d),pct=x=>fmt(x*100)+' %';
+    report.replaceChildren();const values=['Capital fictif : 10 000 '+d.currency+' · risque brut 1 % · frais 0,1 % par opération',
+     'Fenêtre simulée : '+d.bars[60].date+' → '+d.bars.at(-1).date+' ('+b.observations+' séances)',
+     'Rendement net simulé : '+pct(b.return_fraction),'Référence achat-conservation (frais inclus) : '+pct(b.benchmark_fraction),
+     'Drawdown maximal : '+pct(b.max_drawdown),'Transactions closes : '+b.trades.length,
+     'Position simulée ouverte en fin : '+(b.open_position?'oui (valorisée nette de frais estimés)':'non'),
+     'Signal à la clôture précédente, entrée à l’ouverture suivante ; stop prioritaire si deux seuils touchés. Hors spread, liquidité, fiscalité et glissement. Le risque brut exclut frais et gaps. Ajustements et exhaustivité non certifiés.'];
+    for(const value of values){const p=document.createElement('p');p.textContent=value;report.append(p)}
+   }catch(e){report.textContent=e.message}};
+  }else note.textContent+=' Simulation indisponible pour ce fichier.';
  }catch(e){if(ticket===revision&&input.isConnected)out.textContent=e.message;}finally{if(ticket===revision)input.value='';}};
 }
 
