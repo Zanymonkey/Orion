@@ -43,6 +43,31 @@ const PrivatePortfolio = (function portfolioFactory(){
   }
   return {invalid,positions};
  }
- return {summarize};
+ // Explicit, ephemeral reference estimate, never a mark, P/L or threshold observation.
+ function referenceEstimate(trades,d,now,confirmed){
+  if(confirmed!==true)return {status:"confirmation_required",positions:[]};
+  // A declared raw basis is necessary, not proof. Exclude all XTAI, even if a different source is declared.
+  if(!d||d.raw!==true||d.adjusted!==false||d.twse!==false||typeof d.symbol!=="string"||! /^[A-Z0-9]{4}:[A-Z0-9][A-Z0-9._-]{0,31}$/.test(d.symbol)||d.symbol.startsWith("XTAI:")||! /^[A-Z]{3}$/.test(d.currency)||!Array.isArray(d.bars))return {status:"incompatible",positions:[]};
+  const b=d.bars.at(-1),cutoff=Date.parse(b?.date);
+  if(!b||typeof b.date!=="string"||! /^\d{4}-\d{2}-\d{2}$/.test(b.date)||!Number.isFinite(cutoff)||new Date(cutoff).toISOString().slice(0,10)!==b.date||!Number.isFinite(b.close)||b.close<=0||!Number.isFinite(now)||now<cutoff||now-cutoff>7*86400000)return {status:"stale_or_invalid",positions:[]};
+  const summary=summarize(trades);
+  if(summary.invalid)return {status:"invalid_journal",positions:[]};
+  const positions=[],blocked=new Set();
+  for(const x of trades){
+   if(x.asset!==d.symbol||x.currency!==d.currency)continue;
+   const time=Date.parse(x.date),iso=new Date(time).toISOString();
+   if((iso!==x.date&&iso.replace(/\.000Z$/,"Z")!==x.date)||time>=cutoff)blocked.add(JSON.stringify([x.asset,x.account??null,x.currency]));
+  }
+  let excluded=0;
+  for(const p of summary.positions){
+   if(p.asset!==d.symbol||p.currency!==d.currency)continue;
+   // Do not apply a close to a quantity that changed during or after that UTC date.
+   if(p.status!=="open"||blocked.has(JSON.stringify([p.asset,p.account,p.currency]))){excluded++;continue;}
+   const qty=decimal(p.quantity),price=decimal(b.close);
+   positions.push({...p,referenceValue:display({units:qty.units*price.units,scale:qty.scale+price.scale})});
+  }
+  return {status:positions.length?"ok":"no_eligible_position",positions,excluded,date:b.date,close:String(b.close)};
+ }
+ return {summarize,referenceEstimate};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;

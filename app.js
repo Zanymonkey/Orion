@@ -102,6 +102,7 @@ function priceImportView(){
   if(PrivateHistory.planAllowed(d,r,now))lines.push('Candidat expérimental : entrée '+format(r.close)+' · SL '+format(r.stop)+' · TP1 '+format(r.tp1)+' · TP2 '+format(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');
   if(d.twse)lines.push('Archive TWSE brute : consultation descriptive seulement. Séances manquantes possibles ; aucune comparabilité certifiée.');
   lines.push('Données déclarées par utilisateur, non vérifiées. Pas de validation fondamentale.');out.replaceChildren();for(const line of lines){const p=document.createElement('p');p.textContent=line;out.append(p)}
+  positionReferenceView(out,d);
   const note=document.createElement('p');note.textContent='Backtest historique expérimental : 62 à 2 000 séances ajustées déclarées, hors archives TWSE brutes. Ni prévision ni ordre.';out.append(note);
   if(PrivateHistory.backtestAllowed(d)){
    const button=document.createElement('button'),report=document.createElement('article');
@@ -117,6 +118,27 @@ function priceImportView(){
    }catch(e){report.textContent=e.message}};
   }else note.textContent+=' Simulation indisponible pour ce fichier.';
  }catch(e){if(ticket===revision&&input.isConnected)out.textContent=e.message;}finally{if(ticket===revision)input.value='';}};
+}
+
+function positionReferenceView(out,d){
+ const sec=document.createElement('section'),h=document.createElement('h3'),note=document.createElement('p'),button=document.createElement('button'),report=document.createElement('div');
+ h.textContent='Estimation indicative des positions du journal';
+ note.textContent='Uniquement si le libellé exact place:ticker et la devise concordent, avec clôture brute déclarée datant d’au plus 168 h (date UTC), hors TWSE. Confirmez que le titre, la devise et les unités de cotation correspondent réellement aux positions et que les opérations sur titres ont été prises en compte. Quantité actuelle × clôture importée : ni valorisation certifiée, ni prix de revient, ni alerte. Aucun enregistrement.';
+ button.textContent='Confirmer la comparabilité et calculer localement';
+ sec.append(h,note,button,report);out.append(sec);
+ button.onclick=()=>{
+  report.replaceChildren();
+  try{
+   const result=PrivatePortfolio.referenceEstimate(db.trades,d,Date.now(),true);
+   const add=value=>{const p=document.createElement('p');p.textContent=value;report.append(p)};
+   if(result.status!=='ok'){
+    add(({incompatible:'Historique non admissible : clôture brute explicite et identité qualifiée hors TWSE requises.',stale_or_invalid:'Clôture invalide, future ou périmée.',invalid_journal:'Journal invalide : estimation suspendue.',no_eligible_position:'Aucun solde positif concordant et cohérent, sans transaction à partir de la date UTC de la clôture.',confirmation_required:'Confirmation requise.'})[result.status]||'Estimation indisponible.');return;
+   }
+   add('Clôture déclarée : '+result.date+' · '+result.close+' '+d.currency+' · Source déclarée : '+d.source);
+   for(const p of result.positions)add(p.asset+' · '+(p.account===null?'Compte absent':p.account||'Compte vide')+' · '+p.quantity+' × '+result.close+' = '+p.referenceValue+' '+p.currency+' (indicatif)');
+   if(result.excluded)add(result.excluded+' groupe(s) concordant(s) exclu(s) : solde nul, historique incomplet ou date de transaction incompatible.');
+  }catch(e){report.textContent='Estimation indisponible.';}
+ };
 }
 
 async function loadStrategicAlerts(el){
