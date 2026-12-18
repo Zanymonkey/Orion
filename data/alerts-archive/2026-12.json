@@ -2,6 +2,51 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-novelis-bay-minette-first-ingots",
+      "published_at": "2026-12-17T20:06:00Z",
+      "title": "Novelis / Hindalco : premiers lingots d'aluminium coulés à Bay Minette",
+      "summary": "Novelis annonce les premiers lingots coulés dans sa nouvelle usine intégrée de recyclage et laminage en Alabama, après la première bobine laminée à froid en septembre. Projet de 5 Md USD, capacité nominale de 600 000 tonnes/an, démarrage commercial toujours visé au T2 2027. La mise en service réduit progressivement le risque d'exécution et pourrait augmenter l'offre nord-américaine de produits laminés pour emballages et automobile. Exposition de la maison mère Hindalco (Inde), ainsi que de la dette Novelis. Effets indirects possibles sur la concurrence, les primes régionales et l'approvisionnement en aluminium recyclé.",
+      "priority": "medium",
+      "ticker": "HINDALCO",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/novelis-reaches-new-milestone-at-alabama-manufacturing-facility-302971205.html",
+        "https://novelis.com/news/bay-minette-aluminum-plant-first-coil/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Jalon technique prévu, pas encore de production commerciale ni de rentabilité démontrée. Vérifier qualification clients, laminage à chaud, cadence, coûts, dette, prix de l'énergie et disponibilité des déchets d'aluminium."
+    },
+    {
+      "id": "2026-12-17-inx-second-2027-sow",
+      "published_at": "2026-12-17T18:59:00Z",
+      "title": "Intouch Insight : deuxième contrat de services, 5 M CAD de revenus supplémentaires attendus en 2027",
+      "summary": "Intouch annonce le 17 décembre la signature d'un second contrat de prestations avec le même client nord-américain que celui annoncé le 14 décembre. Les audits mensuels des sites américains pourraient générer 3,5 M USD, soit environ 5 M CAD en 2027, portant les revenus attendus des deux contrats à 19 M CAD. La direction visait plus de 28 M CAD de chiffre d'affaires en 2026. L'utilisation des infrastructures existantes pourrait permettre une croissance sans investissement fixe proportionnel, mais les marges brutes attendues sont inférieures aux marges actuelles. Les recettes restent prévisionnelles.",
+      "priority": "medium",
+      "ticker": "TSXV:INX / OTCQX:INXSF",
+      "sources": [
+        "https://www.newswire.ca/news-releases/intouch-insight-announces-second-statement-of-work-expected-to-generate-approximately-c-5-million-in-additional-2027-revenue-804076655.html",
+        "https://ca.finance.yahoo.com/news/intouch-insight-announces-second-statement-185900336.html",
+        "https://www.stockwatch.com/News/Item/Z-C%21INX-3893142/C/INX"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Concentration sur un même client, résiliation sans motif avec préavis de 30 jours, échéance initiale au 31 décembre 2027, volumes et marges non garantis, change USD/CAD, coûts variables et besoin en fonds de roulement. Vérifier démarrage prévu au 1er janvier 2027, bénéfices et flux de trésorerie, renouvellement et liquidité boursière."
+    },
+    {
+      "id": "2026-12-17-uk-vpag-2027-zero-rebate",
+      "published_at": "2026-12-17T17:59:00Z",
+      "title": "Royaume-Uni : suppression du taux de reversement VPAG sur les médicaments récents en 2027",
+      "summary": "Le ministère britannique de la Santé annonce le 17 décembre que le taux de reversement VPAG applicable aux ventes éligibles de médicaments de marque récents au NHS passera de 14,5 % en 2026 à 0 % en 2027. Soutien potentiel aux recettes nettes des laboratoires concernés, notamment AstraZeneca et GSK, mais la baisse reflète aussi le ralentissement des dépenses en médicaments récents et les expirations de brevets. Les médicaments de marque anciens restent soumis à des reversements de 10 à 35 % selon l’ABPI, qui estime leur total supérieur à 1 Md GBP en 2027. La contribution au programme d’investissement demeure. Horodatage indicatif de l’annonce ministérielle : 18 h 59 CET selon le fil RORA, heure non affichée sur GOV.UK.",
+      "priority": "medium",
+      "ticker": "LSE:AZN / LSE:GSK",
+      "sources": [
+        "https://www.gov.uk/government/news/2027-rate-published-as-government-saves-from-off-patent-medicines",
+        "https://www.gov.uk/government/publications/the-2024-voluntary-scheme-for-branded-medicines-pricing-access-and-growth-payment-percentage-for-2027",
+        "https://www.abpi.org.uk/media/news/2026/december/newer-medicines-vpag-payment-rate-falls-to-zero-as-growth-in-nhs-spending-on-branded-newer-medicines-declined/",
+        "https://rora.trade/en/today/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier exposition réelle des laboratoires au NHS et aux ventes éligibles, volumes et adoption des nouveaux traitements, exemptions, contributions restantes et révision annuelle du taux. Aucun effet chiffré sur les bénéfices individuels n’est établi. L’ABPI cite un document daté du 14 décembre alors que GOV.UK indique une publication le 17 ; retenir la communication ministérielle, sans garantir l’heure de première diffusion."
+    },
+    {
       "id": "2026-12-17-blgv-gravitio-proposed-credit-facility",
       "published_at": "2026-12-17T17:29:00Z",
       "title": "Belgravia Hartford : projet de crédit de 5,5 M CAD pour Bitcoin et intelligence artificielle",

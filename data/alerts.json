@@ -1,7 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T12:58:51Z",
+  "updated_at": "2026-12-18T13:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-juns-vibes-acquisition-80m-placement",
+      "published_at": "2026-12-18T13:00:00Z",
+      "title": "Jupiter Neurosciences : acquisition de Vibes et placement de 80 M USD, dilution massive",
+      "summary": "Acquisition de Vibes Therapeutics finalisée en titres et placement privé en actions préférentielles convertibles de 80 M USD bruts, dont la clôture est attendue le 21 décembre. Après conversion intégrale, les anciens actionnaires de Jupiter ne détiendraient qu’environ 2,69 % du capital dilué. La direction vise une autonomie financière jusque dans 2029 et le lancement clinique de VBX-101 fin 2027. Repositionnement vers les maladies auto-immunes.",
+      "priority": "high",
+      "ticker": "NASDAQ:JUNS",
+      "sources": [
+        "https://jp.advfn.com/exchanges/NASDAQ/JUNS/share-news/99933023/jupiter-neurosciences-announces-acquisition-of-vib",
+        "https://www.streetinsider.com/Globe%2BNewswire/24568967.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Clôture du placement, vote sur la convertibilité, maintien de la cotation, dilution, risques précliniques et cliniques. L’autonomie financière est une prévision, non garantie."
+    },
+    {
+      "id": "2026-12-18-nthi-neo212-fda-minutes",
+      "published_at": "2026-12-18T13:00:00Z",
+      "title": "NeOnc : réception du compte rendu FDA sur le parcours réglementaire de NEO212",
+      "summary": "Selon NeOnc, le compte rendu officiel de la réunion FDA du 23 novembre confirme le schéma d’étude et une voie potentielle d’autorisation accélérée de NEO212 pour des tumeurs cérébrales, avec survie globale comme critère confirmatoire. La réception formelle est nouvelle par rapport aux indications précédentes. Phase 1 d’escalade de dose terminée ; développement de phase 2 envisagé. Webinaire le 21 décembre.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NTHI",
+      "sources": [
+        "https://www.globenewswire.com/de/news-release/2026/12/18/3424329/0/en/neonc-receives-fda-minutes-confirming-study-design-and-accelerated-approval-pathway-for-neo212.html",
+        "https://www.stocktitan.net/sec-filings/NTHI/8-k-neonc-technologies-holdings-inc-reports-material-event-6e868b312b99.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Aucune autorisation de mise sur le marché ni preuve d’efficacité établie. Vérifier protocole, dose, financement, recrutement et résultats cliniques. Compte rendu FDA non consulté indépendamment ; déclaration de l’émetteur."
+    },
+    {
+      "id": "2026-12-18-tlry-carlsberg-canada-acquisition",
+      "published_at": "2026-12-18T13:00:00Z",
+      "title": "Tilray : acquisition de Carlsberg Canada pour 100 M CAD",
+      "summary": "Accord définitif pour acquérir les activités canadiennes de Carlsberg, incluant la brasserie et le conditionnement en Ontario, avec paiement échelonné sur trois ans et licences canadiennes de 20 ans. Tilray prévoit environ 30 M CAD d’EBITDA cumulé sur 24 mois pour l’activité acquise et plus de 500 M USD de chiffre d’affaires annualisé pour son activité boissons mondiale. Consolidation et diversification hors cannabis ; clôture visée au T1 2027, sous conditions.",
+      "priority": "high",
+      "ticker": "NASDAQ:TLRY / TSX:TLRY / CPH:CARL B",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/18/3424310/0/en/tilray-brands-to-acquire-carlsberg-s-canadian-business-becoming-canada-s-fourth-largest-brewer-and-growing-its-global-beverage-business-to-over-us-500-million-in-expected-annualize.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Approbations réglementaires, financement des paiements différés, intégration, marges et demande de bière. EBITDA et revenus annoncés prospectifs, non garantis."
+    },
     {
       "id": "2026-12-18-twm-lcfs-combination-refinancing",
       "published_at": "2026-12-18T12:38:00Z",
@@ -665,51 +706,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Prêts automobiles notamment non-prime, défauts, recouvrements, coûts et liquidité de refinancement, réglementation, risques techniques. Vérifier documentation ABS, notation indépendante, structure des tranches, volumes récurrents et commissions. Montant et note issus du communiqué, pas de rendement garanti."
-    },
-    {
-      "id": "2026-12-17-novelis-bay-minette-first-ingots",
-      "published_at": "2026-12-17T20:06:00Z",
-      "title": "Novelis / Hindalco : premiers lingots d'aluminium coulés à Bay Minette",
-      "summary": "Novelis annonce les premiers lingots coulés dans sa nouvelle usine intégrée de recyclage et laminage en Alabama, après la première bobine laminée à froid en septembre. Projet de 5 Md USD, capacité nominale de 600 000 tonnes/an, démarrage commercial toujours visé au T2 2027. La mise en service réduit progressivement le risque d'exécution et pourrait augmenter l'offre nord-américaine de produits laminés pour emballages et automobile. Exposition de la maison mère Hindalco (Inde), ainsi que de la dette Novelis. Effets indirects possibles sur la concurrence, les primes régionales et l'approvisionnement en aluminium recyclé.",
-      "priority": "medium",
-      "ticker": "HINDALCO",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/novelis-reaches-new-milestone-at-alabama-manufacturing-facility-302971205.html",
-        "https://novelis.com/news/bay-minette-aluminum-plant-first-coil/"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Jalon technique prévu, pas encore de production commerciale ni de rentabilité démontrée. Vérifier qualification clients, laminage à chaud, cadence, coûts, dette, prix de l'énergie et disponibilité des déchets d'aluminium."
-    },
-    {
-      "id": "2026-12-17-inx-second-2027-sow",
-      "published_at": "2026-12-17T18:59:00Z",
-      "title": "Intouch Insight : deuxième contrat de services, 5 M CAD de revenus supplémentaires attendus en 2027",
-      "summary": "Intouch annonce le 17 décembre la signature d'un second contrat de prestations avec le même client nord-américain que celui annoncé le 14 décembre. Les audits mensuels des sites américains pourraient générer 3,5 M USD, soit environ 5 M CAD en 2027, portant les revenus attendus des deux contrats à 19 M CAD. La direction visait plus de 28 M CAD de chiffre d'affaires en 2026. L'utilisation des infrastructures existantes pourrait permettre une croissance sans investissement fixe proportionnel, mais les marges brutes attendues sont inférieures aux marges actuelles. Les recettes restent prévisionnelles.",
-      "priority": "medium",
-      "ticker": "TSXV:INX / OTCQX:INXSF",
-      "sources": [
-        "https://www.newswire.ca/news-releases/intouch-insight-announces-second-statement-of-work-expected-to-generate-approximately-c-5-million-in-additional-2027-revenue-804076655.html",
-        "https://ca.finance.yahoo.com/news/intouch-insight-announces-second-statement-185900336.html",
-        "https://www.stockwatch.com/News/Item/Z-C%21INX-3893142/C/INX"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Concentration sur un même client, résiliation sans motif avec préavis de 30 jours, échéance initiale au 31 décembre 2027, volumes et marges non garantis, change USD/CAD, coûts variables et besoin en fonds de roulement. Vérifier démarrage prévu au 1er janvier 2027, bénéfices et flux de trésorerie, renouvellement et liquidité boursière."
-    },
-    {
-      "id": "2026-12-17-uk-vpag-2027-zero-rebate",
-      "published_at": "2026-12-17T17:59:00Z",
-      "title": "Royaume-Uni : suppression du taux de reversement VPAG sur les médicaments récents en 2027",
-      "summary": "Le ministère britannique de la Santé annonce le 17 décembre que le taux de reversement VPAG applicable aux ventes éligibles de médicaments de marque récents au NHS passera de 14,5 % en 2026 à 0 % en 2027. Soutien potentiel aux recettes nettes des laboratoires concernés, notamment AstraZeneca et GSK, mais la baisse reflète aussi le ralentissement des dépenses en médicaments récents et les expirations de brevets. Les médicaments de marque anciens restent soumis à des reversements de 10 à 35 % selon l’ABPI, qui estime leur total supérieur à 1 Md GBP en 2027. La contribution au programme d’investissement demeure. Horodatage indicatif de l’annonce ministérielle : 18 h 59 CET selon le fil RORA, heure non affichée sur GOV.UK.",
-      "priority": "medium",
-      "ticker": "LSE:AZN / LSE:GSK",
-      "sources": [
-        "https://www.gov.uk/government/news/2027-rate-published-as-government-saves-from-off-patent-medicines",
-        "https://www.gov.uk/government/publications/the-2024-voluntary-scheme-for-branded-medicines-pricing-access-and-growth-payment-percentage-for-2027",
-        "https://www.abpi.org.uk/media/news/2026/december/newer-medicines-vpag-payment-rate-falls-to-zero-as-growth-in-nhs-spending-on-branded-newer-medicines-declined/",
-        "https://rora.trade/en/today/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Vérifier exposition réelle des laboratoires au NHS et aux ventes éligibles, volumes et adoption des nouveaux traitements, exemptions, contributions restantes et révision annuelle du taux. Aucun effet chiffré sur les bénéfices individuels n’est établi. L’ABPI cite un document daté du 14 décembre alors que GOV.UK indique une publication le 17 ; retenir la communication ministérielle, sans garantir l’heure de première diffusion."
     }
   ]
 }
