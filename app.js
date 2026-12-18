@@ -18,8 +18,33 @@ if(t==='Radar'||t==='Audit'){const radar=$('public-radar');const alerts=document
 if(t==='Stratégie'){main.innerHTML+='<section><h3>Stratégie automatique</h3>'+field('strategy-asset','Nom, ticker ou ISIN')+'<button id="strategy-auto">Analyser et préparer la stratégie</button><p>Les niveaux seront calculés à partir de données vérifiées lorsque le moteur sera disponible.</p></section><h3>Simulation manuelle (optionnelle)</h3>'; main.innerHTML+='<section><p>Simulation acheteuse, niveaux fournis par vous. Aucun objectif inventé.</p>'+field('entry','Entrée','number')+field('stop','Stop','number')+field('tp','Objectif','number')+field('capital','Capital','number')+field('risk','Budget risque (%)','number')+'<button id="calc">Calculer</button><pre id="out"></pre></section>';$('strategy-auto').onclick=()=>{const name=$('strategy-asset').value.trim();if(name){openAnalysis(name);const b=[...$('analysis-tabs').querySelectorAll('button')].find(b=>b.textContent==='Stratégie');if(b)b.click()}};$('calc').onclick=()=>{const [e,s,p,c,r]=['entry','stop','tp','capital','risk'].map(k=>num($(k).value));if(!(e>s&&s>=0&&p>e&&c>0&&r>0&&r<=100))return $('out').textContent='Paramètres invalides';const q=Math.floor(Math.min(c/e,c*r/100/(e-s)));$('out').textContent='Quantité maximale : '+q+'\nPerte théorique : '+fmt(q*(e-s))+'\nGain théorique : '+fmt(q*(p-e))+'\nRatio : '+fmt((p-e)/(e-s))+'\nHors frais, gaps et glissement.'}}
 if(t==='Risque'){main.innerHTML+='<section><h3>Vue globale</h3><p>Valorisation, volatilité et drawdown : données de marché indisponibles.</p><h3>Expositions</h3><p>Répartition sectorielle et géographique non calculée.</p><h3>Corrélations</h3><p>Historique des cours nécessaire.</p><h3>Simulation</h3><p>Stress tests en développement.</p><h3>Alertes</h3><p>Surveillance automatique non active.</p></section>';const totals={};for(const x of db.trades){const k=x.currency;totals[k]=(totals[k]||0)+(x.side==='achat'?1:-1)*x.qty*x.price}main.innerHTML+='<p>Flux nets historiques par devise, pas valorisation ni exposition actuelle.</p><pre>'+esc(JSON.stringify(totals,null,2))+'</pre>'}
 if(t==='Lab'){main.innerHTML+='<section><p>Régression linéaire sur observations équidistantes, séparées par espaces ou points-virgules. Pas de prévision.</p><textarea id="series"></textarea><button id="reg">Calculer</button><pre id="out"></pre></section>';$('reg').onclick=()=>{const y=$('series').value.trim().split(/[;\s]+/).map(num),n=y.length;if(n<2||y.some(v=>!Number.isFinite(v)))return $('out').textContent='Série invalide';const mx=(n-1)/2,my=y.reduce((a,b)=>a+b,0)/n,b=y.reduce((a,v,i)=>a+(i-mx)*(v-my),0)/y.reduce((a,v,i)=>a+(i-mx)**2,0),a=my-b*mx,ss=y.reduce((z,v)=>z+(v-my)**2,0),err=y.reduce((z,v,i)=>z+(v-a-b*i)**2,0);$('out').textContent='Intercept : '+fmt(a)+'\nPente : '+fmt(b)+'\nR² : '+(ss?fmt(1-err/ss):'indéfini')}}
-if(t==='Connect'){main.innerHTML+='<section><p>Export local JSON. Connexions bancaires et synchronisation non disponibles. Ne partagez pas cet export publiquement.</p><button id="export">Exporter</button><label>Importer une sauvegarde JSON (remplace les données)<input id="import" type="file" accept=".json"></label></section>';$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='orion-private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onchange=async()=>{try{const d=JSON.parse(await $('import').files[0].text());if(!Array.isArray(d.trades)||!Array.isArray(d.signals)||!Array.isArray(d.journal)||!d.trades.every(validTrade)||!d.signals.every(x=>x&&typeof x.title==='string'&&typeof x.note==='string')||!d.journal.every(x=>x&&typeof x.text==='string'))throw Error();if(confirm('Remplacer les données locales ?')){db=d;save();show('Portefeuille')}}catch{alert('Sauvegarde invalide')}}}
+if(t==='Connect')backupView();
 if(t==='Journal')journalView()}
+
+function backupView(){
+ const sec=document.createElement('section');
+ sec.innerHTML='<p>Export local JSON non chiffré : ne pas partager publiquement. Fermez les autres onglets ORION avant une restauration. Exportez d’abord vos données actuelles. Connexions bancaires et synchronisation non disponibles.</p><button id="export">Exporter</button><label>Importer une sauvegarde JSON (remplace les données, 5 Mo maximum)<input id="import" type="file" accept=".json,application/json"></label><p id="backup-status" role="status"></p>';
+ main.append(sec);
+ const input=sec.querySelector('input'),status=sec.querySelector('#backup-status'),exportButton=sec.querySelector('button');
+ exportButton.onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='orion-private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){status.textContent='Export indisponible.'}};
+ let revision=0;
+ input.onchange=async()=>{
+  const ticket=++revision;status.textContent='Lecture locale…';
+  try{
+   const f=input.files[0];if(!f||f.size>PrivatePortfolio.BACKUP_MAX_BYTES)throw Error('Fichier absent ou supérieur à 5 Mo');
+   const expectedRaw=localStorage.getItem(key);
+   const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+   if(ticket!==revision||!input.isConnected)return;
+   const d=PrivatePortfolio.parseBackup(raw);
+   if(!confirm('Remplacer les données locales par '+d.trades.length+' transaction(s), '+d.signals.length+' signal(aux) et '+d.journal.length+' événement(s) ?')){status.textContent='Restauration annulée.';return;}
+   if(ticket!==revision||!input.isConnected)return;
+   const restored=PrivatePortfolio.persistBackup(localStorage,key,expectedRaw,raw);
+   db=restored;
+   status.textContent='Sauvegarde restaurée localement.';
+  }catch(e){if(ticket===revision&&input.isConnected)status.textContent='Restauration refusée : '+e.message;}
+  finally{if(ticket===revision)input.value='';}
+ };
+}
 
 function positionSummaryView(){
  const sec=document.createElement('section'),h=document.createElement('h3'),note=document.createElement('p');
@@ -39,7 +64,7 @@ function positionSummaryView(){
  }catch(e){const p=document.createElement('p');p.textContent='Synthèse indisponible : '+e.message;sec.append(p);}
 }
 
-function validTrade(x){return x&&typeof x.asset==='string'&&x.asset.trim()&&['achat','vente'].includes(x.side)&&Number.isFinite(x.qty)&&x.qty>0&&Number.isFinite(x.price)&&x.price>0&&/^[A-Z]{3}$/.test(x.currency)&&Number.isFinite(Date.parse(x.date))}
+function validTrade(x){return PrivatePortfolio.validTrade(x)}
 function addTrade(x){if(!validTrade(x))return alert('Transaction invalide');db.trades.push(x);log('Transaction '+x.side+' '+x.asset);show('Portefeuille')}
 show('Analyse');if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 function showTpexCoverage(el,c){

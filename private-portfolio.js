@@ -22,7 +22,7 @@ const PrivatePortfolio = (function portfolioFactory(){
   if(!Array.isArray(trades))throw Error("Journal invalide");
   const groups=new Map();let invalid=0;
   for(const x of trades){
-   if(!x||typeof x.asset!=="string"||!x.asset.trim()||typeof x.currency!=="string"||!/^[A-Z]{3}$/.test(x.currency)||!["achat","vente"].includes(x.side)||!Number.isFinite(x.qty)||x.qty<=0||!Number.isFinite(x.price)||x.price<=0||typeof x.date!=="string"||!Number.isFinite(Date.parse(x.date))||(x.account!=null&&typeof x.account!=="string")){invalid++;continue;}
+   if(!validTrade(x)){invalid++;continue;}
    const account=x.account??null,key=JSON.stringify([x.asset,account,x.currency]);
    if(!groups.has(key))groups.set(key,{asset:x.asset,account,currency:x.currency,events:[]});
    groups.get(key).events.push(x);
@@ -68,6 +68,30 @@ const PrivatePortfolio = (function portfolioFactory(){
   }
   return {status:positions.length?"ok":"no_eligible_position",positions,excluded,date:b.date,close:String(b.close)};
  }
- return {summarize,referenceEstimate};
+ // Local backup restore: validate before confirmation, persist before changing UI state.
+ const BACKUP_MAX_BYTES=5000000;
+ const record=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+ function validTrade(x){
+  return record(x)&&typeof x.asset==="string"&&!!x.asset.trim()&&typeof x.currency==="string"&&/^[A-Z]{3}$/.test(x.currency)&&["achat","vente"].includes(x.side)&&Number.isFinite(x.qty)&&x.qty>0&&Number.isFinite(x.price)&&x.price>0&&typeof x.date==="string"&&Number.isFinite(Date.parse(x.date))&&(x.account==null||typeof x.account==="string");
+ }
+ function parseBackup(raw){
+  if(typeof raw!=="string"||raw.length>BACKUP_MAX_BYTES)throw Error("Sauvegarde supérieure à 5 Mo");
+  let bytes=0;for(const c of raw){const n=c.codePointAt(0);bytes+=n<128?1:n<2048?2:n<65536?3:4;if(bytes>BACKUP_MAX_BYTES)throw Error("Sauvegarde supérieure à 5 Mo");}
+  const d=JSON.parse(raw.replace(/^\uFEFF/,""));
+  const optionalText=(x,k)=>x[k]==null||typeof x[k]==="string";
+  if(!record(d)||!Array.isArray(d.trades)||!Array.isArray(d.signals)||!Array.isArray(d.journal)||
+     !d.trades.every(validTrade)||
+     !d.signals.every(x=>record(x)&&typeof x.title==="string"&&typeof x.note==="string"&&optionalText(x,"url")&&optionalText(x,"date"))||
+     !d.journal.every(x=>record(x)&&typeof x.text==="string"&&optionalText(x,"date")))throw Error("Sauvegarde invalide : journal, transactions ou signaux incompatibles");
+  return d;
+ }
+ function persistBackup(storage,key,expectedRaw,raw){
+  // Revalidate the exact confirmed text. No write when validation or serialization fails.
+  const d=parseBackup(raw),encoded=JSON.stringify(d);
+  if(storage.getItem(key)!==expectedRaw)throw Error("Données locales modifiées pendant la lecture : recommencez");
+  storage.setItem(key,encoded);
+  return d;
+ }
+ return {summarize,referenceEstimate,validTrade,parseBackup,persistBackup,BACKUP_MAX_BYTES};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;
