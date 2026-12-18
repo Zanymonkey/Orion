@@ -145,20 +145,59 @@ def twse_identities(raw, today):
 
 def export_twse(path):
     p = private_output(path)
-    raw = collect_twse.fetch()
-    day, assets = twse_identities(raw, collect_twse.taipei_today())
+    return write_twse_snapshot(path, p, collect_twse.fetch(), collect_twse.taipei_today())
+
+
+def write_twse_snapshot(path, p, raw, today):
+    day, assets = twse_identities(raw, today)
     source = (f"TWSE dataset 11549 | {collect_twse.DATASET} | session {day} | "
               f"Open Government Data License 1.0 | {collect_twse.LICENSE} | "
               f"CSV SHA-256 {sha256(raw).hexdigest()} | identities only")
     return write_export(path, p, assets, source)
 
 
+def collect_twse_bundle(path, archive_dir):
+    """One HTTP request, independently validated private registry and pilot archives."""
+    p = private_output(path)
+    directory = collect_twse.private_archive_directory(archive_dir)
+    if (p == directory or directory in p.parents or p in directory.parents
+            or p.name.startswith(tuple(collect_twse.ARCHIVE_PREFIX.values()))):
+        raise ValueError("Registry output must be distinct from pilot archives")
+    today = collect_twse.taipei_today()
+    raw = collect_twse.fetch()
+    try:
+        count = write_twse_snapshot(path, p, raw, today)
+        registry_result = dict(status="exported", identities=count)
+    except (ValueError, OSError, csv.Error) as exc:
+        registry_result = dict(status="refused", error_type=type(exc).__name__)
+    try:
+        if collect_twse.private_archive_directory(archive_dir) != directory:
+            raise ValueError("Archive directory changed during collection")
+        pilots = collect_twse.archive_pilots(raw, directory, today)
+    except (ValueError, OSError, csv.Error) as exc:
+        pilots = [dict(code=code, status="refused", error_type=type(exc).__name__)
+                  for code in sorted(collect_twse.VERIFIED_TWD_CODES)]
+    refused = (registry_result["status"] == "refused") + sum(
+        item["status"] == "refused" for item in pilots)
+    return dict(status="refused" if refused == 1 + len(pilots) else "partial" if refused else "ok",
+                registry=registry_result, pilots=pilots)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, help="Private JSON path outside all Git worktrees")
     parser.add_argument("--twse", action="store_true", help="Export identities only from the official TWSE daily snapshot instead of SEC")
+    parser.add_argument("--archive-dir", help="With --twse, also archive the two verified TWD pilots from the same request")
     args = parser.parse_args()
+    if args.archive_dir is not None and not args.twse:
+        parser.error("--archive-dir requires --twse")
     try:
+        if args.archive_dir is not None:
+            report = collect_twse_bundle(args.output, args.archive_dir)
+            print(json.dumps(report))
+            if report["status"] != "ok":
+                parser.exit(2)
+            return
         count = export_twse(args.output) if args.twse else export(args.output, os.environ.get("SEC_CONTACT", "").strip())
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, csv.Error) as exc:
         # Do not log request headers, contact, paths or provider response contents.
