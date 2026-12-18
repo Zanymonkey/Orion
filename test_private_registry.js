@@ -14,3 +14,20 @@ function runChecks(R){
  R.render('secret',root,{getItem:()=>null},online,doc);check(calls===1);check(root.children.some(x=>x.textContent.includes('Aucun registre')));return n;
 }
 console.log('Private registry: '+runChecks(require('./private-registry.js'))+' checks passed');
+
+if(process.argv[2]){
+ const R=require('./private-registry.js');
+ const d=R.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
+ let count=0;const check=ok=>{if(!ok)throw Error('Export integration check '+(count+1)+' failed');count++;};
+ check(d.assets.length===1401);
+ check(Number.isFinite(Date.parse(d.updated_at))&&d.updated_at.endsWith('+00:00'));
+ check(R.parse(R.serialize(d)).updated_at===d.updated_at);
+ check(d.source.includes('11549')&&d.source.includes('session 2026-12-17')&&/CSV SHA-256 [0-9a-f]{64}/.test(d.source));
+ const result=R.search(d,'測試基金');
+ check(result.total===1&&result.entries[0].ticker==='0050'&&result.entries[0].market==='XTAI');
+ check(JSON.stringify(R.search(d,'XTAI:0050').entries)===JSON.stringify(result.entries));
+ check(R.search(d,'Fixture synthétique @XTAI').total===1400&&R.search(d,'Fixture synthétique @XTAI').entries.length===30);
+ check(!('currency' in result.entries[0])&&!('close' in result.entries[0]));
+ check(R.parse(R.serialize(d)).assets.length===1401);
+ console.log('Python-exported synthetic registry: '+count+' integration checks passed');
+}

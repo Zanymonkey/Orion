@@ -5,6 +5,7 @@ on:
       - app.js
       - private-registry.js
       - test_private_registry.js
+      - android/tests/create-twse-registry-fixture.py
       - index.html
       - sw.js
       - backtest.py
@@ -52,4 +53,7 @@ jobs:
           node --check app.js
           node --check private-registry.js
           node --check sw.js
-          node test_private_registry.js
+          scratch="$(mktemp -d "$RUNNER_TEMP/orion-registry.XXXXXXXX")"
+          trap 'rm -rf -- "$scratch"' EXIT
+          python3 -B android/tests/create-twse-registry-fixture.py "$scratch/registry.json"
+          node test_private_registry.js "$scratch/registry.json"
