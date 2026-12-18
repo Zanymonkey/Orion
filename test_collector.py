@@ -125,6 +125,27 @@ class CollectorTests(unittest.TestCase):
                 if isinstance(failure, HTTPError) and failure.fp is not None:
                     self.assertTrue(failure.fp.closed)
 
+    def test_disclosure_html_is_distinct_from_an_invalid_csv(self):
+        import twse_disclosures
+        name, url = twse_disclosures.SOURCE, twse_disclosures.URL
+        sources = {name: url, "second": SOURCES["second"]}
+        old_health = {"last_ok_at": FIRST.isoformat(), "edition_date": "2026-12-14"}
+        prior = {"sources": {name: old_health}, "items": self.seed["items"]}
+        for body, kind in (
+                (b"\xef\xbb\xbf \r\n<!DOCTYPE HTML><head>do not publish</head>", "response_format"),
+                (b"<HTML lang='en'>do not publish</HTML>", "response_format"),
+                (b"<body>do not publish</body>", "response_format"),
+                (b"wrong,header\r\n1,2\r\n", "parse"),
+                (b'"<html>",another,csv,column\r\n', "parse")):
+            with self.subTest(kind=kind, prefix=body[:16]):
+                result = collect(prior, LATER, simulate({url: body, SOURCES["second"]: rss("new")}), sources)
+                self.assertEqual(result["sources"][name], dict(
+                    old_health, ok=False, error_kind=kind,
+                    error="unexpected_html" if kind == "response_format" else "ValueError"))
+                self.assertTrue(result["sources"]["second"]["ok"])
+                self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
+                self.assertNotIn("do not publish", json.dumps(result))
+
     def test_sec_without_contact_retains_existing_cache_without_request(self):
         from collector import SEC_SOURCE
         previous = {"items": self.seed["items"],

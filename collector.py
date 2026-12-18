@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -98,6 +99,14 @@ def collect_tpex(previous, now, retrieve):
                 edition_date=edition, distinct_issuer_codes=count)
 
 
+def is_html_document(raw):
+    # A provider error may still have HTTP 200. This isn't RSS and isn't
+    # a confirmed HTTP refusal. Detect a bounded document prefix only.
+    prefix = raw[:1024].removeprefix(b"\xef\xbb\xbf").lstrip()
+    return re.match(rb"<(?:!doctype[ \t\r\n]+html|html|head|body)(?=[ \t\r\n>/])",
+                    prefix, re.IGNORECASE) is not None
+
+
 def retained_disclosure_edition(previous):
     """Keep only a canonical edition supported by a dated prior success."""
     try:
@@ -147,6 +156,9 @@ def collect(previous, now, retrieve=fetch, sources=None):
             continue
         if len(raw) > MAX_BYTES:
             health[source] = dict(failed, error="feed_too_large", error_kind="limit")
+            continue
+        if is_disclosure and is_html_document(raw):
+            health[source] = dict(failed, error="unexpected_html", error_kind="response_format")
             continue
         edition = None
         try:
