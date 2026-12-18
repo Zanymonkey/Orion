@@ -25,7 +25,7 @@ const PrivateHistory = (function historyFactory(){
    if(twse&&(x.date<"2017-05-23"||typeof x.csv_sha256!=="string"||!/^[0-9a-f]{64}$/.test(x.csv_sha256)||!["unknown","not_compared","unflagged_numeric"].includes(x.comparison_hint)))throw Error("Provenance ou séance de l’archive TWSE invalide");
    prev=x.date;return {date:x.date,open:x.open,high:x.high,low:x.low,close:x.close};
   });
-  return {symbol,currency,source,adjusted,twse,bars};
+  return {symbol,currency,source,adjusted,twse,raw:d.price_basis==="raw"&&d.adjusted===false&&!twse,bars};
  }
  function finite(x){if(!Number.isFinite(x))throw Error("Calcul hors plage numérique");return x;}
  function calculate(b){
