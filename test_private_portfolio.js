@@ -84,6 +84,22 @@ const count=(function suite(P){
  fail=true;rejectsPersist(old,backupRaw);eq(writes,1);eq(stored,old);
  fail=false;eq(P.persistBackup(storage,"test",old,backupRaw),validBackup);eq(writes,2);eq(stored,backupRaw);
  eq(P.validTrade(t(1)),true);eq(P.validTrade(t(1,"achat",{currency:["TWD"]})),false);
+ // An edit and its audit event must commit together, or neither becomes visible.
+ stored=null;writes=0;fail=false;
+ const event={date:"2026-01-02T00:00:00Z",text:"Synthetic"};
+ const first=P.appendRecord(storage,"test",null,"trades",t(1),event);
+ eq(first.data,{trades:[t(1)],signals:[],journal:[event]});eq(first.raw,stored);eq(writes,1);
+ const rejectEdit=(expected,kind,entry,audit=event)=>{let rejected=false;try{P.appendRecord(storage,"test",expected,kind,entry,audit)}catch{rejected=true}eq(rejected,true)};
+ rejectEdit(null,"trades",t(2));rejectEdit(undefined,"trades",t(2));
+ rejectEdit(first.raw,"journal",event);rejectEdit(first.raw,"trades",t(-1));
+ rejectEdit(first.raw,"signals",{title:"x",note:[]});rejectEdit(first.raw,"trades",t(1),{date:1,text:"x"});
+ eq(stored,first.raw);eq(writes,1);eq(first.data.trades.length,1);
+ fail=true;rejectEdit(first.raw,"trades",t(2));eq(stored,first.raw);eq(writes,2);
+ fail=false;const second=P.appendRecord(storage,"test",first.raw,"signals",{title:"x",note:"y"},event);
+ eq(second.data.trades.length,1);eq(second.data.signals.length,1);eq(second.data.journal.length,2);eq(writes,3);eq(first.data.signals.length,0);
+ stored="{broken";rejectEdit(stored,"trades",t(1));eq(stored,"{broken");eq(writes,3);
+ let reads=0;const racing={getItem:()=>++reads===1?first.raw:second.raw,setItem:()=>{throw Error("unexpected write")}};
+ let race=false;try{P.appendRecord(racing,"test",first.raw,"trades",t(1),event)}catch(e){race=e.message.includes("modifiées")}eq(race,true);eq(reads,2);
  return checks;
 })(P);
 console.log('Private portfolio: '+count+' checks passed');

@@ -92,6 +92,18 @@ const PrivatePortfolio = (function portfolioFactory(){
   storage.setItem(key,encoded);
   return d;
  }
- return {summarize,referenceEstimate,validTrade,parseBackup,persistBackup,BACKUP_MAX_BYTES};
+ // Append one record and its audit event together, without mutating the displayed state.
+ function appendRecord(storage,key,expectedRaw,kind,entry,event){
+  if(expectedRaw!==null&&typeof expectedRaw!=="string")throw Error("Stockage initial indisponible");
+  if(kind!=="trades"&&kind!=="signals")throw Error("Type d’enregistrement invalide");
+  if(storage.getItem(key)!==expectedRaw)throw Error("Données locales modifiées : rechargez la page");
+  const d=expectedRaw===null?{trades:[],signals:[],journal:[]}:parseBackup(expectedRaw);
+  d[kind].push(entry);d.journal.push(event);
+  const raw=JSON.stringify(d),data=parseBackup(raw);
+  if(storage.getItem(key)!==expectedRaw)throw Error("Données locales modifiées : rechargez la page");
+  storage.setItem(key,raw);
+  return {data,raw};
+ }
+ return {summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;
