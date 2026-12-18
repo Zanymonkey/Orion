@@ -2,6 +2,51 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-16-cemx-new-contract-awards",
+      "published_at": "2026-12-16T22:01:00Z",
+      "title": "CEMATRIX : 7,1 M de nouveaux marchés de béton cellulaire",
+      "summary": "Communiqué du 16 décembre à 17 h 01 EST : 7,1 M de nouveaux marchés au Canada et aux États-Unis, portant les attributions 2026 à 50,3 M dans la devise de présentation de l'émetteur. Une majorité des travaux est attendue en 2027 ; les attributions comprennent des contrats signés et en cours de finalisation. Prévisions 2026 de chiffre d'affaires maintenues à 56–60 M. Les travaux de ponts, routes et stabilisation de sols améliorent la visibilité commerciale, sans garantir les marges. Au T3, la marge brute avait reculé de 34 % à 23 % sur un an.",
+      "priority": "medium",
+      "ticker": "TSX:CEMX, OTCQB:CTXXF",
+      "sources": [
+        "https://www.newsfilecorp.com/release/329077/CEMATRIX-Announces-7.1-Million-in-New-Contract-Awards",
+        "https://www.stocktitan.net/news/CTXXF/cematrix-announces-7-1-million-in-new-contract-5iei979i7me5.html",
+        "https://www.nasdaq.com/press-release/cematrix-announces-2026-third-quarter-financial-results-2026-10-28"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Contrats encore en cours de finalisation, travaux déjà partiellement réalisés, météo, coûts de chantier, pression sur les marges, faible liquidité boursière. Vérifier signatures, carnet restant, résultats du T4, marge et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-16-hpp-google-rincon-lease",
+      "published_at": "2026-12-16T22:00:00Z",
+      "title": "Hudson Pacific : Google renouvelle et étend son bail de bureaux jusqu'en 2038",
+      "summary": "Communiqué du 16 décembre à 17 h EST : Google signe un bail de 519 000 pieds carrés couvrant tous les bureaux des deux bâtiments Rincon Center à San Francisco jusqu'en 2038. Il couvre toutes les échéances locatives jusqu'en 2028 dans ce complexe. Le bail améliore la visibilité des flux locatifs et réduit le risque de vacance de l'actif ; les loyers et concessions ne sont pas publiés. Signal convergent avec le taux d'occupation de bureaux du groupe de 85,6 % au T3, en hausse pour le cinquième trimestre consécutif. Ce cas isolé ne démontre pas une reprise générale de l'immobilier de bureaux.",
+      "priority": "medium",
+      "ticker": "NYSE:HPP, NASDAQ:GOOGL",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261216368282/en/",
+        "https://www.stocktitan.net/news/HPP/hudson-pacific-signs-renewal-and-expansion-lease-with-google-at-22otbxqf3xrd.html",
+        "https://www.sec.gov/Archives/edgar/data/1482512/000148251226000081/q32026ex991.htm"
+      ],
+      "horizon": "12 à 60 mois et au-delà",
+      "risks": "Loyers, franchises et dépenses d'aménagement inconnus, concentration locative sur Google, dette et refinancement, valorisation des bureaux. Vérifier prise d'effet, loyer net, FFO, occupation et échéances financières."
+    },
+    {
+      "id": "2026-12-16-kbr-trinzic-spin-off-board-approval",
+      "published_at": "2026-12-16T21:15:00Z",
+      "title": "KBR : approbation définitive par le conseil de la scission de Trinzic",
+      "summary": "Le 16 décembre à 16 h 15 EST, le conseil approuve la scission de Mission Technology Solutions. Distribution prévue de 80,1 % du capital de Trinzic le 4 janvier 2027, à raison d'une action pour deux KBR ; date de référence le 28 décembre. Cotation NYSE TZIC autorisée, négociation conditionnelle prévue dès le 29 décembre. Trinzic représente plus de 5 Md USD de chiffre d'affaires annuel selon KBR. Séparation des services de sécurité nationale et spatiaux des activités d'ingénierie et d'énergie, susceptible de différencier valorisations et allocation du capital. La dette de Trinzic comprend notamment 500 M USD d'obligations à 7,25 % échéance 2035, émises le 4 décembre.",
+      "priority": "medium",
+      "ticker": "NYSE:KBR, NYSE:TZIC",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3423140/0/en/kbr-board-of-directors-approves-spin-off-of-trinzic.html",
+        "https://www.sec.gov/Archives/edgar/data/2101664/000114036126048341/ny20061458x14_8k.htm",
+        "https://www.globenewswire.com/news-release/2026/12/04/3415876/0/en/kbr-announces-closing-of-trinzic-s-senior-notes-offering.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Scission encore conditionnelle, dette et coûts autonomes, dépendance aux budgets publics, fiscalité locale, cession ultérieure de la participation résiduelle de KBR (19,9 %). Vérifier réalisation, bilan d'ouverture, carnet de commandes et marges des deux sociétés."
+    },
+    {
       "id": "2026-12-16-aglt-commercial-pipeline-update",
       "published_at": "2026-12-16T21:05:00Z",
       "title": "Agility Robotics : progression du portefeuille commercial et diversification des robots humanoïdes",
