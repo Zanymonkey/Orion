@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T00:58:51Z",
+  "updated_at": "2026-12-18T01:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-ahip-hotel-sales-debenture-repayment",
+      "published_at": "2026-12-18T01:00:00Z",
+      "title": "American Hotel Income Properties REIT : cessions et remboursement obligataire prévu",
+      "summary": "Trois hôtels américains cédés pour 42 millions USD bruts. Le fonds indique disposer de liquidités non restreintes suffisantes pour rembourser 49,7 millions USD de principal de débentures convertibles subordonnées à 6 %, plus intérêts, au 31 décembre 2026. Réduction potentielle du risque de refinancement immédiat et de dilution, au prix d’une réduction du portefeuille d’actifs productifs.",
+      "priority": "medium",
+      "ticker": "HOT.UN",
+      "sources": [
+        "https://www.accessnewswire.com/newsroom/en/real-estate/american-hotel-income-properties-reit-lp-announces-completion-of-three-hotel-sales-and-1555426",
+        "https://stockanalysis.com/news/pr/373592-american-hotel-income-properties-reit-lp-announces-completion-of-three-hotel-sales-and-planned-convertible-debenture-payment/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Remboursement pas encore réalisé (obligation TSX HOT.DB.V), trésorerie résiduelle, dette restante, perte de revenus locatifs et continuité d’exploitation ; revue stratégique en cours."
+    },
+    {
+      "id": "2026-12-18-tdac-prologium-merger-delay-repricing",
+      "published_at": "2026-12-18T01:00:00Z",
+      "title": "ProLogium / TDAC : report de la fusion et révision envisagée du financement",
+      "summary": "Clôture repoussée de fin 2026 à fin mars 2027. Les parties envisagent de ramener la valorisation de ProLogium de 3,8 à environ 2,5 milliards USD et le seuil de liquidités à la clôture de 250 à 100 millions USD. Le communiqué mentionne 50 millions USD de capital engagé et jusqu’à 135 millions USD de financement potentiel au total. Le risque de financement de l’usine de batteries de Dunkerque et de décalage des commandes industrielles augmente ; une clôture reste possible à des conditions révisées.",
+      "priority": "high",
+      "ticker": "TDAC",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373595-prologium-and-tdac-provide-update-on-proposed-business-combination/",
+        "https://www.sec.gov/Archives/edgar/data/1926599/000119312526468529/d176128d425.htm",
+        "https://prologium.com/prologium-and-tdac-announce-prospective-investments-of-135-million/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Révision des termes non définitive, accords de financement non contraignants pour partie, rachats de titres du SPAC, dilution, autorisations, calendrier de Dunkerque et nouveau formulaire 8-K à vérifier. Aucun retard de chantier supplémentaire confirmé."
+    },
     {
       "id": "2026-12-18-abnd-h2si-license-rescission",
       "published_at": "2026-12-18T00:35:00Z",
@@ -684,37 +713,6 @@
       ],
       "horizon": "12 à 60 mois et au-delà",
       "risks": "Vérifier la décision intégrale, les tarifs, le coût du capital autorisé, les mécanismes de protection des revenus et la date d'entrée en vigueur. Risques de volumes de charbon, transition énergétique, coûts d'entretien et refinancement."
-    },
-    {
-      "id": "2026-12-17-sks-data-centre-early-works-100m",
-      "published_at": "2026-12-17T02:10:00Z",
-      "title": "SKS Technologies : contrat de 100 M AUD pour des travaux préparatoires de centre de données",
-      "summary": "Deux index publics des annonces ASX concordent sur un nouveau contrat de travaux préparatoires de 100 M AUD, publié le 17 décembre à 13 h 10 AEDT (03 h 10 CET). Ce montant représente 20 % du chiffre d'affaires FY27 d'environ 500 M AUD précédemment anticipé par le groupe, sans constituer un revenu intégral de cet exercice ni un relèvement des prévisions. Signal de demande pour les installations électriques et numériques des centres de données. Le communiqué intégral n'a pas pu être consulté.",
-      "priority": "medium",
-      "ticker": "ASX:SKS",
-      "sources": [
-        "https://boldinvestors.com.au/asx-announcements",
-        "https://j4red.net/lab2/asx",
-        "https://www.marketindex.com.au/asx/sks/announcements/sks-clarifies-nextdc-exposure-and-reaffirms-fy27-guidance-3A704827"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Vérifier le communiqué intégral, le client, le calendrier, le périmètre, la part réellement additionnelle au carnet, les marges, les besoins de trésorerie et les conditions contractuelles. Aucune commande ultérieure ni hausse de bénéfice garantie."
-    },
-    {
-      "id": "2026-12-17-kr-green-book-consumption-slowdown",
-      "published_at": "2026-12-17T01:00:00Z",
-      "title": "Corée du Sud : le gouvernement abaisse son appréciation de la consommation malgré le boom des exportations",
-      "summary": "Le Green Book de décembre, publié le 17 décembre à 10 h KST (02 h CET), maintient un diagnostic de croissance solide mais signale désormais un essoufflement de la consommation. Les ventes au détail d'octobre reculent de 4,2 % sur un mois ; en novembre, les paiements par carte progressent de 0,7 % sur un an contre 5,9 % en octobre, tandis que les exportations augmentent de 100,2 % et celles de semi-conducteurs de 265 %. La nouvelle appréciation officielle met en évidence un découplage entre la demande intérieure et le cycle des puces. Expositions indirectes : Samsung Electronics (KRX:005930), SK Hynix (KRX:000660), distributeurs locaux, banques et obligations souveraines coréennes. Les exportations singapouriennes de produits électroniques (+149,2 % sur un an en novembre, publiées plus tôt ce matin) constituent un signal convergent de demande liée à l'IA, sans prouver sa pérennité.",
-      "priority": "medium",
-      "sources": [
-        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794209",
-        "https://en.sedaily.com/economy/2026/12/17/korea-keeps-solid-growth-call-but-flags-softer-consumption",
-        "https://nwww.newsis.com/view/NISX20261217_0003912400",
-        "https://biz.chosun.com/policy/policy_sub/2026/12/17/LYFAQRDCR5GJZGPFOQCXTFQYKI/?outputType=amp",
-        "https://www.channelnewsasia.com/singapore/nodx-november-rise-ai-demand-electronics-growth-6721676"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Concentration sur le cycle des semi-conducteurs, effets de base et de prix, énergie chère, taux élevés, inflation sous-jacente à 2,9 % en novembre, risque de crédit des ménages. Vérifier les volumes exportés, les marges des fabricants de mémoire, les ventes au détail et la politique de la Banque de Corée. Le rapport réinterprète notamment des statistiques antérieures ; aucune récession ni inflexion monétaire n'est annoncée."
     }
   ]
 }
