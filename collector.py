@@ -18,12 +18,17 @@ import twse_disclosures
 
 SEC_SOURCE = "SEC filings"
 
+SEC_URL = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom"
+# Official Earnings Releases and Operating Results RSS at globenewswire.com/rss/list.
+GLOBE_URL = ("https://www.globenewswire.com/RssFeed/subjectcode/"
+             "13-Earnings%20Releases%20and%20Operating%20Results/feedTitle/"
+             "GlobeNewswire%20-%20Earnings%20Releases%20and%20Operating%20Results")
 SOURCES = {
     "Federal Reserve": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ECB": "https://www.ecb.europa.eu/rss/press.html",
-    SEC_SOURCE: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom",
+    SEC_SOURCE: SEC_URL,
     twse_disclosures.SOURCE: twse_disclosures.URL,
-    "GlobeNewswire": "https://www.globenewswire.com/RssFeed/subjectcode/01-Financial%20Information/feedTitle/GlobeNewswire%20-%20Financial%20Information"
+    "GlobeNewswire": GLOBE_URL
 }
 OUT = pathlib.Path("data/radar.json")
 UTC = dt.timezone.utc
@@ -61,6 +66,41 @@ def parse(raw, source):
         yield {"id": hashlib.sha256(link.encode()).hexdigest(), "title": title,
                "url": link, "source": source, "published": published,
                "status": "unreviewed"}
+
+def valid_sec_contact(value):
+    """Conservative syntax check for a monitored ASCII role mailbox."""
+    if not value or len(value) > 254 or value.count("@") != 1:
+        return False
+    local, domain = value.split("@")
+    return (len(local) <= 64 and not local.startswith(".") and not local.endswith(".")
+            and ".." not in local and bool(re.fullmatch(r"[a-zA-Z0-9._%+-]+", local))
+            and bool(re.fullmatch(r"(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}", domain)))
+
+
+class NoSecRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def fetch_sec(contact):
+    # The mailbox never goes into a URL, a generic request or a redirect.
+    if not valid_sec_contact(contact):
+        raise ValueError("Invalid SEC contact")
+    req = urllib.request.Request(SEC_URL)
+    req.add_unredirected_header("User-Agent", "ORION research " + contact)
+    with urllib.request.build_opener(NoSecRedirect()).open(req, timeout=20) as res:
+        return res.read(MAX_BYTES + 1)
+
+
+def globe_cooling_down(old, now):
+    if old.get("http_status") not in (403, 429):
+        return False
+    try:
+        retry = dt.datetime.fromisoformat(old["retry_after"])
+        return now < retry <= now + dt.timedelta(days=1)
+    except (TypeError, ValueError, KeyError, OverflowError):
+        return False
+
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "ORION research public feed reader"})
@@ -140,7 +180,7 @@ def disclosure_failure_code(exc):
     }.get(str(exc), "unclassified")
 
 
-def collect(previous, now, retrieve=fetch, sources=None):
+def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     """Reuse the last good items; advance each source clock only on success."""
     use_tpex = sources is None
     sources = SOURCES if sources is None else sources
@@ -150,23 +190,29 @@ def collect(previous, now, retrieve=fetch, sources=None):
     health = {}
     for source, url in sources.items():
         last_ok_at = old_health.get(source, {}).get("last_ok_at")
-        # No accountable contact was configured for this public job. Keep
-        # the source visible as unavailable without making a generic request.
         failed = {"ok": False, "last_ok_at": last_ok_at}
         is_disclosure = source == twse_disclosures.SOURCE and url == twse_disclosures.URL
         previous_edition = retained_disclosure_edition(old_health.get(source, {})) if is_disclosure else None
         if previous_edition is not None:
             failed["edition_date"] = previous_edition
-        if source == SEC_SOURCE:
+        is_globe = source == "GlobeNewswire" and url == GLOBE_URL
+        old = old_health.get(source, {})
+        if is_globe and globe_cooling_down(old, now):
+            health[source] = dict(failed, error="HTTPError", error_kind="http",
+                                  http_status=old["http_status"], retry_after=old["retry_after"])
+            continue
+        if source == SEC_SOURCE and (url != SEC_URL or not valid_sec_contact(sec_contact)):
             health[source] = dict(failed, error="client_contact_required", error_kind="configuration")
             continue
         try:
-            raw = retrieve(url)
+            raw = fetch_sec(sec_contact) if source == SEC_SOURCE else retrieve(url)
         except HTTPError as exc:
             status = exc.code
             health[source] = dict(failed, error="HTTPError", error_kind="http")
             if type(status) is int and 100 <= status <= 599:
                 health[source]["http_status"] = status
+                if is_globe and status in (403, 429):
+                    health[source]["retry_after"] = (now.astimezone(UTC) + dt.timedelta(days=1)).isoformat()
             # Never include the reason, response headers, body or exception URL.
             with suppress(OSError):
                 exc.close()
@@ -188,6 +234,12 @@ def collect(previous, now, retrieve=fetch, sources=None):
                     raise ValueError("Edition older than last accepted")
             else:
                 found = list(parse(raw, source))
+                if source == SEC_SOURCE:
+                    # Only publish EDGAR index metadata. Fail closed on echoes.
+                    for row in found:
+                        if (not re.fullmatch(r"https://www\.sec\.gov/Archives/edgar/data/[0-9]+/[0-9]+/[0-9-]+-index\.html?", row["url"])
+                                or "@" in row["title"] or "%" in row["title"]):
+                            raise ValueError("Unexpected EDGAR metadata")
         except (ValueError, ET.ParseError, csv.Error, OverflowError) as exc:
             if is_disclosure:
                 print("TWSE 18415 parse failure:", disclosure_failure_code(exc))
@@ -222,15 +274,15 @@ def write_atomic(path, payload):
             pathlib.Path(name).unlink(missing_ok=True)
 
 
-def run(path, now, retrieve=fetch, sources=None):
+def run(path, now, retrieve=fetch, sources=None, *, sec_contact=None):
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    snapshot = collect(previous, now, retrieve, sources)
+    snapshot = collect(previous, now, retrieve, sources, sec_contact=sec_contact)
     write_atomic(path, snapshot)
     return any(s["ok"] for s in snapshot["sources"].values())
 
 
 def main():
-    if not run(OUT, dt.datetime.now(UTC)):
+    if not run(OUT, dt.datetime.now(UTC), sec_contact=os.environ.get("ORION_SEC_CONTACT")):
         raise SystemExit("All feeds failed; check source health")
 
 

@@ -187,3 +187,66 @@ class CollectorTests(unittest.TestCase):
                          {"ok": False, "last_ok_at": FIRST.isoformat(),
                           "error": "client_contact_required", "error_kind": "configuration"})
         self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
+
+
+    def test_sec_contact_is_scoped_and_not_published(self):
+        import collector as c
+        contact = "ops+feeds@example.org"
+        link = "https://www.sec.gov/Archives/edgar/data/123/123456/0000123456-26-000001-index.htm"
+        atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>8-K - TEST</title>'
+                f'<link href="{link}"/><updated>2026-12-14T08:00:00Z</updated></entry></feed>').encode()
+        with patch("collector.urllib.request.build_opener") as opener:
+            read = opener.return_value.open.return_value.__enter__.return_value.read
+            read.return_value = atom
+            result = collect({}, FIRST, simulate({SOURCES["first"]: rss("other")}),
+                             {c.SEC_SOURCE: c.SEC_URL, "first": SOURCES["first"]}, sec_contact=contact)
+            self.assertEqual(opener.return_value.open.call_count, 1)
+            req = opener.return_value.open.call_args.args[0]
+            self.assertEqual(req.full_url, c.SEC_URL)
+            self.assertEqual(req.get_header("User-agent"), "ORION research " + contact)
+            self.assertFalse(req.headers)
+            self.assertIsNone(opener.call_args.args[0].redirect_request())
+            read.assert_called_once_with(MAX_BYTES + 1)
+        self.assertEqual(result["sources"][c.SEC_SOURCE]["entries"], 1)
+        self.assertTrue(result["sources"]["first"]["ok"])
+        self.assertNotIn(contact, json.dumps(result))
+
+    def test_sec_refuses_invalid_configuration(self):
+        import collector as c
+        with patch("collector.fetch_sec") as send:
+            for contact, url in [(None, c.SEC_URL), ("", c.SEC_URL), ("ops", c.SEC_URL),
+                                 ("ops@example.org\r\nX: injected", c.SEC_URL),
+                                 ("ops@example.org", "https://example.org/redirect")]:
+                result = collect({}, FIRST, sources={c.SEC_SOURCE: url}, sec_contact=contact)
+                self.assertEqual(result["sources"][c.SEC_SOURCE]["error"], "client_contact_required")
+            send.assert_not_called()
+
+    def test_sec_rejects_untrusted_link_or_reflected_contact(self):
+        import collector as c
+        from urllib.error import HTTPError
+        contact = "ops+feeds@example.org"
+        link = "https://www.sec.gov/Archives/edgar/data/123/123456/0000123456-26-000001-index.htm"
+        feeds = {c.SEC_SOURCE: c.SEC_URL}
+        for data in (rss("other"), f'<feed><entry><title>{contact}</title><link href="{link}"/></entry></feed>'.encode(),
+                     HTTPError(c.SEC_URL, 403, contact, {}, None)):
+            with patch("collector.fetch_sec", side_effect=[data]):
+                result = collect(self.seed, LATER, sources=feeds, sec_contact=contact)
+                self.assertFalse(result["sources"][c.SEC_SOURCE]["ok"])
+                self.assertNotIn(contact, json.dumps(result))
+                self.assertEqual(result["items"], self.seed["items"])
+
+    def test_globe_refusal_waits_one_day_without_resetting_clock(self):
+        import collector as c
+        from urllib.error import HTTPError
+        feeds = {"GlobeNewswire": c.GLOBE_URL}
+        self.assertIn("/13-Earnings", c.GLOBE_URL)
+        for status in (403, 429):
+            failed = collect(self.seed, FIRST, simulate({c.GLOBE_URL: HTTPError(
+                c.GLOBE_URL, status, "private", {}, None)}), feeds)
+            self.assertNotIn("private", json.dumps(failed))
+            waiting = collect(failed, LATER, lambda _: self.fail("unexpected retry"), feeds)
+            self.assertEqual(waiting["sources"], failed["sources"])
+            self.assertEqual(waiting["items"], self.seed["items"])
+            recovered = collect(waiting, FIRST + dt.timedelta(days=1), lambda _: rss("new"), feeds)
+            self.assertTrue(recovered["sources"]["GlobeNewswire"]["ok"])
+            self.assertNotIn("retry_after", recovered["sources"]["GlobeNewswire"])
