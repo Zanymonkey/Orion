@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-tmo-capital-strategy-going-concern",
+      "published_at": "2026-12-17T07:00:00Z",
+      "title": "Time Out Group : 50 à 55 M GBP de besoins de financement et incertitude sur la continuité d'exploitation",
+      "summary": "Résultats annuels et revue du capital : 45 M GBP de dette à refinancer, 5 M GBP de fonds de roulement et jusqu'à 5 M GBP de renforcement du bilan. La société examine un financement de 20 à 25 M GBP adossé aux activités Markets, une conversion de dette actionnariale et d'autres financements dont des fonds propres. Elle envisage aussi la pertinence du maintien sur AIM. Malgré un EBITDA ajusté hors activités abandonnées de 8,3 M GBP (+15 %), les comptes audités mentionnent une incertitude significative de continuité si les financements ne se réalisent pas. Objectif de résolution en mai 2027.",
+      "priority": "high",
+      "ticker": "AIM:TMO",
+      "sources": [
+        "https://www.lse.co.uk/rns/TMO/full-year-results-and-review-of-capital-strategy-zvkez0i077vxun3.html",
+        "https://www.lse.co.uk/rns/TMO/convertible-loan-note-conversion-mechanic-tu91su3jdtu2djh.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Dilution, retrait éventuel de la cote, coûts de financement, échec de refinancement avant échéance d'août 2027. Vérifier accords fermes, cash-flow et conditions de conversion."
+    },
+    {
       "id": "2026-12-17-vrci-fy26-trading-update",
       "published_at": "2026-12-17T07:00:00Z",
       "title": "Verici Dx : progression des diagnostics de transplantation et objectif d'équilibre EBITDA",

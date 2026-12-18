@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T02:58:51Z",
+  "updated_at": "2026-12-18T03:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-18-boj-rate-hike-150",
+      "published_at": "2026-12-18T02:53:00Z",
+      "title": "Banque du Japon : taux directeur relevé à 1,50 % et poursuite conditionnelle du resserrement",
+      "summary": "Décision officielle du 18 décembre à 11 h 53 JST (03 h 53 à Paris), confirmée après la précédente veille : hausse de 25 points de base, de 1,25 % à 1,50 %, par 7 voix contre 2, applicable le 21 décembre. Plus haut depuis 1995. La BoJ juge les conditions financières encore accommodantes et envisage de nouvelles hausses selon l'économie et les prix. Le coût du financement en yen augmente ; un débouclage des opérations de portage et des rapatriements de capitaux pourraient peser sur les obligations mondiales et les actifs à levier. Les banques japonaises pourraient bénéficier de marges d'intérêt accrues, sous réserve du coût des dépôts et du risque de crédit.",
+      "priority": "high",
+      "sources": [
+        "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "https://apnews.com/article/655a56fd3df89ad97fb37e604f8f859c",
+        "https://www.ft.com/content/d7637fa3-197f-4c83-9b13-5ce3d6488898"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Hausse largement anticipée ; aucun mouvement de change ou flux de capitaux n'est garanti. Deux votes dissidents, faiblesse du yen, prix de l'énergie, pertes latentes obligataires et coût de refinancement. Vérifier la conférence du gouverneur à 07 h 30 (Paris), les rendements JGB, les flux de capitaux et les prochaines orientations."
+    },
     {
       "id": "2026-12-18-iaux-cove-feasibility-reserves",
       "published_at": "2026-12-18T02:41:00Z",
@@ -700,20 +714,6 @@
       ],
       "horizon": "6 à 36 mois",
       "risks": "Débit des puits, concentration en hélium, prix de vente, coûts d'exploitation et calendrier d'expansion. Vérifier marges, flux de trésorerie et commandes fermes; capacité nominale ne signifie pas production effective."
-    },
-    {
-      "id": "2026-12-17-tmo-capital-strategy-going-concern",
-      "published_at": "2026-12-17T07:00:00Z",
-      "title": "Time Out Group : 50 à 55 M GBP de besoins de financement et incertitude sur la continuité d'exploitation",
-      "summary": "Résultats annuels et revue du capital : 45 M GBP de dette à refinancer, 5 M GBP de fonds de roulement et jusqu'à 5 M GBP de renforcement du bilan. La société examine un financement de 20 à 25 M GBP adossé aux activités Markets, une conversion de dette actionnariale et d'autres financements dont des fonds propres. Elle envisage aussi la pertinence du maintien sur AIM. Malgré un EBITDA ajusté hors activités abandonnées de 8,3 M GBP (+15 %), les comptes audités mentionnent une incertitude significative de continuité si les financements ne se réalisent pas. Objectif de résolution en mai 2027.",
-      "priority": "high",
-      "ticker": "AIM:TMO",
-      "sources": [
-        "https://www.lse.co.uk/rns/TMO/full-year-results-and-review-of-capital-strategy-zvkez0i077vxun3.html",
-        "https://www.lse.co.uk/rns/TMO/convertible-loan-note-conversion-mechanic-tu91su3jdtu2djh.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Dilution, retrait éventuel de la cote, coûts de financement, échec de refinancement avant échéance d'août 2027. Vérifier accords fermes, cash-flow et conditions de conversion."
     }
   ]
 }
