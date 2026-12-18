@@ -154,6 +154,16 @@ def twse_source(day, digest):
             f"CSV SHA-256 {digest} | identities only")
 
 
+def unique_registry_object(pairs):
+    """Reject ambiguous JSON before trusting a prior registry's provenance."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate key in previous registry")
+        result[key] = value
+    return result
+
+
 def check_twse_replacement(path, p, day, digest):
     """Do not regress a previously exported TWSE session or silently replace its source."""
     if private_output(path) != p:
@@ -165,8 +175,8 @@ def check_twse_replacement(path, p, day, digest):
     if len(previous) > MAX_EXPORT_BYTES:
         raise ValueError("Previous registry exceeds Android byte limit")
     try:
-        payload = json.loads(previous)
-    except (ValueError, UnicodeError):
+        payload = json.loads(previous, object_pairs_hook=unique_registry_object)
+    except (json.JSONDecodeError, UnicodeError):
         # Preserve the existing ability to replace a non-registry file explicitly.
         return
     source = payload.get("source") if isinstance(payload, dict) else None
@@ -182,11 +192,20 @@ def check_twse_replacement(path, p, day, digest):
         raise ValueError("Older or conflicting TWSE registry; use a distinct private output")
 
 
-def write_twse_snapshot(path, p, raw, today):
+def write_twse_snapshot_details(path, p, raw, today):
+    """Return only validated session metadata after a successful private write."""
     day, assets = twse_identities(raw, today)
     digest = sha256(raw).hexdigest()
     check_twse_replacement(path, p, day, digest)
-    return write_export(path, p, assets, twse_source(day, digest))
+    count = write_export(path, p, assets, twse_source(day, digest))
+    return dict(status="exported", identities=count, date=day.isoformat(),
+                session_age_days=(today - day).days,
+                session_status=collect_twse.session_status(day, today),
+                csv_sha256=digest)
+
+
+def write_twse_snapshot(path, p, raw, today):
+    return write_twse_snapshot_details(path, p, raw, today)["identities"]
 
 
 def collect_twse_bundle(path, archive_dir):
@@ -199,9 +218,8 @@ def collect_twse_bundle(path, archive_dir):
     today = collect_twse.taipei_today()
     raw = collect_twse.fetch()
     try:
-        count = write_twse_snapshot(path, p, raw, today)
-        registry_result = dict(status="exported", identities=count)
-    except (ValueError, OSError, csv.Error) as exc:
+        registry_result = write_twse_snapshot_details(path, p, raw, today)
+    except (ValueError, OSError, csv.Error, RecursionError) as exc:
         registry_result = dict(status="refused", error_type=type(exc).__name__)
     try:
         if collect_twse.private_archive_directory(archive_dir) != directory:
