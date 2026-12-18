@@ -148,12 +148,45 @@ def export_twse(path):
     return write_twse_snapshot(path, p, collect_twse.fetch(), collect_twse.taipei_today())
 
 
+def twse_source(day, digest):
+    return (f"TWSE dataset 11549 | {collect_twse.DATASET} | session {day} | "
+            f"Open Government Data License 1.0 | {collect_twse.LICENSE} | "
+            f"CSV SHA-256 {digest} | identities only")
+
+
+def check_twse_replacement(path, p, day, digest):
+    """Do not regress a previously exported TWSE session or silently replace its source."""
+    if private_output(path) != p:
+        raise ValueError("Output changed during collection")
+    if not p.exists():
+        return
+    with p.open("rb") as handle:
+        previous = handle.read(MAX_EXPORT_BYTES + 1)
+    if len(previous) > MAX_EXPORT_BYTES:
+        raise ValueError("Previous registry exceeds Android byte limit")
+    try:
+        payload = json.loads(previous)
+    except (ValueError, UnicodeError):
+        # Preserve the existing ability to replace a non-registry file explicitly.
+        return
+    source = payload.get("source") if isinstance(payload, dict) else None
+    if not isinstance(source, str) or not source.startswith("TWSE dataset 11549 | "):
+        return
+    match = re.fullmatch(r"TWSE dataset 11549 \| .*? \| session ([0-9]{4}-[0-9]{2}-[0-9]{2}) \| .*? \| CSV SHA-256 ([0-9a-f]{64}) \| identities only", source)
+    if not match:
+        raise ValueError("Previous TWSE registry provenance is invalid")
+    old_day, old_digest = date.fromisoformat(match[1]), match[2]
+    if source != twse_source(old_day, old_digest) or old_day < collect_twse.FIRST_LICENSED_SESSION:
+        raise ValueError("Previous TWSE registry provenance is invalid")
+    if old_day > day or (old_day == day and old_digest != digest):
+        raise ValueError("Older or conflicting TWSE registry; use a distinct private output")
+
+
 def write_twse_snapshot(path, p, raw, today):
     day, assets = twse_identities(raw, today)
-    source = (f"TWSE dataset 11549 | {collect_twse.DATASET} | session {day} | "
-              f"Open Government Data License 1.0 | {collect_twse.LICENSE} | "
-              f"CSV SHA-256 {sha256(raw).hexdigest()} | identities only")
-    return write_export(path, p, assets, source)
+    digest = sha256(raw).hexdigest()
+    check_twse_replacement(path, p, day, digest)
+    return write_export(path, p, assets, twse_source(day, digest))
 
 
 def collect_twse_bundle(path, archive_dir):
