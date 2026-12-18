@@ -29,13 +29,13 @@ class DistributionCheck(unittest.TestCase):
         fixture_pin = patch.dict(P["PREVIEW_7D9913B"], {"apk_sha256": self.previous_digest})
         fixture_pin.start()
         self.addCleanup(fixture_pin.stop)
-        self.signature = {"candidate": {"apk_sha256": SIGNED, "version_code": 3,
+        self.signature = {"candidate": {"apk_sha256": SIGNED, "version_code": 5,
                                         "certificate_sha256": CERT, "debug": False,
                                         "package": "org.orion.radar"}, "previous": None}
         self.payload = {"status": "zip_payload_matches", "unsigned_sha256": PREPARED,
                         "signed_sha256": SIGNED}
 
-    def verify(self, previous=None, prepared=PREPARED, version=3, legacy=None):
+    def verify(self, previous=None, prepared=PREPARED, version=5, legacy=None):
         with patch.object(subprocess, "run") as sdk, patch.dict(P["verify"].__globals__) as env:
             with patch.dict(env, {"run_json": unittest.mock.Mock(side_effect=[self.signature, self.payload])}):
                 result = P["verify"](self.root, self.unsigned, self.signed, prepared, CERT, version, previous, legacy)
@@ -45,6 +45,12 @@ class DistributionCheck(unittest.TestCase):
                 if previous is not None:
                     self.assertIn(previous, command)
                 return result
+
+    def test_retired_candidates_rejected_even_when_receipt_matches(self):
+        for code in (1, 2, 3, 4):
+            self.signature["candidate"]["version_code"] = code
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, "Invalid expected version"):
+                self.verify(version=code)
 
     def test_first_release_and_update(self):
         self.assertEqual(self.verify()["status"], "distribution_checks_passed")
@@ -86,7 +92,7 @@ class DistributionCheck(unittest.TestCase):
                 with patch.object(subprocess, "run", side_effect=align), patch.dict(
                         P["verify"].__globals__, {"run_json": receipt}):
                     with self.assertRaises(ValueError):
-                        P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3,
+                        P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 5,
                                     previous=self.previous)
 
     def test_preview_change_after_receipt_is_refused(self):
@@ -110,7 +116,7 @@ class DistributionCheck(unittest.TestCase):
 
     def test_wrong_version_or_debug(self):
         with self.assertRaises(ValueError):
-            self.verify(version=4)
+            self.verify(version=6)
         self.signature["candidate"]["debug"] = True
         with self.assertRaises(ValueError):
             self.verify()
@@ -140,7 +146,7 @@ class DistributionCheck(unittest.TestCase):
         with patch.object(subprocess, "run") as sdk:
             with self.assertRaisesRegex(ValueError, "debug certificate"):
                 P["verify"](self.root, self.unsigned, self.signed, PREPARED,
-                            P["PREVIEW_7D9913B"]["certificate_sha256"], 3)
+                            P["PREVIEW_7D9913B"]["certificate_sha256"], 5)
             sdk.assert_not_called()
 
     def test_previous_release_and_preview_modes_cannot_mix(self):
@@ -159,7 +165,7 @@ class DistributionCheck(unittest.TestCase):
                     side_effect=[self.signature, self.payload])}):
             # Both later receipts agree, but not with the APK checked for alignment.
             with self.assertRaises(ValueError):
-                P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3)
+                P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 5)
 
     def test_change_after_payload_receipt_is_refused(self):
         for path, contents in ((self.unsigned, b"prepared fixture"),
@@ -175,14 +181,14 @@ class DistributionCheck(unittest.TestCase):
                     with patch.object(subprocess, "run"), patch.dict(
                             P["verify"].__globals__, {"run_json": receipt}):
                         with self.assertRaises(ValueError):
-                            P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3)
+                            P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 5)
                 finally:
                     path.write_bytes(contents)
 
     def test_alignment_failure_stops_checks(self):
         with patch.object(subprocess, "run", side_effect=subprocess.CalledProcessError(1, "zipalign")):
             with self.assertRaises(subprocess.CalledProcessError):
-                P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 3)
+                P["verify"](self.root, self.unsigned, self.signed, PREPARED, CERT, 5)
 
 
 if __name__ == "__main__":
