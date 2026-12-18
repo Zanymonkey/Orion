@@ -78,6 +78,16 @@ public final class TwseDailyQuoteCheck {
                         && displayOnly.display(NOW, "synthetic").contains("Consultation seule"), "Verified second listing is descriptive");
         check(!displayOnly.canAssociate(NOW), "Even a fresh Hon Hai close cannot be associated");
         check(parse(ROW + second).close().toPlainString().equals("9.5"), "Second listing does not change the existing TSMC quote");
+        String third = ROW.replace(",2330,", ",2454,").replace(",9.5,0,", ",9.8,0,");
+        var media = TwseDailyQuote.lookup(new StringReader(HEADER + ROW + second + third), "2454", NOW);
+        check(media.display(NOW, "synthetic").contains("9.8 TWD")
+                && media.display(NOW, "synthetic").contains("Consultation seule") && !media.canAssociate(NOW),
+                "MediaTek primary quote remains descriptive");
+        check(parse(ROW + second + third).close().toPlainString().equals("9.5"), "MediaTek does not change existing TSMC");
+        try {
+            TwseDailyQuote.lookup(new StringReader(HEADER + ROW + second), "2454", NOW);
+            throw new AssertionError("Missing MediaTek row must not substitute another title");
+        } catch (IllegalArgumentException expected) { }
         for (String code : new String[]{"2330", "2317"}) {
             String selected = code.equals("2330") ? ROW : second;
             String other = code.equals("2330") ? second : ROW;

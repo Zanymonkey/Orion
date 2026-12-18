@@ -77,9 +77,9 @@ public final class AssetSearchActivity extends Activity {
         submit.setText("Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
         content.addView(submit);
-        label(content, "Recherche locale limitée aux deux cotations TWSE vérifiées en TWD : TSMC et Hon Hai. Aucun registre ni réseau requis.");
+        label(content, "Recherche locale limitée aux trois cotations TWSE vérifiées en TWD : TSMC, Hon Hai et MediaTek. Aucun registre ni réseau requis.");
         searchTwse = new Button(this);
-        searchTwse.setText("Rechercher dans les deux cotations TWSE");
+        searchTwse.setText("Rechercher dans les trois cotations TWSE");
         searchTwse.setOnClickListener(v -> searchTwsePilot());
         content.addView(searchTwse);
         label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre. Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
@@ -153,10 +153,10 @@ public final class AssetSearchActivity extends Activity {
         String code = TwseDailyQuote.codeForRegistryKey(key);
         results.removeAllViews();
         if (code.isEmpty()) {
-            label(results, "Aucune correspondance exacte dans les deux cotations TWSE (TSMC 2330, Hon Hai 2317).");
+            label(results, "Aucune correspondance exacte dans les trois cotations TWSE (TSMC 2330, Hon Hai 2317, MediaTek 2454).");
             return;
         }
-        label(results, ("2330".equals(code) ? "TSMC" : "Hon Hai") + " · " + key
+        label(results, ("2330".equals(code) ? "TSMC" : "2317".equals(code) ? "Hon Hai" : "MediaTek") + " · " + key
                 + " · TWD. Cotation taïwanaise, pas une autre cotation ni un ADR. Aucun cours chargé.");
         Button quote = new Button(this);
         quote.setText("Ouvrir la cotation TWSE " + key);
@@ -164,9 +164,10 @@ public final class AssetSearchActivity extends Activity {
         results.addView(quote);
         Button analysis = new Button(this);
         analysis.setText("Analyser un historique " + key + " / TWD");
-        analysis.setOnClickListener(v -> startActivity(ResearchActivity.forPilotSelection(this, key)));
+        analysis.setOnClickListener(v -> startActivity(ResearchActivity.forSelection(this, key)));
         results.addView(analysis);
         addPilotPositionButton(key);
+        if ("2454".equals(code)) label(results, "Consultation descriptive uniquement ; aucune association de clôture à une position.");
         label(results, "Import d’un historique autorisé séparé. La dernière clôture ne constitue pas un historique.");
     }
 

@@ -20,7 +20,7 @@ final class HistorySelection {
         return "";
     }
 
-    // MediaTek is verified for private descriptive histories, not the live quote route.
+    // Verified units for descriptive histories, independent of the position pilot scope.
     static String historyCurrency(String key) {
         return "XTAI:2454".equals(key) ? "TWD" : pilotCurrency(key);
     }
@@ -39,7 +39,14 @@ final class HistorySelection {
                 : "Devise incompatible avec la cotation connue.";
     }
 
-    // A manually entered quote code identifies only an exact pilot listing.
+    // A manually entered code may also identify a descriptive-only listing.
+    static String historyKeyForCode(String code) {
+        if (code == null) return "";
+        String candidate = "XTAI:" + code.trim();
+        return historyCurrency(candidate).isEmpty() ? "" : candidate;
+    }
+
+    // A position pilot remains a separate, narrower selection.
     static String pilotKeyForCode(String code) {
         if (code == null) return "";
         String candidate = "XTAI:" + code.trim();

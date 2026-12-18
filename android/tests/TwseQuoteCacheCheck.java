@@ -23,7 +23,7 @@ public final class TwseQuoteCacheCheck {
     }
 
     private static void historyChecks(LocalDate today) {
-        for (String code : new String[]{"2330", "2317"}) {
+        for (String code : new String[]{"2330", "2317", "2454"}) {
             var empty = TwseQuoteCache.historyStatus(null, code, today);
             check(TwseQuoteCache.widgetHistory(null, code, today).equals("0"));
             check(TwseQuoteCache.widgetHistory("corrupt", code, today).equals("indisponible"));
@@ -97,7 +97,7 @@ public final class TwseQuoteCacheCheck {
         check(TwseQuoteCache.canReplace("corrupt", current, today));
         check(TwseQuoteCache.canReplace(entry("2317", today).encode(), current, today));
         check(TwseQuoteCache.visible(entry("2317", today).encode(), "2317", today) != null);
-        for (String code : new String[]{"2330", "2317"}) {
+        for (String code : new String[]{"2330", "2317", "2454"}) {
             var outside = entry(code, LocalDate.of(2017, 5, 22));
             var boundary = entry(code, LocalDate.of(2017, 5, 23));
             check(TwseQuoteCache.visible(outside.encode(), code, today) == null);
@@ -105,6 +105,10 @@ public final class TwseQuoteCacheCheck {
             check(TwseQuoteCache.visible(boundary.encode(), code, today) != null);
             check(TwseQuoteCache.canReplace(outside.encode(), boundary, today));
         }
+        var third = entry("2454", today);
+        check(TwseQuoteCache.visible(third.encode(), "2454", today).display(today).contains("Consultation seule"));
+        check(TwseQuoteCache.visible(third.encode(), "2330", today) == null);
+        check(TwseQuoteCache.visible(stored, "2454", today) == null);
         historyChecks(today);
         System.out.println("TWSE quote cache: " + checks + " checks passed");
     }

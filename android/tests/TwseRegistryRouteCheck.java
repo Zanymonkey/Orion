@@ -9,6 +9,9 @@ public final class TwseRegistryRouteCheck {
     public static void main(String[] args) {
         expect("XTAI:2330", "2330");
         expect("XTAI:2317", "2317");
+        expect("XTAI:2454", "2454");
+        expect("XNYS:2454", "");
+        expect("xtai:2454", "");
         expect(null, "");
         expect("", "");
         expect("2330", "");
@@ -20,8 +23,8 @@ public final class TwseRegistryRouteCheck {
         expect("XTAI:2330 ", "");
         expect("XTAI:2330:2317", "");
         expect("XTAI:", "");
-        if (!TwseDailyQuote.isPositionPilot("2330") || TwseDailyQuote.isPositionPilot("2317"))
+        if (!TwseDailyQuote.isPositionPilot("2330") || TwseDailyQuote.isPositionPilot("2317") || TwseDailyQuote.isPositionPilot("2454"))
             throw new AssertionError("Position pilot changed");
-        System.out.println("TWSE registry route: 14 checks passed");
+        System.out.println("TWSE registry route: 17 checks passed");
     }
 }

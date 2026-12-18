@@ -64,7 +64,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
 
     // Dataset 11549 has no currency column. For manual display, use
     // only individually verified listings; never infer TWD from a ticker.
-    static boolean hasVerifiedTwd(String code) { return isPositionPilot(code) || "2317".equals(code); }
+    static boolean hasVerifiedTwd(String code) { return isPositionPilot(code) || "2317".equals(code) || "2454".equals(code); }
     static boolean isPositionPilot(String code) { return "2330".equals(code); }
 
     // A registry identity is only a declared hint. Never infer the exchange
@@ -76,7 +76,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     }
 
 
-    static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Clôtures TWD : 2330 (TSMC) et 2317 (Hon Hai).";
+    static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Clôtures TWD : 2330 (TSMC), 2317 (Hon Hai) et 2454 (MediaTek).";
 
     static TwseDailyQuote lookup(Reader input, String code, LocalDate today) throws IOException {
         if (!validCode(code)) throw new IllegalArgumentException("Code TWSE invalide.");

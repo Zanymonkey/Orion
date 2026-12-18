@@ -111,7 +111,7 @@ public final class ResearchActivity extends Activity {
         content.addView(instructions);
         expectedSymbol = getIntent().getStringExtra(EXPECTED_SYMBOL);
         // The known unit belongs to the exact selected listing, not to the navigation route.
-        expectedCurrency = HistorySelection.pilotCurrency(expectedSymbol);
+        expectedCurrency = HistorySelection.historyCurrency(expectedSymbol);
         if (expectedSymbol != null && !expectedSymbol.isEmpty()) {
             TextView selected = new TextView(this);
             selected.setText("Identité déclarée sélectionnée : " + expectedSymbol
@@ -142,7 +142,8 @@ public final class ResearchActivity extends Activity {
             });
             content.addView(localTwse);
             TextView historyHelp = new TextView(this);
-            historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. La collecte optionnelle peut ajouter des séances en arrière-plan. Séances manquantes possibles ; aucun rattrapage des lacunes ni série ajustée.");
+            historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. " + ("2454".equals(localTwseCode) ? "MediaTek : lectures manuelles uniquement. " : "La collecte optionnelle peut ajouter des séances en arrière-plan. ")
+                    + "Séances manquantes possibles ; aucun rattrapage des lacunes ni série ajustée.");
             content.addView(historyHelp);
             exportTwse = new Button(this);
             exportTwse.setText(EXPORT_TWSE_LABEL);
