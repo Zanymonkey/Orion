@@ -2,6 +2,46 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-ph-bsp-fifth-rate-hike",
+      "published_at": "2026-12-17T07:40:00Z",
+      "title": "Philippines : cinquième hausse consécutive des taux malgré le ralentissement",
+      "summary": "Reuters à 15 h 40 heure de Manille confirme la hausse de 25 points de base du taux directeur à 5,75 %, soit 150 points de base cumulés dans le cycle. Inflation de novembre à 7,4 % contre 7,8 % en octobre et croissance du T3 à 2,1 %. La hausse attendue par la majorité des économistes accentue néanmoins le risque de stagflation, de crédit et de refinancement pour les entreprises et l'immobilier, avec effets sur les obligations souveraines et le peso.",
+      "priority": "medium",
+      "sources": [
+        "https://interaksyon.philstar.com/politics-issues/2026/12/17/323649/bsp-raises-key-interest-rate-by-25-basis-points/",
+        "https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Inflation alimentaire et énergétique, trajectoire du pétrole, dégradation de la croissance, créances douteuses et réaction du peso. Vérifier les projections officielles et le rapport monétaire de la BSP."
+    },
+    {
+      "id": "2026-12-17-groc-horizon-europe-graphite-grant",
+      "published_at": "2026-12-17T07:15:00Z",
+      "title": "GreenRoc : subvention européenne pour industrialiser le graphite groenlandais",
+      "summary": "Le projet SEGADER Horizon Europe prévoit jusqu'à 1,33 M EUR de subvention à GreenRoc, soit 70 % de sa part du budget de 1,9 M EUR. Le programme d'avril 2027 à mars 2031 étudiera le recyclage des réactifs et de l'eau, le dimensionnement industriel et la validation de graphite pour batteries et usages industriels. Le consortium vise notamment une capacité européenne pouvant atteindre 5 000 tonnes annuelles de matière pour graphite flexible. Réduction potentielle des dépendances aux importations et du risque technologique, sans décision de construction commerciale.",
+      "priority": "medium",
+      "ticker": "AIM:GROC",
+      "sources": [
+        "https://www.lse.co.uk/rns/GROC/award-of-16311m-horizon-europe-grant-5mpqijh06jkah8r.html",
+        "https://www.investegate.co.uk/"
+      ],
+      "horizon": "24 à 60 mois",
+      "risks": "Cofinancement, échelle industrielle, permis miniers groenlandais, coûts d'énergie, qualification client et financement d'usine. Vérifier convention de subvention et résultats pilotes."
+    },
+    {
+      "id": "2026-12-17-hex-rudyard-commercial-ramp",
+      "published_at": "2026-12-17T07:03:00Z",
+      "title": "Helix Exploration : premières données de production continue d'hélium à Rudyard",
+      "summary": "Le producteur annonce environ 1 394 Mcf d'hélium vendus sur 97 jours de fonctionnement au 16 décembre, cinq remorques remplies en novembre, premier mois complet de fonctionnement commercial continu. Débit de gaz brut d'environ 2 300 Mcf/j pour une capacité nominale de 6 000 Mcf/j. Une membrane supplémentaire financée et planifiée pourrait doubler la capacité de traitement. La montée en régime peut améliorer les revenus et diversifier l'offre américaine d'hélium pour des industries de pointe.",
+      "priority": "medium",
+      "ticker": "AIM:HEX / OTCQB:HEXFF",
+      "sources": [
+        "https://www.lse.co.uk/rns/HEX/rudyard-operations-and-strategic-update-5t87crc9t1jndfp.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Débit des puits, concentration en hélium, prix de vente, coûts d'exploitation et calendrier d'expansion. Vérifier marges, flux de trésorerie et commandes fermes; capacité nominale ne signifie pas production effective."
+    },
+    {
       "id": "2026-12-17-tmo-capital-strategy-going-concern",
       "published_at": "2026-12-17T07:00:00Z",
       "title": "Time Out Group : 50 à 55 M GBP de besoins de financement et incertitude sur la continuité d'exploitation",

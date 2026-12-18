@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T03:58:53Z",
+  "updated_at": "2026-12-18T06:58:55Z",
   "alerts": [
+    {
+      "id": "2026-12-18-scr-japan-post-reinsurance-closing",
+      "published_at": "2026-12-18T06:46:00Z",
+      "title": "SCOR / Japan Post Insurance : finalisation de la réassurance du risque de longévité",
+      "summary": "Les agréments obtenus, SCOR et Japan Post Insurance confirment la clôture de la transaction et de l'investissement dans le véhicule de réassurance. L'accord initial du 27 novembre porte sur environ 3 000 Md JPY de provisions techniques et un investissement de Japan Post Insurance d'environ 81 Md JPY dans le véhicule. Seul le risque de souscription lié à la longévité est transféré, pas le risque de placement. Le transfert économique est prévu à compter du 31 décembre 2026. Potentiel d'amélioration de l'efficacité du capital de Japan Post et de diversification du portefeuille Vie de SCOR.",
+      "priority": "medium",
+      "ticker": "SCR / 7181.T",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373630-completion-and-closing-of-the-reinsurance-transactions-relating-to-postal-life-insurance-policies-and-of-the-investment-in-a-reinsurance-vehicle-established-by-scor/",
+        "https://www.scor.com/fr/communiques-de-presse/cession-retrocession-de-contrats-postal-life-insurance-policies-entre-japan-post-insurance-et-scor"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Hypothèses de longévité, exigences de solvabilité, risque de contrepartie, rentabilité du véhicule et effets réels sur le capital. Le montant des provisions ne représente ni un chiffre d'affaires ni un bénéfice. Vérifier prise d'effet au 31 décembre et prochains comptes."
+    },
+    {
+      "id": "2026-12-18-nex-viakable-revised-financing",
+      "published_at": "2026-12-18T06:38:00Z",
+      "title": "Nexans : financement de Viakable revu et entrée prévue de Xignux au capital",
+      "summary": "Nexans ramène l'augmentation de capital avec droits préférentiels envisagée de 2,1 à 1,5 Md EUR. Xignux s'engage à investir environ 350 M EUR pour une participation estimée à 5,5 %. Le groupe prévoit 650 M EUR de capital hybride et 1,7 Md EUR d'obligations senior, contre 2 Md EUR initialement. L'acquisition de Viakable, annoncée le 9 décembre pour 4,4 Md USD, renforce l'exposition aux réseaux électriques nord-américains. Le vendeur devient partenaire financier, mais le coût du capital hybride et les synergies restent déterminants.",
+      "priority": "high",
+      "ticker": "NEX",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373628-nexans-announces-revised-financing-structure-for-the-viakable-acquisition-xignux-to-become-a-shareholder-in-nexans/",
+        "https://www.nexans.com/fr/information-reglementee/nexans-va-acquerir-viakable/"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Dilution, coût et conditions de l'hybride, intégration, change, dette et autorisations. Vérifier l'assemblée du 28 janvier 2027, la réalisation prévue au T2 2027 et le levier cible inférieur à 1,5x fin 2029 ; objectifs non garantis."
+    },
+    {
+      "id": "2026-12-18-fde-hedging-audit-strategic-reset",
+      "published_at": "2026-12-18T06:00:00Z",
+      "title": "La Française de l'Énergie : audit de sur-couverture et nouvelle trajectoire financière",
+      "summary": "L'audit externe préliminaire attribue principalement l'incident gazier au non-respect de la politique de couverture et à des contrôles insuffisants. Sur la perte plafonnée à 43,9 M EUR annoncée le 2 décembre, 41,3 M EUR restent à régler, dont 26,9 M EUR d'exposition résiduelle de sur-couverture. FDE annonce un recentrage sur le méthane de mine et le gaz renouvelable, avec développement de l'hydrogène naturel via financements dédiés. Trésorerie de 26 M EUR au 25 novembre ; capex net prévu de 27 M EUR d'ici fin 2027. Objectifs de CA/EBITDA : 37/15 M EUR en FY2027 et 50/20 M EUR en FY2028. Le recentrage pourrait soutenir les flux de trésorerie, mais la dette de couverture reste un risque majeur.",
+      "priority": "high",
+      "ticker": "FDE",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373627-la-francaise-de-l-energie-fde-announces-its-strategic-refocusing-and-confirms-a-new-financial-trajectory-through-to-2028/",
+        "https://financialfilings.com/filings/la-francaise-de-lenergie/annual-report-esef/2026/77280288/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Audit préliminaire, négociation du règlement, liquidité, dette de projet en discussion, calendrier de Halsa et autorisations. Vérifier accord de paiement, trésorerie actualisée, contrôle interne et CA semestriel du 26 janvier 2027. Les objectifs ne sont pas acquis."
+    },
     {
       "id": "2026-12-18-boj-rate-hike-150",
       "published_at": "2026-12-18T02:53:00Z",
@@ -674,46 +716,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Dilution, dette et coûts de financement, intégration, valorisation des catalogues et dépendance aux plateformes de streaming. Vérifier prix ajusté, dette effectivement tirée, contribution aux marges et génération de trésorerie."
-    },
-    {
-      "id": "2026-12-17-ph-bsp-fifth-rate-hike",
-      "published_at": "2026-12-17T07:40:00Z",
-      "title": "Philippines : cinquième hausse consécutive des taux malgré le ralentissement",
-      "summary": "Reuters à 15 h 40 heure de Manille confirme la hausse de 25 points de base du taux directeur à 5,75 %, soit 150 points de base cumulés dans le cycle. Inflation de novembre à 7,4 % contre 7,8 % en octobre et croissance du T3 à 2,1 %. La hausse attendue par la majorité des économistes accentue néanmoins le risque de stagflation, de crédit et de refinancement pour les entreprises et l'immobilier, avec effets sur les obligations souveraines et le peso.",
-      "priority": "medium",
-      "sources": [
-        "https://interaksyon.philstar.com/politics-issues/2026/12/17/323649/bsp-raises-key-interest-rate-by-25-basis-points/",
-        "https://www.wsj.com/economy/central-banking/philippine-central-bank-raises-rates-for-fifth-straight-meeting-5ea16f02"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Inflation alimentaire et énergétique, trajectoire du pétrole, dégradation de la croissance, créances douteuses et réaction du peso. Vérifier les projections officielles et le rapport monétaire de la BSP."
-    },
-    {
-      "id": "2026-12-17-groc-horizon-europe-graphite-grant",
-      "published_at": "2026-12-17T07:15:00Z",
-      "title": "GreenRoc : subvention européenne pour industrialiser le graphite groenlandais",
-      "summary": "Le projet SEGADER Horizon Europe prévoit jusqu'à 1,33 M EUR de subvention à GreenRoc, soit 70 % de sa part du budget de 1,9 M EUR. Le programme d'avril 2027 à mars 2031 étudiera le recyclage des réactifs et de l'eau, le dimensionnement industriel et la validation de graphite pour batteries et usages industriels. Le consortium vise notamment une capacité européenne pouvant atteindre 5 000 tonnes annuelles de matière pour graphite flexible. Réduction potentielle des dépendances aux importations et du risque technologique, sans décision de construction commerciale.",
-      "priority": "medium",
-      "ticker": "AIM:GROC",
-      "sources": [
-        "https://www.lse.co.uk/rns/GROC/award-of-16311m-horizon-europe-grant-5mpqijh06jkah8r.html",
-        "https://www.investegate.co.uk/"
-      ],
-      "horizon": "24 à 60 mois",
-      "risks": "Cofinancement, échelle industrielle, permis miniers groenlandais, coûts d'énergie, qualification client et financement d'usine. Vérifier convention de subvention et résultats pilotes."
-    },
-    {
-      "id": "2026-12-17-hex-rudyard-commercial-ramp",
-      "published_at": "2026-12-17T07:03:00Z",
-      "title": "Helix Exploration : premières données de production continue d'hélium à Rudyard",
-      "summary": "Le producteur annonce environ 1 394 Mcf d'hélium vendus sur 97 jours de fonctionnement au 16 décembre, cinq remorques remplies en novembre, premier mois complet de fonctionnement commercial continu. Débit de gaz brut d'environ 2 300 Mcf/j pour une capacité nominale de 6 000 Mcf/j. Une membrane supplémentaire financée et planifiée pourrait doubler la capacité de traitement. La montée en régime peut améliorer les revenus et diversifier l'offre américaine d'hélium pour des industries de pointe.",
-      "priority": "medium",
-      "ticker": "AIM:HEX / OTCQB:HEXFF",
-      "sources": [
-        "https://www.lse.co.uk/rns/HEX/rudyard-operations-and-strategic-update-5t87crc9t1jndfp.html"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Débit des puits, concentration en hélium, prix de vente, coûts d'exploitation et calendrier d'expansion. Vérifier marges, flux de trésorerie et commandes fermes; capacité nominale ne signifie pas production effective."
     }
   ]
 }
