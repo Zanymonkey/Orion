@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths:
+      - data/alerts.json
+      - radar_due.py
       - collector.py
       - twse_disclosures.py
       - publish_radar.py
@@ -17,13 +19,22 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    if: github.repository == 'Zanymonkey/Orion' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+      - name: Skip redundant bulletin refresh
+        id: freshness
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 -B radar_due.py >> "$GITHUB_OUTPUT"
       - name: Collect public feeds
+        if: steps.freshness.outputs.collect == 'true'
+        env:
+          ORION_SEC_CONTACT: ${{ secrets.ORION_SEC_CONTACT }}
         id: collect
         run: python3 collector.py
       - name: Publish the snapshot and source health

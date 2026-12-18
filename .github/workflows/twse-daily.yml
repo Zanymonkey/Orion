@@ -2,6 +2,8 @@ name: TWSE clôtures — collecte de contrôle
 on:
   push:
     paths:
+      - asset_registry.py
+      - test_asset_registry.py
       - collect_twse.py
       - test_collect_twse.py
       - twse_calendar.py
