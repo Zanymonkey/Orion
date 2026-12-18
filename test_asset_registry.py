@@ -311,6 +311,7 @@ class TwseBundleTests(unittest.TestCase):
     def test_ambiguous_or_excessively_nested_prior_registry_isolated(self):
         bad_inputs = (b'{"source":"TWSE dataset 11549 | invalid","source":"other"}',
                       b'{"assets":[{"ticker":"A","ticker":"B"}]}',
+                      b'{"assets":' + b'[' * 40 + b'0' + b']' * 40 + b'}',
                       b'{"assets":' + b'[' * 5000 + b'0' + b']' * 5000 + b'}')
         for previous in bad_inputs:
             with self.subTest(length=len(previous)), tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=self.raw) as fetch, patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
@@ -323,6 +324,12 @@ class TwseBundleTests(unittest.TestCase):
                 self.assertEqual(out.read_bytes(), previous)
                 self.assertTrue(all(p["status"] == "archived" for p in report["pilots"]))
                 self.assertEqual(len(list(directory.glob("*.json"))), 2)
+
+    def test_previous_registry_brackets_inside_strings_do_not_count_as_depth(self):
+        with tempfile.TemporaryDirectory() as root:
+            out = pathlib.Path(root) / "registry.json"
+            out.write_text(json.dumps({"note": '[{"' * 100}), encoding="utf-8")
+            self.assertEqual(registry.write_twse_snapshot(out, out, self.raw, self.today), 3)
 
     def test_unsafe_or_overlapping_paths_rejected_before_fetch(self):
         with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch") as fetch:

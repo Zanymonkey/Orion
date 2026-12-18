@@ -164,6 +164,18 @@ def unique_registry_object(pairs):
     return result
 
 
+def check_registry_depth(value, depth=0):
+    """Bound nesting independently of the Python JSON parser's recursion limit."""
+    if depth > 32:
+        raise ValueError("Previous registry nesting exceeds limit")
+    if isinstance(value, dict):
+        for child in value.values():
+            check_registry_depth(child, depth + 1)
+    elif isinstance(value, list):
+        for child in value:
+            check_registry_depth(child, depth + 1)
+
+
 def check_twse_replacement(path, p, day, digest):
     """Do not regress a previously exported TWSE session or silently replace its source."""
     if private_output(path) != p:
@@ -179,6 +191,7 @@ def check_twse_replacement(path, p, day, digest):
     except (json.JSONDecodeError, UnicodeError):
         # Preserve the existing ability to replace a non-registry file explicitly.
         return
+    check_registry_depth(payload)
     source = payload.get("source") if isinstance(payload, dict) else None
     if not isinstance(source, str) or not source.startswith("TWSE dataset 11549 | "):
         return
