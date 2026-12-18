@@ -37,6 +37,43 @@ const PrivateHistory = (function historyFactory(){
   return {close,atr,rsi:g===0&&l===0?50:l===0?100:100-100/(1+g/l),sma20,sma50,sma200,support,resistance,candidate,stop:candidate?finite(stop):null,tp1:candidate?finite(close+2*(close-stop)):null,tp2:candidate?resistance:null};
  }
  function planAllowed(d,r,nowMs){const age=nowMs-Date.parse(d.bars.at(-1).date);return !!(Number.isFinite(nowMs)&&r.candidate&&d.adjusted&&!d.twse&&age>=0&&age<=7*86400000);}
- return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed};
+ const MAX_BACKTEST_BARS=2000;
+ function backtestAllowed(d){return d.adjusted===true&&!d.twse&&d.bars.length>=62&&d.bars.length<=MAX_BACKTEST_BARS;}
+ // Historical experiment only. Signals use strictly preceding bars, as in backtest.py.
+ function backtest(d){
+  if(!backtestAllowed(d))throw Error("Backtest : 62 à 2 000 séances ajustées déclarées, hors archives TWSE brutes");
+  const bars=d.bars,capital=10000,risk=.01,fee=.001;
+  let cash=capital,position=null,peak=capital,drawdown=0;
+  const trades=[],equity=[capital];
+  for(let i=60;i<bars.length;i++){
+   const b=bars[i];
+   if(!position&&cash>0){
+    const p=calculate(bars.slice(0,i));
+    if(p.candidate&&p.stop<b.open&&b.open<p.tp1&&(p.tp1-b.open)/(b.open-p.stop)>=2){
+     const units=Math.min(Math.floor(finite(cash*risk/(b.open-p.stop))),Math.floor(finite(cash/(b.open*(1+fee)))));
+     if(!Number.isSafeInteger(units)||units<0)throw Error("Quantité hors plage numérique");
+     if(units){
+      const cost=finite(units*b.open*(1+fee));cash=finite(cash-cost);
+      position={units,stop:p.stop,target:p.tp1,cost,opened:b.date};
+     }
+    }
+   }
+   if(position){
+    const p=position;
+    const price=b.open<=p.stop?b.open:b.open>=p.target?p.target:b.low<=p.stop?p.stop:b.high>=p.target?p.target:null;
+    if(price!==null){
+     const proceeds=finite(p.units*price*(1-fee));cash=finite(cash+proceeds);
+     trades.push({opened:p.opened,closed:b.date,pnl:finite(proceeds-p.cost)});position=null;
+    }
+   }
+   const value=finite(cash+(position?position.units*b.close*(1-fee):0));
+   if(value<0)throw Error("Valeur du portefeuille simulé négative");
+   equity.push(value);peak=Math.max(peak,value);drawdown=Math.max(drawdown,1-value/peak);
+  }
+  return {return_fraction:finite(equity.at(-1)/capital-1),max_drawdown:finite(drawdown),trades,
+   benchmark_fraction:finite(bars.at(-1).close/bars[60].open*(1-fee)/(1+fee)-1),
+   open_position:position!==null,observations:bars.length-60,equity};
+ }
+ return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;

@@ -6,6 +6,8 @@ on:
       - private-registry.js
       - private-history.js
       - test_private_history.js
+      - test_private_backtest.js
+      - pwa_backtest_fixture.py
       - android/tests/create-twse-archive-fixture.py
       - test_private_registry.js
       - android/tests/create-twse-registry-fixture.py
@@ -67,3 +69,6 @@ jobs:
           python3 -B android/tests/create-twse-archive-fixture.py "$scratch/mediatek-archives" 2454
           python3 -B export_twse_history.py --code 2454 --archive-dir "$scratch/mediatek-archives" --output "$scratch/mediatek.json"
           node test_private_history.js "$scratch/mediatek.json" XTAI:2454
+
+          python3 -B pwa_backtest_fixture.py > "$scratch/backtest.json"
+          node test_private_backtest.js "$scratch/backtest.json"

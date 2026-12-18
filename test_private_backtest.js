@@ -1,0 +1,29 @@
+'use strict';
+const H=require('./private-history.js');
+let count=0;
+function check(v,label){if(!v)throw Error(label);count++;}
+function close(a,b,label){check(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b)),label+': '+a+' vs '+b);}
+const day=i=>new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10);
+const flat=Array.from({length:100},(_,i)=>({date:day(i),open:100,high:101,low:99,close:100}));
+function scenario(){const b=flat.slice(0,62).map(x=>({...x}));for(let i=0;i<60;i++){const c=100+i*.1;Object.assign(b[i],{open:c,high:c+1,low:c-1,close:c});}b[0].high=150;return b;}
+function data(b,extra={}){return H.parse(JSON.stringify({symbol:'XTEST:DEMO',currency:'EUR',source:'Synthetic',adjusted:true,bars:b,...extra}),'2026-12-18');}
+const r=H.backtest(data(flat));check(r.trades.length===0,'flat trades');close(r.return_fraction,0,'flat return');close(r.max_drawdown,0,'flat drawdown');check(r.benchmark_fraction<0,'benchmark fees');
+const s=scenario();Object.assign(s[60],{open:105.9,high:125,low:98,close:110});Object.assign(s[61],{open:110,high:111,low:109,close:110});
+const stop=H.backtest(data(s));check(stop.trades.length===1&&stop.trades[0].pnl<0&&stop.max_drawdown>0,'stop first');check(stop.trades[0].opened===day(60)&&stop.trades[0].closed===day(60),'next-day entry');
+const g=scenario();Object.assign(g[60],{open:104,high:105,low:98,close:100});Object.assign(g[61],{open:200,high:201,low:199,close:200});
+close(H.backtest(data(g)).trades[0].pnl,-104.06,'gross risk excludes fees');
+for(const d of [data(flat,{adjusted:false}),data(flat.slice(0,61)),{...data(flat),twse:true},{...data(flat),bars:Array(2001).fill(flat[0])}]){
+ check(!H.backtestAllowed(d),'blocked input');let failed=false;try{H.backtest(d)}catch{failed=true}check(failed,'engine rejects blocked input');
+}
+if(process.argv[2]){
+ const cases=JSON.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
+ for(const {name,bars,expected} of cases){
+  const got=H.backtest(data(bars));
+  for(const key of ['return_fraction','max_drawdown','benchmark_fraction'])close(got[key],expected[key],name+' '+key);
+  for(const key of ['open_position','observations'])check(got[key]===expected[key],name+' '+key);
+  check(got.trades.length===expected.trades.length,name+' trade count');check(got.equity.length===expected.equity.length,name+' equity length');
+  got.equity.forEach((v,i)=>close(v,expected.equity[i],name+' equity '+i));
+  got.trades.forEach((t,i)=>{check(t.opened===expected.trades[i].opened&&t.closed===expected.trades[i].closed,name+' trade dates');close(t.pnl,expected.trades[i].pnl,name+' trade pnl');});
+ }
+}
+console.log('Private backtest: '+count+' checks passed');
