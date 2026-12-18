@@ -36,7 +36,7 @@ const PrivateHistory = (function historyFactory(){
   const candidate=b.length>=60&&atr>0&&sma20>sma50&&close>support&&close<resistance&&stop>0&&(resistance-close)/(close-stop)>=2;
   return {close,atr,rsi:g===0&&l===0?50:l===0?100:100-100/(1+g/l),sma20,sma50,sma200,support,resistance,candidate,stop:candidate?finite(stop):null,tp1:candidate?finite(close+2*(close-stop)):null,tp2:candidate?resistance:null};
  }
- function planAllowed(d,r,today){const age=(Date.parse(today)-Date.parse(d.bars.at(-1).date))/86400000;return !!(r.candidate&&d.adjusted&&!d.twse&&age>=0&&age<=7);}
+ function planAllowed(d,r,nowMs){const age=nowMs-Date.parse(d.bars.at(-1).date);return !!(Number.isFinite(nowMs)&&r.candidate&&d.adjusted&&!d.twse&&age>=0&&age<=7*86400000);}
  return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;

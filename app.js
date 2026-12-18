@@ -77,9 +77,9 @@ function priceImportView(){
  input.onchange=async()=>{const ticket=++revision;out.textContent='Lecture locale…';try{
   const f=input.files[0];if(!f||f.size>PrivateHistory.MAX_BYTES)throw Error('Fichier invalide');
   const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(ticket!==revision||!input.isConnected)return;
-  const today=new Date().toISOString().slice(0,10),d=PrivateHistory.parse(raw,today),r=PrivateHistory.calculate(d.bars),format=x=>x===null?'indisponible':fmt(x);
+  const now=Date.now(),today=new Date(now).toISOString().slice(0,10),d=PrivateHistory.parse(raw,today),r=PrivateHistory.calculate(d.bars),format=x=>x===null?'indisponible':fmt(x);
   const lines=[d.symbol+' · '+d.currency,'Source déclarée : '+d.source,d.bars.length+' séances · Dernière séance : '+d.bars.at(-1).date,'Cours : '+format(r.close),'RSI : '+format(r.rsi),'ATR : '+format(r.atr),'MM20 / MM50 : '+format(r.sma20)+' / '+format(r.sma50),'Support / résistance (séances disponibles, hors dernière) : '+format(r.support)+' / '+format(r.resistance)];
-  if(PrivateHistory.planAllowed(d,r,today))lines.push('Candidat expérimental : entrée '+format(r.close)+' · SL '+format(r.stop)+' · TP1 '+format(r.tp1)+' · TP2 '+format(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');
+  if(PrivateHistory.planAllowed(d,r,now))lines.push('Candidat expérimental : entrée '+format(r.close)+' · SL '+format(r.stop)+' · TP1 '+format(r.tp1)+' · TP2 '+format(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');
   if(d.twse)lines.push('Archive TWSE brute : consultation descriptive seulement. Séances manquantes possibles ; aucune comparabilité certifiée.');
   lines.push('Données déclarées par utilisateur, non vérifiées. Pas de validation fondamentale ni de backtest.');out.replaceChildren();for(const line of lines){const p=document.createElement('p');p.textContent=line;out.append(p)}
  }catch(e){if(ticket===revision&&input.isConnected)out.textContent=e.message;}finally{if(ticket===revision)input.value='';}};
