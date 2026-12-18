@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T08:58:51Z",
+  "updated_at": "2026-12-18T09:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-ecb-october-current-account-goods-surplus",
+      "published_at": "2026-12-18T09:00:00Z",
+      "title": "Zone euro : contraction de l’excédent courant et réorientation des flux obligataires",
+      "summary": "La BCE publie un excédent courant corrigé de 3 Md€ en octobre 2026 contre 11 Md€ en septembre. Sur douze mois, il recule à 223 Md€ (1,4 % du PIB) contre 288 Md€ (1,8 %) un an auparavant, principalement en raison du recul de l’excédent des biens de 335 à 253 Md€. En parallèle, les achats nets de titres de dette de la zone euro par les non-résidents augmentent de 404 à 677 Md€. La contraction du solde des biens est un signal de fragilité extérieure ; les entrées obligataires peuvent soutenir le financement européen, sans garantir une baisse des rendements. Convergence avec les tensions énergétiques et le resserrement monétaire, sans causalité démontrée.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ecb.europa.eu/press/stats/bop/2026/html/ecb.bp261218~1f96d514d0.en.html",
+        "https://www.ecb.europa.eu/press/calendars/statscal/ext/html/stprbp.de.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Révisions statistiques, volatilité mensuelle, distinction entre volumes et prix du commerce, coût des importations énergétiques, sensibilité des obligations aux taux et possible inversion des flux. Vérifier la décomposition sectorielle et la publication du 19 janvier 2027 ; l’excédent demeure positif."
+    },
     {
       "id": "2026-12-18-vcp-50m-incremental-funding",
       "published_at": "2026-12-18T08:16:00Z",
@@ -704,19 +717,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Injonction provisoire, pas d'annulation définitive ; durée de la procédure inconnue, calendrier sismique et forage, coûts de remobilisation, recours et conditions contractuelles ; vérifier dépôt des appels et décision de reprise. Aucune découverte commerciale établie."
-    },
-    {
-      "id": "2026-12-17-orsted-morgan-offshore-lease-auction",
-      "published_at": "2026-12-17T11:20:33Z",
-      "title": "Ørsted : droits de développement du projet éolien offshore Morgan jusqu'à 1,5 GW",
-      "summary": "Ørsted annonce avoir remporté l'enchère du Crown Estate pour un accord de location de dix ans en mer d'Irlande. Le site dispose déjà d'autorisations de développement et de transmission ainsi que d'un accord de raccordement. Redevance annuelle de 8 M GBP pendant 20 ans à compter de l'entrée en vigueur du bail. Potentiel de nouvelles commandes de câbles, turbines, fondations et services maritimes ; pas de décision finale d'investissement ni de commande de construction confirmée.",
-      "priority": "medium",
-      "ticker": "ORSTED",
-      "sources": [
-        "https://www.lse.co.uk/rns/216rsted-wins-auction-for-morgan-offshore-wind-agreement-for-lease-7a6n2h728oc37b8.html"
-      ],
-      "horizon": "24–60 mois et au-delà",
-      "risks": "Signature de l'accord et du bail, contrat de soutien public et prix de l'électricité, coûts de financement et de construction, rentabilité, calendrier de raccordement ; vérifier décision finale d'investissement et contrats fournisseurs."
     }
   ]
 }

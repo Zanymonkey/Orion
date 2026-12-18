@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-orsted-morgan-offshore-lease-auction",
+      "published_at": "2026-12-17T11:20:33Z",
+      "title": "Ørsted : droits de développement du projet éolien offshore Morgan jusqu'à 1,5 GW",
+      "summary": "Ørsted annonce avoir remporté l'enchère du Crown Estate pour un accord de location de dix ans en mer d'Irlande. Le site dispose déjà d'autorisations de développement et de transmission ainsi que d'un accord de raccordement. Redevance annuelle de 8 M GBP pendant 20 ans à compter de l'entrée en vigueur du bail. Potentiel de nouvelles commandes de câbles, turbines, fondations et services maritimes ; pas de décision finale d'investissement ni de commande de construction confirmée.",
+      "priority": "medium",
+      "ticker": "ORSTED",
+      "sources": [
+        "https://www.lse.co.uk/rns/216rsted-wins-auction-for-morgan-offshore-wind-agreement-for-lease-7a6n2h728oc37b8.html"
+      ],
+      "horizon": "24–60 mois et au-delà",
+      "risks": "Signature de l'accord et du bail, contrat de soutien public et prix de l'électricité, coûts de financement et de construction, rentabilité, calendrier de raccordement ; vérifier décision finale d'investissement et contrats fournisseurs."
+    },
+    {
       "id": "2026-12-17-br-bcb-growth-credit-outlook-revision",
       "published_at": "2026-12-17T11:00:00Z",
       "title": "Brésil : la banque centrale divise par deux sa prévision de croissance 2027",
