@@ -130,7 +130,7 @@ public class PublicFeedJob extends JobService {
             int total = sources.length(), ok = 0;
             if (total == 0 || total > 100) throw new IllegalArgumentException("Sources");
             Instant checkedAt = Instant.parse(date);
-            String sourceSnapshot = RadarHealth.snapshot(sources, checkedAt);
+            String sourceSnapshot = RadarHealth.snapshot(sources, checkedAt, cached.get("radar_sources"), cachedDate);
             Object previousSuccess = cached.get("radar_success");
             if (!cached.containsKey("radar_success") && cached.get("radar_ok") instanceof Integer count && count > 0)
                 previousSuccess = cachedDate; // Legacy cache without a separate success date.

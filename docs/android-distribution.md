@@ -1,5 +1,7 @@
 # Vérifier un APK ORION avant sa distribution
 
+> **18 décembre 2026 — arrêt des anciens candidats.** Les candidats code 3 (base 2c50c29) et code 4 (base 98462927) sont retirés : ne pas installer, conseiller, reconstruire pour distribution, signer ni relancer leur circuit. Le code 4 peut réappliquer une clôture après une correction de même séance. Le prochain candidat doit avoir un code strictement supérieur à 4 et inclure #138 et ses tests ; sélectionner son SHA de main dans le circuit ORION unique, après CI exacte verte sur API 26/35, widget et continuité. Les exemples de commandes avec code 3 ci-dessous sont historiques, non exécutables pour la prochaine distribution : remplacer le code et les noms de fichiers par ceux du candidat approuvé dans ce circuit. La clé jetable de CI ne constitue pas une signature durable ni un essai physique. Préserver toute installation existante contenant des données sans export chiffré vérifié. Aucun nouveau candidat ni signature n'est créé par cette mise en garde.
+
 ORION peut être distribué sous forme d’APK signé sans compte ChatGPT,
 sans Dot et sans Google Play. Ne pas utiliser les APK de débogage de
 GitHub Actions comme canal de mises à jour. La signature de distribution
