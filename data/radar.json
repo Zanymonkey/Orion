@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-18T00:41:37.491758+00:00",
+  "checked_at": "2026-12-18T06:41:50.186875+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-18T00:41:37.491758+00:00"
+      "last_ok_at": "2026-12-18T06:41:50.186875+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-18T00:41:37.491758+00:00"
+      "last_ok_at": "2026-12-18T06:41:50.186875+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -25,11 +25,9 @@
       "error_kind": "parse"
     },
     "GlobeNewswire": {
-      "ok": false,
-      "last_ok_at": "2026-12-16T09:51:55.159844+00:00",
-      "error": "HTTPError",
-      "error_kind": "http",
-      "http_status": 403
+      "ok": true,
+      "entries": 20,
+      "last_ok_at": "2026-12-18T06:41:50.186875+00:00"
     }
   },
   "items": [
@@ -39,6 +37,22 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "source": "Federal Reserve",
       "published": "2026-12-17T20:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "26abeef4015e476d45e64ab0adab8bcd6a56e2ae6b45ff09ea3842c21aabc3bc",
+      "title": "IMS Legal Strategies Appoints Jason Paru as Chief Financial Officer to Advance Growth and Operational Excellence",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423929/0/en/ims-legal-strategies-appoints-jason-paru-as-chief-financial-officer-to-advance-growth-and-operational-excellence.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T17:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ea01b6d6af2fc2cdd6ea9caea9c82a5b7880610c9f3975474b65045c9ff81728",
+      "title": "Smithfield Foods and Kroger Provide 1,000 Holiday Meals to Hampton Roads Families",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423822/12889/en/smithfield-foods-and-kroger-provide-1-000-holiday-meals-to-hampton-roads-families.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T16:10:00+00:00",
       "status": "unreviewed"
     },
     {
@@ -58,10 +72,74 @@
       "status": "unreviewed"
     },
     {
+      "id": "3f3d5a614776c57726bffc98f6e1877f01abdbadd21a1a5ba157ada866a766d1",
+      "title": "HII Advances U.S. Navy’s and Allies’ Hybrid Fleet Vision with Milestone Year in Unmanned Systems",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423806/14858/en/hii-advances-u-s-navy-s-and-allies-hybrid-fleet-vision-with-milestone-year-in-unmanned-systems.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T16:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "97e969feaf81aac246e790e4af619c0135d270fb473e7b1d22f51cf9b712f0b1",
+      "title": "National Advertising Division Recommends Base44 Modify AI App Builder Claims to Better Reflect Platform Capabilities",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423694/0/en/national-advertising-division-recommends-base44-modify-ai-app-builder-claims-to-better-reflect-platform-capabilities.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T15:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "4ed20d5d1875c113cf279db7a59939d56a54d0f1c629c5f780242b57320c2cda",
+      "title": "Suresh Hathiramani joins SEDA, Expanding Its Capital Markets and Securities & Derivatives Practices",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423703/0/en/suresh-hathiramani-joins-seda-expanding-its-capital-markets-and-securities-derivatives-practices.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T15:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "cc54d992d36bede65475992b6f43f7fd5789a049f326054939acdec5af41004f",
+      "title": "Phonak Government Services sponsors 322 veterans' wreaths through Wreaths Across America",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423589/0/en/phonak-government-services-sponsors-322-veterans-wreaths-through-wreaths-across-america.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T14:05:00+00:00",
+      "status": "unreviewed"
+    },
+    {
       "id": "15e8520af5cd8c4c2dfaba1c78a291de83221b32c5e4d04689578347ad016def",
       "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement",
       "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
       "source": "ECB",
+      "published": "2026-12-17T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "86a2d4046e71280fc09527df337f9e9d3645caf4417f63d0889988b1b9cf5f38",
+      "title": "ButcherJoseph & Co. Promotes Trey Dodd to Vice President",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423541/21670/en/butcherjoseph-co-promotes-trey-dodd-to-vice-president.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "ad421facae14c2be7478ffc30352740ff7dd886e6c9c2ca8f10a3c5897f1038a",
+      "title": "PayRewards Adds JetBlue TrueBlue® as a 1:1 Transfer Partner, Helping Turn Everyday Business Bills into Lie-Flat Mint Seats",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423558/0/en/payrewards-adds-jetblue-trueblue-as-a-1-1-transfer-partner-helping-turn-everyday-business-bills-into-lie-flat-mint-seats.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "501e1cbc15017134e2ea1b83abf88249bca3df5c5d0e4480fbb99e37d6828c5c",
+      "title": "Greenland Mines Appoints Sedgman as Process Engineering Advisor for the Skaergaard Palladium-Platinum-Gold Project",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423559/0/en/greenland-mines-appoints-sedgman-as-process-engineering-advisor-for-the-skaergaard-palladium-platinum-gold-project.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T14:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "8370bc3aef6dd12b3ecb9f97413e08fd53302e27fc780d3b76f0f22f09d7db59",
+      "title": "Endovia Health Sciences Provides Update on CannEpil® Development Program and Strategic Transformation",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423568/0/en/endovia-health-sciences-provides-update-on-cannepil-development-program-and-strategic-transformation.html",
+      "source": "GlobeNewswire",
       "published": "2026-12-17T14:00:00+00:00",
       "status": "unreviewed"
     },
@@ -71,6 +149,78 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
       "source": "ECB",
       "published": "2026-12-17T13:15:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "81c0afa9f7f801f4e2146555e06b709f424550d81b2e7d49bd92fcf69f130c1b",
+      "title": "Luna PR Expands Into Silicon Valley as It Targets Growth in AI and Robotics",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423338/0/en/luna-pr-expands-into-silicon-valley-as-it-targets-growth-in-ai-and-robotics.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-17T11:23:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "5b719856043cb796e6872920977d726b3d5fc9298fcd4bdb72174de135b974fc",
+      "title": "BestChange Gives First-Time Users a Five-Point Checklist for Choosing an Exchange Service",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422990/0/en/bestchange-gives-first-time-users-a-five-point-checklist-for-choosing-an-exchange-service.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T17:11:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "382d052788e368fb8c791e27b960ce2f964bbc760f55f2f138b458ae6bf91c40",
+      "title": "Btab Reaffirms Commitment to Completing $250 Million Business Combination with Integrated Wellness Acquisition Corp.",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422943/0/en/btab-reaffirms-commitment-to-completing-250-million-business-combination-with-integrated-wellness-acquisition-corp.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T16:40:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "df5124ad101a5ebb75190c94b5096341ed65aad0dc3894466c343eb8ca3238d0",
+      "title": "Nexalin Announces Pricing of $3.5 Million Follow-On Offering",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422881/0/en/nexalin-announces-pricing-of-3-5-million-follow-on-offering.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T15:55:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "0557653fd67b64890c5374c8696b03287c3601f7e82e5b428fdd7132468c8809",
+      "title": "Biotechs Enter a Critical Catalyst Window as Clinical Results and FDA Milestones Set Up 2027",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422857/0/en/biotechs-enter-a-critical-catalyst-window-as-clinical-results-and-fda-milestones-set-up-2027.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T15:42:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "15acf96cf40b4386e949f400a4ebbfae0eb6d37fe6098fcd85001dc97ad2ac66",
+      "title": "National Advertising Review Board Recommends Nucleus Genomics Modify or Discontinue Certain Advertising Claims for Nucleus IVF+ Embryo Screening",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422828/0/en/national-advertising-review-board-recommends-nucleus-genomics-modify-or-discontinue-certain-advertising-claims-for-nucleus-ivf-embryo-screening.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T15:30:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "769017b044bd66e8a808a6aa89b606dab9cedf95250852ed2fe1cd50fae19b4b",
+      "title": "Beyond the Courtroom: Expert Negotiator Stefano Riznyk Takes Aim at the Financial and Human Cost of Litigation With New Mediation Division",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422778/0/en/beyond-the-courtroom-expert-negotiator-stefano-riznyk-takes-aim-at-the-financial-and-human-cost-of-litigation-with-new-mediation-division.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T15:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "7c8b3938832bda32cda3c62c3ea131c4795297fdbf1101acd716075a460b1adc",
+      "title": "ROC Recognized for Integrated Biometric Access and Threat Awareness Among 2026 Security Guys News Awards Recipients",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422542/0/en/roc-recognized-for-integrated-biometric-access-and-threat-awareness-among-2026-security-guys-news-awards-recipients.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T13:00:00+00:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": "b6d2607f63bd4add2fc9d4ec24ec6f39303b006e50e91b478f4d6198248d92c7",
+      "title": "G3 Goldfields to Begin Drilling in Early Q1 2027 on the High-Grade, Past Producing Peter’s Mine",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422476/0/en/g3-goldfields-to-begin-drilling-in-early-q1-2027-on-the-high-grade-past-producing-peter-s-mine.html",
+      "source": "GlobeNewswire",
+      "published": "2026-12-16T12:00:00+00:00",
       "status": "unreviewed"
     },
     {
@@ -617,7 +767,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-18",
-    "last_ok_at": "2026-12-18T00:41:37.491758+00:00",
+    "last_ok_at": "2026-12-18T06:41:50.186875+00:00",
     "distinct_issuer_codes": 81
   }
 }
