@@ -791,17 +791,25 @@ public final class RuntimeSmoke extends Instrumentation {
                 runOnMainSync(() -> check(findButton(opened.getWindow().getDecorView(),
                         "Enregistrer la position").performClick(), "Save again after consumed import"));
                 check(revised.equals(book.get(asset.key())), "Consumed history must not replace corrected close");
+                position = recreatePositions(opened);
+                saveRecreatedPosition(position, revised);
+                check(revised.equals(book.get(asset.key())), "Recreated consumed import must preserve corrected close");
                 Activity pending = startActivitySync(PositionsActivity.forHistory(context, expected)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 try {
+                    Activity beforeCancel = pending;
                     checkUi(() -> {
-                        View screen = pending.getWindow().getDecorView();
+                        View screen = beforeCancel.getWindow().getDecorView();
                         check(findButton(screen, "Modifier " + asset.key()).performClick(), "Edit cancels pending association");
                         check(containsText(screen, "Association en attente annulée"), "Cancellation is visible");
-                        check(findButton(screen, "Enregistrer la position").performClick(), "Save ordinary edit");
                     });
-                    check(revised.equals(book.get(asset.key())), "Cancelled association must not replace corrected close");
-                } finally { runOnMainSync(pending::finish); }
+                    pending = recreatePositions(beforeCancel);
+                    saveRecreatedPosition(pending, revised);
+                    check(revised.equals(book.get(asset.key())), "Recreated cancelled association must preserve corrected close");
+                } finally {
+                    Activity current = pending;
+                    runOnMainSync(current::finish);
+                }
                 check(prefs.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false) == portfolioVisible,
                         "History association does not change portfolio widget consent");
             } finally {
@@ -1542,6 +1550,72 @@ public final class RuntimeSmoke extends Instrumentation {
         Bundle progress = new Bundle();
         progress.putString("ORION_LAUNCHER_STAGE", stage);
         sendStatus(0, progress);
+    }
+
+    /** Observe a real activity relaunch with the original intent. */
+    private Activity recreatePositions(Activity old) throws InterruptedException {
+        android.app.Application application = old.getApplication();
+        int task = old.getTaskId();
+        java.util.concurrent.CountDownLatch resumed = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.atomic.AtomicReference<Activity> replacement =
+                new java.util.concurrent.atomic.AtomicReference<>();
+        android.app.Application.ActivityLifecycleCallbacks callbacks =
+                new android.app.Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityCreated(Activity a, Bundle state) {}
+            @Override public void onActivityStarted(Activity a) {}
+            @Override public void onActivityResumed(Activity a) {
+                if (a instanceof PositionsActivity && a != old && a.getTaskId() == task
+                        && replacement.compareAndSet(null, a)) resumed.countDown();
+            }
+            @Override public void onActivityPaused(Activity a) {}
+            @Override public void onActivityStopped(Activity a) {}
+            @Override public void onActivitySaveInstanceState(Activity a, Bundle state) {}
+            @Override public void onActivityDestroyed(Activity a) {}
+        };
+        runOnMainSync(() -> application.registerActivityLifecycleCallbacks(callbacks));
+        try {
+            checkUi(old::recreate);
+            check(resumed.await(15, java.util.concurrent.TimeUnit.SECONDS),
+                    "Recreated PositionsActivity did not resume");
+            waitForIdleSync();
+            return replacement.get();
+        } finally {
+            runOnMainSync(() -> application.unregisterActivityLifecycleCallbacks(callbacks));
+        }
+    }
+
+    private static android.widget.EditText findPositionField(View v, String hint) {
+        if (v instanceof android.widget.EditText field && hint.equals(String.valueOf(field.getHint()))) return field;
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.EditText field = findPositionField(group.getChildAt(i), hint);
+                if (field != null) return field;
+            }
+        }
+        return null;
+    }
+
+    private static void setPositionField(View screen, String hint, String value) {
+        android.widget.EditText field = findPositionField(screen, hint);
+        check(field != null, "Recreated position field missing: " + hint);
+        field.setText(value);
+    }
+
+    private void saveRecreatedPosition(Activity current, PositionBook.Position value) {
+        checkUi(() -> {
+            View screen = current.getWindow().getDecorView();
+            check(!containsText(screen, "L’enregistrement associera cette clôture"),
+                    "Recreated form must not offer a consumed or cancelled association");
+            // Do not click Modifier: that would clear a revived association and hide the regression.
+            setPositionField(screen, "Place et symbole, ex. XPAR:AI", value.asset().symbol());
+            setPositionField(screen, "Devise, ex. EUR", value.asset().currency());
+            setPositionField(screen, "Quantité", value.quantity().toPlainString());
+            setPositionField(screen, "Prix moyen d’entrée", value.entry().toPlainString());
+            setPositionField(screen, "Prix stop", value.stop().toPlainString());
+            setPositionField(screen, "Prix objectif", value.target().toPlainString());
+            check(findButton(screen, "Enregistrer la position").performClick(), "Save recreated position");
+            check(containsText(screen, "Position enregistrée."), "Recreated position saved successfully");
+        });
     }
 
     private void checkUi(Runnable assertions) {
