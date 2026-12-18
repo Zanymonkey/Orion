@@ -883,6 +883,26 @@ public final class RuntimeSmoke extends Instrumentation {
         try { LocalAssetRegistry.read(new ByteArrayInputStream(invalid.getBytes(StandardCharsets.UTF_8))); }
         catch (org.json.JSONException | IllegalArgumentException e) { rejected = true; }
         check(rejected, "Invalid registry rejected");
+        String timestampFixture = "{\"updated_at\":\"%s\",\"assets\":[{\"name\":\"Fixture\",\"ticker\":\"0050\",\"market\":\"XTAI\"}]}";
+        String[][] dates = {
+                {"2026-12-18T06:56:31.341597+00:00", "2026-12-18T06:56:31.341597Z"},
+                {"2026-12-18T00:15:00.123456+05:30", "2026-12-17T18:45:00.123456Z"},
+                {"2026-12-17T23:45:00-03:30", "2026-12-18T03:15:00Z"},
+                {"2026-12-18T06:56:31Z", "2026-12-18T06:56:31Z"}
+        };
+        for (String[] pair : dates) {
+            String input = String.format(java.util.Locale.ROOT, timestampFixture, pair[0]);
+            LocalAssetRegistry parsed = LocalAssetRegistry.read(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
+            check(parsed.updated().equals(pair[1]), "Registry timestamp offset and precision preserved: " + pair[0]);
+        }
+        for (String date : new String[]{"2026-12-18T06:56:31+25:00", "2026-12-18T06:56:31", "2026-02-30T06:56:31+00:00"}) {
+            boolean badDate = false;
+            try {
+                String input = String.format(java.util.Locale.ROOT, timestampFixture, date);
+                LocalAssetRegistry.read(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
+            } catch (java.time.DateTimeException e) { badDate = true; }
+            check(badDate, "Invalid registry timestamp rejected");
+        }
     }
     private void checkExportedTwseRegistry() throws Exception {
         LocalAssetRegistry registry;

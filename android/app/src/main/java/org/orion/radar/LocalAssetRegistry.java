@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;
@@ -49,8 +50,21 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
         String source = optional(root, "source");
         String updated = optional(root, "updated_at");
         if (!source.isEmpty()) source = LocalAssetIndex.clean(source, 500);
-        if (!updated.isEmpty()) updated = Instant.parse(LocalAssetIndex.clean(updated, 64)).toString();
+        if (!updated.isEmpty()) updated = normalizeUpdatedAt(LocalAssetIndex.clean(updated, 64));
         return new LocalAssetRegistry(new LocalAssetIndex(rows), source, updated);
+    }
+
+    // Android API 26 Instant.parse accepts Z but rejects the Python exporter's +00:00.
+    // Validate the explicit offset and parse the same wall time with Z, then subtract
+    // the offset. This preserves fractional seconds and the original instant.
+    private static String normalizeUpdatedAt(String value) {
+        if (value.matches(".*[+-][0-9]{2}:[0-9]{2}")) {
+            int boundary = value.length() - 6;
+            ZoneOffset offset = ZoneOffset.of(value.substring(boundary));
+            return Instant.parse(value.substring(0, boundary) + "Z")
+                    .minusSeconds(offset.getTotalSeconds()).toString();
+        }
+        return Instant.parse(value).toString();
     }
 
     private static String required(JSONObject row, String key) throws JSONException {

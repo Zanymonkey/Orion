@@ -20,6 +20,8 @@ if(process.argv[2]){
  const d=R.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
  let count=0;const check=ok=>{if(!ok)throw Error('Export integration check '+(count+1)+' failed');count++;};
  check(d.assets.length===1401);
+ check(Number.isFinite(Date.parse(d.updated_at))&&d.updated_at.endsWith('+00:00'));
+ check(R.parse(R.serialize(d)).updated_at===d.updated_at);
  check(d.source.includes('11549')&&d.source.includes('session 2026-12-17')&&/CSV SHA-256 [0-9a-f]{64}/.test(d.source));
  const result=R.search(d,'測試基金');
  check(result.total===1&&result.entries[0].ticker==='0050'&&result.entries[0].market==='XTAI');
