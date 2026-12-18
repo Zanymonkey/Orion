@@ -2077,6 +2077,95 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void checkTwseAutomaticAnalysis() throws Exception {
+        Context context = getTargetContext();
+        var prefs = TwseArchiveRefresh.prefs(context);
+        check(TwseQuoteActivity.clearCache(context) && prefs.edit().clear().commit(), "Reset automatic analysis");
+        ResearchActivity screen = null;
+        int[] calls = {0};
+        String header = "日期,證券代號,證券名稱,成交股數,成交金額,開盤價,最高價,最低價,收盤價,漲跌價差,成交筆數\n";
+        try {
+            check(TwseArchiveRefresh.setEnabled(context, true), "Opt in for synthetic analysis");
+            LocalDate day = LocalDate.of(2021, 1, 4);
+            for (int i = 0; i < 16; i++) {
+                while (day.getDayOfWeek() == java.time.DayOfWeek.SATURDAY
+                        || day.getDayOfWeek() == java.time.DayOfWeek.SUNDAY) day = day.plusDays(1);
+                final int session = i;
+                String roc = String.format(java.util.Locale.ROOT, "%03d%02d%02d", day.getYear() - 1911,
+                        day.getMonthValue(), day.getDayOfMonth());
+                String csv = header + roc + ",2330,Fictif,10,90,9,10,8," + (i == 15 ? "0" : "9.5") + ",0,9\n"
+                        + (i == 14 ? "" : roc + ",2317,Fictif,10,90,9,10,8,9,0,9\n");
+                var clock = java.time.Clock.fixed(day.atTime(8, 0).toInstant(java.time.ZoneOffset.UTC),
+                        java.time.ZoneOffset.UTC);
+                if (i == 14) {
+                    screen = (ResearchActivity) startActivitySync(ResearchActivity.forPilotSelection(context,
+                            "XTAI:2330").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    final ResearchActivity visible = screen;
+                    runOnMainSync(() -> {
+                        View root = visible.getWindow().getDecorView();
+                        check(containsText(root, "14 / 250") && !findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled()
+                                && !findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
+                                "Fourteen automatic sessions cannot unlock analysis or export");
+                    });
+                }
+                TwseArchiveRefresh.refresh(context, (url, primary) -> {
+                    calls[0]++;
+                    check(primary && TwseDailyQuote.URL.equals(url), "Only the official synthetic reader");
+                    return new TwseQuoteActivity.Csv(csv, hexFixture('a'));
+                }, clock, () -> true);
+                check(calls[0] == session + 1, "One read for both listings per fixture day");
+                if (i == 14) {
+                    check(!TwseQuoteActivity.historyStatus(context, "2317", day).ready(),
+                            "Missing listing remains below threshold");
+                    final ResearchActivity visible = screen;
+                    waitForIdleSync();
+                    runOnMainSync(() -> {
+                        View root = visible.getWindow().getDecorView();
+                        check(containsText(root, "15 / 250") && findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled()
+                                && findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
+                                "Foreground research reacts to the fifteenth automatic session");
+                        check(findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).performClick(), "Read automatic archive locally");
+                    });
+                    awaitHistoryImport(screen);
+                    runOnMainSync(() -> {
+                        View root = visible.getWindow().getDecorView();
+                        check(containsText(root, "Séances : 15") && containsText(root, "Plan indisponible")
+                                && !findButton(root, "Associer la clôture à une position").isEnabled()
+                                && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                                "Automatic raw history is descriptive only");
+                    });
+                }
+                if (i == 15) {
+                    check(TwseQuoteActivity.historyStatus(context, "2317", day).ready(),
+                            "Other listing recovers independently of invalid TSMC price");
+                    try (var stream = TwseQuoteActivity.historyInput(context, "2330", day)) {
+                        var parsed = PriceHistory.read(stream, day);
+                        check(parsed.bars().size() == 15 && parsed.bars().get(14).date().isBefore(day)
+                                && !parsed.canAssociatePosition(), "Invalid price preserves previous descriptive history");
+                    }
+                }
+                day = day.plusDays(1);
+            }
+            check(TwseArchiveRefresh.setEnabled(context, false), "Disable automatic collection");
+            check(TwseQuoteActivity.historyStatus(context, "2330", day).ready(), "Opt out preserves history");
+            check(TwseQuoteActivity.clearCache(context), "Erase automatic history");
+            final ResearchActivity visible = screen;
+            waitForIdleSync();
+            runOnMainSync(() -> {
+                View root = visible.getWindow().getDecorView();
+                check(containsText(root, "0 / 250") && !findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled()
+                        && !findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
+                        "Foreground research sees erasure without reopening on every supported API");
+            });
+        } finally {
+            if (screen != null) {
+                final ResearchActivity visible = screen;
+                runOnMainSync(visible::finish);
+            }
+            check(TwseQuoteActivity.clearCache(context) && prefs.edit().clear().commit(), "Clean automatic analysis fixtures");
+        }
+    }
+
     private void checkTwseLocalHistory() throws Exception {
         Context context = getTargetContext();
         check(TwseQuoteActivity.clearCache(context), "Clear local synthetic history");
@@ -2451,6 +2540,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTwseCloseOnlyFallback();
             checkTwseQuoteCache();
             checkTwseArchiveRefresh();
+            checkTwseAutomaticAnalysis();
             checkTwsePositionAssociation(getTargetContext());
             checkTwseRefresh(getTargetContext());
             checkTwseBasis(getTargetContext());

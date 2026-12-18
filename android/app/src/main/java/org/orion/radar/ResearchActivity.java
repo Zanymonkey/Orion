@@ -3,6 +3,7 @@ package org.orion.radar;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -55,6 +56,9 @@ public final class ResearchActivity extends Activity {
     private Button localTwse;
     private TextView localTwseStatus;
     private String localTwseCode;
+    private final SharedPreferences.OnSharedPreferenceChangeListener historyChanges = (store, key) -> {
+        if (key == null || TwseQuoteActivity.historyKey(localTwseCode).equals(key)) refreshLocalTwse();
+    };
     private Button exportTwse;
     private TextView exportStatus;
     private boolean exportPickerPending;
@@ -138,7 +142,7 @@ public final class ResearchActivity extends Activity {
             });
             content.addView(localTwse);
             TextView historyHelp = new TextView(this);
-            historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. Séances manquantes possibles ; aucune récupération automatique ni série ajustée.");
+            historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. La collecte optionnelle peut ajouter des séances en arrière-plan. Séances manquantes possibles ; aucun rattrapage des lacunes ni série ajustée.");
             content.addView(historyHelp);
             exportTwse = new Button(this);
             exportTwse.setText(EXPORT_TWSE_LABEL);
@@ -199,7 +203,13 @@ public final class ResearchActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (localTwse != null) TwseQuoteActivity.cachePrefs(this).registerOnSharedPreferenceChangeListener(historyChanges);
         refreshLocalTwse();
+    }
+
+    @Override protected void onPause() {
+        if (localTwse != null) TwseQuoteActivity.cachePrefs(this).unregisterOnSharedPreferenceChangeListener(historyChanges);
+        super.onPause();
     }
 
     private boolean refreshLocalTwse() {

@@ -200,7 +200,11 @@ public final class TwseQuoteActivity extends Activity {
         try {
             // Revoke collection before erasing so a pending background read cannot restore it.
             if (!TwseArchiveRefresh.setEnabled(context, false)) return false;
-            return cachePrefs(context).edit().clear().commit();
+            // Explicit removals notify listeners even on Android 8 (clear() does not).
+            SharedPreferences store = cachePrefs(context);
+            SharedPreferences.Editor editor = store.edit();
+            for (String key : store.getAll().keySet()) editor.remove(key);
+            return editor.commit();
         }
         catch (RuntimeException unavailable) { return false; }
     }
@@ -218,7 +222,7 @@ public final class TwseQuoteActivity extends Activity {
         return failure(message + (previous.isEmpty() ? "" : "\n\n" + previous));
     }
 
-    private static String historyKey(String symbol) { return "history:" + symbol; }
+    static String historyKey(String symbol) { return "history:" + symbol; }
 
     static TwseQuoteCache.HistoryStatus historyStatus(Context context, String symbol, LocalDate today) {
         try {
