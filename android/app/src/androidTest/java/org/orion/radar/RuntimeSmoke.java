@@ -1721,6 +1721,16 @@ public final class RuntimeSmoke extends Instrumentation {
                     .findFirst().get().getId();
             scheduler.cancel(jobId);
             check(LocalAlertNotifications.status(context).startsWith("Actualisation non"), "Missing schedule is visible");
+            var savedConsent = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE).getAll();
+            check(LocalAlertNotifications.restoreSchedule(context), "Recover missing periodic job from valid consent");
+            check(LocalAlertNotifications.restoreSchedule(context), "Recovery is idempotent");
+            check(scheduler.getAllPendingJobs().stream()
+                    .filter(job -> job.isPeriodic() && job.isPersisted()
+                            && job.getService().getClassName().equals(PublicAlertRefresh.class.getName())).count() == 1,
+                    "Exactly one persisted periodic job after recovery");
+            check(savedConsent.equals(context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE).getAll()),
+                    "Automatic recovery preserves consent and publication cursor");
+            scheduler.cancel(jobId);
             check(LocalAlertNotifications.enable(context), "Explicit re-enable restores existing schedule");
             check(LocalAlertNotifications.status(context).startsWith("Activées"), "Schedule restored");
             var preferences = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE);
@@ -1730,6 +1740,9 @@ public final class RuntimeSmoke extends Instrumentation {
             afterSyntheticPriority(context, invalidCursorDate, invalidCursorDate, "Invalid cursor fixture");
             check(notifications.getActiveNotifications().length == 0, "Invalid cursor cannot notify");
             check(Integer.valueOf(7).equals(preferences.getAll().get("seen_publication")), "No implicit cursor reset");
+            scheduler.cancel(jobId);
+            check(!LocalAlertNotifications.restoreSchedule(context) && scheduler.getPendingJob(jobId) == null,
+                    "Invalid cursor prevents automatic recovery");
             check(!LocalAlertNotifications.enable(context), "No implicit repair of corrupt consent");
             LocalAlertNotifications.disable(context);
             check(LocalAlertNotifications.enable(context), "Explicit opt-in recovers invalid cursor");
@@ -1751,6 +1764,8 @@ public final class RuntimeSmoke extends Instrumentation {
             afterSyntheticPriority(context, second, second, "Second priority fixture");
             check(awaitNotifications(notifications, 1), "Second priority notification delivered");
             LocalAlertNotifications.disable(context);
+            check(!LocalAlertNotifications.restoreSchedule(context) && scheduler.getPendingJob(jobId) == null,
+                    "Opt-out prevents automatic recovery");
             check(awaitNotifications(notifications, 0), "Opt-out clears active notification");
             check(LocalAlertNotifications.status(context).startsWith("Désactivées"), "Opt-out status");
         } finally {

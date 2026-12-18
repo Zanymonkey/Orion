@@ -136,6 +136,7 @@ public class OrionWidget extends AppWidgetProvider {
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        LocalAlertNotifications.restoreSchedule(c);
         renderAll(c);
         requestRefresh(c);
     }
