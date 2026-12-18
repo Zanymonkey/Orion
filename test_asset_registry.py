@@ -239,7 +239,10 @@ class TwseBundleTests(unittest.TestCase):
             report = registry.collect_twse_bundle(out, directory)
             fetch.assert_called_once_with()
             self.assertEqual(report["status"], "ok")
-            self.assertEqual(report["registry"], dict(status="exported", identities=3))
+            self.assertEqual(report["registry"], dict(
+                status="exported", identities=3, date="2026-12-17",
+                session_age_days=1, session_status="prior_session_calendar_unknown",
+                csv_sha256=registry.sha256(self.raw).hexdigest()))
             payload = json.loads(out.read_bytes())
             self.assertIn("0050", [row["ticker"] for row in payload["assets"]])
             self.assertTrue(all(set(row) == {"name", "ticker", "market"} for row in payload["assets"]))
@@ -285,6 +288,48 @@ class TwseBundleTests(unittest.TestCase):
             self.assertEqual(report["registry"]["status"], "refused")
             self.assertEqual(out.read_bytes(), saved)
             self.assertTrue(all(row["status"] == "archived" for row in report["pilots"]))
+
+    def test_registry_report_distinguishes_planned_closure_and_stale_session(self):
+        raw = twse_fixture(("1151224", "2330", "Synthetic A"),
+                           ("1151224", "2317", "Synthetic B"))
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=raw) as fetch:
+            out, directory = pathlib.Path(root) / "registry.json", pathlib.Path(root) / "archives"
+            for today, expected in ((date(2026, 12, 24), "same_day"),
+                                    (date(2026, 12, 25), "last_planned_session_on_closure"),
+                                    (date(2026, 12, 28), "prior_session_on_planned_trading_day")):
+                with self.subTest(today=today), patch.object(registry.collect_twse, "taipei_today", return_value=today):
+                    result = registry.collect_twse_bundle(out, directory)
+                    self.assertEqual(result["status"], "ok")
+                    meta = result["registry"]
+                    self.assertEqual(meta["date"], "2026-12-24")
+                    self.assertEqual(meta["session_age_days"], (today - date(2026, 12, 24)).days)
+                    self.assertEqual(meta["session_status"], expected)
+                    self.assertEqual(meta["csv_sha256"], registry.sha256(raw).hexdigest())
+                    self.assertTrue(all(p["csv_sha256"] == meta["csv_sha256"] for p in result["pilots"]))
+            self.assertEqual(fetch.call_count, 3)
+
+    def test_ambiguous_or_excessively_nested_prior_registry_isolated(self):
+        bad_inputs = (b'{"source":"TWSE dataset 11549 | invalid","source":"other"}',
+                      b'{"assets":[{"ticker":"A","ticker":"B"}]}',
+                      b'{"assets":' + b'[' * 40 + b'0' + b']' * 40 + b'}',
+                      b'{"assets":' + b'[' * 5000 + b'0' + b']' * 5000 + b'}')
+        for previous in bad_inputs:
+            with self.subTest(length=len(previous)), tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=self.raw) as fetch, patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
+                out, directory = pathlib.Path(root) / "registry.json", pathlib.Path(root) / "archives"
+                out.write_bytes(previous)
+                report = registry.collect_twse_bundle(out, directory)
+                fetch.assert_called_once_with()
+                self.assertEqual(report["status"], "partial")
+                self.assertEqual(report["registry"]["status"], "refused")
+                self.assertEqual(out.read_bytes(), previous)
+                self.assertTrue(all(p["status"] == "archived" for p in report["pilots"]))
+                self.assertEqual(len(list(directory.glob("*.json"))), 2)
+
+    def test_previous_registry_brackets_inside_strings_do_not_count_as_depth(self):
+        with tempfile.TemporaryDirectory() as root:
+            out = pathlib.Path(root) / "registry.json"
+            out.write_text(json.dumps({"note": '[{"' * 100}), encoding="utf-8")
+            self.assertEqual(registry.write_twse_snapshot(out, out, self.raw, self.today), 3)
 
     def test_unsafe_or_overlapping_paths_rejected_before_fetch(self):
         with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch") as fetch:
