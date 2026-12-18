@@ -1,6 +1,8 @@
 package org.orion.radar;
 
+import android.content.SharedPreferences;
 import java.time.Instant;
+import java.util.function.BooleanSupplier;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -13,6 +15,43 @@ import org.json.JSONObject;
 /** Keeps only public source health metadata, separately from any article content. */
 final class RadarHealth {
     private RadarHealth() {}
+
+    private static boolean sourceOk(JSONObject source) throws JSONException {
+        if (!(source.get("ok") instanceof Boolean value))
+            throw new IllegalArgumentException("Invalid source status");
+        return value;
+    }
+
+    /** Validate and prepare the entire public health snapshot before changing the cache. */
+    static void accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
+            throws JSONException {
+        if (!current.getAsBoolean()) return;
+        Instant checkedAt = Instant.parse(data.getString("checked_at"));
+        if (checkedAt.isAfter(now.plusSeconds(300))) throw new IllegalArgumentException("Future radar");
+        Map<String, ?> cached = store.getAll();
+        Object cachedDate = cached.get("radar_date");
+        if (!AlertPolicy.notOlder(checkedAt, cachedDate, null))
+            throw new IllegalArgumentException("Older radar");
+        JSONObject sources = data.getJSONObject("sources");
+        String sourceSnapshot = snapshot(sources, checkedAt, cached.get("radar_sources"), cachedDate);
+        Object previousSuccess = cached.get("radar_success");
+        if (!cached.containsKey("radar_success") && cached.get("radar_ok") instanceof Integer count && count > 0)
+            previousSuccess = cachedDate;
+        String latestSuccess = WidgetStatus.cachedRadarSuccess(previousSuccess, cachedDate);
+        JSONArray rows = new JSONArray(sourceSnapshot);
+        int ok = 0;
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject source = rows.getJSONObject(i);
+            boolean success = sourceOk(source);
+            if (success) ok++;
+            // Use reconciled dates, not the failed bulletin's potentially missing dates.
+            latestSuccess = WidgetStatus.radarLastSuccess(latestSuccess,
+                    source.getString("last"), success, checkedAt);
+        }
+        if (current.getAsBoolean()) store.edit().putString("radar_date", checkedAt.toString())
+                .putString("radar_success", latestSuccess).putString("radar_sources", sourceSnapshot)
+                .putInt("radar_ok", ok).putInt("radar_total", rows.length()).remove("radar_error").apply();
+    }
     static String snapshot(JSONObject sources, Instant checkedAt) throws JSONException {
         return snapshot(sources, checkedAt, null, null);
     }
@@ -49,7 +88,7 @@ final class RadarHealth {
         JSONArray result = new JSONArray();
         for (String name : names) {
             JSONObject source = sources.getJSONObject(name);
-            boolean ok = source.getBoolean("ok");
+            boolean ok = sourceOk(source);
             result.put(new JSONObject().put("name", name).put("ok", ok)
                     .put("last", RadarSourceStatus.lastSuccess(ok, source.optString("last_ok_at", ""), checkedAt,
                             previous.get(name), previousCheck)));
@@ -73,7 +112,7 @@ final class RadarHealth {
             for (int i = 0; i < list.length(); i++) {
                 JSONObject source = list.getJSONObject(i);
                 result.append("\n").append(RadarSourceStatus.line(source.getString("name"),
-                        source.getBoolean("ok"), source.getString("last"), date, now));
+                        sourceOk(source), source.getString("last"), date, now));
             }
             return result.toString();
         } catch (JSONException | RuntimeException e) {

@@ -120,6 +120,62 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Future check not trusted");
     }
 
+    private static JSONObject healthBulletin(Instant date, String sources) throws JSONException {
+        return new JSONObject().put("checked_at", date.toString()).put("sources", new JSONObject(sources));
+    }
+
+    private static void checkRadarCacheRecovery(Context context) throws Exception {
+        android.content.SharedPreferences store =
+                context.getSharedPreferences("runtime_smoke_radar_recovery", Context.MODE_PRIVATE);
+        Instant initial = Instant.parse("2026-12-14T16:00:00Z");
+        Instant outage = initial.plusSeconds(4 * 3600);
+        Instant recovered = outage.plusSeconds(60);
+        try {
+            store.edit().clear().commit();
+            RadarHealth.accept(store, healthBulletin(initial, """
+                    {"A":{"ok":true},"B":{"ok":true}}
+                    """), initial, () -> true);
+            check(store.getInt("radar_ok", -1) == 2, "Initial radar success cached");
+            // Simulate a damaged aggregate while separately cached source dates remain valid.
+            store.edit().putInt("radar_success", 42).putString("radar_error", "fetch").commit();
+            RadarHealth.accept(store, healthBulletin(outage, """
+                    {"A":{"ok":false},"B":{"ok":false,"last_ok_at":"2026-12-14T15:00:00Z"},
+                     "C":{"ok":false}}
+                    """), outage, () -> true);
+            var cached = store.getAll();
+            String summary = WidgetStatus.radarCachedSummary(cached, outage);
+            String details = RadarHealth.details(cached.get("radar_sources"), cached.get("radar_date"), outage);
+            check(summary.contains("Aucune source") && summary.contains("Périmé")
+                    && summary.contains(initial.toString()), "Outage recovers historical aggregate from source cache");
+            check(details.contains("A — en échec au contrôle ; dernière réussite : " + initial)
+                    && details.contains("B — en échec au contrôle ; dernière réussite : " + initial)
+                    && details.contains("C — en échec au contrôle ; dernière réussite inconnue"),
+                    "Per-source missing and regressed dates preserved without inventing success");
+            check(!cached.containsKey("radar_error"), "Valid outage bulletin clears device fetch error");
+            for (JSONObject invalid : new JSONObject[]{
+                    healthBulletin(recovered, "{\"A\":{\"ok\":\"true\"}}"),
+                    healthBulletin(initial, "{\"A\":{\"ok\":true}}"),
+                    healthBulletin(recovered.plusSeconds(301), "{\"A\":{\"ok\":true}}")}) {
+                boolean rejected = false;
+                try { RadarHealth.accept(store, invalid, recovered, () -> true); }
+                catch (JSONException | IllegalArgumentException expected) { rejected = true; }
+                check(rejected && cached.equals(store.getAll()), "Bad health bulletin leaves cache unchanged");
+            }
+            JSONObject valid = healthBulletin(recovered, """
+                    {"A":{"ok":true},"C":{"ok":false}}
+                    """);
+            RadarHealth.accept(store, valid, recovered, () -> false);
+            check(cached.equals(store.getAll()), "Cancelled refresh does not replace cache");
+            RadarHealth.accept(store, valid, recovered, () -> true);
+            var after = store.getAll();
+            String finalDetails = RadarHealth.details(after.get("radar_sources"), after.get("radar_date"), recovered);
+            check(WidgetStatus.radarCachedSummary(after, recovered).contains("1/2 sources")
+                    && recovered.toString().equals(after.get("radar_success")), "Partial recovery updates widget summary");
+            check(finalDetails.contains("A — accessible") && !finalDetails.contains("B —")
+                    && finalDetails.contains("C — en échec"), "Recovered and removed source states stay distinct");
+        } finally { store.edit().clear().commit(); }
+    }
+
     private static void checkFxWidgetCache(Context context) {
         android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
         String[] keys = {"fx_date", "fx_summary", "fx_error"};
@@ -2767,6 +2823,7 @@ public final class RuntimeSmoke extends Instrumentation {
             });
             if (error[0] != null) throw new AssertionError(error[0]);
             checkRadarSourceHealth();
+            checkRadarCacheRecovery(getTargetContext());
             checkHistoryImport();
             checkCsvHistoryImport();
             checkLicensedHistoryFiles();
