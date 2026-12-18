@@ -2,6 +2,64 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-rklb-irdm-acquisition-close",
+      "published_at": "2026-12-17T14:01:00Z",
+      "title": "Rocket Lab : finalisation de l’acquisition d’Iridium",
+      "summary": "Le 17 décembre à 09 h 01 ET, le fil de communiqués Cision annonce la finalisation du rachat d’Iridium par Rocket Lab, après l’approbation du 15 décembre documentée auprès de la SEC. La valeur d’entreprise annoncée antérieurement était d’environ 8 Md USD. L’intégration du lancement, de la fabrication de satellites et de services de communication récurrents transforme le périmètre industriel et concurrentiel de Rocket Lab. La clôture est le nouvel événement ; les synergies ne sont pas acquises.",
+      "priority": "high",
+      "ticker": "RKLB, IRDM",
+      "sources": [
+        "https://www.newswire.ca/news-releases/all-public-company-news/",
+        "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Intégration, endettement, dilution, dépenses de renouvellement de la constellation, concurrence et obligations réglementaires ; vérifier le dépôt SEC de clôture et les comptes pro forma. La nouvelle annonce est accessible dans le fil de communiqués, pas dans son texte intégral lors du contrôle."
+    },
+    {
+      "id": "2026-12-17-bnkk-gbb-litigation-recovery-allocation",
+      "published_at": "2026-12-17T13:30:00Z",
+      "title": "Bonk Inc. : confirmation d’une participation financière au jugement GBB de 95,8 M USD",
+      "summary": "Le 17 décembre à 08 h 30 ET, Bonk Inc. (NASDAQ BNKK) annonce une quote-part contractuelle de 30 % des sommes récupérées dans le litige GBB contre FSD Pharma (Quantum BioPharma, QNTM), plus remboursement prioritaire des frais juridiques avancés. Le verdict de 95,8 M USD était public depuis le 10 décembre : la nouveauté retenue est la communication de Bonk sur son droit économique, dont la quote-part brute indicative est 28,74 M USD avant recours et recouvrement. Un encaissement effectif pourrait améliorer la liquidité sans émission d’actions ; la charge potentielle pèse sur QNTM.",
+      "priority": "medium",
+      "ticker": "BNKK",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423498/0/en/bonk-inc-announces-95-8-million-federal-jury-verdict-against-fsd-pharma-and-fsd-biosciences-for-trade-secret-misappropriation.html",
+        "https://www.gmlaw.com/news/greenspoon-marder-secures-95-8-million-federal-jury-verdict-for-gbb-drink-lab/",
+        "https://rocalaw.com/insights/gbb-fsd-trade-secrets-verdict/"
+      ],
+      "horizon": "12–36 mois et au-delà",
+      "risks": "Montant non encaissé et non garanti ; Quantum BioPharma conteste le verdict. Risques de réduction, appel, insolvabilité ou difficulté de recouvrement, frais et délais. Vérifier les documents judiciaires, les clauses contractuelles et les comptes de Bonk ; ne pas assimiler l’action BNKK au jeton BONK."
+    },
+    {
+      "id": "2026-12-17-ecb-deposit-rate-275-energy-inflation",
+      "published_at": "2026-12-17T13:15:00Z",
+      "title": "BCE : hausse du taux de dépôt à 2,75 % et choc énergétique persistant",
+      "summary": "Le 17 décembre à 14 h 15 CET, la BCE relève ses trois taux de 25 points de base, portant le taux de dépôt à 2,75 %. Inflation de novembre : 3,7 % selon AP. La hausse était largement anticipée ; le signal matériel est la confirmation par le Conseil d’un choc énergétique plus durable, avec risque de transmission aux autres prix malgré une croissance ralentie. Exposition : obligations souveraines et d’entreprises en euros, immobilier, sociétés endettées et banques ; les marges bancaires peuvent bénéficier de taux plus élevés mais le risque de crédit augmente.",
+      "priority": "medium",
+      "sources": [
+        "https://apnews.com/article/59351b1c2d7fcb6d5c946516bd9c9164",
+        "https://www.theguardian.com/business/live/2026/dec/17/bank-of-england-interest-rates-european-central-bank-water-industry-latest-news-updates",
+        "https://sa.marketscreener.com/news/ecb-to-hike-rates-again-as-investors-look-ahead-to-2027-ce7850dcdc81f521",
+        "https://www.ecb.europa.eu/press/press_conference/html/index.en.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Décision déjà intégrée aux anticipations ; nouvelle hausse non acquise. Vérifier les projections détaillées, les salaires, les prix énergétiques, les écarts souverains et le refinancement. Le communiqué officiel actualisé n’était pas accessible lors du contrôle ; décision corroborée par la presse."
+    },
+    {
+      "id": "2026-12-17-fcel-fy26-backlog-margin",
+      "published_at": "2026-12-17T12:30:00Z",
+      "title": "FuelCell Energy : traction des centres de données mais forte dégradation des marges",
+      "summary": "Résultats FY2026 : CA 151,8 M USD, perte brute 69,6 M contre 26,4 M en FY2025, perte opérationnelle 202 M. Trésorerie non restreinte 638,6 M USD. Livraisons de 8,75 MW à Fit Energy, rythme annualisé de fabrication de 100 MW en décembre. Carnet ferme de 1,18 Md USD ; plus de 4 Md USD en incluant les attributions et réservations non fermes. Prévisions T1 FY2027 : CA 20–24 M USD, EBITDA ajusté négatif de 21–24 M USD. Demande énergétique de l’IA confirmée, mais rentabilité industrielle non démontrée.",
+      "priority": "medium",
+      "ticker": "FCEL",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3423420/8041/en/fuelcell-energy-reports-full-year-and-fourth-fiscal-quarter-2026-results-advances-data-center-deliveries-and-manufacturing-scale.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Coûts unitaires supérieurs au prix contractuel actuel, consommation de trésorerie, dilution, conversion des réservations en contrats fermes et montée en cadence ; vérifier les marges et les flux de trésorerie futurs."
+    },
+    {
       "id": "2026-12-17-smxt-us-solar-panel-jv",
       "published_at": "2026-12-17T12:30:00Z",
       "title": "SolarMax Technology : création d’une coentreprise américaine de fabrication photovoltaïque",

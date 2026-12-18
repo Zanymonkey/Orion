@@ -1,7 +1,61 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T10:58:52Z",
+  "updated_at": "2026-12-18T11:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-csg-supply-disruption-guidance-cut",
+      "published_at": "2026-12-18T11:41:00Z",
+      "title": "Czechoslovak Group : abaissement des prévisions après rupture d’approvisionnement",
+      "summary": "CSG abaisse ses perspectives 2026 après un arrêt de production chez un fournisseur turc à la suite d’un séisme et des contraintes de capacité dans sa chaîne d’approvisionnement. Le scénario défavorable de chiffre d’affaires est désormais de 6,8 Md€ contre une ancienne fourchette de 7,4–7,6 Md€ ; marge EBIT opérationnelle attendue à 18,5–20 %, contre environ 21 %. Le groupe attribue environ 70 % du manque à gagner attendu aux perturbations en Turquie et indique que le carnet de commandes est inchangé, avec des livraisons reportées à 2027. Risque de décalage des encaissements et de pression sur les marges ; signal de concentration du risque fournisseur dans la défense européenne.",
+      "priority": "high",
+      "ticker": "CSG (Euronext Amsterdam)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373738-update-on-2026-guidance-following-supply-chain-disruption/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Le scénario de 6,8 Md€ n’est pas un résultat définitif. Vérifier reprise du fournisseur, calendrier des livraisons, coûts, trésorerie et résultats du 16 mars 2027. Aucun nouveau contrat pour un fournisseur alternatif n’est confirmé."
+    },
+    {
+      "id": "2026-12-18-ttgi-recapitalization-first-tranche",
+      "published_at": "2026-12-18T11:30:00Z",
+      "title": "Turnium Technology : première tranche de recapitalisation et coupon relevé à 18 %",
+      "summary": "Turnium annonce le règlement de 2,995 M CAD de dette non garantie via actions et bons de souscription, une première tranche de dette garantie de 500 000 CAD et un placement de 389 125 CAD. Le coupon de sa dette garantie existante de 4,65 M CAD passe de 16 % à 18 %, avec six mois d’intérêts payables en titres. La première tranche confirme une exécution partielle du plan annoncé en novembre. Réduction de la pression immédiate sur la trésorerie, mais risque de dilution et coût du capital élevé.",
+      "priority": "medium",
+      "ticker": "TTGI (TSXV), E48 (Francfort)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373727-ttgi-provides-an-update-on-the-recapitalization-plan-to-strengthen-the-balance-sheet/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Approbations boursières, clôture des tranches restantes, trésorerie, rang des créanciers, dilution et éventuel changement de contrôle. Le financement partiel ne démontre pas la solvabilité durable."
+    },
+    {
+      "id": "2026-12-18-mair-ebmpapst-acquisition-close",
+      "published_at": "2026-12-18T11:24:00Z",
+      "title": "Madison Air : acquisition finalisée du groupe allemand ebm-papst",
+      "summary": "Madison Air confirme le rachat du spécialiste de la ventilation ebm-papst. Le prix d’entreprise effectif annoncé en août était d’environ 5 Md USD, après prise en compte d’économies fiscales attendues. Le groupe maintient un objectif de synergies annualisées de 160 M USD en troisième année. L’opération élargit son accès aux marchés européens et asiatiques, notamment refroidissement des centres de données, salles propres, réfrigération et ventilation industrielle. La nouveauté est la finalisation et non l’annonce initiale du rachat.",
+      "priority": "high",
+      "ticker": "MAIR (NYSE)",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/madison-air-and-ebm-papst-begin-new-chapter-following-acquisition-302971684.html",
+        "https://stockanalysis.com/news/pr/373723-madison-air-and-ebm-papst-begin-new-chapter-following-acquisition/",
+        "https://madison.net/madison-air-to-acquire-ebm-papst-expanding-return-on-air-capabilities-and-accelerating-durable-growth-in-air-quality-solutions/"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Intégration, coûts de financement, levier, réalisation des synergies, concurrence et cycle d’investissement dans les centres de données. Vérifier le prix final, le bilan consolidé et la trajectoire de désendettement."
+    },
+    {
+      "id": "2026-12-18-tklf-h1fy27-return-to-profit",
+      "published_at": "2026-12-18T11:00:00Z",
+      "title": "Tokyo Lifestyle : retour au bénéfice, mais forte croissance du besoin en fonds de roulement",
+      "summary": "Le distributeur japonais de produits de beauté et de santé publie au S1 2027 un chiffre d’affaires de 309,6 M USD (+62,6 %), un résultat opérationnel de 12,2 M USD et un bénéfice net de 5,1 M USD contre une perte de 0,9 M USD un an plus tôt. Le flux opérationnel est positif à 11,1 M USD, mais les créances clients augmentent de 99,6 M USD et les dettes fournisseurs de 137,9 M USD sur le semestre. Potentiel de croissance commerciale, avec dépendance au crédit fournisseur et risque de trésorerie.",
+      "priority": "medium",
+      "ticker": "TKLF (NASDAQ)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373710-tokyo-lifestyle-co-ltd-reports-first-six-months-of-fiscal-year-2027-financial-results/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Comptes non audités ; vérifier encaissement des créances, concentration des clients et fournisseurs, stocks, change, dette et liquidité. Trésorerie de 2,49 M USD au 30 septembre ; ne pas extrapoler le rythme de croissance."
+    },
     {
       "id": "2026-12-18-cbr-hold-hawkish-guidance",
       "published_at": "2026-12-18T10:30:00Z",
@@ -663,64 +717,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Débit soutenu, teneur en hélium, mise en service, financement, contrats de vente et coûts unitaires à vérifier ; la capacité annoncée n’est pas un volume produit. Le communiqué du jour n’était accessible que sous forme de titre et de résumé dans le fil de diffusion."
-    },
-    {
-      "id": "2026-12-17-rklb-irdm-acquisition-close",
-      "published_at": "2026-12-17T14:01:00Z",
-      "title": "Rocket Lab : finalisation de l’acquisition d’Iridium",
-      "summary": "Le 17 décembre à 09 h 01 ET, le fil de communiqués Cision annonce la finalisation du rachat d’Iridium par Rocket Lab, après l’approbation du 15 décembre documentée auprès de la SEC. La valeur d’entreprise annoncée antérieurement était d’environ 8 Md USD. L’intégration du lancement, de la fabrication de satellites et de services de communication récurrents transforme le périmètre industriel et concurrentiel de Rocket Lab. La clôture est le nouvel événement ; les synergies ne sont pas acquises.",
-      "priority": "high",
-      "ticker": "RKLB, IRDM",
-      "sources": [
-        "https://www.newswire.ca/news-releases/all-public-company-news/",
-        "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
-        "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Intégration, endettement, dilution, dépenses de renouvellement de la constellation, concurrence et obligations réglementaires ; vérifier le dépôt SEC de clôture et les comptes pro forma. La nouvelle annonce est accessible dans le fil de communiqués, pas dans son texte intégral lors du contrôle."
-    },
-    {
-      "id": "2026-12-17-bnkk-gbb-litigation-recovery-allocation",
-      "published_at": "2026-12-17T13:30:00Z",
-      "title": "Bonk Inc. : confirmation d’une participation financière au jugement GBB de 95,8 M USD",
-      "summary": "Le 17 décembre à 08 h 30 ET, Bonk Inc. (NASDAQ BNKK) annonce une quote-part contractuelle de 30 % des sommes récupérées dans le litige GBB contre FSD Pharma (Quantum BioPharma, QNTM), plus remboursement prioritaire des frais juridiques avancés. Le verdict de 95,8 M USD était public depuis le 10 décembre : la nouveauté retenue est la communication de Bonk sur son droit économique, dont la quote-part brute indicative est 28,74 M USD avant recours et recouvrement. Un encaissement effectif pourrait améliorer la liquidité sans émission d’actions ; la charge potentielle pèse sur QNTM.",
-      "priority": "medium",
-      "ticker": "BNKK",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/17/3423498/0/en/bonk-inc-announces-95-8-million-federal-jury-verdict-against-fsd-pharma-and-fsd-biosciences-for-trade-secret-misappropriation.html",
-        "https://www.gmlaw.com/news/greenspoon-marder-secures-95-8-million-federal-jury-verdict-for-gbb-drink-lab/",
-        "https://rocalaw.com/insights/gbb-fsd-trade-secrets-verdict/"
-      ],
-      "horizon": "12–36 mois et au-delà",
-      "risks": "Montant non encaissé et non garanti ; Quantum BioPharma conteste le verdict. Risques de réduction, appel, insolvabilité ou difficulté de recouvrement, frais et délais. Vérifier les documents judiciaires, les clauses contractuelles et les comptes de Bonk ; ne pas assimiler l’action BNKK au jeton BONK."
-    },
-    {
-      "id": "2026-12-17-ecb-deposit-rate-275-energy-inflation",
-      "published_at": "2026-12-17T13:15:00Z",
-      "title": "BCE : hausse du taux de dépôt à 2,75 % et choc énergétique persistant",
-      "summary": "Le 17 décembre à 14 h 15 CET, la BCE relève ses trois taux de 25 points de base, portant le taux de dépôt à 2,75 %. Inflation de novembre : 3,7 % selon AP. La hausse était largement anticipée ; le signal matériel est la confirmation par le Conseil d’un choc énergétique plus durable, avec risque de transmission aux autres prix malgré une croissance ralentie. Exposition : obligations souveraines et d’entreprises en euros, immobilier, sociétés endettées et banques ; les marges bancaires peuvent bénéficier de taux plus élevés mais le risque de crédit augmente.",
-      "priority": "medium",
-      "sources": [
-        "https://apnews.com/article/59351b1c2d7fcb6d5c946516bd9c9164",
-        "https://www.theguardian.com/business/live/2026/dec/17/bank-of-england-interest-rates-european-central-bank-water-industry-latest-news-updates",
-        "https://sa.marketscreener.com/news/ecb-to-hike-rates-again-as-investors-look-ahead-to-2027-ce7850dcdc81f521",
-        "https://www.ecb.europa.eu/press/press_conference/html/index.en.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Décision déjà intégrée aux anticipations ; nouvelle hausse non acquise. Vérifier les projections détaillées, les salaires, les prix énergétiques, les écarts souverains et le refinancement. Le communiqué officiel actualisé n’était pas accessible lors du contrôle ; décision corroborée par la presse."
-    },
-    {
-      "id": "2026-12-17-fcel-fy26-backlog-margin",
-      "published_at": "2026-12-17T12:30:00Z",
-      "title": "FuelCell Energy : traction des centres de données mais forte dégradation des marges",
-      "summary": "Résultats FY2026 : CA 151,8 M USD, perte brute 69,6 M contre 26,4 M en FY2025, perte opérationnelle 202 M. Trésorerie non restreinte 638,6 M USD. Livraisons de 8,75 MW à Fit Energy, rythme annualisé de fabrication de 100 MW en décembre. Carnet ferme de 1,18 Md USD ; plus de 4 Md USD en incluant les attributions et réservations non fermes. Prévisions T1 FY2027 : CA 20–24 M USD, EBITDA ajusté négatif de 21–24 M USD. Demande énergétique de l’IA confirmée, mais rentabilité industrielle non démontrée.",
-      "priority": "medium",
-      "ticker": "FCEL",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/17/3423420/8041/en/fuelcell-energy-reports-full-year-and-fourth-fiscal-quarter-2026-results-advances-data-center-deliveries-and-manufacturing-scale.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Coûts unitaires supérieurs au prix contractuel actuel, consommation de trésorerie, dilution, conversion des réservations en contrats fermes et montée en cadence ; vérifier les marges et les flux de trésorerie futurs."
     }
   ]
 }
