@@ -191,3 +191,8 @@ L’écran d’analyse du titre sélectionné actualise le nombre de séances et
 ### 18 décembre — volet Collecte TWSE (candidat)
 
 Dans les réglages des volets du widget Android, cocher volontairement **Collecte TWSE** pour afficher le nombre de séances locales et la dernière date de séance de TSMC et Hon Hai, le seuil de 15 et l’état de la collecte automatique. Le volet est masqué par défaut ; les six volets existants restent inchangés. Décocher pour retirer cet affichage. Les informations sont visibles sur l’écran d’accueil, sans cours, position ni signal. Les dates ne garantissent pas la fraîcheur ou la continuité ; ouvrir ORION pour les détails et l’analyse. Pas de nouvelle requête ni de permission. Tests synthétiques, CI exacte requise.
+
+
+### 18 décembre — résultat daté de collecte dans le widget (candidat)
+
+Le volet facultatif commence par le résultat de la dernière tentative automatique à Taïwan : 0/2, 1/2 ou 2/2 historiques confirmés, ou résultat non confirmé, avec sa date. Un résultat absent, une collecte désactivée ou un état illisible ne sont jamais présentés comme une collecte réussie. Les nombres et dates de séances conservées restent séparés de la tentative ; ni l'un ni l'autre ne prouve la fraîcheur ou la continuité. Le seuil de 15 séances est inchangé. En taille compacte ou police agrandie, ouvrir ORION pour consulter les détails qui ne tiennent pas dans le widget. Aucun changement de consentement, source, fréquence, données publiées ou signal. Tests synthétiques du résultat et du rendu compact ajoutés à la CI existante.

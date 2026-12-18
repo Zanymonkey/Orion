@@ -71,10 +71,10 @@ public class OrionWidget extends AppWidgetProvider {
                 try {
                     var archive = TwseQuoteActivity.cachePrefs(c).getAll();
                     var today = TwseDailyQuote.marketDate(now);
-                    return "Séances locales / 15 requises\n"
-                            + "TSMC : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2330")), "2330", today)
+                    return TwseArchiveRefresh.state(c, today).compact()
+                            + "\nTSMC : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2330")), "2330", today)
                             + "\nHon Hai : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2317")), "2317", today)
-                            + "\nAuto : " + (TwseArchiveRefresh.enabled(c) ? "activée" : "désactivée") + " · descriptif";
+                            + "\nSeuil " + TwseQuoteCache.MIN_HISTORY + " · descriptif";
                 } catch (RuntimeException unavailable) { return "Archives locales indisponibles."; }
             default: return "Assistant local non intégré.";
         }

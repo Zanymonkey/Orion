@@ -2048,12 +2048,16 @@ public final class RuntimeSmoke extends Instrumentation {
                         "No automatic manual quote cache or association");
             }
             check(TwseArchiveRefresh.status(context).contains("Deux historiques"), "Confirmed status");
+            check(TwseArchiveRefresh.state(context, day).compact().equals("Auto : 2/2 · " + day),
+                    "Last confirmed attempt is explicitly dated");
             java.time.Clock next = java.time.Clock.offset(fixed, java.time.Duration.ofDays(1));
             TwseArchiveRefresh.refresh(context, reader, next, () -> true);
             check(calls[0] == 2 && TwseArchiveRefresh.status(context).contains("Aucun historique"),
                     "Older session is not treated as fresh");
             check(TwseQuoteActivity.historyStatus(context, "2330", day.plusDays(1)).text().contains("1 / 250"),
                     "Older response leaves history unchanged");
+            check(TwseArchiveRefresh.state(context, day.plusDays(1)).compact().equals("Auto : 0/2 · " + day.plusDays(1)),
+                    "A failed new attempt is distinct from the retained archive");
             java.time.Clock later = java.time.Clock.offset(next, java.time.Duration.ofDays(1));
             TwseArchiveRefresh.refresh(context, (url, primary) -> {
                 check(TwseQuoteActivity.clearCache(context), "Erase revokes consent during request");
@@ -2524,8 +2528,31 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(archivePage != null && !archivePage.isChecked(), "New archive page is opt-in");
                     check(OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("masqué"), "No archive data before consent");
                     archivePage.performClick();
-                    check(OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("TSMC :")
-                            && OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("Hon Hai :"), "Selected archive page renders local counts");
+                    String archiveBody = OrionWidget.body(a, WidgetStatus.TWSE_PAGE);
+                    check(archiveBody.startsWith("Auto :") && archiveBody.contains("TSMC :")
+                            && archiveBody.contains("Hon Hai :"), "Selected archive page renders status first and local counts");
+                    for (float scale : new float[]{1.0f, 1.5f}) {
+                        android.content.res.Configuration config =
+                                new android.content.res.Configuration(a.getResources().getConfiguration());
+                        config.fontScale = scale;
+                        Context host = a.createConfigurationContext(config);
+                        float density = host.getResources().getDisplayMetrics().density;
+                        int width = Math.round(180 * density), height = Math.round(140 * density);
+                        View widget = OrionWidget.views(host, 100008, WidgetStatus.TWSE_PAGE).apply(host, new FrameLayout(host));
+                        widget.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+                        widget.layout(0, 0, width, height);
+                        TextView body = widget.findViewById(R.id.body);
+                        check(body.getText().toString().startsWith("Auto :")
+                                && body.getLayout() != null
+                                && body.getLayout().getLineEnd(0) >= "Auto :".length()
+                                && body.getLayout().getLineBottom(0) <= body.getHeight(),
+                                "Compact archive widget preserves the first status line");
+                        View next = widget.findViewById(R.id.next);
+                        check(next.getWidth() >= Math.round(48 * density)
+                                && next.getHeight() >= Math.round(48 * density) && next.hasOnClickListeners(),
+                                "Compact archive widget keeps navigation");
+                    }
                     archivePage.performClick();
                     check(OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("masqué"), "Archive page revocation hides data");
                 } catch (Throwable t) { error[0] = t; }
