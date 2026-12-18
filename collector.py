@@ -257,15 +257,43 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     return snapshot
 
 
+SNAPSHOT_LIMIT = 524288  # Same byte ceiling as Android and the web reader.
+
+
+def encode_snapshot(payload):
+    """Keep the freshest complete items that fit, even after a huge upstream title."""
+    def encode(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+    original = payload["items"]
+    data = dict(payload, items=[])
+    encoded = encode(data)
+    if len(encoded) > SNAPSHOT_LIMIT:
+        raise ValueError("Radar metadata exceeds publication limit")
+    reserve = len(encode(dict(data, items_omitted=len(original)))) - len(encoded)
+    remaining = SNAPSHOT_LIMIT - len(encoded) - reserve
+    for item in original:
+        cost = len(encode(item)) + int(bool(data["items"]))
+        if cost <= remaining:
+            data["items"].append(item)
+            remaining -= cost
+    if len(data["items"]) < len(original):
+        data["items_omitted"] = len(original) - len(data["items"])
+    result = encode(data)
+    if len(result) > SNAPSHOT_LIMIT:
+        raise ValueError("Radar exceeds publication limit")
+    return result
+
+
 def write_atomic(path, payload):
     """Replace the snapshot only after the new data is complete and on disk."""
     path.parent.mkdir(parents=True, exist_ok=True)
     name = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+        with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent,
                                          prefix=".radar-", delete=False) as handle:
             name = handle.name
-            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            handle.write(encode_snapshot(payload))
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(name, path)

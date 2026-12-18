@@ -2,6 +2,7 @@ name: Python tests
 on:
   push:
     paths:
+      - test-radar-cache.js
       - app.js
       - private-registry.js
       - private-history.js
@@ -60,6 +61,7 @@ jobs:
       - name: Test private PWA registry (synthetic, offline)
         run: |
           node --check app.js
+          node --test test-radar-cache.js
           node --check private-registry.js
           node --check private-history.js
           node --check private-portfolio.js

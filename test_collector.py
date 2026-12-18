@@ -125,6 +125,28 @@ class CollectorTests(unittest.TestCase):
                 if isinstance(failure, HTTPError) and failure.fp is not None:
                     self.assertTrue(failure.fp.closed)
 
+    def test_snapshot_byte_budget_and_atomic_refusal(self):
+        from collector import SNAPSHOT_LIMIT, encode_snapshot
+        fresh = {"title": "Économie", "id": "fresh"}
+        large = {"title": "界" * 100000, "id": "large"}
+        huge = {"title": "界" * 200000, "id": "huge"}
+        source = dict(self.seed, items=[huge, large, dict(large, id="older"), fresh])
+        raw = encode_snapshot(source)
+        self.assertLessEqual(len(raw), SNAPSHOT_LIMIT)
+        result = json.loads(raw)
+        self.assertEqual(result["items"], [large, fresh])
+        self.assertEqual(result["items_omitted"], 2)
+        self.assertEqual(result["sources"], self.seed["sources"])
+        self.assertEqual(len(source["items"]), 4)
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "radar.json"
+            write_atomic(out, self.seed)
+            before = out.read_bytes()
+            with self.assertRaises(ValueError):
+                write_atomic(out, dict(self.seed, metadata="x" * SNAPSHOT_LIMIT))
+            self.assertEqual(out.read_bytes(), before)
+            self.assertEqual(list(out.parent.iterdir()), [out])
+
     def test_disclosure_diagnostics_are_bounded_and_keep_cache(self):
         import twse_disclosures as feed
         header = (",".join(feed.HEADER) + "\n").encode()
