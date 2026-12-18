@@ -24,6 +24,16 @@ final class RadarSourceStatus {
         } catch (RuntimeException e) { return ""; }
     }
 
+    // A failed check must not erase a newer, previously observed success for the same source.
+    static String lastSuccess(boolean ok, String declared, Instant checkedAt,
+                              String cached, Instant cachedCheckedAt) {
+        String current = lastSuccess(ok, declared, checkedAt);
+        if (ok || cachedCheckedAt == null || cachedCheckedAt.isAfter(checkedAt)) return current;
+        String prior = lastSuccess(false, cached, cachedCheckedAt);
+        if (prior.isEmpty()) return current;
+        return current.isEmpty() || Instant.parse(prior).isAfter(Instant.parse(current)) ? prior : current;
+    }
+
     static String line(String name, boolean ok, String last, Instant checkedAt, Instant now) {
         String clean = name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
         if (clean.length() > 120) {

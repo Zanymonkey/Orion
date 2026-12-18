@@ -29,6 +29,17 @@ final class RadarSourceStatusCheck {
         check(RadarSourceStatus.cacheIssue("[]", 42L).contains("illisible"));
         check(RadarSourceStatus.cacheIssue("[]", null).contains("illisible"));
         check(RadarSourceStatus.cacheIssue("[]", checked.toString()) == null);
-        System.out.println("Radar source health: 21 checks passed");
+        Instant priorCheck = checked.minusSeconds(3600);
+        String prior = priorCheck.minusSeconds(60).toString();
+        check(RadarSourceStatus.lastSuccess(false, "", checked, prior, priorCheck).equals(prior));
+        check(RadarSourceStatus.lastSuccess(false, old, checked, prior, priorCheck).equals(prior));
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, prior, priorCheck).equals(checked.toString()));
+        check(RadarSourceStatus.lastSuccess(true, old, checked, prior, priorCheck).equals(checked.toString()));
+        check(RadarSourceStatus.lastSuccess(false, "invalid", checked, prior, priorCheck).equals(prior));
+        check(RadarSourceStatus.lastSuccess(false, "", checked, "invalid", priorCheck).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, old, checked, checked.toString(), priorCheck).equals(old));
+        check(RadarSourceStatus.lastSuccess(false, old, checked, prior, checked.plusSeconds(1)).equals(old));
+        check(RadarSourceStatus.lastSuccess(false, old, checked, prior, null).equals(old));
+        System.out.println("Radar source health: 30 checks passed");
     }
 }
