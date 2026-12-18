@@ -1,7 +1,99 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T11:58:51Z",
+  "updated_at": "2026-12-18T12:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-twm-lcfs-combination-refinancing",
+      "published_at": "2026-12-18T12:38:00Z",
+      "title": "Tidewater : regroupement finalisé, refinancement de 350 M CAD et perspectives 2027",
+      "summary": "Tidewater Midstream acquiert le solde de Tidewater Renewables à raison de 0,88 action TWM par action LCFS. Facilités garanties de 350 M CAD et prévision d’EBITDA ajusté 2027 de 330 à 360 M CAD, pour 35 à 45 M CAD d’investissements. La simplification du groupe peut faciliter le désendettement et les investissements dans les carburants bas carbone.",
+      "priority": "high",
+      "ticker": "TWM / LCFS (TSX)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373822-tidewater-midstream-and-tidewater-renewables-announce-closing-of-combination-transaction-debt-refinancing-director-appointment-and-2027-guidance/"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Prévisions conditionnelles aux modifications canadiennes sur les carburants propres et aux prix des crédits. Vérifier retrait de cote LCFS, dette nette, marges de raffinage et décision d’investissement SAF envisagée au S1 2027."
+    },
+    {
+      "id": "2026-12-18-frsx-japan-first-serial-order",
+      "published_at": "2026-12-18T12:32:00Z",
+      "title": "Foresight : première commande ferme de série pour les systèmes UrbanSight au Japon",
+      "summary": "Foresight annonce une première commande ferme de série au Japon après la phase de prototype, avec livraison prévue au T1 2027. Le projet pourrait générer jusqu’à 3,6 M USD de recettes cumulées en 2027–2030 selon les prévisions antérieures de la société. Cette étape valide une transition industrielle, sans garantir les volumes futurs.",
+      "priority": "medium",
+      "ticker": "FRSX (NASDAQ / TASE)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373819-foresight-secures-firm-purchase-order-for-first-commercial-serial-production-of-smart-city-systems-in-japan-target-up-to-3-6-million-in-revenue-through-2030/"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Montant de la commande ferme non publié ; 3,6 M USD est un potentiel et non un engagement. Vérifier livraisons, commandes suivantes, marges, trésorerie et risque de dilution."
+    },
+    {
+      "id": "2026-12-18-arwr-plozasiran-fda-priority-review",
+      "published_at": "2026-12-18T12:30:00Z",
+      "title": "Arrowhead : dossier d’extension du plozasiran accepté en examen prioritaire",
+      "summary": "Arrowhead annonce l’acceptation par la FDA de son dossier supplémentaire pour l’hypertriglycéridémie sévère, avec date cible de décision au 2 mai 2027. Une extension approuvée pourrait élargir le marché de REDEMPLO au-delà de son indication actuelle. Sanofi détient les droits en Grande Chine.",
+      "priority": "medium",
+      "ticker": "ARWR (NASDAQ)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373807-arrowhead-pharmaceuticals-announces-u-s-fda-acceptance-of-plozasiran-supplemental-new-drug-application-with-priority-review-and-pdufa-goal-date-of-may-2-2027/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Acceptation du dossier et examen prioritaire ne valent pas autorisation. Vérifier décision FDA, sécurité, étiquetage, remboursement, concurrence et adoption."
+    },
+    {
+      "id": "2026-12-18-gsvr-gold-loan-refinancing",
+      "published_at": "2026-12-18T12:30:00Z",
+      "title": "Guanajuato Silver : accord de refinancement du prêt en or et programme de capital",
+      "summary": "Guanajuato Silver annonce un accord de financement de 10 M USD à SOFR + 6 points sur deux ans pour rembourser le solde du prêt en or et financer le fonds de roulement, avec tranche optionnelle de 5 M USD. Un programme d’émissions d’actions au marché pouvant atteindre 9,5 M CAD est également rétabli. La disparition prévue du prêt en métal accroît l’exposition aux cours des métaux précieux.",
+      "priority": "medium",
+      "ticker": "GSVR (TSXV) / GSVRF (OTCQX)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373816-guanajuato-silver-closes-out-gold-loan/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Vérifier approbation TSXV, tirage et remboursement effectifs, taux variable, paiement final de 50 % du principal, sûretés et dilution du programme ATM."
+    },
+    {
+      "id": "2026-12-18-saab-brazil-gripen-contract-amendment",
+      "published_at": "2026-12-18T12:30:00Z",
+      "title": "Saab : extension du contrat aéronautique brésilien pour 22,6 Md SEK",
+      "summary": "Saab annonce un avenant signé avec le gouvernement brésilien d’une valeur d’environ 22,6 milliards SEK, portant le programme de 36 à 52 appareils, avec des livraisons jusqu’en 2036. La diversification géographique du carnet de commandes et la coopération avec les industriels brésiliens renforcent la visibilité à long terme de la chaîne aéronautique.",
+      "priority": "high",
+      "ticker": "SAAB.B (Stockholm)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373826-saab-signs-contract-amendment-for-gripen-for-brazil/",
+        "https://www.prnewswire.com/news-releases/saab-signs-contract-amendment-for-gripen-for-brazil-302971725.html"
+      ],
+      "horizon": "2 à 10 ans",
+      "risks": "Vérifier calendrier de reconnaissance du chiffre d’affaires, capacité industrielle, financement, change et marge contractuelle. Le montant du contrat ne constitue pas un bénéfice."
+    },
+    {
+      "id": "2026-12-18-iren-ercot-batch-zero-32gw",
+      "published_at": "2026-12-18T12:01:00Z",
+      "title": "IREN : 3,2 GW de projets texans classés Base Load par le processus ERCOT",
+      "summary": "Les partenaires électriques d’IREN confirment l’inclusion de quatre projets totalisant 3,2 GW dans la catégorie Base Load du processus Batch Zero, dont 2 GW à Sweetwater et un nouveau projet de 0,6 GW à Roscoe. Le campus Childress dispose déjà de 0,6 GW. Signal convergent avec Galaxy Digital sur l’importance de l’accès électrique pour les centres de données IA, avec retombées potentielles sur les réseaux et équipements thermiques.",
+      "priority": "high",
+      "ticker": "IREN (NASDAQ)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373784-iren-confirms-3-2gw-of-texas-projects-included-in-ercot-batch-zero-base-load/"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Ce classement n’équivaut pas à une mise sous tension ni à des contrats clients. Vérifier autorisations, calendrier de raccordement, financement, coûts et 0,15 GW supplémentaires de Childress non inclus."
+    },
+    {
+      "id": "2026-12-18-shaz-brookfield-gpu-debt-400m",
+      "published_at": "2026-12-18T12:00:00Z",
+      "title": "Sharon AI : financement garanti par GPU de 400 M USD auprès de Brookfield",
+      "summary": "Sharon AI annonce une facilité de dette senior garantie de 400 M USD portée par un véhicule dédié et adossée aux GPU et aux flux clients contractuels. Le groupe annonce aussi avoir déployé un cluster de 8 000 GPU B300 à Sydney. La structure illustre l’essor du financement adossé aux actifs informatiques et la croissance des capacités IA australiennes.",
+      "priority": "high",
+      "ticker": "SHAZ (NASDAQ)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373783-sharon-ai-secures-us-400-million-gpu-backed-debt-facility-with-brookfield/"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Vérifier clôture et tirage effectifs, coût de dette, clauses, concentration clients, obsolescence des GPU, réception et facturation des équipements. Le programme de plus de 68 000 GPU reste un objectif."
+    },
     {
       "id": "2026-12-18-csg-supply-disruption-guidance-cut",
       "published_at": "2026-12-18T11:41:00Z",
@@ -618,105 +710,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Vérifier exposition réelle des laboratoires au NHS et aux ventes éligibles, volumes et adoption des nouveaux traitements, exemptions, contributions restantes et révision annuelle du taux. Aucun effet chiffré sur les bénéfices individuels n’est établi. L’ABPI cite un document daté du 14 décembre alors que GOV.UK indique une publication le 17 ; retenir la communication ministérielle, sans garantir l’heure de première diffusion."
-    },
-    {
-      "id": "2026-12-17-blgv-gravitio-proposed-credit-facility",
-      "published_at": "2026-12-17T17:29:00Z",
-      "title": "Belgravia Hartford : projet de crédit de 5,5 M CAD pour Bitcoin et intelligence artificielle",
-      "summary": "Gravitio, filiale détenue intégralement, négocie une ligne de crédit privée de 5,5 M CAD, extensible à 8 M CAD sous conditions. Les fonds viseraient des achats de Bitcoin et la commercialisation de logiciels prédictifs. Le taux proposé est de 8 % par an sur les sommes tirées, avec paiement des intérêts en actions Belgravia sur la base du cours moyen pondéré sur dix jours. La ligne pourrait accroître fortement les moyens financiers de cette microcapitalisation, mais aussi son exposition au Bitcoin et le risque de dilution. Aucun financement définitif ni encaissement assuré.",
-      "priority": "medium",
-      "ticker": "CSE:BLGV / OTCQB:BLGVF",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/belgravia-hartford-announces-proposed-5-5-million-credit-facility-expandable-to-8-million-to-advance-gravitioais-bitcoin-prediction-ecosystem-302971070.html",
-        "https://thecse.com/listings/belgravia-hartford-capital-inc/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier signature définitive, conditions de tirage et garanties, autorisations, trésorerie et dette, dilution, cours du Bitcoin, revenus et validation indépendante du logiciel. Faible liquidité potentielle. Aucune rentabilité ni précision prédictive démontrée par cette annonce."
-    },
-    {
-      "id": "2026-12-17-dge-rcspl-disposal-completed",
-      "published_at": "2026-12-17T17:07:00Z",
-      "title": "Diageo : finalisation de la cession de Royal Challengers Sports pour 166,6 Md INR",
-      "summary": "À 17 h 07 GMT, Diageo confirme par RNS la réalisation de la cession par United Spirits de 100 % de Royal Challengers Sports à un consortium Aditya Birla, Times of India, Bolt Ventures et Blackstone BXPE. Le prix total annoncé est de 166,6 Md INR. L'accord initial remonte à mars 2026 ; la nouveauté retenue est la confirmation réglementaire britannique de sa finalisation. L'opération libère des capitaux pour United Spirits et permet un recentrage sur les boissons ; un éventuel désendettement ou retour de capital dépendra de l'allocation des recettes nettes.",
-      "priority": "medium",
-      "ticker": "LSE:DGE / NYSE:DEO / NSE:UNITDSPR",
-      "sources": [
-        "https://www.lse.co.uk/rns/DGE/diageo-subsidiary-usl-completes-disposal-of-rcspl-h9qv22kbw1s6apt.html",
-        "https://www.blackstone.com/news/press/aditya-birla-group-the-times-of-india-group-bolt-ventures-and-blackstone-acquire-cricket-franchise-royal-challengers-bengaluru/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier produit net après fiscalité et ajustements, affectation des liquidités, effet sur dette et résultats consolidés, intérêts minoritaires de United Spirits et perte des revenus de franchise. L'accord était déjà public et la clôture pouvait être anticipée ; heure de première diffusion en Inde non confirmée."
-    },
-    {
-      "id": "2026-12-17-vinci-november-traffic-energy-pressure",
-      "published_at": "2026-12-17T16:45:00Z",
-      "title": "VINCI : recul du trafic routier et aérien en novembre, signal de transmission du choc énergétique",
-      "summary": "VINCI annonce un recul annuel de 6,2 % du trafic autoroutier en novembre (véhicules légers −8,1 %, poids lourds +3,5 %) et de 1,7 % des passagers de ses aéroports. Sur onze mois, le trafic autoroutier baisse de 3,7 % et les passagers de 0,4 %. Le groupe évoque les carburants chers et des effets calendaires pour la route, et les ajustements de capacité aérienne liés au kérosène. En France, les passagers des aéroports VINCI baissent de 5,4 % en novembre. Signal concret de pression sur la mobilité et les recettes des concessions, convergent avec les tensions énergétiques et le resserrement monétaire européen. Pas de révision de bénéfice annoncée dans ce communiqué.",
-      "priority": "medium",
-      "ticker": "EURONEXT:DG",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/17/3423893/0/en/vinci-autoroutes-and-vinci-airports-traffic-in-november-2026.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Effets calendaires, tempête au Portugal, mix de trafic, tarifs de péage et capacité des compagnies aériennes. Vérifier prochains volumes, marges de concessions, couverture carburant des transporteurs et persistance de la demande faible. Ne pas extrapoler un seul mois à l'ensemble de VINCI."
-    },
-    {
-      "id": "2026-12-17-glxy-ercot-caspian-selene-confirmation",
-      "published_at": "2026-12-17T16:02:00Z",
-      "title": "Galaxy Digital : confirmation ERCOT de deux projets de centres de données totalisant jusqu’à 1,6 GW",
-      "summary": "À 11 h 02 ET, Galaxy annonce avoir reçu la confirmation écrite de la classification Studied Load de Caspian (jusqu’à 700 MW) et Selene (jusqu’à 900 MW). Cette étape confirme les classifications conditionnelles de septembre. Les cinq projets Batch Zero sont désormais confirmés : Helios I et II (1,63 GW) en Base Load, Helios III (jusqu’à 1 GW), Caspian et Selene en Studied Load. Ces trois derniers restent soumis à une allocation de puissance et à un calendrier de raccordement à préciser en 2027. Le franchissement de cette étape réduit une incertitude administrative ; les infrastructures électriques, refroidissement et construction pourraient bénéficier de la demande si les projets se concrétisent. Signal convergent avec les annonces de production électrique pour centres de données.",
-      "priority": "medium",
-      "ticker": "NASDAQ:GLXY",
-      "sources": [
-        "https://www.newswire.ca/news-releases/ercot-confirms-studied-load-classifications-for-galaxy-s-caspian-and-selene-projects-883613129.html",
-        "https://www.newswire.ca/news-releases/ercot-confirms-1-63-gw-of-base-load-power-capacity-at-galaxy-s-helios-data-center-campus-829743459.html",
-        "https://investor.galaxy.com/news-releases/news-release-details/galaxy-provides-update-ercot-batch-zero-large-load"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "La classification Studied Load n'est ni une attribution ferme de puissance ni une mise en service. Vérifier étude ERCOT, décisions PUCT, contrats clients, financement, permis, calendrier et coûts de construction. Aucun contrat fournisseur confirmé."
-    },
-    {
-      "id": "2026-12-17-bera-q3-deleveraging",
-      "published_at": "2026-12-17T15:43:00Z",
-      "title": "Bera : désendettement marqué, mais croissance trimestrielle principalement acquise",
-      "summary": "Ventes trimestrielles de 13,838 Md ISK (+14 %), EBITDA de 1,529 Md ISK (+21 %) et bénéfice net de 649 M ISK (+14 %). Sur neuf mois, EBITDA +36 % à 5,206 Md ISK. La dette nette incluant les locations baisse de 13 % depuis le début de l’exercice à 11,479 Md ISK et le ratio dette nette/EBITDA passe de 2,6 à 1,8. Hors deux acquisitions, l’EBITDA trimestriel recule de 1 % et les ventes stagnent. Le désendettement améliore potentiellement la résilience, sans démontrer une accélération organique. Prévision annuelle d’EBITDA maintenue à 6,3–6,6 Md ISK.",
-      "priority": "medium",
-      "ticker": "NASDAQ Iceland:BERA",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/17/3423776/0/is/bera-hf-afkomutilkynning-fyrir-1-mars-2026-til-30-n%C3%B3vember-2026.html",
-        "https://view.news.eu.nasdaq.com/view?id=b0dac4602a65c8ae07b9d9b881eb22a55&lang=en"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Croissance organique faible, coût moyen des dettes en ISK de 9,9 %, intégration, liquidité et change. Enquête de concurrence sur Ölgerðin ouverte le 9 octobre, sans conclusion annoncée. Vérifier flux de trésorerie disponible, marges hors acquisitions et issue de l’enquête."
-    },
-    {
-      "id": "2026-12-17-hlf-umios-court-approval",
-      "published_at": "2026-12-17T15:13:00Z",
-      "title": "High Liner Foods : feu vert judiciaire au rachat par Umios",
-      "summary": "High Liner Foods annonce que la Cour suprême de Nouvelle-Écosse a rendu l’ordonnance finale approuvant son rachat par le japonais Umios. Le prix contractuel annoncé en octobre est de 27 CAD par action, soit environ 804 M CAD de capitaux propres et 1,25 Md CAD de valeur d’entreprise. Les actionnaires ont approuvé l’opération le 15 décembre. Cette étape réduit le risque juridique d’exécution et rapproche Umios d’une intégration de son approvisionnement mondial en produits de la mer avec la transformation et la distribution nord-américaines. Clôture visée au T1 2027, sans condition de financement.",
-      "priority": "medium",
-      "ticker": "TSX:HLF, TSE:1333",
-      "sources": [
-        "https://www.newswire.ca/news-releases/high-liner-foods-receives-final-court-approval-for-acquisition-by-umios-832742779.html",
-        "https://highlinerfoods.com/news/item/122794",
-        "https://markets.ft.markitdigital.com/data/announce/detail?dockey=600-202612151428CANADANWCANADAPR_C6434-1"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Autorisations réglementaires restantes, autres conditions de clôture, intégration, coûts des matières premières et droits de douane. Vérifier clôture et synergies. Le prix contractuel n’est pas un cours actuel ni une garantie de paiement."
-    },
-    {
-      "id": "2026-12-17-avn-sweetgrass-well-deliverability",
-      "published_at": "2026-12-17T14:13:00Z",
-      "title": "Avanti Helium : capacité des puits supérieure de 17 % à la capacité initiale de l’usine Sweetgrass",
-      "summary": "Le 17 décembre à 09 h 13 ET, le fil Cision annonce que la capacité de débit des puits dépasse de 17 % la capacité initiale de l’usine et que le projet Sweetgrass entre dans sa dernière phase d’installation. Le communiqué du 19 novembre avait confirmé l’arrivée des équipements de récupération d’hélium sur le site au Montana. Nouveau signal de réduction du risque technique d’alimentation et de diversification potentielle de l’offre américaine, convergent avec le développement de Helix Exploration. Il ne prouve ni production commerciale ni rentabilité.",
-      "priority": "medium",
-      "ticker": "TSXV:AVN, OTC:ARGYF",
-      "sources": [
-        "https://www.newswire.ca/news-releases/all-public-company-news/",
-        "https://www.prnewswire.com/news-releases/avanti-helium-moves-sweetgrass-closer-to-production-reaching-major-milestone-as-helium-recovery-equipment-arrives-on-site-302944701.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Débit soutenu, teneur en hélium, mise en service, financement, contrats de vente et coûts unitaires à vérifier ; la capacité annoncée n’est pas un volume produit. Le communiqué du jour n’était accessible que sous forme de titre et de résumé dans le fil de diffusion."
     }
   ]
 }
