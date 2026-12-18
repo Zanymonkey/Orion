@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-18T17:24:10.572961+00:00",
+  "checked_at": "2026-12-18T18:58:22.910541+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-18T17:24:10.572961+00:00"
+      "last_ok_at": "2026-12-18T18:58:22.910541+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-18T17:24:10.572961+00:00"
+      "last_ok_at": "2026-12-18T18:58:22.910541+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -785,7 +785,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-18",
-    "last_ok_at": "2026-12-18T17:24:10.572961+00:00",
+    "last_ok_at": "2026-12-18T18:58:22.910541+00:00",
     "distinct_issuer_codes": 81
   }
 }
