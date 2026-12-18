@@ -5,6 +5,8 @@ on:
       - app.js
       - private-registry.js
       - private-history.js
+      - private-portfolio.js
+      - test_private_portfolio.js
       - test_private_history.js
       - test_private_backtest.js
       - pwa_backtest_fixture.py
@@ -58,6 +60,8 @@ jobs:
           node --check app.js
           node --check private-registry.js
           node --check private-history.js
+          node --check private-portfolio.js
+          node test_private_portfolio.js
           node --check sw.js
           scratch="$(mktemp -d "$RUNNER_TEMP/orion-registry.XXXXXXXX")"
           trap 'rm -rf -- "$scratch"' EXIT

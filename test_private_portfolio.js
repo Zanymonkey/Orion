@@ -1,0 +1,28 @@
+'use strict';
+const P=require('./private-portfolio.js');
+const count=(function suite(P){
+ let checks=0;const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify({actual:a,expected:b}));checks++};
+ const t=(qty,side="achat",opts={})=>({asset:"XTAI:2454",account:"A",currency:"TWD",price:10,date:"2026-01-01T10:00:00Z",qty,side,...opts});
+ const s=xs=>P.summarize(xs);
+ eq(s([]),{invalid:0,positions:[]});
+ eq(s([t(.1),t(.2),t(.3,"vente")]).positions[0].quantity,"0");
+ eq(s([t(.1),t(.2)]).positions[0].quantity,"0.3");
+ eq(s([t(1),t(2,"vente")]).positions[0].status,"incomplete");
+ eq(s([t(2,"vente",{date:"2026-01-02T10:00:00Z"}),t(2)]).positions[0].status,"closed");
+ eq(s([t(2,"vente"),t(2)]).positions[0].status,"closed");
+ eq(s([t(1,"vente"),t(2,"achat",{date:"2026-01-02T10:00:00Z"})]).positions[0].status,"incomplete");
+ eq(s([t(1),t(1,"achat",{currency:"USD"}),t(1,"achat",{account:"B"}),t(1,"achat",{asset:"mediatek"})]).positions.length,4);
+ eq(s([t(1,"achat",{account:null}),t(1,"achat",{account:"non précisé"})]).positions.length,2);
+ eq(s([t(1),t(Infinity)]),{invalid:1,positions:[]});
+ eq(s([t(1,"achat",{account:{}})]).invalid,1);
+ eq(s([t(1,"achat",{date:"invalid"})]).invalid,1);
+ eq(s([t(1,"achat",{currency:"__proto__"})]).invalid,1);
+ eq(s([t(1,"achat",{asset:"__proto__"})]).positions[0].asset,"__proto__");
+ eq(s([t(1e21),t(1)]).positions[0].quantity,"1000000000000000000001");
+ eq(s([t(1e-7),t(2e-7)]).positions[0].quantity,"0.0000003");
+ eq(s([t(1.25),t(.25,"vente")]).positions[0].quantity,"1.0");
+ eq(s([t(1)]).positions[0].transactions,1);
+ const xs=[t(1),t(2)];const before=JSON.stringify(xs);s(xs);eq(JSON.stringify(xs),before);
+ return checks;
+})(P);
+console.log('Private portfolio: '+count+' checks passed');
