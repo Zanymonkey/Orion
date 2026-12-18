@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:58:51Z",
+  "updated_at": "2026-12-18T19:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-18-cttt-compensation-options-rsu",
+      "published_at": "2026-12-18T19:15:00Z",
+      "title": "Critical Infrastructure Technologies : 13,8 millions de titres potentiels de rémunération",
+      "summary": "CiTech annonce 8 millions d'options immédiatement acquises, exerçables à 0,20 CAD pendant deux ans, et 5,8 millions d'unités d'actions restreintes (3,95 millions acquises après quatre mois, 1,85 million le 30 juin 2027). Les attributions portent le total d'options et RSU octroyées à 18,6 millions, avec 4,421 millions encore disponibles au titre du plan plafonné à 15 % du capital au moment de l'octroi. Risque de dilution significatif et charges de rémunération; les options pourraient apporter des liquidités si exercées.",
+      "priority": "medium",
+      "ticker": "CSE:CTTT / OTCQB:CITLF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374314-critical-infrastructure-technologies-ltd-announces-grant-of-compensation-securities/",
+        "https://www.stockwatch.com/News/Item/Z-C%21CTTT-3894883/C/CTTT"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier nombre d'actions actualisé, exercices et règlements effectifs, charges comptables, gouvernance, liquidité et commercialisation. Aucun financement certain ni nouvelle commande annoncés."
+    },
+    {
+      "id": "2026-12-18-blsh-equiniti-digital-share-bridge",
+      "published_at": "2026-12-18T19:03:00Z",
+      "title": "Bullish / Equiniti : étape réglementaire pour la conversion des actions en titres numériques",
+      "summary": "Les deux sociétés annoncent que les services de la SEC ont accordé une mesure de non-intervention aux émetteurs participant au programme de conversion d'Equiniti. Le Digital Share Bridge, attendu début 2027, vise la conversion en temps réel et 24 h/24 entre formats classique et blockchain, sans création d'actions ni modification des droits économiques. Potentiel de réduction des frictions de transfert et de développement des services de tenue de registre. L'acquisition d'Equiniti par Bullish, valorisée 4,2 Md USD, est attendue le 6 janvier 2027 selon le dépôt SEC de la veille.",
+      "priority": "high",
+      "ticker": "NYSE:BLSH",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374312-equiniti-and-bullish-announce-first-ever-facility-for-real-time-conversion-of-traditional-shares-to-digital-shares/",
+        "https://www.sec.gov/Archives/edgar/data/1872195/000143774926040089/ex_1059479.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Lettre de non-intervention non consultée directement; portée limitée au programme, pas une autorisation générale. Vérifier conditions exactes, clôture de l'acquisition, déploiement, adoption des émetteurs, interopérabilité, cybersécurité et revenus effectifs."
+    },
     {
       "id": "2026-12-18-pinn-financing-close-256m",
       "published_at": "2026-12-18T18:30:00Z",
@@ -662,34 +690,6 @@
       ],
       "horizon": "12 à 36 mois",
       "risks": "Échéancier, marge du contrat, concentration clients publics, composants, change et capacité de production. Vérifier le communiqué intégral, calendrier de comptabilisation du chiffre d’affaires et caractère ferme des volumes."
-    },
-    {
-      "id": "2026-12-18-yca-sput-possible-combination",
-      "published_at": "2026-12-18T07:00:00Z",
-      "title": "Yellow Cake / SPUT : projet de rapprochement de véhicules d’uranium physique",
-      "summary": "Un avis RNS intitulé Possible Combination with SPUT confirme que Yellow Cake envisage un rapprochement avec Sprott Physical Uranium Trust. Yellow Cake détenait 24,37 millions de livres d’U3O8 au 30 septembre selon son rapport intermédiaire. Le rapprochement pourrait modifier la liquidité, les décotes sur actif net et la concentration des véhicules d’uranium physique. Aucune opération ferme n’est établie. Le texte intégral de l’avis du jour n’était pas accessible ; les modalités chiffrées du résumé automatisé du rediffuseur ne sont pas retenues comme confirmées.",
-      "priority": "high",
-      "ticker": "YCA (AIM) / U.UN, U.U (TSX)",
-      "sources": [
-        "https://www.investegate.co.uk/announcement/rns/yellow-cake--yca/possible-combination-with-sput/9932574",
-        "https://data.fca.org.uk/artefacts/NSM/RNS/f41425b3-8022-4ea7-bc84-e1fd82d2cb1d.html"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Absence d’offre ferme, ratio d’échange, votes, réglementation, décote et fluctuations de l’uranium. Vérifier l’avis réglementaire intégral et une confirmation du côté de SPUT. Un rapprochement ne crée pas automatiquement de demande physique supplémentaire."
-    },
-    {
-      "id": "2026-12-18-scr-japan-post-reinsurance-closing",
-      "published_at": "2026-12-18T06:46:00Z",
-      "title": "SCOR / Japan Post Insurance : finalisation de la réassurance du risque de longévité",
-      "summary": "Les agréments obtenus, SCOR et Japan Post Insurance confirment la clôture de la transaction et de l'investissement dans le véhicule de réassurance. L'accord initial du 27 novembre porte sur environ 3 000 Md JPY de provisions techniques et un investissement de Japan Post Insurance d'environ 81 Md JPY dans le véhicule. Seul le risque de souscription lié à la longévité est transféré, pas le risque de placement. Le transfert économique est prévu à compter du 31 décembre 2026. Potentiel d'amélioration de l'efficacité du capital de Japan Post et de diversification du portefeuille Vie de SCOR.",
-      "priority": "medium",
-      "ticker": "SCR / 7181.T",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373630-completion-and-closing-of-the-reinsurance-transactions-relating-to-postal-life-insurance-policies-and-of-the-investment-in-a-reinsurance-vehicle-established-by-scor/",
-        "https://www.scor.com/fr/communiques-de-presse/cession-retrocession-de-contrats-postal-life-insurance-policies-entre-japan-post-insurance-et-scor"
-      ],
-      "horizon": "12 à 60 mois",
-      "risks": "Hypothèses de longévité, exigences de solvabilité, risque de contrepartie, rentabilité du véhicule et effets réels sur le capital. Le montant des provisions ne représente ni un chiffre d'affaires ni un bénéfice. Vérifier prise d'effet au 31 décembre et prochains comptes."
     }
   ]
 }
