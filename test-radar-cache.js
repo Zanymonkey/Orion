@@ -1,0 +1,65 @@
+// Run offline with node --test test-radar-cache.js (Node 20+).
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(__dirname+'/app.js','utf8');
+const code=source.slice(source.indexOf('const radarURL='),source.indexOf('async function loadRadar('));
+const now=Date.now();
+function sample(ms){
+  return {checked_at:new Date(ms).toISOString(),sources:{test:{ok:true,entries:1}},
+    items:[{title:'Synthetic only',source:'test',url:'https://example.org/news'}]};
+}
+function setup(){
+  let stored=null,reply=null;
+  const cache={match:async()=>stored&&new Response(stored),put:async(url,res)=>{stored=await res.text()}};
+  const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
+    fetch:async()=>{if(!reply)throw Error('offline');return new Response(JSON.stringify(reply))}};
+  vm.runInNewContext(code,context);
+  return {read:d=>{reply=d;return context.readRadar()},cache,stored:()=>stored};
+}
+test('Public snapshot available offline, no regression or poisoned fallback',async()=>{
+  const io=setup();
+  await assert.rejects(io.read(),/Aucune copie/);
+  const good=sample(now-100000);
+  assert.equal((await io.read(good)).label,'Flux public');
+  for(const candidate of [null,sample(now-300000),sample(now+86400000),
+      {...good,items:[{...good.items[0],url:'javascript:alert(0)'}]},
+      {...good,sources:{test:{ok:false}}},{...good,checked_at:'wrong'},
+      {...good,items:[] ,junk:'x'.repeat(530000)}]){
+    const view=await io.read(candidate);
+    assert.match(view.label,/Copie locale/);
+    assert.equal(JSON.stringify(view.data),JSON.stringify(good));
+    assert.equal(io.stored(),JSON.stringify(good));
+  }
+  assert.equal((await io.read(sample(now))).data.checked_at,new Date(now).toISOString());
+});
+test('Cache blocked or corrupt never prevents a live reading',async()=>{
+  const io=setup();
+  io.cache.match=async()=>new Response('invalid');
+  io.cache.put=async()=>{throw Error('quota')};
+  assert.match((await io.read(sample(now))).label,/copie hors ligne indisponible/);
+  await assert.rejects(io.read(),/Aucune copie/);
+});
+test('Stale snapshot stays marked after network loss and live refresh',async()=>{
+  function element(){
+    return {children:[],append(...items){this.children.push(...items)},
+      replaceChildren(...items){this.children=items},setAttribute(){}};
+  }
+  let raw,data=sample(now-4*3600000);
+  const el=element(),cache={match:async()=>raw&&new Response(raw),put:async(url,res)=>{raw=await res.text()}};
+  const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
+    fetch:async()=>new Response(JSON.stringify(data)),setInterval:()=>0,
+    document:{createElement:element,createTextNode:text=>({textContent:text})}};
+  vm.runInNewContext(source.slice(source.indexOf('function showTpexCoverage'),source.indexOf('async function loadRadar('))
+    +source.slice(source.indexOf('async function loadRadar(')).split('\n}\n')[0]+'\n}',context);
+  await context.loadRadar(el);
+  const [,status,refresh,list]=el.children;
+  assert.match(status.textContent,/Données périmées/);
+  data=null;
+  await refresh.onclick();
+  assert.match(status.textContent,/Copie locale.*Données périmées/);
+  assert.equal(list.children[1].children[0].textContent,'Synthetic only');
+  data=sample(now);
+  await refresh.onclick();
+  assert.match(status.textContent,/Flux public.*moins de 3 h/);
+});
