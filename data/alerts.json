@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T01:58:51Z",
+  "updated_at": "2026-12-18T02:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-iaux-cove-feasibility-reserves",
+      "published_at": "2026-12-18T02:41:00Z",
+      "title": "i-80 Gold : premières réserves de Cove, mais rentabilité sensible au cours de l’or",
+      "summary": "L’étude de faisabilité de Cove au Nevada annonce 919 000 oz de réserves prouvées et probables à 8,01 g/t, et 760 000 oz récupérables sur 8,25 ans de production. Le capital initial est estimé à 391 M USD, dont environ la moitié liée à la gestion des eaux. Au scénario de 3 000 USD/oz, VAN après impôt à 5 % de 61 M USD et TRI de 7,6 % ; au scénario de 4 500 USD/oz, 624 M USD et 23,8 %. Le projet doit alimenter l’autoclave Lone Tree et a été repoussé dans la séquence de développement, vers la fin des années 2030. Réduction du risque géologique, mais économie du projet fortement dépendante du métal et des investissements.",
+      "priority": "medium",
+      "ticker": "NYSE:IAUX / TSX:IAU",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373606-i-80-gold-announces-feasibility-study-results-for-the-cove-underground-project-in-nevada-establishing-high-grade-maiden-reserves-and-future-refractory-feed-for-the-lone-tree-autoclave/",
+        "https://www.prnewswire.com/news-releases/i-80-gold-announces-feasibility-study-results-for-the-cove-underground-project-in-nevada-establishing-high-grade-maiden-reserves-and-future-refractory-feed-for-the-lone-tree-autoclave-302971406.html"
+      ],
+      "horizon": "24 à 60 mois pour le développement et le financement ; production envisagée à plus long terme",
+      "risks": "Vérifier permis, financement et dilution, coûts de dénoyage, rénovation de Lone Tree, calendrier et hypothèses de prix de l’or. Les scénarios de l’étude ne sont ni des prévisions de cours ni des rendements boursiers."
+    },
+    {
+      "id": "2026-12-18-wgo-wtwo-spinoff-completion",
+      "published_at": "2026-12-18T02:35:00Z",
+      "title": "White Gold / W2 Critical Minerals : scission minière finalisée au Yukon",
+      "summary": "White Gold confirme la réalisation de la scission de ses actifs de métaux critiques au Yukon et la cotation conditionnelle à livraison des titres W2 (WTWO). Les 40 millions de reçus de souscription issus du financement de 10 M CAD déjà annoncé sont convertis en actions. White Gold conserve 19,99 % de W2 ; distribution prévue d’une action W2 pour cinq WGO le 22 décembre, cotation ordinaire le 23 décembre. La structure indépendante facilite le financement des projets de cuivre et métaux critiques ; Agnico Eagle a souscrit 4 millions de reçus convertis. La nouveauté est la réalisation effective et non la levée déjà annoncée.",
+      "priority": "medium",
+      "ticker": "TSXV:WGO / TSXV:WTWO",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373605-white-gold-corp-and-w2-critical-minerals-corp-announce-completion-of-spin-out-and-commencement-of-trading-of-w2-shares/",
+        "https://www.newsfilecorp.com/release/329288",
+        "https://www.whitegoldcorp.ca/news/white-gold-corp-and-w2-critical-minerals-corp-announce-w2-receiving-final-tsxv-listing-approval-trading-to-commence-december-17-2026"
+      ],
+      "horizon": "24 à 60 mois",
+      "risks": "Exploration sans réserves ou ressources connues pour W2, financement futur et dilution, faible liquidité, permis, relations communautaires, résultats de forage et distribution effective. Les modalités de cotation transitoires peuvent compliquer la livraison des titres."
+    },
     {
       "id": "2026-12-18-ahip-hotel-sales-debenture-repayment",
       "published_at": "2026-12-18T01:00:00Z",
@@ -685,34 +714,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Dilution, retrait éventuel de la cote, coûts de financement, échec de refinancement avant échéance d'août 2027. Vérifier accords fermes, cash-flow et conditions de conversion."
-    },
-    {
-      "id": "2026-12-17-vrci-fy26-trading-update",
-      "published_at": "2026-12-17T07:00:00Z",
-      "title": "Verici Dx : progression des diagnostics de transplantation et objectif d'équilibre EBITDA",
-      "summary": "La microcapitalisation prévoit au moins 1 900 commandes de tests Tutivia en 2026 (+62 % selon l'émetteur), au moins 4,1 M USD de revenus liés à ce produit (+43 %) et une marge brute attendue de 72 %. 39 centres utilisent le test. La société maintient son objectif d'équilibre EBITDA à décembre 2027. L'adoption commerciale peut améliorer l'absorption des coûts fixes après la levée de fonds d'octobre.",
-      "priority": "medium",
-      "ticker": "AIM:VRCI",
-      "sources": [
-        "https://www.lse.co.uk/rns/VRCI/fy26-trading-update-1mtf5yeem6aw1ll.html"
-      ],
-      "horizon": "12 à 36 mois",
-      "risks": "Remboursement des tests, conversion des commandes en revenus, trésorerie, dépenses commerciales et dilution. Vérifier commandes définitives en janvier 2027 et comptes en mai; équilibre EBITDA non assimilable à un cash-flow positif."
-    },
-    {
-      "id": "2026-12-17-azj-ut5-plus-regulatory-approval",
-      "published_at": "2026-12-17T02:18:00Z",
-      "title": "Aurizon : approbation réglementaire du cadre ferroviaire UT5+",
-      "summary": "Une annonce Aurizon indexée par deux diffuseurs ASX à 13 h 18 AEDT (03 h 18 CET) indique l'approbation par la Queensland Competition Authority du cadre d'accès UT5+. Le dossier réglementaire antérieur prévoyait une prolongation de dix ans, de juillet 2027 à juin 2037. Une approbation réduit l'incertitude sur les revenus régulés et la planification des capacités du réseau charbonnier du Queensland, avec effets potentiels pour les clients miniers et les créanciers. Le texte définitif du régulateur n'est pas encore accessible dans les sources consultées.",
-      "priority": "medium",
-      "ticker": "ASX:AZJ",
-      "sources": [
-        "https://boldinvestors.com.au/asx/azj/announcements/21717528/qca-approves-aurizon-network-s-ut5-plus-access-undertaking",
-        "https://j4red.net/lab2/asx",
-        "https://www.qca.org.au/project/aurizon-network/developing-regulatory-arrangements-for-ut6/"
-      ],
-      "horizon": "12 à 60 mois et au-delà",
-      "risks": "Vérifier la décision intégrale, les tarifs, le coût du capital autorisé, les mécanismes de protection des revenus et la date d'entrée en vigueur. Risques de volumes de charbon, transition énergétique, coûts d'entretien et refinancement."
     }
   ]
 }
