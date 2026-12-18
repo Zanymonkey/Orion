@@ -125,6 +125,31 @@ class CollectorTests(unittest.TestCase):
                 if isinstance(failure, HTTPError) and failure.fp is not None:
                     self.assertTrue(failure.fp.closed)
 
+    def test_disclosure_diagnostics_are_bounded_and_keep_cache(self):
+        import twse_disclosures as feed
+        header = (",".join(feed.HEADER) + "\n").encode()
+        prior = {"sources": {feed.SOURCE: {"last_ok_at": FIRST.isoformat(),
+                                          "edition_date": "2026-12-14"}},
+                 "items": list(self.seed["items"])}
+        for raw, code in ((b"private-header", "header"), (header, "empty_export"),
+                          (header + b"private-row\n", "row_shape_or_limit"),
+                          (b"\xff", "encoding"), (header + b'"private', "csv_syntax")):
+            with self.subTest(code=code), patch("builtins.print") as log:
+                result = collect(prior, LATER, lambda url: raw, {feed.SOURCE: feed.URL})
+                log.assert_called_once_with("TWSE 18415 parse failure:", code)
+                self.assertEqual(result["items"], self.seed["items"])
+                health = result["sources"][feed.SOURCE]
+                self.assertFalse(health["ok"])
+                self.assertEqual(health["last_ok_at"], FIRST.isoformat())
+                self.assertEqual(health["edition_date"], "2026-12-14")
+                self.assertNotIn("private", json.dumps(result))
+
+    def test_disclosure_unknown_error_is_redacted(self):
+        from collector import disclosure_failure_code
+        self.assertEqual(disclosure_failure_code(ValueError("untrusted detail")), "unclassified")
+        self.assertEqual(disclosure_failure_code(ValueError("Edition older than last accepted")),
+                         "edition_regression")
+
     def test_disclosure_html_is_distinct_from_an_invalid_csv(self):
         import twse_disclosures
         name, url = twse_disclosures.SOURCE, twse_disclosures.URL
