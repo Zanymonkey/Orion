@@ -2,6 +2,50 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-nvo-glemway-fda-approval",
+      "published_at": "2026-12-17T22:15:00Z",
+      "title": "Novo Nordisk : autorisation américaine de Glemway (CagriSema)",
+      "summary": "Novo annonce le 17 décembre à 17 h 15 EST l'autorisation FDA de sa combinaison semaglutide-cagrilintide pour la gestion du poids chez les adultes éligibles. Lancement américain prévu début janvier 2027. Dans REDEFINE 1, perte moyenne de poids de 22,7 % à 68 semaines sous hypothèse d'adhésion complète, contre 2,3 % sous placebo. Le lancement pourrait diversifier les recettes et renforcer la concurrence avec Eli Lilly, sans garantir de gain de parts de marché.",
+      "priority": "high",
+      "ticker": "NYSE:NVO, CPH:NOVO-B",
+      "sources": [
+        "https://www.stocktitan.net/news/NVO/fda-approves-novo-s-glemway-cagri-sema-the-first-dual-glp-1-and-m70k2tdyk7c4.html",
+        "https://www.wsj.com/health/pharma/novo-nordisks-next-big-weight-loss-bet-is-here-e4428d77"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Concurrence de Lilly (LLY), prix nets, remboursement, capacités de production, tolérance et adoption. Vérifier le libellé FDA directement, les ventes nettes et la cannibalisation de Wegovy. Le bénéfice cardiovasculaire propre à la combinaison n'est pas établi."
+    },
+    {
+      "id": "2026-12-17-bb-q3-fy2027-qnx-growth",
+      "published_at": "2026-12-17T22:05:00Z",
+      "title": "BlackBerry : accélération des redevances QNX et relèvement des perspectives",
+      "summary": "Résultats publiés à 17 h 05 EST : chiffre d'affaires de 163,7 M USD (+15 %), QNX à 92,7 M USD (+35 %), EBITDA ajusté du groupe à 52,6 M USD (+81 %) et flux opérationnels à 53,1 M USD. Prévision annuelle de BPA ajusté de 0,25 à 0,26 USD. La mise en production des programmes automobiles transforme les contrats de conception en redevances ; les communications sécurisées reculent de 9 %. Signal favorable aux logiciels embarqués, notamment à l'écosystème de partenaires comme Valeo.",
+      "priority": "medium",
+      "ticker": "NYSE:BB, TSX:BB",
+      "sources": [
+        "https://www.finanzwire.com/press-release/blackberry-qnx-nasdaq-bb-blackberry-reports-third-quarter-fiscal-year-2027-results-VLlWzbc6Yw4",
+        "https://www.stocktitan.net/news/BB/black-berry-reports-third-quarter-fiscal-year-2027-l9s3jg6gezhg.html",
+        "https://www.wsj.com/business/earnings/blackberry-lifts-outlook-as-demand-fuels-jump-in-profit-revenue-cc03ab15"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Cycle automobile, conversion des programmes en volumes, concurrence des systèmes embarqués et recul des communications sécurisées. Carnet de redevances supérieur à 1,2 Md USD déjà annoncé au T2, pas un revenu garanti. Vérifier la prévision annuelle définitive, les sources divergent légèrement sur le chiffre d'affaires."
+    },
+    {
+      "id": "2026-12-17-csci-ceapro-largest-customer-renewal",
+      "published_at": "2026-12-17T22:05:00Z",
+      "title": "COSCIENS : renouvellement sur trois ans du principal client de Ceapro",
+      "summary": "À 17 h 05 EST, COSCIENS confirme la prolongation du contrat de fourniture et distribution de sa filiale Ceapro avec son plus gros client, du 1er janvier 2027 au 31 décembre 2029. Le renouvellement réduit le risque de rupture de revenus du fabricant d'ingrédients végétaux destinés aux cosmétiques, sans montant ni volumes garantis divulgués. Le financement obligataire convertible à 15 % annoncé en novembre reste un contre-signal financier.",
+      "priority": "medium",
+      "ticker": "TSX:CSCI, OTCQB:CSCIF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3424102/0/en/cosciens-announces-renewal-of-significant-supply-and-distribution-agreement.html",
+        "https://cosciensbio.com/cosciens-biopharma-inc-reports-q3-2026-results-and-provides-update-on-convertible-debenture-offering/",
+        "https://www.stocktitan.net/news/CSCIF/cosciens-announces-renewal-of-significant-supply-and-distribution-hlxm0mc3s6f6.html"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Concentration client, conditions de résiliation, marges et quantités non divulguées, coût de la dette, dilution et intégration de Nualtis. Vérifier la contribution du contrat au chiffre d'affaires et la génération de trésorerie."
+    },
+    {
       "id": "2026-12-17-sobo-grand-rapids-petrochina-buyout",
       "published_at": "2026-12-17T22:00:00Z",
       "title": "South Bow : accord pour racheter la participation de PetroChina dans Grand Rapids",
