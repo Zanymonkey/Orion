@@ -162,7 +162,12 @@ def archive(snapshot, directory, selected_code="2330"):
 def collect_pilots(directory, today):
     """One request, independently validated immutable archives for each pilot."""
     directory = private_archive_directory(directory)
-    raw = fetch()
+    return archive_pilots(fetch(), directory, today)
+
+
+def archive_pilots(raw, directory, today):
+    """Archive each verified pilot from a shared, already downloaded snapshot."""
+    directory = private_archive_directory(directory)
     results = []
     for code in sorted(VERIFIED_TWD_CODES):
         try:

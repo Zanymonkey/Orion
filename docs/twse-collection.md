@@ -248,3 +248,8 @@ destination invalide, sans afficher de prix ou chemin privé ; code de sortie
 La commande d'export existante conserve le pilote 2330 par défaut et le
 minimum de 15 séances ; les alertes automatiques restent désactivées.
 Tests synthétiques et CI exacte requise.
+
+
+## Collecte combinée (18 décembre, candidat)
+
+Sur Mac/Windows/Linux, `python3 asset_registry.py --twse --output /chemin/prive/registry.json --archive-dir /chemin/prive/seances` (Windows : utiliser `python` et deux chemins privés distincts) effectue une seule requête officielle pour le registre de recherche et les deux pilotes historiques. Importer le registre JSON dans la recherche Android/PWA ; utiliser ensuite `export_twse_history.py` après 15 séances pour chaque pilote. Les identités ne certifient ni les devises ni les cours des autres instruments. Les trois résultats sont indépendants : code de sortie 2 si une partie échoue, les sorties valides restent disponibles, un conflit d'archive n'écrase rien. Le registre est remplacé atomiquement en cas de succès. Le rapport console ne contient que des métadonnées (nombre, statut, date, empreinte), aucun nom ou cours. Le contrôle CI TWSE existant utilise des fichiers temporaires, sans publication, sans ajout de tâche planifiée ni d'appel réseau par exécution. La collecte durable reste locale et volontaire ; ne pas activer les alertes sur les clôtures brutes.

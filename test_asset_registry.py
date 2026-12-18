@@ -195,5 +195,81 @@ class TwseRegistryTests(unittest.TestCase):
             fetch.assert_not_called()
 
 
+class TwseBundleTests(unittest.TestCase):
+    today = date(2026, 12, 18)
+    raw = twse_fixture(("1151217", "2330", "Synthetic A"),
+                       ("1151217", "2317", "Synthetic B"),
+                       ("1151217", "0050", "Synthetic ETF"))
+
+    def test_one_fetch_shared_provenance_and_replay(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=self.raw) as fetch, patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
+            out, directory = pathlib.Path(root) / "registry.json", pathlib.Path(root) / "archives"
+            report = registry.collect_twse_bundle(out, directory)
+            fetch.assert_called_once_with()
+            self.assertEqual(report["status"], "ok")
+            self.assertEqual(report["registry"], dict(status="exported", identities=3))
+            payload = json.loads(out.read_bytes())
+            self.assertIn("0050", [row["ticker"] for row in payload["assets"]])
+            self.assertTrue(all(set(row) == {"name", "ticker", "market"} for row in payload["assets"]))
+            archives = sorted(directory.glob("*.json"))
+            self.assertEqual(len(archives), 2)
+            before = [p.read_bytes() for p in archives]
+            for content in before:
+                self.assertIn(json.loads(content)["source"]["csv_sha256"], payload["source"])
+            replay = registry.collect_twse_bundle(out, directory)
+            self.assertEqual(replay["status"], "ok")
+            self.assertTrue(all(row["status"] == "already_archived" for row in replay["pilots"]))
+            self.assertEqual([p.read_bytes() for p in archives], before)
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_partial_failures_keep_previous_outputs_and_other_results(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=self.raw), patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
+            out, directory = pathlib.Path(root) / "registry.json", pathlib.Path(root) / "archives"
+            out.write_bytes(b"previous")
+            with patch.object(registry, "MAX_EXPORT_BYTES", 1):
+                report = registry.collect_twse_bundle(out, directory)
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(report["registry"]["status"], "refused")
+            self.assertEqual(out.read_bytes(), b"previous")
+            self.assertTrue(all(row["status"] == "archived" for row in report["pilots"]))
+            conflict = directory / "twse-2317-v3-2026-12-17.json"
+            conflict.write_bytes(b"previous archive")
+            report = registry.collect_twse_bundle(out, directory)
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(report["registry"]["status"], "exported")
+            self.assertEqual({row["code"]: row["status"] for row in report["pilots"]},
+                             {"2317": "refused", "2330": "already_archived"})
+            self.assertEqual(conflict.read_bytes(), b"previous archive")
+
+    def test_unsafe_or_overlapping_paths_rejected_before_fetch(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch") as fetch:
+            folder = pathlib.Path(root)
+            directory = folder / "archives"
+            for out, target in ((directory / "registry.json", directory),
+                                (directory, directory),
+                                (folder / "parent.json", folder / "parent.json" / "archives"),
+                                (folder / "twse-v3-2026-12-17.json", directory),
+                                (registry.REPO / "registry.json", directory),
+                                (folder / "registry.json", registry.REPO / "archives")):
+                with self.subTest(out=out, target=target), self.assertRaises(ValueError):
+                    registry.collect_twse_bundle(out, target)
+            fetch.assert_not_called()
+            self.assertEqual(list(folder.iterdir()), [])
+
+    def test_cli_partial_returns_nonzero_and_only_metadata(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=twse_fixture(("1151217", "2330", "Synthetic A"))), patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
+            out, directory = pathlib.Path(root) / "registry.json", pathlib.Path(root) / "archives"
+            with patch("sys.argv", ["registry", "--twse", "--output", str(out), "--archive-dir", str(directory)]), patch("sys.stdout", io.StringIO()) as stdout:
+                with self.assertRaises(SystemExit) as exc:
+                    registry.main()
+                self.assertEqual(exc.exception.code, 2)
+            report = json.loads(stdout.getvalue())
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(report["registry"]["identities"], 1)
+            self.assertNotIn("Synthetic", stdout.getvalue())
+            self.assertNotIn(str(out), stdout.getvalue())
+            self.assertNotIn('"close"', stdout.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
