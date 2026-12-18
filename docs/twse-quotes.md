@@ -186,3 +186,8 @@ Depuis l'écran d'accueil Android, activer volontairement « Conserver automatiq
 ### 18 décembre — disponibilité de l’analyse après collecte en arrière-plan (candidat)
 
 L’écran d’analyse du titre sélectionné actualise le nombre de séances et les boutons d’analyse/export quand son archive change pendant que l’écran est au premier plan. La reprise de l’activité revalide aussi le stock. L’effacement retire explicitement les clés du cache en une seule écriture (l’écoute de `clear()` n’est pas garantie sous Android 8 : https://developer.android.com/reference/android/content/SharedPreferences.OnSharedPreferenceChangeListener). Le résultat d’une analyse déjà ouverte reste un instantané ; aucun recalcul ou signal automatique. Le test instrumenté synthétique couvre 14 puis 15 séances collectées automatiquement, l’analyse descriptive, un titre absent puis récupéré, un prix invalide préservant l’autre archive, le retrait du consentement et l’effacement sans rouvrir l’écran. Aucun rattrapage des séances manquantes. CI exacte requise ; pas de test physique.
+
+
+### 18 décembre — volet Collecte TWSE (candidat)
+
+Dans les réglages des volets du widget Android, cocher volontairement **Collecte TWSE** pour afficher le nombre de séances locales et la dernière date de séance de TSMC et Hon Hai, le seuil de 15 et l’état de la collecte automatique. Le volet est masqué par défaut ; les six volets existants restent inchangés. Décocher pour retirer cet affichage. Les informations sont visibles sur l’écran d’accueil, sans cours, position ni signal. Les dates ne garantissent pas la fraîcheur ou la continuité ; ouvrir ORION pour les détails et l’analyse. Pas de nouvelle requête ni de permission. Tests synthétiques, CI exacte requise.

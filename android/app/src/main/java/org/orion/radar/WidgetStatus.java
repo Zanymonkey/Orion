@@ -5,12 +5,14 @@ import java.time.Instant;
 
 final class WidgetStatus {
     private WidgetStatus() {}
-    static final int PAGE_COUNT = 6;
+    static final int PAGE_COUNT = 7;
+    static final int TWSE_PAGE = 6;
+    static final int DEFAULT_PAGES = (1 << TWSE_PAGE) - 1;
     static final int ALL_PAGES = (1 << PAGE_COUNT) - 1;
     static int page(int value) { return Math.floorMod(value, PAGE_COUNT); }
     static int mask(int value) {
         int valid = value & ALL_PAGES;
-        return valid == 0 ? ALL_PAGES : valid;
+        return valid == 0 ? DEFAULT_PAGES : valid;
     }
     static int selectedPage(int value, int enabled) {
         int allowed = mask(enabled);

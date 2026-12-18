@@ -100,6 +100,14 @@ final class TwseQuoteCache {
         }
     }
 
+    static String widgetHistory(Object raw, String symbol, LocalDate today) {
+        try {
+            List<Entry> entries = history(raw, symbol, today);
+            int count = entries.size();
+            return count == 0 ? "0" : count + " · " + entries.get(count - 1).quote().session();
+        } catch (IllegalArgumentException invalid) { return "indisponible"; }
+    }
+
     static String appendHistory(Object raw, Entry incoming, LocalDate today) {
         if (incoming == null || visible(incoming.encode(), incoming.quote().code(), today) == null)
             throw new IllegalArgumentException("Invalid incoming history entry");

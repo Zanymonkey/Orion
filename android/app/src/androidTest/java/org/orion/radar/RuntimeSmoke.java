@@ -2520,6 +2520,14 @@ public final class RuntimeSmoke extends Instrumentation {
                         .getInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES);
                     check((mask & 2) == 0 && WidgetStatus.nextPage(0, mask) == 2, "Page selection persisted");
                     option.performClick();
+                    CheckBox archivePage = findOption(content, OrionWidget.PAGES[WidgetStatus.TWSE_PAGE]);
+                    check(archivePage != null && !archivePage.isChecked(), "New archive page is opt-in");
+                    check(OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("masqué"), "No archive data before consent");
+                    archivePage.performClick();
+                    check(OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("TSMC :")
+                            && OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("Hon Hai :"), "Selected archive page renders local counts");
+                    archivePage.performClick();
+                    check(OrionWidget.body(a, WidgetStatus.TWSE_PAGE).contains("masqué"), "Archive page revocation hides data");
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);

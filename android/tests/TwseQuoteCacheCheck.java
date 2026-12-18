@@ -25,6 +25,8 @@ public final class TwseQuoteCacheCheck {
     private static void historyChecks(LocalDate today) {
         for (String code : new String[]{"2330", "2317"}) {
             var empty = TwseQuoteCache.historyStatus(null, code, today);
+            check(TwseQuoteCache.widgetHistory(null, code, today).equals("0"));
+            check(TwseQuoteCache.widgetHistory("corrupt", code, today).equals("indisponible"));
             check(!empty.ready() && empty.text().contains("0 / 250")
                     && empty.text().contains("Encore 15"));
             var corrupt = TwseQuoteCache.historyStatus("corrupt", code, today);
@@ -37,6 +39,9 @@ public final class TwseQuoteCacheCheck {
             check(!shortStatus.ready() && shortStatus.text().contains("14 / 250")
                     && shortStatus.text().contains("Encore 1 "));
             String readyHistory = TwseQuoteCache.appendHistory(shortHistory, entry(code, today), today);
+            check(TwseQuoteCache.widgetHistory(readyHistory, code, today).equals("15 · " + today));
+            check(TwseQuoteCache.widgetHistory(readyHistory, code, today.minusDays(1)).equals("indisponible"));
+            check(TwseQuoteCache.widgetHistory(readyHistory, code.equals("2330") ? "2317" : "2330", today).equals("indisponible"));
             var ready = TwseQuoteCache.historyStatus(readyHistory, code, today.plusDays(100));
             check(ready.ready() && ready.text().contains("15 / 250")
                     && ready.text().contains(today.toString())
