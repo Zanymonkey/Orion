@@ -2,6 +2,11 @@ name: Python tests
 on:
   push:
     paths:
+      - app.js
+      - private-registry.js
+      - test_private_registry.js
+      - index.html
+      - sw.js
       - backtest.py
       - test_backtest.py
       - strategy.py
@@ -42,3 +47,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -v
+      - name: Test private PWA registry (synthetic, offline)
+        run: |
+          node --check app.js
+          node --check private-registry.js
+          node --check sw.js
+          node test_private_registry.js
