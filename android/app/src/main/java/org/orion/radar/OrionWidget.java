@@ -13,7 +13,7 @@ import android.widget.RemoteViews;
 import java.time.Instant;
 
 public class OrionWidget extends AppWidgetProvider {
-    static final String[] PAGES = {"Radar mondial", "Portefeuille", "Stratégies", "Alertes", "Assistant", "Devises BCE"};
+    static final String[] PAGES = {"Radar mondial", "Portefeuille", "Stratégies", "Alertes", "Assistant", "Devises BCE", "Collecte TWSE"};
     static final String CACHE = "public_feed";
     private static final String NEXT = "org.orion.radar.NEXT";
     static final int JOB_ID = 1042;
@@ -65,6 +65,17 @@ public class OrionWidget extends AppWidgetProvider {
                     return EcbRates.SOURCE + "\n" + p.getString("fx_summary", "") + "\n"
                         + (EcbRates.stale(date, today) ? "Périmé · " : "Fixing du ") + date + suffix;
                 } catch (RuntimeException e) { return EcbRates.SOURCE + "\nDate inconnue" + suffix; }
+            case WidgetStatus.TWSE_PAGE:
+                if ((WidgetSettings.enabled(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PAGE_MASK)
+                        & (1 << WidgetStatus.TWSE_PAGE)) == 0) return "Volet de collecte masqué.";
+                try {
+                    var archive = TwseQuoteActivity.cachePrefs(c).getAll();
+                    var today = TwseDailyQuote.marketDate(now);
+                    return "Séances locales / 15 requises\n"
+                            + "TSMC : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2330")), "2330", today)
+                            + "\nHon Hai : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2317")), "2317", today)
+                            + "\nAuto : " + (TwseArchiveRefresh.enabled(c) ? "activée" : "désactivée") + " · descriptif";
+                } catch (RuntimeException unavailable) { return "Archives locales indisponibles."; }
             default: return "Assistant local non intégré.";
         }
     }
@@ -102,6 +113,7 @@ public class OrionWidget extends AppWidgetProvider {
         Class<?> activity = switch (page) {
             case 1 -> PositionsActivity.class;
             case 2 -> ResearchActivity.class;
+            case WidgetStatus.TWSE_PAGE -> MainActivity.class;
             default -> MainActivity.class;
         };
         Intent open = new Intent(c, activity);

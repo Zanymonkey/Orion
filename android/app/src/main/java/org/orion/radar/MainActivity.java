@@ -102,6 +102,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         twseArchive.setOnClickListener(v -> {
             boolean saved = TwseArchiveRefresh.setEnabled(this, twseArchive.isChecked());
             renderTwseArchive();
+            OrionWidget.renderAll(this);
             if (!saved) android.widget.Toast.makeText(this, "Réglage de collecte non confirmé.", android.widget.Toast.LENGTH_LONG).show();
         });
         root.addView(twseArchive);
@@ -127,11 +128,14 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                     android.widget.Toast.makeText(this, "Conserver au moins un volet", android.widget.Toast.LENGTH_SHORT).show();
                     return;
                 }
-                settings.edit().putInt(OrionWidget.PAGE_MASK, updated).apply();
+                var editor = settings.edit().putInt(OrionWidget.PAGE_MASK, updated);
+                if (bit == (1 << WidgetStatus.TWSE_PAGE)) editor.putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, checked);
+                editor.apply();
                 OrionWidget.renderAll(this);
             });
             root.addView(option);
         }
+        label(root, "Le volet Collecte TWSE est désactivé par défaut. L’activer affiche les nombres et dernières dates de séances conservées sur l’écran d’accueil, sans prix ni positions.");
         CheckBox portfolio = new CheckBox(this);
         portfolio.setText("Afficher le résumé du portefeuille dans le widget");
         portfolio.setTextColor(Color.WHITE);

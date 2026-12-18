@@ -126,6 +126,7 @@ public final class TwseQuoteActivity extends Activity {
             associate.setEnabled(false);
             associate.setOnClickListener(null);
             result.setText(clearCache(this) ? "Clôtures conservées effacées." : "Effacement non confirmé.");
+            OrionWidget.renderAll(this);
         });
         TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
                 + "Daily Trading Information of Listed Stocks, jeu nº 11549 (année de la séance)\n"
@@ -153,6 +154,7 @@ public final class TwseQuoteActivity extends Activity {
             worker.execute(() -> {
                 Fetched online = lookup(symbol, TwseQuoteActivity::fetch, Clock.systemUTC());
                 Fetched value = withLocalCache(this, symbol, online, TwseDailyQuote.marketDate(Instant.now()));
+                OrionWidget.renderAll(this);
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
                     result.setText(value.text());

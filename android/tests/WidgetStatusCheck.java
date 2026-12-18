@@ -4,7 +4,7 @@ public class WidgetStatusCheck {
     private static void check(boolean ok) { if (!ok) throw new AssertionError(); }
     public static void main(String[] args) {
         Instant now = Instant.parse("2026-12-13T10:00:00Z");
-        check(WidgetStatus.page(-1) == 5 && WidgetStatus.page(6) == 0);
+        check(WidgetStatus.page(-1) == 6 && WidgetStatus.page(7) == 0);
         check(WidgetStatus.freshness("2026-12-13T07:00:00Z", now, 3).startsWith("Daté"));
         check(WidgetStatus.freshness("2026-12-13T06:59:59Z", now, 3).startsWith("Périmé"));
         check(WidgetStatus.freshness("2026-12-13T10:10:00Z", now, 3).contains("invalide"));
@@ -90,9 +90,10 @@ public class WidgetStatusCheck {
                 check(visited == mask);
             }
         }
-        check(WidgetStatus.mask(0) == WidgetStatus.ALL_PAGES);
-        check(WidgetStatus.mask(64) == WidgetStatus.ALL_PAGES);
+        check(WidgetStatus.mask(0) == WidgetStatus.DEFAULT_PAGES);
+        check(WidgetStatus.mask(128) == WidgetStatus.DEFAULT_PAGES);
+        check(WidgetStatus.mask(64) == 64);
         check(WidgetStatus.nextPage(5, 1) == 0);
-        System.out.println("WidgetStatus checks passed (all 63 nonempty page configurations)");
+        System.out.println("WidgetStatus checks passed (all 127 nonempty page configurations)");
     }
 }
