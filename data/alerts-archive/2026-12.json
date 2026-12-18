@@ -2,6 +2,94 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-sobo-grand-rapids-petrochina-buyout",
+      "published_at": "2026-12-17T22:00:00Z",
+      "title": "South Bow : accord pour racheter la participation de PetroChina dans Grand Rapids",
+      "summary": "Communiqué à 17 h EST : accord de rachat de 50 % du réseau de transport de brut Grand Rapids pour environ 640 M USD (920 M CAD), donnant à South Bow 100 % du réseau si la transaction aboutit. Engagements contractuels jusqu'en 2043 ; la direction vise 75 M USD d'EBITDA normalisé et 60 M USD de flux distribuable supplémentaires annualisés lors de la première année complète. Règlement des litiges conditionné à la clôture prévue au T1 2027. Renforce le contrôle canadien de cet actif et la visibilité des flux, sans accroissement immédiat de capacité physique.",
+      "priority": "medium",
+      "ticker": "NYSE:SOBO, TSX:SOBO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3424098/0/en/south-bow-to-acquire-remaining-50-interest-in-grand-rapids-pipeline-system.html",
+        "https://www.stocktitan.net/news/SOBO/south-bow-to-acquire-remaining-50-interest-in-grand-rapids-pipeline-tjyx8qwrs96y.html"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Autorisations, risque de clôture, financement court terme, hausse temporaire du levier, risque de contrepartie et de prix du pétrole. Vérifier les conditions définitives, la notation de crédit, les flux effectifs et le retour visé à 4,3 fois dette nette/EBITDA normalisé fin 2027."
+    },
+    {
+      "id": "2026-12-17-nke-q2-fy2027-turnaround",
+      "published_at": "2026-12-17T21:15:00Z",
+      "title": "Nike : ventes en baisse de 11 %, redressement encore fragile",
+      "summary": "Nike (NYSE: NKE) publie le T2 2027 : ventes de 11,0 Md USD (-11 %), résultat opérationnel de 820 M USD (-18 %), bénéfice net de 543 M USD (-31 %). Les ventes reculent de 29 % en Grande Chine selon le WSJ. La marge brute progresse néanmoins de 20 points de base à 40,8 %. Le groupe maintient ses prévisions annuelles de baisse des ventes dans le haut de la plage à un chiffre. Risque pour les volumes des fabricants sous-traitants et distributeurs; la faiblesse de Nike ne prouve pas une baisse équivalente de la demande sectorielle. Heure approximative selon le calendrier officiel.",
+      "priority": "medium",
+      "ticker": "NKE",
+      "sources": [
+        "https://about.nike.com/en/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results",
+        "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/q2fy27exhibit991er.htm",
+        "https://www.wsj.com/business/earnings/nike-sales-profit-fall-as-turnaround-continues-at-slow-pace-d7ddf0e5",
+        "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Concurrence, promotions, demande chinoise, droits de douane, exécution du redressement. Vérifier commandes des distributeurs, croissance à taux de change constants, volumes, stocks et marges des fournisseurs; prévisions annuelles inchangées."
+    },
+    {
+      "id": "2026-12-17-orka-920m-offering-close",
+      "published_at": "2026-12-17T21:05:00Z",
+      "title": "Oruka Therapeutics : clôture de la levée de 920 M USD bruts",
+      "summary": "Oruka Therapeutics (NASDAQ: ORKA) confirme la clôture de l'émission de 9,2 millions d'actions à 100 USD chacune, dont 1,2 million au titre de l'option intégralement exercée. L'offre principale de 800 M USD était connue depuis le 15 décembre; la nouveauté est la clôture effective et les 120 M USD supplémentaires. Réduction du risque de financement à court terme et moyens pour poursuivre le développement clinique des traitements dermatologiques, au prix d'une dilution.",
+      "priority": "medium",
+      "ticker": "ORKA",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/907654/000121390026130514/ea0315846-8k_oruka.htm",
+        "https://www.globenewswire.com/Search?runSearchId=35497383",
+        "https://www.globenewswire.com/news-release/2026/12/16/3422323/0/en/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Échec clinique, autorisations, concurrence, dilution, dépenses de R&D et produit net inférieur au brut. Vérifier trésorerie nette post-opération, consommation de trésorerie et prochains jalons cliniques. Horaire issu du fil GlobeNewswire; clôture corroborée par le dépôt SEC."
+    },
+    {
+      "id": "2026-12-17-prgs-preliminary-fy2026-revenue-miss",
+      "published_at": "2026-12-17T21:05:00Z",
+      "title": "Progress Software : avertissement sur les ventes et prudence des clients",
+      "summary": "Progress Software (NASDAQ: PRGS) annonce des résultats préliminaires : chiffre d'affaires T4 estimé à 288 M USD contre une prévision de 297–305 M USD. Reports de contrats, taux de conclusion plus faible et change défavorable. Hors Domo, revenus récurrents annualisés en hausse de seulement 1 % à changes constants; rétention nette estimée à 99 %. Les flux de trésorerie et bénéfices ajustés devraient toutefois dépasser les prévisions. Signal de sélection accrue des dépenses logicielles, sans extrapolation automatique à tout le secteur IA.",
+      "priority": "medium",
+      "ticker": "PRGS",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/17/3424048/0/en/progress-software-announces-preliminary-fourth-quarter-and-fiscal-year-2026-results.html",
+        "https://thaler.sh/filings/0000876167-26-000145"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Résultats non audités, reports pouvant être temporaires, change, intégration de Domo, écart GAAP/non-GAAP. Vérifier conversion des contrats et perspectives 2027 le 19 janvier."
+    },
+    {
+      "id": "2026-12-17-gofl-reinstatement-financing-risk",
+      "published_at": "2026-12-17T20:47:00Z",
+      "title": "Goldflare Exploration : retour en cotation accepté, risque de financement important",
+      "summary": "Goldflare (TSXV: GOFL) annonce l'acceptation de sa prochaine réintégration à la cote. Au 31 août 2026, trésorerie de 3 750 CAD et déficit de fonds de roulement de 301 671 CAD. La société prévoit un placement privé et envisage de régler des dettes en actions, sous réserve d'approbations. Le retour en cotation peut faciliter le financement, mais ne résout pas la fragilité de trésorerie. Des avances de dirigeants soutiennent les dépenses courantes.",
+      "priority": "high",
+      "ticker": "GOFL",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373320-goldflare-exploration-announces-reinstatement-to-trading-and-provides-corporate-update/",
+        "https://www.newsfilecorp.com/company/3238/Goldflare-Exploration-Inc."
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Trésorerie historique et non actuelle, financement non garanti, dilution potentiellement importante, transactions avec parties liées, liquidité réduite. Vérifier date effective de reprise, derniers comptes, montant et conditions du financement, acceptation réglementaire. Communiqué Newsfile reproduit par Stock Analysis; original du jour non retrouvé sur le fil de l'émetteur."
+    },
+    {
+      "id": "2026-12-17-figr-agora-faast-auto-abs",
+      "published_at": "2026-12-17T20:23:00Z",
+      "title": "Figure / Agora : émission de titrisation adossée à environ 200 M USD de prêts automobiles tokenisés",
+      "summary": "Figure Technology Solutions et Agora Data annoncent l'émission FAAST, adossée à environ 200 M USD de prêts automobiles inscrits sur blockchain. La tranche senior est notée AA par S&P selon le communiqué. Après le partenariat de février, l'opération concrétise l'accès des prêteurs automobiles à la titrisation via l'infrastructure Figure. Diversification possible des revenus et du financement, effets indirects sur les marchés ABS et la concurrence des intermédiaires. Ne signifie pas que toutes les obligations ont été émises sur blockchain.",
+      "priority": "medium",
+      "ticker": "FIGR",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373303-tokenized-auto-loans-reach-wall-street-figure-and-agora-data-issue-industry-s-first-securitization-of-on-chain-auto-loans/",
+        "https://investors.figure.com/news-releases/news-release-details/figure-announces-strategic-partnership-agora-data-bring-ai",
+        "https://thedefiant.io/converge/tradfi-and-fintech/figure-markets-192m-bond-backed-by-tokenized-auto-loans"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Prêts automobiles notamment non-prime, défauts, recouvrements, coûts et liquidité de refinancement, réglementation, risques techniques. Vérifier documentation ABS, notation indépendante, structure des tranches, volumes récurrents et commissions. Montant et note issus du communiqué, pas de rendement garanti."
+    },
+    {
       "id": "2026-12-17-novelis-bay-minette-first-ingots",
       "published_at": "2026-12-17T20:06:00Z",
       "title": "Novelis / Hindalco : premiers lingots d'aluminium coulés à Bay Minette",
