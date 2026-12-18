@@ -2,6 +2,50 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-japan-november-cpi",
+      "published_at": "2026-12-17T23:30:00Z",
+      "title": "Japon : inflation hors produits frais à 2,6 % en novembre",
+      "summary": "Le 18 décembre à 08 h 30 JST, le bureau statistique publie une inflation annuelle de 2,5 % (2,3 % en octobre), de 2,6 % hors produits frais (2,2 % en octobre) et de 2,2 % hors produits frais et énergie (stable). Le chiffre hors produits frais est conforme au consensus Reuters mais confirme un troisième mois au-dessus de 2 %. Avec le resserrement européen, la persistance inflationniste soutient le risque de hausse des rendements japonais et de renchérissement des financements en yen, avec effets possibles sur les flux obligataires internationaux.",
+      "priority": "medium",
+      "sources": [
+        "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html",
+        "https://www.e-stat.go.jp/release-calendar/detail/00200573/202612180830",
+        "https://www.investing.com/news/economy-news/japan-core-inflation-seen-above-boj-price-target-for-third-month-reuters-poll-5080973"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Pas de surprise sur l'indice hors produits frais ; indice hors énergie stable. La décision de la Banque du Japon n'est pas encore annoncée. Vérifier les taux, les indications pour 2027, les salaires, le yen et les rendements souverains."
+    },
+    {
+      "id": "2026-12-17-emn-equity-debt-royalty-financing",
+      "published_at": "2026-12-17T23:21:00Z",
+      "title": "Euro Manganese : recapitalisation et conversion conditionnelle de dette",
+      "summary": "À 18 h 21 EST, Euro Manganese annonce une levée visée de 7,2 M CAD, dont 5,5 M CAD de placement et 1,8 M CAD d'offre aux actionnaires (arrondis). La BERD et Orion Resource Partners apportent un soutien conditionnel. La réalisation du financement permettrait de convertir environ 24 M USD de dette en redevance de 2,29 à 2,46 % des revenus du projet Chvaletice, en Tchéquie. Le recyclage de résidus miniers pour produire du manganèse de haute pureté pourrait diversifier l'approvisionnement européen des batteries.",
+      "priority": "high",
+      "ticker": "TSXV:EMN, ASX:EMN, OTCQB:EUMNF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373567-euro-manganese-announces-c-7-2-million-a-7-7-million-equity-raising-to-fund-strategic-refresh-led-by-the-european-bank-for-reconstruction-and-development-and-orion-resource-partners/",
+        "https://www.mn25.ca/post/emnstrengthensfinancialpositionwithconditionaldebt-to-royaltyconversiononchvaleticemanganeseproject",
+        "https://www.marketindex.com.au/asx/emn/announcements/trading-halt-2A1717237"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Dilution, bons de souscription, Orion pourrait détenir 28 à 44 % du capital, approbations actionnariales et réglementaires, redevance sur les ventes futures. Vérifier la clôture du financement, les échéances de conversion et l'obtention d'un partenaire pour l'étude de faisabilité. Aucun démarrage industriel garanti."
+    },
+    {
+      "id": "2026-12-17-6k-dbca-business-combination",
+      "published_at": "2026-12-17T23:03:00Z",
+      "title": "6K / D. Boral : accord de fusion pour financer les matériaux de cathode américains",
+      "summary": "À 18 h 03 EST, 6K et le SPAC DBCA annoncent un accord de fusion valorisant 6K à 550 M USD en valeur d'entreprise avant transaction. Les parties chercheront 100 M USD de financement additionnel pour l'usine de Jackson (Tennessee). La technologie plasma vise à simplifier la fabrication de matériaux actifs de cathode et réduire la dépendance aux précurseurs importés. Un engagement public de prêt conditionnel de 250 M USD annoncé en novembre complète le contexte. 6K détient aussi une participation majoritaire dans 6K Additive, cotée en Australie.",
+      "priority": "medium",
+      "ticker": "NASDAQ:DBCA, ASX:6KA",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373560-6k-inc-to-go-public-through-a-business-combination-with-d-boral-acquisition-i-corp/",
+        "https://www.6kinc.com/news/press-release/6k-receives-conditional-commitment-for-250-million-loan-from-the-u-s-department-of-war-to-support-domestic-cathode-active-material-expansion/",
+        "https://www.sec.gov/edgar/browse/?CIK=2095161"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Fusion et financement non finalisés, rachats de titres du SPAC, dilution, dépendance aux financements publics, pertes historiques, montée en cadence et qualification des produits. Les 8 Md USD de pipeline commercial annoncés ne sont pas un carnet de commandes ferme. Vérifier les formulaires 8-K/S-4, le financement et les contrats définitifs."
+    },
+    {
       "id": "2026-12-17-nvo-glemway-fda-approval",
       "published_at": "2026-12-17T22:15:00Z",
       "title": "Novo Nordisk : autorisation américaine de Glemway (CagriSema)",
