@@ -157,7 +157,7 @@ class TwseRegistryTests(unittest.TestCase):
         for rows in ((), (good, good), (good, ("1151218", "0050", "Other")),
                      (("1151219", "2330", "Example"),), (("1060522", "2330", "Example"),),
                      (("1150230", "2330", "Example"),), (("1151217", "50", "Example"),),
-                     (("1151217", "2330", "bad\\nname"),), (("1151217", "2330", ""),)):
+                     (("1151217", "2330", "bad" + chr(10) + "name"),), (("1151217", "2330", ""),)):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 registry.twse_identities(twse_fixture(*rows), self.today)
         with self.assertRaises(ValueError):
