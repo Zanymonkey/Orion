@@ -1,6 +1,6 @@
 # Vérifier un APK ORION avant sa distribution
 
-> **18 décembre 2026 — arrêt des anciens candidats.** Les candidats code 3 (base 2c50c29) et code 4 (base 98462927) sont retirés : ne pas installer, conseiller, reconstruire pour distribution, signer ni relancer leur circuit. Le code 4 peut réappliquer une clôture après une correction de même séance. Le prochain candidat doit avoir un code strictement supérieur à 4 et inclure #138 et ses tests ; sélectionner son SHA de main dans le circuit ORION unique, après CI exacte verte sur API 26/35, widget et continuité. Les exemples de commandes avec code 3 ci-dessous sont historiques, non exécutables pour la prochaine distribution : remplacer le code et les noms de fichiers par ceux du candidat approuvé dans ce circuit. La clé jetable de CI ne constitue pas une signature durable ni un essai physique. Préserver toute installation existante contenant des données sans export chiffré vérifié. Aucun nouveau candidat ni signature n'est créé par cette mise en garde.
+> **18 décembre 2026 — arrêt des anciens candidats.** Les candidats code 3 (base 2c50c29) et code 4 (base 98462927) sont retirés : ne pas installer, conseiller, reconstruire pour distribution, signer ni relancer leur circuit. Le code 4 peut réappliquer une clôture après une correction de même séance. Le prochain candidat doit avoir un code strictement supérieur à 4 et inclure #138 et ses tests ; sélectionner son SHA de main dans le circuit ORION unique, après CI exacte verte sur API 26/35, widget et continuité. Les outils de préparation et de vérification finale refusent tout nouveau candidat de code inférieur à 5. Les exemples ci-dessous utilisent le code 5 pour la répétition. Ils ne valent pas autorisation de diffusion. La vérification des versions précédentes reste possible pour la migration. La clé jetable de CI ne constitue pas une signature durable ni un essai physique. Préserver toute installation existante contenant des données sans export chiffré vérifié. Aucun nouveau candidat ni signature n'est créé par cette mise en garde.
 
 ORION peut être distribué sous forme d’APK signé sans compte ChatGPT,
 sans Dot et sans Google Play. Ne pas utiliser les APK de débogage de
@@ -59,7 +59,7 @@ mkdir -p "$HOME/orion-release"
 python3 -B android/prepare-release.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
     --source-commit "$ORION_SOURCE_COMMIT" \
-    --version-code 3 --output "$HOME/orion-release/ORION-3-unsigned.apk"
+    --version-code 5 --output "$HOME/orion-release/ORION-5-unsigned.apk"
 ```
 
 Le script construit la variante release non-débogable, aligne le fichier,
@@ -81,8 +81,8 @@ l'APK aligné via les outils officiels :
 ```sh
 "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
     --ks "$HOME/orion-private/orion-release.jks" --ks-key-alias orion \
-    --out "$HOME/orion-release/ORION-3.apk" \
-    "$HOME/orion-release/ORION-3-unsigned.apk"
+    --out "$HOME/orion-release/ORION-5.apk" \
+    "$HOME/orion-release/ORION-5-unsigned.apk"
 ```
 
 Les mots de passe sont saisis à l'invite locale, jamais dans la commande,
@@ -130,8 +130,8 @@ stables, sans les modifier pendant la vérification :
 
 ```sh
 python3 -B android/verify-release-payload.py \
-    "$HOME/orion-release/ORION-3-unsigned.apk" \
-    "$HOME/orion-release/ORION-3.apk"
+    "$HOME/orion-release/ORION-5-unsigned.apk" \
+    "$HOME/orion-release/ORION-5.apk"
 ```
 
 Le contrôle lit les entrées ZIP, compare leur taille, méthode de compression
@@ -173,8 +173,8 @@ une nouvelle référence de confiance à partir du candidat à vérifier.
 python3 -B android/verify-distribution.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
     --prepared-sha256 "$ORION_UNSIGNED_SHA256" \
-    --trusted-cert "$ORION_CERT_SHA256" --expected-version 3 \
-    "$HOME/orion-release/ORION-3-unsigned.apk" "$HOME/orion-release/ORION-3.apk"
+    --trusted-cert "$ORION_CERT_SHA256" --expected-version 5 \
+    "$HOME/orion-release/ORION-5-unsigned.apk" "$HOME/orion-release/ORION-5.apk"
 ```
 
 Pour une mise à jour, ajouter obligatoirement `--previous` avec le vrai

@@ -42,7 +42,7 @@ def apk_digest(path):
 def verify(build_tools, unsigned, signed, prepared_sha, trusted_cert, version, previous=None, legacy_preview=None):
     if not SHA256.fullmatch(prepared_sha) or not SHA256.fullmatch(trusted_cert):
         raise ValueError("Expected lowercase SHA-256 fingerprints")
-    if not 1 <= version <= 2100000000:
+    if not 5 <= version <= 2100000000:
         raise ValueError("Invalid expected version")
     if trusted_cert == PREVIEW_7D9913B["certificate_sha256"]:
         raise ValueError("The historical debug certificate cannot sign a distribution release")
