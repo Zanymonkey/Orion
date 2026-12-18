@@ -42,7 +42,7 @@ const PrivateRegistry = (function registryFactory(){
    else if(q===ticker||q===isin||(!m.includes(':')&&!ticker.includes(':')&&q===m+':'+ticker))rank=0;
    else if(q===name)rank=1;
    else if(name.startsWith(q)||ticker.startsWith(q))rank=2;
-   else if(name.includes(q)||isin.includes(q))rank=3;
+   else if(name.includes(q)||isin.includes(q)||ticker.includes(q))rank=3;
    else if(terms.length>1&&terms.every(t=>name.includes(t)))rank=4;
    if(rank>=0)matches.push({a,rank});
   }
@@ -68,8 +68,9 @@ const PrivateRegistry = (function registryFactory(){
    }
   }catch(e){el.append(make('p','Registre indisponible : '+e.message));}
   const b=make('button','Rechercher sur Wikidata (transmettre cette recherche)');
-  b.onclick=async()=>{b.disabled=true;try{await online(name,el);}catch(e){el.append(make('p','Wikidata indisponible : '+e.message));}finally{b.disabled=false;}};el.append(b);
+  b.onclick=async()=>{b.disabled=true;const panel=make('section','Recherche externe…');el.append(panel);try{await online(name,panel);}catch(e){panel.replaceChildren(make('p','Wikidata indisponible : '+e.message));}finally{b.disabled=true;}};el.append(b);
  }
- return {KEY,MAX_BYTES,parse,search,render};
+ function serialize(data){const text=JSON.stringify(data);parse(text);return text;}
+ return {KEY,MAX_BYTES,parse,serialize,search,render};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateRegistry;
