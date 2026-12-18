@@ -188,6 +188,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
 
     @Override protected void onResume() {
         super.onResume();
+        LocalAlertNotifications.restoreSchedule(this);
         AppWidgetManager manager = getSystemService(AppWidgetManager.class);
         pinWidget.setVisibility(manager != null && manager.isRequestPinAppWidgetSupported()
                 ? android.view.View.VISIBLE : android.view.View.GONE);

@@ -73,14 +73,31 @@ final class LocalAlertNotifications {
             String baseline = Instant.now().toString();
             if (!settings(c).edit().putString(SINCE, baseline).putString(SEEN, baseline).commit()) return false;
         }
+        if (ensureSchedule(c)) return true;
+        disable(c);
+        return false;
+    }
+
+    // Only restore an already consented schedule. A denied or failed retry must
+    // neither manufacture consent nor discard the deduplication cursor.
+    static synchronized boolean restoreSchedule(Context c) {
+        try {
+            if (!enabled(c) || cursor(settings(c), Instant.now()) == null
+                    || !allowed(c) || !channelAllowed(c.getSystemService(NotificationManager.class))) return false;
+            return ensureSchedule(c);
+        } catch (IllegalStateException | SecurityException unavailable) {
+            return false;
+        }
+    }
+
+    private static boolean ensureSchedule(Context c) {
         try {
             JobScheduler scheduler = c.getSystemService(JobScheduler.class);
             if (scheduler != null && (scheduler.getPendingJob(PERIODIC_JOB_ID) != null
                     || scheduler.schedule(new JobInfo.Builder(PERIODIC_JOB_ID, new ComponentName(c, PublicAlertRefresh.class))
                         .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                         .setPeriodic(HOUR).setPersisted(true).build()) == JobScheduler.RESULT_SUCCESS)) return true;
-        } catch (IllegalArgumentException | SecurityException ignored) { /* opt-in fails safely */ }
-        disable(c);
+        } catch (IllegalArgumentException | IllegalStateException | SecurityException ignored) { /* retry on next wake */ }
         return false;
     }
 
