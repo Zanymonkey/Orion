@@ -1,7 +1,91 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T06:58:55Z",
+  "updated_at": "2026-12-18T07:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-camb-antimony-recycling-support-ebitda",
+      "published_at": "2026-12-18T07:30:00Z",
+      "title": "Campine : soutien public au recyclage de l’antimoine et relèvement de l’EBITDA 2026",
+      "summary": "Le groupe belge obtient une aide flamande de 500 000 € pour son projet de recyclage d’antimoine à Beerse. L’investissement d’environ 8 M€ vise à presque doubler la capacité et à récupérer environ 1 000 tonnes d’antimoine par an, avec une mise en service attendue fin 2027. La prévision d’EBITDA 2026 passe d’environ 65 M€ à plus de 70 M€. L’aide et la révision financière sont nouvelles ; le projet avait été annoncé en décembre 2025. Potentiel de diversification européenne des approvisionnements en métal critique.",
+      "priority": "high",
+      "ticker": "CAMB (Euronext Brussels)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373647-campine-receives-government-support-for-the-expansion-of-its-antimony-recycling-activities-and-raises-its-2026-ebitda-outlook/",
+        "https://live.euronext.com/en/products/equities/company-news/2025-12-18-campine-invests-third-generation-antimony-recycling-and"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Concurrence, prix de l’antimoine, coûts d’énergie et de transport, accès aux déchets, rendement métallurgique et calendrier de mise en service. Les prévisions 2026 ne sont pas des comptes définitifs ; la direction anticipe un marché plus difficile en 2027."
+    },
+    {
+      "id": "2026-12-18-exe-fy26-margin-debt-transformation",
+      "published_at": "2026-12-18T07:06:00Z",
+      "title": "EXEL Industries : chute de la rentabilité et crise durable du machinisme agricole",
+      "summary": "Les résultats annuels 2025-2026 montrent un EBITDA récurrent de 20,8 M€ contre 67,6 M€, une marge de 2,4 % contre 6,9 %, une perte nette de 13,6 M€ et une dette nette de 119,4 M€ contre 98,3 M€. Le groupe chiffre à plus de 40 M€ les économies annuelles visées principalement à partir de 2027-2028. Les coûts de restructuration pèseront surtout sur 2026-2027. Le recul du chiffre d’affaires de 13 % était déjà publié. Le nouveau signal concerne les marges, la trésorerie et l’absence de reprise agricole attendue à court ou moyen terme.",
+      "priority": "high",
+      "ticker": "EXE (Euronext Paris)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373643-exel-industries-full-year-2025-2026-results/",
+        "https://live.euronext.com/en/node/12924872"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Coûts de restructuration, dette, financement des agriculteurs, report des commandes et exécution des transferts de production. Vérifier flux de trésorerie, carnet de commandes et publication du 28 janvier 2027. Les économies sont des objectifs."
+    },
+    {
+      "id": "2026-12-18-orsted-changhua-920mw-commercial",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Ørsted : mise en exploitation commerciale de 920 MW éoliens à Taïwan",
+      "summary": "Ørsted annonce la mise en service commerciale des parcs Greater Changhua 2b et 4 (920 MW), achevant un ensemble de 1,82 GW. L’électricité est destinée notamment à l’industrie des semi-conducteurs via un contrat d’achat d’énergie. Le passage de la construction à l’exploitation réduit le risque de réalisation et permet d’engager, sous conditions, la clôture de la cession de 55 % de Greater Changhua 2 à Cathay. La fin des principaux travaux avait été annoncée en septembre.",
+      "priority": "medium",
+      "ticker": "ORSTED (Nasdaq Copenhagen)",
+      "sources": [
+        "https://mfn.se/nir/a/orsted/greater-changhua-2b-and-4-offshore-wind-farms-enter-commercial-operation-03af9a1c.iframe",
+        "https://orsted.com/en/media/news/2026/09/orsted-hosts-completion-ceremony-for-920-mw-greate-15125521"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Disponibilité des turbines et câbles, production réelle, risque géopolitique taïwanais, coûts de maintenance et finalisation de la cession. Les flux futurs et le produit de cession ne sont pas confirmés."
+    },
+    {
+      "id": "2026-12-18-see-magna-refinancing-agreement",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Seeing Machines / Magna : signature annoncée pour le refinancement de la dette",
+      "summary": "Un nouvel avis RNS annonce la signature d’un accord avec Magna, à l’échéance des anciens titres convertibles. Les conditions publiées le 25 novembre prévoyaient une facilité garantie de 64 M USD, échéance 31 mars 2028, intérêt de 10 % en numéraire ou 10,75 % capitalisé. La signature réduit potentiellement le risque immédiat de refinancement et de conversion en actions. Le texte intégral du nouvel avis n’a pas pu être lu ; le rediffuseur indique un tirage destiné à rembourser les convertibles, à confirmer dans le document original.",
+      "priority": "high",
+      "ticker": "SEE (AIM) / MGA (NYSE)",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/seeing-machines-ltd-npv-di---see/seeing-machines-and-magna-sign-agreement/9932499",
+        "https://www.lse.co.uk/rns/commercial-terms-agreed-with-magna-new-agm-date-fwxg7hyu1a91erg.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Coût élevé de la dette, sûretés, clauses financières, trésorerie, croissance automobile et capacité de refinancement en 2028. Vérifier le contrat définitif, le tirage et le remboursement effectif des convertibles."
+    },
+    {
+      "id": "2026-12-18-soli-371m-defence-communications-order",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Solid State : commande européenne de communications de défense de 37,1 M USD",
+      "summary": "Le titre d’un avis RNS confirme une commande européenne de communications de défense de 37,1 M USD. Le communiqué de novembre prévoyait un chiffre d’affaires semestriel supérieur à 87,5 M GBP ; le nouveau contrat représente donc un apport potentiellement significatif pour le fournisseur britannique de systèmes électroniques. Les modalités de livraison et le client ne sont pas retenus comme confirmés, le texte intégral du nouvel avis étant inaccessible.",
+      "priority": "medium",
+      "ticker": "SOLI (AIM)",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/solid-state--soli/-37-1m-european-defence-communications-order/9932489",
+        "https://www.lse.co.uk/rns/trading-update-notice-of-results-presentations-1no96g82poirrxm.html"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Échéancier, marge du contrat, concentration clients publics, composants, change et capacité de production. Vérifier le communiqué intégral, calendrier de comptabilisation du chiffre d’affaires et caractère ferme des volumes."
+    },
+    {
+      "id": "2026-12-18-yca-sput-possible-combination",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Yellow Cake / SPUT : projet de rapprochement de véhicules d’uranium physique",
+      "summary": "Un avis RNS intitulé Possible Combination with SPUT confirme que Yellow Cake envisage un rapprochement avec Sprott Physical Uranium Trust. Yellow Cake détenait 24,37 millions de livres d’U3O8 au 30 septembre selon son rapport intermédiaire. Le rapprochement pourrait modifier la liquidité, les décotes sur actif net et la concentration des véhicules d’uranium physique. Aucune opération ferme n’est établie. Le texte intégral de l’avis du jour n’était pas accessible ; les modalités chiffrées du résumé automatisé du rediffuseur ne sont pas retenues comme confirmées.",
+      "priority": "high",
+      "ticker": "YCA (AIM) / U.UN, U.U (TSX)",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/yellow-cake--yca/possible-combination-with-sput/9932574",
+        "https://data.fca.org.uk/artefacts/NSM/RNS/f41425b3-8022-4ea7-bc84-e1fd82d2cb1d.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Absence d’offre ferme, ratio d’échange, votes, réglementation, décote et fluctuations de l’uranium. Vérifier l’avis réglementaire intégral et une confirmation du côté de SPUT. Un rapprochement ne crée pas automatiquement de demande physique supplémentaire."
+    },
     {
       "id": "2026-12-18-scr-japan-post-reinsurance-closing",
       "published_at": "2026-12-18T06:46:00Z",
@@ -631,91 +715,6 @@
       ],
       "horizon": "12–60 mois",
       "risks": "Financements non finalisés, coûts de rénovation et de sécurité incendie, conditions bancaires et sûretés, dépendance aux ventes d'actifs et subventions ; vérifier signature des lignes, covenants et présentation investisseurs de janvier 2027."
-    },
-    {
-      "id": "2026-12-17-ccep-nordic-franchise-letter-of-intent",
-      "published_at": "2026-12-17T10:30:00Z",
-      "title": "Coca-Cola Europacific Partners : projet de reprise des franchises danoise et finlandaise",
-      "summary": "CCEP et Coca-Cola signent une lettre d'intention non contraignante visant le transfert à CCEP des droits d'embouteillage au Danemark et en Finlande, y compris Groenland et îles Féroé, au 1er janvier 2029. CCEP deviendrait l'embouteilleur unique du réseau Coca-Cola dans les pays nordiques, avec des économies d'échelle potentielles et des investissements locaux. Carlsberg avait déjà annoncé le basculement vers PepsiCo ; la nouveauté est l'identité du repreneur proposé et la lettre d'intention.",
-      "priority": "medium",
-      "ticker": "CCEP",
-      "sources": [
-        "https://www.lse.co.uk/rns/CCEP/proposed-denmark-and-finland-franchise-transition-6ntch8q2catqach.html",
-        "https://www.carlsberggroup.com/investor-relations/investor-home/faq/"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Lettre non contraignante, vérifications préalables, accords définitifs, dépenses d'investissement et marges inconnues. Vérifier conditions financières, volumes et calendrier ; aucun effet chiffré sur le bénéfice n'est annoncé."
-    },
-    {
-      "id": "2026-12-17-chp-interim-liquidity-going-concern",
-      "published_at": "2026-12-17T10:30:00Z",
-      "title": "Caledonian Holdings : besoin de financement et incertitude sur la continuité d'exploitation",
-      "summary": "Les résultats semestriels non audités indiquent 396 000 GBP de trésorerie au 30 septembre, 1,239 M GBP de sorties nettes de trésorerie opérationnelle sur six mois (contre 416 000 GBP) et 1,143 M GBP de financement par émissions d'actions. La note 3 indique un besoin de fonds supplémentaires sur les douze prochains mois et une incertitude significative si ces fonds ne sont pas obtenus. AlbaCo attend encore son agrément bancaire ; Aspire développe le financement du commerce. Le risque de dilution ou de cession d'actifs est matériel ; les chiffres de trésorerie sont historiques, non actuels.",
-      "priority": "high",
-      "ticker": "CHP",
-      "sources": [
-        "https://www.lse.co.uk/rns/CHP/interim-results-8hya2iyo5ef535x.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Vérifier liquidité actuelle, financement de remplacement, recouvrement des créances, décision de la PRA concernant Alba et financement d'Aspire. Prévisions non auditées et microcapitalisation peu liquide. L'extension du prêt convertible annoncée le 7 décembre n'est pas nouvelle."
-    },
-    {
-      "id": "2026-12-17-1sn-taronga-development-consent",
-      "published_at": "2026-12-17T09:10:00Z",
-      "title": "First Tin / Metals X : autorisation de développement accordée pour la mine d'étain de Taronga",
-      "summary": "Le 17 décembre à 09 h 10 GMT, First Tin annonce que sa filiale a obtenu l'autorisation de développement de la Nouvelle-Galles du Sud pour Taronga. Cette étape réduit le risque réglementaire et pourrait diversifier l'offre d'étain pour les soudures électroniques et l'électrification. L'étude d'août 2026 estime les investissements avant production à 297,2 M AUD. Metals X (ASX:MLX) a annoncé le 20 novembre une offre en numéraire valorisant First Tin à environ 89,4 M GBP, toujours conditionnelle; l'enjeu industriel concerne donc aussi l'acquéreur potentiel. Le permis ne vaut pas décision de construire.",
-      "priority": "medium",
-      "ticker": "1SN",
-      "sources": [
-        "https://www.lse.co.uk/rns/1SN/development-consent-granted-for-taronga-4yyl1ija7fq9qu0.html",
-        "https://www.lse.co.uk/rns/1SN/recommended-cash-offer-for-first-tin-plc-avym0fbgtmcg18n.html",
-        "https://www.investormeetcompany.com/companies/first-tin-plc/rns/4835123/view"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Autorisations secondaires et fédérales, financement, décision finale d'investissement, inflation des coûts, prix de l'étain et réalisation de l'offre Metals X. Vérifier la décision du régulateur, le budget et le calendrier actualisés; la page du régulateur consultée n'affichait pas encore la décision."
-    },
-    {
-      "id": "2026-12-17-norges-bank-hawkish-december-policy-path",
-      "published_at": "2026-12-17T09:00:00Z",
-      "title": "Norvège : taux maintenu à 4,5 %, risque de nouvelle hausse renforcé pour 2027",
-      "summary": "Le 17 décembre à 10 h CET, Norges Bank maintient comme attendu son taux à 4,5 %, mais relève sa trajectoire prévisionnelle et signale plus explicitement la possibilité d'une nouvelle hausse. Selon E24, l'inflation sous-jacente de novembre atteint 3 % contre une cible de 2 %; la prévision de hausse des prix immobiliers en 2027 passe de 3,6 % à 2,3 % et celle des investissements résidentiels de 2,7 % à 1,2 %. Le maintien prolongé de taux élevés peut peser sur les obligations à duration longue, l'immobilier, la construction et le crédit; effet potentiel de soutien à la couronne, non garanti.",
-      "priority": "medium",
-      "sources": [
-        "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
-        "https://e24.no/norsk-oekonomi/i/KLp8ky/norges-bank-holder-renten-uendret",
-        "https://e24.no/norsk-oekonomi/i/0v4pJJ/venter-boligprisvekst-paa-2-3-prosent-i-2027",
-        "https://www.wsj.com/pro/central-banking/norways-central-bank-holds-key-interest-rate-keeps-options-open-for-further-hikes-7bf25048"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Hausse non décidée, inflation, salaires, énergie, taux étrangers et évolution NOK; effets bancaires ambivalents entre marges et défauts. Vérifier le rapport monétaire intégral, les prochains chiffres d'inflation et la décision du 21 janvier 2027. Les chiffres de prévision sont rapportés par E24; rapport officiel intégral non accessible lors de la veille."
-    },
-    {
-      "id": "2026-12-17-gr1t-anfa-orbit-binding-disposals",
-      "published_at": "2026-12-17T08:36:00Z",
-      "title": "Grit Real Estate : accords contraignants de cession de deux actifs africains",
-      "summary": "Le 17 décembre à 08 h 36 GMT, Grit annonce des accords de vente de ses intérêts dans AnfaPlace Mall à Casablanca (à Aradei Capital) et du site industriel et logistique Orbit Africa à Nairobi (au locataire actuel). Les produits seront affectés aux dettes des actifs et, pour AnfaPlace, aux créanciers locaux. Nouvelles étapes distinctes des opérations de restructuration du 27 novembre, mais prix non communiqués et cessions non finalisées. Le conseil jugeait en octobre les perspectives de récupération des actionnaires ordinaires extrêmement limitées; cotation londonienne suspendue.",
-      "priority": "high",
-      "ticker": "GR1T",
-      "sources": [
-        "https://www.lse.co.uk/rns/GR1T/voluntary-announcement-further-asset-disposals-0fjlsi6vj5bxubv.html",
-        "https://www.eqs-news.com/news/corporate/update-on-strategic-transaction-further-portfolio-disposal-process-and-continued-lender-support/3648ada8-1c26-466f-9c1a-bc82e5aaa34f"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Prix et produit net inconnus, autorisations réglementaires, réalisation des ventes, priorité des créanciers, risque de perte du capital et absence de liquidité. Vérifier les comptes audités, les dettes résiduelles et le statut de la cotation."
-    },
-    {
-      "id": "2026-12-17-atc-one-media-ip-acquisition-close",
-      "published_at": "2026-12-17T08:00:00Z",
-      "title": "ATC Music Group : finalisation de l'acquisition de One Media iP",
-      "summary": "Le 17 décembre à 08 h GMT, ATC confirme la réalisation de l'acquisition annoncée le 23 novembre. Le prix initial est d'environ 15 M GBP sous réserve d'ajustements; One Media avait généré 4,8 M GBP de chiffre d'affaires en FY2025 et possède ou exploite un catalogue de plus de 400 000 actifs et droits. L'opération ajoute à ATC des revenus de droits musicaux et de distribution. Le montage initial prévoit 12 M GBP financés via une ligne d'acquisition conditionnelle pouvant atteindre 100 M GBP; admission de 2 381 274 actions nouvelles attendue autour du 22 décembre.",
-      "priority": "medium",
-      "ticker": "ATC",
-      "sources": [
-        "https://www.lse.co.uk/rns/ATC.PL/completion-of-acquisition-of-one-media-ip-limited-pt71myfuhqnl3d8.html",
-        "https://www.lse.co.uk/rns/ATC.PL/acquisition-of-one-media-ip-ltd-16331m-fundraise-ywmhw243b4ps3ai.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Dilution, dette et coûts de financement, intégration, valorisation des catalogues et dépendance aux plateformes de streaming. Vérifier prix ajusté, dette effectivement tirée, contribution aux marges et génération de trésorerie."
     }
   ]
 }

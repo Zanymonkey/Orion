@@ -2,6 +2,91 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-ccep-nordic-franchise-letter-of-intent",
+      "published_at": "2026-12-17T10:30:00Z",
+      "title": "Coca-Cola Europacific Partners : projet de reprise des franchises danoise et finlandaise",
+      "summary": "CCEP et Coca-Cola signent une lettre d'intention non contraignante visant le transfert à CCEP des droits d'embouteillage au Danemark et en Finlande, y compris Groenland et îles Féroé, au 1er janvier 2029. CCEP deviendrait l'embouteilleur unique du réseau Coca-Cola dans les pays nordiques, avec des économies d'échelle potentielles et des investissements locaux. Carlsberg avait déjà annoncé le basculement vers PepsiCo ; la nouveauté est l'identité du repreneur proposé et la lettre d'intention.",
+      "priority": "medium",
+      "ticker": "CCEP",
+      "sources": [
+        "https://www.lse.co.uk/rns/CCEP/proposed-denmark-and-finland-franchise-transition-6ntch8q2catqach.html",
+        "https://www.carlsberggroup.com/investor-relations/investor-home/faq/"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Lettre non contraignante, vérifications préalables, accords définitifs, dépenses d'investissement et marges inconnues. Vérifier conditions financières, volumes et calendrier ; aucun effet chiffré sur le bénéfice n'est annoncé."
+    },
+    {
+      "id": "2026-12-17-chp-interim-liquidity-going-concern",
+      "published_at": "2026-12-17T10:30:00Z",
+      "title": "Caledonian Holdings : besoin de financement et incertitude sur la continuité d'exploitation",
+      "summary": "Les résultats semestriels non audités indiquent 396 000 GBP de trésorerie au 30 septembre, 1,239 M GBP de sorties nettes de trésorerie opérationnelle sur six mois (contre 416 000 GBP) et 1,143 M GBP de financement par émissions d'actions. La note 3 indique un besoin de fonds supplémentaires sur les douze prochains mois et une incertitude significative si ces fonds ne sont pas obtenus. AlbaCo attend encore son agrément bancaire ; Aspire développe le financement du commerce. Le risque de dilution ou de cession d'actifs est matériel ; les chiffres de trésorerie sont historiques, non actuels.",
+      "priority": "high",
+      "ticker": "CHP",
+      "sources": [
+        "https://www.lse.co.uk/rns/CHP/interim-results-8hya2iyo5ef535x.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier liquidité actuelle, financement de remplacement, recouvrement des créances, décision de la PRA concernant Alba et financement d'Aspire. Prévisions non auditées et microcapitalisation peu liquide. L'extension du prêt convertible annoncée le 7 décembre n'est pas nouvelle."
+    },
+    {
+      "id": "2026-12-17-1sn-taronga-development-consent",
+      "published_at": "2026-12-17T09:10:00Z",
+      "title": "First Tin / Metals X : autorisation de développement accordée pour la mine d'étain de Taronga",
+      "summary": "Le 17 décembre à 09 h 10 GMT, First Tin annonce que sa filiale a obtenu l'autorisation de développement de la Nouvelle-Galles du Sud pour Taronga. Cette étape réduit le risque réglementaire et pourrait diversifier l'offre d'étain pour les soudures électroniques et l'électrification. L'étude d'août 2026 estime les investissements avant production à 297,2 M AUD. Metals X (ASX:MLX) a annoncé le 20 novembre une offre en numéraire valorisant First Tin à environ 89,4 M GBP, toujours conditionnelle; l'enjeu industriel concerne donc aussi l'acquéreur potentiel. Le permis ne vaut pas décision de construire.",
+      "priority": "medium",
+      "ticker": "1SN",
+      "sources": [
+        "https://www.lse.co.uk/rns/1SN/development-consent-granted-for-taronga-4yyl1ija7fq9qu0.html",
+        "https://www.lse.co.uk/rns/1SN/recommended-cash-offer-for-first-tin-plc-avym0fbgtmcg18n.html",
+        "https://www.investormeetcompany.com/companies/first-tin-plc/rns/4835123/view"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Autorisations secondaires et fédérales, financement, décision finale d'investissement, inflation des coûts, prix de l'étain et réalisation de l'offre Metals X. Vérifier la décision du régulateur, le budget et le calendrier actualisés; la page du régulateur consultée n'affichait pas encore la décision."
+    },
+    {
+      "id": "2026-12-17-norges-bank-hawkish-december-policy-path",
+      "published_at": "2026-12-17T09:00:00Z",
+      "title": "Norvège : taux maintenu à 4,5 %, risque de nouvelle hausse renforcé pour 2027",
+      "summary": "Le 17 décembre à 10 h CET, Norges Bank maintient comme attendu son taux à 4,5 %, mais relève sa trajectoire prévisionnelle et signale plus explicitement la possibilité d'une nouvelle hausse. Selon E24, l'inflation sous-jacente de novembre atteint 3 % contre une cible de 2 %; la prévision de hausse des prix immobiliers en 2027 passe de 3,6 % à 2,3 % et celle des investissements résidentiels de 2,7 % à 1,2 %. Le maintien prolongé de taux élevés peut peser sur les obligations à duration longue, l'immobilier, la construction et le crédit; effet potentiel de soutien à la couronne, non garanti.",
+      "priority": "medium",
+      "sources": [
+        "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/",
+        "https://e24.no/norsk-oekonomi/i/KLp8ky/norges-bank-holder-renten-uendret",
+        "https://e24.no/norsk-oekonomi/i/0v4pJJ/venter-boligprisvekst-paa-2-3-prosent-i-2027",
+        "https://www.wsj.com/pro/central-banking/norways-central-bank-holds-key-interest-rate-keeps-options-open-for-further-hikes-7bf25048"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Hausse non décidée, inflation, salaires, énergie, taux étrangers et évolution NOK; effets bancaires ambivalents entre marges et défauts. Vérifier le rapport monétaire intégral, les prochains chiffres d'inflation et la décision du 21 janvier 2027. Les chiffres de prévision sont rapportés par E24; rapport officiel intégral non accessible lors de la veille."
+    },
+    {
+      "id": "2026-12-17-gr1t-anfa-orbit-binding-disposals",
+      "published_at": "2026-12-17T08:36:00Z",
+      "title": "Grit Real Estate : accords contraignants de cession de deux actifs africains",
+      "summary": "Le 17 décembre à 08 h 36 GMT, Grit annonce des accords de vente de ses intérêts dans AnfaPlace Mall à Casablanca (à Aradei Capital) et du site industriel et logistique Orbit Africa à Nairobi (au locataire actuel). Les produits seront affectés aux dettes des actifs et, pour AnfaPlace, aux créanciers locaux. Nouvelles étapes distinctes des opérations de restructuration du 27 novembre, mais prix non communiqués et cessions non finalisées. Le conseil jugeait en octobre les perspectives de récupération des actionnaires ordinaires extrêmement limitées; cotation londonienne suspendue.",
+      "priority": "high",
+      "ticker": "GR1T",
+      "sources": [
+        "https://www.lse.co.uk/rns/GR1T/voluntary-announcement-further-asset-disposals-0fjlsi6vj5bxubv.html",
+        "https://www.eqs-news.com/news/corporate/update-on-strategic-transaction-further-portfolio-disposal-process-and-continued-lender-support/3648ada8-1c26-466f-9c1a-bc82e5aaa34f"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Prix et produit net inconnus, autorisations réglementaires, réalisation des ventes, priorité des créanciers, risque de perte du capital et absence de liquidité. Vérifier les comptes audités, les dettes résiduelles et le statut de la cotation."
+    },
+    {
+      "id": "2026-12-17-atc-one-media-ip-acquisition-close",
+      "published_at": "2026-12-17T08:00:00Z",
+      "title": "ATC Music Group : finalisation de l'acquisition de One Media iP",
+      "summary": "Le 17 décembre à 08 h GMT, ATC confirme la réalisation de l'acquisition annoncée le 23 novembre. Le prix initial est d'environ 15 M GBP sous réserve d'ajustements; One Media avait généré 4,8 M GBP de chiffre d'affaires en FY2025 et possède ou exploite un catalogue de plus de 400 000 actifs et droits. L'opération ajoute à ATC des revenus de droits musicaux et de distribution. Le montage initial prévoit 12 M GBP financés via une ligne d'acquisition conditionnelle pouvant atteindre 100 M GBP; admission de 2 381 274 actions nouvelles attendue autour du 22 décembre.",
+      "priority": "medium",
+      "ticker": "ATC",
+      "sources": [
+        "https://www.lse.co.uk/rns/ATC.PL/completion-of-acquisition-of-one-media-ip-limited-pt71myfuhqnl3d8.html",
+        "https://www.lse.co.uk/rns/ATC.PL/acquisition-of-one-media-ip-ltd-16331m-fundraise-ywmhw243b4ps3ai.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dilution, dette et coûts de financement, intégration, valorisation des catalogues et dépendance aux plateformes de streaming. Vérifier prix ajusté, dette effectivement tirée, contribution aux marges et génération de trésorerie."
+    },
+    {
       "id": "2026-12-17-ph-bsp-fifth-rate-hike",
       "published_at": "2026-12-17T07:40:00Z",
       "title": "Philippines : cinquième hausse consécutive des taux malgré le ralentissement",
