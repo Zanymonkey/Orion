@@ -2,6 +2,62 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-exe-fy26-margin-debt-transformation",
+      "published_at": "2026-12-18T07:06:00Z",
+      "title": "EXEL Industries : chute de la rentabilité et crise durable du machinisme agricole",
+      "summary": "Les résultats annuels 2025-2026 montrent un EBITDA récurrent de 20,8 M€ contre 67,6 M€, une marge de 2,4 % contre 6,9 %, une perte nette de 13,6 M€ et une dette nette de 119,4 M€ contre 98,3 M€. Le groupe chiffre à plus de 40 M€ les économies annuelles visées principalement à partir de 2027-2028. Les coûts de restructuration pèseront surtout sur 2026-2027. Le recul du chiffre d’affaires de 13 % était déjà publié. Le nouveau signal concerne les marges, la trésorerie et l’absence de reprise agricole attendue à court ou moyen terme.",
+      "priority": "high",
+      "ticker": "EXE (Euronext Paris)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373643-exel-industries-full-year-2025-2026-results/",
+        "https://live.euronext.com/en/node/12924872"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Coûts de restructuration, dette, financement des agriculteurs, report des commandes et exécution des transferts de production. Vérifier flux de trésorerie, carnet de commandes et publication du 28 janvier 2027. Les économies sont des objectifs."
+    },
+    {
+      "id": "2026-12-18-orsted-changhua-920mw-commercial",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Ørsted : mise en exploitation commerciale de 920 MW éoliens à Taïwan",
+      "summary": "Ørsted annonce la mise en service commerciale des parcs Greater Changhua 2b et 4 (920 MW), achevant un ensemble de 1,82 GW. L’électricité est destinée notamment à l’industrie des semi-conducteurs via un contrat d’achat d’énergie. Le passage de la construction à l’exploitation réduit le risque de réalisation et permet d’engager, sous conditions, la clôture de la cession de 55 % de Greater Changhua 2 à Cathay. La fin des principaux travaux avait été annoncée en septembre.",
+      "priority": "medium",
+      "ticker": "ORSTED (Nasdaq Copenhagen)",
+      "sources": [
+        "https://mfn.se/nir/a/orsted/greater-changhua-2b-and-4-offshore-wind-farms-enter-commercial-operation-03af9a1c.iframe",
+        "https://orsted.com/en/media/news/2026/09/orsted-hosts-completion-ceremony-for-920-mw-greate-15125521"
+      ],
+      "horizon": "12 à 60 mois",
+      "risks": "Disponibilité des turbines et câbles, production réelle, risque géopolitique taïwanais, coûts de maintenance et finalisation de la cession. Les flux futurs et le produit de cession ne sont pas confirmés."
+    },
+    {
+      "id": "2026-12-18-see-magna-refinancing-agreement",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Seeing Machines / Magna : signature annoncée pour le refinancement de la dette",
+      "summary": "Un nouvel avis RNS annonce la signature d’un accord avec Magna, à l’échéance des anciens titres convertibles. Les conditions publiées le 25 novembre prévoyaient une facilité garantie de 64 M USD, échéance 31 mars 2028, intérêt de 10 % en numéraire ou 10,75 % capitalisé. La signature réduit potentiellement le risque immédiat de refinancement et de conversion en actions. Le texte intégral du nouvel avis n’a pas pu être lu ; le rediffuseur indique un tirage destiné à rembourser les convertibles, à confirmer dans le document original.",
+      "priority": "high",
+      "ticker": "SEE (AIM) / MGA (NYSE)",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/seeing-machines-ltd-npv-di---see/seeing-machines-and-magna-sign-agreement/9932499",
+        "https://www.lse.co.uk/rns/commercial-terms-agreed-with-magna-new-agm-date-fwxg7hyu1a91erg.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Coût élevé de la dette, sûretés, clauses financières, trésorerie, croissance automobile et capacité de refinancement en 2028. Vérifier le contrat définitif, le tirage et le remboursement effectif des convertibles."
+    },
+    {
+      "id": "2026-12-18-soli-371m-defence-communications-order",
+      "published_at": "2026-12-18T07:00:00Z",
+      "title": "Solid State : commande européenne de communications de défense de 37,1 M USD",
+      "summary": "Le titre d’un avis RNS confirme une commande européenne de communications de défense de 37,1 M USD. Le communiqué de novembre prévoyait un chiffre d’affaires semestriel supérieur à 87,5 M GBP ; le nouveau contrat représente donc un apport potentiellement significatif pour le fournisseur britannique de systèmes électroniques. Les modalités de livraison et le client ne sont pas retenus comme confirmés, le texte intégral du nouvel avis étant inaccessible.",
+      "priority": "medium",
+      "ticker": "SOLI (AIM)",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/solid-state--soli/-37-1m-european-defence-communications-order/9932489",
+        "https://www.lse.co.uk/rns/trading-update-notice-of-results-presentations-1no96g82poirrxm.html"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Échéancier, marge du contrat, concentration clients publics, composants, change et capacité de production. Vérifier le communiqué intégral, calendrier de comptabilisation du chiffre d’affaires et caractère ferme des volumes."
+    },
+    {
       "id": "2026-12-18-yca-sput-possible-combination",
       "published_at": "2026-12-18T07:00:00Z",
       "title": "Yellow Cake / SPUT : projet de rapprochement de véhicules d’uranium physique",
