@@ -884,6 +884,48 @@ public final class RuntimeSmoke extends Instrumentation {
         catch (org.json.JSONException | IllegalArgumentException e) { rejected = true; }
         check(rejected, "Invalid registry rejected");
     }
+    private void checkExportedTwseRegistry() throws Exception {
+        LocalAssetRegistry registry;
+        try (java.io.InputStream input = getContext().getAssets().open("twse-synthetic-registry.json")) {
+            registry = LocalAssetRegistry.read(input);
+        }
+        check(registry.index().size() == 1401
+                && registry.description().contains("11549")
+                && registry.description().contains("session 2026-12-17")
+                && registry.description().contains("CSV SHA-256"), "Python-exported registry size and declared provenance");
+        LocalAssetIndex.Results found = registry.index().search("測試基金");
+        check(found.total() == 1 && found.entries().get(0).ticker().equals("0050")
+                && registry.index().analysisKey(found.entries().get(0)).equals("XTAI:0050"),
+                "Non-pilot name and leading-zero ticker survive the Python export");
+        check(registry.index().search("XTAI:0050").entries().equals(found.entries()),
+                "Qualified key selects the same declared identity");
+        LocalAssetIndex.Results many = registry.index().search("Fixture synthétique @XTAI");
+        check(many.total() == 1400 && many.entries().size() == 30,
+                "Full result count and bounded display for the extended registry");
+        Activity screen = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            runOnMainSync(() -> {
+                AssetSearchActivity assetScreen = (AssetSearchActivity) screen;
+                View root = screen.getWindow().getDecorView();
+                assetScreen.installRegistry(registry);
+                assetScreen.showLocalResults(found);
+                check(containsText(root, "測試基金") && containsText(root, "0050")
+                        && findButton(root, "Analyser XTAI:0050") != null
+                        && findButton(root, "Consulter la clôture officielle XTAI:0050") == null
+                        && findButton(root, "Préparer une position XTAI:0050 / TWD") == null,
+                        "Non-pilot search exposes authorized history import, never inferred TWD or official price");
+                assetScreen.showLocalResults(registry.index().search("XTAI:2330"));
+                check(findButton(root, "Consulter la clôture officielle XTAI:2330") != null
+                        && findButton(root, "Préparer une position XTAI:2330 / TWD") != null,
+                        "Existing verified pilot route remains available");
+                findButton(root, "Oublier le registre local").performClick();
+                check(!findButton(root, "Rechercher hors ligne").isEnabled()
+                        && !containsText(root, "CSV SHA-256"), "Explicit forgetting removes the imported registry");
+            });
+        } finally { runOnMainSync(screen::finish); }
+    }
+
     private static void checkAssetSearch() throws Exception {
         JSONObject search = new JSONObject("""
                 {"search":[{"id":"Q1","label":"A place"},{"id":"Q2","label":"Test issuer"},
@@ -2568,6 +2610,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();
+            checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());
             checkCorruptPositionRecords(getTargetContext());
