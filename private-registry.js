@@ -6,13 +6,28 @@ const PrivateRegistry = (function registryFactory(){
   if(typeof v!=='string'||v.length>max||!v.trim()||/[\p{Cc}\p{Cf}]/u.test(v))throw Error('Champ du registre invalide');
   return v.trim();
  }
+ function validTimestamp(value){
+  // Date.parse alone silently rolls some invalid civil dates into the next month.
+  // Validate calendar and offset first; preserve the declared string and precision.
+  const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(?:Z|[+-](\d{2}):(\d{2}))$/i.exec(value);
+  if(!m)return false;
+  const [year,month,day,hour,minute,second]=m.slice(1,7).map(Number);
+  const leap=year%4===0&&(year%100!==0||year%400===0);
+  const days=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(month<1||month>12||day<1||day>days[month-1]||hour>23||minute>59||second>59)return false;
+  if(m[7]!==undefined){
+   const h=Number(m[7]),n=Number(m[8]);
+   if(h>18||n>59||(h===18&&n!==0))return false;
+  }
+  return Number.isFinite(Date.parse(value));
+ }
  function parse(text){
   if(typeof text!=='string'||text.length>MAX_BYTES)throw Error('Registre trop volumineux');
   let bytes=0;for(const c of text){const n=c.codePointAt(0);bytes+=n<128?1:n<2048?2:n<65536?3:4;if(bytes>MAX_BYTES)throw Error('Registre trop volumineux');}
   const raw=JSON.parse(text);
   if(!raw||!Array.isArray(raw.assets)||!raw.assets.length||raw.assets.length>MAX_ENTRIES)throw Error('Taille du registre invalide');
   const source=clean(raw.source,500,true),updated_at=clean(raw.updated_at,64,true);
-  if(updated_at&&(!/T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(updated_at)||!Number.isFinite(Date.parse(updated_at))))throw Error('Date déclarée invalide');
+  if(updated_at&&!validTimestamp(updated_at))throw Error('Date déclarée invalide');
   const unique=new Map();
   for(const row of raw.assets){
    if(!row||typeof row!=='object'||Array.isArray(row))throw Error('Identité invalide');
