@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T22:58:51Z",
+  "updated_at": "2026-12-18T23:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-apx-jersey-emerald-placement-close",
+      "published_at": "2026-12-18T23:00:00Z",
+      "title": "Apex Resources : financement de l'exploration de Jersey-Emerald",
+      "summary": "La junior canadienne confirme la clôture d'un placement de 407 000 CAD bruts, avec 7,4 millions d'actions et 3,7 millions de bons à 0,08 CAD sur deux ans, plus 444 000 bons d'intermédiaires. Les fonds sont dédiés à l'exploration de Jersey-Emerald, ancien district de tungstène, zinc et plomb. Sur la base des 83,26 millions d'actions rapportées en novembre, les nouvelles actions représenteraient environ 8,2 % du capital post-placement, hors autres mouvements et bons. Le financement réduit le risque immédiat de report des travaux mais ne garantit ni découverte économique ni exploitation.",
+      "priority": "medium",
+      "ticker": "TSXV:APX / OTCID:SLMLF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374475-apex-announces-closing-flow-through-non-brokered-private-placement/",
+        "https://www.streetinsider.com/Equity%2BOfferings/Apex%2BResources%2Bcloses%2B%24407%2C000%2Bflow-through%2Bprivate%2Bplacement/27497475.html",
+        "https://apxresources.com/",
+        "https://www.stockwatch.com/News/Item/Z-C%21APX-3882833/C/APX"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution supplémentaire, faible liquidité, résultats d'exploration, droits miniers sous option, qualification fiscale des dépenses, financement ultérieur et approbation finale TSXV; vérifier le capital actualisé et le programme de travaux."
+    },
     {
       "id": "2026-12-18-thh-offering-close",
       "published_at": "2026-12-18T22:38:00Z",
@@ -665,19 +681,6 @@
       ],
       "horizon": "6 à 36 mois",
       "risks": "Acceptation du dossier et examen prioritaire ne valent pas autorisation. Vérifier décision FDA, sécurité, étiquetage, remboursement, concurrence et adoption."
-    },
-    {
-      "id": "2026-12-18-gsvr-gold-loan-refinancing",
-      "published_at": "2026-12-18T12:30:00Z",
-      "title": "Guanajuato Silver : accord de refinancement du prêt en or et programme de capital",
-      "summary": "Guanajuato Silver annonce un accord de financement de 10 M USD à SOFR + 6 points sur deux ans pour rembourser le solde du prêt en or et financer le fonds de roulement, avec tranche optionnelle de 5 M USD. Un programme d’émissions d’actions au marché pouvant atteindre 9,5 M CAD est également rétabli. La disparition prévue du prêt en métal accroît l’exposition aux cours des métaux précieux.",
-      "priority": "medium",
-      "ticker": "GSVR (TSXV) / GSVRF (OTCQX)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373816-guanajuato-silver-closes-out-gold-loan/"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Vérifier approbation TSXV, tirage et remboursement effectifs, taux variable, paiement final de 50 % du principal, sûretés et dilution du programme ATM."
     }
   ]
 }

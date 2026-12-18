@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-gsvr-gold-loan-refinancing",
+      "published_at": "2026-12-18T12:30:00Z",
+      "title": "Guanajuato Silver : accord de refinancement du prêt en or et programme de capital",
+      "summary": "Guanajuato Silver annonce un accord de financement de 10 M USD à SOFR + 6 points sur deux ans pour rembourser le solde du prêt en or et financer le fonds de roulement, avec tranche optionnelle de 5 M USD. Un programme d’émissions d’actions au marché pouvant atteindre 9,5 M CAD est également rétabli. La disparition prévue du prêt en métal accroît l’exposition aux cours des métaux précieux.",
+      "priority": "medium",
+      "ticker": "GSVR (TSXV) / GSVRF (OTCQX)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373816-guanajuato-silver-closes-out-gold-loan/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Vérifier approbation TSXV, tirage et remboursement effectifs, taux variable, paiement final de 50 % du principal, sûretés et dilution du programme ATM."
+    },
+    {
       "id": "2026-12-18-saab-brazil-gripen-contract-amendment",
       "published_at": "2026-12-18T12:30:00Z",
       "title": "Saab : extension du contrat aéronautique brésilien pour 22,6 Md SEK",
