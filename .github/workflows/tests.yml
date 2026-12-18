@@ -28,6 +28,8 @@ on:
       - import_ohlc_csv.py
       - export_twse_history.py
       - merge_twse_history.py
+      - radar_due.py
+      - test_radar_due.py
       - collect_twse.py
       - test_collect_twse.py
       - twse_calendar.py
