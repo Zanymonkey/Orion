@@ -82,7 +82,103 @@ function showTpexCoverage(el,c){
   p.append(document.createTextNode(' · Réutilisation selon les conditions de la '),license);
   el.append(p);
 }
-async function loadRadar(el){try{const res=await fetch('https://raw.githubusercontent.com/Zanymonkey/Orion/main/data/radar.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const d=await res.json();el.innerHTML='<h3>Collecte automatique — informations à vérifier</h3><p>Dernière collecte : '+esc(d.checked_at)+'</p>'+Object.entries(d.sources).map(([k,v])=>'<p>'+esc(k)+' : '+(v.ok?'OK ('+esc(v.entries)+')':'indisponible')+'</p>').join('');showTpexCoverage(el,d.tpex_coverage);for(const x of d.items.slice(0,50)){const a=document.createElement('article'),h=document.createElement('a');h.textContent=x.title;const u=new URL(x.url);if(!['http:','https:'].includes(u.protocol))continue;h.href=u.href;h.target='_blank';h.rel='noopener noreferrer';a.append(h,document.createElement('br'),document.createTextNode(x.source+' · '+(x.published||'Date inconnue')));el.append(a)}}catch(e){el.textContent='Flux automatique indisponible : '+e.message}}
+const radarURL='https://raw.githubusercontent.com/Zanymonkey/Orion/main/data/radar.json';
+const radarCache='public-orion-radar-v1';
+async function radarSnapshot(res){
+  if(!res?.ok||res.redirected)throw Error('Réponse indisponible');
+  const reader=res.body.getReader(),bytes=new Uint8Array(524288);
+  let length=0;
+  while(true){
+    const {value,done}=await reader.read();
+    if(done)break;
+    if(length+value.length>bytes.length){await reader.cancel();throw Error('Flux trop volumineux')}
+    bytes.set(value,length);length+=value.length;
+  }
+  const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)));
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)$/.test(d.checked_at)
+      ||!Number.isFinite(Date.parse(d.checked_at))||new Date(d.checked_at).toISOString().slice(0,19)!==d.checked_at.slice(0,19)||Date.parse(d.checked_at)>Date.now()
+      ||!d.sources||typeof d.sources!=='object'||Array.isArray(d.sources)||!Object.keys(d.sources).length
+      ||!Object.values(d.sources).every(s=>s&&typeof s.ok==='boolean'&&(!s.ok||(Number.isInteger(s.entries)&&s.entries>=0)))
+      ||!Array.isArray(d.items)||!d.items.every(x=>x&&typeof x.title==='string'&&typeof x.source==='string'
+         &&typeof x.url==='string'&&(!x.published||typeof x.published==='string')))throw Error('Flux invalide');
+  for(const x of d.items){
+    const u=new URL(x.url);
+    if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error('Lien invalide');
+  }
+  return d;
+}
+async function readRadar(){
+  if(globalThis.navigator?.locks?.request){
+    return navigator.locks.request(radarCache,readRadarOnce);
+  }
+  return readRadarOnce();
+}
+async function readRadarOnce(){
+  // Only public snapshots. Never share quota keys or records with the journal.
+  let cache,old;
+  try{cache=await caches.open(radarCache);old=await radarSnapshot(await cache.match(radarURL))}catch{}
+  try{
+    const data=await radarSnapshot(await fetch(radarURL,{cache:'no-store',credentials:'omit',
+      redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)}));
+    if(old&&Date.parse(data.checked_at)<Date.parse(old.checked_at))throw Error('Collecte antérieure');
+    if(!Object.values(data.sources).some(s=>s.ok))throw Error('Toutes les sources sont indisponibles');
+    let saved=false;
+    try{await cache.put(radarURL,new Response(JSON.stringify(data)));saved=true}catch{}
+    return {data,label:saved?'Flux public':'Flux public · copie hors ligne indisponible'};
+  }catch(e){
+    if(!old)throw Error('Aucune copie locale valide. Réessayez avec une connexion.');
+    return {data:old,label:'Copie locale · actualisation impossible ou refusée'};
+  }
+}
+async function loadRadar(el){
+  const h=document.createElement('h3'),status=document.createElement('p'),refresh=document.createElement('button'),list=document.createElement('div');
+  h.textContent='Collecte automatique — informations à vérifier';
+  refresh.textContent='Actualiser le radar';
+  status.setAttribute('role','status');
+  el.replaceChildren(h,status,refresh,list);
+  let snapshot,at=0;
+  function showAge(){
+    if(!snapshot)return;
+    const age=Date.now()-at;
+    status.textContent=snapshot.label+' · Collecte du '+new Date(at).toLocaleString('fr-FR')+
+      (age<0?' · Horloge incohérente':age>=10800000?' · Données périmées (3 h ou plus)':' · Collecte de moins de 3 h')+
+      '. Les articles peuvent être plus anciens.';
+  }
+  async function update(){
+    if(refresh.disabled)return;
+    refresh.disabled=true;
+    status.textContent='Actualisation…';
+    try{
+      const next=await readRadar(),d=next.data;
+      if(snapshot&&Date.parse(d.checked_at)<at)throw Error('Collecte antérieure');
+      snapshot=next;at=Date.parse(d.checked_at);
+      list.replaceChildren();
+      for(const [name,v] of Object.entries(d.sources)){
+        const p=document.createElement('p');
+        p.textContent=name+' au moment de la collecte · '+(v.ok?v.entries+' entrée(s)':'indisponible');
+        list.append(p);
+      }
+      showTpexCoverage(list,d.tpex_coverage);
+      for(const x of d.items.slice(0,50)){
+        const a=document.createElement('article'),link=document.createElement('a');
+        link.textContent=x.title;link.href=new URL(x.url).href;link.target='_blank';link.rel='noopener noreferrer';
+        a.append(link,document.createElement('br'),document.createTextNode(x.source+' · '+(x.published||'Date inconnue')));
+        list.append(a);
+      }
+    }catch(e){
+      if(snapshot)snapshot.label='Affichage antérieur · actualisation impossible';
+      else status.textContent='Radar indisponible. Aucune copie locale valide.';
+    }finally{refresh.disabled=false;showAge()}
+  }
+  refresh.onclick=update;
+  await update();
+  let nextCheck=Date.now()+300000;
+  const timer=setInterval(()=>{
+    if(!el.isConnected){clearInterval(timer);return}
+    if(!refresh.disabled)showAge();
+    if(!document.hidden&&Date.now()>=nextCheck){nextCheck=Date.now()+300000;update()}
+  },60000);
+}
 
 function openAnalysis(name){show('Analyse');$('asset-search').value=name||'';if(name)$('analyze').click()}
 function analysisView(){main.innerHTML+='<section><h3>Analyser un actif</h3>'+field('asset-search','Nom, ticker ou ISIN')+'<button id="analyze">Analyser</button><div id="analysis-result"></div></section>';$('analyze').onclick=()=>{const name=$('asset-search').value.trim();if(!name)return;const out=$('analysis-result');out.innerHTML='<h3>'+esc(name)+'</h3><p>Identité et cours non vérifiés — moteur automatique en développement.</p><div id="analysis-tabs"></div><article id="analysis-panel"></article>';const panels={'Synthèse':'Aucune thèse vérifiée disponible.','Fondamentaux':'Données financières non connectées.','Graphique':'Historique des cours indisponible.','Stratégie':'Zone achat, SL et TP non calculables sans données fiables.','Risques':'Liquidité, volatilité et exposition à vérifier.','Audit / Sources':'Identité, chiffres, hypothèses et calculs non vérifiés. Aucune source associée automatiquement.'};for(const [label,body] of Object.entries(panels)){const b=document.createElement('button');b.textContent=label;b.onclick=()=>$('analysis-panel').textContent=body;$('analysis-tabs').append(b)}$('analysis-panel').textContent=panels.Synthèse;const b=document.createElement('button');b.textContent='Enregistrer une transaction';b.onclick=()=>{show('Portefeuille');$('asset').value=name};out.append(b);const lookup=document.createElement('section');lookup.textContent='Recherche de correspondances…';out.append(lookup);resolveAsset(name,lookup)};const importBox=document.createElement('section');const label=document.createElement('label');label.textContent='Importer un registre privé JSON (stockage local non chiffré)';const file=document.createElement('input');file.type='file';file.accept='.json,application/json';let revision=0;file.onchange=async()=>{const ticket=++revision;try{const f=file.files[0];if(!f||f.size>PrivateRegistry.MAX_BYTES)throw Error('Fichier absent ou trop volumineux');const d=PrivateRegistry.parse(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()));if(ticket!==revision||!file.isConnected)return;localStorage.setItem(PrivateRegistry.KEY,PrivateRegistry.serialize(d));$('analysis-result').replaceChildren();alert(d.assets.length+' identités importées localement');}catch(e){if(ticket===revision&&file.isConnected)alert(e.message)}finally{if(ticket===revision)file.value=''}};label.append(file);importBox.append(label);const forget=document.createElement('button');forget.textContent='Oublier le registre privé';forget.onclick=()=>{revision++;file.value='';try{localStorage.removeItem(PrivateRegistry.KEY);$('analysis-result').replaceChildren();alert('Registre privé oublié');}catch(e){alert(e.message)}};importBox.append(forget);main.append(importBox);priceImportView();}
