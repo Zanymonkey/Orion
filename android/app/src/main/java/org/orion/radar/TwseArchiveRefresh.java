@@ -9,13 +9,13 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.function.BooleanSupplier;
+import static org.orion.radar.TwseArchiveStatus.ENABLED;
+import static org.orion.radar.TwseArchiveStatus.ATTEMPT;
+import static org.orion.radar.TwseArchiveStatus.RESULT;
 
 /** Opt-in, bounded descriptive collection on the existing public refresh job. */
 final class TwseArchiveRefresh {
     static final String LABEL = "Conserver automatiquement les séances TWSE (TSMC et Hon Hai)";
-    private static final String ENABLED = "enabled";
-    private static final String ATTEMPT = "attempt";
-    private static final String RESULT = "result";
     private static final ZoneId TAIPEI = ZoneId.of("Asia/Taipei");
     private static final LocalTime AFTER = LocalTime.of(15, 37);
     // Guarded by TwseQuoteActivity.class, also used by manual archive writes and erase.
@@ -40,22 +40,13 @@ final class TwseArchiveRefresh {
         }
     }
 
+    static TwseArchiveStatus.State state(Context context, LocalDate today) {
+        try { return TwseArchiveStatus.read(prefs(context).getAll(), today); }
+        catch (RuntimeException unavailable) { return TwseArchiveStatus.unavailable(); }
+    }
+
     static String status(Context context) {
-        if (!enabled(context)) return "Collecte descriptive automatique désactivée.";
-        try {
-            var values = prefs(context).getAll();
-            if (!values.containsKey(ATTEMPT)) return "Aucune tentative automatique enregistrée.";
-            Object raw = values.get(ATTEMPT);
-            if (!(raw instanceof String value)) throw new IllegalArgumentException();
-            LocalDate day = LocalDate.parse(value);
-            if (day.isAfter(TwseDailyQuote.marketDate(java.time.Instant.now()))) throw new IllegalArgumentException();
-            Object outcome = values.get(RESULT);
-            String message = "Résultat non confirmé";
-            if ("0".equals(outcome)) message = "Aucun historique confirmé (flux indisponible, ancien ou invalide)";
-            if ("1".equals(outcome)) message = "Un historique confirmé pour cette séance";
-            if ("2".equals(outcome)) message = "Deux historiques confirmés pour cette séance";
-            return "Dernière tentative automatique : " + day + " (Taïwan). " + message + ".";
-        } catch (RuntimeException invalid) { return "État de collecte illisible : vérifier l’horloge et les données locales."; }
+        return state(context, TwseDailyQuote.marketDate(java.time.Instant.now())).detail();
     }
 
     static void refresh(Context context, TwseQuoteActivity.QuoteReader reader, Clock clock,

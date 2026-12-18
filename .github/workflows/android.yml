@@ -117,6 +117,8 @@ jobs:
           java -cp /tmp/orion-twse-test org.orion.radar.TwseCloseOnlyCheck
           javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseRefreshPolicy.java android/tests/TwseRefreshPolicyCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseRefreshPolicyCheck
+          javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseArchiveStatus.java android/tests/TwseArchiveStatusCheck.java
+          java -cp /tmp/orion-twse-test org.orion.radar.TwseArchiveStatusCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Prepare unsigned release (not distributed)
         run: |
