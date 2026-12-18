@@ -49,8 +49,8 @@ a réussi, et conserver le lien exact de cette exécution. Depuis un clone
 neuf de confiance, sans fichiers locaux ignorés préexistants, avec JDK 17, Gradle 8.9, Python 3.11+
 et SDK Android 35 / Build Tools 35.0.0, choisir un dossier privé hors de
 tout dépôt Git. Le code version doit augmenter par rapport au dernier APK
-de distribution réellement signé ; la valeur 3 ci-dessous est un exemple
-de premier candidat, pas une version publiée.
+de distribution réellement signé ; la valeur 5 ci-dessous est un exemple
+de premier candidat admissible, pas une version publiée.
 
 ```sh
 git switch --detach "$ORION_SOURCE_COMMIT"
@@ -325,3 +325,12 @@ Le vérificateur de distribution lie aussi l’APK de référence (version préc
 199 artefacts actifs, 25 030 187 octets au contrôle paginé ; quota global inaccessible. [Runners standard publics gratuits](https://docs.github.com/en/actions/concepts/billing-and-usage). Aucun achat, permission, dépendance, horaire, rétention, fournisseur ou donnée tierce supplémentaire. CI Android exacte du candidat requise avant fusion.
 
 Prochaine reprise : vérifier cette CI, puis poursuivre les parcours intégrés de recherche, analyse et positions avec données autorisées ainsi que la distribution Android durable avec garde privée de clé. Ne pas désinstaller l’ancien APK sans export chiffré vérifié ; aucune activation des alertes automatiques TWSE.
+
+
+## Reprise du 18 décembre — répétition code 5 et test de recréation
+
+PR #146 fusionnée sur `408925497506620e6d3291975f40b031aaf67fd9` après revue de `2d4314f3fc8d77ef92bc3dccd1665c64831a44a6` et [CI push 50398841340](https://github.com/Zanymonkey/Orion/actions/runs/50398841340) verte : préparation code 5, signature jetable, émulateurs API 26/35, widget et continuité debug. La [CI de main 50405373680](https://github.com/Zanymonkey/Orion/actions/runs/50405373680) est en cours au relevé ; ne pas relancer. Aucun candidat de distribution sélectionné, aucune clé durable ni installation physique. La répétition jetable n'est pas une diffusion. Codes 3 et 4 retirés.
+
+Lot suivant : deux régressions instrumentées sur recréation réelle de PositionsActivity après consommation ou annulation de l'association, avec correction de même séance conservée après nouvelle sauvegarde. Remplir le formulaire sans cliquer Modifier après recréation afin de ne pas masquer une réactivation. Aucune modification du code d'exécution ni de la signature. CI exacte obligatoire ; git direct DNS indisponible, Gradle local absent. Aucun achat, permission, dépendance, horaire, rétention ni publication de donnée tierce. Six workflows relus ; 275 artefacts actifs / 41 104 856 octets, quota global inaccessible. Runners publics standard https://docs.github.com/en/actions/concepts/billing-and-usage et licence https://data.gov.tw/en/license revérifiés.
+
+Radar planifié [50405109668](https://github.com/Zanymonkey/Orion/actions/runs/50405109668) réussi à 22:50 UTC : SEC 40 entrées, TWSE 18415 accessible (0 retenue), TPEX 18418 65 codes distincts, GlobeNewswire 403 avec délai jusqu'au 19 décembre 21:53 UTC (ne pas anticiper). TWSE planifié [50313797202](https://github.com/Zanymonkey/Orion/actions/runs/50313797202) réussi indépendamment. Les exécutions Radar restent irrégulières. Suite : vérifier CI exacte de main puis le nouveau test, poursuivre le circuit unique de qualification sans présumer une installation, et contrôler le prochain bulletin après le délai fournisseur. Aucune alerte automatique TWSE brute.
