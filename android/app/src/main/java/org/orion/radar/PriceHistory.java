@@ -37,7 +37,7 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
         String source = text(data, "source", 500);
         if (!currency.matches("[A-Z]{3}")) throw new JSONException("Devise invalide.");
         boolean twseArchive = TWSE_ARCHIVE_SOURCE.equals(source);
-        if (twseArchive && (!("XTAI:2330".equals(symbol) || "XTAI:2317".equals(symbol))
+        if (twseArchive && (!"TWD".equals(HistorySelection.historyCurrency(symbol))
                 || !"TWD".equals(currency) || !Boolean.FALSE.equals(data.opt("adjusted"))
                 || data.has("price_basis"))) {
             throw new JSONException("Métadonnées de l’archive TWSE incompatibles.");

@@ -65,6 +65,43 @@ class PilotHistoryTests(unittest.TestCase):
             self.assertTrue((Path(folder) / f"twse-v3-{TODAY}.json").is_file())
             self.assertTrue((Path(folder) / f"twse-2317-v3-{TODAY}.json").is_file())
 
+    def test_explicit_mediatek_history_preserves_default_pilots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for i in range(15):
+                day = TODAY - timedelta(days=i * 2)
+                raw = fixture(day, "2330", "2317", "2454", "9999")
+                item = collect_twse.parse(raw, TODAY, selected_code="2454")
+                self.assertEqual(item["currency"], "TWD")
+                self.assertEqual(item["rows"][0]["symbol"], "XTAI:2454")
+                self.assertEqual(collect_twse.archive(item, folder, selected_code="2454"), "archived")
+                self.assertEqual(collect_twse.archive(item, folder, selected_code="2454"), "already_archived")
+            data = export_twse_history.history(folder, TODAY, selected_code="2454")
+            self.assertEqual(data["symbol"], "XTAI:2454")
+            self.assertEqual(data["currency"], "TWD")
+            self.assertFalse(data["adjusted"])
+            self.assertNotIn("price_basis", data)
+            self.assertEqual(len(data["bars"]), 15)
+            self.assertEqual(len(list(Path(folder).glob("twse-2454-v3-*.json"))), 15)
+            with self.assertRaises(ValueError):
+                collect_twse.parse(fixture(TODAY, "2330"), TODAY, selected_code="2454")
+            with self.assertRaises(ValueError):
+                collect_twse.parse(raw, TODAY, selected_code="9999")
+            with patch("collect_twse.fetch", return_value=fixture(TODAY, "2330", "2317", "2454")) as fetch:
+                result = collect_twse.collect_pilots(folder, TODAY)
+                self.assertEqual([x["code"] for x in result], ["2317", "2330"])
+                fetch.assert_called_once_with()
+
+    def test_mediatek_explicit_cli_and_inspection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("collect_twse.taipei_today", return_value=TODAY), \
+                    patch("sys.argv", ["collect", "--archive-dir", folder, "--code", "2454"]), \
+                    patch("collect_twse.fetch", return_value=fixture(TODAY, "2454")) as fetch:
+                collect_twse.main()
+                fetch.assert_called_once_with()
+            result = export_twse_history.inspect_archives(folder, TODAY, ["2454"])
+            self.assertEqual(result[0]["status"], "insufficient")
+            self.assertEqual(result[0]["sessions_missing"], 14)
+
     def test_mislabeled_archive_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             item = collect_twse.parse(fixture(TODAY, "2330"), TODAY)

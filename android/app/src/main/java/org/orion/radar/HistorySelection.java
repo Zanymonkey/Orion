@@ -20,11 +20,16 @@ final class HistorySelection {
         return "";
     }
 
+    // MediaTek is verified for private descriptive histories, not the live quote route.
+    static String historyCurrency(String key) {
+        return "XTAI:2454".equals(key) ? "TWD" : pilotCurrency(key);
+    }
+
     // Free imports must not bypass a known price unit. Case folding is used only
     // to enforce the currency restriction, not to establish instrument identity.
     static boolean acceptsCurrency(String expected, String symbol, String actual) {
         if (actual == null || !actual.matches("[A-Z]{3}") || !accepts(expected, actual)) return false;
-        String known = pilotCurrency(symbol == null ? null : symbol.toUpperCase(java.util.Locale.ROOT));
+        String known = historyCurrency(symbol == null ? null : symbol.toUpperCase(java.util.Locale.ROOT));
         return accepts(known, actual);
     }
 

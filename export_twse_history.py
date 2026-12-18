@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from import_ohlc_csv import REPO, write_private_output
-from collect_twse import ARCHIVE_PREFIX, FIRST_LICENSED_SESSION, taipei_today
+from collect_twse import ARCHIVE_PREFIX, FIRST_LICENSED_SESSION, VERIFIED_TWD_CODES, taipei_today
 
 MAX_SESSIONS = 2000
 MAX_SNAPSHOT_BYTES = 16384
@@ -120,7 +120,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.inspect:
-            codes = [args.code] if args.code else sorted(ARCHIVE_PREFIX)
+            codes = [args.code] if args.code else sorted(VERIFIED_TWD_CODES)
             reports = inspect_archives(args.archive_dir, taipei_today(), codes)
             print(json.dumps(dict(pilots=reports), ensure_ascii=False))
             if any(item["status"] == "refused" for item in reports):
