@@ -2,6 +2,51 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-au-nov-labour-full-time-weakness",
+      "published_at": "2026-12-17T00:30:00Z",
+      "title": "Australie : recul marqué de l'emploi à temps plein malgré la baisse du chômage",
+      "summary": "Statistiques de novembre publiées le 17 décembre à 11 h 30 AEDT (01 h 30 CET), rapportées par The Guardian et news.com.au : chômage à 4,8 % contre 4,9 %, emploi total en hausse d'environ 18 000, mais 41 800 emplois à temps plein perdus et 59 700 emplois à temps partiel gagnés. Le PMI composite préliminaire de décembre, publié précédemment, recule à 42,4 contre 46,3. La composition de l'emploi et le PMI signalent une fragilité persistante de la demande intérieure malgré le rebond de l'emploi total, susceptible de peser sur les revenus des ménages, le crédit et les secteurs cycliques. Une politique monétaire moins restrictive pourrait soutenir les obligations souveraines australiennes, sous réserve de l'inflation. Les données détaillées ABS de novembre n'étaient pas directement accessibles lors de la vérification.",
+      "priority": "medium",
+      "sources": [
+        "https://www.theguardian.com/business/2026/dec/17/australia-unemployment-rate-figures-december-economy-jobs-interest-rates-cost-of-living",
+        "https://www.news.com.au/finance/work/unemployment-drops-to-48-per-cent-as-australian-workforce-recovers-in-november/news-story/b776bf4e23310c4abe19d82a25f5309c",
+        "https://www.abs.gov.au/release-calendar/future-releases/202612/rcc_labour",
+        "https://tradingeconomics.com/australia/composite-pmi/news/609933"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Volatilité et révisions de l'enquête emploi, évolution des heures travaillées et de la participation, inflation persistante, réaction incertaine de la RBA. Expositions indirectes : obligations souveraines australiennes, AUD, banques et consommation. Vérifier les tableaux ABS définitifs, les prochains PMI, l'inflation et les décisions de la RBA."
+    },
+    {
+      "id": "2026-12-16-gte-mau-colombia-ecuador-sale-close",
+      "published_at": "2026-12-16T23:08:00Z",
+      "title": "Gran Tierra / Maurel & Prom : cession de 1,33 Md USD finalisée, transfert de dette",
+      "summary": "Communiqué du 16 décembre à 18 h 08 EST (17 décembre 00 h 08 CET) : Gran Tierra confirme la vente de ses activités colombiennes et équatoriennes à une filiale de Maurel & Prom pour environ 1,33 Md USD, dette reprise comprise. Les obligations garanties 2029 et 2031 et le prépaiement pétrolier sont repris par l'acquéreur ; les obligations 2027 sont remboursées. Gran Tierra annonce zéro dette, environ 260 M USD de trésorerie attendue après ajustements et une créance différée non garantie de 65 M USD. Budget 2027 : 60–80 M USD, production 11 000–12 000 bep/j et flux de trésorerie disponible négatif de 47–57 M USD, selon ses hypothèses. Le désendettement réduit le risque financier du vendeur mais concentre son activité sur le Canada et l'Azerbaïdjan ; l'acquéreur gagne des actifs producteurs et reprend des engagements financiers. Le nouveau fait est la clôture effective, distincte de l'accord d'août et des autorisations de décembre.",
+      "priority": "high",
+      "ticker": "NYSE American:GTE, TSX:GTE, LSE:GTE, EURONEXT:MAU",
+      "sources": [
+        "https://mfn.se/one/a/gran-tierra-energy/gran-tierra-energy-inc-completes-sale-of-colombian-and-ecuadorian-businesses-and-announces-fully-funded-debt-free-2027-program-0809407f",
+        "https://www.stocktitan.net/news/GTE/gran-tierra-energy-inc-completes-sale-of-colombian-and-ecuadorian-6h7oyvbcjd4z.html",
+        "https://www.sec.gov/Archives/edgar/data/1273441/000110465926090711/tm2622187d1_ex99-1.htm"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Prix du pétrole et du gaz non couverts en 2027 chez GTE, consommation de trésorerie, échec des forages en Azerbaïdjan, créance différée non garantie exigible le 15 décembre 2027 ; chez M&P, intégration, risque pays, service et refinancement des dettes reprises. Vérifier bilan post-clôture de chaque groupe, production, résultats des deux forages prévus en 2027 et encaissement de la créance."
+    },
+    {
+      "id": "2026-12-16-edit-beam-cas9-option",
+      "published_at": "2026-12-16T22:14:00Z",
+      "title": "Editas Medicine : Beam exerce une option de licence Cas9 de 30 M USD",
+      "summary": "Communiqué du 16 décembre à 17 h 14 EST : Beam exerce une option prévue par le contrat de 2018 pour certains brevets Cas9 et choisit de régler 30 M USD en actions Beam. Editas disposait de 190,2 M USD de trésorerie et titres au 30 septembre et avait déjà annoncé une autonomie financière jusqu'au second semestre 2028. L'opération renforce la monétisation de ses brevets et la flexibilité financière pour le développement d'EDIT-401, sans garantir un allongement de l'autonomie ni de nouveaux revenus récurrents.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EDIT, NASDAQ:BEAM",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/16/3423181/0/en/editas-medicine-announces-beam-therapeutics-exercise-of-cas9-patent-option.html",
+        "https://www.stocktitan.net/news/EDIT/editas-medicine-announces-beam-therapeutics-exercise-of-cas9-patent-o61i6bzy0ygc.html",
+        "https://ir.editasmedicine.com/node/13456"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Paiement en titres et non en espèces, volatilité de Beam, éventuelles restrictions de cession, dilution chez Beam, risque clinique d'EDIT-401. Vérifier réception et liquidité des titres, trésorerie actualisée, données cliniques et éventuelles licences supplémentaires."
+    },
+    {
       "id": "2026-12-16-cemx-new-contract-awards",
       "published_at": "2026-12-16T22:01:00Z",
       "title": "CEMATRIX : 7,1 M de nouveaux marchés de béton cellulaire",
