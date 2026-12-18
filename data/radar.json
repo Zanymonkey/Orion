@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-18T06:41:50.186875+00:00",
+  "checked_at": "2026-12-18T13:57:37.938344+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-18T06:41:50.186875+00:00"
+      "last_ok_at": "2026-12-18T13:57:37.938344+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-18T06:41:50.186875+00:00"
+      "last_ok_at": "2026-12-18T13:57:37.938344+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -25,12 +25,22 @@
       "error_kind": "parse"
     },
     "GlobeNewswire": {
-      "ok": true,
-      "entries": 20,
-      "last_ok_at": "2026-12-18T06:41:50.186875+00:00"
+      "ok": false,
+      "last_ok_at": "2026-12-18T06:41:50.186875+00:00",
+      "error": "HTTPError",
+      "error_kind": "http",
+      "http_status": 403
     }
   },
   "items": [
+    {
+      "id": "1034956f8fa3a1d252788109c956dd511ef3a9b81fd11474bd01068ff5e35312",
+      "title": "ECB wage tracker at 2.7% in 2027",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+      "source": "ECB",
+      "published": "2026-12-18T09:00:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "8180dba282188de8894965218fad4ac6950895f87cb054187a78256b8e3027b4",
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
@@ -767,7 +777,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-18",
-    "last_ok_at": "2026-12-18T06:41:50.186875+00:00",
+    "last_ok_at": "2026-12-18T13:57:37.938344+00:00",
     "distinct_issuer_codes": 81
   }
 }
