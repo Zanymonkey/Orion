@@ -1,4 +1,4 @@
-"""Synthetic checks for the two individually verified Android pilot listings."""
+"""Synthetic checks for the individually verified Android history listings."""
 from datetime import date
 import pathlib
 import subprocess
@@ -18,7 +18,7 @@ class PilotCurrencyTests(unittest.TestCase):
                        today=date(2000, 1, 31), **basis)
 
     def test_pilot_rejects_other_currencies_in_all_price_bases(self):
-        for symbol in ("XTAI:2330", "XTAI:2317", "xtai:2330", " Xtai:2317 "):
+        for symbol in ("XTAI:2330", "XTAI:2317", "XTAI:2454", "xtai:2330", " Xtai:2317 ", " xtai:2454 "):
             for currency in ("USD", "EUR"):
                 for basis in ({}, {"adjusted": True}, {"declared_raw": True}):
                     with self.subTest(symbol=symbol, currency=currency, basis=basis):
@@ -26,7 +26,7 @@ class PilotCurrencyTests(unittest.TestCase):
                             self.convert(symbol, currency, **basis)
 
     def test_pilot_preserves_declared_identity_and_price_basis(self):
-        for symbol in ("XTAI:2330", "XTAI:2317", " xtai:2330 "):
+        for symbol in ("XTAI:2330", "XTAI:2317", "XTAI:2454", " xtai:2330 ", " xtai:2454 "):
             for basis in ({}, {"adjusted": True}, {"declared_raw": True}):
                 with self.subTest(symbol=symbol, basis=basis):
                     result = self.convert(symbol, "TWD", **basis)
@@ -37,7 +37,7 @@ class PilotCurrencyTests(unittest.TestCase):
                     self.assertEqual(result.get("price_basis"), "raw" if basis.get("declared_raw") else None)
 
     def test_no_inferred_currency_for_other_instruments(self):
-        for symbol in ("XNYS:TSM", "NYSE:TSM", "XTAI:9999", "XPAR:2330", "2330"):
+        for symbol in ("XNYS:TSM", "NYSE:TSM", "XTAI:9999", "XPAR:2330", "2330", "XNYS:2454", "2454"):
             with self.subTest(symbol=symbol):
                 self.assertEqual(self.convert(symbol, "USD")["currency"], "USD")
 

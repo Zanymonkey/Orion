@@ -4,6 +4,9 @@ on:
     paths:
       - app.js
       - private-registry.js
+      - private-history.js
+      - test_private_history.js
+      - android/tests/create-twse-archive-fixture.py
       - test_private_registry.js
       - android/tests/create-twse-registry-fixture.py
       - index.html
@@ -52,8 +55,12 @@ jobs:
         run: |
           node --check app.js
           node --check private-registry.js
+          node --check private-history.js
           node --check sw.js
           scratch="$(mktemp -d "$RUNNER_TEMP/orion-registry.XXXXXXXX")"
           trap 'rm -rf -- "$scratch"' EXIT
           python3 -B android/tests/create-twse-registry-fixture.py "$scratch/registry.json"
           node test_private_registry.js "$scratch/registry.json"
+          python3 -B android/tests/create-twse-archive-fixture.py "$scratch/archives"
+          python3 -B export_twse_history.py --archive-dir "$scratch/archives" --output "$scratch/history.json"
+          node test_private_history.js "$scratch/history.json"
