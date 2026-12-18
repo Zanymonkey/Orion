@@ -71,19 +71,18 @@ async function wikiLookup(name,el){
  if(!d.search?.length)el.append('Aucun résultat.');
 }
 
-function calculateHistory(b){
- if(!Array.isArray(b)||b.length<60)throw Error('60 séances minimum');
- for(let i=0;i<b.length;i++){const x=b[i];if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||(i&&x.date<=b[i-1].date)||!['open','high','low','close'].every(k=>Number.isFinite(x[k])&&x[k]>0)||x.low>Math.min(x.open,x.close)||x.high<Math.max(x.open,x.close))throw Error('OHLC ou dates invalides')}
- const c=b.map(x=>x.close), avg=n=>c.length>=n?c.slice(-n).reduce((a,v)=>a+v,0)/n:null;
- const w=a=>a.slice(14).reduce((p,v)=>(p*13+v)/14,a.slice(0,14).reduce((p,v)=>p+v,0)/14);
- const delta=c.slice(1).map((v,i)=>v-c[i]),atr=w(b.slice(1).map((x,i)=>Math.max(x.high-x.low,Math.abs(x.high-c[i]),Math.abs(x.low-c[i])))),g=w(delta.map(x=>Math.max(0,x))),l=w(delta.map(x=>Math.max(0,-x)));
- const close=c.at(-1),support=Math.min(...b.slice(-61,-1).map(x=>x.low)),resistance=Math.max(...b.slice(-61,-1).map(x=>x.high)),stop=Math.min(support,close-2*atr);
- const candidate=atr>0&&avg(20)>avg(50)&&close>support&&close<resistance&&stop>0&&(resistance-close)/(close-stop)>=2;
- return {close,atr,rsi:g===0&&l===0?50:l===0?100:100-100/(1+g/l),sma20:avg(20),sma50:avg(50),sma200:avg(200),support,resistance,candidate,stop,tp1:close+2*(close-stop),tp2:resistance};
-}
 function priceImportView(){
- const sec=document.createElement('section');sec.innerHTML='<h3>Analyse technique locale</h3><p>Importer un JSON autorisé : symbol, currency, source, bars (date, open, high, low, close). Aucun envoi au serveur.</p><input type="file" id="price-file" accept=".json,application/json"><article id="price-result"></article>';main.append(sec);
- $('price-file').onchange=async()=>{const out=$('price-result');try{const f=$('price-file').files[0];if(!f||f.size>5000000)throw Error('Fichier invalide');const d=JSON.parse(await f.text());if(!d.symbol||!d.source||! /^[A-Z]{3}$/.test(d.currency))throw Error('Identité, source et devise requises');const r=calculateHistory(d.bars);out.replaceChildren();const lines=[d.symbol+' · '+d.currency,'Source déclarée : '+d.source,'Dernière séance : '+d.bars.at(-1).date,'Cours : '+fmt(r.close),'RSI : '+fmt(r.rsi),'ATR : '+fmt(r.atr),'MM20 / MM50 : '+fmt(r.sma20)+' / '+fmt(r.sma50),'Support / résistance : '+fmt(r.support)+' / '+fmt(r.resistance)];const age=(Date.now()-Date.parse(d.bars.at(-1).date))/86400000;if(r.candidate&&age>=0&&age<=7&&d.adjusted===true)lines.push('Candidat expérimental : entrée '+fmt(r.close)+' · SL '+fmt(r.stop)+' · TP1 '+fmt(r.tp1)+' · TP2 '+fmt(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');lines.push('Données déclarées par utilisateur, non vérifiées. Pas de validation fondamentale ni de backtest.');for(const line of lines){const p=document.createElement('p');p.textContent=line;out.append(p)}}catch(e){out.textContent=e.message}};
+ const sec=document.createElement('section');sec.innerHTML='<h3>Analyse technique locale</h3><p>Importer un JSON autorisé (15 à 20 000 séances), y compris un export privé TWSE. Aucun envoi au serveur.</p><input type="file" id="price-file" accept=".json,application/json"><article id="price-result"></article>';main.append(sec);
+ const input=sec.querySelector('input'),out=sec.querySelector('article');let revision=0;
+ input.onchange=async()=>{const ticket=++revision;out.textContent='Lecture locale…';try{
+  const f=input.files[0];if(!f||f.size>PrivateHistory.MAX_BYTES)throw Error('Fichier invalide');
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(ticket!==revision||!input.isConnected)return;
+  const now=Date.now(),today=new Date(now).toISOString().slice(0,10),d=PrivateHistory.parse(raw,today),r=PrivateHistory.calculate(d.bars),format=x=>x===null?'indisponible':fmt(x);
+  const lines=[d.symbol+' · '+d.currency,'Source déclarée : '+d.source,d.bars.length+' séances · Dernière séance : '+d.bars.at(-1).date,'Cours : '+format(r.close),'RSI : '+format(r.rsi),'ATR : '+format(r.atr),'MM20 / MM50 : '+format(r.sma20)+' / '+format(r.sma50),'Support / résistance (séances disponibles, hors dernière) : '+format(r.support)+' / '+format(r.resistance)];
+  if(PrivateHistory.planAllowed(d,r,now))lines.push('Candidat expérimental : entrée '+format(r.close)+' · SL '+format(r.stop)+' · TP1 '+format(r.tp1)+' · TP2 '+format(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');
+  if(d.twse)lines.push('Archive TWSE brute : consultation descriptive seulement. Séances manquantes possibles ; aucune comparabilité certifiée.');
+  lines.push('Données déclarées par utilisateur, non vérifiées. Pas de validation fondamentale ni de backtest.');out.replaceChildren();for(const line of lines){const p=document.createElement('p');p.textContent=line;out.append(p)}
+ }catch(e){if(ticket===revision&&input.isConnected)out.textContent=e.message;}finally{if(ticket===revision)input.value='';}};
 }
 
 async function loadStrategicAlerts(el){

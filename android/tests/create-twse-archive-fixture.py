@@ -9,13 +9,13 @@ DAYS = (4, 5, 6, 7, 8, 12, 13, 14, 15, 18, 19, 20, 21, 22, 25)
 
 
 def create(folder, code="2330"):
-    if code not in ("2330", "2317"):
+    if code not in ("2330", "2317", "2454"):
         raise ValueError("Unsupported synthetic pilot code")
-    prefix = "twse-v3-" if code == "2330" else "twse-2317-v3-"
+    prefix = {"2330": "twse-v3-", "2317": "twse-2317-v3-", "2454": "twse-2454-v3-"}[code]
     folder.mkdir()
     for i, day in enumerate(DAYS):
         session = date(2021, 1, day).isoformat()
-        close = (111 if code == "2330" else 211) + i
+        close = {"2330": 111, "2317": 211, "2454": 311}[code] + i
         document = {
             "fixture": "SYNTHETIC AND NOT MARKET DATA",
             "schema": "orion.twse.session.v3",
