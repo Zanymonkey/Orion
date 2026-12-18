@@ -1,7 +1,99 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T21:58:52Z",
+  "updated_at": "2026-12-18T22:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-18-thh-offering-close",
+      "published_at": "2026-12-18T22:38:00Z",
+      "title": "TryHard Holdings : dilution majeure après clôture du placement",
+      "summary": "Le groupe japonais a levé 5,45 M USD bruts en émettant 5 millions d'actions et 20 millions de bons à 0,01 USD, tous exercés à la clôture. Le nombre d'actions ordinaires atteint 30 025 929, contre environ 5,03 millions avant l'opération. Le financement renforce la liquidité mais réduit fortement la part des anciens actionnaires; la société perd le statut Nasdaq de société contrôlée.",
+      "priority": "high",
+      "ticker": "NASDAQ:THH",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374471-tryhard-holdings-limited-announces-pricing-and-closing-of-the-public-offering-of-ordinary-shares-and-common-warrants/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Utilisation des fonds, rentabilité des activités, gouvernance, liquidité boursière; vérifier les documents SEC et le capital entièrement dilué."
+    },
+    {
+      "id": "2026-12-18-pharmala-jupiter-license-termination",
+      "published_at": "2026-12-18T22:28:00Z",
+      "title": "PharmAla : récupération des droits américains sur ALA-002",
+      "summary": "À la suite de la fusion Jupiter/Vibes du 17 décembre, la licence américaine ALA-002 est résiliée. PharmAla récupère les droits et doit recevoir 250 000 USD en numéraire et des titres préférentiels Jupiter valorisés contractuellement à 350 000 USD. Le laboratoire peut rechercher de nouveaux partenaires mais reprend le risque de développement.",
+      "priority": "medium",
+      "ticker": "CSE:MDMA / OTCQB:MDXXF / NASDAQ:JUNS",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374464-pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002/"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Encaissement, liquidité et valeur des titres reçus, financement clinique, autorisations, nouveaux partenaires; aucune commercialisation garantie."
+    },
+    {
+      "id": "2026-12-18-ecopetrol-moodys-affirmation-negative",
+      "published_at": "2026-12-18T22:21:00Z",
+      "title": "Ecopetrol : Moody’s confirme Ba2, perspective négative",
+      "summary": "Moody’s confirme Ba2 et la qualité de crédit intrinsèque b1, malgré une perspective négative liée notamment au souverain colombien. Le refinancement obligataire de 2 Md USD en novembre a réduit le risque à court terme; les créances sur le fonds de stabilisation des carburants atteignaient environ 11,4 billions COP en septembre. Une dégradation souveraine pourrait peser sur le crédit du groupe malgré l'amélioration de ses ratios.",
+      "priority": "medium",
+      "ticker": "NYSE:EC / BVC:ECOPETROL",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374461-moody-s-affirms-ecopetrol-s-global-and-standalone-credit-ratings-at-ba2-and-b1-respectively/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Paiements publics, dette souveraine, prix du pétrole, réserves, liquidité; vérifier le paiement prévu de 1,56 billion COP avant fin mars 2027. Pas de baisse de note annoncée."
+    },
+    {
+      "id": "2026-12-18-cprt-new-credit-facilities",
+      "published_at": "2026-12-18T22:20:00Z",
+      "title": "Copart : 2,25 Md USD de nouveaux financements engagés",
+      "summary": "Copart augmente de 500 M USD sa ligne renouvelable à 1,75 Md USD et conclut un prêt senior non garanti de 1,75 Md USD échéance décembre 2029. Les nouveaux engagements totalisent 2,25 Md USD et peuvent soutenir l'investissement ou d'autres usages généraux, sans projet d'acquisition annoncé.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CPRT",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374460-copart-announces-500-million-upsize-of-revolving-credit-facility-and-new-1-75-billion-term-loan-a/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Tirages effectifs, dette nette, taux SOFR et marge, allocation du capital; consulter le prochain 8-K."
+    },
+    {
+      "id": "2026-12-18-hims-novo-glemway-distribution",
+      "published_at": "2026-12-18T22:10:00Z",
+      "title": "Hims & Hers : distribution du nouveau traitement Glemway de Novo",
+      "summary": "Hims & Hers annonce l'intégration de Glemway dans son offre américaine, avec expéditions prévues début janvier 2027. Cette mise en œuvre du partenariat existant constitue un débouché numérique pour Novo et une diversification de l'offre de Hims. L'approbation FDA elle-même date du 17 décembre et n'est pas nouvelle.",
+      "priority": "medium",
+      "ticker": "NYSE:HIMS / NYSE:NVO",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374454-hims-and-hers-adds-novo-s-glemway-to-weight-loss-offering-following-fda-approval/",
+        "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Disponibilité, conditions commerciales non divulguées, marges, concurrence, rétention et conformité; lancement effectif à vérifier."
+    },
+    {
+      "id": "2026-12-18-heps-voluntary-delisting",
+      "published_at": "2026-12-18T22:00:00Z",
+      "title": "Hepsiburada : projet de retrait volontaire du Nasdaq",
+      "summary": "Le conseil du groupe turc a approuvé le retrait de ses ADS et la désinscription SEC. Dépôt Form 25 visé vers le 28 décembre 2026 et retrait vers le 7 janvier 2027; le programme ADS doit également prendre fin. Aucune autre cotation ni négociation OTC n'est garantie, ce qui expose les minoritaires à une perte majeure de liquidité et de transparence.",
+      "priority": "high",
+      "ticker": "NASDAQ:HEPS",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374435-hepsiburada-announces-intent-to-delist-american-depositary-shares-from-nasdaq-and-deregister-with-the-sec/"
+      ],
+      "horizon": "Immédiat–24 mois",
+      "risks": "Calendrier Form 25 et Form 15, modalités du dépositaire, capacité de cession, liquidité et information financière après retrait."
+    },
+    {
+      "id": "2026-12-18-nzec-placement-close",
+      "published_at": "2026-12-18T22:00:00Z",
+      "title": "New Zealand Energy : financement du stockage gazier et des puits",
+      "summary": "Clôture du placement de 3 M CAD par émission de 8 571 428 actions à 0,35 CAD. Le capital atteint 64 441 614 actions; les fonds soutiennent le projet de stockage gazier Tariki, des interventions sur puits et la production durable de Tariki 5A. Les nouvelles actions représentent environ 13,3 % du capital après opération.",
+      "priority": "medium",
+      "ticker": "TSXV:NZ",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374446-new-zealand-energy-corp-closes-c-3-million-private-placement/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Acceptation définitive TSXV, exécution industrielle, capacité de stockage, production et nouveaux besoins de financement."
+    },
     {
       "id": "2026-12-18-luca-cozamin-technical-disclosure",
       "published_at": "2026-12-18T21:30:00Z",
@@ -586,100 +678,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Vérifier approbation TSXV, tirage et remboursement effectifs, taux variable, paiement final de 50 % du principal, sûretés et dilution du programme ATM."
-    },
-    {
-      "id": "2026-12-18-saab-brazil-gripen-contract-amendment",
-      "published_at": "2026-12-18T12:30:00Z",
-      "title": "Saab : extension du contrat aéronautique brésilien pour 22,6 Md SEK",
-      "summary": "Saab annonce un avenant signé avec le gouvernement brésilien d’une valeur d’environ 22,6 milliards SEK, portant le programme de 36 à 52 appareils, avec des livraisons jusqu’en 2036. La diversification géographique du carnet de commandes et la coopération avec les industriels brésiliens renforcent la visibilité à long terme de la chaîne aéronautique.",
-      "priority": "high",
-      "ticker": "SAAB.B (Stockholm)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373826-saab-signs-contract-amendment-for-gripen-for-brazil/",
-        "https://www.prnewswire.com/news-releases/saab-signs-contract-amendment-for-gripen-for-brazil-302971725.html"
-      ],
-      "horizon": "2 à 10 ans",
-      "risks": "Vérifier calendrier de reconnaissance du chiffre d’affaires, capacité industrielle, financement, change et marge contractuelle. Le montant du contrat ne constitue pas un bénéfice."
-    },
-    {
-      "id": "2026-12-18-iren-ercot-batch-zero-32gw",
-      "published_at": "2026-12-18T12:01:00Z",
-      "title": "IREN : 3,2 GW de projets texans classés Base Load par le processus ERCOT",
-      "summary": "Les partenaires électriques d’IREN confirment l’inclusion de quatre projets totalisant 3,2 GW dans la catégorie Base Load du processus Batch Zero, dont 2 GW à Sweetwater et un nouveau projet de 0,6 GW à Roscoe. Le campus Childress dispose déjà de 0,6 GW. Signal convergent avec Galaxy Digital sur l’importance de l’accès électrique pour les centres de données IA, avec retombées potentielles sur les réseaux et équipements thermiques.",
-      "priority": "high",
-      "ticker": "IREN (NASDAQ)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373784-iren-confirms-3-2gw-of-texas-projects-included-in-ercot-batch-zero-base-load/"
-      ],
-      "horizon": "12 à 60 mois",
-      "risks": "Ce classement n’équivaut pas à une mise sous tension ni à des contrats clients. Vérifier autorisations, calendrier de raccordement, financement, coûts et 0,15 GW supplémentaires de Childress non inclus."
-    },
-    {
-      "id": "2026-12-18-shaz-brookfield-gpu-debt-400m",
-      "published_at": "2026-12-18T12:00:00Z",
-      "title": "Sharon AI : financement garanti par GPU de 400 M USD auprès de Brookfield",
-      "summary": "Sharon AI annonce une facilité de dette senior garantie de 400 M USD portée par un véhicule dédié et adossée aux GPU et aux flux clients contractuels. Le groupe annonce aussi avoir déployé un cluster de 8 000 GPU B300 à Sydney. La structure illustre l’essor du financement adossé aux actifs informatiques et la croissance des capacités IA australiennes.",
-      "priority": "high",
-      "ticker": "SHAZ (NASDAQ)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373783-sharon-ai-secures-us-400-million-gpu-backed-debt-facility-with-brookfield/"
-      ],
-      "horizon": "12 à 36 mois",
-      "risks": "Vérifier clôture et tirage effectifs, coût de dette, clauses, concentration clients, obsolescence des GPU, réception et facturation des équipements. Le programme de plus de 68 000 GPU reste un objectif."
-    },
-    {
-      "id": "2026-12-18-csg-supply-disruption-guidance-cut",
-      "published_at": "2026-12-18T11:41:00Z",
-      "title": "Czechoslovak Group : abaissement des prévisions après rupture d’approvisionnement",
-      "summary": "CSG abaisse ses perspectives 2026 après un arrêt de production chez un fournisseur turc à la suite d’un séisme et des contraintes de capacité dans sa chaîne d’approvisionnement. Le scénario défavorable de chiffre d’affaires est désormais de 6,8 Md€ contre une ancienne fourchette de 7,4–7,6 Md€ ; marge EBIT opérationnelle attendue à 18,5–20 %, contre environ 21 %. Le groupe attribue environ 70 % du manque à gagner attendu aux perturbations en Turquie et indique que le carnet de commandes est inchangé, avec des livraisons reportées à 2027. Risque de décalage des encaissements et de pression sur les marges ; signal de concentration du risque fournisseur dans la défense européenne.",
-      "priority": "high",
-      "ticker": "CSG (Euronext Amsterdam)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373738-update-on-2026-guidance-following-supply-chain-disruption/"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Le scénario de 6,8 Md€ n’est pas un résultat définitif. Vérifier reprise du fournisseur, calendrier des livraisons, coûts, trésorerie et résultats du 16 mars 2027. Aucun nouveau contrat pour un fournisseur alternatif n’est confirmé."
-    },
-    {
-      "id": "2026-12-18-ttgi-recapitalization-first-tranche",
-      "published_at": "2026-12-18T11:30:00Z",
-      "title": "Turnium Technology : première tranche de recapitalisation et coupon relevé à 18 %",
-      "summary": "Turnium annonce le règlement de 2,995 M CAD de dette non garantie via actions et bons de souscription, une première tranche de dette garantie de 500 000 CAD et un placement de 389 125 CAD. Le coupon de sa dette garantie existante de 4,65 M CAD passe de 16 % à 18 %, avec six mois d’intérêts payables en titres. La première tranche confirme une exécution partielle du plan annoncé en novembre. Réduction de la pression immédiate sur la trésorerie, mais risque de dilution et coût du capital élevé.",
-      "priority": "medium",
-      "ticker": "TTGI (TSXV), E48 (Francfort)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373727-ttgi-provides-an-update-on-the-recapitalization-plan-to-strengthen-the-balance-sheet/"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Approbations boursières, clôture des tranches restantes, trésorerie, rang des créanciers, dilution et éventuel changement de contrôle. Le financement partiel ne démontre pas la solvabilité durable."
-    },
-    {
-      "id": "2026-12-18-mair-ebmpapst-acquisition-close",
-      "published_at": "2026-12-18T11:24:00Z",
-      "title": "Madison Air : acquisition finalisée du groupe allemand ebm-papst",
-      "summary": "Madison Air confirme le rachat du spécialiste de la ventilation ebm-papst. Le prix d’entreprise effectif annoncé en août était d’environ 5 Md USD, après prise en compte d’économies fiscales attendues. Le groupe maintient un objectif de synergies annualisées de 160 M USD en troisième année. L’opération élargit son accès aux marchés européens et asiatiques, notamment refroidissement des centres de données, salles propres, réfrigération et ventilation industrielle. La nouveauté est la finalisation et non l’annonce initiale du rachat.",
-      "priority": "high",
-      "ticker": "MAIR (NYSE)",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/madison-air-and-ebm-papst-begin-new-chapter-following-acquisition-302971684.html",
-        "https://stockanalysis.com/news/pr/373723-madison-air-and-ebm-papst-begin-new-chapter-following-acquisition/",
-        "https://madison.net/madison-air-to-acquire-ebm-papst-expanding-return-on-air-capabilities-and-accelerating-durable-growth-in-air-quality-solutions/"
-      ],
-      "horizon": "12 à 48 mois",
-      "risks": "Intégration, coûts de financement, levier, réalisation des synergies, concurrence et cycle d’investissement dans les centres de données. Vérifier le prix final, le bilan consolidé et la trajectoire de désendettement."
-    },
-    {
-      "id": "2026-12-18-tklf-h1fy27-return-to-profit",
-      "published_at": "2026-12-18T11:00:00Z",
-      "title": "Tokyo Lifestyle : retour au bénéfice, mais forte croissance du besoin en fonds de roulement",
-      "summary": "Le distributeur japonais de produits de beauté et de santé publie au S1 2027 un chiffre d’affaires de 309,6 M USD (+62,6 %), un résultat opérationnel de 12,2 M USD et un bénéfice net de 5,1 M USD contre une perte de 0,9 M USD un an plus tôt. Le flux opérationnel est positif à 11,1 M USD, mais les créances clients augmentent de 99,6 M USD et les dettes fournisseurs de 137,9 M USD sur le semestre. Potentiel de croissance commerciale, avec dépendance au crédit fournisseur et risque de trésorerie.",
-      "priority": "medium",
-      "ticker": "TKLF (NASDAQ)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373710-tokyo-lifestyle-co-ltd-reports-first-six-months-of-fiscal-year-2027-financial-results/"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Comptes non audités ; vérifier encaissement des créances, concentration des clients et fournisseurs, stocks, change, dette et liquidité. Trésorerie de 2,49 M USD au 30 septembre ; ne pas extrapoler le rythme de croissance."
     }
   ]
 }
