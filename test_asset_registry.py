@@ -1,4 +1,7 @@
 import json
+import csv
+import io
+from datetime import date
 import pathlib
 import tempfile
 import unittest
@@ -126,6 +129,70 @@ class RegistryTests(unittest.TestCase):
         for code in (301, 302, 303, 307, 308):
             with self.subTest(code=code):
                 self.assertIsNone(handler.redirect_request(req, None, code, "redirect", {}, "https://example.invalid/"))
+
+    
+def twse_fixture(*rows):
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream)
+    writer.writerow(registry.collect_twse.HEADER)
+    for roc, code, name in rows:
+        writer.writerow([roc, code, name, "1", "2", "10", "20", "9", "15", "1", "2"])
+    return stream.getvalue().encode("utf-8")
+
+
+class TwseRegistryTests(unittest.TestCase):
+    today = date(2026, 12, 18)
+
+    def test_identity_only_and_leading_zero(self):
+        raw = twse_fixture(("1151217", "2330", "台積電"), ("1151217", "0050", "Synthetic ETF"))
+        day, assets = registry.twse_identities(raw, self.today)
+        self.assertEqual(day, date(2026, 12, 17))
+        self.assertEqual(assets, [
+            dict(name="Synthetic ETF", ticker="0050", market="XTAI"),
+            dict(name="台積電", ticker="2330", market="XTAI")])
+        self.assertNotIn("currency", assets[0])
+
+    def test_refuse_malformed_or_ambiguous_snapshot(self):
+        good = ("1151217", "2330", "Example")
+        for rows in ((), (good, good), (good, ("1151218", "0050", "Other")),
+                     (("1151219", "2330", "Example"),), (("1060522", "2330", "Example"),),
+                     (("1150230", "2330", "Example"),), (("1151217", "50", "Example"),),
+                     (("1151217", "2330", "bad\\nname"),), (("1151217", "2330", ""),)):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                registry.twse_identities(twse_fixture(*rows), self.today)
+        with self.assertRaises(ValueError):
+            registry.twse_identities(b"not csv", self.today)
+        with patch.object(registry.collect_twse, "MAX_BYTES", 1), self.assertRaises(ValueError):
+            registry.twse_identities(twse_fixture(good), self.today)
+        with patch.object(registry, "MAX_ENTRIES", 1), self.assertRaises(ValueError):
+            registry.twse_identities(twse_fixture(good, ("1151217", "0050", "Other")), self.today)
+
+    def test_private_export_and_provenance(self):
+        raw = twse_fixture(("1151217", "0050", "Synthetic ETF"))
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=raw) as fetch, patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
+            out = pathlib.Path(root) / "registry.json"
+            self.assertEqual(registry.export_twse(out), 1)
+            fetch.assert_called_once_with()
+            saved = out.read_bytes()
+            payload = json.loads(saved)
+            self.assertEqual(payload["assets"], [dict(name="Synthetic ETF", ticker="0050", market="XTAI")])
+            self.assertIn("2026-12-17", payload["source"])
+            self.assertIn(registry.sha256(raw).hexdigest(), payload["source"])
+            self.assertIn("11549", payload["source"])
+            fetch.return_value = b"invalid"
+            with self.assertRaises(ValueError):
+                registry.export_twse(out)
+            self.assertEqual(out.read_bytes(), saved)
+            self.assertEqual(list(pathlib.Path(root).iterdir()), [out])
+
+    def test_refuse_checkout_before_network(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch") as fetch:
+            folder = pathlib.Path(root)
+            (folder / ".git").symlink_to(folder / "missing")
+            for output in (registry.REPO / "data/assets.json", folder / "registry.json"):
+                with self.assertRaises(ValueError):
+                    registry.export_twse(output)
+            fetch.assert_not_called()
 
 
 if __name__ == "__main__":

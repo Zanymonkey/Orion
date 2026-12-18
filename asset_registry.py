@@ -1,12 +1,18 @@
-"""Private SEC ticker registry export. No public dataset or contact logging."""
+"""Private SEC or TWSE identity registry export. No public dataset or contact logging."""
 import argparse
+import csv
+import io
+import re
+from hashlib import sha256
 import json
 import os
 import pathlib
 import tempfile
 import unicodedata
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+
+import collect_twse
 
 URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 MAX_BYTES = 20_000_000
@@ -67,7 +73,7 @@ def private_output(value):
         raise ValueError("Output must not be a symlink")
     p = requested.resolve()
     # Reject the source checkout and other Git worktrees, including symlink targets.
-    if p == REPO or REPO in p.parents or any((parent / ".git").exists() for parent in p.parents):
+    if p == REPO or REPO in p.parents or any((parent / ".git").exists() or (parent / ".git").is_symlink() for parent in p.parents):
         raise ValueError("Output must be outside Git worktrees")
     if p.exists() and not p.is_file():
         raise ValueError("Output must be a regular file")
@@ -85,7 +91,11 @@ def export(path, contact):
     if len(raw) > MAX_BYTES:
         raise ValueError("SEC response too large")
     assets = transform(json.loads(raw))
-    payload = json.dumps({"source": URL, "updated_at": datetime.now(timezone.utc).isoformat(), "assets": assets}, ensure_ascii=False).encode("utf-8")
+    return write_export(path, p, assets, URL)
+
+
+def write_export(path, p, assets, source):
+    payload = json.dumps({"source": source, "updated_at": datetime.now(timezone.utc).isoformat(), "assets": assets}, ensure_ascii=False).encode("utf-8")
     if len(payload) > MAX_EXPORT_BYTES:
         raise ValueError("Registry exceeds Android byte limit")
     if private_output(path) != p:
@@ -105,13 +115,52 @@ def export(path, contact):
     return len(assets)
 
 
+def twse_identities(raw, today):
+    """The daily file identifies listings, not currency, adjustment or security type."""
+    if len(raw) > collect_twse.MAX_BYTES:
+        raise ValueError("TWSE response too large")
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+    if tuple(next(reader, ())) != collect_twse.HEADER:
+        raise ValueError("Unexpected TWSE schema")
+    day, seen, assets = None, set(), []
+    for row in reader:
+        if not row:
+            continue
+        if len(row) != len(collect_twse.HEADER) or len(seen) >= min(collect_twse.MAX_ROWS, MAX_ENTRIES):
+            raise ValueError("Invalid TWSE row or registry limit")
+        roc, code, name = row[:3]
+        if not re.fullmatch(r"[0-9]{7}", roc) or not re.fullmatch(r"[0-9A-Z]{4,8}", code):
+            raise ValueError("Invalid TWSE date or ticker")
+        session = date(int(roc[:3]) + 1911, int(roc[3:5]), int(roc[5:7]))
+        if (session < collect_twse.FIRST_LICENSED_SESSION or session > today
+                or (day is not None and session != day) or code in seen):
+            raise ValueError("Invalid TWSE session or duplicate ticker")
+        day = session
+        seen.add(code)
+        assets.append(dict(name=clean_identity(name, 300), ticker=code, market="XTAI"))
+    if not assets:
+        raise ValueError("Empty TWSE registry")
+    return day, sorted(assets, key=lambda row: row["ticker"])
+
+
+def export_twse(path):
+    p = private_output(path)
+    raw = collect_twse.fetch()
+    day, assets = twse_identities(raw, collect_twse.taipei_today())
+    source = (f"TWSE dataset 11549 | {collect_twse.DATASET} | session {day} | "
+              f"Open Government Data License 1.0 | {collect_twse.LICENSE} | "
+              f"CSV SHA-256 {sha256(raw).hexdigest()} | identities only")
+    return write_export(path, p, assets, source)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, help="Private JSON path outside all Git worktrees")
+    parser.add_argument("--twse", action="store_true", help="Export identities only from the official TWSE daily snapshot instead of SEC")
     args = parser.parse_args()
     try:
-        count = export(args.output, os.environ.get("SEC_CONTACT", "").strip())
-    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+        count = export_twse(args.output) if args.twse else export(args.output, os.environ.get("SEC_CONTACT", "").strip())
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, csv.Error) as exc:
         # Do not log request headers, contact, paths or provider response contents.
         raise SystemExit("Private export failed: " + type(exc).__name__) from None
     print(f"Private registry exported: {count} identities")
