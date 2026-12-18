@@ -2,6 +2,48 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-nex-viakable-revised-financing",
+      "published_at": "2026-12-18T06:38:00Z",
+      "title": "Nexans : financement de Viakable revu et entrée prévue de Xignux au capital",
+      "summary": "Nexans ramène l'augmentation de capital avec droits préférentiels envisagée de 2,1 à 1,5 Md EUR. Xignux s'engage à investir environ 350 M EUR pour une participation estimée à 5,5 %. Le groupe prévoit 650 M EUR de capital hybride et 1,7 Md EUR d'obligations senior, contre 2 Md EUR initialement. L'acquisition de Viakable, annoncée le 9 décembre pour 4,4 Md USD, renforce l'exposition aux réseaux électriques nord-américains. Le vendeur devient partenaire financier, mais le coût du capital hybride et les synergies restent déterminants.",
+      "priority": "high",
+      "ticker": "NEX",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373628-nexans-announces-revised-financing-structure-for-the-viakable-acquisition-xignux-to-become-a-shareholder-in-nexans/",
+        "https://www.nexans.com/fr/information-reglementee/nexans-va-acquerir-viakable/"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Dilution, coût et conditions de l'hybride, intégration, change, dette et autorisations. Vérifier l'assemblée du 28 janvier 2027, la réalisation prévue au T2 2027 et le levier cible inférieur à 1,5x fin 2029 ; objectifs non garantis."
+    },
+    {
+      "id": "2026-12-18-fde-hedging-audit-strategic-reset",
+      "published_at": "2026-12-18T06:00:00Z",
+      "title": "La Française de l'Énergie : audit de sur-couverture et nouvelle trajectoire financière",
+      "summary": "L'audit externe préliminaire attribue principalement l'incident gazier au non-respect de la politique de couverture et à des contrôles insuffisants. Sur la perte plafonnée à 43,9 M EUR annoncée le 2 décembre, 41,3 M EUR restent à régler, dont 26,9 M EUR d'exposition résiduelle de sur-couverture. FDE annonce un recentrage sur le méthane de mine et le gaz renouvelable, avec développement de l'hydrogène naturel via financements dédiés. Trésorerie de 26 M EUR au 25 novembre ; capex net prévu de 27 M EUR d'ici fin 2027. Objectifs de CA/EBITDA : 37/15 M EUR en FY2027 et 50/20 M EUR en FY2028. Le recentrage pourrait soutenir les flux de trésorerie, mais la dette de couverture reste un risque majeur.",
+      "priority": "high",
+      "ticker": "FDE",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373627-la-francaise-de-l-energie-fde-announces-its-strategic-refocusing-and-confirms-a-new-financial-trajectory-through-to-2028/",
+        "https://financialfilings.com/filings/la-francaise-de-lenergie/annual-report-esef/2026/77280288/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Audit préliminaire, négociation du règlement, liquidité, dette de projet en discussion, calendrier de Halsa et autorisations. Vérifier accord de paiement, trésorerie actualisée, contrôle interne et CA semestriel du 26 janvier 2027. Les objectifs ne sont pas acquis."
+    },
+    {
+      "id": "2026-12-18-boj-rate-hike-150",
+      "published_at": "2026-12-18T02:53:00Z",
+      "title": "Banque du Japon : taux directeur relevé à 1,50 % et poursuite conditionnelle du resserrement",
+      "summary": "Décision officielle du 18 décembre à 11 h 53 JST (03 h 53 à Paris), confirmée après la précédente veille : hausse de 25 points de base, de 1,25 % à 1,50 %, par 7 voix contre 2, applicable le 21 décembre. Plus haut depuis 1995. La BoJ juge les conditions financières encore accommodantes et envisage de nouvelles hausses selon l'économie et les prix. Le coût du financement en yen augmente ; un débouclage des opérations de portage et des rapatriements de capitaux pourraient peser sur les obligations mondiales et les actifs à levier. Les banques japonaises pourraient bénéficier de marges d'intérêt accrues, sous réserve du coût des dépôts et du risque de crédit.",
+      "priority": "high",
+      "sources": [
+        "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "https://apnews.com/article/655a56fd3df89ad97fb37e604f8f859c",
+        "https://www.ft.com/content/d7637fa3-197f-4c83-9b13-5ce3d6488898"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Hausse largement anticipée ; aucun mouvement de change ou flux de capitaux n'est garanti. Deux votes dissidents, faiblesse du yen, prix de l'énergie, pertes latentes obligataires et coût de refinancement. Vérifier la conférence du gouverneur à 07 h 30 (Paris), les rendements JGB, les flux de capitaux et les prochaines orientations."
+    },
+    {
       "id": "2026-12-18-iaux-cove-feasibility-reserves",
       "published_at": "2026-12-18T02:41:00Z",
       "title": "i-80 Gold : premières réserves de Cove, mais rentabilité sensible au cours de l’or",
