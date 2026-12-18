@@ -2179,7 +2179,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(primary && TwseDailyQuote.URL.equals(url), "Only the official synthetic reader");
                     return new TwseQuoteActivity.Csv(csv, hexFixture('a'));
                 }, clock, () -> true);
-                check(calls[0] == session + 1, "One read for both listings per fixture day");
+                check(calls[0] == session + 1, "One read for both listings per fixture day: "
+                        + day + ", expected " + (session + 1) + ", got " + calls[0]
+                        + ", reserved " + prefs.getAll().get(TwseArchiveStatus.ATTEMPT));
                 if (i == 14) {
                     check(!TwseQuoteActivity.historyStatus(context, "2317", day).ready(),
                             "Missing listing remains below threshold");
@@ -2542,6 +2544,17 @@ public final class RuntimeSmoke extends Instrumentation {
                 checkFxWidgetCache(getTargetContext());
                 checkWidgetSettingsIsolation(getTargetContext());
             });
+            // The public JobService uses the real clock and the same opt-in/attempt
+            // preferences. A running job could reserve today's session while the
+            // historical fixtures are enabled, suppressing the next synthetic day.
+            // Fresh CI install, no launcher widget or MainActivity started yet.
+            JobScheduler archiveScheduler = getTargetContext().getSystemService(JobScheduler.class);
+            check(archiveScheduler != null && archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
+                    "No scheduled public refresh before synthetic archive checks");
+            checkTwseArchiveRefresh();
+            checkTwseAutomaticAnalysis();
+            check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
+                    "Synthetic archive checks do not schedule a public refresh");
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
@@ -2637,8 +2650,6 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
             checkTwseQuoteCache();
-            checkTwseArchiveRefresh();
-            checkTwseAutomaticAnalysis();
             checkTwsePositionAssociation(getTargetContext());
             checkTwseRefresh(getTargetContext());
             checkTwseBasis(getTargetContext());
