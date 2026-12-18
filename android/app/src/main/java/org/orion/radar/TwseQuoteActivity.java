@@ -66,7 +66,7 @@ public final class TwseQuoteActivity extends Activity {
         root.setBackgroundColor(0xff101b2c);
         scroll.addView(root);
         label(root, LABEL).setTextSize(22);
-        label(root, "Clôtures en TWD : TSMC (2330) et Hon Hai (2317, consultation seule). Le code saisi reste sur le téléphone.");
+        label(root, "Clôtures en TWD : TSMC (2330), Hon Hai (2317) et MediaTek (2454). Les deux derniers sont en consultation seule. Le code saisi reste sur le téléphone.");
         EditText code = new EditText(this);
         code.setSingleLine(true);
         code.setHint("Code TWSE, par exemple 2330");
@@ -83,10 +83,10 @@ public final class TwseQuoteActivity extends Activity {
         root.addView(code);
         Button analysis = new Button(this);
         analysis.setText("Analyser un historique autorisé pour ce code");
-        analysis.setEnabled(!HistorySelection.pilotKeyForCode(code.getText().toString()).isEmpty());
+        analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
         analysis.setOnClickListener(v -> {
-            String key = HistorySelection.pilotKeyForCode(code.getText().toString());
-            if (!key.isEmpty()) startActivity(ResearchActivity.forPilotSelection(this, key));
+            String key = HistorySelection.historyKeyForCode(code.getText().toString());
+            if (!key.isEmpty()) startActivity(ResearchActivity.forSelection(this, key));
         });
         root.addView(analysis);
         label(root, "Import OHLC séparé en TWD. Les lectures principales réussies conservent aussi jusqu’à 250 séances par titre sur cet appareil, sans requête supplémentaire. Analyse locale à partir de 15 séances, sans plan ni alerte automatique.");
@@ -110,7 +110,7 @@ public final class TwseQuoteActivity extends Activity {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 associate.setEnabled(false);
                 associate.setOnClickListener(null);
-                analysis.setEnabled(code.isEnabled() && !HistorySelection.pilotKeyForCode(s.toString()).isEmpty());
+                analysis.setEnabled(code.isEnabled() && !HistorySelection.historyKeyForCode(s.toString()).isEmpty());
                 result.setText("");
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -160,7 +160,7 @@ public final class TwseQuoteActivity extends Activity {
                     result.setText(value.text());
                     load.setEnabled(true);
                     code.setEnabled(true);
-                    analysis.setEnabled(!HistorySelection.pilotKeyForCode(code.getText().toString()).isEmpty());
+                    analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
                     cached.setEnabled(true);
                     forget.setEnabled(true);
                     TwseDailyQuote q = value.quote();

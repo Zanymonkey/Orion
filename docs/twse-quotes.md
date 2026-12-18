@@ -1,13 +1,13 @@
 # Cotations TWSE de fin de séance (Android)
 
 Dans ORION Android, choisir **Consulter une clôture TWSE (Taïwan)**, saisir un
-`2330` (TSMC) ou `2317` (Hon Hai), puis **Lire la dernière séance publiée**. L’écran
+`2330` (TSMC), `2317` (Hon Hai) ou `2454` (MediaTek), puis **Lire la dernière séance publiée**. L’écran
 affiche l’ouverture, les plus haut et bas, la clôture en TWD et la date locale
 de la séance. Un résultat vieux de plus de quatre jours calendaires est
 signalé comme ancien ; ce seuil ne modélise pas les jours fériés.
 
 Le CSV ne contient pas la devise. Seules les actions ordinaires locales
-de TSMC (`2330`) et Hon Hai (`2317`) sont affichées en TWD. Hon Hai est
+de TSMC (`2330`), Hon Hai (`2317`) et MediaTek (`2454`) sont affichées en TWD. Hon Hai et MediaTek sont
 en consultation seule ; l’association au portefeuille et le secours
 restent limités au pilote TSMC. Pour les autres codes, ORION indique
 que la devise n’est pas vérifiée, sans requête réseau. Certains ETF sont
@@ -196,3 +196,8 @@ Dans les réglages des volets du widget Android, cocher volontairement **Collect
 ### 18 décembre — résultat daté de collecte dans le widget (candidat)
 
 Le volet facultatif commence par le résultat de la dernière tentative automatique à Taïwan : 0/2, 1/2 ou 2/2 historiques confirmés, ou résultat non confirmé, avec sa date. Un résultat absent, une collecte désactivée ou un état illisible ne sont jamais présentés comme une collecte réussie. Les nombres et dates de séances conservées restent séparés de la tentative ; ni l'un ni l'autre ne prouve la fraîcheur ou la continuité. Le seuil de 15 séances est inchangé. En taille compacte ou police agrandie, ouvrir ORION pour consulter les détails qui ne tiennent pas dans le widget. Aucun changement de consentement, source, fréquence, données publiées ou signal. Tests synthétiques du résultat et du rendu compact ajoutés à la CI existante.
+
+
+### 18 décembre — extension manuelle MediaTek (candidat)
+
+Recherche Android hors ligne par nom exact MediaTek/MediaTek Inc., code 2454 ou XTAI:2454, ou registre privé non ambigu. Ouvrir la cotation, puis lire explicitement la dernière séance ; même URL 11549, sans transmission du code, sans nouveau fournisseur ni fréquence. La source officielle d'identité est https://www.twse.com.tw/IIH2/en/company/stock.html?code=2454 ; voir également la vérification de devise dans `docs/twse-collection.md`. Le cache indépendant conserve jusqu'à 250 séances manuelles ; à partir de 15, utiliser l'écran Analyse et l'export privé existants. Aucun secours 11548, association de clôture, plan, backtest sur l'archive brute, volet automatique ou notification spécifique. Le bouton d'ouverture de position des deux anciens pilotes reste inchangé et n'est pas proposé pour MediaTek. La collecte automatique et le volet Collecte TWSE restent limités à 2330 et 2317. Aucun prix tiers republié. Tests synthétiques de recherche, source, refus, cache et analyse locale ; CI Android exacte requise, aucun appareil physique ni lecture réseau réelle MediaTek revendiqués.

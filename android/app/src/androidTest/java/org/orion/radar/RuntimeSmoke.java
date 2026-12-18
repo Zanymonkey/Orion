@@ -2084,6 +2084,20 @@ public final class RuntimeSmoke extends Instrumentation {
             throw new TwseQuoteActivity.PrimaryUnavailable();
         }, fixed);
         check(calls[0] == 1 && failure.quote() == null, "Hon Hai does not use a fallback not validated for this listing");
+        calls[0] = 0;
+        var third = TwseQuoteActivity.lookup("2454", (url, primary) -> {
+            calls[0]++;
+            check(primary && url.equals(TwseDailyQuote.URL), "MediaTek uses only the primary source");
+            return new TwseQuoteActivity.Csv(primaryFixture.replace(",2317,", ",2454,"), fingerprint);
+        }, fixed);
+        check(calls[0] == 1 && third.quote() != null && third.text().contains("Consultation seule")
+                && !third.quote().canAssociate(TwseDailyQuote.marketDate(fixed.instant())), "MediaTek manual quote is descriptive");
+        calls[0] = 0;
+        var thirdFailure = TwseQuoteActivity.lookup("2454", (url, primary) -> {
+            calls[0]++;
+            throw new TwseQuoteActivity.PrimaryUnavailable();
+        }, fixed);
+        check(calls[0] == 1 && thirdFailure.quote() == null, "MediaTek has no unverified fallback");
     }
 
     private void checkTwseArchiveRefresh() throws Exception {
@@ -2248,9 +2262,9 @@ public final class RuntimeSmoke extends Instrumentation {
         check(TwseQuoteActivity.clearCache(context), "Clear local synthetic history");
         LocalDate today = LocalDate.of(2021, 1, 25);
         try {
-            for (String code : new String[]{"2330", "2317"}) {
+            for (String code : new String[]{"2330", "2317", "2454"}) {
                 ResearchActivity emptyScreen = (ResearchActivity) startActivitySync(
-                        ResearchActivity.forPilotSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        ResearchActivity.forSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 try {
                     runOnMainSync(() -> {
                         View root = emptyScreen.getWindow().getDecorView();
@@ -2304,7 +2318,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(failed && TwseQuoteActivity.historyStatus(context, code, today).ready(),
                         "A failed output must not erase the local archive");
                 ResearchActivity screen = (ResearchActivity) startActivitySync(
-                        ResearchActivity.forPilotSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        ResearchActivity.forSelection(context, "XTAI:" + code).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 try {
                     runOnMainSync(() -> {
                         View root = screen.getWindow().getDecorView();
@@ -2328,7 +2342,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     });
                     // Simulate another screen deleting local data: the stale enabled
                     // button must not launch an import on the next tap.
-                    if (code.equals("2317")) {
+                    if (code.equals("2454")) {
                         check(TwseQuoteActivity.clearCache(context), "Erase retained data while screen is open");
                         runOnMainSync(() -> {
                             View root = screen.getWindow().getDecorView();
@@ -2341,7 +2355,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     }
                 } finally { runOnMainSync(screen::finish); }
             }
-        } finally { check(TwseQuoteActivity.clearCache(context), "Erase both local histories"); }
+        } finally { check(TwseQuoteActivity.clearCache(context), "Erase all local histories"); }
         boolean refusedExport = false;
         try {
             TwseQuoteActivity.writeHistory(context, "2330", today, () -> {
@@ -2730,6 +2744,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 var twseEntries = new java.util.ArrayList<LocalAssetIndex.Entry>();
                 twseEntries.add(new LocalAssetIndex.Entry("Fixture Alpha", "2330", "XTAI", "", ""));
                 twseEntries.add(new LocalAssetIndex.Entry("Fixture Beta", "2317", "XTAI", "", ""));
+                twseEntries.add(new LocalAssetIndex.Entry("Fixture Gamma", "2454", "XTAI", "", ""));
                 twseEntries.add(new LocalAssetIndex.Entry("Fixture autre place", "2330", "XNYS", "", ""));
                 twseEntries.add(new LocalAssetIndex.Entry("Fixture non vérifiée", "9999", "XTAI", "", ""));
                 var twseRegistry = new LocalAssetRegistry(new LocalAssetIndex(twseEntries), "Fixture synthétique", "");
@@ -2737,6 +2752,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 assetScreen.showLocalResults(twseRegistry.index().search("Fixture"));
                 check(findButton(screen, "Consulter la clôture officielle XTAI:2330") != null
                         && findButton(screen, "Consulter la clôture officielle XTAI:2317") != null
+                        && findButton(screen, "Consulter la clôture officielle XTAI:2454") != null
+                        && findButton(screen, "Préparer une position XTAI:2454 / TWD") == null
                         && findButton(screen, "Consulter la clôture officielle XNYS:2330") == null
                         && findButton(screen, "Consulter la clôture officielle XTAI:9999") == null
                         && findButton(screen, "Préparer une position XTAI:2330 / TWD") != null
@@ -2753,7 +2770,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 findButton(screen, "Oublier le registre local").performClick();
                 check(!local.isEnabled() && !containsText(screen, "XBRU"), "Clear private registry");
                 var pilotQuery = (android.widget.EditText) screen.findViewById(R.id.asset_search_query);
-                var pilotButton = findButton(screen, "Rechercher dans les deux cotations TWSE");
+                var pilotButton = findButton(screen, "Rechercher dans les trois cotations TWSE");
                 check(pilotButton.isEnabled(), "Pilot lookup without a registry");
                 pilotQuery.setText("TSMC");
                 pilotButton.performClick();
@@ -2772,6 +2789,12 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2317") != null
                         && findButton(screen, "Analyser un historique XTAI:2317 / TWD") != null
                         && findButton(screen, "Préparer une position XTAI:2317 / TWD") != null, "Second pilot listing");
+                pilotQuery.setText("MediaTek");
+                pilotButton.performClick();
+                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2454") != null
+                        && findButton(screen, "Analyser un historique XTAI:2454 / TWD") != null
+                        && findButton(screen, "Préparer une position XTAI:2454 / TWD") == null,
+                        "MediaTek exact lookup opens descriptive quote and history only");
                 search.finish();
             });
             var selectionPrefs = getTargetContext().getSharedPreferences("private_positions", Context.MODE_PRIVATE);
@@ -2822,7 +2845,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         "No history route before a supported code is entered");
                 twse.finish();
             });
-            for (String key : new String[]{"XTAI:2330", "XTAI:2317", "XNYS:2330"}) {
+            for (String key : new String[]{"XTAI:2330", "XTAI:2317", "XTAI:2454", "XNYS:2330"}) {
                 Activity routed = startActivitySync(TwseQuoteActivity.forRegistrySelection(getTargetContext(), key)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 runOnMainSync(() -> {
