@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-17-br-bcb-growth-credit-outlook-revision",
+      "published_at": "2026-12-17T11:00:00Z",
+      "title": "Brésil : la banque centrale divise par deux sa prévision de croissance 2027",
+      "summary": "Le rapport de politique monétaire du 17 décembre, annoncé pour 8 h à Brasília et confirmé par deux médias brésiliens, ramène la croissance 2027 de 1,4 % à 0,7 %, celle de 2026 de 1,8 % à 1,7 % et la croissance nominale du crédit en 2027 de 8,8 % à 7,1 %. Investissement productif prévu à +0,5 % contre +1,5 % auparavant ; inflation 2027 prévue à 5,1 %, Selic maintenue à 13,75 % le 9 décembre. Risque de faiblesse de la demande et du crédit, notamment banques, immobilier, distribution et obligations locales. La nouvelle prévision de PIB rejoint déjà le consensus Focus ; elle n'est pas nécessairement une surprise de marché. Rapport intégral non consulté ; chiffres concordants de la presse.",
+      "priority": "medium",
+      "sources": [
+        "https://www1.folha.uol.com.br/mercado/2026/12/bc-reduz-pela-metade-projecao-de-crescimento-do-pib-em-2027-de-14-para-07.shtml",
+        "https://economia.uol.com.br/noticias/redacao/2026/12/17/relatorio-de-politica-monetaria-4t25.ghtm",
+        "https://www.moneytimes.com.br/ata-do-copom-e-nova-rodada-de-decisoes-de-juros-pelo-mundo-movimentam-a-semana-confira-a-agenda-jcav/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Inflation alimentaire et énergétique, El Niño, trajectoire budgétaire, change BRL, hausse des impayés ; vérifier rapport intégral, anticipations Focus, prochaine décision du Copom et résultats bancaires."
+    },
+    {
+      "id": "2026-12-17-94bd-incommunities-bank-funding-credit",
+      "published_at": "2026-12-17T10:34:00Z",
+      "title": "Incommunities Treasury : projet de financement bancaire de 150 M GBP et transition de notation",
+      "summary": "Le rapport semestriel de l'émetteur obligataire annonce des démarches avancées pour 150 M GBP de financements bancaires additionnels, susceptibles de prolonger sa liquidité jusqu'en juillet 2031 sous réserve de finalisation. Excédent net semestriel de 9,9 M GBP, 1,3 M GBP au-dessus du budget ; dépenses d'investissement annuelles ciblées de 116,3 M GBP. Moody's A3 stable publié le 16 décembre et abandon prévu de S&P (A- perspective négative en février) : agences distinctes, pas une hausse de note comparable. Une diversification du financement pourrait réduire le risque de refinancement.",
+      "priority": "medium",
+      "ticker": "94BD",
+      "sources": [
+        "https://www.lse.co.uk/rns/94BD/half-year-financial-report-ip1an6mz110gp1s.html",
+        "https://www.incommunities.co.uk/investors/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Financements non finalisés, coûts de rénovation et de sécurité incendie, conditions bancaires et sûretés, dépendance aux ventes d'actifs et subventions ; vérifier signature des lignes, covenants et présentation investisseurs de janvier 2027."
+    },
+    {
       "id": "2026-12-17-ccep-nordic-franchise-letter-of-intent",
       "published_at": "2026-12-17T10:30:00Z",
       "title": "Coca-Cola Europacific Partners : projet de reprise des franchises danoise et finlandaise",
