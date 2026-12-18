@@ -120,6 +120,26 @@ def retained_disclosure_edition(previous):
     return None
 
 
+def disclosure_failure_code(exc):
+    """Only log fixed codes. Exception text may contain untrusted feed data."""
+    if isinstance(exc, UnicodeDecodeError):
+        return "encoding"
+    if isinstance(exc, csv.Error):
+        return "csv_syntax"
+    return {
+        "Unknown disclosure CSV header": "header",
+        "Invalid disclosure row": "row_shape_or_limit",
+        "Invalid ROC date": "roc_date",
+        "Stale, future or mixed disclosure export": "edition_dates",
+        "No verifiable export date": "empty_export",
+        "Invalid disclosure time": "time",
+        "Future disclosure": "future_disclosure",
+        "Edition older than last accepted": "edition_regression",
+        "day is out of range for month": "calendar_day",
+        "month must be in 1..12": "calendar_month",
+    }.get(str(exc), "unclassified")
+
+
 def collect(previous, now, retrieve=fetch, sources=None):
     """Reuse the last good items; advance each source clock only on success."""
     use_tpex = sources is None
@@ -169,6 +189,8 @@ def collect(previous, now, retrieve=fetch, sources=None):
             else:
                 found = list(parse(raw, source))
         except (ValueError, ET.ParseError, csv.Error, OverflowError) as exc:
+            if is_disclosure:
+                print("TWSE 18415 parse failure:", disclosure_failure_code(exc))
             health[source] = dict(failed, error=type(exc).__name__, error_kind="parse")
             continue
         for item in found:
