@@ -781,6 +781,27 @@ public final class RuntimeSmoke extends Instrumentation {
                 runOnMainSync(() -> check(!findButton(activity.getWindow().getDecorView(),
                         "Associer la clôture à une position").isEnabled(), "Adjusted import cannot replace the raw mark"));
                 check(saved.equals(book.get(asset.key())), "Adjusted import leaves confirmed raw position intact");
+                // A later explicit same-session correction must not be overwritten by a consumed import.
+                PositionBook.Quote corrected = new PositionBook.Quote(new BigDecimal("111"), today,
+                        "Synthetic corrected close", hexFixture('c'),
+                        TwseDailyQuote.ComparisonHint.UNKNOWN, true);
+                PositionBook.Position revised = new PositionBook.Position(asset, saved.quantity(), saved.entry(),
+                        saved.stop(), saved.target(), corrected);
+                check(book.save(revised), "Seed later same-session correction");
+                runOnMainSync(() -> check(findButton(opened.getWindow().getDecorView(),
+                        "Enregistrer la position").performClick(), "Save again after consumed import"));
+                check(revised.equals(book.get(asset.key())), "Consumed history must not replace corrected close");
+                Activity pending = startActivitySync(PositionsActivity.forHistory(context, expected)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                try {
+                    checkUi(() -> {
+                        View screen = pending.getWindow().getDecorView();
+                        check(findButton(screen, "Modifier " + asset.key()).performClick(), "Edit cancels pending association");
+                        check(containsText(screen, "Association en attente annulée"), "Cancellation is visible");
+                        check(findButton(screen, "Enregistrer la position").performClick(), "Save ordinary edit");
+                    });
+                    check(revised.equals(book.get(asset.key())), "Cancelled association must not replace corrected close");
+                } finally { runOnMainSync(pending::finish); }
                 check(prefs.getBoolean(OrionWidget.PORTFOLIO_VISIBLE, false) == portfolioVisible,
                         "History association does not change portfolio widget consent");
             } finally {

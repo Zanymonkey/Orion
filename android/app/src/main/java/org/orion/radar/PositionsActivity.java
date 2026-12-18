@@ -28,6 +28,8 @@ public final class PositionsActivity extends Activity {
     private TextView status;
     private PositionBook.Asset importedAsset;
     private PositionBook.Quote importedQuote;
+    private boolean importConsumed;
+    private static final String IMPORT_CONSUMED = "position_import_consumed";
     private final java.util.concurrent.ExecutorService quoteWorker =
             java.util.concurrent.Executors.newSingleThreadExecutor();
     private boolean refreshing;
@@ -97,8 +99,21 @@ public final class PositionsActivity extends Activity {
         content.addView(saved);
         scroll.addView(content);
         setContentView(scroll);
-        if (getIntent().hasExtra("sha256")) readImport();
+        importConsumed = state != null && state.getBoolean(IMPORT_CONSUMED);
+        if (getIntent().hasExtra("sha256") && !importConsumed) readImport();
         else readPilotSelection();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean(IMPORT_CONSUMED, importConsumed);
+    }
+
+    // An explicit association is a one-shot action, not an override on later edits.
+    private void discardImport() {
+        importedAsset = null;
+        importedQuote = null;
+        importConsumed = true;
     }
 
     private void readPilotSelection() {
@@ -173,9 +188,9 @@ public final class PositionsActivity extends Activity {
                 status.setText("Date de clôture future ou invalide. Association refusée.");
                 return;
             }
+            PositionBook.Position old = book.get(candidate.key());
             importedAsset = candidate;
             importedQuote = quote;
-            PositionBook.Position old = book.get(candidate.key());
             if (old == null) {
                 symbol.setText(candidate.symbol());
                 currency.setText(candidate.currency());
@@ -226,6 +241,7 @@ public final class PositionsActivity extends Activity {
                 status.setText("Échec de l’enregistrement local.");
                 return;
             }
+            discardImport();
             status.setText(currencyBlock == null ? "Position enregistrée."
                     : "Position existante conservée. " + currencyBlock + " Aucun constat de seuil.");
             renderPositions();
@@ -276,7 +292,12 @@ public final class PositionsActivity extends Activity {
                 }
                 Button edit = new Button(this);
                 edit.setText("Modifier " + key);
-                edit.setOnClickListener(v -> populate(position));
+                edit.setOnClickListener(v -> {
+                    boolean pending = importedQuote != null;
+                    discardImport();
+                    populate(position);
+                    if (pending) status.setText("Association en attente annulée. Position existante chargée.");
+                });
                 saved.addView(edit);
                 Button remove = new Button(this);
                 remove.setText("Supprimer " + key);
