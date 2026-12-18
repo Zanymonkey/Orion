@@ -185,6 +185,38 @@ class TwseRegistryTests(unittest.TestCase):
             self.assertEqual(out.read_bytes(), saved)
             self.assertEqual(list(pathlib.Path(root).iterdir()), [out])
 
+    def test_refuse_older_and_conflicting_same_session(self):
+        newest = twse_fixture(("1151218", "0050", "Synthetic ETF"))
+        with tempfile.TemporaryDirectory() as root:
+            out = pathlib.Path(root) / "registry.json"
+            self.assertEqual(registry.write_twse_snapshot(out, out, newest, self.today), 1)
+            saved = out.read_bytes()
+            for raw in (twse_fixture(("1151217", "0050", "Synthetic ETF")),
+                        twse_fixture(("1151218", "0050", "Changed"))):
+                with self.subTest(raw=raw), self.assertRaises(ValueError):
+                    registry.write_twse_snapshot(out, out, raw, self.today)
+                self.assertEqual(out.read_bytes(), saved)
+            self.assertEqual(registry.write_twse_snapshot(out, out, newest, self.today), 1)
+            self.assertEqual(json.loads(out.read_bytes())["source"], json.loads(saved)["source"])
+
+    def test_newer_session_replaces_registry(self):
+        with tempfile.TemporaryDirectory() as root:
+            out = pathlib.Path(root) / "registry.json"
+            for day in ("1151217", "1151218"):
+                raw = twse_fixture((day, "0050", "Synthetic ETF"))
+                self.assertEqual(registry.write_twse_snapshot(out, out, raw, self.today), 1)
+            self.assertIn("session 2026-12-18", json.loads(out.read_bytes())["source"])
+
+    def test_invalid_prior_twse_provenance_preserved(self):
+        raw = twse_fixture(("1151218", "0050", "Synthetic ETF"))
+        with tempfile.TemporaryDirectory() as root:
+            out = pathlib.Path(root) / "registry.json"
+            saved = json.dumps({"source": "TWSE dataset 11549 | invalid"}).encode()
+            out.write_bytes(saved)
+            with self.assertRaises(ValueError):
+                registry.write_twse_snapshot(out, out, raw, self.today)
+            self.assertEqual(out.read_bytes(), saved)
+
     def test_refuse_checkout_before_network(self):
         with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch") as fetch:
             folder = pathlib.Path(root)
@@ -240,6 +272,19 @@ class TwseBundleTests(unittest.TestCase):
             self.assertEqual({row["code"]: row["status"] for row in report["pilots"]},
                              {"2317": "refused", "2330": "already_archived"})
             self.assertEqual(conflict.read_bytes(), b"previous archive")
+
+    def test_older_snapshot_preserves_registry_and_archives_pilots(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch", return_value=self.raw) as fetch, patch.object(registry.collect_twse, "taipei_today", return_value=self.today):
+            out, directory = pathlib.Path(root) / "registry.json", pathlib.Path(root) / "archives"
+            newer = twse_fixture(("1151218", "0050", "Synthetic ETF"))
+            registry.write_twse_snapshot(out, out, newer, self.today)
+            saved = out.read_bytes()
+            report = registry.collect_twse_bundle(out, directory)
+            fetch.assert_called_once_with()
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(report["registry"]["status"], "refused")
+            self.assertEqual(out.read_bytes(), saved)
+            self.assertTrue(all(row["status"] == "archived" for row in report["pilots"]))
 
     def test_unsafe_or_overlapping_paths_rejected_before_fetch(self):
         with tempfile.TemporaryDirectory() as root, patch.object(registry.collect_twse, "fetch") as fetch:
