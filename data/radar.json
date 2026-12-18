@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-18T13:57:37.938344+00:00",
+  "checked_at": "2026-12-18T17:24:10.572961+00:00",
   "sources": {
     "Federal Reserve": {
       "ok": true,
       "entries": 20,
-      "last_ok_at": "2026-12-18T13:57:37.938344+00:00"
+      "last_ok_at": "2026-12-18T17:24:10.572961+00:00"
     },
     "ECB": {
       "ok": true,
       "entries": 15,
-      "last_ok_at": "2026-12-18T13:57:37.938344+00:00"
+      "last_ok_at": "2026-12-18T17:24:10.572961+00:00"
     },
     "SEC filings": {
       "ok": false,
@@ -33,6 +33,14 @@
     }
   },
   "items": [
+    {
+      "id": "b3c0dd7ff87b09e1e1eced9d3284a8de4f46c1990a536d6ba92f613fbc13c2b5",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "source": "ECB",
+      "published": "2026-12-18T14:00:00+00:00",
+      "status": "unreviewed"
+    },
     {
       "id": "1034956f8fa3a1d252788109c956dd511ef3a9b81fd11474bd01068ff5e35312",
       "title": "ECB wage tracker at 2.7% in 2027",
@@ -777,7 +785,7 @@
     "attribution": "Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — Important daily information for OTC companies (dataset 18418)",
     "license": "https://data.gov.tw/en/license",
     "edition_date": "2026-12-18",
-    "last_ok_at": "2026-12-18T13:57:37.938344+00:00",
+    "last_ok_at": "2026-12-18T17:24:10.572961+00:00",
     "distinct_issuer_codes": 81
   }
 }
