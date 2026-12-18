@@ -49,6 +49,12 @@ public final class HistorySelectionCheck {
         check(!HistorySelection.acceptsCurrency("", "XPAR:EF", null));
         check(!HistorySelection.acceptsCurrency("", "XPAR:EF", "usd"));
         check(HistorySelection.acceptsCurrency("", "XPAR:EF", "EUR"));
-        System.out.println("44 history selection checks passed");
+        check(HistorySelection.historyCurrency("XTAI:2454").equals("TWD"));
+        check(HistorySelection.pilotCurrency("XTAI:2454").isEmpty());
+        check(HistorySelection.pilotKeyForCode("2454").isEmpty());
+        check(HistorySelection.acceptsCurrency("", "XTAI:2454", "TWD"));
+        check(!HistorySelection.acceptsCurrency("", "xtai:2454", "USD"));
+        check(!HistorySelection.acceptsCurrency("EUR", "XTAI:2454", "EUR"));
+        System.out.println("50 history selection checks passed");
     }
 }

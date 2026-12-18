@@ -26,9 +26,11 @@ MAX_BYTES = 2_000_000
 MAX_ROWS = 10_000
 # The publisher confirms automated download is permitted for this dataset from May 2017.
 FIRST_LICENSED_SESSION = date(2017, 5, 23)
-# Keep in sync with TwseDailyQuote. This CSV does not provide a currency field.
+# The existing automatic two-pilot scope is intentionally unchanged.
+# The CSV has no currency field: only individually checked listings are admitted.
 VERIFIED_TWD_CODES = frozenset({"2330", "2317"})
-ARCHIVE_PREFIX = {"2330": "twse-v3-", "2317": "twse-2317-v3-"}
+EXPLICIT_TWD_CODES = VERIFIED_TWD_CODES | {"2454"}
+ARCHIVE_PREFIX = {"2330": "twse-v3-", "2317": "twse-2317-v3-", "2454": "twse-2454-v3-"}
 HEADER = ("日期", "證券代號", "證券名稱", "成交股數", "成交金額", "開盤價", "最高價",
           "最低價", "收盤價", "漲跌價差", "成交筆數")
 
@@ -62,7 +64,7 @@ def comparison_hint(value):
 
 
 def parse(raw, today, selected_code="2330"):
-    if selected_code not in VERIFIED_TWD_CODES:
+    if selected_code not in EXPLICIT_TWD_CODES:
         raise ValueError("Cotation TWD non vérifiée.")
     if len(raw) > MAX_BYTES:
         raise ValueError("CSV TWSE supérieur à 2 Mo.")
@@ -129,7 +131,7 @@ def private_archive_directory(directory):
 
 
 def archive(snapshot, directory, selected_code="2330"):
-    if (selected_code not in VERIFIED_TWD_CODES
+    if (selected_code not in EXPLICIT_TWD_CODES
             or [row.get("symbol") for row in snapshot["rows"]] != [f"XTAI:{selected_code}"]):
         raise ValueError("Titre de l’archive incompatible avec la sélection.")
     day = snapshot.get("date")
@@ -187,7 +189,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True, help="Dossier privé, en dehors du dépôt.")
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--code", choices=sorted(VERIFIED_TWD_CODES))
+    selection.add_argument("--code", choices=sorted(EXPLICIT_TWD_CODES))
     selection.add_argument("--all-pilots", action="store_true", help="Deux pilotes, une seule requête.")
     args = parser.parse_args()
     try:

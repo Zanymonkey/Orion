@@ -434,6 +434,15 @@ public final class RuntimeSmoke extends Instrumentation {
         check(!valid.adjusted() && !valid.canAssociatePosition()
                 && ResearchActivity.summarize(valid, today).contains("origine et exactitude non authentifiées"),
                 "Recognized archive remains descriptive and identifies the limit of provenance checks");
+        // Synthetic symbol substitution tests the metadata contract, not actual MediaTek data.
+        JSONObject third = new JSONObject(original).put("symbol", "XTAI:2454");
+        PriceHistory mediatek = PriceHistory.read(new ByteArrayInputStream(
+                third.toString().getBytes(StandardCharsets.UTF_8)), today);
+        check("XTAI:2454".equals(mediatek.symbol()) && "TWD".equals(mediatek.currency())
+                && !mediatek.adjusted() && !mediatek.canAssociatePosition(),
+                "Explicit MediaTek archive is descriptive only");
+        third.put("currency", "USD");
+        rejectHistory(third.toString().getBytes(StandardCharsets.UTF_8), today);
         for (String mutation : new String[]{"adjusted", "raw", "currency", "symbol", "hash", "hint", "date"}) {
             JSONObject obj = new JSONObject(original);
             JSONObject first = obj.getJSONArray("bars").getJSONObject(0);
