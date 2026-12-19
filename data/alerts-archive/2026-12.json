@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-fsz-dual-class-termination",
+      "published_at": "2026-12-18T14:20:00Z",
+      "title": "Fiera Capital : suppression annoncée des actions à droits de vote spéciaux",
+      "summary": "Fiera Capital prévoit la conversion de toutes les actions de classe B en un nombre équivalent d’actions de classe A, sans prime, au plus tard le 1er mai 2027. Le fondateur quittera la présidence exécutive en mai, mais restera administrateur et conservera un droit de nomination de deux administrateurs. Alignement des droits de vote sur la propriété économique, susceptible de réduire le risque de gouvernance.",
+      "priority": "medium",
+      "ticker": "TSX:FSZ",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374054-fiera-capital-announces-upcoming-termination-of-its-dual-class-share-structure-and-planned-transition-of-board-executive-chair/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Réalisation de la conversion, transition de gouvernance, collecte nette, fidélité des clients, rentabilité. Aucun effet de valorisation garanti."
+    },
+    {
       "id": "2026-12-18-eldn-110m-offering-pricing",
       "published_at": "2026-12-18T14:17:00Z",
       "title": "Eledon Pharmaceuticals : offre de 110 M USD et dilution potentielle",
