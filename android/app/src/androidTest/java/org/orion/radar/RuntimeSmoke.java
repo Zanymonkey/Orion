@@ -198,6 +198,10 @@ public final class RuntimeSmoke extends Instrumentation {
             String stale = OrionWidget.body(context, 5);
             check(stale.contains("Fixture FX") && stale.contains("Périmé")
                     && stale.contains("Dernière actualisation en échec"), "Stale cache and failure shown");
+            check(cache.edit().putInt("fx_error", 42).commit(), "Corrupt FX error marker");
+            String retained = OrionWidget.body(context, 5);
+            check(retained.contains("Fixture FX") && retained.contains("Périmé")
+                    && retained.contains("état illisible"), "Unreadable FX marker preserves stale fixing");
             check(cache.edit().putString("fx_date", today.toString()).remove("fx_error").commit(), "Valid FX fixture");
             String valid = OrionWidget.body(context, 5);
             check(valid.contains("Fixture FX") && valid.contains("Fixing du")
@@ -221,11 +225,27 @@ public final class RuntimeSmoke extends Instrumentation {
             check(settings.edit().putString(OrionWidget.PAGE_MASK, "63")
                     .putString(OrionWidget.PORTFOLIO_VISIBLE, "true")
                     .putInt(StrategyWidgetSummary.KEY, 42).commit(), "Corrupt settings fixture");
-            check(cache.edit().putInt("alerts_error", 42).commit(), "Corrupt alert cache fixture");
+            check(cache.edit().remove(PublicAlertInbox.KEY).putInt("alerts_error", 42).commit(), "Corrupt alert marker without bulletin");
             check(WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK) == 1, "Only radar on corrupt mask");
             check(OrionWidget.body(context, 1).equals("Ouvrir les positions locales dans ORION."), "Consent fails closed");
             check(OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY), "Unreadable strategy snapshot hidden");
-            check(OrionWidget.body(context, 3).contains("illisibles"), "Alert failure isolated");
+            String missing = OrionWidget.body(context, 3);
+            check(missing.contains("Alertes non synchronisées") && missing.contains("état illisible"),
+                    "Unreadable refresh marker does not imply a cached bulletin");
+            String stamp = Instant.now().minusSeconds(60).toString();
+            String bulletin = "{\"schema_version\":1,\"updated_at\":\"" + stamp + "\",\"alerts\":["
+                    + "{\"id\":\"isolation-fixture\",\"published_at\":\"" + stamp
+                    + "\",\"title\":\"Synthetic retained alert\"}]}";
+            check(cache.edit().putString(PublicAlertInbox.KEY, bulletin).commit(), "Seed valid alert cache");
+            View alertView = OrionWidget.views(context, 100008, 3).apply(context, new FrameLayout(context));
+            String retained = ((TextView) alertView.findViewById(R.id.body)).getText().toString();
+            check(retained.contains("Synthetic retained alert") && retained.contains(stamp)
+                    && retained.contains("état illisible") && retained.contains("1 alertes dans le flux"),
+                    "Alert failure isolated without hiding the validated cached bulletin");
+            check(cache.edit().putInt(PublicAlertInbox.KEY, 42).commit(), "Corrupt alert bulletin");
+            String invalid = OrionWidget.body(context, 3);
+            check(invalid.contains("Bulletin local illisible") && invalid.contains("état illisible")
+                    && !invalid.contains("Synthetic retained alert"), "Invalid payload is still refused");
             check(OrionWidget.body(context, 4).equals("Assistant local non intégré."), "Unrelated page remains accessible");
             check(settings.getString(OrionWidget.PORTFOLIO_VISIBLE, "").equals("true"), "No implicit consent repair");
             check(cache.getInt("alerts_error", 0) == 42, "Cache not silently overwritten");
@@ -239,11 +259,21 @@ public final class RuntimeSmoke extends Instrumentation {
                 else if (value instanceof String v) restore.putString(key, v);
             }
             restore.commit();
-            Object value = oldCache.get("alerts_error");
             var restoreCache = cache.edit();
-            if (value == null) restoreCache.remove("alerts_error");
-            else if (value instanceof String v) restoreCache.putString("alerts_error", v);
-            else if (value instanceof Integer n) restoreCache.putInt("alerts_error", n);
+            for (String key : new String[] {PublicAlertInbox.KEY, "alerts_error"}) {
+                Object value = oldCache.get(key);
+                if (value == null) restoreCache.remove(key);
+                else if (value instanceof String v) restoreCache.putString(key, v);
+                else if (value instanceof Integer n) restoreCache.putInt(key, n);
+                else if (value instanceof Boolean v) restoreCache.putBoolean(key, v);
+                else if (value instanceof Long v) restoreCache.putLong(key, v);
+                else if (value instanceof Float v) restoreCache.putFloat(key, v);
+                else if (value instanceof java.util.Set<?> v) {
+                    java.util.Set<String> strings = new java.util.HashSet<>();
+                    for (Object element : v) strings.add((String) element);
+                    restoreCache.putStringSet(key, strings);
+                }
+            }
             restoreCache.commit();
         }
     }
@@ -2644,7 +2674,12 @@ public final class RuntimeSmoke extends Instrumentation {
             check(text.contains("Aucune source") && text.contains("Périmé") && text.contains(old),
                     "Radar displays last successful date and outage status");
             check(text.contains("Dernière actualisation en échec"), "Device fetch failure is visible");
-            check(cache.edit().putString("radar_date", old).putInt("radar_ok", 2).commit(),
+            check(cache.edit().putInt("radar_error", 42).commit(), "Seed an unreadable refresh marker");
+            String damaged = OrionWidget.body(context, 0);
+            check(damaged.contains("Aucune source") && damaged.contains(old)
+                    && damaged.contains("état illisible"), "Damaged refresh marker does not hide the cache");
+            check(cache.edit().putString("radar_error", "fetch")
+                    .putString("radar_date", old).putInt("radar_ok", 2).commit(),
                     "Seed a stale control");
             check(OrionWidget.body(context, 0).startsWith("Contrôle périmé"), "Old coverage labelled before other text");
             check(cache.edit().putInt("radar_ok", 5).commit(), "Seed an impossible count");
@@ -2652,9 +2687,22 @@ public final class RuntimeSmoke extends Instrumentation {
             check(cache.edit().putInt("radar_ok", 2).putString("radar_date", "bad").commit(),
                     "Seed a malformed date");
             check(OrionWidget.body(context, 0).contains("Contrôle du radar invalide"), "Malformed control refused");
+            // Exercise the real cache writer and the exact RemoteViews after recovery.
+            check(cache.edit().putString("radar_date", old).putInt("radar_ok", 0).commit(),
+                    "Restore dated outage before recovery");
+            Instant recovered = Instant.now();
+            RadarHealth.accept(cache, healthBulletin(recovered,
+                    "{\"A\":{\"ok\":true},\"B\":{\"ok\":false}}"), recovered, () -> true);
+            View updated = OrionWidget.views(context, 100000, 0).apply(context, new FrameLayout(context));
+            String recoveredText = ((TextView) updated.findViewById(R.id.body)).getText().toString();
+            check(recoveredText.contains("1/2 sources") && recoveredText.contains(recovered.toString())
+                    && !recoveredText.contains("Dernière actualisation en échec"),
+                    "Valid partial recovery appears in the actual widget");
+        } catch (JSONException e) {
+            throw new AssertionError(e);
         } finally {
             cache.edit().remove("radar_date").remove("radar_success").remove("radar_ok")
-                    .remove("radar_total").remove("radar_error").commit();
+                    .remove("radar_total").remove("radar_error").remove("radar_sources").commit();
         }
     }
 

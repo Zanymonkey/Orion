@@ -28,17 +28,19 @@ public class OrionWidget extends AppWidgetProvider {
 
     private static String pageBody(Context c, int page) {
         SharedPreferences p = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE);
-        String error = switch (page) {
-            case 0 -> p.getString("radar_error", "");
-            case 3 -> p.getString("alerts_error", "");
-            case 5 -> p.getString("fx_error", "");
-            default -> "";
+        // Read status and payload from one preference snapshot, including on a failed refresh.
+        var snapshot = p.getAll();
+        Object error = switch (page) {
+            case 0 -> snapshot.get("radar_error");
+            case 3 -> snapshot.get("alerts_error");
+            case 5 -> snapshot.get("fx_error");
+            default -> null;
         };
-        String suffix = error.isEmpty() ? "" : "\nDernière actualisation en échec";
+        String suffix = WidgetStatus.refreshFailureSuffix(error);
         Instant now = Instant.now();
         switch (page) {
             case 0:
-                return WidgetStatus.radarCachedSummary(p.getAll(), now) + suffix;
+                return WidgetStatus.radarCachedSummary(snapshot, now) + suffix;
             case 1:
                 if (!WidgetSettings.consent(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PORTFOLIO_VISIBLE))
                     return "Ouvrir les positions locales dans ORION.";
@@ -47,7 +49,6 @@ public class OrionWidget extends AppWidgetProvider {
                     c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), StrategyWidgetSummary.KEY),
                     java.time.LocalDate.now(java.time.ZoneOffset.UTC));
             case 3:
-                var snapshot = p.getAll();
                 if (!snapshot.containsKey(PublicAlertInbox.KEY)) return "Alertes non synchronisées" + suffix;
                 PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cachedSnapshot(snapshot, now);
                 if (bulletin == null) return "Bulletin local illisible ou date invalide" + suffix;
@@ -57,12 +58,12 @@ public class OrionWidget extends AppWidgetProvider {
                         latest == null ? "" : latest.title(), latest == null ? null : latest.date(),
                         now, suffix);
             case 5:
-                if (!p.contains("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
+                if (!snapshot.containsKey("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
                 try {
-                    java.time.LocalDate date = EcbRates.parseDate(p.getString("fx_date", ""));
+                    java.time.LocalDate date = EcbRates.parseDate((String) snapshot.get("fx_date"));
                     java.time.LocalDate today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris"));
                     if (date.isAfter(today)) return EcbRates.SOURCE + "\nDate invalide" + suffix;
-                    return EcbRates.SOURCE + "\n" + p.getString("fx_summary", "") + "\n"
+                    return EcbRates.SOURCE + "\n" + (snapshot.containsKey("fx_summary") ? (String) snapshot.get("fx_summary") : "") + "\n"
                         + (EcbRates.stale(date, today) ? "Périmé · " : "Fixing du ") + date + suffix;
                 } catch (RuntimeException e) { return EcbRates.SOURCE + "\nDate inconnue" + suffix; }
             case WidgetStatus.TWSE_PAGE:

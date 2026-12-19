@@ -72,6 +72,13 @@ public class WidgetStatusCheck {
         check(WidgetStatus.radarCachedSummary(cache, now).contains("Aucune source"));
         cache.put("radar_success", 42);
         check(WidgetStatus.radarCachedSummary(cache, now).contains("réussie : inconnue"));
+        check(WidgetStatus.refreshFailureSuffix(null).isEmpty());
+        check(WidgetStatus.refreshFailureSuffix("").isEmpty());
+        check(WidgetStatus.refreshFailureSuffix("fetch").contains("en échec"));
+        check(WidgetStatus.refreshFailureSuffix("schedule").contains("en échec"));
+        check(WidgetStatus.refreshFailureSuffix(42).contains("état illisible"));
+        check(WidgetStatus.refreshFailureSuffix(false).contains("état illisible"));
+        check(!WidgetStatus.refreshFailureSuffix("private marker").contains("private marker"));
         // Exhaustively check every nonempty page configuration and starting page.
         for (int mask = 1; mask <= WidgetStatus.ALL_PAGES; mask++) {
             for (int page = -6; page <= 12; page++) {
