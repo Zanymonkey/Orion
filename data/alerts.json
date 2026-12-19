@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T02:58:50Z",
+  "updated_at": "2026-12-19T04:58:57Z",
   "alerts": [
+    {
+      "id": "2026-12-19-hwo-return-capital-final-amount",
+      "published_at": "2026-12-19T04:00:00Z",
+      "title": "High Arctic Energy Services : montant du retour de capital fixé avant retrait de cote",
+      "summary": "Le 19 décembre à 04 h UTC, High Arctic annonce un remboursement de capital de 0,2755 CAD par action, soit 3,498 M CAD, financé par la cession d'actifs immobiliers non stratégiques. Date d'enregistrement : 23 décembre ; paiement prévu le 31 décembre. Le rachat par Newport Capital à 1,59 CAD par action sous réserve d'ajustements, approuvé par le tribunal le 18 décembre, reste attendu au plus tard le 31 décembre. Le montant nominal combiné de 1,8655 CAD est conditionnel ; le retrait de cote suivrait la clôture. La fixation du montant réduit l'incertitude sur les flux aux actionnaires et confirme une consolidation des services pétroliers canadiens.",
+      "priority": "medium",
+      "ticker": "TSX:HWO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/19/3424766/0/en/high-arctic-announces-return-of-capital-and-distribution-dates.html",
+        "https://www.globenewswire.com/news-release/2026/12/19/3424760/0/en/high-arctic-announces-receipt-of-final-order-for-arrangement.html",
+        "https://www.globenewswire.com/news-release/2026/11/14/3403026/0/en/high-arctic-energy-services-inc-enters-into-a-definitive-agreement-to-be-acquired-by-newport-capital-in-a-go-private-transaction-and-announces-intent-to-make-a-cash-distribution-to.html"
+      ],
+      "horizon": "Décembre 2026 à 12 mois ; retrait de cote durable",
+      "risks": "Approbation finale TSX, conditions de clôture et ajustements du prix, date de détachement et modalités de règlement, faible liquidité et fiscalité du retour de capital. Aucun paiement ni rendement d'arbitrage garanti."
+    },
     {
       "id": "2026-12-19-jac-maextro-recall-compensation",
       "published_at": "2026-12-19T02:07:00Z",
@@ -675,20 +690,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Dette encore élevée, prix des carburants, change, coûts de maintenance, annulations, allocation du capital entre désendettement et distributions. Prévisions 2027 non garanties."
-    },
-    {
-      "id": "2026-12-18-doid-buma-goonyella-extension",
-      "published_at": "2026-12-18T14:01:00Z",
-      "title": "BUMA International : prolongation du contrat minier de Goonyella pour 107 M AUD",
-      "summary": "La filiale australienne de BUMA International obtient auprès de BHP Mitsubishi Alliance une prolongation de son contrat de services à la mine de charbon métallurgique Goonyella Riverside, du terme initial de septembre 2027 à juin 2028, pour environ 107 M AUD. Meilleure visibilité d’activité pour le prestataire indonésien et signal de continuité de la chaîne d’approvisionnement sidérurgique.",
-      "priority": "medium",
-      "ticker": "IDX:DOID",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374009-buma-australia-secures-aud-107-million-contract-extension-at-goonyella-riverside-mine/",
-        "https://www.prnewswire.com/news-releases/buma-australia-secures-aud-107-million-contract-extension-at-goonyella-riverside-mine-302971771.html"
-      ],
-      "horizon": "12–30 mois",
-      "risks": "Marges contractuelles non publiées, coûts de main-d’œuvre et équipements, concentration client, cycles du charbon métallurgique, production effective."
     }
   ]
 }
