@@ -72,6 +72,24 @@ public class WidgetStatusCheck {
         check(WidgetStatus.radarCachedSummary(cache, now).contains("Aucune source"));
         cache.put("radar_success", 42);
         check(WidgetStatus.radarCachedSummary(cache, now).contains("réussie : inconnue"));
+        // A recent control can report total outage even when the last success is old or unknown.
+        String recentControl = now.minusSeconds(60).toString();
+        cache.put("radar_date", recentControl);
+        cache.put("radar_success", prior);
+        String recentOutage = WidgetStatus.radarCachedSummary(cache, now);
+        check(recentOutage.startsWith("Contrôle du " + recentControl));
+        check(recentOutage.contains("Aucune source") && recentOutage.contains(prior)
+                && recentOutage.contains("Périmé"));
+        cache.put("radar_success", "");
+        check(WidgetStatus.radarCachedSummary(cache, now).contains(recentControl));
+        check(WidgetStatus.radarCachedSummary(cache, now).contains("réussie : inconnue"));
+        cache.put("radar_ok", 2);
+        cache.put("radar_success", recentControl);
+        String recovery = WidgetStatus.radarCachedSummary(cache, now);
+        check(recovery.startsWith("2/4 sources"));
+        check(recovery.contains(recentControl));
+        cache.put("radar_success", 42);
+        check(WidgetStatus.radarCachedSummary(cache, now).startsWith("Contrôle du " + recentControl));
         check(WidgetStatus.refreshFailureSuffix(null).isEmpty());
         check(WidgetStatus.refreshFailureSuffix("").isEmpty());
         check(WidgetStatus.refreshFailureSuffix("fetch").contains("en échec"));

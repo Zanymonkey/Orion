@@ -85,7 +85,9 @@ final class WidgetStatus {
         Object success = cache.containsKey("radar_success") ? cache.get("radar_success")
                 : ok > 0 ? checked : ""; // Legacy cache only.
         String last = cachedRadarSuccess(success, checked);
-        String prefix = control.startsWith("Périmé") ? "Contrôle périmé · " + checked + "\n" : "";
+        // An outage or missing success date must still identify the control that measured coverage.
+        String prefix = control.startsWith("Périmé") ? "Contrôle périmé · " + checked + "\n"
+                : ok == 0 || !last.equals(Instant.parse(checked).toString()) ? "Contrôle du " + checked + "\n" : "";
         return prefix + radarSummary(ok, total, last, now);
     }
 

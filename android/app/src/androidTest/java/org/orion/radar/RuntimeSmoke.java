@@ -2681,8 +2681,9 @@ public final class RuntimeSmoke extends Instrumentation {
     private static void checkRadarDuringOutage(Context context) {
         android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
         String old = java.time.Instant.now().minus(java.time.Duration.ofHours(5)).toString();
+        String checked = Instant.now().toString();
         try {
-            check(cache.edit().putString("radar_date", java.time.Instant.now().toString())
+            check(cache.edit().putString("radar_date", checked)
                     .putString("radar_success", old).putInt("radar_ok", 0).putInt("radar_total", 4)
                     .putString("radar_error", "fetch").commit(), "Seed an offline radar cache");
             View rendered = OrionWidget.views(context, 100000, 0).apply(context, new FrameLayout(context));
@@ -2690,6 +2691,7 @@ public final class RuntimeSmoke extends Instrumentation {
             String text = body.getText().toString();
             check(text.contains("Aucune source") && text.contains("Périmé") && text.contains(old),
                     "Radar displays last successful date and outage status");
+            check(text.startsWith("Contrôle du " + checked), "Fresh outage control date is distinct from last success");
             check(text.contains("Dernière actualisation en échec"), "Device fetch failure is visible");
             check(cache.edit().putInt("radar_error", 42).commit(), "Seed an unreadable refresh marker");
             String damaged = OrionWidget.body(context, 0);
