@@ -114,16 +114,20 @@ public class OrionWidget extends AppWidgetProvider {
         Intent next = new Intent(c, OrionWidget.class).setAction(NEXT).putExtra("id", id);
         v.setOnClickPendingIntent(R.id.next, PendingIntent.getBroadcast(c, id, next,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        Class<?> activity = switch (page) {
-            case 1 -> PositionsActivity.class;
-            case 2 -> ResearchActivity.class;
-            case WidgetStatus.TWSE_PAGE -> MainActivity.class;
-            default -> MainActivity.class;
-        };
-        Intent open = new Intent(c, activity);
-        v.setOnClickPendingIntent(R.id.body, PendingIntent.getActivity(c, id, open,
+        v.setOnClickPendingIntent(R.id.body, PendingIntent.getActivity(c, id, openIntent(c, page),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         return v;
+    }
+
+    // Explicit, in-app destinations; opening the bulletin never grants notification consent.
+    static Intent openIntent(Context c, int page) {
+        Class<?> activity = switch (WidgetStatus.page(page)) {
+            case 1 -> PositionsActivity.class;
+            case 2 -> ResearchActivity.class;
+            case 3 -> PublicAlertsActivity.class;
+            default -> MainActivity.class;
+        };
+        return new Intent(c, activity);
     }
 
     private static void render(Context c, AppWidgetManager manager, int id, int value) {
