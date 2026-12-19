@@ -1,0 +1,41 @@
+package org.orion.radar;
+
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
+
+/** Reject a cancelled or late body, including a late end-of-stream. */
+final class PublicFeedRead extends FilterInputStream {
+    private final BooleanSupplier active;
+    private final LongSupplier clock;
+    private final long deadline;
+
+    PublicFeedRead(InputStream input, BooleanSupplier active, LongSupplier clock, long deadline) {
+        super(input);
+        this.active = active;
+        this.clock = clock;
+        this.deadline = deadline;
+    }
+
+    private void check() throws IOException {
+        if (!active.getAsBoolean() || Thread.currentThread().isInterrupted()
+                || clock.getAsLong() >= deadline) throw new IOException("Public feed interrupted or late");
+    }
+
+    @Override public int read() throws IOException {
+        check();
+        int result = in.read();
+        check();
+        return result;
+    }
+
+    @Override public int read(byte[] b, int off, int len) throws IOException {
+        check();
+        int result = in.read(b, off, len);
+        check();
+        if (len > 0 && result == 0) throw new IOException("Public feed made no progress");
+        return result;
+    }
+}
