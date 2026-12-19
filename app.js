@@ -121,12 +121,17 @@ async function readRadarOnce(){
     const data=await radarSnapshot(await fetch(radarURL,{cache:'no-store',credentials:'omit',
       redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)}));
     if(old&&Date.parse(data.checked_at)<Date.parse(old.checked_at))throw Error('Collecte antérieure');
-    if(!Object.values(data.sources).some(s=>s.ok))throw Error('Toutes les sources sont indisponibles');
+    if(!Object.values(data.sources).some(s=>s.ok)){
+      if(old)return {data:old,label:'Copie locale · toutes les sources indisponibles',failedCheckAt:data.checked_at};
+      const error=Error('Aucune copie locale valide. Toutes les sources sont indisponibles.');
+      error.failedCheckAt=data.checked_at;
+      throw error;
+    }
     let saved=false;
     try{await cache.put(radarURL,new Response(JSON.stringify(data)));saved=true}catch{}
     return {data,label:saved?'Flux public':'Flux public · copie hors ligne indisponible'};
   }catch(e){
-    if(!old)throw Error('Aucune copie locale valide. Réessayez avec une connexion.');
+    if(!old)throw e?.failedCheckAt?e:Error('Aucune copie locale valide. Réessayez avec une connexion.');
     return {data:old,label:'Copie locale · actualisation impossible ou refusée'};
   }
 }
@@ -136,13 +141,17 @@ async function loadRadar(el){
   refresh.textContent='Actualiser le radar';
   status.setAttribute('role','status');
   el.replaceChildren(h,status,refresh,list);
-  let snapshot,at=0;
+  let snapshot,at=0,failedAt=0;
   function showAge(){
-    if(!snapshot)return;
+    const failure=failedAt?'Dernier contrôle en échec total du '+new Date(failedAt).toLocaleString('fr-FR'):'';
+    if(!snapshot){
+      if(failure)status.textContent=failure+' · aucune copie locale valide.';
+      return;
+    }
     const age=Date.now()-at;
     status.textContent=snapshot.label+' · Collecte du '+new Date(at).toLocaleString('fr-FR')+
       (age<0?' · Horloge incohérente':age>=10800000?' · Données périmées (3 h ou plus)':' · Collecte de moins de 3 h')+
-      '. Les articles peuvent être plus anciens.';
+      (failure?' · '+failure:'')+'. Les articles peuvent être plus anciens.';
   }
   async function update(){
     if(refresh.disabled)return;
@@ -150,8 +159,10 @@ async function loadRadar(el){
     status.textContent='Actualisation…';
     try{
       const next=await readRadar(),d=next.data;
+      if(next.failedCheckAt&&Date.parse(next.failedCheckAt)>=at)failedAt=Math.max(failedAt,Date.parse(next.failedCheckAt));
       if(snapshot&&Date.parse(d.checked_at)<at)throw Error('Collecte antérieure');
       snapshot=next;at=Date.parse(d.checked_at);
+      if(!next.failedCheckAt&&at>failedAt)failedAt=0;
       list.replaceChildren();
       for(const [name,v] of Object.entries(d.sources)){
         const p=document.createElement('p');
@@ -166,6 +177,7 @@ async function loadRadar(el){
         list.append(a);
       }
     }catch(e){
+      if(e?.failedCheckAt&&Date.parse(e.failedCheckAt)>=at)failedAt=Math.max(failedAt,Date.parse(e.failedCheckAt));
       if(snapshot)snapshot.label='Affichage antérieur · actualisation impossible';
       else status.textContent='Radar indisponible. Aucune copie locale valide.';
     }finally{refresh.disabled=false;showAge()}
