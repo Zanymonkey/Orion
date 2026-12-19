@@ -125,3 +125,62 @@ test('Outage after a live reading with blocked storage keeps newer in-memory art
   assert.equal(list.children[1].children[0].textContent,'Newer synthetic article');
   assert.equal(JSON.parse(raw).checked_at,new Date(now-100000).toISOString());
 });
+
+/* Service worker shell: deterministic failure, scope and version isolation tests. */
+function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
+ const scope='https://example.org/Orion/', handlers={}, removed=[], reads=[], fetched=[];
+ const stored=new Map(), reply={status:200,body:'live'}, error={status:0,body:'error'};
+ let offline=false,cacheBlocked=false,next=reply;
+ const caches={
+  open:async name=>{if(cacheBlocked)throw Error('cache blocked');return {match:async key=>{reads.push([name,key]);return stored.get(typeof key==='string'?new URL(key,scope).href:key.url)},addAll:async()=>{}}},
+  match:async key=>stored.get(typeof key==='string'?new URL(key,scope).href:key.url),
+  keys:async()=>['orion-v1-29','orion-v1-30','orion-other-app','public-orion-radar-v1','other'],
+  delete:async k=>removed.push(k)
+ };
+ const self={registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
+ vm.runInNewContext(text,{URL,self,caches,location:{origin:new URL(scope).origin},Response:{error:()=>error},fetch:async r=>{fetched.push(r.url);if(offline)throw Error('offline');return next}});
+ const request=(path,mode='same-origin',method='GET')=>{let response;handlers.fetch({request:{url:new URL(path,scope).href,mode,method},respondWith:p=>response=p});return response};
+ const activate=()=>{let p;handlers.activate({waitUntil:value=>p=value});return p};
+ return {scope,stored,removed,reads,fetched,reply,error,request,activate,setOffline:v=>offline=v,setBlocked:v=>cacheBlocked=v,setReply:v=>next=v};
+}
+test('Shell retains offline navigation on temporary hosting errors',async()=>{
+ const io=shellSetup(),cached={status:200,body:'cached shell'};
+ io.stored.set(io.scope+'index.html',cached);
+ io.setReply({status:503});
+ assert.equal(await io.request('./?view=local','navigate'),cached);
+ io.setOffline(true);
+ assert.equal(await io.request('index.html','navigate'),cached);
+ assert.equal(io.request('../other/','navigate'),undefined);
+ assert.equal(io.request('unknown','navigate'),undefined);
+ assert.equal(io.request('data/radar.json'),undefined);
+ assert.equal(io.request('https://raw.githubusercontent.com/example/data'),undefined);
+ assert.equal(io.request('index.html','navigate','POST'),undefined);
+});
+test('Shell does not disguise HTTP client errors or blocked cache',async()=>{
+ const io=shellSetup(),cached={status:200,body:'cached shell'};
+ io.stored.set(io.scope+'index.html',cached);
+ for(const status of [401,403,404,429]){
+  const response={status};io.setReply(response);
+  assert.equal(await io.request('./','navigate'),response);
+ }
+ io.setBlocked(true);io.setReply(io.reply);
+ assert.equal(await io.request('./','navigate'),io.reply);
+ io.setOffline(true);
+ assert.equal(await io.request('./','navigate'),io.error);
+});
+test('Installed versioned scripts remain coherent; unknown versions go to network normally',async()=>{
+ const io=shellSetup(),cached={status:200,body:'installed script'};
+ io.stored.set(io.scope+'app.js?v=30',cached);
+ assert.equal(await io.request('app.js?v=30'),cached);
+ assert.equal(io.fetched.length,0);
+ assert.equal(io.reads[0][0],'orion-v1-30');
+ assert.equal(io.request('app.js?v=31'),undefined);
+ assert.equal(io.request('app.js?v=29'),undefined);
+ io.setReply({status:502});
+ io.stored.set(io.scope+'style.css',cached);
+ assert.equal(await io.request('style.css'),cached);
+});
+test('Activation removes only obsolete numeric ORION shell caches',async()=>{
+ const io=shellSetup();await io.activate();
+ assert.equal(JSON.stringify(io.removed),JSON.stringify(['orion-v1-29']));
+});
