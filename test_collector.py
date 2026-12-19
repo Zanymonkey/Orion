@@ -68,6 +68,34 @@ class CollectorTests(unittest.TestCase):
                 self.assertIsNone(result["sources"]["first"]["last_ok_at"])
                 self.assertEqual([x["title"] for x in result["items"]], ["valid"])
 
+    def test_invalid_nonempty_feed_or_encoding_isolated(self):
+        bad_feeds = (
+            b'<?xml version="1.0" encoding="orion-unknown"?><rss><channel/></rss>',
+            b'<rss><channel><item><title>missing link</title></item></channel></rss>',
+            b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>missing link</title></entry></feed>',
+        )
+        for bad in bad_feeds:
+            with self.subTest(feed=bad):
+                retrieve = simulate({SOURCES["first"]: bad, SOURCES["second"]: rss("new")})
+                result = collect(self.seed, LATER, retrieve, SOURCES)
+                health = result["sources"]["first"]
+                self.assertFalse(health["ok"])
+                self.assertEqual(health["error_kind"], "parse")
+                self.assertEqual(health["last_ok_at"], FIRST.isoformat())
+                self.assertTrue(result["sources"]["second"]["ok"])
+                self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
+
+    def test_mixed_entries_and_empty_atom_remain_valid(self):
+        mixed = (b'<rss><channel><item><title>missing link</title></item>'
+                 b'<item><title>valid</title><link>https://example.com/valid</link></item></channel></rss>')
+        empty = b'<feed xmlns="http://www.w3.org/2005/Atom"/>'
+        result = collect({}, FIRST, simulate({SOURCES["first"]: mixed, SOURCES["second"]: empty}), SOURCES)
+        self.assertTrue(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["entries"], 1)
+        self.assertTrue(result["sources"]["second"]["ok"])
+        self.assertEqual(result["sources"]["second"]["entries"], 0)
+        self.assertEqual([i["title"] for i in result["items"]], ["valid"])
+
     def test_atom_and_empty_rss_are_valid(self):
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title>
             <link href="https://example.com/atom"/><published>2026-12-14T07:00:00Z</published></entry></feed>"""

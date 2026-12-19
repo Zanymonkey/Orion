@@ -36,13 +36,17 @@ MAX_BYTES = 4_000_000
 MAX_ITEMS = 500
 
 def parse(raw, source):
-    root = ET.fromstring(raw)
+    try:
+        root = ET.fromstring(raw)
+    except LookupError:
+        raise ValueError("Unsupported XML encoding") from None
     if root.tag == "rss" and root.find("channel") is not None:
         nodes = root.findall("./channel/item")
     elif root.tag in ("feed", "{http://www.w3.org/2005/Atom}feed"):
         nodes = root.findall("./{*}entry")
     else:
         raise ValueError("Unsupported RSS/Atom document")
+    usable = False
     for node in nodes:
         def get(name):
             child = node.find("{*}" + name)
@@ -63,9 +67,12 @@ def parse(raw, source):
             except ValueError:
                 stamp = None
         published = stamp.astimezone(UTC).isoformat() if stamp and stamp.tzinfo else None
+        usable = True
         yield {"id": hashlib.sha256(link.encode()).hexdigest(), "title": title,
                "url": link, "source": source, "published": published,
                "status": "unreviewed"}
+    if nodes and not usable:
+        raise ValueError("Feed contains no usable entries")
 
 def valid_sec_contact(value):
     """Conservative syntax check for a monitored ASCII role mailbox."""
