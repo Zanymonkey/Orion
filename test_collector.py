@@ -121,6 +121,39 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(result["sources"]["first"]["entries"], 1)
         self.assertEqual({i["title"] for i in result["items"]}, {"valid", "new"})
 
+    def test_atom_article_link_selection(self):
+        from collector import parse
+        def atom(links, ns=' xmlns="http://www.w3.org/2005/Atom"'):
+            return f'<feed{ns}><entry><title>article</title>{links}</entry></feed>'.encode()
+        valid = '<link href="https://example.com/article"/>'
+        wrong = ('<link rel="self" href="https://example.com/self"/>'
+                 '<link rel="enclosure" href="https://example.com/media"/>')
+        for raw in (
+                atom(wrong + valid),
+                atom('<link rel="alternate" href="https://user:pass@example.com/invalid"/>' + valid),
+                atom(valid), atom(valid, ''),
+                atom('<link rel="http://www.iana.org/assignments/relation/alternate" href="https://example.com/article"/>'),
+                atom('<link xmlns="urn:other" href="https://example.com/wrong"/>' + valid)):
+            with self.subTest(raw=raw):
+                rows = list(parse(raw, "first"))
+                self.assertEqual([row["url"] for row in rows], ["https://example.com/article"])
+        for raw in (atom(wrong), atom('<link>https://example.com/article</link>'),
+                    atom('<link rel="" href="https://example.com/article"/>')):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                list(parse(raw, "first"))
+        self.assertEqual(list(parse(rss("rss"), "first"))[0]["url"], "https://example.com/rss")
+
+    def test_atom_without_article_keeps_cache_and_other_source(self):
+        raw = (b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>not article</title>'
+               b'<link rel="enclosure" href="https://example.com/media"/></entry></feed>')
+        result = collect(self.seed, LATER,
+                         simulate({SOURCES["first"]: raw, SOURCES["second"]: rss("new")}), SOURCES)
+        self.assertFalse(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["error_kind"], "parse")
+        self.assertEqual(result["sources"]["first"]["last_ok_at"], FIRST.isoformat())
+        self.assertTrue(result["sources"]["second"]["ok"])
+        self.assertEqual({row["title"] for row in result["items"]}, {"first", "second", "new"})
+
     def test_mixed_entries_and_empty_atom_remain_valid(self):
         mixed = (b'<rss><channel><item><title>missing link</title></item>'
                  b'<item><title>valid</title><link>https://example.com/valid</link></item></channel></rss>')
