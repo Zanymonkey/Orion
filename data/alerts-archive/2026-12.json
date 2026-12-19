@@ -2,6 +2,32 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-frsx-japan-first-serial-order",
+      "published_at": "2026-12-18T12:32:00Z",
+      "title": "Foresight : première commande ferme de série pour les systèmes UrbanSight au Japon",
+      "summary": "Foresight annonce une première commande ferme de série au Japon après la phase de prototype, avec livraison prévue au T1 2027. Le projet pourrait générer jusqu’à 3,6 M USD de recettes cumulées en 2027–2030 selon les prévisions antérieures de la société. Cette étape valide une transition industrielle, sans garantir les volumes futurs.",
+      "priority": "medium",
+      "ticker": "FRSX (NASDAQ / TASE)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373819-foresight-secures-firm-purchase-order-for-first-commercial-serial-production-of-smart-city-systems-in-japan-target-up-to-3-6-million-in-revenue-through-2030/"
+      ],
+      "horizon": "12 à 48 mois",
+      "risks": "Montant de la commande ferme non publié ; 3,6 M USD est un potentiel et non un engagement. Vérifier livraisons, commandes suivantes, marges, trésorerie et risque de dilution."
+    },
+    {
+      "id": "2026-12-18-arwr-plozasiran-fda-priority-review",
+      "published_at": "2026-12-18T12:30:00Z",
+      "title": "Arrowhead : dossier d’extension du plozasiran accepté en examen prioritaire",
+      "summary": "Arrowhead annonce l’acceptation par la FDA de son dossier supplémentaire pour l’hypertriglycéridémie sévère, avec date cible de décision au 2 mai 2027. Une extension approuvée pourrait élargir le marché de REDEMPLO au-delà de son indication actuelle. Sanofi détient les droits en Grande Chine.",
+      "priority": "medium",
+      "ticker": "ARWR (NASDAQ)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373807-arrowhead-pharmaceuticals-announces-u-s-fda-acceptance-of-plozasiran-supplemental-new-drug-application-with-priority-review-and-pdufa-goal-date-of-may-2-2027/"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Acceptation du dossier et examen prioritaire ne valent pas autorisation. Vérifier décision FDA, sécurité, étiquetage, remboursement, concurrence et adoption."
+    },
+    {
       "id": "2026-12-18-gsvr-gold-loan-refinancing",
       "published_at": "2026-12-18T12:30:00Z",
       "title": "Guanajuato Silver : accord de refinancement du prêt en or et programme de capital",
