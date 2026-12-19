@@ -34,7 +34,7 @@ const PrivatePortfolio = (function portfolioFactory(){
   const m=message.trim().match(/^(?:(?:aujourd[’']hui[ \t]+)?à[ \t]+(\d{1,2})[h:](\d{2})[ \t]+|aujourd[’']hui[ \t]+)?(?:j[’']ai[ \t]+)?(acheté|vendu)[ \t]+(\d+(?:[.,]\d+)?)[ \t]+(?:actions?[ \t]+|titres?[ \t]+)?(.+?)[ \t]+à[ \t]+(\d+(?:[.,]\d+)?)[ \t]*(€|EUR|USD|\$)\.?$/i);
   if(!m)throw Error("Phrase non reconnue : utilisez une transaction du jour ou le Portefeuille");
   const asset=m[5].trim();
-  if(!asset||/^(?:\d+[ \t]|[.,]\d|actions?$|titres?$)/i.test(asset)||/(?:^|[ \t])(?:acheté|vendu|à)(?:[ \t]|$)/i.test(asset))throw Error("Actif ou quantité ambiguë : utilisez le Portefeuille");
+  if(!asset||/^(?:\d+(?:[.,]\d+)?[ \t]|[.,]\d|actions?$|titres?$)/i.test(asset)||/(?:^|[ \t])(?:acheté|vendu|à)(?:[ \t]|$)/i.test(asset)||/[ \t]et[ \t]+\d+(?:[.,]\d+)?[ \t]/i.test(asset))throw Error("Actif ou quantité ambiguë : utilisez le Portefeuille");
   if(typeof now!=="number"||!Number.isFinite(now))throw Error("Horloge indisponible");
   const d=new Date(now);
   if(!Number.isFinite(+d))throw Error("Horloge indisponible");
