@@ -66,10 +66,21 @@ def parse(raw, source):
             child = node.find("{*}" + name)
             return (child.text or "").strip() if child is not None else ""
         title = get("title")
-        link = get("link")
-        if not link:
-            el = node.find("{*}link")
-            link = el.get("href", "") if el is not None else ""
+        if root.tag == "rss":
+            link = get("link")
+            if not link:
+                el = node.find("{*}link")
+                link = el.get("href", "") if el is not None else ""
+        else:
+            # Atom's absent rel means alternate (RFC 4287 section 4.2.7.2).
+            # Ignore self, enclosure and other non-article relations.
+            link = ""
+            tag = "{http://www.w3.org/2005/Atom}link" if root.tag.startswith("{") else "link"
+            for el in node.findall(tag):
+                href = el.get("href", "")
+                if el.get("rel", "alternate") in ("alternate", "http://www.iana.org/assignments/relation/alternate") and public_feed_link(href):
+                    link = href
+                    break
         if not title or not public_feed_link(link):
             continue
         date = get("pubDate") or get("published") or get("updated")
