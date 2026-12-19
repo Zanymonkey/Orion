@@ -1,6 +1,6 @@
 // Cache only the installed application shell, never market data or private records.
-const C='orion-v1-30';
-const shell=['./','index.html','style.css','private-registry.js?v=30','private-history.js?v=30','private-portfolio.js?v=30','app.js?v=30','manifest.webmanifest','icon.svg'];
+const C='orion-v1-31';
+const shell=['./','index.html','style.css','private-registry.js?v=31','private-history.js?v=31','private-portfolio.js?v=31','app.js?v=31','manifest.webmanifest','icon.svg'];
 const scope=new URL(self.registration.scope);
 const shellURLs=new Set(shell.map(path=>new URL(path,scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));

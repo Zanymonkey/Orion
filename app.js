@@ -84,6 +84,8 @@ function showTpexCoverage(el,c){
 }
 const radarURL='https://raw.githubusercontent.com/Zanymonkey/Orion/main/data/radar.json';
 const radarCache='public-orion-radar-v1';
+// Synthetic cache key only; never requested over the network.
+const radarOutageKey=radarURL+'?orion-local-outage=1';
 async function radarSnapshot(res){
   if(!res?.ok||res.redirected)throw Error('Réponse indisponible');
   const reader=res.body.getReader(),bytes=new Uint8Array(524288);
@@ -114,25 +116,47 @@ async function readRadar(){
   return readRadarOnce();
 }
 async function readRadarOnce(){
-  // Only public snapshots. Never share quota keys or records with the journal.
-  let cache,old;
-  try{cache=await caches.open(radarCache);old=await radarSnapshot(await cache.match(radarURL))}catch{}
+  // Only public snapshots and a bounded local observation. Never share journal keys.
+  let cache,old,failedCheckAt;
+  try{
+    cache=await caches.open(radarCache);
+    old=await radarSnapshot(await cache.match(radarURL));
+    if(!Object.values(old.sources).some(s=>s.ok))old=undefined;
+  }catch{}
+  try{
+    const marker=await radarSnapshot(await cache.match(radarOutageKey));
+    if(!Object.values(marker.sources).some(s=>s.ok))failedCheckAt=marker.checked_at;
+  }catch{}
+  function observation(data){
+    return failedCheckAt&&(!data||Date.parse(failedCheckAt)>=Date.parse(data.checked_at))?failedCheckAt:undefined;
+  }
+  function unavailable(message){
+    const error=Error(message);
+    error.failedCheckAt=observation();
+    return error;
+  }
   try{
     const data=await radarSnapshot(await fetch(radarURL,{cache:'no-store',credentials:'omit',
       redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)}));
     if(old&&Date.parse(data.checked_at)<Date.parse(old.checked_at))throw Error('Collecte antérieure');
     if(!Object.values(data.sources).some(s=>s.ok)){
-      if(old)return {data:old,label:'Copie locale · toutes les sources indisponibles',failedCheckAt:data.checked_at};
-      const error=Error('Aucune copie locale valide. Toutes les sources sont indisponibles.');
-      error.failedCheckAt=data.checked_at;
-      throw error;
+      if(!failedCheckAt||Date.parse(data.checked_at)>Date.parse(failedCheckAt)){
+        failedCheckAt=data.checked_at;
+        try{
+          await cache.put(radarOutageKey,new Response(JSON.stringify({
+            checked_at:failedCheckAt,sources:{observed_outage:{ok:false}},items:[]
+          })));
+        }catch{}
+      }
+      if(old)return {data:old,label:'Copie locale · toutes les sources indisponibles',failedCheckAt:observation(old)};
+      throw unavailable('Aucune copie locale valide. Toutes les sources sont indisponibles.');
     }
     let saved=false;
     try{await cache.put(radarURL,new Response(JSON.stringify(data)));saved=true}catch{}
-    return {data,label:saved?'Flux public':'Flux public · copie hors ligne indisponible'};
+    return {data,label:saved?'Flux public':'Flux public · copie hors ligne indisponible',failedCheckAt:observation(data)};
   }catch(e){
-    if(!old)throw e?.failedCheckAt?e:Error('Aucune copie locale valide. Réessayez avec une connexion.');
-    return {data:old,label:'Copie locale · actualisation impossible ou refusée'};
+    if(!old)throw e?.failedCheckAt?e:unavailable('Aucune copie locale valide. Réessayez avec une connexion.');
+    return {data:old,label:'Copie locale · actualisation impossible ou refusée',failedCheckAt:observation(old)};
   }
 }
 async function loadRadar(el){

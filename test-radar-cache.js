@@ -10,12 +10,12 @@ function sample(ms){
     items:[{title:'Synthetic only',source:'test',url:'https://example.org/news'}]};
 }
 function setup(){
-  let stored=null,reply=null;
-  const cache={match:async()=>stored&&new Response(stored),put:async(url,res)=>{stored=await res.text()}};
+  let stored=null,marker=null,reply=null;
+  const cache={match:async url=>{const value=url.includes('?orion-local-outage=1')?marker:stored;return value&&new Response(value)},put:async(url,res)=>{if(url.includes('?orion-local-outage=1'))marker=await res.text();else stored=await res.text()}};
   const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
     fetch:async()=>{if(!reply)throw Error('offline');return new Response(JSON.stringify(reply))}};
   vm.runInNewContext(code,context);
-  return {read:d=>{reply=d;return context.readRadar()},cache,stored:()=>stored};
+  return {read:d=>{reply=d;return context.readRadar()},cache,stored:()=>stored,marker:()=>marker};
 }
 test('Public snapshot available offline, no regression or poisoned fallback',async()=>{
   const io=setup();
@@ -46,7 +46,8 @@ test('Stale snapshot stays marked after network loss and live refresh',async()=>
       replaceChildren(...items){this.children=items},setAttribute(){}};
   }
   let raw,data=sample(now-4*3600000);
-  const el=element(),cache={match:async()=>raw&&new Response(raw),put:async(url,res)=>{raw=await res.text()}};
+  let marker;
+  const el=element(),cache={match:async url=>{const value=url.includes('?orion-local-outage=1')?marker:raw;return value&&new Response(value)},put:async(url,res)=>{if(url.includes('?orion-local-outage=1'))marker=await res.text();else raw=await res.text()}};
   const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
     fetch:async()=>new Response(JSON.stringify(data)),setInterval:()=>0,
     document:{createElement:element,createTextNode:text=>({textContent:text})}};
@@ -74,13 +75,14 @@ test('Total outage reports its check separately without replacing a usable cache
   assert.equal(view.data.checked_at,good.checked_at);
   assert.equal(io.stored(),JSON.stringify(good));
   const older={...outage,checked_at:new Date(now-5*3600000).toISOString()};
-  assert.equal((await io.read(older)).failedCheckAt,undefined);
+  assert.equal((await io.read(older)).failedCheckAt,outage.checked_at);
 });
 test('View preserves outage observation during offline fallback until recovery',async()=>{
   function element(){return {children:[],append(...items){this.children.push(...items)},
     replaceChildren(...items){this.children=items},setAttribute(){}}}
   let raw,data={...sample(now-1000),sources:{test:{ok:false}},items:[]};
-  const el=element(),cache={match:async()=>raw&&new Response(raw),put:async(url,res)=>{raw=await res.text()}};
+  let marker;
+  const el=element(),cache={match:async url=>{const value=url.includes('?orion-local-outage=1')?marker:raw;return value&&new Response(value)},put:async(url,res)=>{if(url.includes('?orion-local-outage=1'))marker=await res.text();else raw=await res.text()}};
   const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
     fetch:async()=>new Response(JSON.stringify(data)),setInterval:()=>0,
     document:{createElement:element,createTextNode:text=>({textContent:text})}};
@@ -108,7 +110,8 @@ test('Outage after a live reading with blocked storage keeps newer in-memory art
   function element(){return {children:[],append(...items){this.children.push(...items)},
     replaceChildren(...items){this.children=items},setAttribute(){}}}
   let raw,data=sample(now-100000);
-  const el=element(),cache={match:async()=>raw&&new Response(raw),put:async(url,res)=>{raw=await res.text()}};
+  let marker;
+  const el=element(),cache={match:async url=>{const value=url.includes('?orion-local-outage=1')?marker:raw;return value&&new Response(value)},put:async(url,res)=>{if(url.includes('?orion-local-outage=1'))marker=await res.text();else raw=await res.text()}};
   const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
     fetch:async()=>new Response(JSON.stringify(data)),setInterval:()=>0,
     document:{createElement:element,createTextNode:text=>({textContent:text})}};
@@ -126,6 +129,29 @@ test('Outage after a live reading with blocked storage keeps newer in-memory art
   assert.equal(JSON.parse(raw).checked_at,new Date(now-100000).toISOString());
 });
 
+
+test('A total outage persists across fresh reads, without replacing the usable snapshot',async()=>{
+  const io=setup(),good=sample(now-5000),bad={...sample(now-2000),sources:{test:{ok:false}},items:[]};
+  await io.read(good);await io.read(bad);
+  const marker=JSON.parse(io.marker());
+  assert.deepEqual(marker,{checked_at:bad.checked_at,sources:{observed_outage:{ok:false}},items:[]});
+  assert.equal((await io.read()).failedCheckAt,bad.checked_at);
+  assert.equal((await io.read({...bad,checked_at:new Date(now-3000).toISOString()})).failedCheckAt,bad.checked_at);
+  assert.equal((await io.read(sample(now-2500))).failedCheckAt,bad.checked_at);
+  assert.equal((await io.read(sample(now-1000))).failedCheckAt,undefined);
+  assert.equal((await io.read()).failedCheckAt,undefined);
+  assert.equal(JSON.parse(io.stored()).checked_at,new Date(now-1000).toISOString());
+});
+test('Outage without any usable snapshot survives loss of network; corrupted marker is ignored',async()=>{
+  const io=setup(),bad={...sample(now-1000),sources:{test:{ok:false}},items:[]};
+  await assert.rejects(io.read(bad),e=>e.failedCheckAt===bad.checked_at);
+  await assert.rejects(io.read(),e=>e.failedCheckAt===bad.checked_at);
+  assert.equal(io.stored(),null);
+  const match=io.cache.match;
+  io.cache.match=async url=>url.includes('?orion-local-outage=1')?new Response('invalid'):match(url);
+  await assert.rejects(io.read(),e=>e.failedCheckAt===undefined);
+});
+
 /* Service worker shell: deterministic failure, scope and version isolation tests. */
 function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const scope='https://example.org/Orion/', handlers={}, removed=[], reads=[], fetched=[];
@@ -134,7 +160,7 @@ function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const caches={
   open:async name=>{if(cacheBlocked)throw Error('cache blocked');return {match:async key=>{reads.push([name,key]);return stored.get(typeof key==='string'?new URL(key,scope).href:key.url)},addAll:async()=>{}}},
   match:async key=>stored.get(typeof key==='string'?new URL(key,scope).href:key.url),
-  keys:async()=>['orion-v1-29','orion-v1-30','orion-other-app','public-orion-radar-v1','other'],
+  keys:async()=>['orion-v1-29','orion-v1-31','orion-other-app','public-orion-radar-v1','other'],
   delete:async k=>removed.push(k)
  };
  const self={registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
@@ -170,11 +196,11 @@ test('Shell does not disguise HTTP client errors or blocked cache',async()=>{
 });
 test('Installed versioned scripts remain coherent; unknown versions go to network normally',async()=>{
  const io=shellSetup(),cached={status:200,body:'installed script'};
- io.stored.set(io.scope+'app.js?v=30',cached);
- assert.equal(await io.request('app.js?v=30'),cached);
+ io.stored.set(io.scope+'app.js?v=31',cached);
+ assert.equal(await io.request('app.js?v=31'),cached);
  assert.equal(io.fetched.length,0);
- assert.equal(io.reads[0][0],'orion-v1-30');
- assert.equal(io.request('app.js?v=31'),undefined);
+ assert.equal(io.reads[0][0],'orion-v1-31');
+ assert.equal(io.request('app.js?v=32'),undefined);
  assert.equal(io.request('app.js?v=29'),undefined);
  io.setReply({status:502});
  io.stored.set(io.scope+'style.css',cached);
