@@ -57,7 +57,7 @@ public class PublicFeedJob extends JobService {
         super.onDestroy();
     }
 
-    private JSONObject read(String file) throws Exception {
+    private JSONObject read(String file, long run) throws Exception {
         HttpsURLConnection c = (HttpsURLConnection) new URL(BASE + file).openConnection();
         c.setInstanceFollowRedirects(false);
         c.setConnectTimeout(5000);
@@ -67,12 +67,13 @@ public class PublicFeedJob extends JobService {
         try {
             if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
             long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
-            try (InputStream in = c.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            try (InputStream in = new PublicFeedRead(c.getInputStream(), () -> generation == run,
+                    android.os.SystemClock::elapsedRealtime, deadline);
+                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] b = new byte[4096];
                 int n;
                 while ((n = in.read(b)) != -1) {
-                    if (Thread.currentThread().isInterrupted() || android.os.SystemClock.elapsedRealtime() > deadline
-                            || out.size() + n > 524288) throw new IllegalStateException("Limit");
+                    if (out.size() + n > 524288) throw new IllegalStateException("Limit");
                     out.write(b, 0, n);
                 }
                 String json = StandardCharsets.UTF_8.newDecoder()
@@ -93,14 +94,8 @@ public class PublicFeedJob extends JobService {
             c.setRequestProperty("Accept", "application/xml, text/xml");
             if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
             final long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
-            try (InputStream raw = c.getInputStream();
-                 InputStream bounded = new java.io.FilterInputStream(raw) {
-                     @Override public int read(byte[] b, int off, int len) throws java.io.IOException {
-                         if (android.os.SystemClock.elapsedRealtime() > deadline)
-                             throw new java.io.IOException("Deadline");
-                         return super.read(b, off, len);
-                     }
-                 }) {
+            try (InputStream bounded = new PublicFeedRead(c.getInputStream(), () -> generation == run,
+                    android.os.SystemClock::elapsedRealtime, deadline)) {
                 LocalDate today = LocalDate.now(ZoneId.of("Europe/Paris"));
                 EcbRates rates = EcbRates.parse(bounded, today);
                 Object old = prefs().getAll().get("fx_date");
@@ -118,7 +113,7 @@ public class PublicFeedJob extends JobService {
     private void fetchRadar(long run) {
         if (generation != run) return;
         try {
-            JSONObject data = read("radar.json");
+            JSONObject data = read("radar.json", run);
             RadarHealth.accept(prefs(), data, Instant.now(),
                     () -> generation == run && !Thread.currentThread().isInterrupted());
         } catch (Exception e) {
@@ -129,7 +124,7 @@ public class PublicFeedJob extends JobService {
     private void fetchAlerts(long run) {
         if (generation != run) return;
         try {
-            JSONObject data = read("alerts.json");
+            JSONObject data = read("alerts.json", run);
             if (generation == run) PublicAlertInbox.accept(this, data, Instant.now());
         } catch (Exception e) {
             if (generation == run) PublicAlertInbox.refreshFailed(this);

@@ -65,6 +65,8 @@ jobs:
           mkdir -p /tmp/orion-public-cycle
           javac -encoding UTF-8 -d /tmp/orion-public-cycle android/app/src/main/java/org/orion/radar/PublicFeedCycle.java android/tests/PublicFeedCycleCheck.java
           java -cp /tmp/orion-public-cycle org.orion.radar.PublicFeedCycleCheck
+          javac -encoding UTF-8 -d /tmp/orion-public-cycle android/app/src/main/java/org/orion/radar/PublicFeedRead.java android/tests/PublicFeedReadCheck.java
+          java -cp /tmp/orion-public-cycle org.orion.radar.PublicFeedReadCheck
       - name: Test individual radar source health
         run: |
           mkdir -p /tmp/orion-radar-health
