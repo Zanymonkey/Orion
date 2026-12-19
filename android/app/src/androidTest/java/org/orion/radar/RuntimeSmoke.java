@@ -2846,6 +2846,18 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(title != null && title.getText().toString().equals("ORION · " + OrionWidget.PAGES[page]), "Widget title " + page);
                         check(body != null && body.getText().length() > 0, "Widget body " + page);
                         check(v.findViewById(R.id.next) != null, "Widget navigation " + page);
+                        Class<?> destination = switch (page) {
+                            case 1 -> PositionsActivity.class;
+                            case 2 -> ResearchActivity.class;
+                            case 3 -> PublicAlertsActivity.class;
+                            default -> MainActivity.class;
+                        };
+                        Intent open = OrionWidget.openIntent(a, page);
+                        check(body.hasOnClickListeners()
+                                        && new ComponentName(a, destination).equals(open.getComponent())
+                                        && open.resolveActivity(a.getPackageManager()) != null
+                                        && open.getExtras() == null && open.getData() == null,
+                                "Explicit private widget destination without extras " + page);
                     }
                     checkStrategyWidget(a);
                     CheckBox option = findOption(content, OrionWidget.PAGES[1]);
