@@ -13,6 +13,7 @@ from contextlib import suppress
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 import twse_disclosures
 
@@ -35,6 +36,19 @@ UTC = dt.timezone.utc
 MAX_BYTES = 4_000_000
 MAX_ITEMS = 500
 
+def public_feed_link(link):
+    if not link.startswith(('https://', 'http://')) or '\\' in link:
+        return False
+    if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in link):
+        return False
+    try:
+        parts = urlsplit(link)
+        port = parts.port
+        return bool(parts.hostname and parts.username is None and parts.password is None
+                    and '%' not in parts.netloc and (port is None or port > 0))
+    except ValueError:
+        return False
+
 def parse(raw, source):
     try:
         root = ET.fromstring(raw)
@@ -56,7 +70,7 @@ def parse(raw, source):
         if not link:
             el = node.find("{*}link")
             link = el.get("href", "") if el is not None else ""
-        if not title or not link.startswith(("https://", "http://")):
+        if not title or not public_feed_link(link):
             continue
         date = get("pubDate") or get("published") or get("updated")
         try:
