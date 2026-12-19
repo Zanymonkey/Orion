@@ -97,9 +97,35 @@ def globe_cooling_down(old, now):
         return False
     try:
         retry = dt.datetime.fromisoformat(old["retry_after"])
-        return now < retry <= now + dt.timedelta(days=1)
+        return retry.tzinfo is not None and now < retry
     except (TypeError, ValueError, KeyError, OverflowError):
         return False
+
+
+def globe_retry_deadline(now, value):
+    """Honor a longer server Retry-After without shortening the one-day pause."""
+    now = now.astimezone(UTC)
+    minimum = now + dt.timedelta(days=1)
+    if not isinstance(value, str):
+        return minimum
+    value = value.strip()
+    if value.isascii() and value.isdecimal():
+        digits = value.lstrip("0") or "0"
+        try:
+            if len(digits) > 12:
+                raise OverflowError
+            requested = now + dt.timedelta(seconds=int(digits))
+        except OverflowError:
+            requested = dt.datetime.max.replace(tzinfo=UTC)
+    else:
+        try:
+            requested = parsedate_to_datetime(value)
+            if requested.tzinfo is None:
+                return minimum
+            requested = requested.astimezone(UTC)
+        except (ValueError, TypeError, OverflowError):
+            return minimum
+    return max(minimum, requested)
 
 
 def fetch(url):
@@ -212,7 +238,8 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
             if type(status) is int and 100 <= status <= 599:
                 health[source]["http_status"] = status
                 if is_globe and status in (403, 429):
-                    health[source]["retry_after"] = (now.astimezone(UTC) + dt.timedelta(days=1)).isoformat()
+                    retry_header = exc.headers.get("Retry-After") if exc.headers is not None else None
+                    health[source]["retry_after"] = globe_retry_deadline(now, retry_header).isoformat()
             # Never include the reason, response headers, body or exception URL.
             with suppress(OSError):
                 exc.close()

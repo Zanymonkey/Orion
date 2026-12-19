@@ -272,3 +272,37 @@ class CollectorTests(unittest.TestCase):
             recovered = collect(waiting, FIRST + dt.timedelta(days=1), lambda _: rss("new"), feeds)
             self.assertTrue(recovered["sources"]["GlobeNewswire"]["ok"])
             self.assertNotIn("retry_after", recovered["sources"]["GlobeNewswire"])
+
+    def test_globe_honors_longer_retry_after_and_preserves_deadline(self):
+        import collector as c
+        from urllib.error import HTTPError
+        from email.utils import format_datetime
+        feeds = {"GlobeNewswire": c.GLOBE_URL, "first": SOURCES["first"]}
+        two_days = FIRST + dt.timedelta(days=2)
+        for status in (403, 429):
+            for header, deadline in (
+                    ("172800", two_days), (format_datetime(two_days, usegmt=True), two_days),
+                    ("60", FIRST + dt.timedelta(days=1)),
+                    ("invalid private header", FIRST + dt.timedelta(days=1)),
+                    ("9" * 5000, dt.datetime.max.replace(tzinfo=UTC))):
+                with self.subTest(status=status, header_kind=len(header)):
+                    failed = collect(self.seed, FIRST, simulate({
+                        c.GLOBE_URL: HTTPError(c.GLOBE_URL, status, "private reason",
+                                               {"Retry-After": header}, None),
+                        SOURCES["first"]: rss("other")}), feeds)
+                    health = failed["sources"]["GlobeNewswire"]
+                    self.assertEqual(health["retry_after"], deadline.isoformat())
+                    self.assertNotIn("private", json.dumps(failed))
+                    self.assertTrue(failed["sources"]["first"]["ok"])
+
+                    def retrieve_other(url):
+                        self.assertEqual(url, SOURCES["first"])
+                        return rss("other")
+                    waiting = collect(failed, deadline - dt.timedelta(seconds=1), retrieve_other, feeds)
+                    self.assertEqual(waiting["sources"]["GlobeNewswire"], health)
+                    self.assertTrue(waiting["sources"]["first"]["ok"])
+                    if deadline != dt.datetime.max.replace(tzinfo=UTC):
+                        recovered = collect(waiting, deadline, simulate({
+                            c.GLOBE_URL: rss("recovered"), SOURCES["first"]: rss("other")}), feeds)
+                        self.assertTrue(recovered["sources"]["GlobeNewswire"]["ok"])
+                        self.assertNotIn("retry_after", recovered["sources"]["GlobeNewswire"])
