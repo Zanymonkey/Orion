@@ -18,6 +18,16 @@ const PrivatePortfolio = (function portfolioFactory(){
   const t=s.padStart(a.scale+1,"0");
   return (neg?"-":"")+t.slice(0,-a.scale)+"."+t.slice(-a.scale).replace(/0+$/,"") .replace(/^$/,"0");
  }
+ // Refuse silent changes to typed decimal values in the existing numeric journal.
+ function tradeNumber(value){
+  if(typeof value!=="string")throw Error("Nombre absent ou invalide");
+  const s=value.trim().replace(",",".").toLowerCase();
+  if(s.length>64||!/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/.test(s))throw Error("Nombre absent ou invalide");
+  const exponent=Number(s.split("e")[1]||0),n=Number(s);
+  if(!Number.isFinite(n)||n<=0||Math.abs(exponent)>324)throw Error("Nombre hors plage : quantité et prix strictement positifs");
+  if(add(decimal(s),decimal(n),-1).units!==0n)throw Error("Précision non conservable : réduisez le nombre de décimales ou corrigez la saisie");
+  return n;
+ }
  // Manual long-only sizing with exact decimal input, no implied market recommendation.
  function manualSizing(values){
   if(!Array.isArray(values)||values.length!==5)throw Error("Cinq paramètres requis");
@@ -138,6 +148,6 @@ const PrivatePortfolio = (function portfolioFactory(){
   storage.setItem(key,raw);
   return {data,raw};
  }
- return {manualSizing,cashFlows,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
+ return {tradeNumber,manualSizing,cashFlows,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;

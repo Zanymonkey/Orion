@@ -100,6 +100,12 @@ const count=(function suite(P){
  stored="{broken";rejectEdit(stored,"trades",t(1));eq(stored,"{broken");eq(writes,3);
  let reads=0;const racing={getItem:()=>++reads===1?first.raw:second.raw,setItem:()=>{throw Error("unexpected write")}};
  let race=false;try{P.appendRecord(racing,"test",first.raw,"trades",t(1),event)}catch(e){race=e.message.includes("modifiées")}eq(race,true);eq(reads,2);
+ // Refuse silent decimal changes before storage.
+ for(const [input,expected] of [["0.1",.1],[" 1,2500 ",1.25],[".5",.5],["01.00",1],["1e-7",1e-7],["5e-324",5e-324],["9007199254740991",9007199254740991],["1e+21",1e21]])eq(P.tradeNumber(input),expected);
+ for(const input of [""," ",0,null,"0","-1","1e-325","4e-324","1e309","9007199254740993","0.10000000000000001","1e-999999","0x10","1,2.3","1 2","Infinity","NaN","1".repeat(65)]){
+  let refused=false;try{P.tradeNumber(input)}catch(e){refused=true}eq(refused,true);
+ }
+ const typed=P.tradeNumber("0.3");eq(P.cashFlows([t(typed,"achat",{price:P.tradeNumber("0.1")})]).flows[0].amount,"0.03");
  // Historical purchases minus sales: exact products and currency isolation.
  eq(P.cashFlows([]),{invalid:0,flows:[]});
  eq(P.cashFlows([t(.1,"achat",{price:.2}),t(.2,"achat",{price:.1})]),{invalid:0,flows:[{currency:"TWD",amount:"0.04"}]});
