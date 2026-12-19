@@ -85,6 +85,42 @@ class CollectorTests(unittest.TestCase):
                 self.assertTrue(result["sources"]["second"]["ok"])
                 self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
 
+    def test_public_feed_link_rejects_malformed_or_credential_urls(self):
+        from collector import public_feed_link
+        bad = ('https://', 'https://user:pass@example.com/a',
+               'https://example.com:bad/a', 'https://[bad',
+               'https://example.com/a b', 'https://example.com\\@other.example/a',
+               'https://example.com/a\u00a0b', 'https://%65xample.com/a',
+               'https://example.com:0/a', 'https://example.com/a\t',
+               'https:///example.com', 'javascript:alert(1)')
+        good = ('https://example.com/a', 'http://example.com:8080/a',
+                'https://example.com/a%20b', 'https://example.com/a?x=1&y=2',
+                'https://example.com/a#section')
+        for link in bad:
+            with self.subTest(link=link):
+                self.assertFalse(public_feed_link(link))
+        for link in good:
+            with self.subTest(link=link):
+                self.assertTrue(public_feed_link(link))
+
+    def test_invalid_links_do_not_publish_or_refresh_a_source(self):
+        bad = (b'<rss><channel><item><title>bad</title>'
+               b'<link>https://user:pass@example.com/invalid</link></item></channel></rss>')
+        result = collect(self.seed, LATER,
+                         simulate({SOURCES["first"]: bad, SOURCES["second"]: rss("new")}), SOURCES)
+        self.assertFalse(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["error_kind"], "parse")
+        self.assertEqual(result["sources"]["first"]["last_ok_at"], FIRST.isoformat())
+        self.assertTrue(result["sources"]["second"]["ok"])
+        self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
+        mixed = bad.replace(b'</channel>', b'<item><title>valid</title>'
+                            b'<link>https://example.com/valid</link></item></channel>')
+        result = collect({}, FIRST, simulate({SOURCES["first"]: mixed,
+                         SOURCES["second"]: rss("new")}), SOURCES)
+        self.assertTrue(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["entries"], 1)
+        self.assertEqual({i["title"] for i in result["items"]}, {"valid", "new"})
+
     def test_mixed_entries_and_empty_atom_remain_valid(self):
         mixed = (b'<rss><channel><item><title>missing link</title></item>'
                  b'<item><title>valid</title><link>https://example.com/valid</link></item></channel></rss>')
