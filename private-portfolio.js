@@ -18,6 +18,26 @@ const PrivatePortfolio = (function portfolioFactory(){
   const t=s.padStart(a.scale+1,"0");
   return (neg?"-":"")+t.slice(0,-a.scale)+"."+t.slice(-a.scale).replace(/0+$/,"") .replace(/^$/,"0");
  }
+ // Manual long-only sizing with exact decimal input, no implied market recommendation.
+ function manualSizing(values){
+  if(!Array.isArray(values)||values.length!==5)throw Error("Cinq paramètres requis");
+  const parts=values.map(v=>{
+   if(typeof v!=="string")throw Error("Paramètre absent ou invalide");
+   const s=v.trim().replace(",",".").toLowerCase();
+   if(s.length>64||!/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/.test(s))throw Error("Paramètre absent ou invalide");
+   const exponent=Number(s.split("e")[1]||0),n=Number(s);
+   if(!Number.isFinite(n)||Math.abs(exponent)>324||(n===0&&/[1-9]/.test(s.split("e")[0])))throw Error("Paramètre hors plage numérique");
+   return decimal(s);
+  });
+  const scale=Math.max(0,...parts.map(x=>x.scale)),base=10n**BigInt(scale);
+  const [e,s,p,c,r]=parts.map(x=>x.units*10n**BigInt(scale-x.scale));
+  if(!(e>s&&s>=0n&&p>e&&c>0n&&r>0n&&r<=100n*base))throw Error("Paramètres invalides");
+  const loss=e-s,gain=p-e,byCapital=c/e,byRisk=c*r/(loss*100n*base);
+  const q=byCapital<byRisk?byCapital:byRisk;
+  if(q>BigInt(Number.MAX_SAFE_INTEGER))throw Error("Quantité hors plage numérique");
+  const amount=units=>display({units,scale});
+  return {quantity:q.toString(),loss:amount(q*loss),gain:amount(q*gain),ratio:display({units:gain*10000n/loss,scale:4})};
+ }
  function summarize(trades){
   if(!Array.isArray(trades))throw Error("Journal invalide");
   const groups=new Map();let invalid=0;
@@ -104,6 +124,6 @@ const PrivatePortfolio = (function portfolioFactory(){
   storage.setItem(key,raw);
   return {data,raw};
  }
- return {summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
+ return {manualSizing,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;

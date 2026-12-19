@@ -100,6 +100,17 @@ const count=(function suite(P){
  stored="{broken";rejectEdit(stored,"trades",t(1));eq(stored,"{broken");eq(writes,3);
  let reads=0;const racing={getItem:()=>++reads===1?first.raw:second.raw,setItem:()=>{throw Error("unexpected write")}};
  let race=false;try{P.appendRecord(racing,"test",first.raw,"trades",t(1),event)}catch(e){race=e.message.includes("modifiées")}eq(race,true);eq(reads,2);
+ // Manual sizing: missing fields cannot silently become zero; exact decimal budgets.
+ const size=(...v)=>P.manualSizing(v);
+ eq(size("100","90","130","10000","1"),{quantity:"10",loss:"100",gain:"300",ratio:"3.0"});
+ eq(size("0.1","0","0.2","0.3","100").quantity,"3");
+ eq(size("0,1","0,07","0,2","1","9").quantity,"3");
+ eq(size("3","0","4","2","100").quantity,"0");
+ eq(size("3","0","4","9","100").ratio,"0.3333");
+ eq(size("1e2","0","120","1000","10").quantity,"1");
+ for(const v of [["100","","130","10000","1"],["100"," ","130","10000","1"],["Infinity","0","130","10000","1"],["1e309","0","130","10000","1"],["1e-999","0","130","10000","1"],["1","0","2","1e20","100"],["100","100","130","10000","1"],["100","0","100","10000","1"],["100","0","130","10000","101"],["0x10","0","130","10000","1"],["100","0","130","10000","0"],["100","0","130","10000",null]]){
+  let rejected=false;try{P.manualSizing(v)}catch{rejected=true}eq(rejected,true);
+ }
  return checks;
 })(P);
 console.log('Private portfolio: '+count+' checks passed');
