@@ -38,6 +38,20 @@ const PrivatePortfolio = (function portfolioFactory(){
   const amount=units=>display({units,scale});
   return {quantity:q.toString(),loss:amount(q*loss),gain:amount(q*gain),ratio:display({units:gain*10000n/loss,scale:4})};
  }
+ // Historical purchases minus sales, exact arithmetic on the stored decimal values.
+ // This is not a valuation, a cost basis, or a realized profit calculation.
+ function cashFlows(trades){
+  if(!Array.isArray(trades))throw Error("Journal invalide");
+  const totals=new Map();let invalid=0;
+  for(const x of trades){
+   if(!validTrade(x)){invalid++;continue;}
+   const q=decimal(x.qty),price=decimal(x.price);
+   const product={units:q.units*price.units,scale:q.scale+price.scale};
+   totals.set(x.currency,add(totals.get(x.currency)||{units:0n,scale:0},product,x.side==="achat"?1:-1));
+  }
+  if(invalid)return {invalid,flows:[]};
+  return {invalid,flows:[...totals].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([currency,value])=>({currency,amount:display(value)}))};
+ }
  function summarize(trades){
   if(!Array.isArray(trades))throw Error("Journal invalide");
   const groups=new Map();let invalid=0;
@@ -124,6 +138,6 @@ const PrivatePortfolio = (function portfolioFactory(){
   storage.setItem(key,raw);
   return {data,raw};
  }
- return {manualSizing,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
+ return {manualSizing,cashFlows,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;

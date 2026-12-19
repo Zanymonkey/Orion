@@ -100,6 +100,17 @@ const count=(function suite(P){
  stored="{broken";rejectEdit(stored,"trades",t(1));eq(stored,"{broken");eq(writes,3);
  let reads=0;const racing={getItem:()=>++reads===1?first.raw:second.raw,setItem:()=>{throw Error("unexpected write")}};
  let race=false;try{P.appendRecord(racing,"test",first.raw,"trades",t(1),event)}catch(e){race=e.message.includes("modifiées")}eq(race,true);eq(reads,2);
+ // Historical purchases minus sales: exact products and currency isolation.
+ eq(P.cashFlows([]),{invalid:0,flows:[]});
+ eq(P.cashFlows([t(.1,"achat",{price:.2}),t(.2,"achat",{price:.1})]),{invalid:0,flows:[{currency:"TWD",amount:"0.04"}]});
+ eq(P.cashFlows([t(.1,"achat",{price:.2}),t(.2,"vente",{price:.1})]).flows[0].amount,"0");
+ eq(P.cashFlows([t(1,"vente",{price:3}),t(1,"achat",{price:1})]).flows[0].amount,"-2");
+ eq(P.cashFlows([t(2,"achat",{currency:"USD"}),t(3,"achat",{currency:"EUR"})]).flows,[{currency:"EUR",amount:"30"},{currency:"USD",amount:"20"}]);
+ eq(P.cashFlows([t(1),t(1,"achat",{price:Infinity})]),{invalid:1,flows:[]});
+ eq(P.cashFlows([t(1),t(1,"achat",{currency:"__proto__"})]),{invalid:1,flows:[]});
+ eq(P.cashFlows([t(1e200,"achat",{price:1e200})]).flows[0].amount,"1"+"0".repeat(400));
+ eq(P.cashFlows([t(1e-200,"achat",{price:1e-200})]).flows[0].amount,"0."+"0".repeat(399)+"1");
+ const cashInput=[t(.1)];const cashBefore=JSON.stringify(cashInput);P.cashFlows(cashInput);eq(JSON.stringify(cashInput),cashBefore);
  // Manual sizing: missing fields cannot silently become zero; exact decimal budgets.
  const size=(...v)=>P.manualSizing(v);
  eq(size("100","90","130","10000","1"),{quantity:"10",loss:"100",gain:"300",ratio:"3.0"});
