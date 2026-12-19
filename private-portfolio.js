@@ -28,6 +28,24 @@ const PrivatePortfolio = (function portfolioFactory(){
   if(add(decimal(s),decimal(n),-1).units!==0n)throw Error("Précision non conservable : réduisez le nombre de décimales ou corrigez la saisie");
   return n;
  }
+ // Parse a single explicit current-day transaction, never a substring.
+ function parseAssistantTrade(message, now){
+  if(typeof message!=="string"||message.length>1024||/[\r\n\u0000-\u0008\u000b-\u001f\u007f]/.test(message))throw Error("Phrase unique requise");
+  const m=message.trim().match(/^(?:(?:aujourd[’']hui[ \t]+)?à[ \t]+(\d{1,2})[h:](\d{2})[ \t]+|aujourd[’']hui[ \t]+)?(?:j[’']ai[ \t]+)?(acheté|vendu)[ \t]+(\d+(?:[.,]\d+)?)[ \t]+(?:actions?[ \t]+|titres?[ \t]+)?(.+?)[ \t]+à[ \t]+(\d+(?:[.,]\d+)?)[ \t]*(€|EUR|USD|\$)\.?$/i);
+  if(!m)throw Error("Phrase non reconnue : utilisez une transaction du jour ou le Portefeuille");
+  const asset=m[5].trim();
+  if(!asset||/^(?:\d+(?:[.,]\d+)?[ \t]|[.,]\d|actions?$|titres?$)/i.test(asset)||/(?:^|[ \t])(?:acheté|vendu|à)(?:[ \t]|$)/i.test(asset)||/[ \t]et[ \t]+\d+(?:[.,]\d+)?[ \t]/i.test(asset))throw Error("Actif ou quantité ambiguë : utilisez le Portefeuille");
+  if(typeof now!=="number"||!Number.isFinite(now))throw Error("Horloge indisponible");
+  const d=new Date(now);
+  if(!Number.isFinite(+d))throw Error("Horloge indisponible");
+  if(m[1]!==undefined){
+   const h=Number(m[1]),min=Number(m[2]),day=d.getDate();
+   if(h>23||min>59)throw Error("Heure invalide");
+   d.setHours(h,min,0,0);
+   if(d.getDate()!==day||d.getHours()!==h||d.getMinutes()!==min)throw Error("Heure locale inexistante");
+  }
+  return {asset,side:m[3].toLowerCase()==="acheté"?"achat":"vente",qty:tradeNumber(m[4]),price:tradeNumber(m[6]),currency:m[7]==="€"?"EUR":m[7]==="$"?"USD":m[7].toUpperCase(),date:d.toISOString(),account:"non précisé"};
+ }
  // Manual long-only sizing with exact decimal input, no implied market recommendation.
  function manualSizing(values){
   if(!Array.isArray(values)||values.length!==5)throw Error("Cinq paramètres requis");
@@ -148,6 +166,6 @@ const PrivatePortfolio = (function portfolioFactory(){
   storage.setItem(key,raw);
   return {data,raw};
  }
- return {tradeNumber,manualSizing,cashFlows,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
+ return {tradeNumber,parseAssistantTrade,manualSizing,cashFlows,summarize,referenceEstimate,validTrade,parseBackup,persistBackup,appendRecord,BACKUP_MAX_BYTES};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivatePortfolio;

@@ -106,6 +106,18 @@ const count=(function suite(P){
   let refused=false;try{P.tradeNumber(input)}catch(e){refused=true}eq(refused,true);
  }
  const typed=P.tradeNumber("0.3");eq(P.cashFlows([t(typed,"achat",{price:P.tradeNumber("0.1")})]).flows[0].amount,"0.03");
+ // Assistant accepts one explicit current-day trade; never extracts a partial trade.
+ const today=new Date(2026,11,19,17,30,0,0).getTime();
+ const parse=m=>P.parseAssistantTrade(m,today);
+ const at=new Date(today);at.setHours(16,9,0,0);
+ eq(parse("Aujourd’hui à 16h09 j’ai acheté 3 actions Tesla à 257 €"),{asset:"Tesla",side:"achat",qty:3,price:257,currency:"EUR",date:at.toISOString(),account:"non précisé"});
+ eq(parse("j'ai vendu 0,25 titres 3M à 12.5 usd."),{asset:"3M",side:"vente",qty:.25,price:12.5,currency:"USD",date:new Date(today).toISOString(),account:"non précisé"});
+ eq(parse("acheté 1 XNYS:TEST à 10 $").currency,"USD");
+ eq(parse("à 16:09 acheté 1 TEST à 10 EUR").date,at.toISOString());
+ for(const input of ["acheté 1 000,5 actions Tesla à 257 EUR","acheté 1 000.5 actions Tesla à 257 EUR","acheté 1 Tesla et 2 Apple à 10 EUR", "hier j’ai acheté 3 actions Tesla à 257 €","je n’ai pas acheté 3 actions Tesla à 257 €","acheté 3 actions Tesla à 257 EURUSD","acheté 3 Tesla à 257 EUR puis vendu 2 Tesla à 300 EUR","acheté 1 000 actions Tesla à 257 EUR","acheté 1 Tesla à 1 000 EUR","acheté 1 Tesla à 10 EUR de frais","aujourd’hui à 29h10 j’ai acheté 1 Tesla à 10 EUR","aujourd’hui à 16h99 j’ai acheté 1 Tesla à 10 EUR","acheté 1 actions à 10 EUR","acheté 1 Tesla à 0 EUR","acheté 9007199254740993 Tesla à 10 EUR","acheté 1 Tesla à 10 EUR\nvendu 1 Tesla à 10 EUR","acheté 1 Tesla à 10 EUR "+"x".repeat(1024),null]){
+  let rejected=false;try{parse(input)}catch{rejected=true}eq(rejected,true);
+ }
+ let badClock=false;try{P.parseAssistantTrade("acheté 1 Tesla à 10 EUR",NaN)}catch{badClock=true}eq(badClock,true);
  // Historical purchases minus sales: exact products and currency isolation.
  eq(P.cashFlows([]),{invalid:0,flows:[]});
  eq(P.cashFlows([t(.1,"achat",{price:.2}),t(.2,"achat",{price:.1})]),{invalid:0,flows:[{currency:"TWD",amount:"0.04"}]});
