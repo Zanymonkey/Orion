@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-naii-strategic-adviser-asset-sale",
+      "published_at": "2026-12-18T14:30:00Z",
+      "title": "Natural Alternatives International : mandat de cession et alternatives stratégiques",
+      "summary": "Le fabricant de compléments alimentaires mandate SC&H Capital pour étudier une cession d’actifs, un investissement, la vente de ses opérations industrielles américaines ou de l’entreprise entière. Le processus était annoncé en novembre ; la nomination du conseil et la précision des options sont nouvelles. Au T1 fiscal 2027, ventes de 28,1 M USD (−25,5 %) et perte nette de 2,5 M USD. Une transaction pourrait réduire la surcapacité et renforcer la liquidité.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NAII",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374064-natural-alternatives-international-inc-engages-scandh-as-financial-advisor-to-evaluate-strategic-alternatives/",
+        "https://naturalalternativesinternationalinc.gcs-web.com/news-releases/news-release-details/natural-alternatives-international-inc-announces-fiscal-2027-q1"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Pas d’offre ferme ni calendrier ; prix de cession, liquidité, dette, concentration clients et continuité industrielle à vérifier."
+    },
+    {
       "id": "2026-12-18-fsz-dual-class-termination",
       "published_at": "2026-12-18T14:20:00Z",
       "title": "Fiera Capital : suppression annoncée des actions à droits de vote spéciaux",

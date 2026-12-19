@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T15:58:52Z",
+  "updated_at": "2026-12-19T21:59:27.438Z",
   "alerts": [
+    {
+      "id": "2026-12-19-allg-private-placement-close",
+      "published_at": "2026-12-19T21:21:00Z",
+      "title": "Allegiance Resources : financement de 250 000 CAD clôturé, forte dilution",
+      "summary": "Communiqué du 19 décembre à 21 h 21 UTC : l'explorateur de tungstène nord-américain confirme la clôture du placement annoncé le 4 décembre, avec 7 142 857 actions et autant de bons de souscription, pour 250 000 CAD bruts. Sur la base des 14 852 057 actions antérieures affichées par la CSE, le nombre d'actions augmente d'environ 48 %, et la part proportionnelle des anciens actionnaires baisse d'environ 32,5 % avant exercice des bons. Les fonds sont destinés au fonds de roulement, non à un programme d'exploration chiffré. Le financement réduit le risque de liquidité immédiat après l'abandon d'un placement précédent plus ambitieux, mais ne garantit pas la viabilité des projets. Le bouclage effectif est l'information nouvelle.",
+      "priority": "medium",
+      "ticker": "CSE:ALLG / FSE:BG5",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374548-allegiance-resources-closes-non-brokered-private-placement-of-c-250-000/",
+        "https://thecse.com/listings/allegiance-resources-corp/",
+        "https://www.investing.com/news/company-news/allegiance-resources-plans-250k-private-placement-names-new-director-93CH-5068540",
+        "https://allegianceresources.com/facts/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Microcapitalisation peu liquide, dilution supplémentaire possible par exercice des bons (dont 203 950 bons d'intermédiaire), nouveaux besoins de financement, absence de participation des initiés, incertitudes géologiques et économiques. Vérifier la trésorerie nette, le nombre d'actions actualisé, le budget d'exploration et la levée de la restriction de revente le 19 avril 2027. Le communiqué original Newsfile n'est pas directement accessible ; texte intégral repris et horodaté par Stock Analysis."
+    },
     {
       "id": "2026-12-19-5paisa-gst-demand-order",
       "published_at": "2026-12-19T15:05:00Z",
@@ -681,20 +697,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Conversion du carnet, marges, dépendance aux fournisseurs, pertes opérationnelles et adoption commerciale. La perte nette trimestrielle de 7,2 M USD comprend environ 7 M USD de charges sans sortie de trésorerie."
-    },
-    {
-      "id": "2026-12-18-naii-strategic-adviser-asset-sale",
-      "published_at": "2026-12-18T14:30:00Z",
-      "title": "Natural Alternatives International : mandat de cession et alternatives stratégiques",
-      "summary": "Le fabricant de compléments alimentaires mandate SC&H Capital pour étudier une cession d’actifs, un investissement, la vente de ses opérations industrielles américaines ou de l’entreprise entière. Le processus était annoncé en novembre ; la nomination du conseil et la précision des options sont nouvelles. Au T1 fiscal 2027, ventes de 28,1 M USD (−25,5 %) et perte nette de 2,5 M USD. Une transaction pourrait réduire la surcapacité et renforcer la liquidité.",
-      "priority": "medium",
-      "ticker": "NASDAQ:NAII",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374064-natural-alternatives-international-inc-engages-scandh-as-financial-advisor-to-evaluate-strategic-alternatives/",
-        "https://naturalalternativesinternationalinc.gcs-web.com/news-releases/news-release-details/natural-alternatives-international-inc-announces-fiscal-2027-q1"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Pas d’offre ferme ni calendrier ; prix de cession, liquidité, dette, concentration clients et continuité industrielle à vérifier."
     }
   ]
 }
