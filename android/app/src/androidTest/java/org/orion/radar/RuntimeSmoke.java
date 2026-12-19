@@ -198,6 +198,10 @@ public final class RuntimeSmoke extends Instrumentation {
             String stale = OrionWidget.body(context, 5);
             check(stale.contains("Fixture FX") && stale.contains("Périmé")
                     && stale.contains("Dernière actualisation en échec"), "Stale cache and failure shown");
+            check(cache.edit().putInt("fx_error", 42).commit(), "Corrupt FX error marker");
+            String retained = OrionWidget.body(context, 5);
+            check(retained.contains("Fixture FX") && retained.contains("Périmé")
+                    && retained.contains("état illisible"), "Unreadable FX marker preserves stale fixing");
             check(cache.edit().putString("fx_date", today.toString()).remove("fx_error").commit(), "Valid FX fixture");
             String valid = OrionWidget.body(context, 5);
             check(valid.contains("Fixture FX") && valid.contains("Fixing du")
@@ -221,11 +225,27 @@ public final class RuntimeSmoke extends Instrumentation {
             check(settings.edit().putString(OrionWidget.PAGE_MASK, "63")
                     .putString(OrionWidget.PORTFOLIO_VISIBLE, "true")
                     .putInt(StrategyWidgetSummary.KEY, 42).commit(), "Corrupt settings fixture");
-            check(cache.edit().putInt("alerts_error", 42).commit(), "Corrupt alert cache fixture");
+            check(cache.edit().remove(PublicAlertInbox.KEY).putInt("alerts_error", 42).commit(), "Corrupt alert marker without bulletin");
             check(WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK) == 1, "Only radar on corrupt mask");
             check(OrionWidget.body(context, 1).equals("Ouvrir les positions locales dans ORION."), "Consent fails closed");
             check(OrionWidget.body(context, 2).equals(StrategyWidgetSummary.EMPTY), "Unreadable strategy snapshot hidden");
-            check(OrionWidget.body(context, 3).contains("illisibles"), "Alert failure isolated");
+            String missing = OrionWidget.body(context, 3);
+            check(missing.contains("Alertes non synchronisées") && missing.contains("état illisible"),
+                    "Unreadable refresh marker does not imply a cached bulletin");
+            String stamp = Instant.now().minusSeconds(60).toString();
+            String bulletin = "{\"schema_version\":1,\"updated_at\":\"" + stamp + "\",\"alerts\":["
+                    + "{\"id\":\"isolation-fixture\",\"published_at\":\"" + stamp
+                    + "\",\"title\":\"Synthetic retained alert\"}]}";
+            check(cache.edit().putString(PublicAlertInbox.KEY, bulletin).commit(), "Seed valid alert cache");
+            View alertView = OrionWidget.views(context, 100008, 3).apply(context, new FrameLayout(context));
+            String retained = ((TextView) alertView.findViewById(R.id.body)).getText().toString();
+            check(retained.contains("Synthetic retained alert") && retained.contains(stamp)
+                    && retained.contains("état illisible") && retained.contains("1 alertes dans le flux"),
+                    "Alert failure isolated without hiding the validated cached bulletin");
+            check(cache.edit().putInt(PublicAlertInbox.KEY, 42).commit(), "Corrupt alert bulletin");
+            String invalid = OrionWidget.body(context, 3);
+            check(invalid.contains("Bulletin local illisible") && invalid.contains("état illisible")
+                    && !invalid.contains("Synthetic retained alert"), "Invalid payload is still refused");
             check(OrionWidget.body(context, 4).equals("Assistant local non intégré."), "Unrelated page remains accessible");
             check(settings.getString(OrionWidget.PORTFOLIO_VISIBLE, "").equals("true"), "No implicit consent repair");
             check(cache.getInt("alerts_error", 0) == 42, "Cache not silently overwritten");
@@ -239,11 +259,21 @@ public final class RuntimeSmoke extends Instrumentation {
                 else if (value instanceof String v) restore.putString(key, v);
             }
             restore.commit();
-            Object value = oldCache.get("alerts_error");
             var restoreCache = cache.edit();
-            if (value == null) restoreCache.remove("alerts_error");
-            else if (value instanceof String v) restoreCache.putString("alerts_error", v);
-            else if (value instanceof Integer n) restoreCache.putInt("alerts_error", n);
+            for (String key : new String[] {PublicAlertInbox.KEY, "alerts_error"}) {
+                Object value = oldCache.get(key);
+                if (value == null) restoreCache.remove(key);
+                else if (value instanceof String v) restoreCache.putString(key, v);
+                else if (value instanceof Integer n) restoreCache.putInt(key, n);
+                else if (value instanceof Boolean v) restoreCache.putBoolean(key, v);
+                else if (value instanceof Long v) restoreCache.putLong(key, v);
+                else if (value instanceof Float v) restoreCache.putFloat(key, v);
+                else if (value instanceof java.util.Set<?> v) {
+                    java.util.Set<String> strings = new java.util.HashSet<>();
+                    for (Object element : v) strings.add((String) element);
+                    restoreCache.putStringSet(key, strings);
+                }
+            }
             restoreCache.commit();
         }
     }
