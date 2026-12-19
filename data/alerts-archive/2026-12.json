@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-eldn-110m-offering-pricing",
+      "published_at": "2026-12-18T14:17:00Z",
+      "title": "Eledon Pharmaceuticals : offre de 110 M USD et dilution potentielle",
+      "summary": "Eledon fixe les modalités de son offre annoncée la veille : 110 M USD bruts attendus, 88 millions d’actions ou équivalents préfinancés et bons de souscription associés, à 1,25 USD par ensemble action et bons. Jusqu’à 275 M USD bruts supplémentaires si les bons préfinancés et séries A, B et C sont intégralement exercés en numéraire. Financement destiné notamment aux essais de transplantation rénale et d’îlots pancréatiques. Clôture prévue vers le 21 décembre.",
+      "priority": "high",
+      "ticker": "NASDAQ:ELDN",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374050-eledon-pharmaceuticals-announces-pricing-of-110-million-public-offering/",
+        "https://www.globenewswire.com/news-release/2026/12/17/3424089/0/en/eledon-pharmaceuticals-announces-proposed-public-offering.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Clôture non garantie, dilution importante, conditions d’exercice et approbation des actionnaires pour certains bons, échec clinique, financement additionnel conditionnel."
+    },
+    {
+      "id": "2026-12-18-ccl-fy2026-deleveraging-outlook",
+      "published_at": "2026-12-18T14:15:00Z",
+      "title": "Carnival : résultats records et désendettement",
+      "summary": "Carnival annonce pour 2026 un chiffre d’affaires de 27,7 Md USD, un résultat net de 3 Md USD et une réduction de dette de 3,6 Md USD, à 23 Md USD ; levier dette nette/EBITDA ajusté de 3,1x contre 3,4x. Près des deux tiers de 2027 sont déjà réservés selon la direction. Le rendement net 2027 est attendu en hausse de 2,8 % à change constant. Amélioration possible du profil de crédit et signal de résilience de la demande de croisières.",
+      "priority": "high",
+      "ticker": "NYSE:CCL",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374043-carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Dette encore élevée, prix des carburants, change, coûts de maintenance, annulations, allocation du capital entre désendettement et distributions. Prévisions 2027 non garanties."
+    },
+    {
       "id": "2026-12-18-doid-buma-goonyella-extension",
       "published_at": "2026-12-18T14:01:00Z",
       "title": "BUMA International : prolongation du contrat minier de Goonyella pour 107 M AUD",

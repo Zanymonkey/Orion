@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T04:58:57Z",
+  "updated_at": "2026-12-19T07:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-19-sfr-binding-acquisition-agreement",
+      "published_at": "2026-12-19T07:45:00Z",
+      "title": "SFR : accord de cession contraignant signé par Bouygues, Free et Orange",
+      "summary": "Le 19 décembre à 07 h 45 UTC, les acheteurs annoncent la signature du contrat d'acquisition des principaux actifs de SFR, valorisés à 20,35 Md EUR. Un acompte de 750 M EUR est prévu à la signature, imputable au prix ou à d'éventuelles indemnités de rupture. Répartition indicative du prix : Bouygues Telecom 42 %, Free-iliad 31 %, Orange 27 %. L'accord social signé le 18 décembre concerne 8 000 salariés. La signature contraignante réduit l'incertitude d'exécution mais la clôture reste conditionnelle, envisagée d'ici fin 2027. Le passage potentiel de quatre à trois opérateurs mobiles pourrait modifier la concurrence, les investissements réseaux et les besoins en intégration informatique.",
+      "priority": "high",
+      "ticker": "EPA:EN / EPA:ORA",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374526-acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions/",
+        "https://information.tv5monde.com/economie/vente-de-sfr-apres-de-longues-negociations-acheteurs-vendeur-et-syndicats-sentendent-sur-deux-accords-sociaux-2849480"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Autorisation de concurrence, remèdes éventuels, financement, ajustements du prix, coûts de migration et d'intégration, attrition des clients. La transaction n'est pas finalisée ; les synergies ne sont pas garanties."
+    },
+    {
+      "id": "2026-12-19-pboc-macao-lusophone-rmb-clearing",
+      "published_at": "2026-12-19T07:02:16Z",
+      "title": "Chine : Macao désigné centre de compensation en renminbi pour les pays lusophones",
+      "summary": "Le 19 décembre, une dépêche Sina horodatée à 07 h 02 UTC rapporte que la Banque populaire de Chine a autorisé la succursale de Macao de Bank of China à assurer la compensation en renminbi pour les pays de langue portugaise. La décision vise à faciliter les échanges et investissements. Elle pourrait réduire les frictions de règlement en yuan pour les partenaires commerciaux, notamment au Brésil, au Portugal et en Angola, et soutenir les services de transaction bancaire. Signal d'internationalisation du renminbi, sans volume ni impact financier chiffré annoncé.",
+      "priority": "medium",
+      "ticker": "HKEX:3988 / SSE:601988",
+      "sources": [
+        "https://finance.sina.com.cn/stock/?oid=2026%E5%B9%B45%E6%9C%8813%E6%97%A5",
+        "https://stcn.com/article/detail/4388242.html",
+        "https://www.dahecube.com/live/911999.html",
+        "https://www.gmt8press.com/flash/detail/1669082"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Adoption effective par les banques et entreprises, liquidité offshore du renminbi, convertibilité, coûts de change, règles locales et géopolitique. Vérifier le calendrier de mise en service et les volumes ; communiqué original de la banque centrale non consulté directement."
+    },
     {
       "id": "2026-12-19-hwo-return-capital-final-amount",
       "published_at": "2026-12-19T04:00:00Z",
@@ -663,33 +693,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Réalisation de la conversion, transition de gouvernance, collecte nette, fidélité des clients, rentabilité. Aucun effet de valorisation garanti."
-    },
-    {
-      "id": "2026-12-18-eldn-110m-offering-pricing",
-      "published_at": "2026-12-18T14:17:00Z",
-      "title": "Eledon Pharmaceuticals : offre de 110 M USD et dilution potentielle",
-      "summary": "Eledon fixe les modalités de son offre annoncée la veille : 110 M USD bruts attendus, 88 millions d’actions ou équivalents préfinancés et bons de souscription associés, à 1,25 USD par ensemble action et bons. Jusqu’à 275 M USD bruts supplémentaires si les bons préfinancés et séries A, B et C sont intégralement exercés en numéraire. Financement destiné notamment aux essais de transplantation rénale et d’îlots pancréatiques. Clôture prévue vers le 21 décembre.",
-      "priority": "high",
-      "ticker": "NASDAQ:ELDN",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374050-eledon-pharmaceuticals-announces-pricing-of-110-million-public-offering/",
-        "https://www.globenewswire.com/news-release/2026/12/17/3424089/0/en/eledon-pharmaceuticals-announces-proposed-public-offering.html"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Clôture non garantie, dilution importante, conditions d’exercice et approbation des actionnaires pour certains bons, échec clinique, financement additionnel conditionnel."
-    },
-    {
-      "id": "2026-12-18-ccl-fy2026-deleveraging-outlook",
-      "published_at": "2026-12-18T14:15:00Z",
-      "title": "Carnival : résultats records et désendettement",
-      "summary": "Carnival annonce pour 2026 un chiffre d’affaires de 27,7 Md USD, un résultat net de 3 Md USD et une réduction de dette de 3,6 Md USD, à 23 Md USD ; levier dette nette/EBITDA ajusté de 3,1x contre 3,4x. Près des deux tiers de 2027 sont déjà réservés selon la direction. Le rendement net 2027 est attendu en hausse de 2,8 % à change constant. Amélioration possible du profil de crédit et signal de résilience de la demande de croisières.",
-      "priority": "high",
-      "ticker": "NYSE:CCL",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374043-carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income/"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Dette encore élevée, prix des carburants, change, coûts de maintenance, annulations, allocation du capital entre désendettement et distributions. Prévisions 2027 non garanties."
     }
   ]
 }
