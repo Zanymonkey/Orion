@@ -63,6 +63,13 @@ final class WidgetStatus {
         return (ok == 0 ? "Aucune source disponible au dernier contrôle" : coverage) + "\n" + date;
     }
 
+    // An unreadable error marker must not hide an otherwise valid cached bulletin.
+    static String refreshFailureSuffix(Object error) {
+        if (error == null || "".equals(error)) return "";
+        return error instanceof String ? "\nDernière actualisation en échec"
+                : "\nDernière actualisation : état illisible";
+    }
+
     // Coverage describes a dated control, not the current network state.
     static String radarCachedSummary(java.util.Map<String, ?> cache, Instant now) {
         if (!cache.containsKey("radar_date")) return "Radar non synchronisé";
