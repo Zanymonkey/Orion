@@ -2043,6 +2043,24 @@ public final class RuntimeSmoke extends Instrumentation {
             JSONObject data = new JSONObject().put("schema_version", 1).put("updated_at", now.toString())
                     .put("alerts", new org.json.JSONArray().put(old).put(latestB).put(medium)
                             .put(latestA).put(old).put(seen));
+            check(cache.edit().putString(PublicAlertInbox.ERROR, "fetch").commit(), "Seed previous refresh error");
+            String previousCursor = notifyPrefs.getString("seen_publication", "");
+            PublicAlertInbox.accept(context, data, now, () -> false);
+            check(PublicAlertInbox.cached(context, now) == null, "Cancelled refresh at entry keeps empty cache");
+            java.util.concurrent.atomic.AtomicInteger checks = new java.util.concurrent.atomic.AtomicInteger();
+            PublicAlertInbox.accept(context, data, now, () -> checks.incrementAndGet() == 1);
+            check(PublicAlertInbox.cached(context, now) == null
+                            && "fetch".equals(cache.getString(PublicAlertInbox.ERROR, "")),
+                    "Cancellation before persistence keeps previous cache and error");
+            checks.set(0);
+            PublicAlertInbox.accept(context, data, now, () -> checks.incrementAndGet() <= 2);
+            check(PublicAlertInbox.cached(context, now) != null
+                            && !cache.contains(PublicAlertInbox.ERROR),
+                    "Cancellation after persistence keeps valid dated bulletin");
+            check(previousCursor.equals(notifyPrefs.getString("seen_publication", "")),
+                    "Cancelled refresh never advances notification cursor");
+            SystemClock.sleep(250);
+            check(manager.getActiveNotifications().length == 0, "Cancelled refresh does not post notification");
             PublicAlertInbox.accept(context, data, now);
             check(awaitNotifications(manager, 1), "Eligible high alerts give one Android notification");
             var notice = manager.getActiveNotifications()[0].getNotification();

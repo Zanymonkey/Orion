@@ -11,6 +11,7 @@ import java.net.URI;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -107,7 +108,13 @@ final class PublicAlertInbox {
         catch (JSONException | RuntimeException ignored) { return null; }
     }
 
-    static synchronized void accept(Context context, JSONObject data, Instant now) throws JSONException {
+    static void accept(Context context, JSONObject data, Instant now) throws JSONException {
+        accept(context, data, now, () -> true);
+    }
+
+    static synchronized void accept(Context context, JSONObject data, Instant now, BooleanSupplier current)
+            throws JSONException {
+        if (!current.getAsBoolean()) return;
         SharedPreferences store = prefs(context);
         Bulletin bulletin = parse(data, now, WIRE_LIMIT);
         var previous = store.getAll();
@@ -119,12 +126,15 @@ final class PublicAlertInbox {
             throw new IllegalArgumentException("Flux plus ancien que le cache.");
         List<Entry> entries = bulletin.entries();
         Entry latest = entries.isEmpty() ? null : entries.get(0);
-        if (!store.edit().putString(KEY, encode(bulletin)).putString("alerts_date", bulletin.date().toString())
+        SharedPreferences.Editor pending = store.edit().putString(KEY, encode(bulletin))
+                .putString("alerts_date", bulletin.date().toString())
                 .putInt("alerts_count", entries.size())
                 .putString("alert_title", latest == null ? "" : WidgetStatus.clean(latest.title(), 100))
                 .putString("alert_published", latest == null ? "" : latest.date().toString())
-                .remove(ERROR).commit())
-            throw new IllegalStateException("Cache des alertes non confirmé.");
+                .remove(ERROR);
+        // A stopped refresh must not replace the cache after validation.
+        if (!current.getAsBoolean()) return;
+        if (!pending.commit()) throw new IllegalStateException("Cache des alertes non confirmé.");
         // A network bulletin is considered once, after validation, deduplication
         // and cache persistence. The cache-only path never builds notifications.
         List<AlertPolicy.PriorityAlert> priority = new ArrayList<>();
@@ -132,7 +142,9 @@ final class PublicAlertInbox {
             priority.add(new AlertPolicy.PriorityAlert(entry.id(), entry.date(),
                     WidgetStatus.clean(entry.title(), 100)));
         }
-        LocalAlertNotifications.afterFeed(context, bulletin.date(), priority);
+        // A commit already in progress may finish after cancellation. Keep that valid
+        // cache, but leave the notification cursor untouched if cancellation is observed.
+        if (current.getAsBoolean()) LocalAlertNotifications.afterFeed(context, bulletin.date(), priority);
     }
 
     static void refreshFailed(Context context) {
