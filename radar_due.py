@@ -7,6 +7,19 @@ import re
 import subprocess
 
 
+def globe_pause_expired(source, now):
+    """An expired, dated refusal is eligible for the existing fallback."""
+    if not isinstance(source, dict) or source.get("ok") is not False:
+        return False
+    if source.get("http_status") not in (403, 429):
+        return False
+    try:
+        retry = dt.datetime.fromisoformat(source["retry_after"])
+        return retry.tzinfo is not None and retry <= now
+    except (ValueError, KeyError, TypeError, OverflowError):
+        return False
+
+
 def due(event, paths, raw, now):
     if event != "push" or "data/alerts.json" not in paths:
         return True
@@ -17,6 +30,8 @@ def due(event, paths, raw, now):
         snap = json.loads(raw)
         stamp = dt.datetime.fromisoformat(snap["checked_at"].replace("Z", "+00:00"))
         age = now - stamp
+        if globe_pause_expired(snap["sources"].get("GlobeNewswire"), now):
+            return True
         healthy = any(s.get("ok") is True for s in snap["sources"].values())
         return not (healthy and dt.timedelta() <= age < dt.timedelta(hours=2))
     except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
