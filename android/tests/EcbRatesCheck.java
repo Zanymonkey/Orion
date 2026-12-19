@@ -48,6 +48,17 @@ public class EcbRatesCheck {
         check(!EcbRates.acceptsFixing(TODAY.minusDays(5), 42, TODAY));
         check(!EcbRates.acceptsFixing(TODAY.plusDays(1), null, TODAY));
         check(!EcbRates.acceptsFixing(LocalDate.of(0, 1, 1), null, TODAY));
-        System.out.println("30 ECB reference rate checks passed (synthetic XML and cache)");
+        String good = r.summary();
+        check(EcbRates.validCachedSummary(good));
+        check(EcbRates.validCachedSummary(good.replace("1.2345", "0.0000000001")));
+        check(EcbRates.validCachedSummary(parse(XML.replace("1.2345", "0000000001.2345")).summary()));
+        check(!EcbRates.validCachedSummary(null));
+        check(!EcbRates.validCachedSummary(42));
+        for (String invalid : new String[] {"", "Fixture FX", good.replace("1.2345", "0"),
+                good.replace("0.8", "-0.8"), good.replace("0.9", "NaN"), good.replace("JPY", "EUR"),
+                good + "\n", good.replace("150.0", "1e2"), good.replace("150.0", "12345678901"),
+                good.replace("150.0", "0.00000000001"), "x".repeat(161)})
+            check(!EcbRates.validCachedSummary(invalid));
+        System.out.println("46 ECB reference rate checks passed (synthetic XML and cache)");
     }
 }

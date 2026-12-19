@@ -100,6 +100,18 @@ final class EcbRates {
     }
 
     static boolean stale(LocalDate date, LocalDate today) { return date.isBefore(today.minusDays(4)); }
+    // The local summary is a display cache, not a price or an FX execution quote.
+    private static final String CACHE_DECIMAL = "([0-9]{1,10}(?:\\.[0-9]{1,10})?)";
+    private static final java.util.regex.Pattern CACHE_SUMMARY = java.util.regex.Pattern.compile(
+            "1 EUR = " + CACHE_DECIMAL + " USD · " + CACHE_DECIMAL + " GBP · "
+            + CACHE_DECIMAL + " CHF · " + CACHE_DECIMAL + " JPY");
+    static boolean validCachedSummary(Object value) {
+        if (!(value instanceof String text) || text.length() > 160) return false;
+        var match = CACHE_SUMMARY.matcher(text);
+        if (!match.matches()) return false;
+        for (int i = 1; i <= 4; i++) if (new BigDecimal(match.group(i)).signum() <= 0) return false;
+        return true;
+    }
     String summary() {
         return "1 EUR = " + rates.get("USD").toPlainString() + " USD · "
             + rates.get("GBP").toPlainString() + " GBP · "

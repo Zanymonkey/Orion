@@ -182,30 +182,47 @@ public final class RuntimeSmoke extends Instrumentation {
         String[] before = new String[keys.length];
         for (int i = 0; i < keys.length; i++) before[i] = cache.getString(keys[i], null);
         LocalDate today = LocalDate.now(java.time.ZoneId.of("Europe/Paris"));
+        String fixture = "1 EUR = 1.2345 USD · 0.8 GBP · 0.9 CHF · 150.0 JPY";
         try {
-            check(cache.edit().putString("fx_summary", "Fixture FX").remove("fx_error")
+            check(cache.edit().putString("fx_summary", fixture).remove("fx_error")
                     .putString("fx_date", "0000-01-01").commit(), "Invalid FX date fixture");
             check(OrionWidget.body(context, 5).contains("Date inconnue")
-                    && !OrionWidget.body(context, 5).contains("Fixture FX"), "Invalid year hidden");
+                    && !OrionWidget.body(context, 5).contains(fixture), "Invalid year hidden");
             check(cache.edit().putInt("fx_date", 42).commit(), "Invalid FX type fixture");
             check(OrionWidget.body(context, 5).contains("Date inconnue")
-                    && !OrionWidget.body(context, 5).contains("Fixture FX"), "Invalid type hidden");
+                    && !OrionWidget.body(context, 5).contains(fixture), "Invalid type hidden");
             check(cache.edit().putString("fx_date", today.plusDays(2).toString()).commit(), "Future FX fixture");
             check(OrionWidget.body(context, 5).contains("Date invalide")
-                    && !OrionWidget.body(context, 5).contains("Fixture FX"), "Future fixing hidden");
+                    && !OrionWidget.body(context, 5).contains(fixture), "Future fixing hidden");
             check(cache.edit().putString("fx_date", today.minusDays(5).toString())
                     .putString("fx_error", "fetch").commit(), "Last valid stale FX fixture");
             String stale = OrionWidget.body(context, 5);
-            check(stale.contains("Fixture FX") && stale.contains("Périmé")
+            check(stale.contains(fixture) && stale.contains("Périmé")
                     && stale.contains("Dernière actualisation en échec"), "Stale cache and failure shown");
             check(cache.edit().putInt("fx_error", 42).commit(), "Corrupt FX error marker");
             String retained = OrionWidget.body(context, 5);
-            check(retained.contains("Fixture FX") && retained.contains("Périmé")
+            check(retained.contains(fixture) && retained.contains("Périmé")
                     && retained.contains("état illisible"), "Unreadable FX marker preserves stale fixing");
             check(cache.edit().putString("fx_date", today.toString()).remove("fx_error").commit(), "Valid FX fixture");
             String valid = OrionWidget.body(context, 5);
-            check(valid.contains("Fixture FX") && valid.contains("Fixing du")
+            check(valid.contains(fixture) && valid.contains("Fixing du")
                     && !valid.contains("Dernière actualisation en échec"), "Recovered cache displayed");
+            check(cache.edit().remove("fx_summary").commit(), "Missing FX summary fixture");
+            String missing = OrionWidget.body(context, 5);
+            check(missing.contains("Fixing local incomplet ou illisible") && !missing.contains("Fixing du"),
+                    "Missing rates never look like a current fixing");
+            check(cache.edit().putString("fx_summary", fixture.replace("1.2345", "0")).commit(),
+                    "Invalid FX summary fixture");
+            String invalid = OrionWidget.body(context, 5);
+            check(invalid.contains("Fixing local incomplet ou illisible") && !invalid.contains("0 USD"),
+                    "Corrupt rates are hidden");
+            check(cache.edit().putInt("fx_summary", 42).commit(), "Invalid FX summary type");
+            check(OrionWidget.body(context, 5).contains("Fixing local incomplet ou illisible"),
+                    "Wrong rate type is isolated");
+            check(cache.edit().putString("fx_summary", fixture).commit(), "Restore valid synthetic fixing");
+            View recovered = OrionWidget.views(context, 100009, 5).apply(context, new FrameLayout(context));
+            check(((TextView) recovered.findViewById(R.id.body)).getText().toString().contains(fixture),
+                    "Valid rates recover in the real widget");
         } finally {
             android.content.SharedPreferences.Editor restore = cache.edit();
             for (int i = 0; i < keys.length; i++) {
