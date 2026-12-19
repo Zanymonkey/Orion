@@ -14,7 +14,13 @@ final class PublicFeedCycle {
                 stages[i].run();
             } catch (RuntimeException unavailable) {
                 // No exception text or source data is passed to the diagnostic.
-                if (active.getAsBoolean()) failed.accept(i);
+                if (active.getAsBoolean()) {
+                    try {
+                        failed.accept(i);
+                    } catch (RuntimeException diagnosticUnavailable) {
+                        // Diagnostics are best effort; never abort the remaining stages.
+                    }
+                }
             }
         }
     }

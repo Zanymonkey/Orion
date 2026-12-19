@@ -40,6 +40,14 @@ public final class PublicFeedCycleCheck {
         PublicFeedCycle.run(active::get, i -> events.add(-i - 1),
                 () -> { active.set(false); throw new IllegalStateException(); }, () -> events.add(2));
         check(events.isEmpty());
-        System.out.println("PublicFeedCycle: 8 checks passed");
+        active.set(true);
+        PublicFeedCycle.run(active::get, i -> { events.add(-i - 1); throw new IllegalStateException("diagnostic unavailable"); },
+                () -> { throw new IllegalStateException(); }, () -> events.add(2));
+        check(events.equals(List.of(-1, 2)));
+        events.clear();
+        PublicFeedCycle.run(active::get, i -> { active.set(false); throw new IllegalStateException(); },
+                () -> { throw new IllegalStateException(); }, () -> events.add(2));
+        check(events.isEmpty());
+        System.out.println("PublicFeedCycle: 10 checks passed");
     }
 }
