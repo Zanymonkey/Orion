@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T01:58:51Z",
+  "updated_at": "2026-12-19T02:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-19-jac-maextro-recall-compensation",
+      "published_at": "2026-12-19T02:07:00Z",
+      "title": "JAC Motors : rappel de 25 321 Maextro et extension des garanties",
+      "summary": "Le 19 décembre, le régulateur chinois SAMR annonce le rappel de 21 161 S800, 3 667 V800 et 493 V680 pour un défaut de conception de la pédale de frein. L'enquête attribue la rupture à une résistance structurelle insuffisamment évaluée lors de la modification du V800. Le dispositif de compensation détaillé à 10 h 07 en Chine ajoute une garantie à vie du freinage, deux ans d'extension de garantie des pièces et 20 000 points applicatifs. Risque de coûts de garantie, de réputation et de ralentissement commercial pour la marque premium développée avec Huawei.",
+      "priority": "high",
+      "ticker": "SSE:600418",
+      "sources": [
+        "https://www.samr.gov.cn/zw/zh/art/2026/art_c149d770cdfe410d8734b52ec7fcb5b3.html",
+        "https://finance.sina.com.cn/tech/shenji/2026-12-19/doc-inkerrvu0267659.shtml",
+        "https://www.bjnews.com.cn/detail/1797640237129756.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Montant des provisions inconnu ; vérifier coût par véhicule, taux de réalisation du rappel, ventes, responsabilité contractuelle des partenaires et validation des corrections. Aucune faute de fabrication identifiée par l'enquête."
+    },
+    {
+      "id": "2026-12-19-ant-claude-pretraining-restrictions",
+      "published_at": "2026-12-19T02:01:00Z",
+      "title": "Anthropic : nouvelles restrictions de recherche IA sur le prochain Opus",
+      "summary": "Reuters rapporte à 21 h 01 EST le 18 décembre une politique confirmée par Anthropic : le prochain Opus bloquera certaines tâches de recherche sur le préentraînement des grands modèles de langage et les modèles publics progresseront plus lentement dans ce domaine. Les utilisateurs pourront revenir à un modèle antérieur ; le travail sur les modèles hors LLM n'est pas ciblé. Risque de substitution chez certains clients R&D, mais potentiel de réduction des risques réglementaires et de sécurité ; effet indirect incertain sur la demande de calcul et la concurrence entre fournisseurs.",
+      "priority": "medium",
+      "ticker": "NASDAQ:ANT",
+      "sources": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "https://www.streetinsider.com/Reuters/Anthropic%2Bexpands%2BClaude%2Bsafeguards%2C%2Bto%2Bblock%2Bpretraining%2Bresearch/27497658.html",
+        "https://www.nasdaq.com/newsroom/anthropic-marks-ipo-at-nasdaq?_bhlid=4908c7382c04ad523e54601814f9f46c36948405"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier lancement effectif, périmètre des restrictions, réactions clients et concurrents, revenus et dépenses de calcul. Heure du billet officiel non indiquée ; horodatage de la dépêche Reuters. Aucun impact financier chiffré annoncé."
+    },
     {
       "id": "2026-12-19-bvci-debt-settlement-placement",
       "published_at": "2026-12-19T01:21:00Z",
@@ -659,34 +689,6 @@
       ],
       "horizon": "12–30 mois",
       "risks": "Marges contractuelles non publiées, coûts de main-d’œuvre et équipements, concentration client, cycles du charbon métallurgique, production effective."
-    },
-    {
-      "id": "2026-12-18-juns-vibes-acquisition-80m-placement",
-      "published_at": "2026-12-18T13:00:00Z",
-      "title": "Jupiter Neurosciences : acquisition de Vibes et placement de 80 M USD, dilution massive",
-      "summary": "Acquisition de Vibes Therapeutics finalisée en titres et placement privé en actions préférentielles convertibles de 80 M USD bruts, dont la clôture est attendue le 21 décembre. Après conversion intégrale, les anciens actionnaires de Jupiter ne détiendraient qu’environ 2,69 % du capital dilué. La direction vise une autonomie financière jusque dans 2029 et le lancement clinique de VBX-101 fin 2027. Repositionnement vers les maladies auto-immunes.",
-      "priority": "high",
-      "ticker": "NASDAQ:JUNS",
-      "sources": [
-        "https://jp.advfn.com/exchanges/NASDAQ/JUNS/share-news/99933023/jupiter-neurosciences-announces-acquisition-of-vib",
-        "https://www.streetinsider.com/Globe%2BNewswire/24568967.html"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Clôture du placement, vote sur la convertibilité, maintien de la cotation, dilution, risques précliniques et cliniques. L’autonomie financière est une prévision, non garantie."
-    },
-    {
-      "id": "2026-12-18-nthi-neo212-fda-minutes",
-      "published_at": "2026-12-18T13:00:00Z",
-      "title": "NeOnc : réception du compte rendu FDA sur le parcours réglementaire de NEO212",
-      "summary": "Selon NeOnc, le compte rendu officiel de la réunion FDA du 23 novembre confirme le schéma d’étude et une voie potentielle d’autorisation accélérée de NEO212 pour des tumeurs cérébrales, avec survie globale comme critère confirmatoire. La réception formelle est nouvelle par rapport aux indications précédentes. Phase 1 d’escalade de dose terminée ; développement de phase 2 envisagé. Webinaire le 21 décembre.",
-      "priority": "medium",
-      "ticker": "NASDAQ:NTHI",
-      "sources": [
-        "https://www.globenewswire.com/de/news-release/2026/12/18/3424329/0/en/neonc-receives-fda-minutes-confirming-study-design-and-accelerated-approval-pathway-for-neo212.html",
-        "https://www.stocktitan.net/sec-filings/NTHI/8-k-neonc-technologies-holdings-inc-reports-material-event-6e868b312b99.html"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Aucune autorisation de mise sur le marché ni preuve d’efficacité établie. Vérifier protocole, dose, financement, recrutement et résultats cliniques. Compte rendu FDA non consulté indépendamment ; déclaration de l’émetteur."
     }
   ]
 }

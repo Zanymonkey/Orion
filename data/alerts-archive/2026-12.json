@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-juns-vibes-acquisition-80m-placement",
+      "published_at": "2026-12-18T13:00:00Z",
+      "title": "Jupiter Neurosciences : acquisition de Vibes et placement de 80 M USD, dilution massive",
+      "summary": "Acquisition de Vibes Therapeutics finalisée en titres et placement privé en actions préférentielles convertibles de 80 M USD bruts, dont la clôture est attendue le 21 décembre. Après conversion intégrale, les anciens actionnaires de Jupiter ne détiendraient qu’environ 2,69 % du capital dilué. La direction vise une autonomie financière jusque dans 2029 et le lancement clinique de VBX-101 fin 2027. Repositionnement vers les maladies auto-immunes.",
+      "priority": "high",
+      "ticker": "NASDAQ:JUNS",
+      "sources": [
+        "https://jp.advfn.com/exchanges/NASDAQ/JUNS/share-news/99933023/jupiter-neurosciences-announces-acquisition-of-vib",
+        "https://www.streetinsider.com/Globe%2BNewswire/24568967.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Clôture du placement, vote sur la convertibilité, maintien de la cotation, dilution, risques précliniques et cliniques. L’autonomie financière est une prévision, non garantie."
+    },
+    {
+      "id": "2026-12-18-nthi-neo212-fda-minutes",
+      "published_at": "2026-12-18T13:00:00Z",
+      "title": "NeOnc : réception du compte rendu FDA sur le parcours réglementaire de NEO212",
+      "summary": "Selon NeOnc, le compte rendu officiel de la réunion FDA du 23 novembre confirme le schéma d’étude et une voie potentielle d’autorisation accélérée de NEO212 pour des tumeurs cérébrales, avec survie globale comme critère confirmatoire. La réception formelle est nouvelle par rapport aux indications précédentes. Phase 1 d’escalade de dose terminée ; développement de phase 2 envisagé. Webinaire le 21 décembre.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NTHI",
+      "sources": [
+        "https://www.globenewswire.com/de/news-release/2026/12/18/3424329/0/en/neonc-receives-fda-minutes-confirming-study-design-and-accelerated-approval-pathway-for-neo212.html",
+        "https://www.stocktitan.net/sec-filings/NTHI/8-k-neonc-technologies-holdings-inc-reports-material-event-6e868b312b99.html"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Aucune autorisation de mise sur le marché ni preuve d’efficacité établie. Vérifier protocole, dose, financement, recrutement et résultats cliniques. Compte rendu FDA non consulté indépendamment ; déclaration de l’émetteur."
+    },
+    {
       "id": "2026-12-18-tlry-carlsberg-canada-acquisition",
       "published_at": "2026-12-18T13:00:00Z",
       "title": "Tilray : acquisition de Carlsberg Canada pour 100 M CAD",
