@@ -49,6 +49,18 @@ def public_feed_link(link):
     except ValueError:
         return False
 
+def publication_stamp(date):
+    try:
+        try:
+            stamp = parsedate_to_datetime(date)
+        except (ValueError, TypeError):
+            stamp = dt.datetime.fromisoformat(date.replace("Z", "+00:00"))
+        return stamp.astimezone(UTC).isoformat() if stamp and stamp.tzinfo else None
+    except (ValueError, TypeError, OverflowError):
+        # An unusable date is unknown, not a reason to drop other articles.
+        return None
+
+
 def parse(raw, source):
     try:
         root = ET.fromstring(raw)
@@ -84,14 +96,7 @@ def parse(raw, source):
         if not title or not public_feed_link(link):
             continue
         date = get("pubDate") or get("published") or get("updated")
-        try:
-            stamp = parsedate_to_datetime(date)
-        except (ValueError, TypeError):
-            try:
-                stamp = dt.datetime.fromisoformat(date.replace("Z", "+00:00"))
-            except ValueError:
-                stamp = None
-        published = stamp.astimezone(UTC).isoformat() if stamp and stamp.tzinfo else None
+        published = publication_stamp(date)
         usable = True
         yield {"id": hashlib.sha256(link.encode()).hexdigest(), "title": title,
                "url": link, "source": source, "published": published,

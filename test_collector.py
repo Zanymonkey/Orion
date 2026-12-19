@@ -165,6 +165,42 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(result["sources"]["second"]["entries"], 0)
         self.assertEqual([i["title"] for i in result["items"]], ["valid"])
 
+    def test_publication_stamp_outside_utc_range_is_unknown(self):
+        from collector import publication_stamp
+        for date, expected in (
+                ("0001-01-01T00:00:00+01:00", None),
+                ("9999-12-31T23:59:59-01:00", None),
+                ("Fri, 31 Dec 9999 23:59:59 -0100", None),
+                ("2026-02-30T00:00:00Z", None), ("", None),
+                ("2026-12-14T07:00:00", None), ("invalid", None),
+                ("2026-12-14T07:00:00Z", "2026-12-14T07:00:00+00:00"),
+                ("2026-12-14T08:00:00+01:00", "2026-12-14T07:00:00+00:00"),
+                ("Mon, 14 Dec 2026 07:00:00 GMT", "2026-12-14T07:00:00+00:00")):
+            with self.subTest(date=date):
+                self.assertEqual(publication_stamp(date), expected)
+
+    def test_unrepresentable_date_does_not_drop_valid_articles(self):
+        bad_rss = rss("undated").replace(b"Mon, 14 Dec 2026 07:00:00 GMT",
+                                         b"Fri, 31 Dec 9999 23:59:59 -0100")
+        mixed_rss = bad_rss.replace(b"</channel></rss>", rss("valid").split(b"<channel>")[1])
+        mixed_atom = (b'<feed xmlns="http://www.w3.org/2005/Atom">'
+                      b'<entry><title>undated</title><link href="https://example.com/undated"/>'
+                      b'<published>0001-01-01T00:00:00+01:00</published></entry>'
+                      b'<entry><title>valid</title><link href="https://example.com/valid"/>'
+                      b'<published>2026-12-14T07:00:00Z</published></entry></feed>')
+        for raw in (mixed_rss, mixed_atom):
+            with self.subTest(raw=raw):
+                result = collect(self.seed, LATER,
+                                 simulate({SOURCES["first"]: raw, SOURCES["second"]: rss("new")}), SOURCES)
+                self.assertTrue(result["sources"]["first"]["ok"])
+                self.assertEqual(result["sources"]["first"]["entries"], 2)
+                self.assertTrue(result["sources"]["second"]["ok"])
+                rows = {row["title"]: row["published"] for row in result["items"]}
+                self.assertIsNone(rows["undated"])
+                self.assertEqual(rows["valid"], "2026-12-14T07:00:00+00:00")
+                self.assertIn("new", rows)
+                self.assertIn("first", rows)
+
     def test_atom_and_empty_rss_are_valid(self):
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title>
             <link href="https://example.com/atom"/><published>2026-12-14T07:00:00Z</published></entry></feed>"""
