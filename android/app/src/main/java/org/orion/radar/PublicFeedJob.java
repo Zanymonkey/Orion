@@ -25,15 +25,19 @@ public class PublicFeedJob extends JobService {
         worker = Executors.newSingleThreadExecutor();
         worker.execute(() -> {
             try {
-                fetchRadar(run);
-                fetchAlerts(run);
-                fetchRates(run);
-                TwseArchiveRefresh.refresh(this, TwseQuoteActivity::fetch, java.time.Clock.systemUTC(),
-                        () -> generation == run && !Thread.currentThread().isInterrupted());
+                PublicFeedCycle.run(() -> generation == run && !Thread.currentThread().isInterrupted(),
+                        stage -> android.util.Log.w("ORION", "Public refresh stage failed: " + stage),
+                        () -> fetchRadar(run),
+                        () -> fetchAlerts(run),
+                        () -> fetchRates(run),
+                        () -> TwseArchiveRefresh.refresh(this, TwseQuoteActivity::fetch, java.time.Clock.systemUTC(),
+                                () -> generation == run && !Thread.currentThread().isInterrupted()));
             } finally {
-                if (generation == run) {
-                    OrionWidget.renderAll(this);
-                    jobFinished(params, false);
+                try {
+                    PublicFeedCycle.finish(() -> generation == run,
+                            () -> OrionWidget.renderAll(this), () -> jobFinished(params, false));
+                } catch (RuntimeException unavailable) {
+                    android.util.Log.w("ORION", "Public refresh completion failed");
                 }
             }
         });

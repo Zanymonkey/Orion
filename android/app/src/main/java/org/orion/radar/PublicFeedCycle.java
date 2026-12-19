@@ -1,0 +1,30 @@
+package org.orion.radar;
+
+import java.util.function.BooleanSupplier;
+import java.util.function.IntConsumer;
+
+/** Keep public refresh stages independent, even when reporting a failure throws. */
+final class PublicFeedCycle {
+    private PublicFeedCycle() {}
+
+    static void run(BooleanSupplier active, IntConsumer failed, Runnable... stages) {
+        for (int i = 0; i < stages.length; i++) {
+            if (!active.getAsBoolean()) return;
+            try {
+                stages[i].run();
+            } catch (RuntimeException unavailable) {
+                // No exception text or source data is passed to the diagnostic.
+                if (active.getAsBoolean()) failed.accept(i);
+            }
+        }
+    }
+
+    static void finish(BooleanSupplier active, Runnable render, Runnable complete) {
+        if (!active.getAsBoolean()) return;
+        try {
+            render.run();
+        } finally {
+            if (active.getAsBoolean()) complete.run();
+        }
+    }
+}
