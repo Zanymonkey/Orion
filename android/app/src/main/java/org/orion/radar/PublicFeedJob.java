@@ -10,7 +10,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.net.ssl.HttpsURLConnection;
@@ -112,39 +111,12 @@ public class PublicFeedJob extends JobService {
     }
 
     private SharedPreferences prefs() { return getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE); }
-    private String validDate(String s) {
-        Instant date = Instant.parse(s);
-        if (date.isAfter(Instant.now().plusSeconds(300))) throw new IllegalArgumentException("Future date");
-        return date.toString();
-    }
-
     private void fetchRadar(long run) {
+        if (generation != run) return;
         try {
             JSONObject data = read("radar.json");
-            String date = validDate(data.getString("checked_at"));
-            java.util.Map<String, ?> cached = prefs().getAll();
-            Object cachedDate = cached.get("radar_date");
-            if (!AlertPolicy.notOlder(Instant.parse(date), cachedDate instanceof String value ? value : ""))
-                throw new IllegalArgumentException("Older radar");
-            JSONObject sources = data.getJSONObject("sources");
-            int total = sources.length(), ok = 0;
-            if (total == 0 || total > 100) throw new IllegalArgumentException("Sources");
-            Instant checkedAt = Instant.parse(date);
-            String sourceSnapshot = RadarHealth.snapshot(sources, checkedAt, cached.get("radar_sources"), cachedDate);
-            Object previousSuccess = cached.get("radar_success");
-            if (!cached.containsKey("radar_success") && cached.get("radar_ok") instanceof Integer count && count > 0)
-                previousSuccess = cachedDate; // Legacy cache without a separate success date.
-            String latestSuccess = WidgetStatus.cachedRadarSuccess(previousSuccess, cachedDate);
-            for (Iterator<String> it = sources.keys(); it.hasNext();) {
-                JSONObject source = sources.getJSONObject(it.next());
-                boolean success = source.getBoolean("ok");
-                if (success) ok++;
-                latestSuccess = WidgetStatus.radarLastSuccess(latestSuccess,
-                        source.optString("last_ok_at", ""), success, checkedAt);
-            }
-            if (generation == run) prefs().edit().putString("radar_date", date)
-                .putString("radar_success", latestSuccess).putString("radar_sources", sourceSnapshot)
-                .putInt("radar_ok", ok).putInt("radar_total", total).remove("radar_error").apply();
+            RadarHealth.accept(prefs(), data, Instant.now(),
+                    () -> generation == run && !Thread.currentThread().isInterrupted());
         } catch (Exception e) {
             if (generation == run) prefs().edit().putString("radar_error", "fetch").apply();
         }
