@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:58:58Z",
+  "updated_at": "2026-12-19T01:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-19-bvci-debt-settlement-placement",
+      "published_at": "2026-12-19T01:21:00Z",
+      "title": "Blockchain Venture Capital : règlement de dettes en actions et financement conditionnel",
+      "summary": "BVCI approuve 1,408 million d'actions pour régler 281 600 CAD de dettes de prestataires, dont une partie auprès d'une société liée à la direction. Le groupe propose aussi un placement de 1 million d'actions à 0,20 CAD pour 200 000 CAD bruts et attribue 300 000 options. Sur les 41,831 millions d'actions recensées par la CSE, les deux émissions représenteraient environ 5,4 % du capital après opération, hors options. Le règlement préserve la trésorerie mais signale un besoin de financement et un risque de gouvernance.",
+      "priority": "medium",
+      "ticker": "CSE:BVCI",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374510-blockchain-venture-capital-inc-announces-share-issuances-to-contractors-director-stock-options-and-proposed-private-placement/",
+        "https://thecse.com/listings/blockchain-venture-capital-inc/",
+        "https://stockanalysis.com/quote/cse/BVCI/statistics/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier approbation CSE, clôture du placement, capital actualisé, dettes à court terme, liquidité et transactions avec parties liées. Aucun financement encaissé confirmé."
+    },
+    {
+      "id": "2026-12-19-vjc-confirmed-aircraft-delivery-plan",
+      "published_at": "2026-12-19T01:13:00Z",
+      "title": "Vietjet : calendrier annoncé de 14 livraisons Airbus et Boeing après le blocage juridique",
+      "summary": "Vietjet annonce 14 livraisons d'avions sur deux semaines, dont 2 A330neo, 6 A321neo ACF et 6 Boeing 737-8. Cinq Airbus sont attendus le 19 décembre. Reuters avait rapporté la veille un début de règlement du litige avec FW Aviation. Le calendrier confirmé par la compagnie constitue un nouveau signal de reprise de l'expansion, notamment vers l'Europe, et de déblocage potentiel des livraisons pour les constructeurs. Il ne s'agit pas de nouvelles commandes.",
+      "priority": "medium",
+      "ticker": "HOSE:VJC / EPA:AIR / NYSE:BA",
+      "sources": [
+        "https://www.aol.com/articles/vietnams-vietjet-delivery-14-airbus-011302000.html",
+        "https://www.investing.com/news/stock-market-news/vietjet-settles-lessor-dispute-clearing-way-for-airbus-boeing-deliveries-sources-say-5094367"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier livraisons effectives, levée définitive des restrictions judiciaires, financement des appareils, coûts de carburant, change et rentabilité des nouvelles lignes. Conditions du règlement non confirmées directement."
+    },
     {
       "id": "2026-12-19-hnsa-idefirix-ema-validation",
       "published_at": "2026-12-19T00:41:00Z",
@@ -658,32 +687,6 @@
       ],
       "horizon": "12–48 mois",
       "risks": "Aucune autorisation de mise sur le marché ni preuve d’efficacité établie. Vérifier protocole, dose, financement, recrutement et résultats cliniques. Compte rendu FDA non consulté indépendamment ; déclaration de l’émetteur."
-    },
-    {
-      "id": "2026-12-18-tlry-carlsberg-canada-acquisition",
-      "published_at": "2026-12-18T13:00:00Z",
-      "title": "Tilray : acquisition de Carlsberg Canada pour 100 M CAD",
-      "summary": "Accord définitif pour acquérir les activités canadiennes de Carlsberg, incluant la brasserie et le conditionnement en Ontario, avec paiement échelonné sur trois ans et licences canadiennes de 20 ans. Tilray prévoit environ 30 M CAD d’EBITDA cumulé sur 24 mois pour l’activité acquise et plus de 500 M USD de chiffre d’affaires annualisé pour son activité boissons mondiale. Consolidation et diversification hors cannabis ; clôture visée au T1 2027, sous conditions.",
-      "priority": "high",
-      "ticker": "NASDAQ:TLRY / TSX:TLRY / CPH:CARL B",
-      "sources": [
-        "https://rss.globenewswire.com/news-release/2026/12/18/3424310/0/en/tilray-brands-to-acquire-carlsberg-s-canadian-business-becoming-canada-s-fourth-largest-brewer-and-growing-its-global-beverage-business-to-over-us-500-million-in-expected-annualize.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Approbations réglementaires, financement des paiements différés, intégration, marges et demande de bière. EBITDA et revenus annoncés prospectifs, non garantis."
-    },
-    {
-      "id": "2026-12-18-twm-lcfs-combination-refinancing",
-      "published_at": "2026-12-18T12:38:00Z",
-      "title": "Tidewater : regroupement finalisé, refinancement de 350 M CAD et perspectives 2027",
-      "summary": "Tidewater Midstream acquiert le solde de Tidewater Renewables à raison de 0,88 action TWM par action LCFS. Facilités garanties de 350 M CAD et prévision d’EBITDA ajusté 2027 de 330 à 360 M CAD, pour 35 à 45 M CAD d’investissements. La simplification du groupe peut faciliter le désendettement et les investissements dans les carburants bas carbone.",
-      "priority": "high",
-      "ticker": "TWM / LCFS (TSX)",
-      "sources": [
-        "https://stockanalysis.com/news/pr/373822-tidewater-midstream-and-tidewater-renewables-announce-closing-of-combination-transaction-debt-refinancing-director-appointment-and-2027-guidance/"
-      ],
-      "horizon": "12 à 36 mois",
-      "risks": "Prévisions conditionnelles aux modifications canadiennes sur les carburants propres et aux prix des crédits. Vérifier retrait de cote LCFS, dette nette, marges de raffinage et décision d’investissement SAF envisagée au S1 2027."
     }
   ]
 }

@@ -2,6 +2,32 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-tlry-carlsberg-canada-acquisition",
+      "published_at": "2026-12-18T13:00:00Z",
+      "title": "Tilray : acquisition de Carlsberg Canada pour 100 M CAD",
+      "summary": "Accord définitif pour acquérir les activités canadiennes de Carlsberg, incluant la brasserie et le conditionnement en Ontario, avec paiement échelonné sur trois ans et licences canadiennes de 20 ans. Tilray prévoit environ 30 M CAD d’EBITDA cumulé sur 24 mois pour l’activité acquise et plus de 500 M USD de chiffre d’affaires annualisé pour son activité boissons mondiale. Consolidation et diversification hors cannabis ; clôture visée au T1 2027, sous conditions.",
+      "priority": "high",
+      "ticker": "NASDAQ:TLRY / TSX:TLRY / CPH:CARL B",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/18/3424310/0/en/tilray-brands-to-acquire-carlsberg-s-canadian-business-becoming-canada-s-fourth-largest-brewer-and-growing-its-global-beverage-business-to-over-us-500-million-in-expected-annualize.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Approbations réglementaires, financement des paiements différés, intégration, marges et demande de bière. EBITDA et revenus annoncés prospectifs, non garantis."
+    },
+    {
+      "id": "2026-12-18-twm-lcfs-combination-refinancing",
+      "published_at": "2026-12-18T12:38:00Z",
+      "title": "Tidewater : regroupement finalisé, refinancement de 350 M CAD et perspectives 2027",
+      "summary": "Tidewater Midstream acquiert le solde de Tidewater Renewables à raison de 0,88 action TWM par action LCFS. Facilités garanties de 350 M CAD et prévision d’EBITDA ajusté 2027 de 330 à 360 M CAD, pour 35 à 45 M CAD d’investissements. La simplification du groupe peut faciliter le désendettement et les investissements dans les carburants bas carbone.",
+      "priority": "high",
+      "ticker": "TWM / LCFS (TSX)",
+      "sources": [
+        "https://stockanalysis.com/news/pr/373822-tidewater-midstream-and-tidewater-renewables-announce-closing-of-combination-transaction-debt-refinancing-director-appointment-and-2027-guidance/"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "Prévisions conditionnelles aux modifications canadiennes sur les carburants propres et aux prix des crédits. Vérifier retrait de cote LCFS, dette nette, marges de raffinage et décision d’investissement SAF envisagée au S1 2027."
+    },
+    {
       "id": "2026-12-18-frsx-japan-first-serial-order",
       "published_at": "2026-12-18T12:32:00Z",
       "title": "Foresight : première commande ferme de série pour les systèmes UrbanSight au Japon",
