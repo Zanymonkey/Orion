@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T11:58:51Z",
+  "updated_at": "2026-12-20T15:00:18.698Z",
   "alerts": [
+    {
+      "id": "2026-12-20-iraq-kurdistan-border-security-agreement",
+      "published_at": "2026-12-20T14:24:00Z",
+      "title": "Irak–Kurdistan : accord sécuritaire ouvrant une voie au règlement budgétaire et pétrolier",
+      "summary": "Reuters rapporte le 20 décembre à 14 h 24 UTC, en citant le bureau du Premier ministre irakien, un accord de coordination de la sécurité des frontières entre Bagdad et les autorités kurdes. Un centre de coordination conjoint et un comité technique sont prévus. La sécurité frontalière constituait un point de blocage majeur du budget 2027, dont le vote gouvernemental a été reporté au 26 décembre. Si l'accord est appliqué et suivi d'un règlement budgétaire, la visibilité sur les exportations et les paiements aux producteurs du Kurdistan pourrait s'améliorer, notamment pour Gulf Keystone et ShaMaran, avec un effet potentiel sur leur risque de crédit et leurs investissements. Aucun changement de volume, de contrat ou de paiement n'est annoncé.",
+      "priority": "medium",
+      "ticker": "LSE:GKP, OSE:GKP, SNM (Oslo, Stockholm)",
+      "sources": [
+        "https://www.marketscreener.com/news/iraqi-kurdish-authorities-agree-to-coordinate-international-border-security-ce7850d2df8cf623",
+        "https://www.aol.com/articles/iraqi-kurdish-authorities-agree-coordinate-142652000.html",
+        "https://www.rudaw.net/english/categories/iraq/1080683/iraqi-government-schedules-2027-budget-vote-for-next-saturday",
+        "https://www.rudaw.net/english/categories/iraq/1080643/baghdad-says-oil-customs-disputes-with-erbil-settled-border-deployment-unresolved",
+        "https://www.gulfkeystone.com/gulf-keystone-to-combine-with-shamaran-petroleum/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Accord rapporté par Reuters sur la base de la déclaration de Bagdad ; déclaration originale et confirmation kurde distincte non consultées. Vérifier l'application de l'accord, le vote du budget, les transferts régionaux, les modalités de rémunération et les paiements de SOMO, la continuité des exportations et la sécurité régionale. Aucun effet financier individuel quantifié."
+    },
     {
       "id": "2026-12-20-cvs-medicare-pharmacist-congress-passage",
       "published_at": "2026-12-20T11:09:00Z",
@@ -688,19 +705,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Taux de référence effectif au reset, solvabilité et capital réglementaire, risque de subordination et d'absorption des pertes selon le prospectus, change et liquidité. Aucune promesse de remboursement à une future date d'option."
-    },
-    {
-      "id": "2026-12-18-nmi-lofdal-interim-funding-ownership",
-      "published_at": "2026-12-18T15:33:00Z",
-      "title": "Namibia Critical Metals : financement de Lofdal et protection de la participation",
-      "summary": "Nouvel accord avec JOGMEC et Toyota Tsusho sur les terres rares lourdes en Namibie : mécanisme de financement en fonds propres de 7,8 M CAD pour les dépenses additionnelles d'étude de faisabilité déjà approuvées, protection d'une participation minimale de 21 % portée par prêt et option de conserver jusqu'à 44–45 % en participant au financement. Suppression du droit antidilution de 5 M CAD auparavant payable. Le projet pourrait diversifier les approvisionnements japonais en dysprosium et terbium.",
-      "priority": "high",
-      "ticker": "TSXV:NMI, OTCQB:NMREF",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374135-namibia-critical-metals-announces-amendments-to-earn-in-agreement-and-interim-funding-agreement/"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Accord d'actionnaires visé sous 90 jours, modalités du prêt et remboursement à préciser, autorisations actionnaires et TSXV, étude de faisabilité et décision finale d'investissement. Le financement n'est pas une décision de construction ; dilution possible à 37,2 % si les options décrites sont intégralement exercées."
     }
   ]
 }

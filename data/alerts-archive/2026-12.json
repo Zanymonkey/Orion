@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-nmi-lofdal-interim-funding-ownership",
+      "published_at": "2026-12-18T15:33:00Z",
+      "title": "Namibia Critical Metals : financement de Lofdal et protection de la participation",
+      "summary": "Nouvel accord avec JOGMEC et Toyota Tsusho sur les terres rares lourdes en Namibie : mécanisme de financement en fonds propres de 7,8 M CAD pour les dépenses additionnelles d'étude de faisabilité déjà approuvées, protection d'une participation minimale de 21 % portée par prêt et option de conserver jusqu'à 44–45 % en participant au financement. Suppression du droit antidilution de 5 M CAD auparavant payable. Le projet pourrait diversifier les approvisionnements japonais en dysprosium et terbium.",
+      "priority": "high",
+      "ticker": "TSXV:NMI, OTCQB:NMREF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374135-namibia-critical-metals-announces-amendments-to-earn-in-agreement-and-interim-funding-agreement/"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Accord d'actionnaires visé sous 90 jours, modalités du prêt et remboursement à préciser, autorisations actionnaires et TSXV, étude de faisabilité et décision finale d'investissement. Le financement n'est pas une décision de construction ; dilution possible à 37,2 % si les options décrites sont intégralement exercées."
+    },
+    {
       "id": "2026-12-18-auga-green-bond-restructuring-delay",
       "published_at": "2026-12-18T15:01:00Z",
       "title": "AUGA group : remboursement des obligations vertes reporté dans le projet de restructuration",
