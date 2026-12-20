@@ -130,6 +130,7 @@ public class OrionWidget extends AppWidgetProvider {
     // Explicit, in-app destinations; opening the bulletin never grants notification consent.
     static Intent openIntent(Context c, int page) {
         Class<?> activity = switch (WidgetStatus.page(page)) {
+            case 0 -> PublicRadarActivity.class;
             case 1 -> PositionsActivity.class;
             case 2 -> ResearchActivity.class;
             case 3 -> PublicAlertsActivity.class;

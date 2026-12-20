@@ -9,6 +9,7 @@
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
         <activity android:name=".PublicAlertsActivity" android:exported="false"/>
+        <activity android:name=".PublicRadarActivity" android:exported="false"/>
         <activity android:name=".TwseQuoteActivity" android:exported="false"/>
         <activity android:name=".AssetSearchActivity" android:exported="false"/>
         <activity android:name=".PositionsBackupActivity" android:exported="false"/>

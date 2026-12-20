@@ -53,6 +53,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         refresh.setText("Actualiser radar, alertes et devises");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
         root.addView(refresh);
+        Button radarTitles = new Button(this);
+        radarTitles.setText(PublicRadarActivity.LABEL);
+        radarTitles.setOnClickListener(v -> startActivity(new Intent(this, PublicRadarActivity.class)));
+        root.addView(radarTitles);
         notifications = new CheckBox(this);
         notifications.setText(LocalAlertNotifications.LABEL);
         notifications.setTextColor(Color.WHITE);

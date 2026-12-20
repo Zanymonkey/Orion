@@ -118,8 +118,19 @@ public class PublicFeedJob extends JobService {
         if (!active(run)) return;
         try {
             JSONObject data = read("radar.json", run);
-            RadarHealth.accept(prefs(), data, Instant.now(),
-                    () -> active(run));
+            Instant now = Instant.now();
+            RadarHealth.accept(prefs(), data, now, () -> active(run));
+            if (active(run)) {
+                try { RadarHeadlines.accept(prefs(), data, now, () -> active(run)); }
+                catch (Exception invalidContent) {
+                    if (active(run)) {
+                        try { prefs().edit().putString(RadarHeadlines.ERROR, "fetch").apply(); }
+                        catch (RuntimeException unavailable) {
+                            android.util.Log.w("ORION", "Radar headline diagnostic unavailable");
+                        }
+                    }
+                }
+            }
         } catch (Exception e) {
             if (active(run)) prefs().edit().putString("radar_error", "fetch").apply();
         }

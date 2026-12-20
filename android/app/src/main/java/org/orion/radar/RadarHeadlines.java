@@ -1,0 +1,104 @@
+package org.orion.radar;
+
+import android.content.SharedPreferences;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BooleanSupplier;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** Bounded, local-only copy of titles already present in the public radar. */
+final class RadarHeadlines {
+    static final String KEY = "radar_headlines_v1";
+    static final String ERROR = "radar_headlines_error";
+    static final int LIMIT = 50;
+    private static final int WIRE_LIMIT = 256;
+    private static final int MAX_CACHE_CHARS = 524288;
+
+    record Headline(String id, String title, String source, Instant published, AlertSourceLink link) {}
+    record Bulletin(Instant checked, List<Headline> headlines) {}
+    private RadarHeadlines() {}
+
+    private static String string(JSONObject row, String key) throws JSONException {
+        if (!(row.get(key) instanceof String value)) throw new IllegalArgumentException("Invalid radar field");
+        return value;
+    }
+
+    private static Bulletin parse(JSONObject data, int max) throws JSONException {
+        Instant checked = Instant.parse(string(data, "checked_at"));
+        JSONArray rows = data.getJSONArray("items");
+        if (rows.length() > max) throw new IllegalArgumentException("Too many radar headlines");
+        List<Headline> ordered = new ArrayList<>();
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.getJSONObject(i);
+            String id = string(row, "id");
+            String title = WidgetStatus.clean(string(row, "title"), 200);
+            String source = WidgetStatus.clean(string(row, "source"), 100);
+            Instant published = Instant.parse(string(row, "published"));
+            if (id.isEmpty() || id.length() > 160 || title.isEmpty() || source.isEmpty()
+                    || published.isAfter(checked))
+                throw new IllegalArgumentException("Invalid radar headline");
+            ordered.add(new Headline(id, title, source, published, AlertSourceLink.parse(row.opt("url"))));
+        }
+        ordered.sort(Comparator.comparing(Headline::published).reversed().thenComparing(Headline::id));
+        Set<String> seen = new HashSet<>();
+        List<Headline> unique = new ArrayList<>();
+        for (Headline row : ordered) {
+            if (seen.add(row.id())) unique.add(row);
+            if (unique.size() == LIMIT) break;
+        }
+        return new Bulletin(checked, Collections.unmodifiableList(unique));
+    }
+
+    private static String encode(Bulletin bulletin) throws JSONException {
+        JSONArray rows = new JSONArray();
+        for (Headline row : bulletin.headlines()) {
+            JSONObject item = new JSONObject().put("id", row.id()).put("title", row.title())
+                    .put("source", row.source()).put("published", row.published().toString());
+            if (row.link() != null) item.put("url", row.link().url());
+            rows.put(item);
+        }
+        String encoded = new JSONObject().put("checked_at", bulletin.checked().toString())
+                .put("items", rows).toString();
+        if (encoded.length() > MAX_CACHE_CHARS) throw new IllegalArgumentException("Radar cache too large");
+        return encoded;
+    }
+
+    private static Bulletin decode(Object raw) {
+        if (!(raw instanceof String value) || value.length() > MAX_CACHE_CHARS) return null;
+        try { return parse(new JSONObject(value), LIMIT); }
+        catch (JSONException | RuntimeException invalid) { return null; }
+    }
+
+    static Bulletin cached(Map<String, ?> snapshot, Instant now) {
+        Bulletin value = decode(snapshot.get(KEY));
+        return value == null || value.checked().isAfter(now.plusSeconds(300)) ? null : value;
+    }
+
+    /** Health is accepted first; a bad headline list must not invalidate that independent observation. */
+    static void accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
+            throws JSONException {
+        if (!current.getAsBoolean()) return;
+        Map<String, ?> snapshot = store.getAll();
+        Instant checked = Instant.parse(string(data, "checked_at"));
+        if (!checked.toString().equals(snapshot.get("radar_date"))
+                || checked.isAfter(now.plusSeconds(300)))
+            throw new IllegalArgumentException("Radar health not accepted");
+        // Preserve the last successful content on total outage, even if the remote file has retained items.
+        if (!(snapshot.get("radar_ok") instanceof Integer ok) || ok <= 0) return;
+        Bulletin candidate = parse(data, WIRE_LIMIT);
+        Bulletin previous = decode(snapshot.get(KEY));
+        if (previous != null && candidate.checked().isBefore(previous.checked()))
+            throw new IllegalArgumentException("Older radar content");
+        SharedPreferences.Editor pending = store.edit().putString(KEY, encode(candidate)).remove(ERROR);
+        if (!current.getAsBoolean()) return;
+        if (!pending.commit()) throw new IllegalStateException("Radar cache not confirmed");
+    }
+}
