@@ -1,10 +1,12 @@
 """Synthetic checks; real release assembly is exercised in Android CI."""
 import argparse
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 P = runpy.run_path(str(Path(__file__).resolve().parents[1] / "prepare-release.py"))
 BADGING = "package: name='org.orion.radar' versionCode='5' versionName='0.1'\nsdkVersion:'26'\n"
@@ -66,6 +68,44 @@ class PrepareReleaseCheck(unittest.TestCase):
                          parent / "new.zip", parent / "missing/new.apk"):
                 with self.subTest(path=path), self.assertRaises(ValueError):
                     P["output_path"](path, repo)
+
+    def test_dangling_output_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            repo = parent / "repo"
+            repo.mkdir()
+            link = parent / "link.apk"
+            link.symlink_to(parent / "missing.apk")
+            with self.assertRaises(ValueError):
+                P["output_path"](link, repo)
+            self.assertFalse((parent / "missing.apk").exists())
+
+    def test_atomic_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            aligned = parent / "aligned.apk"
+            aligned.write_bytes(b"complete synthetic apk")
+            target = parent / "new.apk"
+            with patch("os.link", side_effect=OSError("synthetic failure")):
+                with self.assertRaises(OSError):
+                    P["publish_unsigned"](aligned, target)
+            self.assertFalse(target.exists())
+            self.assertEqual(P["publish_unsigned"](aligned, target),
+                             hashlib.sha256(b"complete synthetic apk").hexdigest())
+            self.assertEqual(target.read_bytes(), b"complete synthetic apk")
+            self.assertEqual(target.stat().st_mode & 0o777, 0o600)
+            aligned.unlink()
+            self.assertEqual(target.read_bytes(), b"complete synthetic apk")
+            aligned.write_bytes(b"other")
+            with self.assertRaises(FileExistsError):
+                P["publish_unsigned"](aligned, target)
+            self.assertEqual(target.read_bytes(), b"complete synthetic apk")
+            dangling = parent / "dangling.apk"
+            dangling.symlink_to(parent / "missing.apk")
+            with self.assertRaises(FileExistsError):
+                P["publish_unsigned"](aligned, dangling)
+            self.assertTrue(dangling.is_symlink())
+            self.assertFalse((parent / "missing.apk").exists())
 
     def test_release_payload(self):
         import sys
