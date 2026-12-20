@@ -85,6 +85,40 @@ class CollectorTests(unittest.TestCase):
                 self.assertTrue(result["sources"]["second"]["ok"])
                 self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
 
+    def test_invisible_titles_do_not_poison_android_bulletin(self):
+        bad = (b'<rss><channel><item><title>&#x200B;&#x200E;&#xFEFF;</title>'
+               b'<link>https://example.com/invisible</link></item></channel></rss>')
+        good = rss("new")
+        mixed = bad.replace(b'</channel>', good.split(b'<channel>')[1].split(b'</channel>')[0]
+                            + b'</channel>')
+        previous = dict(self.seed, items=self.seed["items"] + [
+            dict(self.seed["items"][0], id="synthetic-invisible", title="\u200b\ufeff")])
+        result = collect(previous, LATER,
+                         simulate({SOURCES["first"]: mixed, SOURCES["second"]: good}), SOURCES)
+        self.assertTrue(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["entries"], 1)
+        self.assertEqual({row["title"] for row in result["items"]}, {"first", "second", "new"})
+        self.assertEqual(len(previous["items"]), 3)
+        failed = collect(previous, LATER,
+                         simulate({SOURCES["first"]: bad, SOURCES["second"]: good}), SOURCES)
+        self.assertFalse(failed["sources"]["first"]["ok"])
+        self.assertEqual(failed["sources"]["first"]["error_kind"], "parse")
+        self.assertEqual(failed["sources"]["first"]["last_ok_at"], FIRST.isoformat())
+        self.assertTrue(failed["sources"]["second"]["ok"])
+        self.assertEqual({row["title"] for row in failed["items"]}, {"first", "second", "new"})
+
+    def test_visible_unicode_titles_are_not_rewritten(self):
+        atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+                '<title>市場 👩‍💻</title><link href="https://example.com/visible"/>'
+                '</entry><entry><title>&#x200B; &#xFEFF;</title>'
+                '<link href="https://example.com/invisible"/></entry></feed>').encode()
+        result = collect({}, FIRST,
+                         simulate({SOURCES["first"]: atom, SOURCES["second"]: rss("second")}), SOURCES)
+        self.assertTrue(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["entries"], 1)
+        self.assertIn("市場 👩‍💻", [row["title"] for row in result["items"]])
+        self.assertNotIn("https://example.com/invisible", [row["url"] for row in result["items"]])
+
     def test_public_feed_link_rejects_malformed_or_credential_urls(self):
         from collector import public_feed_link
         bad = ('https://', 'https://user:pass@example.com/a',

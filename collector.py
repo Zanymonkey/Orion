@@ -7,6 +7,7 @@ import os
 import pathlib
 import re
 import tempfile
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from contextlib import suppress
@@ -59,6 +60,15 @@ def publication_stamp(date):
     except (ValueError, TypeError, OverflowError):
         # An unusable date is unknown, not a reason to drop other articles.
         return None
+
+
+def displayable_title(row):
+    """Reject titles that would become empty in the Android headline reader."""
+    value = row.get("title")
+    return isinstance(value, str) and any(
+        not ch.isspace() and unicodedata.category(ch) not in ("Cc", "Cf")
+        for ch in value
+    )
 
 
 def publication_not_future(row, now):
@@ -274,7 +284,7 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
             raise ValueError("Radar check clock regression")
     # Earlier versions could publish a future date that poisons the entire Android list.
     items = {x["id"]: x for x in previous.get("items", [])
-             if publication_not_future(x, now)}
+             if publication_not_future(x, now) and displayable_title(x)}
     old_health = previous.get("sources", {})
     health = {}
     for source, url in sources.items():
@@ -332,7 +342,8 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
                             raise ValueError("Unexpected EDGAR metadata")
             # Ignore future announcements, not the healthy entries in the same feed.
             # A nonempty feed with no admissible entries is not a successful check.
-            admissible = [row for row in found if publication_not_future(row, now)]
+            admissible = [row for row in found
+                          if publication_not_future(row, now) and displayable_title(row)]
             if found and not admissible:
                 raise ValueError("No current radar publications")
             found = admissible
