@@ -19,7 +19,8 @@ final class RadarHeadlines {
     static final String KEY = "radar_headlines_v1";
     static final String ERROR = "radar_headlines_error";
     static final int LIMIT = 50;
-    private static final int WIRE_LIMIT = 256;
+    // Matches collector.py MAX_ITEMS; the network byte ceiling and 50-title cache stay independent.
+    private static final int WIRE_LIMIT = 500;
     private static final int MAX_CACHE_CHARS = 524288;
 
     record Headline(String id, String title, String source, Instant published, AlertSourceLink link) {}
