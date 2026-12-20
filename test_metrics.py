@@ -14,3 +14,20 @@ class MetricsTests(unittest.TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):
             metrics([100,0,100])
+
+    def test_nonfinite_parameters(self):
+        for bad in (float('nan'), float('inf'), -float('inf')):
+            for kwargs in ({'periods_per_year': bad}, {'annual_risk_free': bad}):
+                with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                    metrics([100, 110, 105], **kwargs)
+
+    def test_numeric_overflow(self):
+        cases = (
+            ([1e-200, 1e200, 1e200], {}),
+            ([100, 100, 200], {'periods_per_year': 1e308}),
+            ([100, 110, 105], {'periods_per_year': .001, 'annual_risk_free': 1e308}),
+            ([100, 110, 105], {'annual_risk_free': 1e308, 'periods_per_year': 1}),
+        )
+        for equity, kwargs in cases:
+            with self.subTest(equity=equity, kwargs=kwargs), self.assertRaises(ValueError):
+                metrics(equity, **kwargs)
