@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-cspi-fy2026-backlog-hardware-delays",
+      "published_at": "2026-12-18T14:38:00Z",
+      "title": "CSPi : carnet en hausse, contraintes matérielles et pertes persistantes",
+      "summary": "CSPi annonce un carnet Technology Solutions en hausse de 23 % sur un an, avec des délais fournisseurs allant de 90 jours à un an selon les produits. Chiffre d’affaires annuel de 57,2 M USD contre 58,7 M USD, perte opérationnelle de 3,2 M USD et trésorerie de 26,6 M USD au 30 septembre. Sept nouveaux clients AZT PROTECT au T4 ; les déploiements en cybersécurité industrielle se diversifient. Les contraintes matérielles retardent la conversion des commandes en revenus.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CSPI",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374077-cspi-reports-fiscal-2026-fourth-quarter-and-full-year-results-enters-fiscal-2027-with-record-backlog-and-continued-growth-in-azt-protect/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Conversion du carnet, marges, dépendance aux fournisseurs, pertes opérationnelles et adoption commerciale. La perte nette trimestrielle de 7,2 M USD comprend environ 7 M USD de charges sans sortie de trésorerie."
+    },
+    {
       "id": "2026-12-18-naii-strategic-adviser-asset-sale",
       "published_at": "2026-12-18T14:30:00Z",
       "title": "Natural Alternatives International : mandat de cession et alternatives stratégiques",

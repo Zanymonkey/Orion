@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T21:59:27.438Z",
+  "updated_at": "2026-12-20T09:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-20-china-us-gallium-customs-confirmation",
+      "published_at": "2026-12-20T09:24:00Z",
+      "title": "Gallium : les douanes chinoises confirment une première expédition vers les États-Unis depuis 2023",
+      "summary": "Reuters rapporte le 20 décembre à 09 h 24 UTC que les statistiques douanières chinoises confirment une expédition en novembre vers les États-Unis, une première depuis les contrôles de 2023. La licence avait été rapportée le 8 décembre ; la confirmation statistique du flux effectif est nouvelle. Signal de détente partielle pour les chaînes des semi-conducteurs et de l'électronique de puissance, mais sans normalisation démontrée. Une reprise durable pourrait réduire la prime de rareté et la pression sur les coûts des utilisateurs ; les projets de diversification, dont celui d'Alcoa à Wagerup (NYSE:AA / ASX:AAI), restent stratégiques.",
+      "priority": "medium",
+      "sources": [
+        "https://www.marketscreener.com/news/china-records-first-shipment-of-gallium-to-the-us-since-2023-ce7850d2df8bf023",
+        "https://www.investing.com/news/economy-news/exclusivechina-approves-first-us-gallium-shipment-since-2023-sources-say-5072741",
+        "https://source.benchmarkminerals.com/article/china-approves-first-gallium-shipment-to-us-since-2023-but-restrictions-unchanged",
+        "https://investors.alcoa.com/press-releases/press-release-details/2026/Australia-Japan-the-United-States-and-Alcoa-Announce-Final-Investment-Decision-for-Gallium-Project-in-Western-Australia/default.aspx"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Licence individuelle, volume limité, trêve commerciale temporaire jusqu'au 27 janvier 2027 pour les restrictions visées, réversibilité politique. Vérifier les volumes par destination, les prochaines licences, la reconduction de la suspension et les contrats de fourniture hors Chine. Les données douanières brutes et le texte intégral de la dépêche récente ne sont pas directement accessibles ; le titre et l'extrait Reuters attribuant la confirmation aux douanes sont disponibles. Aucun impact financier propre à Alcoa n'est établi."
+    },
     {
       "id": "2026-12-19-allg-private-placement-close",
       "published_at": "2026-12-19T21:21:00Z",
@@ -684,19 +699,6 @@
       ],
       "horizon": "9–24 mois",
       "risks": "Clôture visée au T3 2027 sous réserve des autorisations et du vote des actionnaires ; premières distributions envisagées au T4 2027. Fiscalité, liquidation, passifs résiduels et illiquidité OTC ; montant non garanti, prix de marché non vérifié."
-    },
-    {
-      "id": "2026-12-18-cspi-fy2026-backlog-hardware-delays",
-      "published_at": "2026-12-18T14:38:00Z",
-      "title": "CSPi : carnet en hausse, contraintes matérielles et pertes persistantes",
-      "summary": "CSPi annonce un carnet Technology Solutions en hausse de 23 % sur un an, avec des délais fournisseurs allant de 90 jours à un an selon les produits. Chiffre d’affaires annuel de 57,2 M USD contre 58,7 M USD, perte opérationnelle de 3,2 M USD et trésorerie de 26,6 M USD au 30 septembre. Sept nouveaux clients AZT PROTECT au T4 ; les déploiements en cybersécurité industrielle se diversifient. Les contraintes matérielles retardent la conversion des commandes en revenus.",
-      "priority": "medium",
-      "ticker": "NASDAQ:CSPI",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374077-cspi-reports-fiscal-2026-fourth-quarter-and-full-year-results-enters-fiscal-2027-with-record-backlog-and-continued-growth-in-azt-protect/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Conversion du carnet, marges, dépendance aux fournisseurs, pertes opérationnelles et adoption commerciale. La perte nette trimestrielle de 7,2 M USD comprend environ 7 M USD de charges sans sortie de trésorerie."
     }
   ]
 }
