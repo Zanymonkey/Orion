@@ -1,5 +1,5 @@
 import unittest
-from analytics import indicators, long_plan
+from analytics import indicators, long_plan, validate
 
 class AnalyticsTests(unittest.TestCase):
     def bars(self, rising=False):
@@ -12,6 +12,26 @@ class AnalyticsTests(unittest.TestCase):
         self.assertIsNone(r["sma200"])
     def test_rising(self):
         self.assertEqual(indicators(self.bars(True))["rsi"],100)
+    def test_calendar_rejects_noncanonical_or_impossible_sessions(self):
+        for day in ("2025-02-29", "2025-02-30", "2025-2-03", "2025-W09-5",
+                    "20250228", "2025-02-28T00:00:00", "0000-01-01",
+                    "2025-02-28 ", "not-a-date", "2025-02-28\n"):
+            with self.subTest(day=day), self.assertRaises(ValueError):
+                validate([dict(self.bars()[0], date=day)])
+
+    def test_calendar_accepts_leap_day_and_session_gaps(self):
+        for days in (("2024-02-29", "2024-03-01"),
+                     ("2025-02-28", "2025-03-03"), ("2025-12-31", "2026-01-01")):
+            with self.subTest(days=days):
+                bars = [dict(self.bars()[0], date=day) for day in days]
+                self.assertIs(validate(bars), bars)
+
+    def test_indicators_reject_sorted_timestamp(self):
+        bars = self.bars()
+        bars[1]["date"] = "2026-01-02T00:00:00"
+        with self.assertRaises(ValueError):
+            indicators(bars)
+
     def test_short(self):
         with self.assertRaises(ValueError):
             indicators(self.bars()[:3])

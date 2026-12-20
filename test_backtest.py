@@ -11,6 +11,18 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(r["max_drawdown"],0)
         self.assertEqual(r["trades"],[])
         self.assertLess(r["benchmark_fraction"],0)
+    def test_rejects_sorted_non_session_date(self):
+        bars = self.bars()
+        bars[1]["date"] = "2025-01-02T00:00:00"
+        with self.assertRaises(ValueError):
+            backtest(bars)
+
+    def test_rejects_impossible_session_in_order(self):
+        bars = self.bars()
+        bars.insert(59, dict(bars[58], date="2025-02-29"))
+        with self.assertRaises(ValueError):
+            backtest(bars)
+
     def test_short(self):
         with self.assertRaises(ValueError):
             backtest(self.bars()[:20])
