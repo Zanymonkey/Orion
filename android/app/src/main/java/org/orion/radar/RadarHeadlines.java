@@ -31,6 +31,17 @@ final class RadarHeadlines {
         return value;
     }
 
+    private static Instant publication(JSONObject row) throws JSONException {
+        Object value = row.get("published");
+        if (value == JSONObject.NULL) return null;
+        if (!(value instanceof String text)) throw new IllegalArgumentException("Invalid radar date");
+        return Instant.parse(text);
+    }
+
+    static String publicationLabel(Instant published) {
+        return published == null ? "Date de publication inconnue" : "Publié : " + published;
+    }
+
     private static Bulletin parse(JSONObject data, int max) throws JSONException {
         Instant checked = Instant.parse(string(data, "checked_at"));
         JSONArray rows = data.getJSONArray("items");
@@ -41,13 +52,14 @@ final class RadarHeadlines {
             String id = string(row, "id");
             String title = WidgetStatus.clean(string(row, "title"), 200);
             String source = WidgetStatus.clean(string(row, "source"), 100);
-            Instant published = Instant.parse(string(row, "published"));
+            Instant published = publication(row);
             if (id.isEmpty() || id.length() > 160 || title.isEmpty() || source.isEmpty()
-                    || published.isAfter(checked))
+                    || (published != null && published.isAfter(checked)))
                 throw new IllegalArgumentException("Invalid radar headline");
             ordered.add(new Headline(id, title, source, published, AlertSourceLink.parse(row.opt("url"))));
         }
-        ordered.sort(Comparator.comparing(Headline::published).reversed().thenComparing(Headline::id));
+        ordered.sort(Comparator.comparing(Headline::published, Comparator.nullsLast(Comparator.reverseOrder()))
+                .thenComparing(Headline::id));
         Set<String> seen = new HashSet<>();
         List<Headline> unique = new ArrayList<>();
         for (Headline row : ordered) {
@@ -61,7 +73,7 @@ final class RadarHeadlines {
         JSONArray rows = new JSONArray();
         for (Headline row : bulletin.headlines()) {
             JSONObject item = new JSONObject().put("id", row.id()).put("title", row.title())
-                    .put("source", row.source()).put("published", row.published().toString());
+                    .put("source", row.source()).put("published", row.published() == null ? JSONObject.NULL : row.published().toString());
             if (row.link() != null) item.put("url", row.link().url());
             rows.put(item);
         }

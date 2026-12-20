@@ -2808,6 +2808,39 @@ public final class RuntimeSmoke extends Instrumentation {
             var after = RadarHeadlines.cached(store.getAll(), now);
             check(after != null && after.headlines().isEmpty() && !store.contains(RadarHeadlines.ERROR),
                     "Valid empty recovery replaces old content and clears only content diagnostic");
+
+            // The producer emits an explicit JSON null for an unknown publication date.
+            JSONObject unknown = new JSONObject().put("id", "undated").put("title", "Undated fixture")
+                    .put("source", "Fixture").put("published", JSONObject.NULL);
+            JSONObject dated = new JSONObject().put("id", "dated").put("title", "Dated fixture")
+                    .put("source", "Fixture").put("published", first.toString());
+            recovered.put("items", new org.json.JSONArray().put(unknown).put(dated));
+            RadarHeadlines.accept(store, recovered, now, () -> true);
+            var mixed = RadarHeadlines.cached(store.getAll(), now);
+            check(mixed != null && mixed.headlines().size() == 2
+                    && mixed.headlines().get(0).id().equals("dated")
+                    && mixed.headlines().get(1).id().equals("undated")
+                    && mixed.headlines().get(1).published() == null,
+                    "Explicit unknown dates survive cache roundtrip and sort after known dates");
+            checkUi(() -> {
+                View content = opened.getWindow().getDecorView();
+                check(containsText(content, "Undated fixture")
+                        && containsText(content, "Date de publication inconnue"),
+                        "Native radar labels unknown publication without inventing a date");
+            });
+            String mixedSaved = store.getString(RadarHeadlines.KEY, "");
+            unknown.remove("published");
+            boolean missingRejected = false;
+            try { RadarHeadlines.accept(store, recovered, now, () -> true); }
+            catch (JSONException | RuntimeException expected) { missingRejected = true; }
+            check(missingRejected && mixedSaved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Missing date field remains invalid and preserves the prior copy");
+            unknown.put("published", now.plusSeconds(1).toString());
+            boolean futureRejected = false;
+            try { RadarHeadlines.accept(store, recovered, now, () -> true); }
+            catch (JSONException | RuntimeException expected) { futureRejected = true; }
+            check(futureRejected && mixedSaved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Future publication remains invalid and preserves the prior copy");
         } finally {
             if (screen != null) {
                 final Activity opened = screen;

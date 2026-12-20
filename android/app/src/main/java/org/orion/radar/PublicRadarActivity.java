@@ -77,10 +77,10 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         }
         label(entries, "Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
-        else label(entries, bulletin.headlines().size() + " titres affichés (maximum 50). Les dates de publication sont distinctes du contrôle.");
+        else label(entries, bulletin.headlines().size() + " titres affichés (maximum 50). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
         for (RadarHeadlines.Headline row : bulletin.headlines()) {
             label(entries, "\n" + row.title()).setTextSize(18);
-            label(entries, row.source() + " · Publié : " + row.published());
+            label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published()));
             if (row.link() != null) {
                 Button link = new Button(this);
                 link.setAllCaps(false);
