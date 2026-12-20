@@ -26,6 +26,13 @@ final class WidgetStatus {
     static int nextPage(int value, int enabled) {
         return selectedPage(selectedPage(value, enabled) + 1, enabled);
     }
+    // JobScheduler availability is not guaranteed. A failed request must not be
+    // mistaken for a pending or accepted refresh.
+    static boolean refreshAccepted(java.util.function.BooleanSupplier attempt) {
+        try { return attempt.getAsBoolean(); }
+        catch (RuntimeException unavailable) { return false; }
+    }
+
     static String freshness(String iso, Instant now, long hours) {
         try {
             Instant time = Instant.parse(iso);
@@ -66,6 +73,7 @@ final class WidgetStatus {
     // An unreadable error marker must not hide an otherwise valid cached bulletin.
     static String refreshFailureSuffix(Object error) {
         if (error == null || "".equals(error)) return "";
+        if ("schedule".equals(error)) return "\nPlanification de l’actualisation en échec";
         return error instanceof String ? "\nDernière actualisation en échec"
                 : "\nDernière actualisation : état illisible";
     }

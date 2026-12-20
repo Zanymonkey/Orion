@@ -85,19 +85,27 @@ public class OrionWidget extends AppWidgetProvider {
     }
 
     static void requestRefresh(Context c) {
-        JobScheduler scheduler = c.getSystemService(JobScheduler.class);
-        if (scheduler == null || scheduler.getPendingJob(JOB_ID) != null) return;
-        JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(c, PublicFeedJob.class))
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setBackoffCriteria(30_000, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
-                .build();
-        try {
-            if (scheduler.schedule(job) == JobScheduler.RESULT_SUCCESS) return;
-        } catch (SecurityException | IllegalArgumentException e) { /* report failure below */ }
-        {
-            c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).edit()
-                .putString("radar_error", "schedule").putString("alerts_error", "schedule").putString("fx_error", "schedule").apply();
-            renderAll(c);
+        requestRefresh(c, () -> {
+            JobScheduler scheduler = c.getSystemService(JobScheduler.class);
+            if (scheduler == null) return false;
+            if (scheduler.getPendingJob(JOB_ID) != null) return true;
+            JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(c, PublicFeedJob.class))
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .setBackoffCriteria(30_000, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
+                    .build();
+            return scheduler.schedule(job) == JobScheduler.RESULT_SUCCESS;
+        });
+    }
+
+    static void requestRefresh(Context c, java.util.function.BooleanSupplier request) {
+        if (WidgetStatus.refreshAccepted(request)) return;
+        c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).edit()
+                .putString("radar_error", "schedule").putString("alerts_error", "schedule")
+                .putString("fx_error", "schedule").apply();
+        // Keep the diagnostic even if the widget service is also unavailable.
+        try { renderAll(c); }
+        catch (RuntimeException unavailable) {
+            android.util.Log.w("ORION", "Widget refresh diagnostic render failed");
         }
     }
 

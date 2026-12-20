@@ -93,7 +93,17 @@ public class WidgetStatusCheck {
         check(WidgetStatus.refreshFailureSuffix(null).isEmpty());
         check(WidgetStatus.refreshFailureSuffix("").isEmpty());
         check(WidgetStatus.refreshFailureSuffix("fetch").contains("en échec"));
+        check(WidgetStatus.refreshFailureSuffix("schedule").contains("Planification"));
         check(WidgetStatus.refreshFailureSuffix("schedule").contains("en échec"));
+        check(WidgetStatus.refreshFailureSuffix("fetch").contains("Dernière actualisation en échec"));
+        var refreshCalls = new java.util.concurrent.atomic.AtomicInteger();
+        check(WidgetStatus.refreshAccepted(() -> { refreshCalls.incrementAndGet(); return true; }));
+        check(refreshCalls.get() == 1);
+        check(!WidgetStatus.refreshAccepted(() -> { refreshCalls.incrementAndGet(); return false; }));
+        check(refreshCalls.get() == 2);
+        check(!WidgetStatus.refreshAccepted(() -> { throw new SecurityException("fixture"); }));
+        check(!WidgetStatus.refreshAccepted(() -> { throw new IllegalStateException("fixture"); }));
+        check(WidgetStatus.refreshAccepted(() -> true));
         check(WidgetStatus.refreshFailureSuffix(42).contains("état illisible"));
         check(WidgetStatus.refreshFailureSuffix(false).contains("état illisible"));
         check(!WidgetStatus.refreshFailureSuffix("private marker").contains("private marker"));

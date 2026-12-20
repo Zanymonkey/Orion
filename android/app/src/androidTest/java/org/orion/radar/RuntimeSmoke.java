@@ -2742,6 +2742,43 @@ public final class RuntimeSmoke extends Instrumentation {
         } else throw new IllegalArgumentException("Invalid CI upgrade phase");
     }
 
+    private static void checkWidgetRefreshRequest(Context context) {
+        var cache = context.getSharedPreferences("widget_refresh_fixture", Context.MODE_PRIVATE);
+        Context isolated = new android.content.ContextWrapper(context) {
+            @Override public Object getSystemService(String name) {
+                if (Context.JOB_SCHEDULER_SERVICE.equals(name)) return null;
+                return super.getSystemService(name);
+            }
+            @Override public android.content.SharedPreferences getSharedPreferences(String name, int mode) {
+                return OrionWidget.CACHE.equals(name) ? cache : super.getSharedPreferences(name, mode);
+            }
+        };
+        String now = Instant.now().toString();
+        String[] errors = {"radar_error", "alerts_error", "fx_error"};
+        try {
+            check(cache.edit().clear().putString("radar_date", now).putString("radar_success", now)
+                    .putInt("radar_ok", 1).putInt("radar_total", 2).commit(), "Seed isolated scheduling fixture");
+            OrionWidget.requestRefresh(isolated, () -> true);
+            for (String key : errors) check(!cache.contains(key), "Accepted request does not create errors");
+            // Exercise the real service lookup with a missing scheduler.
+            OrionWidget.requestRefresh(isolated);
+            for (String key : errors) check("schedule".equals(cache.getString(key, "")), "Missing scheduler reported");
+            String body = OrionWidget.body(isolated, 0);
+            check(body.contains("1/2 sources") && body.contains(now) && body.contains("Planification"),
+                    "Scheduling failure preserves the dated widget coverage");
+            check(cache.edit().remove("radar_error").remove("alerts_error").remove("fx_error").commit(),
+                    "Reset isolated scheduling errors");
+            OrionWidget.requestRefresh(isolated, () -> { throw new SecurityException("fixture"); });
+            for (String key : errors) check("schedule".equals(cache.getString(key, "")), "Rejected lookup reported");
+            OrionWidget.requestRefresh(isolated, () -> true);
+            for (String key : errors) check("schedule".equals(cache.getString(key, "")),
+                    "Accepted request alone does not clear a prior failure");
+            check(now.equals(cache.getString("radar_date", "")), "No refresh request changes cached date");
+        } finally {
+            check(cache.edit().clear().commit(), "Remove isolated scheduling fixture");
+        }
+    }
+
     private static void checkRadarDuringOutage(Context context) {
         android.content.SharedPreferences cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
         String old = java.time.Instant.now().minus(java.time.Duration.ofHours(5)).toString();
@@ -2859,6 +2896,7 @@ public final class RuntimeSmoke extends Instrumentation {
             }
             // Run cache/layout fixtures before MainActivity schedules its public network refresh.
             checkUi(() -> {
+                checkWidgetRefreshRequest(getTargetContext());
                 checkRadarDuringOutage(getTargetContext());
                 checkCompactWidgetLayout(getTargetContext());
                 checkFxWidgetCache(getTargetContext());
