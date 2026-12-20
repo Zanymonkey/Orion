@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -18,7 +19,10 @@ def version_code(value):
 
 
 def output_path(value, root=ROOT):
-    path = Path(value).expanduser().resolve()
+    requested = Path(value).expanduser()
+    if requested.is_symlink():
+        raise ValueError("choose a new .apk path, not a symbolic link")
+    path = requested.resolve()
     if path.is_relative_to(root.resolve()) or path.suffix != ".apk" or path.exists():
         raise ValueError("choose a new .apk path outside the ORION checkout")
     if not path.parent.is_dir():
@@ -53,6 +57,16 @@ def check_source(expected, root=ROOT):
     return expected
 
 
+def publish_unsigned(aligned, target):
+    # The temporary directory and target share a filesystem. An exclusive
+    # hard link publishes a complete file or fails without overwriting.
+    aligned.chmod(0o600)
+    with aligned.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    os.link(aligned, target)
+    return digest
+
+
 def prepare(build_tools, version, output, source_commit):
     check_source(source_commit)
     target = output_path(output)
@@ -71,10 +85,7 @@ def prepare(build_tools, version, output, source_commit):
                                           text=True, encoding="utf-8", timeout=60)
         check_badging(badging, version)
         check_source(source_commit)
-        with aligned.open("rb") as source, target.open("xb") as dest:
-            shutil.copyfileobj(source, dest)
-    with target.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        digest = publish_unsigned(aligned, target)
     print(json.dumps({"status": "unsigned_not_installable", "source_commit": source_commit,
                       "git_status_clean": True, "version_code": version, "unsigned_sha256": digest}))
 
