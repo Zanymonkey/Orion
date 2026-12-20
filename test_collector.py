@@ -155,6 +155,37 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(result["sources"]["first"]["entries"], 1)
         self.assertEqual({i["title"] for i in result["items"]}, {"valid", "new"})
 
+
+    def test_rss_extensions_cannot_override_article_metadata(self):
+        from collector import parse
+        raw = (b'<rss xmlns:x="urn:other" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+               b'<item><x:title>wrong</x:title><title>real</title>'
+               b'<atom:link rel="self" href="https://example.com/feed"/>'
+               b'<link>https://example.com/real</link>'
+               b'<x:pubDate>2099-01-01T00:00:00Z</x:pubDate>'
+               b'<pubDate>Mon, 14 Dec 2026 07:00:00 GMT</pubDate></item>'
+               b'<item><title>undated</title><link>https://example.com/undated</link>'
+               b'<x:updated>2026-12-14T07:00:00Z</x:updated></item></channel></rss>')
+        rows = list(parse(raw, "first"))
+        self.assertEqual([(r["title"], r["url"], r["published"]) for r in rows],
+                         [("real", "https://example.com/real", "2026-12-14T07:00:00+00:00"),
+                          ("undated", "https://example.com/undated", None)])
+        legacy = b'<rss><channel><item><title>legacy</title><link href="https://example.com/legacy"/></item></channel></rss>'
+        self.assertEqual(list(parse(legacy, "first"))[0]["url"], "https://example.com/legacy")
+        self.assertEqual(list(parse(b'<rss><channel/></rss>', "first")), [])
+
+    def test_rss_foreign_only_link_preserves_cache_and_other_source(self):
+        raw = (b'<rss xmlns:atom="http://www.w3.org/2005/Atom"><channel><item>'
+               b'<title>not article</title><atom:link rel="self" href="https://example.com/feed"/>'
+               b'</item></channel></rss>')
+        result = collect(self.seed, LATER,
+                         simulate({SOURCES["first"]: raw, SOURCES["second"]: rss("new")}), SOURCES)
+        self.assertFalse(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["error_kind"], "parse")
+        self.assertEqual(result["sources"]["first"]["last_ok_at"], FIRST.isoformat())
+        self.assertTrue(result["sources"]["second"]["ok"])
+        self.assertEqual({row["title"] for row in result["items"]}, {"first", "second", "new"})
+
     def test_atom_article_link_selection(self):
         from collector import parse
         def atom(links, ns=' xmlns="http://www.w3.org/2005/Atom"'):
