@@ -3234,6 +3234,14 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(screen, "Rechercher dans Wikidata"), "Asset search screen");
                 android.widget.Button local = findButton(screen, "Rechercher hors ligne");
                 check(local != null && !local.isEnabled(), "Local search disabled until import");
+                var ordinaryQuery = (android.widget.EditText) screen.findViewById(R.id.asset_search_query);
+                ordinaryQuery.setText("Fixture de recherche privée");
+                ordinaryQuery.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+                check(findButton(screen, "Rechercher dans Wikidata").isEnabled()
+                                && ordinaryQuery.getError() != null
+                                && !containsText(screen, "Recherche…"),
+                        "Ordinary keyboard search must not send a term without explicit online action");
+                ordinaryQuery.setText("");
                 AssetSearchActivity assetScreen = (AssetSearchActivity) search;
                 assetScreen.installRegistry(localFixture);
                 check(local.isEnabled() && containsText(screen, "Fixture synthétique"), "Registry loaded");
