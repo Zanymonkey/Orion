@@ -2750,6 +2750,17 @@ public final class RuntimeSmoke extends Instrumentation {
         } else throw new IllegalArgumentException("Invalid CI upgrade phase");
     }
 
+    private static android.widget.EditText radarSearchField(View root) {
+        if (root instanceof android.widget.EditText field) return field;
+        if (root instanceof android.view.ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.EditText field = radarSearchField(group.getChildAt(i));
+                if (field != null) return field;
+            }
+        }
+        return null;
+    }
+
     private void checkRadarHeadlines() throws Exception {
         Context context = getTargetContext();
         var store = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
@@ -2825,6 +2836,22 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !containsText(content, "NOT_CACHED_FIXTURE_BODY")
                         && findButton(content, "Lien externe · example.org") != null,
                         "Native radar renders dated retained copy and external link without network");
+                android.widget.EditText field = radarSearchField(content);
+                check(field != null, "Offline radar search field available");
+                field.setText("FIXTURE title 49");
+                check(containsText(content, "Synthetic radar title 49")
+                        && !containsText(content, "Synthetic radar title 1")
+                        && containsText(content, "1 résultat(s) sur 50")
+                        && containsText(content, "Copie locale du bulletin"),
+                        "Filter matches title and source without hiding freshness");
+                field.setText("absent-fixture");
+                check(containsText(content, "Aucun titre correspondant")
+                        && !containsText(content, "Synthetic radar title 0"),
+                        "No match is distinct from missing cache");
+                field.setText("");
+                check(containsText(content, "Synthetic radar title 0")
+                        && containsText(content, "Synthetic radar title 1"),
+                        "Clearing filter restores cached titles");
             });
             JSONObject recovered = healthBulletin(now, "{\"Fixture\":{\"ok\":true}}")
                     .put("items", new org.json.JSONArray());

@@ -7,6 +7,11 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.widget.EditText;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -18,6 +23,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     static final String LABEL = "Consulter les titres du radar";
     private SharedPreferences cache;
     private LinearLayout entries;
+    private EditText search;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -39,11 +45,28 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
         root.addView(home);
+        search = new EditText(this);
+        search.setHint("Filtrer les titres et sources");
+        search.setTextColor(Color.WHITE);
+        search.setHintTextColor(0xffaebdcc);
+        search.setSingleLine(true);
+        search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(RadarHeadlineSearch.MAX_QUERY)});
+        search.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
+        search.setSaveEnabled(false);
+        root.setFocusableInTouchMode(true);
+        root.requestFocus();
+        root.addView(search);
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
         setContentView(scroll);
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { render(); }
+            @Override public void afterTextChanged(Editable s) {}
+        });
     }
 
     @Override protected void onStart() {
@@ -77,8 +100,17 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         }
         label(entries, "Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
-        else label(entries, bulletin.headlines().size() + " titres affichés (maximum 50). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
+        else label(entries, bulletin.headlines().size() + " titres disponibles (maximum 50). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
+        RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
+        int visible = 0;
+        if (filter.active()) {
+            for (RadarHeadlines.Headline row : bulletin.headlines())
+                if (filter.matches(row.title(), row.source())) visible++;
+            label(entries, visible + " résultat(s) sur " + bulletin.headlines().size() + " titres en cache local.");
+            if (visible == 0) label(entries, "Aucun titre correspondant dans cette copie locale.");
+        }
         for (RadarHeadlines.Headline row : bulletin.headlines()) {
+            if (!filter.matches(row.title(), row.source())) continue;
             label(entries, "\n" + row.title()).setTextSize(18);
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published()));
             if (row.link() != null) {
