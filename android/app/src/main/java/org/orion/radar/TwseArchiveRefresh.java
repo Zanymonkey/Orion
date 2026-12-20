@@ -67,7 +67,8 @@ final class TwseArchiveRefresh {
                 }
                 // Persist the attempt BEFORE networking; no retries on this Taipei day,
                 // including a process restart, denial, interruption or HTTP error.
-                if (!store.edit().putString(ATTEMPT, day.toString()).putString(RESULT, "pending").commit()) return;
+                var reservation = store.edit().putString(ATTEMPT, day.toString()).putString(RESULT, "pending");
+                if (!active.getAsBoolean() || !reservation.commit()) return;
                 lease = revision;
             }
             TwseQuoteActivity.Csv csv = null;
@@ -89,7 +90,10 @@ final class TwseArchiveRefresh {
                             var cache = TwseQuoteActivity.cachePrefs(context);
                             String key = "history:" + code;
                             String history = TwseQuoteCache.appendHistory(cache.getAll().get(key), incoming, day);
-                            if (cache.edit().putString(key, history).commit()) confirmed++;
+                            var pending = cache.edit().putString(key, history);
+                            // Parsing and archive construction may outlive the job.
+                            if (!active.getAsBoolean()) return;
+                            if (pending.commit()) confirmed++;
                         } catch (Exception invalid) { /* one pilot does not hide the other */ }
                     }
                 }

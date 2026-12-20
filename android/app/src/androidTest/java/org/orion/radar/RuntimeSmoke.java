@@ -2392,6 +2392,40 @@ public final class RuntimeSmoke extends Instrumentation {
             TwseArchiveRefresh.refresh(context, reader, last, () -> true);
             check(calls[0] == 3 && TwseArchiveRefresh.status(context).contains("Aucun historique"),
                     "Failure remains isolated with no retry");
+
+            java.time.Clock friday = java.time.Clock.offset(last, java.time.Duration.ofDays(1));
+            LocalDate fridayDate = TwseDailyQuote.marketDate(friday.instant());
+            var checks = new java.util.concurrent.atomic.AtomicInteger();
+            String previousAttempt = prefs.getString(TwseArchiveStatus.ATTEMPT, "");
+            TwseArchiveRefresh.refresh(context, reader, friday, () -> checks.incrementAndGet() <= 1);
+            check(calls[0] == 3 && previousAttempt.equals(prefs.getString(TwseArchiveStatus.ATTEMPT, "")),
+                    "Cancellation before reservation leaves the next session available");
+            TwseQuoteActivity.QuoteReader fridayReader = (url, primary) -> {
+                calls[0]++;
+                check(primary && TwseDailyQuote.URL.equals(url), "Same official archive source");
+                return new TwseQuoteActivity.Csv(csv.replace("1151214", "1151218"), hexFixture('a'));
+            };
+            checks.set(0);
+            TwseArchiveRefresh.refresh(context, fridayReader, friday, () -> checks.incrementAndGet() <= 5);
+            check(calls[0] == 4 && fridayDate.toString().equals(prefs.getString(TwseArchiveStatus.ATTEMPT, ""))
+                            && "pending".equals(prefs.getString(TwseArchiveStatus.RESULT, "")),
+                    "Cancellation after reservation keeps an unconfirmed dated attempt");
+            for (String code : new String[]{"2330", "2317"}) {
+                check(TwseQuoteActivity.historyStatus(context, code, fridayDate).text().contains("0 / 250"),
+                        "Cancellation before archive commit prevents a new session");
+            }
+            TwseArchiveRefresh.refresh(context, fridayReader, friday, () -> true);
+            check(calls[0] == 4, "A reserved cancelled day is never retried");
+
+            // Independent synthetic case: allow the first commit, then cancel.
+            check(TwseQuoteActivity.clearCache(context) && prefs.edit().clear().commit()
+                    && TwseArchiveRefresh.setEnabled(context, true), "Reset synthetic cancellation fixture");
+            checks.set(0);
+            TwseArchiveRefresh.refresh(context, fridayReader, friday, () -> checks.incrementAndGet() <= 6);
+            check(calls[0] == 5 && "pending".equals(prefs.getString(TwseArchiveStatus.RESULT, ""))
+                            && TwseQuoteActivity.historyStatus(context, "2330", fridayDate).text().contains("1 / 250")
+                            && TwseQuoteActivity.historyStatus(context, "2317", fridayDate).text().contains("0 / 250"),
+                    "Completed first write retained; second write and final result skipped");
         } finally {
             check(TwseQuoteActivity.clearCache(context) && prefs.edit().clear().commit(), "Clean synthetic archive state");
         }
