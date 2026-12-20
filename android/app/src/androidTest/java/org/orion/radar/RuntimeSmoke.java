@@ -2742,6 +2742,84 @@ public final class RuntimeSmoke extends Instrumentation {
         } else throw new IllegalArgumentException("Invalid CI upgrade phase");
     }
 
+    private void checkRadarHeadlines() throws Exception {
+        Context context = getTargetContext();
+        var store = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+        Instant now = Instant.now();
+        Instant first = now.minusSeconds(7200);
+        Instant second = now.minusSeconds(3600);
+        Activity screen = null;
+        try {
+            JSONObject healthy = healthBulletin(first, "{\"Fixture\":{\"ok\":true}}");
+            org.json.JSONArray items = new org.json.JSONArray();
+            for (int i = 0; i < 53; i++) {
+                items.put(new JSONObject().put("id", "fixture-" + i)
+                        .put("title", "Synthetic radar title " + i)
+                        .put("source", "Fixture")
+                        .put("published", first.minusSeconds(i).toString())
+                        .put("url", i == 0 ? "https://example.org/news" : "javascript:alert(1)")
+                        .put("summary", "NOT_CACHED_FIXTURE_BODY"));
+            }
+            healthy.put("items", items);
+            RadarHealth.accept(store, healthy, now, () -> true);
+            RadarHeadlines.accept(store, healthy, now, () -> true);
+            var baseline = RadarHeadlines.cached(store.getAll(), now);
+            check(baseline != null && baseline.headlines().size() == 50
+                    && baseline.headlines().get(0).id().equals("fixture-0")
+                    && baseline.headlines().get(0).link() != null
+                    && baseline.headlines().get(1).link() == null, "Bounded sorted safe radar copy");
+            String saved = store.getString(RadarHeadlines.KEY, "");
+            check(!saved.contains("NOT_CACHED_FIXTURE_BODY") && !saved.contains("javascript:"),
+                    "Only permitted headline fields retained locally");
+            JSONObject outage = healthBulletin(second, "{\"Fixture\":{\"ok\":false}}")
+                    .put("items", new org.json.JSONArray());
+            RadarHealth.accept(store, outage, now, () -> true);
+            RadarHeadlines.accept(store, outage, now, () -> true);
+            check(saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Total outage retains older dated headline copy");
+            JSONObject malformed = healthBulletin(now, "{\"Fixture\":{\"ok\":true}}")
+                    .put("items", new org.json.JSONArray().put(new JSONObject().put("id", "broken")));
+            RadarHealth.accept(store, malformed, now, () -> true);
+            boolean rejected = false;
+            try { RadarHeadlines.accept(store, malformed, now, () -> true); }
+            catch (JSONException | RuntimeException expected) { rejected = true; }
+            check(rejected && saved.equals(store.getString(RadarHeadlines.KEY, ""))
+                    && store.getInt("radar_ok", 0) == 1, "Malformed content does not discard health or prior copy");
+            store.edit().putString(RadarHeadlines.ERROR, "fetch").commit();
+            check(RadarHeadlines.cached(store.getAll(), first.minusSeconds(301)) == null,
+                    "Future local headline cache hidden after clock correction");
+            screen = startActivitySync(new Intent(context, PublicRadarActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            final Activity opened = screen;
+            checkUi(() -> {
+                View content = opened.getWindow().getDecorView();
+                check(containsText(content, "Synthetic radar title 0")
+                        && containsText(content, "Copie locale du bulletin")
+                        && containsText(content, "Dernière mise à jour des titres en échec")
+                        && !containsText(content, "NOT_CACHED_FIXTURE_BODY")
+                        && findButton(content, "Lien externe · example.org") != null,
+                        "Native radar renders dated retained copy and external link without network");
+            });
+            JSONObject recovered = healthBulletin(now, "{\"Fixture\":{\"ok\":true}}")
+                    .put("items", new org.json.JSONArray());
+            RadarHeadlines.accept(store, recovered, now, () -> false);
+            check(saved.equals(store.getString(RadarHeadlines.KEY, "")), "Cancelled content write preserves prior copy");
+            RadarHeadlines.accept(store, recovered, now, () -> true);
+            var after = RadarHeadlines.cached(store.getAll(), now);
+            check(after != null && after.headlines().isEmpty() && !store.contains(RadarHeadlines.ERROR),
+                    "Valid empty recovery replaces old content and clears only content diagnostic");
+        } finally {
+            if (screen != null) {
+                final Activity opened = screen;
+                runOnMainSync(opened::finish);
+                waitForIdleSync();
+            }
+            store.edit().remove(RadarHeadlines.KEY).remove(RadarHeadlines.ERROR)
+                    .remove("radar_date").remove("radar_success").remove("radar_sources")
+                    .remove("radar_ok").remove("radar_total").remove("radar_error").commit();
+        }
+    }
+
     private static void checkWidgetRefreshRequest(Context context) {
         var cache = context.getSharedPreferences("widget_refresh_fixture", Context.MODE_PRIVATE);
         Context isolated = new android.content.ContextWrapper(context) {
@@ -2909,6 +2987,7 @@ public final class RuntimeSmoke extends Instrumentation {
             JobScheduler archiveScheduler = getTargetContext().getSystemService(JobScheduler.class);
             check(archiveScheduler != null && archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
                     "No scheduled public refresh before synthetic archive checks");
+            checkRadarHeadlines();
             checkTwseArchiveRefresh();
             checkTwseAutomaticAnalysis();
             check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
@@ -2941,6 +3020,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
                     check(containsText(content, TwseQuoteActivity.LABEL), "TWSE quote entry point");
+                    check(containsText(content, PublicRadarActivity.LABEL), "Native radar entry point");
                     for (int page = 0; page < WidgetStatus.PAGE_COUNT; page++) {
                         View v = OrionWidget.views(a, 100000 + page, page).apply(a, new FrameLayout(a));
                         TextView title = v.findViewById(R.id.title);
@@ -2949,6 +3029,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         check(body != null && body.getText().length() > 0, "Widget body " + page);
                         check(v.findViewById(R.id.next) != null, "Widget navigation " + page);
                         Class<?> destination = switch (page) {
+                            case 0 -> PublicRadarActivity.class;
                             case 1 -> PositionsActivity.class;
                             case 2 -> ResearchActivity.class;
                             case 3 -> PublicAlertsActivity.class;
