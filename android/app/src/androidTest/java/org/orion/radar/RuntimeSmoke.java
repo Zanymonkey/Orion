@@ -3301,16 +3301,23 @@ public final class RuntimeSmoke extends Instrumentation {
                 var pilotButton = findButton(screen, "Rechercher dans les trois cotations TWSE");
                 check(pilotButton.isEnabled(), "Pilot lookup without a registry");
                 pilotQuery.setText("TSMC");
-                pilotButton.performClick();
+                pilotQuery.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") != null
                         && findButton(screen, "Analyser un historique XTAI:2330 / TWD") != null
                         && findButton(screen, "Préparer une position XTAI:2330 / TWD") != null
-                        && containsText(screen, "Aucun cours chargé"), "Exact name resolves only the selected market");
+                        && containsText(screen, "Aucun cours chargé")
+                        && findButton(screen, "Rechercher dans Wikidata").isEnabled()
+                        && !containsText(screen, "Recherche…"), "Keyboard exact name resolves the local listing without online search");
                 pilotQuery.setText("TSMC ADR");
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
                         && findButton(screen, "Analyser un historique XTAI:2330 / TWD") == null
                         && findButton(screen, "Préparer une position XTAI:2330 / TWD") == null,
                         "Editing a pilot query immediately removes routes for the previous listing");
+                pilotQuery.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+                check(pilotQuery.getError() != null
+                        && findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
+                        && findButton(screen, "Rechercher dans Wikidata").isEnabled()
+                        && !containsText(screen, "Recherche…"), "Unknown keyboard lookup neither infers an ADR nor sends it online");
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
                         && findButton(screen, "Analyser un historique XTAI:2330 / TWD") == null
@@ -3322,7 +3329,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(screen, "Analyser un historique XTAI:2317 / TWD") != null
                         && findButton(screen, "Préparer une position XTAI:2317 / TWD") != null, "Second pilot listing");
                 pilotQuery.setText("MediaTek");
-                pilotButton.performClick();
+                pilotQuery.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2454") != null
                         && findButton(screen, "Analyser un historique XTAI:2454 / TWD") != null
                         && findButton(screen, "Préparer une position XTAI:2454 / TWD") == null,

@@ -56,7 +56,7 @@ public final class AssetSearchActivity extends Activity {
                     + ". Confirmez le titre, la place de cotation et la devise avant toute analyse.");
         }
         label(content, "Seul le bouton Rechercher dans Wikidata envoie le terme recherché à Wikidata. "
-                + "Les correspondances et identifiants sont indicatifs. Confirmez la place et le titre auprès d’une source officielle.");
+                + "La touche Recherche du clavier utilise le registre local chargé ou, à défaut, les trois cotations TWSE exactes. Les correspondances et identifiants sont indicatifs. Confirmez la place et le titre auprès d’une source officielle.");
         name = new EditText(this);
         name.setHint("Nom, ticker ou ISIN");
         name.setSingleLine();
@@ -69,8 +69,10 @@ public final class AssetSearchActivity extends Activity {
         }
         name.setOnEditorActionListener((view, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
+            if (busy) return true;
             if (registry != null) searchLocal();
-            else name.setError("Choisissez Wikidata, les trois cotations TWSE ou importez un registre local.");
+            else if (!TwsePilotSearch.key(name.getText().toString()).isEmpty()) searchTwsePilot();
+            else name.setError("Aucune correspondance locale exacte. Importez un registre ou choisissez explicitement Wikidata.");
             return true;
         });
         content.addView(name);
