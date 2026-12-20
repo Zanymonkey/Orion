@@ -98,14 +98,14 @@ def parse(raw, source):
     usable = False
     for node in nodes:
         def get(name):
-            # Atom extensions must not override article metadata or its timestamp.
-            child = node.find(("{*}" if root.tag == "rss" else atom_ns) + name)
+            # Extensions must not override article metadata or its timestamp.
+            child = node.find(("" if root.tag == "rss" else atom_ns) + name)
             return (child.text or "").strip() if child is not None else ""
         title = get("title")
         if root.tag == "rss":
             link = get("link")
             if not link:
-                el = node.find("{*}link")
+                el = node.find("link")
                 link = el.get("href", "") if el is not None else ""
         else:
             # Atom's absent rel means alternate (RFC 4287 section 4.2.7.2).
