@@ -89,9 +89,12 @@ final class RadarHealth {
         for (String name : names) {
             JSONObject source = sources.getJSONObject(name);
             boolean ok = sourceOk(source);
-            result.put(new JSONObject().put("name", name).put("ok", ok)
+            JSONObject row = new JSONObject().put("name", name).put("ok", ok)
                     .put("last", RadarSourceStatus.lastSuccess(ok, source.optString("last_ok_at", ""), checkedAt,
-                            previous.get(name), previousCheck)));
+                            previous.get(name), previousCheck));
+            Integer count = RadarSourceStatus.entryCount(ok, source.opt("entries"));
+            if (count != null) row.put("entries", count);
+            result.put(row);
         }
         return result.toString();
     }
@@ -111,8 +114,10 @@ final class RadarHealth {
                     .append(WidgetStatus.freshness(checked, now, 3));
             for (int i = 0; i < list.length(); i++) {
                 JSONObject source = list.getJSONObject(i);
+                boolean ok = sourceOk(source);
                 result.append("\n").append(RadarSourceStatus.line(source.getString("name"),
-                        sourceOk(source), source.getString("last"), date, now));
+                        ok, source.getString("last"), date, now))
+                        .append(RadarSourceStatus.entryCountSuffix(ok, source.opt("entries")));
             }
             return result.toString();
         } catch (JSONException | RuntimeException e) {

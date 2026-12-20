@@ -34,6 +34,19 @@ final class RadarSourceStatus {
         return current.isEmpty() || Instant.parse(prior).isAfter(Instant.parse(current)) ? prior : current;
     }
 
+    static Integer entryCount(boolean ok, Object raw) {
+        if (!ok || !(raw instanceof Integer || raw instanceof Long)) return null;
+        long value = ((Number) raw).longValue();
+        return value >= 0 && value <= Integer.MAX_VALUE ? (int) value : null;
+    }
+
+    static String entryCountSuffix(boolean ok, Object raw) {
+        if (!ok) return "";
+        Integer count = entryCount(ok, raw);
+        return count == null ? " ; nombre d\u2019entr\u00e9es non renseign\u00e9"
+                : " ; entr\u00e9es renvoy\u00e9es au contr\u00f4le : " + count;
+    }
+
     static String line(String name, boolean ok, String last, Instant checkedAt, Instant now) {
         String clean = name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
         if (clean.length() > 120) {
