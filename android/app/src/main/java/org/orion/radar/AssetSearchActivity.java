@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputFilter;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
@@ -108,6 +110,14 @@ public final class AssetSearchActivity extends Activity {
         content.addView(results);
         scroll.addView(content);
         setContentView(scroll);
+        name.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // A previously selected listing must not remain actionable under a new query.
+                results.removeAllViews();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
     }
 
     private void search() {
@@ -131,7 +141,7 @@ public final class AssetSearchActivity extends Activity {
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 setBusy(false);
-                showMatches(found);
+                if (query.equals(name.getText().toString().trim())) showMatches(found);
             });
         });
     }
@@ -231,7 +241,9 @@ public final class AssetSearchActivity extends Activity {
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 setBusy(false);
-                showLocalResults(found);
+                if (selected == registry && query.equals(name.getText().toString().trim())) {
+                    showLocalResults(found);
+                }
             });
         });
     }
