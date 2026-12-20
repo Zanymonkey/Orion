@@ -91,13 +91,15 @@ def parse(raw, source):
     if root.tag == "rss" and root.find("channel") is not None:
         nodes = root.findall("./channel/item")
     elif root.tag in ("feed", "{http://www.w3.org/2005/Atom}feed"):
-        nodes = root.findall("./{*}entry")
+        atom_ns = "{http://www.w3.org/2005/Atom}" if root.tag.startswith("{") else ""
+        nodes = root.findall("./" + atom_ns + "entry")
     else:
         raise ValueError("Unsupported RSS/Atom document")
     usable = False
     for node in nodes:
         def get(name):
-            child = node.find("{*}" + name)
+            # Atom extensions must not override article metadata or its timestamp.
+            child = node.find(("{*}" if root.tag == "rss" else atom_ns) + name)
             return (child.text or "").strip() if child is not None else ""
         title = get("title")
         if root.tag == "rss":

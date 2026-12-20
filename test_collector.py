@@ -177,6 +177,37 @@ class CollectorTests(unittest.TestCase):
                 list(parse(raw, "first"))
         self.assertEqual(list(parse(rss("rss"), "first"))[0]["url"], "https://example.com/rss")
 
+    def test_atom_extensions_cannot_override_entry_metadata(self):
+        from collector import parse
+        for ns in (' xmlns="http://www.w3.org/2005/Atom"', ''):
+            raw = (f'<feed{ns} xmlns:x="urn:other">'
+                   '<x:entry><title>not article</title>'
+                   '<link href="https://example.com/extension"/></x:entry>'
+                   '<entry><x:title>wrong</x:title><title>real</title>'
+                   '<x:published>2099-01-01T00:00:00Z</x:published>'
+                   '<published>2026-12-14T07:00:00Z</published>'
+                   '<link href="https://example.com/real"/></entry>'
+                   '<entry><title>unknown date</title>'
+                   '<x:updated>2026-12-14T07:00:00Z</x:updated>'
+                   '<link href="https://example.com/unknown"/></entry></feed>').encode()
+            with self.subTest(ns=ns):
+                rows = list(parse(raw, "first"))
+                self.assertEqual([row["title"] for row in rows], ["real", "unknown date"])
+                self.assertEqual(rows[0]["published"], "2026-12-14T07:00:00+00:00")
+                self.assertIsNone(rows[1]["published"])
+
+    def test_atom_extension_only_title_keeps_cache_and_other_source(self):
+        raw = (b'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:x="urn:other">'
+               b'<entry><x:title>not article</x:title>'
+               b'<link href="https://example.com/extension"/></entry></feed>')
+        result = collect(self.seed, LATER,
+                         simulate({SOURCES["first"]: raw, SOURCES["second"]: rss("new")}), SOURCES)
+        self.assertFalse(result["sources"]["first"]["ok"])
+        self.assertEqual(result["sources"]["first"]["error_kind"], "parse")
+        self.assertEqual(result["sources"]["first"]["last_ok_at"], FIRST.isoformat())
+        self.assertTrue(result["sources"]["second"]["ok"])
+        self.assertEqual({row["title"] for row in result["items"]}, {"first", "second", "new"})
+
     def test_atom_without_article_keeps_cache_and_other_source(self):
         raw = (b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>not article</title>'
                b'<link rel="enclosure" href="https://example.com/media"/></entry></feed>')
