@@ -144,7 +144,7 @@ final class PublicAlertInbox {
         }
         // A commit already in progress may finish after cancellation. Keep that valid
         // cache, but leave the notification cursor untouched if cancellation is observed.
-        if (current.getAsBoolean()) LocalAlertNotifications.afterFeed(context, bulletin.date(), priority);
+        if (current.getAsBoolean()) LocalAlertNotifications.afterFeed(context, bulletin.date(), priority, current);
     }
 
     static void refreshFailed(Context context) {
