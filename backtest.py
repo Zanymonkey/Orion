@@ -49,15 +49,22 @@ def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
 def metrics(equity, periods_per_year=252, annual_risk_free=0):
     import math
     import statistics
-    if len(equity)<3 or any(not math.isfinite(x) or x<=0 for x in equity) or periods_per_year<=0 or annual_risk_free<=-1:
+    if (len(equity) < 3 or any(not math.isfinite(x) or x <= 0 for x in equity)
+            or not math.isfinite(periods_per_year) or periods_per_year <= 0
+            or not math.isfinite(annual_risk_free) or annual_risk_free <= -1):
         raise ValueError("Invalid equity history")
-    returns=[b/a-1 for a,b in zip(equity,equity[1:])]
-    rf=(1+annual_risk_free)**(1/periods_per_year)-1
-    excess=[x-rf for x in returns]
-    vol=statistics.stdev(returns)
-    downside=math.sqrt(sum(min(x,0)**2 for x in excess)/len(excess))
-    return dict(annualized_return=(equity[-1]/equity[0])**(periods_per_year/len(returns))-1,
-                annualized_volatility=vol*math.sqrt(periods_per_year),
-                sharpe=statistics.mean(excess)/vol*math.sqrt(periods_per_year) if vol else None,
-                sortino=statistics.mean(excess)/downside*math.sqrt(periods_per_year) if downside else None,
-                observations=len(returns), annual_risk_free=annual_risk_free)
+    try:
+        returns = [finite(b / a - 1) for a, b in zip(equity, equity[1:])]
+        rf = finite((1 + annual_risk_free) ** (1 / periods_per_year) - 1)
+        excess = [finite(x - rf) for x in returns]
+        vol = finite(statistics.stdev(returns))
+        downside = finite(math.sqrt(sum(min(x, 0) ** 2 for x in excess) / len(excess)))
+        scale = math.sqrt(periods_per_year)
+        ratio = finite(equity[-1] / equity[0])
+        return dict(annualized_return=finite(ratio ** (periods_per_year / len(returns)) - 1),
+                    annualized_volatility=finite(vol * scale),
+                    sharpe=finite(statistics.mean(excess) / vol * scale) if vol else None,
+                    sortino=finite(statistics.mean(excess) / downside * scale) if downside else None,
+                    observations=len(returns), annual_risk_free=annual_risk_free)
+    except OverflowError as exc:
+        raise ValueError("Calculation outside finite numeric range") from exc
