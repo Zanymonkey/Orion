@@ -1,6 +1,6 @@
 # Vérifier un APK ORION avant sa distribution
 
-> **18 décembre 2026 — arrêt des anciens candidats.** Les candidats code 3 (base 2c50c29) et code 4 (base 98462927) sont retirés : ne pas installer, conseiller, reconstruire pour distribution, signer ni relancer leur circuit. Le code 4 peut réappliquer une clôture après une correction de même séance. Le prochain candidat doit avoir un code strictement supérieur à 4 et inclure #138 et ses tests ; sélectionner son SHA de main dans le circuit ORION unique, après CI exacte verte sur API 26/35, widget et continuité. Les outils de préparation et de vérification finale refusent tout nouveau candidat de code inférieur à 5. Les exemples ci-dessous utilisent le code 5 pour la répétition. Ils ne valent pas autorisation de diffusion. La vérification des versions précédentes reste possible pour la migration. La clé jetable de CI ne constitue pas une signature durable ni un essai physique. Préserver toute installation existante contenant des données sans export chiffré vérifié. Aucun nouveau candidat ni signature n'est créé par cette mise en garde.
+> **20 décembre 2026 — arrêt des anciens candidats.** Les codes 3, 4 et 5 sont retirés : ne pas installer, conseiller, reconstruire pour distribution, signer ni remettre. Le code 4 peut réappliquer une clôture après une correction de même séance ; le code 5 pouvait transmettre une recherche ordinaire à Wikidata sans consentement explicite. Le seul candidat de reprise est le code 6, SHA `73175a65cc78af1fb262879b4c39546b67416c4a` sur `orion/v1-candidate-6`, intégrant #138 et #181, [CI push 50656459130](https://github.com/Zanymonkey/Orion/actions/runs/50656459130) réussie. Le dossier privé existant est le seul circuit : ne pas reconstruire ni créer de doublon. Aucune signature durable ni installation physique confirmée. Ne jamais désinstaller une installation contenant des données sans export chiffré vérifié. Les sections historiques ne constituent pas une autorisation de diffusion.
 
 ORION peut être distribué sous forme d’APK signé sans compte ChatGPT,
 sans Dot et sans Google Play. Ne pas utiliser les APK de débogage de
@@ -44,13 +44,11 @@ et [signature d’applications](https://developer.android.com/studio/publish/app
 
 ## Préparation de la version de distribution, sans clé sur GitHub
 
-Choisir le SHA Git complet d’un commit de `main` dont la CI **Android APK**
-a réussi, et conserver le lien exact de cette exécution. Depuis un clone
+Pour le code 6 déjà préparé, utiliser exclusivement le dossier privé existant et le SHA épinglé ci-dessus. Ne pas répéter la préparation. Pour une future version autorisée, choisir le SHA Git complet du commit qualifié dont la CI **Android APK** a réussi et conserver le lien exact de cette exécution. Depuis un clone
 neuf de confiance, sans fichiers locaux ignorés préexistants, avec JDK 17, Gradle 8.9, Python 3.11+
 et SDK Android 35 / Build Tools 35.0.0, choisir un dossier privé hors de
 tout dépôt Git. Le code version doit augmenter par rapport au dernier APK
-de distribution réellement signé ; la valeur 5 ci-dessous est un exemple
-de premier candidat admissible, pas une version publiée.
+de distribution réellement signé ; la valeur 6 ci-dessous illustre les commandes et le seuil minimal ; elle n'autorise ni une nouvelle préparation ni une publication.
 
 ```sh
 git switch --detach "$ORION_SOURCE_COMMIT"
@@ -59,7 +57,7 @@ mkdir -p "$HOME/orion-release"
 python3 -B android/prepare-release.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
     --source-commit "$ORION_SOURCE_COMMIT" \
-    --version-code 5 --output "$HOME/orion-release/ORION-5-unsigned.apk"
+    --version-code 6 --output "$HOME/orion-release/ORION-6-unsigned.apk"
 ```
 
 Le script construit la variante release non-débogable, aligne le fichier,
@@ -81,8 +79,8 @@ l'APK aligné via les outils officiels :
 ```sh
 "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
     --ks "$HOME/orion-private/orion-release.jks" --ks-key-alias orion \
-    --out "$HOME/orion-release/ORION-5.apk" \
-    "$HOME/orion-release/ORION-5-unsigned.apk"
+    --out "$HOME/orion-release/ORION-6.apk" \
+    "$HOME/orion-release/ORION-6-unsigned.apk"
 ```
 
 Les mots de passe sont saisis à l'invite locale, jamais dans la commande,
@@ -130,8 +128,8 @@ stables, sans les modifier pendant la vérification :
 
 ```sh
 python3 -B android/verify-release-payload.py \
-    "$HOME/orion-release/ORION-5-unsigned.apk" \
-    "$HOME/orion-release/ORION-5.apk"
+    "$HOME/orion-release/ORION-6-unsigned.apk" \
+    "$HOME/orion-release/ORION-6.apk"
 ```
 
 Le contrôle lit les entrées ZIP, compare leur taille, méthode de compression
@@ -173,8 +171,8 @@ une nouvelle référence de confiance à partir du candidat à vérifier.
 python3 -B android/verify-distribution.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
     --prepared-sha256 "$ORION_UNSIGNED_SHA256" \
-    --trusted-cert "$ORION_CERT_SHA256" --expected-version 5 \
-    "$HOME/orion-release/ORION-5-unsigned.apk" "$HOME/orion-release/ORION-5.apk"
+    --trusted-cert "$ORION_CERT_SHA256" --expected-version 6 \
+    "$HOME/orion-release/ORION-6-unsigned.apk" "$HOME/orion-release/ORION-6.apk"
 ```
 
 Pour une mise à jour, ajouter obligatoirement `--previous` avec le vrai
@@ -343,3 +341,12 @@ Reprise sur main `6d3426de506fe8a25b38912a5974720f55d05f08`, après fusion #179 
 La préparation publie désormais l'APK aligné complet par lien physique exclusif depuis un dossier temporaire sur le même système de fichiers, après calcul du SHA-256, avec mode 0600. Elle refuse les liens symboliques finaux même cassés. Une collision ou un échec du lien ne laisse pas un APK partiellement copié et ne remplace aucun fichier. Utiliser un dossier privé sur un système de fichiers prenant en charge les liens physiques ; sinon la préparation échoue, sans repli non atomique. Cela ne garantit pas la durabilité après coupure électrique ni la résistance à des modifications malveillantes concurrentes. Deux tests Python isolés réussis localement (fichiers synthétiques, échec simulé, collision, lien cassé et conservation après suppression du temporaire) ; deux tests ajoutés à la CI existante. CI exacte requise avant fusion.
 
 Radar dernier bulletin 11:18 UTC : 180 titres, quatre sources sur cinq, SEC 40 entrées ; GlobeNewswire délai jusqu'à 21:59 UTC respecté. Derniers runs planifiés Radar 50591238281 et TWSE 50313797202 réussis ; cadence Radar irrégulière. Six workflows sans changement, 307 artefacts recensés, quota global inaccessible. Gratuité standard public https://docs.github.com/en/actions/concepts/billing-and-usage et licence TWSE https://data.gov.tw/en/datasets/11549 revérifiées. Aucun achat, permission, dépendance, horaire ni publication de donnée tierce. Git direct DNS indisponible, Gradle local absent. Aucun APK produit localement, aucun téléphone physique ni clé durable testés. Le candidat code 5 précédent est préservé, aucun dossier concurrent ni nouvelle signature. Suite : vérifier CI exacte du candidat et de main, poursuivre qualification dans le circuit privé unique et parcours financiers locaux. Aucune alerte automatique TWSE brute. V1 non livrée.
+
+
+## 20 décembre — empêcher la réintroduction du code 5 (candidat main)
+
+PR #185 intégrée `69d213b57a2e1dbc2531f2b8a31c4c6063f5de81`, CI candidate [50679063545](https://github.com/Zanymonkey/Orion/actions/runs/50679063545) réussie ; CI main Python [50685240527](https://github.com/Zanymonkey/Orion/actions/runs/50685240527) et Radar [50685240489](https://github.com/Zanymonkey/Orion/actions/runs/50685240489) réussies. Reprise main `de15cf6432942c8729a06977d7c81e7164a231e5`, aucun PR ouvert, six workflows relus.
+
+Main permettait encore de préparer et de vérifier un code 5, et les exemples actifs le recommandaient. Le seuil des outils passe à 6, y compris appel direct de préparation, avec régression sur les versions retirées. La répétition jetable de la CI existante utilise le code 6 ; elle ne qualifie ni ne modifie la branche de distribution épinglée, ne crée aucun dossier concurrent ni nouvelle version de distribution. Quatre tests isolés locaux sur les gardes de version réussis ; tests du dépôt et SDK en CI à confirmer avant fusion. Git direct DNS indisponible, Gradle et ADB absents. Aucune signature durable, appareil physique ou publication de release vérifiés. Aucune permission, dépendance, horaire, rétention, source ou achat ajouté. 311 artefacts actifs / 49 596 357 octets recensés, quota global inaccessible ; runners publics standard https://docs.github.com/en/actions/concepts/billing-and-usage et licence https://data.gov.tw/en/datasets/11549 revérifiés.
+
+Radar réel 21:56 UTC, 180 titres, quatre sources sur cinq, SEC 40, TPEX trois codes distincts ; pause GlobeNewswire jusqu’à 21:59:45 UTC encore respectée à ce relevé. Derniers runs planifiés distincts Radar 50663564748 (20 décembre) et TWSE 50313797202 (18 décembre) réussis. Cadence Radar irrégulière. Suite : vérifier CI exacte du lot, reprise fournisseur après délai et poursuivre parcours intégrés. Code 6 épinglé inchangé, signature locale sur poste privé approuvé et test physique encore nécessaires. Ne pas activer les alertes automatiques TWSE brutes. V1 non livrée.

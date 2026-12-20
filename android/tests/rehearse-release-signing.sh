@@ -21,7 +21,7 @@ expected="$(keytool -exportcert -storetype PKCS12 -keystore "$work/fixture.p12" 
     --ks-pass env:ORION_FIXTURE_PASSWORD --out "$work/signed.apk" "$unsigned"
 unset ORION_FIXTURE_PASSWORD
 python3 -B android/verify-distribution.py --build-tools "$sdk" \
-    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version 5 \
+    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version 6 \
     "$unsigned" "$work/signed.apk"
 wrong="$(printf '%064d' 0)"
 if rejected="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk" \
