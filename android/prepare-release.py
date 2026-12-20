@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def version_code(value):
-    if not re.fullmatch(r"[1-9][0-9]{0,9}", value) or not 5 <= int(value) <= 2100000000:
-        raise argparse.ArgumentTypeError("version code must be an integer from 5 to 2100000000")
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", value) or not 6 <= int(value) <= 2100000000:
+        raise argparse.ArgumentTypeError("version code must be an integer from 6 to 2100000000")
     return int(value)
 
 
@@ -68,6 +68,8 @@ def publish_unsigned(aligned, target):
 
 
 def prepare(build_tools, version, output, source_commit):
+    if type(version) is not int or not 6 <= version <= 2100000000:
+        raise ValueError("Invalid release version")
     check_source(source_commit)
     target = output_path(output)
     gradle = shutil.which("gradle")
