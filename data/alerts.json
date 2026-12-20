@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T15:00:18.698Z",
+  "updated_at": "2026-12-20T18:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-20-dxlg-fullbeauty-conditional-tender-commitment",
+      "published_at": "2026-12-20T17:19:00Z",
+      "title": "Destination XL : engagement d'offre de rachat partielle à 0,85 USD sous condition de fusion",
+      "summary": "FullBeauty annonce que ses prêteurs seniors s'engagent à proposer jusqu'à 20 M USD pour acheter au maximum 23,5 millions d'actions DXLG à 0,85 USD, contre un cours de clôture de 0,40 USD le 18 décembre. L'offre, financée par les prêteurs, n'est pas ouverte et dépend de la finalisation de la fusion ainsi que de l'approbation du conseil de la société combinée. Le vote du 21 décembre est déterminant : le conseil de DXL recommande de voter contre l'émission d'actions nécessaire à la fusion. Le dispositif pourrait modifier les incitations au vote et apporter une liquidité partielle aux actionnaires, sans garantir la valorisation du solde ni résoudre le risque financier de l'entreprise.",
+      "priority": "high",
+      "ticker": "NASDAQ:DXLG",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374574-destination-xl-nasdaq-dxlg-shareholders-to-be-offered-0-85-per-share-an-approximately-113-premium-to-dxl-s-current-share-price-in-tender-offer-committed-by-fullbeauty-brands-senior-lenders/",
+        "https://www.sec.gov/Archives/edgar/data/813298/000119312526500293/defa14a_specmtg_pr_12_17.htm"
+      ],
+      "horizon": "6–24 mois ; vote le 21 décembre 2026",
+      "risks": "Échec de la fusion, opposition du conseil, proratisation si sursouscription, approbation du futur conseil, endettement et rentabilité du groupe combiné, risque de dilution lié à la fusion. Vérifier le vote, la clôture de la fusion et le dépôt SEC Schedule TO. Le prix annoncé n'est ni un plancher boursier ni une offre sur toutes les actions."
+    },
     {
       "id": "2026-12-20-iraq-kurdistan-border-security-agreement",
       "published_at": "2026-12-20T14:24:00Z",
@@ -691,20 +705,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Clôture envisagée le 21 décembre 2026, exercice effectif des bons et conditions du prospectus SEC à vérifier, nombre actualisé de titres, trésorerie et maintien de la cotation Nasdaq. Le plafond de 144 millions n'est pas une émission certaine."
-    },
-    {
-      "id": "2026-12-18-access-bank-at1-non-call",
-      "published_at": "2026-12-18T16:06:00Z",
-      "title": "Access Bank : non-remboursement optionnel de 500 M USD de dette AT1 perpétuelle",
-      "summary": "La banque nigériane n'exercera pas son option de remboursement du 7 janvier 2027 sur ses titres AT1 perpétuels de 500 M USD (ISIN XS2393246819 et US00434G2C37). Le coupon de 9,125 % sera révisé au taux du Treasury américain à cinq ans majoré de 8,07 points. La décision préserve les fonds propres réglementaires mais prolonge l'exposition des obligataires et pourrait renchérir le coût du capital. La date d'option n'est pas une échéance contractuelle ; il ne s'agit pas d'un défaut.",
-      "priority": "high",
-      "ticker": "LSE:53NK",
-      "sources": [
-        "https://www.lse.co.uk/rns/53NK/notice-of-non-exercise-of-issuer-call-option-vthv75k3799rxl8.html",
-        "https://www.investegate.co.uk/announcement/rns/access-bank-plc--53nk/notice-of-non-exercise-of-issuer-call-option/9934726"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Taux de référence effectif au reset, solvabilité et capital réglementaire, risque de subordination et d'absorption des pertes selon le prospectus, change et liquidité. Aucune promesse de remboursement à une future date d'option."
     }
   ]
 }

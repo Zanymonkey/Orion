@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-access-bank-at1-non-call",
+      "published_at": "2026-12-18T16:06:00Z",
+      "title": "Access Bank : non-remboursement optionnel de 500 M USD de dette AT1 perpétuelle",
+      "summary": "La banque nigériane n'exercera pas son option de remboursement du 7 janvier 2027 sur ses titres AT1 perpétuels de 500 M USD (ISIN XS2393246819 et US00434G2C37). Le coupon de 9,125 % sera révisé au taux du Treasury américain à cinq ans majoré de 8,07 points. La décision préserve les fonds propres réglementaires mais prolonge l'exposition des obligataires et pourrait renchérir le coût du capital. La date d'option n'est pas une échéance contractuelle ; il ne s'agit pas d'un défaut.",
+      "priority": "high",
+      "ticker": "LSE:53NK",
+      "sources": [
+        "https://www.lse.co.uk/rns/53NK/notice-of-non-exercise-of-issuer-call-option-vthv75k3799rxl8.html",
+        "https://www.investegate.co.uk/announcement/rns/access-bank-plc--53nk/notice-of-non-exercise-of-issuer-call-option/9934726"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Taux de référence effectif au reset, solvabilité et capital réglementaire, risque de subordination et d'absorption des pertes selon le prospectus, change et liquidité. Aucune promesse de remboursement à une future date d'option."
+    },
+    {
       "id": "2026-12-18-nmi-lofdal-interim-funding-ownership",
       "published_at": "2026-12-18T15:33:00Z",
       "title": "Namibia Critical Metals : financement de Lofdal et protection de la participation",
