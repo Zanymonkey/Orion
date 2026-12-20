@@ -40,6 +40,18 @@ final class RadarSourceStatusCheck {
         check(RadarSourceStatus.lastSuccess(false, old, checked, checked.toString(), priorCheck).equals(old));
         check(RadarSourceStatus.lastSuccess(false, old, checked, prior, checked.plusSeconds(1)).equals(old));
         check(RadarSourceStatus.lastSuccess(false, old, checked, prior, null).equals(old));
-        System.out.println("Radar source health: 30 checks passed");
+        check(RadarSourceStatus.entryCount(true, 0) == 0);
+        check(RadarSourceStatus.entryCount(true, 40L) == 40);
+        check(RadarSourceStatus.entryCount(true, -1) == null);
+        check(RadarSourceStatus.entryCount(true, 2147483648L) == null);
+        check(RadarSourceStatus.entryCount(true, 0.0) == null);
+        check(RadarSourceStatus.entryCount(true, "0") == null);
+        check(RadarSourceStatus.entryCount(true, true) == null);
+        check(RadarSourceStatus.entryCount(true, null) == null);
+        check(RadarSourceStatus.entryCount(false, 40) == null);
+        check(RadarSourceStatus.entryCountSuffix(false, 40).isEmpty());
+        check(RadarSourceStatus.entryCountSuffix(true, 0).endsWith(": 0"));
+        check(RadarSourceStatus.entryCountSuffix(true, null).contains("non renseign"));
+        System.out.println("Radar source health: 42 checks passed");
     }
 }

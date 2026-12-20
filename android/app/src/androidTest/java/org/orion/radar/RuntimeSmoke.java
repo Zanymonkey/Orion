@@ -99,9 +99,10 @@ public final class RuntimeSmoke extends Instrumentation {
     private static void checkRadarSourceHealth() throws Exception {
         Instant now = Instant.parse("2026-12-14T20:00:00Z");
         JSONObject data = new JSONObject("""
-                {"B":{"ok":true,"title":"Do not copy this article"},
-                 "A":{"ok":false,"last_ok_at":"2026-12-14T16:00:00Z"},
-                 "C":{"ok":false,"last_ok_at":"2026-12-15T00:00:00Z"}}
+                {"B":{"ok":true,"entries":0,"title":"Do not copy this article"},
+                 "A":{"ok":false,"entries":99,"last_ok_at":"2026-12-14T16:00:00Z"},
+                 "C":{"ok":false,"last_ok_at":"2026-12-15T00:00:00Z"},
+                 "D":{"ok":true,"entries":"0"}}
                 """);
         String snapshot = RadarHealth.snapshot(data, now);
         String details = RadarHealth.details(snapshot, now.toString(), now);
@@ -110,6 +111,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 && details.contains("B — accessible") && details.contains("dernière réussite inconnue"),
                 "Partial outage and invalid date shown separately");
         check(details.indexOf("A —") < details.indexOf("B —"), "Stable source order");
+        check(details.contains("B — accessible au contrôle ; dernière réussite : " + now
+                    + " ; entrées renvoyées au contrôle : 0")
+                && details.contains("D — accessible au contrôle ; dernière réussite : " + now
+                    + " ; nombre d’entrées non renseigné")
+                && !details.contains(" : 99"), "Explicit zero differs from failure or unknown count");
         check(RadarHealth.details("", "", now).contains("indisponible"), "Legacy cache");
         check(RadarHealth.details("invalid", now.toString(), now).contains("illisible"), "Invalid cache");
         check(RadarHealth.details(42, now.toString(), now).contains("illisible"), "Wrong detail type");
@@ -133,7 +139,7 @@ public final class RuntimeSmoke extends Instrumentation {
         try {
             store.edit().clear().commit();
             RadarHealth.accept(store, healthBulletin(initial, """
-                    {"A":{"ok":true},"B":{"ok":true}}
+                    {"A":{"ok":true,"entries":7},"B":{"ok":true}}
                     """), initial, () -> true);
             check(store.getInt("radar_ok", -1) == 2, "Initial radar success cached");
             // Simulate a damaged aggregate while separately cached source dates remain valid.
@@ -152,6 +158,8 @@ public final class RuntimeSmoke extends Instrumentation {
                     && details.contains("C — en échec au contrôle ; dernière réussite inconnue"),
                     "Per-source missing and regressed dates preserved without inventing success");
             check(!cached.containsKey("radar_error"), "Valid outage bulletin clears device fetch error");
+            check(!details.contains("entrées renvoyées") && !details.contains("non renseigné"),
+                    "Outage never presents earlier counts as current or as zero");
             for (JSONObject invalid : new JSONObject[]{
                     healthBulletin(recovered, "{\"A\":{\"ok\":\"true\"}}"),
                     healthBulletin(initial, "{\"A\":{\"ok\":true}}"),
