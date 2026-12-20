@@ -2760,7 +2760,8 @@ public final class RuntimeSmoke extends Instrumentation {
         try {
             JSONObject healthy = healthBulletin(first, "{\"Fixture\":{\"ok\":true}}");
             org.json.JSONArray items = new org.json.JSONArray();
-            for (int i = 0; i < 53; i++) {
+            // Match the full producer contract and put the freshest items last on the wire.
+            for (int i = 499; i >= 0; i--) {
                 items.put(new JSONObject().put("id", "fixture-" + i)
                         .put("title", "Synthetic radar title " + i)
                         .put("source", "Fixture")
@@ -2779,6 +2780,23 @@ public final class RuntimeSmoke extends Instrumentation {
             String saved = store.getString(RadarHeadlines.KEY, "");
             check(!saved.contains("NOT_CACHED_FIXTURE_BODY") && !saved.contains("javascript:"),
                     "Only permitted headline fields retained locally");
+            items.put(new JSONObject().put("id", "fixture-extra")
+                    .put("title", "Extra synthetic title").put("source", "Fixture")
+                    .put("published", first.minusSeconds(500).toString()));
+            boolean oversizedRejected = false;
+            try { RadarHeadlines.accept(store, healthy, now, () -> true); }
+            catch (JSONException | RuntimeException expected) { oversizedRejected = true; }
+            check(oversizedRejected && saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "501 wire entries rejected without replacing the 50-title cache");
+            items.remove(500);
+            JSONObject oldest = items.getJSONObject(0);
+            oldest.put("published", first.plusSeconds(1).toString());
+            boolean invalidTailRejected = false;
+            try { RadarHeadlines.accept(store, healthy, now, () -> true); }
+            catch (JSONException | RuntimeException expected) { invalidTailRejected = true; }
+            check(invalidTailRejected && saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Full wire list validated even outside the 50 retained titles");
+            oldest.put("published", first.minusSeconds(499).toString());
             JSONObject outage = healthBulletin(second, "{\"Fixture\":{\"ok\":false}}")
                     .put("items", new org.json.JSONArray());
             RadarHealth.accept(store, outage, now, () -> true);
