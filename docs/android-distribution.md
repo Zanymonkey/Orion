@@ -1,6 +1,6 @@
 # Vérifier un APK ORION avant sa distribution
 
-> **18 décembre 2026 — arrêt des anciens candidats.** Les candidats code 3 (base 2c50c29) et code 4 (base 98462927) sont retirés : ne pas installer, conseiller, reconstruire pour distribution, signer ni relancer leur circuit. Le code 4 peut réappliquer une clôture après une correction de même séance. Le prochain candidat doit avoir un code strictement supérieur à 4 et inclure #138 et ses tests ; sélectionner son SHA de main dans le circuit ORION unique, après CI exacte verte sur API 26/35, widget et continuité. Les outils de préparation et de vérification finale refusent tout nouveau candidat de code inférieur à 5. Les exemples ci-dessous utilisent le code 5 pour la répétition. Ils ne valent pas autorisation de diffusion. La vérification des versions précédentes reste possible pour la migration. La clé jetable de CI ne constitue pas une signature durable ni un essai physique. Préserver toute installation existante contenant des données sans export chiffré vérifié. Aucun nouveau candidat ni signature n'est créé par cette mise en garde.
+> **20 décembre 2026 — arrêt des anciens candidats.** Les codes 3 à 5 sont retirés de la livraison. Le code 4 peut réappliquer une clôture après sa correction ; le code 5 pouvait transmettre un terme à Wikidata via la touche Recherche sans action sur son bouton dédié. Le lot code 6 conserve #138 et reprend le correctif de #181 : le clavier reste local, le bouton Wikidata déclenche seul la recherche en ligne. Préparation et vérification finale refusent tout nouveau candidat inférieur à 6. Exiger la CI du SHA exact (Android API 26/35), puis le circuit de signature durable et l’essai sur téléphone. Une clé de test ne vaut pas signature durable. Préserver une installation existante contenant des données sans export chiffré vérifié.
 
 ORION peut être distribué sous forme d’APK signé sans compte ChatGPT,
 sans Dot et sans Google Play. Ne pas utiliser les APK de débogage de
@@ -59,7 +59,7 @@ mkdir -p "$HOME/orion-release"
 python3 -B android/prepare-release.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
     --source-commit "$ORION_SOURCE_COMMIT" \
-    --version-code 5 --output "$HOME/orion-release/ORION-5-unsigned.apk"
+    --version-code 6 --output "$HOME/orion-release/ORION-6-unsigned.apk"
 ```
 
 Le script construit la variante release non-débogable, aligne le fichier,

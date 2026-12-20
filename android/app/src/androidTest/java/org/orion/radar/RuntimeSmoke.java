@@ -2163,7 +2163,10 @@ public final class RuntimeSmoke extends Instrumentation {
                                     && query.getError() != null,
                             "IME does not send an alert hint to Wikidata without a deliberate choice");
                     assetSearch.installRegistry(lookupRegistry);
-                    check(findButton(root, "Rechercher hors ligne").performClick(), "Use the prefilled term offline");
+                    query.setError(null);
+                    query.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+                    check(containsText(root, "Recherche locale…") && query.getError() == null,
+                            "The loaded registry handles the prefilled term locally with the keyboard");
                 });
                 long timeout = SystemClock.elapsedRealtime() + 8_000;
                 var bothVenues = new java.util.concurrent.atomic.AtomicBoolean();
@@ -2953,6 +2956,14 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(screen, "Rechercher dans Wikidata"), "Asset search screen");
                 android.widget.Button local = findButton(screen, "Rechercher hors ligne");
                 check(local != null && !local.isEnabled(), "Local search disabled until import");
+                var ordinaryQuery = (android.widget.EditText) screen.findViewById(R.id.asset_search_query);
+                ordinaryQuery.setText("Fixture de recherche privée");
+                ordinaryQuery.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+                check(findButton(screen, "Rechercher dans Wikidata").isEnabled()
+                                && ordinaryQuery.getError() != null
+                                && !containsText(screen, "Recherche…"),
+                        "Ordinary keyboard search must not send a term without explicit online action");
+                ordinaryQuery.setError(null);
                 AssetSearchActivity assetScreen = (AssetSearchActivity) search;
                 assetScreen.installRegistry(localFixture);
                 check(local.isEnabled() && containsText(screen, "Fixture synthétique"), "Registry loaded");

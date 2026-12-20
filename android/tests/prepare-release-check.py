@@ -7,24 +7,24 @@ import tempfile
 import unittest
 
 P = runpy.run_path(str(Path(__file__).resolve().parents[1] / "prepare-release.py"))
-BADGING = "package: name='org.orion.radar' versionCode='5' versionName='0.1'\nsdkVersion:'26'\n"
+BADGING = "package: name='org.orion.radar' versionCode='6' versionName='0.1'\nsdkVersion:'26'\n"
 
 
 class PrepareReleaseCheck(unittest.TestCase):
     def test_version(self):
-        for valid in ("5", "6", "2100000000"):
+        for valid in ("6", "7", "2100000000"):
             self.assertEqual(P["version_code"](valid), int(valid))
-        for invalid in ("0", "1", "2", "3", "4", "-1", "01", "1.5", "2100000001", "abc", "1\n"):
+        for invalid in ("0", "1", "2", "3", "4", "5", "-1", "01", "1.5", "2100000001", "abc", "1\n"):
             with self.subTest(value=invalid), self.assertRaises(argparse.ArgumentTypeError):
                 P["version_code"](invalid)
 
     def test_manifest(self):
-        P["check_badging"](BADGING, 5)
-        for bad in (BADGING.replace("'5'", "'4'"), BADGING.replace("'26'", "'27'"),
+        P["check_badging"](BADGING, 6)
+        for bad in (BADGING.replace("'6'", "'5'"), BADGING.replace("'26'", "'27'"),
                     BADGING.replace("org.orion.radar", "another.app"),
                     BADGING + "application-debuggable\n", BADGING + BADGING):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
-                P["check_badging"](bad, 5)
+                P["check_badging"](bad, 6)
 
     def test_pinned_clean_source(self):
         with tempfile.TemporaryDirectory() as tmp:
