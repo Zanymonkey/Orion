@@ -15,6 +15,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import java.time.Instant;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 final class LocalAlertNotifications {
     static final String LABEL = "Notifications des alertes publiques prioritaires";
@@ -109,12 +110,20 @@ final class LocalAlertNotifications {
         if (m != null) m.cancel(NOTICE_ID);
     }
 
-    static synchronized void afterFeed(Context c, Instant date, List<AlertPolicy.PriorityAlert> alerts) {
-        if (alerts.isEmpty() || !enabled(c)) return;
+    static void afterFeed(Context c, Instant date, List<AlertPolicy.PriorityAlert> alerts) {
+        afterFeed(c, date, alerts, () -> true);
+    }
+
+    static synchronized void afterFeed(Context c, Instant date, List<AlertPolicy.PriorityAlert> alerts,
+                                       BooleanSupplier current) {
+        // The caller may have waited for this monitor while its refresh was stopped.
+        if (!current.getAsBoolean() || alerts.isEmpty() || !enabled(c)) return;
         SharedPreferences p = settings(c);
         Instant now = Instant.now();
         AlertPolicy.Batch batch = AlertPolicy.batch(cursor(p, now), date, alerts, now);
         if (batch == null) return;
+        // Do not consume a publication if cancellation is observed before the commit.
+        if (!current.getAsBoolean()) return;
         // Persist the newest eligible publication once, before posting the batch.
         if (!p.edit().putString(SEEN, batch.newest().toString()).commit() || !allowed(c)) return;
         NotificationManager m = c.getSystemService(NotificationManager.class);

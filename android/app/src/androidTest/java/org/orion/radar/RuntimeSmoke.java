@@ -2061,6 +2061,18 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Cancelled refresh never advances notification cursor");
             SystemClock.sleep(250);
             check(manager.getActiveNotifications().length == 0, "Cancelled refresh does not post notification");
+            // Cancellation may happen after entering the notification path, or while
+            // preparing the eligible batch. Exercise both guards with the real cursor.
+            for (int allowedChecks : new int[]{3, 4}) {
+                checks.set(0);
+                PublicAlertInbox.accept(context, data, now, () -> checks.incrementAndGet() <= allowedChecks);
+                check(checks.get() == allowedChecks + 1, "Reached notification cancellation guard");
+                check(previousCursor.equals(notifyPrefs.getString("seen_publication", "")),
+                        "Cancellation inside notification monitor preserves cursor");
+                check(PublicAlertInbox.cached(context, now) != null, "Valid bulletin remains available");
+                SystemClock.sleep(250);
+                check(manager.getActiveNotifications().length == 0, "Cancelled notification path never posts");
+            }
             PublicAlertInbox.accept(context, data, now);
             check(awaitNotifications(manager, 1), "Eligible high alerts give one Android notification");
             var notice = manager.getActiveNotifications()[0].getNotification();
