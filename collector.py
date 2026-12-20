@@ -61,6 +61,18 @@ def publication_stamp(date):
         return None
 
 
+def publication_not_future(row, now):
+    """Unknown dates are allowed; known dates must not exceed the check time."""
+    try:
+        value = row["published"]
+        if value is None:
+            return True
+        stamp = dt.datetime.fromisoformat(value)
+        return stamp.tzinfo is not None and stamp <= now
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return False
+
+
 def parse(raw, source):
     try:
         root = ET.fromstring(raw)
@@ -248,7 +260,13 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     use_tpex = sources is None
     sources = SOURCES if sources is None else sources
     checked_at = now.astimezone(UTC).isoformat()
-    items = {x["id"]: x for x in previous.get("items", [])}
+    if "checked_at" in previous:
+        prior_check = dt.datetime.fromisoformat(previous["checked_at"])
+        if prior_check.tzinfo is None or prior_check > now:
+            raise ValueError("Radar check clock regression")
+    # Earlier versions could publish a future date that poisons the entire Android list.
+    items = {x["id"]: x for x in previous.get("items", [])
+             if publication_not_future(x, now)}
     old_health = previous.get("sources", {})
     health = {}
     for source, url in sources.items():
@@ -304,6 +322,12 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
                         if (not re.fullmatch(r"https://www\.sec\.gov/Archives/edgar/data/[0-9]+/[0-9]+/[0-9-]+-index\.html?", row["url"])
                                 or "@" in row["title"] or "%" in row["title"]):
                             raise ValueError("Unexpected EDGAR metadata")
+            # Ignore future announcements, not the healthy entries in the same feed.
+            # A nonempty feed with no admissible entries is not a successful check.
+            admissible = [row for row in found if publication_not_future(row, now)]
+            if found and not admissible:
+                raise ValueError("No current radar publications")
+            found = admissible
         except (ValueError, ET.ParseError, csv.Error, OverflowError) as exc:
             if is_disclosure:
                 print("TWSE 18415 parse failure:", disclosure_failure_code(exc))

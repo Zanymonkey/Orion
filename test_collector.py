@@ -201,6 +201,53 @@ class CollectorTests(unittest.TestCase):
                 self.assertIn("new", rows)
                 self.assertIn("first", rows)
 
+    def test_future_publication_isolated_in_rss_and_atom(self):
+        future_rss = rss("future").replace(b"Mon, 14 Dec 2026 07:00:00 GMT",
+                                           b"Mon, 14 Dec 2026 10:00:00 GMT")
+        mixed_rss = future_rss.replace(b"</channel></rss>", rss("valid").split(b"<channel>")[1])
+        future_atom = (b'<feed><entry><title>future</title>'
+                       b'<link href="https://example.com/future"/>'
+                       b'<published>2026-12-14T11:00:00+01:00</published></entry></feed>')
+        mixed_atom = future_atom.replace(b"</feed>",
+            b'<entry><title>valid</title><link href="https://example.com/valid"/>'
+            b'<published>2026-12-14T09:00:00Z</published></entry></feed>')
+        for raw, count in ((future_rss, 0), (future_atom, 0), (mixed_rss, 1), (mixed_atom, 1)):
+            with self.subTest(raw=raw):
+                result = collect(self.seed, LATER,
+                                 simulate({SOURCES["first"]: raw, SOURCES["second"]: rss("new")}), SOURCES)
+                health = result["sources"]["first"]
+                self.assertEqual(health["ok"], bool(count))
+                self.assertEqual(health["last_ok_at"], (LATER if count else FIRST).isoformat())
+                if count:
+                    self.assertEqual(health["entries"], count)
+                else:
+                    self.assertEqual(health["error_kind"], "parse")
+                self.assertTrue(result["sources"]["second"]["ok"])
+                self.assertEqual({row["title"] for row in result["items"]},
+                                 {"first", "second", "new"} | ({"valid"} if count else set()))
+
+    def test_legacy_future_item_removed_and_later_collection_recovers(self):
+        from collector import parse
+        future = rss("future").replace(b"Mon, 14 Dec 2026 07:00:00 GMT",
+                                      b"Mon, 14 Dec 2026 10:00:00 GMT")
+        old_future = list(parse(future, "first"))[0]
+        prior = dict(self.seed, items=self.seed["items"] + [old_future])
+        result = collect(prior, LATER, self.ok, SOURCES)
+        self.assertEqual(result["items"], self.seed["items"])
+        self.assertIn(old_future, prior["items"])
+        recovered = collect(result, LATER + dt.timedelta(hours=1),
+                            simulate({SOURCES["first"]: future, SOURCES["second"]: rss("second")}), SOURCES)
+        self.assertIn(old_future, recovered["items"])
+
+    def test_clock_regression_keeps_snapshot_and_avoids_network(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "radar.json"
+            write_atomic(out, self.seed)
+            before = out.read_bytes()
+            with self.assertRaisesRegex(ValueError, "clock regression"):
+                run(out, FIRST - dt.timedelta(seconds=1), lambda _: self.fail("unexpected fetch"), SOURCES)
+            self.assertEqual(out.read_bytes(), before)
+
     def test_atom_and_empty_rss_are_valid(self):
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title>
             <link href="https://example.com/atom"/><published>2026-12-14T07:00:00Z</published></entry></feed>"""
