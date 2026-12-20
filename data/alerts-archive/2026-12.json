@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-auga-green-bond-restructuring-delay",
+      "published_at": "2026-12-18T15:01:00Z",
+      "title": "AUGA group : remboursement des obligations vertes reporté dans le projet de restructuration",
+      "summary": "Le groupe agricole lituanien indique ne pas pouvoir régler les porteurs des obligations vertes ISIN LT0000404238 avant fin 2026 comme prévu. Il propose un règlement au plus tard fin 2028 et une prolongation du plan de restructuration jusqu'en septembre 2030, avec regroupement d'actifs agricoles dans des fonds pour attirer des capitaux et refinancer les actifs hypothéqués. Le coupon annuel a été payé le 17 décembre.",
+      "priority": "high",
+      "ticker": "VSE:AUG1L",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/18/3424493/0/en/regarding-the-amendment-of-the-restructuring-plan-of-auga-group-rab.html",
+        "https://stockanalysis.com/news/pr/374096-regarding-the-amendment-of-the-restructuring-plan-of-auga-group-rab/"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Projet soumis à l'accord des créanciers, actionnaires et tribunal ; réunions visées en janvier 2027. Valeur des terres, refinancement, réalisation des garanties, récupération effective et calendrier de paiement incertains."
+    },
+    {
+      "id": "2026-12-18-ffbw-trustone-asset-sale-liquidation",
+      "published_at": "2026-12-18T15:00:00Z",
+      "title": "FFBW : cession bancaire à TruStone puis liquidation prévue",
+      "summary": "Accord définitif de cession de la quasi-totalité des actifs et passifs de First Federal Bank of Wisconsin à TruStone contre numéraire. Après règlement des obligations, FFBW prévoit sa dissolution et des distributions aux actionnaires ; estimation annoncée d'au moins 20 USD par action, mais montant final pouvant être inférieur ou supérieur. La banque affichait environ 273 M USD d'actifs au 30 septembre 2026. Illustration de la consolidation bancaire régionale américaine.",
+      "priority": "medium",
+      "ticker": "OTCQX:FFBW",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/ffbw-inc-first-federal-bank-of-wisconsin-and-trustone-financial-credit-union-sign-an-agreement-for-the-acquisition-of-the-assets-of-first-federal-bank-of-wisconsin-302971466.html",
+        "https://stockanalysis.com/news/pr/374105-ffbw-inc-first-federal-bank-of-wisconsin-and-trustone-financial-credit-union-sign-an-agreement-for-the-acquisition-of-the-assets-of-first-federal-bank-of-wisconsin/"
+      ],
+      "horizon": "9–24 mois",
+      "risks": "Clôture visée au T3 2027 sous réserve des autorisations et du vote des actionnaires ; premières distributions envisagées au T4 2027. Fiscalité, liquidation, passifs résiduels et illiquidité OTC ; montant non garanti, prix de marché non vérifié."
+    },
+    {
       "id": "2026-12-18-cspi-fy2026-backlog-hardware-delays",
       "published_at": "2026-12-18T14:38:00Z",
       "title": "CSPi : carnet en hausse, contraintes matérielles et pertes persistantes",

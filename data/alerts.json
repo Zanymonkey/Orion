@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T09:58:51Z",
+  "updated_at": "2026-12-20T11:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-20-cvs-medicare-pharmacist-congress-passage",
+      "published_at": "2026-12-20T11:09:00Z",
+      "title": "CVS Health : le Congrès adopte l'élargissement de la prise en charge Medicare des soins en pharmacie",
+      "summary": "CVS confirme dans un communiqué du 20 décembre à 11 h 09 UTC l'adoption par le Sénat du paquet H.R. 11321, déjà voté à la Chambre le 14 décembre. Politico confirme l'adoption d'un paquet santé. Sous réserve de signature présidentielle, Medicare pourra couvrir certains tests et traitements réalisés par des pharmaciens dans les États qui les autorisent. Opportunité de nouveaux revenus de services pour CVS et les pharmacies de proximité ; possible transfert de soins simples hors cabinets médicaux. Les quelque 9 000 pharmacies CVS constituent un réseau de distribution pertinent, mais aucun effet sur le résultat n'est chiffré.",
+      "priority": "medium",
+      "ticker": "NYSE:CVS",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/cvs-health-celebrates-passage-of-legislation-expanding-access-to-pharmacist-provided-care-302972315.html",
+        "https://www.politico.com/news/2026/12/20/senate-final-votes-2026-01222122",
+        "https://news.ashp.org/News/ashp-news/2026/12/15/ashp-applauds-house-passage-of-legislation-expanding-medicare-access-to-pharmacist-services"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Signature présidentielle, texte final et calendrier d'application, tarifs Medicare, droits d'exercice selon les États, coûts de personnel, réforme parallèle des intermédiaires pharmaceutiques susceptible de peser sur certaines activités de CVS. Le registre législatif final n'a pas pu être consulté ; vérifier la publication de la loi et les modalités CMS."
+    },
+    {
+      "id": "2026-12-20-peri-competing-merger-proposal-withdrawn",
+      "published_at": "2026-12-20T11:00:00Z",
+      "title": "Perion : retrait de l'offre concurrente au rachat par Affle",
+      "summary": "Perion annonce le 20 décembre à 11 h UTC que le tiers ayant présenté une proposition non contraignante a retiré son offre. Le contrat de fusion avec Affle demeure en vigueur à 11,70 USD par action en numéraire, et le conseil maintient sa recommandation. La disparition du seul candidat concurrent identifié réduit la perspective d'une surenchère et recentre la valeur de l'action sur l'exécution du contrat existant ; le rapprochement renforcerait Affle dans la publicité numérique si réalisé. Vote des actionnaires prévu le 31 décembre.",
+      "priority": "medium",
+      "ticker": "NASDAQ:PERI / TASE:PERI",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374560-perion-announces-next-steps-in-merger-with-affle/",
+        "https://perion.com/investors/press/perion-announces-expiration-of-go-shop-period-under-merger-agreement-with-affle/",
+        "https://www.sec.gov/Archives/edgar/data/1338940/000117891326004939/zk2636299.htm"
+      ],
+      "horizon": "1–12 mois",
+      "risks": "Vote des actionnaires, autorisations réglementaires, conditions de clôture, risque de rupture et de retour à une valorisation autonome ; le prix de 11,70 USD est contractuel et non un cours de marché ni une garantie. Les raisons du retrait ne sont pas publiées. Le communiqué du jour est intégralement repris par Stock Analysis, mais la page Business Wire originale et le dépôt réglementaire du jour n'ont pas été accessibles."
+    },
     {
       "id": "2026-12-20-china-us-gallium-customs-confirmation",
       "published_at": "2026-12-20T09:24:00Z",
@@ -671,34 +701,6 @@
       ],
       "horizon": "24–60 mois",
       "risks": "Accord d'actionnaires visé sous 90 jours, modalités du prêt et remboursement à préciser, autorisations actionnaires et TSXV, étude de faisabilité et décision finale d'investissement. Le financement n'est pas une décision de construction ; dilution possible à 37,2 % si les options décrites sont intégralement exercées."
-    },
-    {
-      "id": "2026-12-18-auga-green-bond-restructuring-delay",
-      "published_at": "2026-12-18T15:01:00Z",
-      "title": "AUGA group : remboursement des obligations vertes reporté dans le projet de restructuration",
-      "summary": "Le groupe agricole lituanien indique ne pas pouvoir régler les porteurs des obligations vertes ISIN LT0000404238 avant fin 2026 comme prévu. Il propose un règlement au plus tard fin 2028 et une prolongation du plan de restructuration jusqu'en septembre 2030, avec regroupement d'actifs agricoles dans des fonds pour attirer des capitaux et refinancer les actifs hypothéqués. Le coupon annuel a été payé le 17 décembre.",
-      "priority": "high",
-      "ticker": "VSE:AUG1L",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/18/3424493/0/en/regarding-the-amendment-of-the-restructuring-plan-of-auga-group-rab.html",
-        "https://stockanalysis.com/news/pr/374096-regarding-the-amendment-of-the-restructuring-plan-of-auga-group-rab/"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Projet soumis à l'accord des créanciers, actionnaires et tribunal ; réunions visées en janvier 2027. Valeur des terres, refinancement, réalisation des garanties, récupération effective et calendrier de paiement incertains."
-    },
-    {
-      "id": "2026-12-18-ffbw-trustone-asset-sale-liquidation",
-      "published_at": "2026-12-18T15:00:00Z",
-      "title": "FFBW : cession bancaire à TruStone puis liquidation prévue",
-      "summary": "Accord définitif de cession de la quasi-totalité des actifs et passifs de First Federal Bank of Wisconsin à TruStone contre numéraire. Après règlement des obligations, FFBW prévoit sa dissolution et des distributions aux actionnaires ; estimation annoncée d'au moins 20 USD par action, mais montant final pouvant être inférieur ou supérieur. La banque affichait environ 273 M USD d'actifs au 30 septembre 2026. Illustration de la consolidation bancaire régionale américaine.",
-      "priority": "medium",
-      "ticker": "OTCQX:FFBW",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/ffbw-inc-first-federal-bank-of-wisconsin-and-trustone-financial-credit-union-sign-an-agreement-for-the-acquisition-of-the-assets-of-first-federal-bank-of-wisconsin-302971466.html",
-        "https://stockanalysis.com/news/pr/374105-ffbw-inc-first-federal-bank-of-wisconsin-and-trustone-financial-credit-union-sign-an-agreement-for-the-acquisition-of-the-assets-of-first-federal-bank-of-wisconsin/"
-      ],
-      "horizon": "9–24 mois",
-      "risks": "Clôture visée au T3 2027 sous réserve des autorisations et du vote des actionnaires ; premières distributions envisagées au T4 2027. Fiscalité, liquidation, passifs résiduels et illiquidité OTC ; montant non garanti, prix de marché non vérifié."
     }
   ]
 }
