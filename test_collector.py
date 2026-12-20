@@ -248,6 +248,50 @@ class CollectorTests(unittest.TestCase):
                 run(out, FIRST - dt.timedelta(seconds=1), lambda _: self.fail("unexpected fetch"), SOURCES)
             self.assertEqual(out.read_bytes(), before)
 
+    def test_undated_item_recovers_date_without_changing_identity(self):
+        raw = rss("undated")
+        unknown = raw.replace(b"Mon, 14 Dec 2026 07:00:00 GMT", b"unknown")
+        seed = collect({}, FIRST, simulate({SOURCES["first"]: unknown,
+                       SOURCES["second"]: rss("second")}), SOURCES)
+        old = next(row for row in seed["items"] if row["title"] == "undated")
+        self.assertIsNone(old["published"])
+        # A different source cannot assign the original source's missing date.
+        other = collect(seed, LATER, simulate({SOURCES["first"]: unknown,
+                        SOURCES["second"]: raw}), SOURCES)
+        self.assertIn(old, other["items"])
+        future = raw.replace(b"Mon, 14 Dec 2026 07:00:00 GMT",
+                             b"Mon, 14 Dec 2026 10:00:00 GMT")
+        premature = collect(seed, LATER, simulate({SOURCES["first"]: future,
+                             SOURCES["second"]: rss("second")}), SOURCES)
+        self.assertIn(old, premature["items"])
+        recovered = collect(seed, LATER, simulate({SOURCES["first"]: raw,
+                            SOURCES["second"]: rss("second")}), SOURCES)
+        expected = dict(old, published="2026-12-14T07:00:00+00:00")
+        self.assertIn(expected, recovered["items"])
+        self.assertIsNone(old["published"])
+        self.assertEqual(len(recovered["items"]), len(seed["items"]))
+        changed = raw.replace(b"Mon, 14 Dec 2026 07:00:00 GMT",
+                              b"Mon, 14 Dec 2026 06:00:00 GMT")
+        for next_raw in (unknown, changed):
+            again = collect(recovered, LATER + dt.timedelta(hours=1),
+                            simulate({SOURCES["first"]: next_raw,
+                                      SOURCES["second"]: rss("second")}), SOURCES)
+            self.assertIn(expected, again["items"])
+
+    def test_recovered_date_persists_on_disk(self):
+        raw = rss("undated")
+        unknown = raw.replace(b"Mon, 14 Dec 2026 07:00:00 GMT", b"unknown")
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "radar.json"
+            self.assertTrue(run(out, FIRST, simulate({SOURCES["first"]: unknown,
+                                SOURCES["second"]: rss("second")}), SOURCES))
+            self.assertTrue(run(out, LATER, simulate({SOURCES["first"]: raw,
+                                SOURCES["second"]: rss("second")}), SOURCES))
+            snapshot = json.loads(out.read_text())
+            self.assertEqual(next(row["published"] for row in snapshot["items"]
+                                  if row["title"] == "undated"),
+                             "2026-12-14T07:00:00+00:00")
+
     def test_atom_and_empty_rss_are_valid(self):
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom</title>
             <link href="https://example.com/atom"/><published>2026-12-14T07:00:00Z</published></entry></feed>"""
