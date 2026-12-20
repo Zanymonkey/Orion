@@ -72,6 +72,11 @@ jobs:
           mkdir -p /tmp/orion-radar-health
           javac -encoding UTF-8 -d /tmp/orion-radar-health android/app/src/main/java/org/orion/radar/RadarSourceStatus.java android/tests/RadarSourceStatusCheck.java
           java -cp /tmp/orion-radar-health org.orion.radar.RadarSourceStatusCheck
+      - name: Test offline headline search
+        run: |
+          mkdir -p /tmp/orion-radar-search
+          javac -encoding UTF-8 -d /tmp/orion-radar-search android/app/src/main/java/org/orion/radar/RadarHeadlineSearch.java android/tests/RadarHeadlineSearchCheck.java
+          java -cp /tmp/orion-radar-search org.orion.radar.RadarHeadlineSearchCheck
       - name: Compare native analytics and backtest with Python
         run: |
           mkdir -p /tmp/orion-research-test
