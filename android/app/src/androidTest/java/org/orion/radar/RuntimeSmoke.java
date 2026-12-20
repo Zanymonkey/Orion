@@ -3250,6 +3250,11 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(screen, "Analyser un historique autorisé") != null
                         && findButton(screen, "Analyser XPAR:EF") != null
                         && findButton(screen, "Analyser XBRU:EF") != null, "Offline search result and per-market analysis route");
+                ordinaryQuery.setText("Autre recherche privée");
+                check(findButton(screen, "Analyser XPAR:EF") == null
+                        && findButton(screen, "Analyser XBRU:EF") == null
+                        && findButton(screen, "Analyser un historique autorisé") == null,
+                        "Editing a query removes the old local analysis routes before the next search");
                 var conflicting = new java.util.ArrayList<>(localFixture.index().search("EF").entries());
                 conflicting.add(new LocalAssetIndex.Entry("Autre identité", "EF", "XPAR", "ZZ0000000001", ""));
                 var ambiguousRegistry = new LocalAssetRegistry(new LocalAssetIndex(conflicting), "Fixture synthétique", "");
@@ -3302,6 +3307,10 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(screen, "Préparer une position XTAI:2330 / TWD") != null
                         && containsText(screen, "Aucun cours chargé"), "Exact name resolves only the selected market");
                 pilotQuery.setText("TSMC ADR");
+                check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
+                        && findButton(screen, "Analyser un historique XTAI:2330 / TWD") == null
+                        && findButton(screen, "Préparer une position XTAI:2330 / TWD") == null,
+                        "Editing a pilot query immediately removes routes for the previous listing");
                 pilotButton.performClick();
                 check(findButton(screen, "Ouvrir la cotation TWSE XTAI:2330") == null
                         && findButton(screen, "Analyser un historique XTAI:2330 / TWD") == null
