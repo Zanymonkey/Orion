@@ -255,6 +255,14 @@ def disclosure_failure_code(exc):
     }.get(str(exc), "unclassified")
 
 
+def remember_item(items, item):
+    """Enrich an undated entry only with a date from its original source and link."""
+    previous = items.setdefault(item["id"], item)
+    if (previous["published"] is None and item["published"] is not None
+            and previous["source"] == item["source"] and previous["url"] == item["url"]):
+        items[item["id"]] = dict(previous, published=item["published"])
+
+
 def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     """Reuse the last good items; advance each source clock only on success."""
     use_tpex = sources is None
@@ -334,7 +342,7 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
             health[source] = dict(failed, error=type(exc).__name__, error_kind="parse")
             continue
         for item in found:
-            items.setdefault(item["id"], item)
+            remember_item(items, item)
         health[source] = {"ok": True, "entries": len(found), "last_ok_at": checked_at}
         if edition is not None:
             health[source]["edition_date"] = edition
