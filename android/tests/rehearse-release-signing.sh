@@ -4,6 +4,7 @@ set -euo pipefail
 umask 077
 sdk="$1"
 unsigned="$2"
+version="${ORION_CI_RELEASE_VERSION:?Set the expected version independently of the APK}"
 work="$(mktemp -d "${RUNNER_TEMP:?Use an isolated CI runner}/orion-signing.XXXXXXXX")"
 trap 'rm -f -- "$work/fixture.p12" "$work/signed.apk" "$work/signed.apk.idsig"; rmdir -- "$work"' EXIT
 python3 -B android/tests/release-payload-check.py
@@ -21,7 +22,7 @@ expected="$(keytool -exportcert -storetype PKCS12 -keystore "$work/fixture.p12" 
     --ks-pass env:ORION_FIXTURE_PASSWORD --out "$work/signed.apk" "$unsigned"
 unset ORION_FIXTURE_PASSWORD
 python3 -B android/verify-distribution.py --build-tools "$sdk" \
-    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version 5 \
+    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version "$version" \
     "$unsigned" "$work/signed.apk"
 wrong="$(printf '%064d' 0)"
 if rejected="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk" \

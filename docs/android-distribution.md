@@ -81,8 +81,8 @@ l'APK aligné via les outils officiels :
 ```sh
 "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
     --ks "$HOME/orion-private/orion-release.jks" --ks-key-alias orion \
-    --out "$HOME/orion-release/ORION-5.apk" \
-    "$HOME/orion-release/ORION-5-unsigned.apk"
+    --out "$HOME/orion-release/ORION-6.apk" \
+    "$HOME/orion-release/ORION-6-unsigned.apk"
 ```
 
 Les mots de passe sont saisis à l'invite locale, jamais dans la commande,
@@ -130,8 +130,8 @@ stables, sans les modifier pendant la vérification :
 
 ```sh
 python3 -B android/verify-release-payload.py \
-    "$HOME/orion-release/ORION-5-unsigned.apk" \
-    "$HOME/orion-release/ORION-5.apk"
+    "$HOME/orion-release/ORION-6-unsigned.apk" \
+    "$HOME/orion-release/ORION-6.apk"
 ```
 
 Le contrôle lit les entrées ZIP, compare leur taille, méthode de compression
@@ -173,8 +173,8 @@ une nouvelle référence de confiance à partir du candidat à vérifier.
 python3 -B android/verify-distribution.py \
     --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
     --prepared-sha256 "$ORION_UNSIGNED_SHA256" \
-    --trusted-cert "$ORION_CERT_SHA256" --expected-version 5 \
-    "$HOME/orion-release/ORION-5-unsigned.apk" "$HOME/orion-release/ORION-5.apk"
+    --trusted-cert "$ORION_CERT_SHA256" --expected-version 6 \
+    "$HOME/orion-release/ORION-6-unsigned.apk" "$HOME/orion-release/ORION-6.apk"
 ```
 
 Pour une mise à jour, ajouter obligatoirement `--previous` avec le vrai
