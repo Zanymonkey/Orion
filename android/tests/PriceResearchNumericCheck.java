@@ -16,7 +16,7 @@ public final class PriceResearchNumericCheck {
 
     private static void rejected(Runnable action) {
         try { action.run(); } catch (IllegalArgumentException expected) { return; }
-        throw new AssertionError("Non-finite calculation accepted");
+        throw new AssertionError("Invalid history or calculation accepted");
     }
 
     public static void main(String[] args) {
@@ -38,6 +38,29 @@ public final class PriceResearchNumericCheck {
         var result = PriceResearch.backtest(flat(62, 100), 10000, .01, .001);
         if (result.performance() != 0 || !Double.isFinite(result.benchmark()))
             throw new AssertionError("Ordinary backtest changed");
-        System.out.println("6 numeric safety scenarios passed");
+        // Keep the native engine's direct entry points consistent with civil ISO imports.
+        for (int year : new int[]{-1, 0, 10000}) {
+            var invalid = flat(62, 100);
+            int index = year > 9999 ? invalid.size() - 1 : 0;
+            invalid.set(index, new PriceResearch.Bar(LocalDate.of(year, 1, 1), 100, 100, 100, 100));
+            rejected(() -> PriceResearch.analyze(invalid));
+            rejected(() -> PriceResearch.backtest(invalid, 10000, .01, .001));
+        }
+        rejected(() -> PriceResearch.analyze(null));
+        var absentBar = flat(62, 100);
+        absentBar.set(0, null);
+        rejected(() -> PriceResearch.analyze(absentBar));
+        rejected(() -> PriceResearch.backtest(absentBar, 10000, .01, .001));
+        var absentDate = flat(62, 100);
+        absentDate.set(0, new PriceResearch.Bar(null, 100, 100, 100, 100));
+        rejected(() -> PriceResearch.analyze(absentDate));
+        rejected(() -> PriceResearch.backtest(absentDate, 10000, .01, .001));
+        var boundaries = flat(62, 100);
+        boundaries.set(0, new PriceResearch.Bar(LocalDate.of(1, 1, 1), 100, 100, 100, 100));
+        boundaries.set(61, new PriceResearch.Bar(LocalDate.of(9999, 12, 31), 100, 100, 100, 100));
+        if (PriceResearch.analyze(boundaries).indicators().sma50() != 100
+                || PriceResearch.backtest(boundaries, 10000, .01, .001).performance() != 0)
+            throw new AssertionError("Valid civil boundaries or gaps rejected");
+        System.out.println("18 numeric and civil date safety scenarios passed");
     }
 }
