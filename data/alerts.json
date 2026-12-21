@@ -1,7 +1,120 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T03:58:51Z",
+  "updated_at": "2026-12-21T06:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-21-ker-valentino-impairment",
+      "published_at": "2026-12-21T06:45:00Z",
+      "title": "Kering : dépréciation de 1,2 Md€ de Valentino",
+      "summary": "Kering annonce une dépréciation non monétaire d’environ 1,2 milliard d’euros sur sa participation de 30 % dans Valentino, dans les comptes 2026. La baisse de valeur signale une trajectoire économique moins favorable. Le groupe réexaminera également les engagements liés aux options de vente sur les 70 % restants, exerçables en 2028 et 2029. Aucun effet immédiat sur la trésorerie, la dette nette ou le calcul du dividende selon Kering.",
+      "priority": "high",
+      "ticker": "EPA:KER",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Kering%3A%2BKering%2Bupdates%2Bthe%2Bvaluation%2Bof%2Bits%2BValentino%2Binvestment/27498027.html",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier la valorisation des options et les engagements futurs lors des résultats du 10 février 2027, le redressement de Valentino et la capacité de financement. La dépréciation ne constitue pas un décaissement."
+    },
+    {
+      "id": "2026-12-21-allln-colombia-public-contracts",
+      "published_at": "2026-12-21T06:37:00Z",
+      "title": "Lleida.net : 1,42 M€ de contrats publics colombiens",
+      "summary": "La PME de services numériques divulgue des contrats signés en 2026 avec trois administrations colombiennes, pour 1,42 M€ au total, dont environ 945 000 € de prestations prévues exclusivement en 2027–2028. Les renouvellements et extensions renforcent la visibilité commerciale. À comparer aux 9,234 M€ de ventes du premier semestre 2026, sans assimiler le total contractuel à du chiffre d’affaires additionnel immédiat.",
+      "priority": "medium",
+      "ticker": "EPA:ALLLN / BME:LLN",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Lleida.net%2Bsigns%2Bcontracts%2Bworth%2B%E2%82%AC1.42%2Bmillion%2Bwith%2BColombia%27s%2Bpublic%2Badministration/27498011.html",
+        "https://investors.lleida.net/en/press?prid=2664",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "12–24 mois",
+      "risks": "Contrats partiellement renouvelés et non intégralement nouveaux ; vérifier marges, calendrier de facturation, encaissements, risque de change et liquidité du titre."
+    },
+    {
+      "id": "2026-12-21-ipn-corellia-adc-license",
+      "published_at": "2026-12-21T06:30:00Z",
+      "title": "Ipsen : licence mondiale Corellia en oncologie",
+      "summary": "Ipsen obtient une licence mondiale exclusive sur un conjugué anticorps-médicament préclinique destiné aux cancers hématologiques. L’accord prévoit un paiement initial non détaillé et des paiements d’étapes pour un total potentiel de 880 M USD, plus redevances. Il diversifie le portefeuille et illustre la demande pour les plateformes de découverte combinant IA et biologie. Le maximum contractuel n’est ni une dépense certaine ni un revenu garanti.",
+      "priority": "medium",
+      "ticker": "EPA:IPN",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Ipsen%2Bstrengthens%2Boncology%2Bpipeline%2Bthrough%2Bexclusive%2Blicensing%2Bagreement%2Bwith%2BCorellia%2Bto%2Badvance%2Bdifferentiated%2Bantibody-drug%2Bconjugate/27498004.html",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "3–7 ans",
+      "risks": "Actif préclinique ; vérifier paiement initial, coûts de développement, toxicité, efficacité humaine, concurrence et conditions des paiements d’étapes."
+    },
+    {
+      "id": "2026-12-21-nano-royalty-second-tranche",
+      "published_at": "2026-12-21T06:30:00Z",
+      "title": "Nanobiotix : seconde tranche non dilutive de 21 M USD déclenchée",
+      "summary": "Les conditions cliniques contractuelles relatives aux études NANORAY-312 et CONVERGE sont remplies, déclenchant la seconde tranche de 21 M USD du financement de redevances HealthCare Royalty, soit 71 M USD au total. La direction maintient un horizon de trésorerie en 2029 hors éventuels paiements d’étapes Janssen. Cette confirmation réduit le risque de financement immédiat, sans valider l’efficacité clinique.",
+      "priority": "medium",
+      "ticker": "EPA:NANO / NASDAQ:NBTX",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/NANOBIOTIX%2Bto%2BReceive%2B%2421%2BMillion%2BSecond%2BTranche%2BUnder%2BStrategic%2BRoyalty%2BMonetization%2BAgreement%2Bwith%2BHealthcare%2BRoyalty/27498005.html",
+        "https://ir.nanobiotix.com/news-releases/news-release-details/nanobiotix-provides-first-half-2026-operational-and-financial",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier encaissement, consommation de trésorerie, part de redevances cédée, résultats des essais et calendrier clinique révisé. Horizon 2029 déjà annoncé et non garanti."
+    },
+    {
+      "id": "2026-12-21-viri-egas-obn-survey-launch",
+      "published_at": "2026-12-21T06:30:00Z",
+      "title": "Viridien : lancement d’une campagne sismique en Égypte",
+      "summary": "Viridien lance la première campagne multi-clients OBN au titre de son accord EGAS d’octobre 2025, sur 330 km² en Méditerranée. Le projet est en acquisition et qualifié de significatif par la société (catégorie de revenus annuels attendus de 10 à moins de 50 M USD). Premiers produits attendus fin avril 2027 et résultats définitifs en octobre. Signal opérationnel favorable pour la monétisation des données et l’exploration gazière régionale.",
+      "priority": "medium",
+      "ticker": "EPA:VIRI",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Viridien%2Blaunches%2Bfirst%2Bmulti-client%2BOBN%2Bsurvey%2Boffshore%2BEgypt%2Bunder%2BEGAS%2Bagreement/27498003.html",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Fourchette de classification, pas de montant ferme communiqué ; vérifier préfinancement, ventes de données, coûts d’acquisition, délais, demande et risque géopolitique. Aucune découverte de gaz annoncée."
+    },
+    {
+      "id": "2026-12-21-alrib-quantum-mbe412-order",
+      "published_at": "2026-12-21T06:00:00Z",
+      "title": "Riber : commande ferme d’un système d’épitaxie pour le quantique photonique",
+      "summary": "Riber annonce la commande d’un système automatisé MBE 412 Cluster par un acteur européen du calcul quantique photonique, avec livraison prévue en 2027. L’équipement produira des structures semi-conductrices destinées à des sources de photons uniques. Cette commande concrétise la demande industrielle pour les équipements amont, indépendamment du choix des futurs gagnants du calcul quantique. Montant et client non divulgués.",
+      "priority": "medium",
+      "ticker": "EPA:ALRIB",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/RIBER%2BRECEIVES%2BAN%2BORDER%2BFROM%2BA%2BEUROPEAN%2BLEADER%2BIN%2BPHOTONIC%2BQUANTUM%2BCOMPUTING%2BFOR%2BAN%2BMBE%2B412%2BCLUSTER%2BSYSTEM/27497986.html",
+        "https://www.riber.com/fr/financial_documents/riber-affiche-une-progression-de-ses-resultats-au-premier-semestre-2026/",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier valeur du contrat, marge, carnet de commandes, réception de l’équipement, commandes récurrentes et adoption commerciale du quantique ; liquidité de la PME."
+    },
+    {
+      "id": "2026-12-21-novn-ianalumab-vayhit1-phase3-failure",
+      "published_at": "2026-12-21T06:00:00Z",
+      "title": "Novartis : échec du critère principal de phase III VAYHIT1",
+      "summary": "L’essai VAYHIT1 d’ianalumab en première ligne de thrombopénie immunitaire n’a pas atteint son critère principal de réponse durable sans traitement à 12 mois. La différence numérique n’était pas statistiquement significative. Cela fragilise l’opportunité commerciale en première ligne, sans invalider les résultats positifs de VAYHIT2 en deuxième ligne ni les autres indications.",
+      "priority": "medium",
+      "ticker": "SIX:NOVN",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Novartis%2Bprovides%2Bupdate%2Bon%2BPhase%2BIII%2BVAYHIT1%2Bstudy%2Bof%2Bianalumab%2Bin%2Bfirst-line%2Bimmune%2Bthrombocytopenia/27497990.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier données complètes, décisions réglementaires, programme de deuxième ligne et éventuelle réallocation des dépenses ; impact groupe non chiffré."
+    },
+    {
+      "id": "2026-12-21-roche-gazyvaro-eu-sle-approval",
+      "published_at": "2026-12-21T06:00:00Z",
+      "title": "Roche : nouvelle indication européenne de Gazyvaro dans le lupus systémique",
+      "summary": "Roche annonce l’autorisation européenne de l’obinutuzumab comme traitement additionnel chez certains adultes atteints de lupus systémique actif modéré à sévère. Cette extension, distincte de l’indication existante dans la néphrite lupique, ouvre un marché supplémentaire et confirme la stratégie d’expansion en immunologie. La concurrence entre traitements ciblant les lymphocytes B peut évoluer ; aucun revenu supplémentaire chiffré n’est annoncé.",
+      "priority": "medium",
+      "ticker": "SIX:ROP / SIX:RO",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/European%2BCommission%2Bapproves%2BRoche%E2%80%99s%2BGazyvaGazyvaro%2Bfor%2Bsystemic%2Blupus%2Berythematosus%2C%2Bthe%2Bmost%2Bcommon%2Bform%2Bof%2Blupus/27497987.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier remboursement national, conditions exactes de l’autorisation, adoption clinique, sécurité, prix et concurrence. Autorisation potentiellement anticipée après les données cliniques."
+    },
     {
       "id": "2026-12-21-6806-palliser-capital-buyback-proposal",
       "published_at": "2026-12-21T03:00:00Z",
@@ -597,116 +710,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Vérifier la liste officielle des entités et licences, l'exécution des sanctions, les flux physiques, les primes d'assurance et les réactions diplomatiques. Communiqué officiel intégral non accessible lors de la veille."
-    },
-    {
-      "id": "2026-12-18-gpus-dowagiac-building-permit",
-      "published_at": "2026-12-18T18:01:00Z",
-      "title": "Hyperscale Data : permis annoncé pour 20 MW de calcul IA au Michigan",
-      "summary": "La société annonce avoir obtenu le permis de construire pour terminer les 20 MW initiaux de son centre de données à Dowagiac, sous contrat de colocation avec un client californien. Mise en service complète désormais visée au T2 2027, contre fin mars dans la communication de novembre. La municipalité avait confirmé le 17 décembre une autorisation du plan de site sous conditions, distincte du permis de construire. Le projet renforce la demande potentielle d'équipements électriques et de refroidissement.",
-      "priority": "medium",
-      "ticker": "NYSEAMERICAN:GPUS",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374265-hyperscale-data-s-alliance-cloud-services-receives-city-approval-to-complete-its-dowagiac-michigan-ai-data-center/",
-        "https://engage.zencity.io/dowagiac-mi/en-US/projects/data-center-faq-and-updates",
-        "https://fintel.io/doc/sec-hyperscale-data-inc-896493-8k-2026-november-19-20776-1858"
-      ],
-      "horizon": "6–48 mois",
-      "risks": "Confirmer le permis de construire auprès de la municipalité, distinct du plan de site; conditions acoustiques et garantie de 500 000 USD, financement, raccordement, mise en service, concentration client. Extension au-delà de 20 MW non acquise."
-    },
-    {
-      "id": "2026-12-18-safran-theon-jv-optronics",
-      "published_at": "2026-12-18T17:37:00Z",
-      "title": "Safran / THEON : signature de la coentreprise optronique",
-      "summary": "Signature d'une coentreprise pour développer et produire des systèmes optroniques. Le programme prévoit l'intégration de MERIO sous réserve d'autorisations et deux nouveaux produits aériens en 2027. La signature concrétise une coopération européenne annoncée en juin; elle est distincte du projet d'acquisition de 70,1 % de THEON annoncé le 3 décembre. Retombées potentielles pour la filière optique et électronique.",
-      "priority": "medium",
-      "ticker": "EPA:SAF / AMS:THEON",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374243-safran-and-theon-join-forces-in-electro-optical-gimbals-for-all-platforms/"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Autorisations, calendrier commercial, commandes, marges et issue de l'acquisition proposée; aucun montant de contrat client annoncé."
-    },
-    {
-      "id": "2026-12-18-eldn-breakthrough-t1d-funding",
-      "published_at": "2026-12-18T17:30:00Z",
-      "title": "Eledon : financement conditionnel de 20 M USD pour la transplantation d'îlots",
-      "summary": "Breakthrough T1D s'engage à financer jusqu'à 20 M USD de développement du tegoprubart, dont 2 M USD reçus à la signature. L'accord soutient un essai à visée réglementaire et constitue une annonce distincte de l'offre de titres du matin. En contrepartie, des paiements futurs liés à l'autorisation et aux ventes peuvent atteindre 80 M USD.",
-      "priority": "medium",
-      "ticker": "NASDAQ:ELDN",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374240-eledon-pharmaceuticals-announces-up-to-20-million-funding-commitment-from-breakthrough-t1d-to-advance-tegoprubart-in-islet-cell-transplantation-for-people-living-with-type-1-diabetes/",
-        "https://www.quantisnow.com/insight/eledon-pharmaceuticals-announces-up-to-20-million-funding-commitment-from-6835119"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Jalons non garantis, résultats cliniques, sécurité de l'immunosuppression, financement résiduel, autorisation et paiements conditionnels. Aucun traitement approuvé sur la base de cette annonce."
-    },
-    {
-      "id": "2026-12-18-bigben-nacon-court-restructuring-plans",
-      "published_at": "2026-12-18T17:24:00Z",
-      "title": "Bigben / Nacon : validation judiciaire des plans de restructuration",
-      "summary": "Les deux sociétés annoncent le 18 décembre que le tribunal de commerce de Lille a arrêté leurs plans respectifs le 16 décembre. Les opérations financières devraient débuter au T1 2027, sous conditions. Cette étape réduit une partie de l'incertitude juridique pour créanciers et fournisseurs, sans garantir le redressement financier ni protéger les actionnaires de la dilution.",
-      "priority": "high",
-      "ticker": "EPA:BIG / EPA:NACON",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374235-press-release-the-commercial-court-of-lille-metropole-approves-the-accelerated-safeguard-plan-for-bigben-interactive/",
-        "https://stockanalysis.com/news/pr/374231-nacon-the-lille-m-tropole-commercial-court-approves-nacon-s-reorganization-plan/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Recours suspensif, visas AMF, modalités des émissions, recouvrement des créances, dilution et performance opérationnelle."
-    },
-    {
-      "id": "2026-12-18-edf-nexen-epr2-civil-engineering-contract",
-      "published_at": "2026-12-18T17:15:00Z",
-      "title": "EDF / NEXEN : contrat de génie civil pour six EPR2",
-      "summary": "EDF et le consortium Eiffage, Bouygues, Vinci, NGE et Razel-Bec ont signé le contrat de génie civil principal de six EPR2 à Penly, Gravelines et Bugey. La signature matérialise une étape de la relance nucléaire et pourrait soutenir durablement la demande de travaux, matériaux, ingénierie et contrôle qualité. Montant du contrat non indiqué dans le communiqué de Vinci; les estimations de presse divergent.",
-      "priority": "high",
-      "ticker": "EPA:DG / EPA:FGR / EPA:EN",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374227-edf-awards-nexen-epr2-consortium-the-civil-engineering-contract-for-the-construction-of-six-epr2-reactors-in-france/",
-        "https://mfn.se/one/a/vinci/edf-confie-au-groupement-nexen-epr2-le-contrat-de-genie-civil-pour-la-construction-de-six-reacteurs-epr2-en-france-3e7d7a2e"
-      ],
-      "horizon": "2–12 ans",
-      "risks": "Autorisations, coûts, calendrier, financement public, répartition des lots et marges des contractants à vérifier."
-    },
-    {
-      "id": "2026-12-18-tpl-produced-water-draft-permit",
-      "published_at": "2026-12-18T17:12:00Z",
-      "title": "Texas Pacific Land : projet de permis de rejet d'eau dessalée",
-      "summary": "Le régulateur texan a émis un projet de permis de rejet pour l'eau issue du traitement des effluents pétroliers de TPWR. Installation en mise en service, conçue pour traiter environ 10 000 barils par jour, avec récupération d'eau jusqu'à 65 %. Premiers rejets attendus en 2027 sous réserve du permis final. Potentiel de valorisation de l'eau et de réduction des contraintes de gestion des effluents dans le Permien.",
-      "priority": "medium",
-      "ticker": "NYSE:TPL",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374226-texas-pacific-water-resources-llc-receives-draft-texas-pollutant-discharge-elimination-system-permit/"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Consultation publique, examen fédéral, permis final, contaminants résiduels, coûts unitaires, fiabilité et débouchés commerciaux."
-    },
-    {
-      "id": "2026-12-18-alstom-rheinmetall-kassel-site",
-      "published_at": "2026-12-18T17:00:00Z",
-      "title": "Alstom / Rheinmetall : accord sur le site industriel de Kassel",
-      "summary": "Accord sur l'avenir du site de Kassel : Rheinmetall prévoit de louer les locaux au propriétaire et d'offrir des postes à une part importante des salariés. Alstom poursuivra la production de locomotives jusqu'à fin 2027; les futures commandes Traxx sont destinées à Vado Ligure. Transition prévue au plus tard le 1er février 2028. Signal de réallocation des capacités industrielles européennes du ferroviaire vers la défense.",
-      "priority": "medium",
-      "ticker": "EPA:ALO / XETRA:RHM",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374212-alstom-s-a-alstom-advances-its-industrial-transformation-through-agreement-on-the-future-of-its-kassel-site/"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Exécution de la transition, continuité des livraisons, coûts sociaux, capacité du site italien et commandes futures; montant financier non communiqué."
-    },
-    {
-      "id": "2026-12-18-forsee-power-neot-capital-disposal",
-      "published_at": "2026-12-18T17:00:00Z",
-      "title": "Forsee Power : cession de NEoT Capital et liquidité conditionnelle",
-      "summary": "Forsee Power annonce la cession de sa participation dans NEoT Capital à Alba et Mirova. L'encaissement est attendu au T1 2027 sous réserve des autorisations de concentration. L'opération s'inscrit dans un programme de cessions estimé à plus de 20 M EUR au total; ce chiffre n'est pas le prix de cette seule transaction. Le recentrage pourrait soutenir la trésorerie du fabricant de batteries.",
-      "priority": "medium",
-      "ticker": "EPA:ALFOR",
-      "sources": [
-        "https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-18-forsee-power-sort-du-capital-de-neot-capital.html",
-        "https://fr.finance.yahoo.com/actualites/forsee-power-c%C3%A8de-participation-neot-170000523.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Prix net de cession non précisé dans les sources consultées, clôture, autonomie de trésorerie, pertes opérationnelles et financement complémentaire."
     }
   ]
 }
