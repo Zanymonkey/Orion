@@ -963,6 +963,15 @@ public final class RuntimeSmoke extends Instrumentation {
             check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
                     "No widget disclosure without explicit confirmation");
             runOnMainSync(() -> {
+                View researchRoot = activity.getWindow().getDecorView();
+                check(containsText(researchRoot, "Analyse calculée le " + today + " (UTC)"),
+                        "Report identifies its calculation date");
+                check(!activity.refreshShareAvailability(today.plusDays(8))
+                        && !findButton(researchRoot, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Expired snapshot disables sharing without changing previous consent");
+                check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
+                        "Freshness check leaves previous consent unchanged");
+                check(activity.refreshShareAvailability(today), "Recent snapshot remains eligible");
                 android.app.AlertDialog cancel = activity.showShareConfirmation();
                 check(cancel != null && cancel.isShowing(), "Eligible import opens consent dialog");
                 check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
