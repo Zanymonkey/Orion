@@ -18,7 +18,14 @@ esac
 shift 2
 case "$*" in
     'shell getprop sys.boot_completed') echo 1 ;;
-    'shell getprop ro.build.version.sdk') echo "$MOCK_SDK" ;;
+    'shell getprop ro.build.version.sdk')
+        if [[ "$(grep -Fc 'shell getprop ro.build.version.sdk' "$ADB_TRACE")" == 1 ]]; then
+            case "$MOCK_SDK_START" in
+                fail) echo "$MOCK_SDK"; exit 255 ;;
+                empty) exit 0 ;;
+            esac
+        fi
+        echo "$MOCK_SDK" ;;
     'shell pm path android') echo 'package:/system/framework/framework-res.apk' ;;
     'shell input keyevent 82'|'shell wm dismiss-keyguard') ;;
     'shell pm list packages org.orion.radar') ;;
@@ -62,7 +69,7 @@ exec bash "$1"
 
 
 class RoutingCheck(unittest.TestCase):
-    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok"):
+    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok", sdk_start="normal"):
         with tempfile.TemporaryDirectory(prefix="orion-emulator-routing-") as temp:
             root = Path(temp)
             bin_dir = root / "bin"
@@ -87,7 +94,7 @@ class RoutingCheck(unittest.TestCase):
                        ANDROID_HOME=str(root / "sdk"), RUNNER_TEMP=str(root),
                        ORION_CI_RELEASE_FIXTURE=str(fixture), ORION_EXPECTED_SDK=expected,
                        MOCK_SDK=sdk, MOCK_DEVICES=devices, MOCK_SERIAL=serial,
-                       MOCK_INSTRUMENTATION=instrumentation,
+                       MOCK_INSTRUMENTATION=instrumentation, MOCK_SDK_START=sdk_start,
                        ADB_TRACE=str(adb_trace), EMU_TRACE=str(emu_trace))
             if port:
                 env["ORION_EMULATOR_PORT"] = port
@@ -100,6 +107,14 @@ class RoutingCheck(unittest.TestCase):
             if launched:
                 self.assertTrue(any(f"-port {port or '5554'} " in line for line in emulator_calls))
             self.assertTrue(all(line.split()[1] == serial for line in calls if line.startswith("-s ")))
+            if sdk_start != "normal":
+                reads = [line for line in calls if "getprop ro.build.version.sdk" in line]
+                self.assertEqual(len(reads), 2)
+                self.assertIn("SDK verification not ready", result.stderr)
+                if success:
+                    second = [i for i, line in enumerate(calls) if "getprop ro.build.version.sdk" in line][1]
+                    self.assertTrue(all(i > second for i, line in enumerate(calls)
+                                        if " install " in line or " uninstall " in line))
             diagnostics = [line for line in calls if " logcat " in line]
             if instrumentation != "ok":
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -131,6 +146,15 @@ class RoutingCheck(unittest.TestCase):
 
     def test_api26_ignores_stale_api35_transport(self):
         self.run_case("5556", "26", "26", "emulator-5554\tdevice", True, True)
+
+    def test_api26_sdk_read_transient_failure(self):
+        self.run_case("5556", "26", "26", "", True, True, sdk_start="fail")
+
+    def test_api26_sdk_read_empty(self):
+        self.run_case("5556", "26", "26", "", True, True, sdk_start="empty")
+
+    def test_api26_wrong_sdk_after_transient_failure(self):
+        self.run_case("5556", "26", "35", "", False, True, sdk_start="fail")
 
     def test_api35_default(self):
         self.run_case(None, "35", "35", "", True, True)

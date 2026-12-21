@@ -70,18 +70,20 @@ while (( SECONDS < deadline )); do
     fi
     if [[ "$(timeout 10 adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]] &&
        timeout 10 adb -s "$serial" shell pm path android >/dev/null 2>&1; then
-        booted=true
-        break
+        if runtime_sdk="$(timeout 10 adb -s "$serial" shell getprop ro.build.version.sdk | tr -d '\r')" && [[ -n "$runtime_sdk" ]]; then
+            echo "Android SDK in emulator: $runtime_sdk (expected $expected_sdk)"
+            [[ "$runtime_sdk" == "$expected_sdk" ]] || exit 1
+            booted=true
+            break
+        fi
+        echo 'SDK verification not ready; retrying within boot deadline' >&2
     fi
     sleep 5
 done
 if [[ "$booted" != true ]]; then
-    echo 'Android boot timed out' >&2
+    echo 'Android boot/SDK verification timed out' >&2
     exit 1
 fi
-runtime_sdk="$(timeout 10 adb -s "$serial" shell getprop ro.build.version.sdk | tr -d '\r')"
-echo "Android SDK in emulator: $runtime_sdk (expected $expected_sdk)"
-[[ "$runtime_sdk" == "$expected_sdk" ]]
 verified_device=true
 if [[ "$expected_sdk" == 26 ]]; then
     timeout 30 adb -s "$serial" shell input keyevent 82
