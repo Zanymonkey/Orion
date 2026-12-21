@@ -3270,6 +3270,10 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(screen, "Analyser un historique autorisé") != null
                         && findButton(screen, "Analyser XPAR:EF") != null
                         && findButton(screen, "Analyser XBRU:EF") != null, "Offline search result and per-market analysis route");
+                assetScreen.showLocalResults(localFixture.index().search("énergie EF @XPAR"));
+                check(findButton(screen, "Analyser XPAR:EF") != null
+                        && findButton(screen, "Analyser XBRU:EF") == null,
+                        "Mixed name and ticker search retains only the declared market route");
                 ordinaryQuery.setText("Autre recherche privée");
                 check(findButton(screen, "Analyser XPAR:EF") == null
                         && findButton(screen, "Analyser XBRU:EF") == null

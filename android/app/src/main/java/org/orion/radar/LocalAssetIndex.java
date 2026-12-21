@@ -111,8 +111,15 @@ final class LocalAssetIndex {
         // Preserve existing exact/prefix/substring precedence. A reordered name
         // is useful, but cannot outrank the original contiguous matches.
         if (terms.length > 1) {
-            for (String term : terms) if (!row.name().contains(term)) return -1;
-            return 4;
+            boolean nameOnly = true;
+            for (String term : terms) {
+                if (row.name().contains(term)) continue;
+                if (!term.equals(row.ticker()) && !term.equals(row.isin())
+                        && !term.equals(row.qualified())) return -1;
+                nameOnly = false;
+            }
+            // Mixed name and exact identifiers are a lower-priority fallback.
+            return nameOnly ? 4 : 5;
         }
         return -1;
     }
