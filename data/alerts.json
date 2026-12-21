@@ -1,7 +1,77 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T21:58:51Z",
+  "updated_at": "2026-12-21T22:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-21-voyg-nasa-lid1-moon-base-award",
+      "published_at": "2026-12-21T22:46:00Z",
+      "title": "Voyager Technologies : nouvelle mission lunaire NASA de 160 M USD",
+      "summary": "Voyager annonce une commande NASA d'environ 160 M USD pour sa deuxième mission d'atterrisseur de classe infrastructure (650 kg), LID-1, prévue en 2029. Une annonce complémentaire à 22 h 55 UTC confirme sa participation au développement de Thunderbird Link avec Max Space, dont le montant n'est pas communiqué. Ces contrats renforcent la visibilité de l'activité spatiale et les débouchés potentiels des sous-traitants de systèmes thermiques, électriques et structures.",
+      "priority": "high",
+      "ticker": "NYSE:VOYG",
+      "sources": [
+        "https://www.streetinsider.com/Business%2BWire/Voyager%2BAwarded%2BNext%2BNASA%2BMoon%2BBase%2BLunar%2BMission/27503173.html",
+        "https://www.streetinsider.com/Business%2BWire/Voyager%E2%80%99s%2BPartnership%2BWith%2BMax%2BSpace%2BAchieves%2BNext%2BNASA%2BMoon%2BBase%2BContract/27503188.html",
+        "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Calendrier de lancement, exécution technique, budgets NASA, marges et jalons de paiement. La valeur de Thunderbird Link est inconnue. Attribution LID-1 vérifiée auprès de l'émetteur, pas directement auprès de la NASA."
+    },
+    {
+      "id": "2026-12-21-tak-entyvio-pediatric-fda-approval",
+      "published_at": "2026-12-21T22:29:00Z",
+      "title": "Takeda : extension pédiatrique américaine d'Entyvio IV",
+      "summary": "Takeda annonce l'autorisation FDA du vedolizumab intraveineux pour les patients à partir de deux ans atteints de rectocolite hémorragique ou de maladie de Crohn modérément à sévèrement active. Extension du marché adressable d'un traitement existant, soutenue par deux essais de phase III.",
+      "priority": "medium",
+      "ticker": "TSE:4502 / NYSE:TAK",
+      "sources": [
+        "https://finance.yahoo.com/healthcare/articles/u-fda-approves-intravenous-entyvio-222900107.html",
+        "https://www.takeda.com/newsroom/newsreleases/2026/application-intravenous-entyvio-pediatric/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Adoption clinique, remboursements, sécurité, concurrence et ventes incrémentales non chiffrées. Décision rapportée par l'émetteur; nouvelle notice FDA non consultée."
+    },
+    {
+      "id": "2026-12-21-pgc-niobium-exploration-placement",
+      "published_at": "2026-12-21T22:28:00Z",
+      "title": "Plato Gold : financement envisagé de l'exploration du niobium",
+      "summary": "Projet de placement privé pouvant atteindre 2 M CAD par émission de 66,67 millions d'actions à 0,03 CAD. Environ 80 % des fonds iraient au projet Good Hope et 20 % à Ruffle Lake en Ontario. La levée est significative à l'échelle de la microcapitalisation et financerait des travaux d'exploration en 2027.",
+      "priority": "medium",
+      "ticker": "TSXV:PGC / OTCQB:NIOVF",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Plato%2BGold%2BCorp.%2BAnnounces%2BCritical-Mineral%2BFlow-Through%2BPrivate%2BPlacement%2Bto%2BAdvance%2BGood%2BHope%2Band%2BRuffle%2BLake%2BExploration/27503116.html",
+        "https://www.platogold.com/investor-relations/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Placement non clôturé, dilution importante, autorisation boursière, résultats de forage et viabilité économique non établis; liquidité faible."
+    },
+    {
+      "id": "2026-12-21-ffm-green-bay-early-works",
+      "published_at": "2026-12-21T22:23:00Z",
+      "title": "FireFly Metals : début des travaux préparatoires à Green Bay",
+      "summary": "Le projet cuivre-or canadien engage des travaux d'accès, d'eau, de sécurité et d'alimentation électrique, dont 8 MVA supplémentaires. Des composants électriques ont été commandés. Objectif : réduire le délai entre la décision finale d'investissement et la reprise de production. L'étude de faisabilité est prévue au T1 2027; trésorerie et placements liquides de 349,7 M AUD au 30 septembre (non audités).",
+      "priority": "medium",
+      "ticker": "ASX:FFM / TSX:FFM",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Infrastructure%2Bworks%2Bunderway%2Bas%2Bpart%2Bof%2Bplan%2Bto%2Breduce%2Bproduction%2Bre-start%2Btimeline/27503044.html",
+        "https://discoveryalert.com/asx-stock-news/mining/ffm-firefly-metals-green-bay-infrastructure-december-2026/"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Aucune décision finale d'investissement; financement intégral, autorisations restantes, coûts et prix du cuivre. Les premiers travaux ne garantissent pas la reprise."
+    },
+    {
+      "id": "2026-12-21-kuwait-renewed-security-threats",
+      "published_at": "2026-12-21T22:06:00Z",
+      "title": "Koweït : nouvelles menaces sécuritaires et risque énergétique",
+      "summary": "Reuters rapporte une nouvelle déclaration de l'armée koweïtienne signalant des menaces aériennes hostiles le 21 décembre. Ce nouvel épisode s'inscrit dans un contexte de tensions répétées pesant déjà sur les investissements pétroliers et gaziers. Risque conditionnel de perturbations d'approvisionnement, d'assurance maritime et de reports de projets.",
+      "priority": "medium",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Kuwait%27s%2Barmy%2Bsays%2Bit%2Bis%2Bresponding%2Bto%2Bhostile%2Bdrone%2Band%2Bmissile%2Bthreats/27502894.html",
+        "https://guest.meed.com/continued-attacks-weigh-on-kuwaits-oil-and-gas-sector/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Aucun dégât pétrolier ni interruption d'exportation confirmé pour ce nouvel épisode. Vérifier communiqués officiels, flux d'exportation, coûts de fret et d'assurance; ne pas inférer de hausse certaine du pétrole."
+    },
     {
       "id": "2026-12-21-incy-opzelura-hs-phase3",
       "published_at": "2026-12-21T21:30:00Z",
@@ -612,74 +682,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Raccordements non garantis, financement, autorisations, recouvrement tarifaire, calendrier ERCOT."
-    },
-    {
-      "id": "2026-12-21-mlys-lohypto-fda",
-      "published_at": "2026-12-21T12:00:00Z",
-      "title": "Mineralys Therapeutics : autorisation américaine de Lohypto",
-      "summary": "Mineralys annonce l'approbation FDA du lorundrostat en association pour l'hypertension insuffisamment contrôlée. Lancement américain prévu début janvier 2027, passage de la R&D aux ventes de produits.",
-      "priority": "high",
-      "ticker": "NASDAQ:MLYS",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/21/3425021/0/en/fda-approves-mineralys-therapeutics-lohypto-lorundrostat-for-adults-with-hypertension-not-adequately-controlled-on-other-antihypertensive-medications.html",
-        "https://ir.mineralystx.com/sec-filings/all-sec-filings/content/0001933414-26-000144/mlys-20260930.htm"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Remboursement, adoption médicale, concurrence, coûts commerciaux, hyperkaliémie et autres effets indésirables; vérifier le lancement et les ventes."
-    },
-    {
-      "id": "2026-12-21-dh-advent-buyout",
-      "published_at": "2026-12-21T11:55:00Z",
-      "title": "Definitive Healthcare : accord de rachat par Advent",
-      "summary": "Accord de retrait de cote à 1,15 USD en numéraire par action non affiliée, contre 1,02 USD dans la proposition antérieure; prime annoncée de 27 % par rapport au cours de référence non affecté du 1er septembre, et non au cours actuel.",
-      "priority": "high",
-      "ticker": "NASDAQ:DH",
-      "sources": [
-        "https://www.streetinsider.com/Globe+Newswire/Definitive+Healthcare+Agrees+to+Be+Acquired+by+Advent/27498713.html"
-      ],
-      "horizon": "3–12 mois",
-      "risks": "Votes des actionnaires, notamment non affiliés, clôture visée au S1 2027, échec possible, perte de l'exposition future après retrait."
-    },
-    {
-      "id": "2026-12-21-crbg-eqh-merger-approvals",
-      "published_at": "2026-12-21T11:45:00Z",
-      "title": "Corebridge / Equitable : autorisations de fusion obtenues",
-      "summary": "Les deux assureurs annoncent l'obtention de toutes les autorisations et consentements requis pour leur fusion en actions. Clôture prévue le 1er janvier 2027 et cotation EQF prévue le 4 janvier. Échelle accrue en assurance et gestion d'actifs, potentiel de synergies et effets sur AllianceBernstein.",
-      "priority": "high",
-      "ticker": "NYSE:CRBG / NYSE:EQH",
-      "sources": [
-        "https://www.streetinsider.com/Business+Wire/Corebridge+Financial+and+Equitable+Holdings+Receive+All+Required+Approvals+and+Consents;+Merger+Transaction+Expected+to+Close+on+January+1,+2027/27498683.html",
-        "https://www.sec.gov/Archives/edgar/data/1889539/000114036126012088/ef20069348_425.htm"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Clôture effective, intégration, fonds propres, risques de crédit et passifs d'assurance, synergies."
-    },
-    {
-      "id": "2026-12-21-mynd-netdragon-equity-settlement",
-      "published_at": "2026-12-21T11:45:00Z",
-      "title": "Mynd.ai : projet de règlement de dette en actions de 12,5 M USD",
-      "summary": "Accord conditionnel avec NetDragon, actionnaire majoritaire, prévoyant le règlement en actions plutôt qu'en numéraire de 12,5 M USD. Allège potentiellement la pression de liquidité mais dilue les autres actionnaires.",
-      "priority": "medium",
-      "ticker": "NYSE American:MYND",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/myndai-announces-agreement-with-majority-shareholder-netdragon-on-proposed-12-5-million-equity-settlement-demonstrates-continued-support-and-commitment-to-the-company-302972362.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Autorisations, transaction stratégique connexe, échéance du 31 mars 2027 et maintien possible de la dette en numéraire si échec."
-    },
-    {
-      "id": "2026-12-21-alm-sangdong-commissioning",
-      "published_at": "2026-12-21T11:30:00Z",
-      "title": "Almonty : mise en service industrielle de Sangdong",
-      "summary": "Le concentrateur de tungstène sud-coréen a fonctionné 7 jours en continu, à 55 % du débit nominal et avec un concentré à 58 % WO3 contre 60 % visés. Plus de 90 % de la phase I est contractualisée sur 21 ans selon la société. Ce jalon réduit le risque industriel et diversifie l'approvisionnement hors Chine.",
-      "priority": "high",
-      "ticker": "NASDAQ:ALM",
-      "sources": [
-        "https://www.streetinsider.com/Business+Wire/Almonty%E2%80%99s+Sangdong+Processing+Plant+Achieves+Continuous+247+Operation,+Reaching+Steady+State+as+Commissioning+Concludes/27498636.html",
-        "https://almonty.com/almontys-sangdong-processing-plant-receives-final-operational-certification/"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Montée en cadence, récupération métallurgique, débit nominal, livraisons et flux de trésorerie à vérifier."
     }
   ]
 }

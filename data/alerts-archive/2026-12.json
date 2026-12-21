@@ -2,6 +2,74 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-mlys-lohypto-fda",
+      "published_at": "2026-12-21T12:00:00Z",
+      "title": "Mineralys Therapeutics : autorisation américaine de Lohypto",
+      "summary": "Mineralys annonce l'approbation FDA du lorundrostat en association pour l'hypertension insuffisamment contrôlée. Lancement américain prévu début janvier 2027, passage de la R&D aux ventes de produits.",
+      "priority": "high",
+      "ticker": "NASDAQ:MLYS",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/21/3425021/0/en/fda-approves-mineralys-therapeutics-lohypto-lorundrostat-for-adults-with-hypertension-not-adequately-controlled-on-other-antihypertensive-medications.html",
+        "https://ir.mineralystx.com/sec-filings/all-sec-filings/content/0001933414-26-000144/mlys-20260930.htm"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Remboursement, adoption médicale, concurrence, coûts commerciaux, hyperkaliémie et autres effets indésirables; vérifier le lancement et les ventes."
+    },
+    {
+      "id": "2026-12-21-dh-advent-buyout",
+      "published_at": "2026-12-21T11:55:00Z",
+      "title": "Definitive Healthcare : accord de rachat par Advent",
+      "summary": "Accord de retrait de cote à 1,15 USD en numéraire par action non affiliée, contre 1,02 USD dans la proposition antérieure; prime annoncée de 27 % par rapport au cours de référence non affecté du 1er septembre, et non au cours actuel.",
+      "priority": "high",
+      "ticker": "NASDAQ:DH",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Definitive+Healthcare+Agrees+to+Be+Acquired+by+Advent/27498713.html"
+      ],
+      "horizon": "3–12 mois",
+      "risks": "Votes des actionnaires, notamment non affiliés, clôture visée au S1 2027, échec possible, perte de l'exposition future après retrait."
+    },
+    {
+      "id": "2026-12-21-crbg-eqh-merger-approvals",
+      "published_at": "2026-12-21T11:45:00Z",
+      "title": "Corebridge / Equitable : autorisations de fusion obtenues",
+      "summary": "Les deux assureurs annoncent l'obtention de toutes les autorisations et consentements requis pour leur fusion en actions. Clôture prévue le 1er janvier 2027 et cotation EQF prévue le 4 janvier. Échelle accrue en assurance et gestion d'actifs, potentiel de synergies et effets sur AllianceBernstein.",
+      "priority": "high",
+      "ticker": "NYSE:CRBG / NYSE:EQH",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Corebridge+Financial+and+Equitable+Holdings+Receive+All+Required+Approvals+and+Consents;+Merger+Transaction+Expected+to+Close+on+January+1,+2027/27498683.html",
+        "https://www.sec.gov/Archives/edgar/data/1889539/000114036126012088/ef20069348_425.htm"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Clôture effective, intégration, fonds propres, risques de crédit et passifs d'assurance, synergies."
+    },
+    {
+      "id": "2026-12-21-mynd-netdragon-equity-settlement",
+      "published_at": "2026-12-21T11:45:00Z",
+      "title": "Mynd.ai : projet de règlement de dette en actions de 12,5 M USD",
+      "summary": "Accord conditionnel avec NetDragon, actionnaire majoritaire, prévoyant le règlement en actions plutôt qu'en numéraire de 12,5 M USD. Allège potentiellement la pression de liquidité mais dilue les autres actionnaires.",
+      "priority": "medium",
+      "ticker": "NYSE American:MYND",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/myndai-announces-agreement-with-majority-shareholder-netdragon-on-proposed-12-5-million-equity-settlement-demonstrates-continued-support-and-commitment-to-the-company-302972362.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Autorisations, transaction stratégique connexe, échéance du 31 mars 2027 et maintien possible de la dette en numéraire si échec."
+    },
+    {
+      "id": "2026-12-21-alm-sangdong-commissioning",
+      "published_at": "2026-12-21T11:30:00Z",
+      "title": "Almonty : mise en service industrielle de Sangdong",
+      "summary": "Le concentrateur de tungstène sud-coréen a fonctionné 7 jours en continu, à 55 % du débit nominal et avec un concentré à 58 % WO3 contre 60 % visés. Plus de 90 % de la phase I est contractualisée sur 21 ans selon la société. Ce jalon réduit le risque industriel et diversifie l'approvisionnement hors Chine.",
+      "priority": "high",
+      "ticker": "NASDAQ:ALM",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Almonty%E2%80%99s+Sangdong+Processing+Plant+Achieves+Continuous+247+Operation,+Reaching+Steady+State+as+Commissioning+Concludes/27498636.html",
+        "https://almonty.com/almontys-sangdong-processing-plant-receives-final-operational-certification/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Montée en cadence, récupération métallurgique, débit nominal, livraisons et flux de trésorerie à vérifier."
+    },
+    {
       "id": "2026-12-21-gmin-gurupi-pea",
       "published_at": "2026-12-21T11:30:00Z",
       "title": "G Mining Ventures : étude préliminaire du projet aurifère Gurupi",
