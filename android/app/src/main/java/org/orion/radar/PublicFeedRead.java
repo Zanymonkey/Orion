@@ -28,6 +28,7 @@ final class PublicFeedRead extends FilterInputStream {
         check();
         int result = in.read();
         check();
+        if (result < -1 || result > 255) throw new IOException("Invalid public feed byte");
         return result;
     }
 
@@ -35,6 +36,7 @@ final class PublicFeedRead extends FilterInputStream {
         check();
         int result = in.read(b, off, len);
         check();
+        if (result < -1 || result > len) throw new IOException("Invalid public feed read length");
         if (len > 0 && result == 0) throw new IOException("Public feed made no progress");
         return result;
     }

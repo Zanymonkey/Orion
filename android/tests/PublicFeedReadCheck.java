@@ -50,6 +50,26 @@ public final class PublicFeedReadCheck {
         reject(() -> zero.read(buffer));
         Thread.currentThread().interrupt();
         try { reject(zero::read); } finally { Thread.interrupted(); }
-        System.out.println("PublicFeedRead: 12 checks passed");
+        for (int result : new int[]{-2, 256, Integer.MAX_VALUE}) {
+            InputStream invalid = new InputStream() {
+                @Override public int read() { return result; }
+            };
+            PublicFeedRead guarded = new PublicFeedRead(invalid, active::get, clock::get, 10);
+            reject(guarded::read);
+        }
+        for (int result : new int[]{-2, 5, Integer.MAX_VALUE}) {
+            InputStream invalid = new InputStream() {
+                @Override public int read() { return -1; }
+                @Override public int read(byte[] b, int off, int len) { return result; }
+            };
+            PublicFeedRead guarded = new PublicFeedRead(invalid, active::get, clock::get, 10);
+            reject(() -> guarded.read(buffer, 2, 4));
+        }
+        try (PublicFeedRead valid = new PublicFeedRead(new ByteArrayInputStream(new byte[]{(byte) 255, 2, 3}), active::get, clock::get, 10)) {
+            check(valid.read() == 255);
+            check(valid.read(buffer, 2, 2) == 2 && buffer[2] == 2 && buffer[3] == 3);
+            check(valid.read(buffer) == -1);
+        }
+        System.out.println("PublicFeedRead: 21 checks passed");
     }
 }
