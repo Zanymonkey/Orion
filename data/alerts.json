@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T07:58:51Z",
+  "updated_at": "2026-12-21T09:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-21-adj-creditor-financing-amendments",
+      "published_at": "2026-12-21T09:32:00Z",
+      "title": "Adler Group : nouvelles modifications proposées aux financements",
+      "summary": "Adler sollicite l’accord des créanciers pour prolonger un financement 1.5L de 716 M€ jusqu’au 31 octobre 2030 au lieu du 31 décembre 2029, avec 10 M€ supplémentaires. Le groupe propose de subordonner 700 M€ de titres DE000A3L3AH7 sans échéance fixe pour les classer en capitaux propres IFRS, et de faciliter une éventuelle prolongation du financement 1L de 1,036 Md€. Cela pourrait donner du temps aux cessions immobilières mais modifie potentiellement les droits économiques des créanciers; le reclassement ne constitue pas un apport de liquidités.",
+      "priority": "high",
+      "ticker": "ETR:ADJ",
+      "sources": [
+        "https://www.eqs-news.com/news/ad-hoc/adler-group-s-a-adler-group-s-a-proposes-amendments-to-its-key-financing-arrangements/67ec7acb-7ff2-4879-8e38-c64a6b2398ff_en",
+        "https://www.adler-group.com/en/investors/shares-voting-securities-bonds/voting-securities-information"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Consentements et autres conditions non acquis; finalisation visée au T1 2027. Vérifier rang, coupons, recouvrement, liquidité réelle, valorisations et cessions berlinoises. Aucun désendettement en numéraire démontré."
+    },
+    {
+      "id": "2026-12-21-vme-virocap-derma-recall",
+      "published_at": "2026-12-21T09:20:00Z",
+      "title": "Viromed Medical : rappel réglementaire de dispositifs ViroCAP derma",
+      "summary": "Viromed annonce un rappel imposé par l’autorité du Schleswig-Holstein sur plusieurs centaines de dispositifs de classe I, dont la variante RUCK. La société conteste l’évaluation du risque mais applique le rappel et propose un remplacement par son appareil de classe IIa certifié MDR. La direction n’anticipe pas de charge financière significative; le coût réel et la confiance des distributeurs restent à vérifier. Concentration commerciale sur le produit de remplacement.",
+      "priority": "medium",
+      "ticker": "VME (Düsseldorf)",
+      "sources": [
+        "https://www.eqs-news.com/news/corporate/viromed-medical-ag-focuses-on-virocap-med-certified-as-class-iia-under-the-mdr-customers-receive-a-higher-grade-replacement-device/04cb1bba-5f5b-48b3-a3be-20c92c649fc5_en",
+        "https://www.viromed-medical-ag.de/firmendaten/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Coûts de remplacement, éventuels litiges, responsabilité produit, réputation, trésorerie et liquidité du titre. Vérifier le périmètre de l’ordre officiel, l’enregistrement OEM et les comptes suivants."
+    },
+    {
+      "id": "2026-12-21-kws-russia-sugarbeet-import-ban",
+      "published_at": "2026-12-21T09:15:00Z",
+      "title": "KWS SAAT : suspension des importations russes de semences de betterave en 2027",
+      "summary": "KWS indique avoir été informé de la suspension des quotas russes pour 2027. Cette activité représente environ 6 % des ventes et une rentabilité supérieure à la moyenne du groupe. La croissance organique prévue en 2026/27 passe de 3–5 % à 2–4 %, la marge EBITDA de 19–20 % paraît hors d’atteinte et une dépréciation non monétaire d’environ 13 M€ est anticipée. En 2027/28, le manque à gagner d’EBITDA pourrait atteindre plusieurs dizaines de millions d’euros. Risque de substitution locale et de fragmentation du marché des semences.",
+      "priority": "high",
+      "ticker": "ETR:KWS",
+      "sources": [
+        "https://www.eqs-news.com/news/ad-hoc/kws-saat-se-co-kgaa-kws-provides-information-on-the-impact-on-business-performance-and-forecasts-following-the-suspension-of-import-quotas-for-sugarbeet-seed-in-russia/55d76830-9f81-4993-a398-14679370eafd_en",
+        "https://interfax.com/newsroom/top-stories/118770/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier le texte russe, les mesures compensatoires, la rentabilité hors Russie, les éventuels effets sur les rendements agricoles et les prochaines prévisions. Aucun retour des quotas garanti."
+    },
     {
       "id": "2026-12-21-bgeo-citadele-acquisition",
       "published_at": "2026-12-21T07:00:00Z",
@@ -669,46 +711,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Contrôle constitutionnel et promulgation, compensation non garantie, trésorerie 2027, trafic, difficultés de deux chantiers et exposition exacte des autres concessionnaires. Les montants sont des estimations de VINCI."
-    },
-    {
-      "id": "2026-12-18-cdi-agache-amf-waivers",
-      "published_at": "2026-12-18T20:42:00Z",
-      "title": "Christian Dior / LVMH : dérogations AMF et étape décisive de la fusion Agache",
-      "summary": "Christian Dior annonce les dérogations AMF aux offres publiques obligatoires qui résulteraient de la fusion-absorption d'Agache. Le projet reste soumis aux approbations des assemblées et des commandités. La transformation en commandite par actions entraînerait une offre publique de retrait en numéraire sur les titres Dior détenus par les minoritaires, sans retrait obligatoire; dépôt prévu en janvier 2027 et ouverture éventuelle au T1 2027. Le groupe familial détiendrait 98,04 % du capital de l'entité fusionnée. Le contrôle indirect de LVMH reste inchangé. Catalyseur de gouvernance et de liquidité pour les minoritaires.",
-      "priority": "medium",
-      "ticker": "EPA:CDI / EPA:MC",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374343-christian-dior-information-on-the-upcoming-implementation-of-the-contemplated-simplification/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Assemblée du 30 décembre, prix définitif de l'offre, avis d'équité, conformité AMF, faible flottant résiduel. Les dérogations sont rapportées par l'émetteur; décisions AMF non consultées directement. Aucun rendement d'arbitrage calculé."
-    },
-    {
-      "id": "2026-12-18-us-ieepa-small-importers-refunds",
-      "published_at": "2026-12-18T20:13:00Z",
-      "title": "États-Unis : accès élargi aux remboursements de droits IEEPA pour les petits importateurs",
-      "summary": "Selon Reuters, un accord judiciaire du 18 décembre prévoit d'ouvrir sous 60 jours le système électronique de remboursement à davantage d'importateurs, y compris ceux n'ayant pas engagé de recours individuel. Jusqu'à 30 Md USD pourraient être récupérés selon l'article, sans garantie du montant final. Les douanes avaient déjà remboursé 138 Md USD sur environ 166 Md USD collectés au 24 novembre. Effet potentiel sur la liquidité, les besoins en fonds de roulement et le crédit des PME importatrices, notamment distribution et composants industriels. Les droits imposés sous d'autres bases juridiques ne sont pas annulés par cet accord.",
-      "priority": "high",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/US%2Bagrees%2Bto%2Bextend%2BTrump%2Btariff%2Brefunds%2Bfor%2Bsmaller%2Bimporters/27495983.html",
-        "https://malaysia.news.yahoo.com/us-agrees-extend-trump-tariff-201338578.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Appel éventuel, règles d'éligibilité, calendrier de traitement, paiements effectifs, contrats avec fournisseurs et droits de douane encore applicables. Accord judiciaire non consulté directement; montant potentiel et non garanti."
-    },
-    {
-      "id": "2026-12-18-bolivia-investment-law-enactment",
-      "published_at": "2026-12-18T20:12:00Z",
-      "title": "Bolivie : promulgation du nouveau cadre des investissements",
-      "summary": "Reuters et la presse bolivienne rapportent la promulgation le 18 décembre de la loi sur les investissements, après approbation parlementaire. Le texte prévoit notamment des garanties patrimoniales, un arbitrage des litiges et, selon Reuters, des crédits fiscaux de 25 à 50 % pour projets éligibles, des reports de TVA jusqu'à 60 mois et des contrats de stabilité jusqu'à 30 ans. Le programme FMI de 1,9 Md USD accompagne les réformes; un décaissement immédiat de 214 M USD a été autorisé la veille selon Reuters. Potentiel de réactivation de l'investissement productif et de diversification des financements; exposition indirecte aux ressources naturelles, infrastructures et dette souveraine.",
-      "priority": "medium",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Bolivia%2Bpasses%2Binvestment%2Blaw%2Baimed%2Bat%2Battracting%2Bprivate%2Bcapital/27495979.html",
-        "https://eldeber.com.bo/pais/paz-promulga-ley-inversiones-busca-capitales-empleo_1797618887/?amp=",
-        "https://media.economiayfinanzas.gob.bo/node/25331"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Texte promulgué intégral non consulté, décrets d'application, éligibilité sectorielle, réserves en devises, stabilité politique, sécurité juridique et réformes FMI. Aucun nouveau projet minier ni financement privé confirmé."
     }
   ]
 }

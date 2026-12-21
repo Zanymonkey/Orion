@@ -2,6 +2,46 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-cdi-agache-amf-waivers",
+      "published_at": "2026-12-18T20:42:00Z",
+      "title": "Christian Dior / LVMH : dérogations AMF et étape décisive de la fusion Agache",
+      "summary": "Christian Dior annonce les dérogations AMF aux offres publiques obligatoires qui résulteraient de la fusion-absorption d'Agache. Le projet reste soumis aux approbations des assemblées et des commandités. La transformation en commandite par actions entraînerait une offre publique de retrait en numéraire sur les titres Dior détenus par les minoritaires, sans retrait obligatoire; dépôt prévu en janvier 2027 et ouverture éventuelle au T1 2027. Le groupe familial détiendrait 98,04 % du capital de l'entité fusionnée. Le contrôle indirect de LVMH reste inchangé. Catalyseur de gouvernance et de liquidité pour les minoritaires.",
+      "priority": "medium",
+      "ticker": "EPA:CDI / EPA:MC",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374343-christian-dior-information-on-the-upcoming-implementation-of-the-contemplated-simplification/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Assemblée du 30 décembre, prix définitif de l'offre, avis d'équité, conformité AMF, faible flottant résiduel. Les dérogations sont rapportées par l'émetteur; décisions AMF non consultées directement. Aucun rendement d'arbitrage calculé."
+    },
+    {
+      "id": "2026-12-18-us-ieepa-small-importers-refunds",
+      "published_at": "2026-12-18T20:13:00Z",
+      "title": "États-Unis : accès élargi aux remboursements de droits IEEPA pour les petits importateurs",
+      "summary": "Selon Reuters, un accord judiciaire du 18 décembre prévoit d'ouvrir sous 60 jours le système électronique de remboursement à davantage d'importateurs, y compris ceux n'ayant pas engagé de recours individuel. Jusqu'à 30 Md USD pourraient être récupérés selon l'article, sans garantie du montant final. Les douanes avaient déjà remboursé 138 Md USD sur environ 166 Md USD collectés au 24 novembre. Effet potentiel sur la liquidité, les besoins en fonds de roulement et le crédit des PME importatrices, notamment distribution et composants industriels. Les droits imposés sous d'autres bases juridiques ne sont pas annulés par cet accord.",
+      "priority": "high",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/US%2Bagrees%2Bto%2Bextend%2BTrump%2Btariff%2Brefunds%2Bfor%2Bsmaller%2Bimporters/27495983.html",
+        "https://malaysia.news.yahoo.com/us-agrees-extend-trump-tariff-201338578.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Appel éventuel, règles d'éligibilité, calendrier de traitement, paiements effectifs, contrats avec fournisseurs et droits de douane encore applicables. Accord judiciaire non consulté directement; montant potentiel et non garanti."
+    },
+    {
+      "id": "2026-12-18-bolivia-investment-law-enactment",
+      "published_at": "2026-12-18T20:12:00Z",
+      "title": "Bolivie : promulgation du nouveau cadre des investissements",
+      "summary": "Reuters et la presse bolivienne rapportent la promulgation le 18 décembre de la loi sur les investissements, après approbation parlementaire. Le texte prévoit notamment des garanties patrimoniales, un arbitrage des litiges et, selon Reuters, des crédits fiscaux de 25 à 50 % pour projets éligibles, des reports de TVA jusqu'à 60 mois et des contrats de stabilité jusqu'à 30 ans. Le programme FMI de 1,9 Md USD accompagne les réformes; un décaissement immédiat de 214 M USD a été autorisé la veille selon Reuters. Potentiel de réactivation de l'investissement productif et de diversification des financements; exposition indirecte aux ressources naturelles, infrastructures et dette souveraine.",
+      "priority": "medium",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Bolivia%2Bpasses%2Binvestment%2Blaw%2Baimed%2Bat%2Battracting%2Bprivate%2Bcapital/27495979.html",
+        "https://eldeber.com.bo/pais/paz-promulga-ley-inversiones-busca-capitales-empleo_1797618887/?amp=",
+        "https://media.economiayfinanzas.gob.bo/node/25331"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Texte promulgué intégral non consulté, décrets d'application, éligibilité sectorielle, réserves en devises, stabilité politique, sécurité juridique et réformes FMI. Aucun nouveau projet minier ni financement privé confirmé."
+    },
+    {
       "id": "2026-12-18-cttt-compensation-options-rsu",
       "published_at": "2026-12-18T19:15:00Z",
       "title": "Critical Infrastructure Technologies : 13,8 millions de titres potentiels de rémunération",
