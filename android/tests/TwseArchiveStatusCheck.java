@@ -28,12 +28,23 @@ final class TwseArchiveStatusCheck {
         }
         check(TwseArchiveStatus.read(Map.of("enabled", true, "attempt", previous), today)
                 .compact().contains("non confirmé"));
-        for (Object day : new Object[]{"2026-12-19", "2026-02-30", "bad", 20261217}) {
+        for (Object day : new Object[]{"2026-12-19", "2026-02-30", "bad", 20261217, "0000-12-31", "-0001-12-31", "+2026-12-17", "+10000-01-01"}) {
             var state = TwseArchiveStatus.read(Map.of("enabled", true, "attempt", day, "result", "2"), today);
             check(state.invalid() && state.compact().equals("Auto : état illisible"));
+            check(!TwseArchiveStatus.canAttempt(Map.of("enabled", true, "attempt", day), today));
         }
         check(TwseArchiveStatus.read(null, today).invalid());
         check(TwseArchiveStatus.read(Map.of("enabled", true), null).invalid());
+        check(TwseArchiveStatus.canAttempt(Map.of("enabled", true), today));
+        check(TwseArchiveStatus.canAttempt(Map.of("enabled", true, "attempt", previous), today));
+        check(!TwseArchiveStatus.canAttempt(Map.of("enabled", true, "attempt", today.toString()), today));
+        check(!TwseArchiveStatus.canAttempt(Map.of("enabled", false), today));
+        check(!TwseArchiveStatus.canAttempt(Map.of("enabled", "true"), today));
+        for (int year : new int[]{-1, 0, 10000}) {
+            LocalDate invalid = LocalDate.of(year, 1, 1);
+            check(TwseArchiveStatus.read(Map.of("enabled", true), invalid).invalid());
+            check(!TwseArchiveStatus.canAttempt(Map.of("enabled", true), invalid));
+        }
         System.out.println("TWSE archive status checks passed");
     }
 }
