@@ -24,6 +24,24 @@ public final class PositionCurrencyCheck {
         check(HistorySelection.pilotCurrency("xtai:2330").isEmpty());
         check(HistorySelection.pilotCurrency("XTAI:2330 ").isEmpty());
         check(HistorySelection.pilotCurrency(null).isEmpty());
+        check(HistorySelection.positionSymbol("XPAR:EF").equals("XPAR:EF"));
+        check(HistorySelection.positionSymbol(" Nasdaq:brk.b ").equals("NASDAQ:BRK.B"));
+        check(HistorySelection.positionSymbol("TEST:A/B-1_2").equals("TEST:A/B-1_2"));
+        check(HistorySelection.positionSymbol("A".repeat(16) + ":" + "B".repeat(32)).length() == 49);
+        check(HistorySelection.positionSymbol("A".repeat(17) + ":B").isEmpty());
+        check(HistorySelection.positionSymbol("A:" + "B".repeat(33)).isEmpty());
+        check(HistorySelection.positionSymbol("NYSE American:FA").isEmpty());
+        check(HistorySelection.key("NYSE American", "FA").equals("NYSE American:FA"));
+        check(HistorySelection.positionSymbol("FA").isEmpty());
+        check(HistorySelection.positionSymbol("A:B:C").isEmpty());
+        check(HistorySelection.positionSymbol(":B").isEmpty());
+        check(HistorySelection.positionSymbol("A:").isEmpty());
+        check(HistorySelection.positionSymbol("A:B C").isEmpty());
+        check(HistorySelection.positionSymbol("A:ß").isEmpty());
+        check(HistorySelection.positionSymbol(null).isEmpty());
+        check(HistorySelection.positionSymbol("").isEmpty());
+        check(HistorySelection.acceptsCurrency("", "xtai:2330", "TWD"));
+        check(!HistorySelection.acceptsCurrency("", "xtai:2330", "USD"));
         System.out.println(count + " position currency checks passed");
     }
 }

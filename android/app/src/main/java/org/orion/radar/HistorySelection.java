@@ -14,6 +14,15 @@ final class HistorySelection {
         return expected == null || expected.isEmpty() || expected.equals(actual);
     }
 
+    // A declared analysis key can be wider than the existing position format.
+    // Only ASCII case normalization is allowed; never guess a market alias.
+    static String positionSymbol(String declared) {
+        if (declared == null) return "";
+        String value = declared.trim();
+        if (!value.matches("[A-Za-z0-9._-]{1,16}:[A-Za-z0-9._/-]{1,32}")) return "";
+        return value.toUpperCase(java.util.Locale.ROOT);
+    }
+
     // Only the two individually verified pilot listings have a fixed unit.
     static String pilotCurrency(String key) {
         if ("XTAI:2330".equals(key) || "XTAI:2317".equals(key)) return "TWD";

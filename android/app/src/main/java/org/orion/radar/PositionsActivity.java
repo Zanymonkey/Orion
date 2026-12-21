@@ -54,7 +54,7 @@ public final class PositionsActivity extends Activity {
     }
 
     static Intent forHistory(Context context, PriceHistory history) {
-        if (!history.canAssociatePosition()) throw new IllegalArgumentException("Clôture brute documentée requise.");
+        if (!history.canAssociatePosition()) throw new IllegalArgumentException("Clôture brute documentée et identifiant de position compatibles requis.");
         PriceResearch.Bar last = history.bars().get(history.bars().size() - 1);
         return new Intent(context, PositionsActivity.class).putExtra("symbol", history.symbol())
                 .putExtra("currency", history.currency()).putExtra("close", last.close()).putExtra("rawHistory", true)
@@ -160,7 +160,7 @@ public final class PositionsActivity extends Activity {
         if (!intent.hasExtra("sha256")) return;
         try {
             PositionBook.Asset candidate = new PositionBook.Asset(
-                    intent.getStringExtra("symbol").trim().toUpperCase(Locale.ROOT), intent.getStringExtra("currency"));
+                    HistorySelection.positionSymbol(intent.getStringExtra("symbol")), intent.getStringExtra("currency"));
             String currencyBlock = HistorySelection.positionCurrencyBlock(candidate.symbol(), candidate.currency());
             if (currencyBlock != null) {
                 status.setText(currencyBlock + " Association refusée.");
@@ -206,7 +206,7 @@ public final class PositionsActivity extends Activity {
 
     private void save() {
         try {
-            PositionBook.Asset asset = new PositionBook.Asset(symbol.getText().toString().trim().toUpperCase(Locale.ROOT),
+            PositionBook.Asset asset = new PositionBook.Asset(HistorySelection.positionSymbol(symbol.getText().toString()),
                     currency.getText().toString().trim().toUpperCase(Locale.ROOT));
             PositionBook.Position old = book.get(asset.key());
             String currencyBlock = HistorySelection.positionCurrencyBlock(asset.symbol(), asset.currency());
