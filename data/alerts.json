@@ -1,7 +1,166 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T09:58:51Z",
+  "updated_at": "2026-12-21T11:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-21-dh-advent-buyout",
+      "published_at": "2026-12-21T11:55:00Z",
+      "title": "Definitive Healthcare : accord de rachat par Advent",
+      "summary": "Accord de retrait de cote à 1,15 USD en numéraire par action non affiliée, contre 1,02 USD dans la proposition antérieure; prime annoncée de 27 % par rapport au cours de référence non affecté du 1er septembre, et non au cours actuel.",
+      "priority": "high",
+      "ticker": "NASDAQ:DH",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Definitive+Healthcare+Agrees+to+Be+Acquired+by+Advent/27498713.html"
+      ],
+      "horizon": "3–12 mois",
+      "risks": "Votes des actionnaires, notamment non affiliés, clôture visée au S1 2027, échec possible, perte de l'exposition future après retrait."
+    },
+    {
+      "id": "2026-12-21-crbg-eqh-merger-approvals",
+      "published_at": "2026-12-21T11:45:00Z",
+      "title": "Corebridge / Equitable : autorisations de fusion obtenues",
+      "summary": "Les deux assureurs annoncent l'obtention de toutes les autorisations et consentements requis pour leur fusion en actions. Clôture prévue le 1er janvier 2027 et cotation EQF prévue le 4 janvier. Échelle accrue en assurance et gestion d'actifs, potentiel de synergies et effets sur AllianceBernstein.",
+      "priority": "high",
+      "ticker": "NYSE:CRBG / NYSE:EQH",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Corebridge+Financial+and+Equitable+Holdings+Receive+All+Required+Approvals+and+Consents;+Merger+Transaction+Expected+to+Close+on+January+1,+2027/27498683.html",
+        "https://www.sec.gov/Archives/edgar/data/1889539/000114036126012088/ef20069348_425.htm"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Clôture effective, intégration, fonds propres, risques de crédit et passifs d'assurance, synergies."
+    },
+    {
+      "id": "2026-12-21-mynd-netdragon-equity-settlement",
+      "published_at": "2026-12-21T11:45:00Z",
+      "title": "Mynd.ai : projet de règlement de dette en actions de 12,5 M USD",
+      "summary": "Accord conditionnel avec NetDragon, actionnaire majoritaire, prévoyant le règlement en actions plutôt qu'en numéraire de 12,5 M USD. Allège potentiellement la pression de liquidité mais dilue les autres actionnaires.",
+      "priority": "medium",
+      "ticker": "NYSE American:MYND",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/myndai-announces-agreement-with-majority-shareholder-netdragon-on-proposed-12-5-million-equity-settlement-demonstrates-continued-support-and-commitment-to-the-company-302972362.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Autorisations, transaction stratégique connexe, échéance du 31 mars 2027 et maintien possible de la dette en numéraire si échec."
+    },
+    {
+      "id": "2026-12-21-alm-sangdong-commissioning",
+      "published_at": "2026-12-21T11:30:00Z",
+      "title": "Almonty : mise en service industrielle de Sangdong",
+      "summary": "Le concentrateur de tungstène sud-coréen a fonctionné 7 jours en continu, à 55 % du débit nominal et avec un concentré à 58 % WO3 contre 60 % visés. Plus de 90 % de la phase I est contractualisée sur 21 ans selon la société. Ce jalon réduit le risque industriel et diversifie l'approvisionnement hors Chine.",
+      "priority": "high",
+      "ticker": "NASDAQ:ALM",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Almonty%E2%80%99s+Sangdong+Processing+Plant+Achieves+Continuous+247+Operation,+Reaching+Steady+State+as+Commissioning+Concludes/27498636.html",
+        "https://almonty.com/almontys-sangdong-processing-plant-receives-final-operational-certification/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Montée en cadence, récupération métallurgique, débit nominal, livraisons et flux de trésorerie à vérifier."
+    },
+    {
+      "id": "2026-12-21-gmin-gurupi-pea",
+      "published_at": "2026-12-21T11:30:00Z",
+      "title": "G Mining Ventures : étude préliminaire du projet aurifère Gurupi",
+      "summary": "Étude économique préliminaire au Brésil : production moyenne projetée de 200 000 oz/an sur 11 ans, investissement initial net de 923 M USD et VAN après impôt de 1,995 Md USD à 5 %, TRI de 32,6 % avec hypothèse de 3 600 USD/oz. Il ne s'agit pas d'un cours actuel ni de résultats réalisés.",
+      "priority": "medium",
+      "ticker": "TSX:GMIN",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/G+Mining+Ventures+Announces+Positive+Preliminary+Economic+Assessment+for+Gurupi+Gold+Project+in+Brazil+with+US$2.0+Billion+After-Tax+NPV+and+33%25+IRR/27498634.html"
+      ],
+      "horizon": "2–6 ans",
+      "risks": "Ressources inférées, non réserves; permis, financement, faisabilité, coûts, sensibilité au prix de l'or; production visée en 2032."
+    },
+    {
+      "id": "2026-12-21-hmmc-refinancing",
+      "published_at": "2026-12-21T11:30:00Z",
+      "title": "Hemlo Mining : refinancement de 250 M USD",
+      "summary": "Refinancement achevé par une ligne renouvelable de 250 M USD, remplaçant une ligne de 100 M USD et un prêt de 150 M USD. 135 M USD tirés, échéance décembre 2030, baisse de marge de 25 points de base et suppression de certains remboursements obligatoires. Flexibilité accrue.",
+      "priority": "medium",
+      "ticker": "TSX:HMMC",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Hemlo+Mining+Completes+US$250+Million+Credit+Facility+Refinancing/27498637.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Le refinancement ne garantit pas de désendettement; vérifier clauses, flux miniers, cours de l'or et coûts."
+    },
+    {
+      "id": "2026-12-21-anna-banco-bpm-loan",
+      "published_at": "2026-12-21T11:20:00Z",
+      "title": "AleAnna : crédit de 30 M€ pour le gaz italien",
+      "summary": "Facilité initiale de prêt senior garanti de 30 M€ avec Banco BPM pour soutenir les actifs gaziers conventionnels italiens, dont Longanesi et Gradizza. Capacité de financement accrue pour la production locale.",
+      "priority": "medium",
+      "ticker": "NASDAQ:ANNA",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/AleAnna,+Inc.+Announces+%E2%82%AC30+Million+Senior+Secured+Term+Loan+Facility+with+Banco+BPM+to+Support+Conventional+Gas+Growth+in+Italy/27498583.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Conditions de tirage, sûretés, prix du gaz, permis, production et service de dette."
+    },
+    {
+      "id": "2026-12-21-uuuu-australian-monazite",
+      "published_at": "2026-12-21T11:15:00Z",
+      "title": "Energy Fuels : contrat australien de monazite",
+      "summary": "Achat d'environ 1 048 tonnes de monazite australienne, livraison prévue début 2027, pour alimenter la séparation en Utah puis une chaîne d'alliages et d'aimants hors Chine. Jalon d'approvisionnement distinct du projet européen annoncé précédemment.",
+      "priority": "medium",
+      "ticker": "NYSE American:UUUU / TSX:EFR",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Energy+Fuels+Announces+Australian+Monazite+Purchase+Agreement+to+Support+Rare+Earth+Magnet+Supply+Chain/27498567.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Volumes industriels, coûts, rendements, autorisations, intégration et finalisation des opérations aval."
+    },
+    {
+      "id": "2026-12-21-zdc-us-grocery-contract",
+      "published_at": "2026-12-21T11:01:00Z",
+      "title": "Zedcor : contrat américain de trois ans pour au moins 600 tours",
+      "summary": "Contrat de trois ans avec un grand distributeur alimentaire américain non nommé, pour au moins 600 tours de surveillance mobile et environ 50 unités ZBox. Déploiement prévu en 2027; le montant n'est pas communiqué. Visibilité commerciale accrue pour cette petite capitalisation.",
+      "priority": "medium",
+      "ticker": "TSXV:ZDC",
+      "sources": [
+        "https://www.newsfilecorp.com/release/329533",
+        "https://www.streetinsider.com/Newsfile/Zedcor+Inc.+Announces+Three-Year+Enterprise+Agreement+with+Major+U.S.+Grocery+Retailer+for+a+Minimum+of+600+MobileyeZ(TM)+Security+Towers+and+50+ZBox+Units/27498295.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Prix, marges, investissement en flotte, calendrier, concentration client et liquidité du titre."
+    },
+    {
+      "id": "2026-12-21-ckx-jxo-placement",
+      "published_at": "2026-12-21T11:00:00Z",
+      "title": "CKX Lands : placement privé supplémentaire de 1,5 Md USD",
+      "summary": "Accords de placement pour le projet de transformation JXO, en plus du financement antérieur de 1 Md USD annoncé avec JPE. Modification majeure de la structure du capital; selon les hypothèses annoncées environ 86 millions de titres de base contre 447 millions pleinement dilués.",
+      "priority": "high",
+      "ticker": "NYSE American:CKX",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/CKX+Lands+and+Brad+Jacobs+Announce+Private+Placement+of+$1.5+Billion/27498270.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Dilution, faible flottant, votes, réalisation des financements et acquisitions futures; ne pas assimiler engagements à trésorerie disponible."
+    },
+    {
+      "id": "2026-12-21-dd-nelipak-acquisition",
+      "published_at": "2026-12-21T11:00:00Z",
+      "title": "DuPont : acquisition de Nelipak pour 1,625 Md USD",
+      "summary": "Accord d'acquisition en numéraire du spécialiste des emballages médicaux, environ 550 M USD de CA pro forma 2026 selon l'annonce. Renforce l'exposition à la santé; valorisation annoncée d'environ 15 fois l'EBITDA ajusté prévisionnel, 12 fois synergies incluses.",
+      "priority": "high",
+      "ticker": "NYSE:DD",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/DuPont+to+Acquire+Nelipak%C2%AE+Healthcare+Packaging/27498275.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Autorisation, clôture visée au S2 2027, financement, prix payé, intégration et synergies non garanties."
+    },
+    {
+      "id": "2026-12-21-nesr-kuwait-north-africa-contracts",
+      "published_at": "2026-12-21T11:00:00Z",
+      "title": "NESR : contrats de services pétroliers de 350 M USD",
+      "summary": "Contrats de coiled tubing et stimulation au Koweït et en Afrique du Nord, valeur annoncée de 350 M USD sur cinq ans. Visibilité commerciale accrue et signal de demande en services de production régionaux.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NESR",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/NESR+Secures+$350+Million+in+Coiled+Tubing+and+Stimulation+Contracts+Across+Kuwait+and+North+Africa/27498280.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Montants annuels non garantis; exécution, marges, paiement clients, risques politiques et opérationnels."
+    },
     {
       "id": "2026-12-21-adj-creditor-financing-amendments",
       "published_at": "2026-12-21T09:32:00Z",
@@ -45,6 +204,19 @@
       "risks": "Vérifier le texte russe, les mesures compensatoires, la rentabilité hors Russie, les éventuels effets sur les rendements agricoles et les prochaines prévisions. Aucun retour des quotas garanti."
     },
     {
+      "id": "2026-12-21-ajax-nueva-celti-option-delay",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Ajax Resources : acquisition du projet de cuivre Nueva Celti retardée",
+      "summary": "L’exercice de l’option d’achat est retardé par des formalités canadiennes. Un accord révisé est négocié pour permettre l’exploitation au sens d’opérateur du projet dès le 4 janvier 2027 et une option jusqu’à fin 2027. Prix envisagé de 145 000 USD inchangé, programme de forage de 3 000 m prévu en janvier sous conditions. Signal mixte pour cette petite société d’exploration de cuivre en Espagne.",
+      "priority": "medium",
+      "ticker": "AQSE:AJAX / OSL:AJAXR",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Nueva%2BCelti%2BCopper%2BProject%2BUpdate/27498038.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Accord définitif attendu avant fin décembre mais non signé, financement du forage, permis, résultats géologiques, liquidité. Aucune ressource minérale conforme à un standard international encore établie."
+    },
+    {
       "id": "2026-12-21-bgeo-citadele-acquisition",
       "published_at": "2026-12-21T07:00:00Z",
       "title": "Lion Finance Group : acquisition de Citadele pour environ 580 M€",
@@ -57,21 +229,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Autorisations BCE et régulateurs baltes, coût final, impact sur les fonds propres, intégration et qualité du crédit. Vérifier le financement, les options sur les 10 % restants et la rentabilité réelle."
-    },
-    {
-      "id": "2026-12-21-imb-fourth-altria-jt-proposal",
-      "published_at": "2026-12-21T07:00:00Z",
-      "title": "Imperial Brands : quatrième proposition de rachat d’Altria et Japan Tobacco",
-      "summary": "Le consortium propose 38,50 GBP en numéraire par action, contre 38 GBP le 16 décembre, plus des dividendes autorisés sous conditions. Proposition indicative non contraignante après trois rejets. Une opération redessinerait le marché mondial du tabac et pourrait entraîner une cession partielle de la participation indirecte dans Logista.",
-      "priority": "high",
-      "ticker": "LSE:IMB / NYSE:MO / TSE:2914",
-      "sources": [
-        "https://www.streetinsider.com/Business%2BWire/Altria%2BAnnounces%2BFurther%2BImproved%2BPossible%2BOffer%2Bfor%2BImperial%2BBrands%2Bplc/27498054.html",
-        "https://www.investegate.co.uk/announcement/rns/imperial-brands--imb/statement-re-possible-offer/9935081",
-        "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Aucune offre ferme garantie, réponse du conseil, concurrence, financement, fiscalité et coûts de séparation. Échéance réglementaire du 24 décembre 2026 à 17 h Londres sauf prolongation."
     },
     {
       "id": "2026-12-21-casino-plesio-lockup-delay",
@@ -87,17 +244,19 @@
       "risks": "Signature effective, modalités de restructuration, liquidité, rang et recouvrement des créances, dilution. Le report ne prouve ni défaut ni échec de la négociation."
     },
     {
-      "id": "2026-12-21-ajax-nueva-celti-option-delay",
+      "id": "2026-12-21-imb-fourth-altria-jt-proposal",
       "published_at": "2026-12-21T07:00:00Z",
-      "title": "Ajax Resources : acquisition du projet de cuivre Nueva Celti retardée",
-      "summary": "L’exercice de l’option d’achat est retardé par des formalités canadiennes. Un accord révisé est négocié pour permettre l’exploitation au sens d’opérateur du projet dès le 4 janvier 2027 et une option jusqu’à fin 2027. Prix envisagé de 145 000 USD inchangé, programme de forage de 3 000 m prévu en janvier sous conditions. Signal mixte pour cette petite société d’exploration de cuivre en Espagne.",
-      "priority": "medium",
-      "ticker": "AQSE:AJAX / OSL:AJAXR",
+      "title": "Imperial Brands : quatrième proposition de rachat d’Altria et Japan Tobacco",
+      "summary": "Le consortium propose 38,50 GBP en numéraire par action, contre 38 GBP le 16 décembre, plus des dividendes autorisés sous conditions. Proposition indicative non contraignante après trois rejets. Une opération redessinerait le marché mondial du tabac et pourrait entraîner une cession partielle de la participation indirecte dans Logista.",
+      "priority": "high",
+      "ticker": "LSE:IMB / NYSE:MO / TSE:2914",
       "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Nueva%2BCelti%2BCopper%2BProject%2BUpdate/27498038.html"
+        "https://www.streetinsider.com/Business%2BWire/Altria%2BAnnounces%2BFurther%2BImproved%2BPossible%2BOffer%2Bfor%2BImperial%2BBrands%2Bplc/27498054.html",
+        "https://www.investegate.co.uk/announcement/rns/imperial-brands--imb/statement-re-possible-offer/9935081",
+        "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85"
       ],
-      "horizon": "12–60 mois",
-      "risks": "Accord définitif attendu avant fin décembre mais non signé, financement du forage, permis, résultats géologiques, liquidité. Aucune ressource minérale conforme à un standard international encore établie."
+      "horizon": "6–36 mois",
+      "risks": "Aucune offre ferme garantie, réponse du conseil, concurrence, financement, fiscalité et coûts de séparation. Échéance réglementaire du 24 décembre 2026 à 17 h Londres sauf prolongation."
     },
     {
       "id": "2026-12-21-ker-valentino-impairment",
@@ -550,167 +709,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Tirages effectifs, dette nette, taux SOFR et marge, allocation du capital; consulter le prochain 8-K."
-    },
-    {
-      "id": "2026-12-18-hims-novo-glemway-distribution",
-      "published_at": "2026-12-18T22:10:00Z",
-      "title": "Hims & Hers : distribution du nouveau traitement Glemway de Novo",
-      "summary": "Hims & Hers annonce l'intégration de Glemway dans son offre américaine, avec expéditions prévues début janvier 2027. Cette mise en œuvre du partenariat existant constitue un débouché numérique pour Novo et une diversification de l'offre de Hims. L'approbation FDA elle-même date du 17 décembre et n'est pas nouvelle.",
-      "priority": "medium",
-      "ticker": "NYSE:HIMS / NYSE:NVO",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374454-hims-and-hers-adds-novo-s-glemway-to-weight-loss-offering-following-fda-approval/",
-        "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Disponibilité, conditions commerciales non divulguées, marges, concurrence, rétention et conformité; lancement effectif à vérifier."
-    },
-    {
-      "id": "2026-12-18-heps-voluntary-delisting",
-      "published_at": "2026-12-18T22:00:00Z",
-      "title": "Hepsiburada : projet de retrait volontaire du Nasdaq",
-      "summary": "Le conseil du groupe turc a approuvé le retrait de ses ADS et la désinscription SEC. Dépôt Form 25 visé vers le 28 décembre 2026 et retrait vers le 7 janvier 2027; le programme ADS doit également prendre fin. Aucune autre cotation ni négociation OTC n'est garantie, ce qui expose les minoritaires à une perte majeure de liquidité et de transparence.",
-      "priority": "high",
-      "ticker": "NASDAQ:HEPS",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374435-hepsiburada-announces-intent-to-delist-american-depositary-shares-from-nasdaq-and-deregister-with-the-sec/"
-      ],
-      "horizon": "Immédiat–24 mois",
-      "risks": "Calendrier Form 25 et Form 15, modalités du dépositaire, capacité de cession, liquidité et information financière après retrait."
-    },
-    {
-      "id": "2026-12-18-nzec-placement-close",
-      "published_at": "2026-12-18T22:00:00Z",
-      "title": "New Zealand Energy : financement du stockage gazier et des puits",
-      "summary": "Clôture du placement de 3 M CAD par émission de 8 571 428 actions à 0,35 CAD. Le capital atteint 64 441 614 actions; les fonds soutiennent le projet de stockage gazier Tariki, des interventions sur puits et la production durable de Tariki 5A. Les nouvelles actions représentent environ 13,3 % du capital après opération.",
-      "priority": "medium",
-      "ticker": "TSXV:NZ",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374446-new-zealand-energy-corp-closes-c-3-million-private-placement/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Acceptation définitive TSXV, exécution industrielle, capacité de stockage, production et nouveaux besoins de financement."
-    },
-    {
-      "id": "2026-12-18-luca-cozamin-technical-disclosure",
-      "published_at": "2026-12-18T21:30:00Z",
-      "title": "Luca Mining : avertissement réglementaire sur les prévisions de Cozamin",
-      "summary": "Après examen par la British Columbia Securities Commission, Luca demande de ne pas se fonder sur ses anciennes prévisions de production et analyses économiques de Cozamin, reposant sur une estimation historique, avant dépôt d'un rapport NI 43-101 visé au 1er mars 2027. L'acquisition annoncée en septembre comporte 290 M USD initiaux et jusqu'à 95 M USD différés ou conditionnels. Risque de réévaluation de la rentabilité et du financement de cet actif cuivre-argent.",
-      "priority": "high",
-      "ticker": "TSXV:LUCA / OTCQX:LUCMF",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374417-luca-mining-clarifies-technical-disclosure-related-to-the-cozamin-mine/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Rapport technique indépendant, ressources et réserves actualisées, hypothèses de coûts et de production, financement et réalisation de l'acquisition. Aucun défaut opérationnel ni baisse de réserves confirmé par cette annonce."
-    },
-    {
-      "id": "2026-12-18-mkl-enstar-adc-close",
-      "published_at": "2026-12-18T21:20:00Z",
-      "title": "Markel : finalisation de la couverture de réassurance Enstar",
-      "summary": "Clôture après autorisations d'une transaction couvrant des engagements d'assurance historiques. Réserves concernées de 4,8 Md USD et protection supplémentaire de 1,2 Md USD contre leur détérioration; prime de risque de 120 M USD. Réduction potentielle de la volatilité des résultats et du risque de capital, sans supprimer les engagements conservés.",
-      "priority": "high",
-      "ticker": "NYSE:MKL",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/markel-completes-previously-announced-transaction-with-enstar-302971838.html",
-        "https://stockanalysis.com/news/pr/374404-markel-completes-previously-announced-transaction-with-enstar/"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Développement des sinistres, limites de couverture, risque de contrepartie, traitement comptable et effet sur le capital réglementaire. Les termes financiers avaient été annoncés précédemment."
-    },
-    {
-      "id": "2026-12-18-hesm-revolver-conditional",
-      "published_at": "2026-12-18T21:05:00Z",
-      "title": "Hess Midstream : nouvelle facilité de crédit de 1,5 Md USD",
-      "summary": "Signature d'une facilité renouvelable d'environ cinq ans, dont l'effet dépend de la clôture de la transaction annoncée le 6 octobre. Elle doit refinancer la facilité actuelle et le prêt à terme ainsi que le paiement de 200 M USD à Chevron. La tarification reste cohérente avec les termes précédents. Flexibilité financière accrue pour les infrastructures pétrolières et gazières.",
-      "priority": "medium",
-      "ticker": "NYSE:HESM",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374371-hess-midstream-lp-enters-into-new-revolving-credit-facility/"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Clôture de la transaction au plus tard le 29 janvier 2027 sous peine d'extinction des engagements, taux, covenants, concentration commerciale et dette nette effective."
-    },
-    {
-      "id": "2026-12-18-srv-energy-infrastructure-policy-effective",
-      "published_at": "2026-12-18T21:05:00Z",
-      "title": "NXG Cushing : élargissement effectif du mandat du fonds énergétique",
-      "summary": "Le fonds fermé coté SRV élargit effectivement sa politique d'investissement aux infrastructures énergétiques au sens large. Au moins 80 % des actifs nets augmentés des emprunts d'investissement seront normalement exposés à ce secteur, incluant désormais électricité, stockage, nucléaire et équipements associés, ainsi que l'énergie traditionnelle. Exposition potentiellement différente du mandat antérieur centré sur le midstream.",
-      "priority": "medium",
-      "ticker": "NYSE:SRV",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374377-nxg-cushing-energy-infrastructure-fund-formerly-nxg-cushing-midstream-energy-fund-announces-effectiveness-of-fund-name-and-investment-policy-changes/"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Allocation réellement mise en œuvre, levier, dérivés, décote ou prime sur actif net, distributions et sensibilité aux taux. Modification annoncée précédemment, désormais effective."
-    },
-    {
-      "id": "2026-12-18-fang-double-eagle-close",
-      "published_at": "2026-12-18T21:01:00Z",
-      "title": "Diamondback Energy : clôture de l'acquisition Double Eagle",
-      "summary": "Finalisation de l'acquisition annoncée le 16 novembre, dont les termes initiaux prévoyaient 2,15 Md USD en numéraire et environ 15,56 millions d'actions, sous ajustements. Les actifs couvrent environ 176 000 acres nets dans le Midland Basin. Renforcement de l'inventaire de développement et de la consolidation du secteur pétrolier américain.",
-      "priority": "high",
-      "ticker": "NASDAQ:FANG",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374367-diamondback-energy-inc-announces-closing-of-double-eagle-acquisition/",
-        "https://www.diamondbackenergy.com/node/18196"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Prix du pétrole et du gaz, dette et dilution, coûts de développement, intégration et production réelle. Conditions finales ajustées non détaillées dans le communiqué de clôture."
-    },
-    {
-      "id": "2026-12-18-kod-504m-offering-close",
-      "published_at": "2026-12-18T21:00:00Z",
-      "title": "Kodiak Sciences : clôture d'une levée de 504 M USD",
-      "summary": "Clôture du placement de 4 millions d'actions à 126 USD, dont 521 739 via l'exercice intégral de l'option des souscripteurs. 504 M USD de produit brut. Renforcement de la capacité de financement des programmes ophtalmologiques avancés et dilution des actionnaires existants.",
-      "priority": "medium",
-      "ticker": "NASDAQ:KOD",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374363-kodiak-sciences-announces-closing-of-504-million-public-offering-of-common-stock-and-full-exercise-of-underwriters-option-to-purchase-additional-shares/"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Consommation de trésorerie, résultats cliniques, autorisations, concurrence et nombre total d'actions après émission. Les produits ne sont pas encore commercialisés."
-    },
-    {
-      "id": "2026-12-18-lhx-virginia-expansion-groundbreaking",
-      "published_at": "2026-12-18T21:00:00Z",
-      "title": "L3Harris : lancement des travaux d'une extension industrielle de plus de 1 Md USD",
-      "summary": "Début des travaux d'extension industrielle en Virginie, investissement annoncé supérieur à 1 Md USD et création attendue de plus de 350 emplois. Signal de mise en œuvre des investissements de défense américains et de demande potentielle pour la construction industrielle, les équipements et les services de qualification.",
-      "priority": "high",
-      "ticker": "NYSE:LHX",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374358-l3harris-breaks-ground-on-1-billion-virginia-expansion/"
-      ],
-      "horizon": "24–60 mois",
-      "risks": "Calendrier et dépassements de coûts, financement, recrutement, commandes effectives et budgets publics. Les retombées pour les fournisseurs ne sont pas des contrats confirmés."
-    },
-    {
-      "id": "2026-12-18-vlrs-bancomext-credit",
-      "published_at": "2026-12-18T21:00:00Z",
-      "title": "Volaris : financement bancaire jusqu'à 200 M USD sur neuf ans",
-      "summary": "Signature d'une facilité de crédit avec Bancomext, jusqu'à 200 M USD ou équivalent en pesos mexicains, d'une durée maximale de neuf ans. Amélioration potentielle du profil des échéances et de la souplesse financière de la compagnie aérienne mexicaine.",
-      "priority": "medium",
-      "ticker": "NYSE:VLRS / BMV:VOLAR.A",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374357-volaris-closed-a-financing-facility-of-up-to-us-200-million/"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Tirages effectifs, taux, garanties et covenants non détaillés, change, carburant et demande. La ligne ne constitue pas un encaissement intégral confirmé."
-    },
-    {
-      "id": "2026-12-18-dg-france-budget-tax-guidance-cut",
-      "published_at": "2026-12-18T20:45:00Z",
-      "title": "VINCI : abaissement des prévisions après adoption du budget français 2027",
-      "summary": "Après l'adoption parlementaire du budget, VINCI estime à 460 M EUR la charge rétroactive liée à la taxe sur les infrastructures de transport et à 180 M EUR la charge fiscale additionnelle à comptabiliser en 2026 au titre de la surtaxe des grandes entreprises (estimée à 365 M EUR au total). Ces charges seront payées en 2027. Le résultat opérationnel et le bénéfice net 2026 sont désormais attendus en baisse; objectif de flux de trésorerie disponible pouvant atteindre 6 Md EUR maintenu. Trafic autoroutier français attendu en baisse de 4 % et marge de construction en recul d'environ 100 points de base. Le groupe entend faire valoir ses droits à compensation. Risque indirect pour les autres concessionnaires français et leur crédit.",
-      "priority": "high",
-      "ticker": "EPA:DG",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374344-adjustment-of-full-year-guidance-for-2026-following-the-adoption-of-france-s-2027-finance-bill/",
-        "https://www.streetinsider.com/Reuters/French%2Bgovernment%2Bpasses%2Bbudget%2Bafter%2Bsurviving%2Ball%2Bno-confidence%2Bvotes/27496037.html",
-        "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Contrôle constitutionnel et promulgation, compensation non garantie, trésorerie 2027, trafic, difficultés de deux chantiers et exposition exacte des autres concessionnaires. Les montants sont des estimations de VINCI."
     }
   ]
 }

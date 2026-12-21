@@ -2,6 +2,167 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-hims-novo-glemway-distribution",
+      "published_at": "2026-12-18T22:10:00Z",
+      "title": "Hims & Hers : distribution du nouveau traitement Glemway de Novo",
+      "summary": "Hims & Hers annonce l'intégration de Glemway dans son offre américaine, avec expéditions prévues début janvier 2027. Cette mise en œuvre du partenariat existant constitue un débouché numérique pour Novo et une diversification de l'offre de Hims. L'approbation FDA elle-même date du 17 décembre et n'est pas nouvelle.",
+      "priority": "medium",
+      "ticker": "NYSE:HIMS / NYSE:NVO",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374454-hims-and-hers-adds-novo-s-glemway-to-weight-loss-offering-following-fda-approval/",
+        "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Disponibilité, conditions commerciales non divulguées, marges, concurrence, rétention et conformité; lancement effectif à vérifier."
+    },
+    {
+      "id": "2026-12-18-heps-voluntary-delisting",
+      "published_at": "2026-12-18T22:00:00Z",
+      "title": "Hepsiburada : projet de retrait volontaire du Nasdaq",
+      "summary": "Le conseil du groupe turc a approuvé le retrait de ses ADS et la désinscription SEC. Dépôt Form 25 visé vers le 28 décembre 2026 et retrait vers le 7 janvier 2027; le programme ADS doit également prendre fin. Aucune autre cotation ni négociation OTC n'est garantie, ce qui expose les minoritaires à une perte majeure de liquidité et de transparence.",
+      "priority": "high",
+      "ticker": "NASDAQ:HEPS",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374435-hepsiburada-announces-intent-to-delist-american-depositary-shares-from-nasdaq-and-deregister-with-the-sec/"
+      ],
+      "horizon": "Immédiat–24 mois",
+      "risks": "Calendrier Form 25 et Form 15, modalités du dépositaire, capacité de cession, liquidité et information financière après retrait."
+    },
+    {
+      "id": "2026-12-18-nzec-placement-close",
+      "published_at": "2026-12-18T22:00:00Z",
+      "title": "New Zealand Energy : financement du stockage gazier et des puits",
+      "summary": "Clôture du placement de 3 M CAD par émission de 8 571 428 actions à 0,35 CAD. Le capital atteint 64 441 614 actions; les fonds soutiennent le projet de stockage gazier Tariki, des interventions sur puits et la production durable de Tariki 5A. Les nouvelles actions représentent environ 13,3 % du capital après opération.",
+      "priority": "medium",
+      "ticker": "TSXV:NZ",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374446-new-zealand-energy-corp-closes-c-3-million-private-placement/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Acceptation définitive TSXV, exécution industrielle, capacité de stockage, production et nouveaux besoins de financement."
+    },
+    {
+      "id": "2026-12-18-luca-cozamin-technical-disclosure",
+      "published_at": "2026-12-18T21:30:00Z",
+      "title": "Luca Mining : avertissement réglementaire sur les prévisions de Cozamin",
+      "summary": "Après examen par la British Columbia Securities Commission, Luca demande de ne pas se fonder sur ses anciennes prévisions de production et analyses économiques de Cozamin, reposant sur une estimation historique, avant dépôt d'un rapport NI 43-101 visé au 1er mars 2027. L'acquisition annoncée en septembre comporte 290 M USD initiaux et jusqu'à 95 M USD différés ou conditionnels. Risque de réévaluation de la rentabilité et du financement de cet actif cuivre-argent.",
+      "priority": "high",
+      "ticker": "TSXV:LUCA / OTCQX:LUCMF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374417-luca-mining-clarifies-technical-disclosure-related-to-the-cozamin-mine/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Rapport technique indépendant, ressources et réserves actualisées, hypothèses de coûts et de production, financement et réalisation de l'acquisition. Aucun défaut opérationnel ni baisse de réserves confirmé par cette annonce."
+    },
+    {
+      "id": "2026-12-18-mkl-enstar-adc-close",
+      "published_at": "2026-12-18T21:20:00Z",
+      "title": "Markel : finalisation de la couverture de réassurance Enstar",
+      "summary": "Clôture après autorisations d'une transaction couvrant des engagements d'assurance historiques. Réserves concernées de 4,8 Md USD et protection supplémentaire de 1,2 Md USD contre leur détérioration; prime de risque de 120 M USD. Réduction potentielle de la volatilité des résultats et du risque de capital, sans supprimer les engagements conservés.",
+      "priority": "high",
+      "ticker": "NYSE:MKL",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/markel-completes-previously-announced-transaction-with-enstar-302971838.html",
+        "https://stockanalysis.com/news/pr/374404-markel-completes-previously-announced-transaction-with-enstar/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Développement des sinistres, limites de couverture, risque de contrepartie, traitement comptable et effet sur le capital réglementaire. Les termes financiers avaient été annoncés précédemment."
+    },
+    {
+      "id": "2026-12-18-hesm-revolver-conditional",
+      "published_at": "2026-12-18T21:05:00Z",
+      "title": "Hess Midstream : nouvelle facilité de crédit de 1,5 Md USD",
+      "summary": "Signature d'une facilité renouvelable d'environ cinq ans, dont l'effet dépend de la clôture de la transaction annoncée le 6 octobre. Elle doit refinancer la facilité actuelle et le prêt à terme ainsi que le paiement de 200 M USD à Chevron. La tarification reste cohérente avec les termes précédents. Flexibilité financière accrue pour les infrastructures pétrolières et gazières.",
+      "priority": "medium",
+      "ticker": "NYSE:HESM",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374371-hess-midstream-lp-enters-into-new-revolving-credit-facility/"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Clôture de la transaction au plus tard le 29 janvier 2027 sous peine d'extinction des engagements, taux, covenants, concentration commerciale et dette nette effective."
+    },
+    {
+      "id": "2026-12-18-srv-energy-infrastructure-policy-effective",
+      "published_at": "2026-12-18T21:05:00Z",
+      "title": "NXG Cushing : élargissement effectif du mandat du fonds énergétique",
+      "summary": "Le fonds fermé coté SRV élargit effectivement sa politique d'investissement aux infrastructures énergétiques au sens large. Au moins 80 % des actifs nets augmentés des emprunts d'investissement seront normalement exposés à ce secteur, incluant désormais électricité, stockage, nucléaire et équipements associés, ainsi que l'énergie traditionnelle. Exposition potentiellement différente du mandat antérieur centré sur le midstream.",
+      "priority": "medium",
+      "ticker": "NYSE:SRV",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374377-nxg-cushing-energy-infrastructure-fund-formerly-nxg-cushing-midstream-energy-fund-announces-effectiveness-of-fund-name-and-investment-policy-changes/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Allocation réellement mise en œuvre, levier, dérivés, décote ou prime sur actif net, distributions et sensibilité aux taux. Modification annoncée précédemment, désormais effective."
+    },
+    {
+      "id": "2026-12-18-fang-double-eagle-close",
+      "published_at": "2026-12-18T21:01:00Z",
+      "title": "Diamondback Energy : clôture de l'acquisition Double Eagle",
+      "summary": "Finalisation de l'acquisition annoncée le 16 novembre, dont les termes initiaux prévoyaient 2,15 Md USD en numéraire et environ 15,56 millions d'actions, sous ajustements. Les actifs couvrent environ 176 000 acres nets dans le Midland Basin. Renforcement de l'inventaire de développement et de la consolidation du secteur pétrolier américain.",
+      "priority": "high",
+      "ticker": "NASDAQ:FANG",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374367-diamondback-energy-inc-announces-closing-of-double-eagle-acquisition/",
+        "https://www.diamondbackenergy.com/node/18196"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Prix du pétrole et du gaz, dette et dilution, coûts de développement, intégration et production réelle. Conditions finales ajustées non détaillées dans le communiqué de clôture."
+    },
+    {
+      "id": "2026-12-18-kod-504m-offering-close",
+      "published_at": "2026-12-18T21:00:00Z",
+      "title": "Kodiak Sciences : clôture d'une levée de 504 M USD",
+      "summary": "Clôture du placement de 4 millions d'actions à 126 USD, dont 521 739 via l'exercice intégral de l'option des souscripteurs. 504 M USD de produit brut. Renforcement de la capacité de financement des programmes ophtalmologiques avancés et dilution des actionnaires existants.",
+      "priority": "medium",
+      "ticker": "NASDAQ:KOD",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374363-kodiak-sciences-announces-closing-of-504-million-public-offering-of-common-stock-and-full-exercise-of-underwriters-option-to-purchase-additional-shares/"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Consommation de trésorerie, résultats cliniques, autorisations, concurrence et nombre total d'actions après émission. Les produits ne sont pas encore commercialisés."
+    },
+    {
+      "id": "2026-12-18-lhx-virginia-expansion-groundbreaking",
+      "published_at": "2026-12-18T21:00:00Z",
+      "title": "L3Harris : lancement des travaux d'une extension industrielle de plus de 1 Md USD",
+      "summary": "Début des travaux d'extension industrielle en Virginie, investissement annoncé supérieur à 1 Md USD et création attendue de plus de 350 emplois. Signal de mise en œuvre des investissements de défense américains et de demande potentielle pour la construction industrielle, les équipements et les services de qualification.",
+      "priority": "high",
+      "ticker": "NYSE:LHX",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374358-l3harris-breaks-ground-on-1-billion-virginia-expansion/"
+      ],
+      "horizon": "24–60 mois",
+      "risks": "Calendrier et dépassements de coûts, financement, recrutement, commandes effectives et budgets publics. Les retombées pour les fournisseurs ne sont pas des contrats confirmés."
+    },
+    {
+      "id": "2026-12-18-vlrs-bancomext-credit",
+      "published_at": "2026-12-18T21:00:00Z",
+      "title": "Volaris : financement bancaire jusqu'à 200 M USD sur neuf ans",
+      "summary": "Signature d'une facilité de crédit avec Bancomext, jusqu'à 200 M USD ou équivalent en pesos mexicains, d'une durée maximale de neuf ans. Amélioration potentielle du profil des échéances et de la souplesse financière de la compagnie aérienne mexicaine.",
+      "priority": "medium",
+      "ticker": "NYSE:VLRS / BMV:VOLAR.A",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374357-volaris-closed-a-financing-facility-of-up-to-us-200-million/"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Tirages effectifs, taux, garanties et covenants non détaillés, change, carburant et demande. La ligne ne constitue pas un encaissement intégral confirmé."
+    },
+    {
+      "id": "2026-12-18-dg-france-budget-tax-guidance-cut",
+      "published_at": "2026-12-18T20:45:00Z",
+      "title": "VINCI : abaissement des prévisions après adoption du budget français 2027",
+      "summary": "Après l'adoption parlementaire du budget, VINCI estime à 460 M EUR la charge rétroactive liée à la taxe sur les infrastructures de transport et à 180 M EUR la charge fiscale additionnelle à comptabiliser en 2026 au titre de la surtaxe des grandes entreprises (estimée à 365 M EUR au total). Ces charges seront payées en 2027. Le résultat opérationnel et le bénéfice net 2026 sont désormais attendus en baisse; objectif de flux de trésorerie disponible pouvant atteindre 6 Md EUR maintenu. Trafic autoroutier français attendu en baisse de 4 % et marge de construction en recul d'environ 100 points de base. Le groupe entend faire valoir ses droits à compensation. Risque indirect pour les autres concessionnaires français et leur crédit.",
+      "priority": "high",
+      "ticker": "EPA:DG",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374344-adjustment-of-full-year-guidance-for-2026-following-the-adoption-of-france-s-2027-finance-bill/",
+        "https://www.streetinsider.com/Reuters/French%2Bgovernment%2Bpasses%2Bbudget%2Bafter%2Bsurviving%2Ball%2Bno-confidence%2Bvotes/27496037.html",
+        "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Contrôle constitutionnel et promulgation, compensation non garantie, trésorerie 2027, trafic, difficultés de deux chantiers et exposition exacte des autres concessionnaires. Les montants sont des estimations de VINCI."
+    },
+    {
       "id": "2026-12-18-cdi-agache-amf-waivers",
       "published_at": "2026-12-18T20:42:00Z",
       "title": "Christian Dior / LVMH : dérogations AMF et étape décisive de la fusion Agache",
