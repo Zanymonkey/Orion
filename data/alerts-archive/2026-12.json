@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-vme-virocap-derma-recall",
+      "published_at": "2026-12-21T09:20:00Z",
+      "title": "Viromed Medical : rappel réglementaire de dispositifs ViroCAP derma",
+      "summary": "Viromed annonce un rappel imposé par l’autorité du Schleswig-Holstein sur plusieurs centaines de dispositifs de classe I, dont la variante RUCK. La société conteste l’évaluation du risque mais applique le rappel et propose un remplacement par son appareil de classe IIa certifié MDR. La direction n’anticipe pas de charge financière significative; le coût réel et la confiance des distributeurs restent à vérifier. Concentration commerciale sur le produit de remplacement.",
+      "priority": "medium",
+      "ticker": "VME (Düsseldorf)",
+      "sources": [
+        "https://www.eqs-news.com/news/corporate/viromed-medical-ag-focuses-on-virocap-med-certified-as-class-iia-under-the-mdr-customers-receive-a-higher-grade-replacement-device/04cb1bba-5f5b-48b3-a3be-20c92c649fc5_en",
+        "https://www.viromed-medical-ag.de/firmendaten/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Coûts de remplacement, éventuels litiges, responsabilité produit, réputation, trésorerie et liquidité du titre. Vérifier le périmètre de l’ordre officiel, l’enregistrement OEM et les comptes suivants."
+    },
+    {
+      "id": "2026-12-21-kws-russia-sugarbeet-import-ban",
+      "published_at": "2026-12-21T09:15:00Z",
+      "title": "KWS SAAT : suspension des importations russes de semences de betterave en 2027",
+      "summary": "KWS indique avoir été informé de la suspension des quotas russes pour 2027. Cette activité représente environ 6 % des ventes et une rentabilité supérieure à la moyenne du groupe. La croissance organique prévue en 2026/27 passe de 3–5 % à 2–4 %, la marge EBITDA de 19–20 % paraît hors d’atteinte et une dépréciation non monétaire d’environ 13 M€ est anticipée. En 2027/28, le manque à gagner d’EBITDA pourrait atteindre plusieurs dizaines de millions d’euros. Risque de substitution locale et de fragmentation du marché des semences.",
+      "priority": "high",
+      "ticker": "ETR:KWS",
+      "sources": [
+        "https://www.eqs-news.com/news/ad-hoc/kws-saat-se-co-kgaa-kws-provides-information-on-the-impact-on-business-performance-and-forecasts-following-the-suspension-of-import-quotas-for-sugarbeet-seed-in-russia/55d76830-9f81-4993-a398-14679370eafd_en",
+        "https://interfax.com/newsroom/top-stories/118770/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier le texte russe, les mesures compensatoires, la rentabilité hors Russie, les éventuels effets sur les rendements agricoles et les prochaines prévisions. Aucun retour des quotas garanti."
+    },
+    {
       "id": "2026-12-21-ajax-nueva-celti-option-delay",
       "published_at": "2026-12-21T07:00:00Z",
       "title": "Ajax Resources : acquisition du projet de cuivre Nueva Celti retardée",

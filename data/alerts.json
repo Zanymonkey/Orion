@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T18:58:52Z",
+  "updated_at": "2026-12-21T19:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-21-ant-claude-opus-sonnet-5-6-launch",
+      "published_at": "2026-12-21T19:38:00Z",
+      "title": "Anthropic : lancement de Claude Opus et Sonnet 5.6",
+      "summary": "Reuters rapporte à 19 h 38 UTC le lancement des deux modèles, avec des capacités annoncées en programmation et tâches professionnelles améliorées, à tarifs inchangés. Le renforcement des restrictions sur certains usages de recherche IA accompagne le lancement. Signal de concurrence accrue sur les API et logiciels professionnels : une meilleure performance à prix constant peut favoriser les volumes mais accentuer la pression sur les marges, selon les coûts de calcul.",
+      "priority": "medium",
+      "ticker": "NASDAQ:ANT",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Anthropic%2Blaunches%2BClaude%2B5.6%2Bmodels%2Bwith%2Btighter%2Bsafeguards/27501607.html",
+        "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+        "https://www.anthropic.com/news/ipo-close?int_medium=2026-11-21&int_source=bussol"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Performances annoncées par l'entreprise, non validées indépendamment; adoption, coûts d'inférence, réactions concurrentes, restrictions d'usage et disponibilité réelle des API à vérifier. Communiqué de lancement original non accessible."
+    },
+    {
+      "id": "2026-12-21-us-s4035-prediction-markets-house-passage",
+      "published_at": "2026-12-21T19:34:00Z",
+      "title": "États-Unis : adoption parlementaire du DEATH BETS Act",
+      "summary": "Reuters rapporte à 19 h 34 UTC que la Chambre des représentants a adopté S.4035, déjà approuvé par le Sénat en novembre. Sous réserve de promulgation, le texte interdit aux plateformes de dérivés enregistrées au niveau fédéral certains contrats liés à la guerre, au terrorisme, aux assassinats ou aux décès. Le nouveau cadre réduirait l'univers de produits autorisés et le risque de certains abus, sans trancher le conflit de compétence relatif aux contrats sportifs.",
+      "priority": "medium",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/US%2BHouse%2Badopts%2Bban%2Bon%2Bprediction%2Bmarkets%2Bfor%2Bwar%2Band%2Bterrorism/27501588.html",
+        "https://apnews.com/article/6aca06ef931f6f0e6226e7f50007e0e9",
+        "https://rg.org/news/prediction-markets/house-schedules-death-bets-act-s4035-suspension-calendar-dec-21"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Signature présidentielle et mise en œuvre à vérifier. Portée limitée aux entités et contrats visés; effets sur volumes et revenus non chiffrés. Contentieux fédéraux et des États sur les contrats sportifs toujours distincts; texte officiel du Congrès inaccessible lors de la vérification."
+    },
     {
       "id": "2026-12-21-sec-finra-broad-street-srn-etf-fraud",
       "published_at": "2026-12-21T18:37:00Z",
@@ -648,34 +677,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Consentements et autres conditions non acquis; finalisation visée au T1 2027. Vérifier rang, coupons, recouvrement, liquidité réelle, valorisations et cessions berlinoises. Aucun désendettement en numéraire démontré."
-    },
-    {
-      "id": "2026-12-21-vme-virocap-derma-recall",
-      "published_at": "2026-12-21T09:20:00Z",
-      "title": "Viromed Medical : rappel réglementaire de dispositifs ViroCAP derma",
-      "summary": "Viromed annonce un rappel imposé par l’autorité du Schleswig-Holstein sur plusieurs centaines de dispositifs de classe I, dont la variante RUCK. La société conteste l’évaluation du risque mais applique le rappel et propose un remplacement par son appareil de classe IIa certifié MDR. La direction n’anticipe pas de charge financière significative; le coût réel et la confiance des distributeurs restent à vérifier. Concentration commerciale sur le produit de remplacement.",
-      "priority": "medium",
-      "ticker": "VME (Düsseldorf)",
-      "sources": [
-        "https://www.eqs-news.com/news/corporate/viromed-medical-ag-focuses-on-virocap-med-certified-as-class-iia-under-the-mdr-customers-receive-a-higher-grade-replacement-device/04cb1bba-5f5b-48b3-a3be-20c92c649fc5_en",
-        "https://www.viromed-medical-ag.de/firmendaten/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Coûts de remplacement, éventuels litiges, responsabilité produit, réputation, trésorerie et liquidité du titre. Vérifier le périmètre de l’ordre officiel, l’enregistrement OEM et les comptes suivants."
-    },
-    {
-      "id": "2026-12-21-kws-russia-sugarbeet-import-ban",
-      "published_at": "2026-12-21T09:15:00Z",
-      "title": "KWS SAAT : suspension des importations russes de semences de betterave en 2027",
-      "summary": "KWS indique avoir été informé de la suspension des quotas russes pour 2027. Cette activité représente environ 6 % des ventes et une rentabilité supérieure à la moyenne du groupe. La croissance organique prévue en 2026/27 passe de 3–5 % à 2–4 %, la marge EBITDA de 19–20 % paraît hors d’atteinte et une dépréciation non monétaire d’environ 13 M€ est anticipée. En 2027/28, le manque à gagner d’EBITDA pourrait atteindre plusieurs dizaines de millions d’euros. Risque de substitution locale et de fragmentation du marché des semences.",
-      "priority": "high",
-      "ticker": "ETR:KWS",
-      "sources": [
-        "https://www.eqs-news.com/news/ad-hoc/kws-saat-se-co-kgaa-kws-provides-information-on-the-impact-on-business-performance-and-forecasts-following-the-suspension-of-import-quotas-for-sugarbeet-seed-in-russia/55d76830-9f81-4993-a398-14679370eafd_en",
-        "https://interfax.com/newsroom/top-stories/118770/"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Vérifier le texte russe, les mesures compensatoires, la rentabilité hors Russie, les éventuels effets sur les rendements agricoles et les prochaines prévisions. Aucun retour des quotas garanti."
     }
   ]
 }
