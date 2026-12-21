@@ -115,11 +115,35 @@ final class LocalAssetIndex {
             for (String term : terms) {
                 if (row.name().contains(term)) continue;
                 if (!term.equals(row.ticker()) && !term.equals(row.isin())
-                        && !term.equals(row.qualified())) return -1;
+                        && !term.equals(row.qualified())) return mixedQualifiedRank(row, key);
                 nameOnly = false;
             }
             // Mixed name and exact identifiers are a lower-priority fallback.
             return nameOnly ? 4 : 5;
+        }
+        return -1;
+    }
+
+    // A literal declared market may contain spaces (e.g. NYSE American).
+    // Match its full key at whitespace boundaries; never accept a partial key
+    // or collapse distinct market labels. Remaining terms must still match.
+    private static int mixedQualifiedRank(Indexed row, String key) {
+        String qualified = row.qualified();
+        if (qualified.indexOf(' ') < 0) return -1;
+        for (int start = key.indexOf(qualified); start >= 0; start = key.indexOf(qualified, start + 1)) {
+            int end = start + qualified.length();
+            if ((start > 0 && !Character.isWhitespace(key.charAt(start - 1)))
+                    || (end < key.length() && !Character.isWhitespace(key.charAt(end)))) continue;
+            String remainder = (key.substring(0, start) + " " + key.substring(end)).trim();
+            if (remainder.isEmpty()) continue;
+            boolean matches = true;
+            for (String term : remainder.split("\\s+")) {
+                if (!row.name().contains(term) && !term.equals(row.ticker()) && !term.equals(row.isin())) {
+                    matches = false;
+                    break;
+                }
+            }
+            if (matches) return 5;
         }
         return -1;
     }
