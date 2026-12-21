@@ -63,9 +63,16 @@ cleanup() {
 trap cleanup EXIT
 probe_boot() {
     boot_stage=boot-property
-    if ! boot_value="$(timeout 10 adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" || [[ "$boot_value" != 1 ]]; then
+    if ! boot_value="$(timeout 10 adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"; then
+        boot_stage=boot-property-command-failed
         return 1
     fi
+    case "$boot_value" in
+        1) ;;
+        '') boot_stage=boot-property-empty; return 1 ;;
+        0) boot_stage=boot-property-pending; return 1 ;;
+        *) boot_stage=boot-property-unexpected; return 1 ;;
+    esac
     boot_stage=package-manager
     if ! framework_path="$(timeout 10 adb -s "$serial" shell pm path android 2>/dev/null | tr -d '\r')" || [[ ! "$framework_path" =~ ^package:/[^[:space:]]+$ ]]; then
         return 1

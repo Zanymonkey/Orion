@@ -18,8 +18,13 @@ esac
 shift 2
 case "$*" in
     'shell getprop sys.boot_completed')
-        if [[ "$MOCK_BOOT_START" == fail && "$(grep -Fc 'shell getprop sys.boot_completed' "$ADB_TRACE")" == 1 ]]; then
-            echo 1; exit 255
+        if [[ "$(grep -Fc 'shell getprop sys.boot_completed' "$ADB_TRACE")" == 1 ]]; then
+            case "$MOCK_BOOT_START" in
+                fail) echo 1; exit 255 ;;
+                empty) exit 0 ;;
+                pending) echo 0; exit 0 ;;
+                unexpected) echo 'Synthetic unexpected value'; exit 0 ;;
+            esac
         fi
         echo 1 ;;
     'shell getprop ro.build.version.sdk')
@@ -128,8 +133,11 @@ class RoutingCheck(unittest.TestCase):
                     self.assertTrue(all(i > second for i, line in enumerate(calls)
                                         if " install " in line or " uninstall " in line))
             if boot_start != "normal" or pm_start != "normal":
-                stage = "boot-property" if boot_start != "normal" else "package-manager"
-                self.assertIn(f"Android boot waiting: {stage}", result.stderr)
+                stages = {"fail": "boot-property-command-failed", "empty": "boot-property-empty",
+                          "pending": "boot-property-pending", "unexpected": "boot-property-unexpected"}
+                stage = stages[boot_start] if boot_start != "normal" else "package-manager"
+                self.assertIn(f"Android boot waiting: {stage}\n", result.stderr)
+                self.assertNotIn("Synthetic unexpected value", result.stdout + result.stderr)
                 probe = "getprop sys.boot_completed" if boot_start != "normal" else "pm path android"
                 reads = [i for i, line in enumerate(calls) if probe in line]
                 self.assertEqual(len(reads), 2)
@@ -178,6 +186,15 @@ class RoutingCheck(unittest.TestCase):
 
     def test_api26_boot_read_failure_with_plausible_output(self):
         self.run_case("5556", "26", "26", "", True, True, boot_start="fail")
+
+    def test_api26_boot_property_empty(self):
+        self.run_case("5556", "26", "26", "", True, True, boot_start="empty")
+
+    def test_api26_boot_property_pending(self):
+        self.run_case("5556", "26", "26", "", True, True, boot_start="pending")
+
+    def test_api26_boot_property_unexpected(self):
+        self.run_case("5556", "26", "26", "", True, True, boot_start="unexpected")
 
     def test_api26_empty_package_manager_response(self):
         self.run_case("5556", "26", "26", "", True, True, pm_start="empty")
