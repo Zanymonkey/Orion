@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-ajax-nueva-celti-option-delay",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Ajax Resources : acquisition du projet de cuivre Nueva Celti retardée",
+      "summary": "L’exercice de l’option d’achat est retardé par des formalités canadiennes. Un accord révisé est négocié pour permettre l’exploitation au sens d’opérateur du projet dès le 4 janvier 2027 et une option jusqu’à fin 2027. Prix envisagé de 145 000 USD inchangé, programme de forage de 3 000 m prévu en janvier sous conditions. Signal mixte pour cette petite société d’exploration de cuivre en Espagne.",
+      "priority": "medium",
+      "ticker": "AQSE:AJAX / OSL:AJAXR",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Nueva%2BCelti%2BCopper%2BProject%2BUpdate/27498038.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Accord définitif attendu avant fin décembre mais non signé, financement du forage, permis, résultats géologiques, liquidité. Aucune ressource minérale conforme à un standard international encore établie."
+    },
+    {
+      "id": "2026-12-21-bgeo-citadele-acquisition",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Lion Finance Group : acquisition de Citadele pour environ 580 M€",
+      "summary": "Accords signés pour acquérir jusqu’à 90 % de Citadele Banka en numéraire, avec finalisation envisagée au T3 2027. La cible compte 5,6 Md€ d’actifs et 4,5 Md€ de dépôts à fin septembre 2026. L’opération diversifierait le groupe vers les pays baltes et le marché bancaire de l’UE, avec possibilités de mutualisation numérique.",
+      "priority": "high",
+      "ticker": "LSE:BGEO",
+      "sources": [
+        "https://www.cblgroup.com/en/media/press-releases/2026/lion-finance-group-citadele/",
+        "https://www.investegate.co.uk/announcement/rns/lion-finance-group-plc--bgeo/lfg-signs-the-acquisition-of-citadele-banka/9935209"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Autorisations BCE et régulateurs baltes, coût final, impact sur les fonds propres, intégration et qualité du crédit. Vérifier le financement, les options sur les 10 % restants et la rentabilité réelle."
+    },
+    {
       "id": "2026-12-21-casino-plesio-lockup-delay",
       "published_at": "2026-12-21T07:00:00Z",
       "title": "Casino / Plesio : nouveau report de l’accord de restructuration",

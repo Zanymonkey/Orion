@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T17:58:57Z",
+  "updated_at": "2026-12-21T18:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-21-sec-finra-broad-street-srn-etf-fraud",
+      "published_at": "2026-12-21T18:37:00Z",
+      "title": "SEC / FINRA : sanctions et poursuites liées à trois ETF Siren",
+      "summary": "Le 21 décembre, la FINRA annonce l'exclusion de Broad Street Capital Markets et la SEC engage des poursuites pour plus de 68 M USD de coûts de courtage cachés présumés sur BLCN, LEAD et DFND entre 2020 et 2026. La FINRA établit plus de 60 M USD de majorations injustifiées concernant BLCN, liquidé en juillet 2026. Ces montants se recoupent et ne doivent pas être additionnés. Risque de contrepartie, de gouvernance et de sous-performance des fonds lié aux coûts réels d'exécution.",
+      "priority": "high",
+      "ticker": "BLCN / LEAD / DFND",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/SEC%2BCharges%2BBroad%2BStreet%2BCapital%2BMarkets,%2BIts%2BCEO,%2Band%2BHead%2BTrader,%2Band%2BSRN%2BAdvisors%2Band%2BIts%2BCo-Founders%2Bin%2B$68%2BMillion%2BFraud%2BScheme/27501245.html",
+        "https://www.streetinsider.com/Business%2BWire/FINRA%2BExpels%2BBroad%2BStreet%2BCapital%2BMarkets,%2BBars%2BThree%2BIndividuals%2BIncluding%2BCEO/27501073.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Poursuites SEC non jugées; règlement FINRA sans admission ni dénégation. Vérifier les décisions originales, le statut de LEAD et DFND, la restitution éventuelle et les contrôles d'exécution des fonds comparables. Pas de preuve d'un risque systémique pour tous les ETF."
+    },
+    {
+      "id": "2026-12-21-aurr-universal-nickel-spinout-vote",
+      "published_at": "2026-12-21T18:01:00Z",
+      "title": "Aurbis Resources : approbation de la scission d'Universal Nickel",
+      "summary": "Le communiqué du 21 décembre confirme le vote du 18 décembre favorable à 99,93 % des voix exprimées pour séparer le projet d'exploration Ducros Nickel au Québec. Aurbis se recentrerait sur son portefeuille restant, notamment l'or au Nevada, tandis que ses actionnaires recevraient directement les titres Universal Nickel. L'accord de novembre prévoyait environ 0,196 titre Universal Nickel par action Aurbis, sous réserve de réalisation.",
+      "priority": "medium",
+      "ticker": "CSE:AURR / OTCQB:QNICF",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/Aurbis%2BResources%2BAnnounces%2BSecurityholder%2BApproval%2Bof%2BProposed%2BSpin-Out%2Bof%2BUniversal%2BNickel/27501071.html",
+        "https://www2.newsfilecorp.com/release/324041/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Audience judiciaire prévue le 4 janvier 2027, autres conditions de clôture, financement et dilution. Aucun gisement économiquement viable démontré ni ressources/réserves estimées; Universal Nickel non cotée, liquidité future non garantie."
+    },
     {
       "id": "2026-12-21-abld-ansm-genopole-authorization",
       "published_at": "2026-12-21T17:00:00Z",
@@ -648,33 +676,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Vérifier le texte russe, les mesures compensatoires, la rentabilité hors Russie, les éventuels effets sur les rendements agricoles et les prochaines prévisions. Aucun retour des quotas garanti."
-    },
-    {
-      "id": "2026-12-21-ajax-nueva-celti-option-delay",
-      "published_at": "2026-12-21T07:00:00Z",
-      "title": "Ajax Resources : acquisition du projet de cuivre Nueva Celti retardée",
-      "summary": "L’exercice de l’option d’achat est retardé par des formalités canadiennes. Un accord révisé est négocié pour permettre l’exploitation au sens d’opérateur du projet dès le 4 janvier 2027 et une option jusqu’à fin 2027. Prix envisagé de 145 000 USD inchangé, programme de forage de 3 000 m prévu en janvier sous conditions. Signal mixte pour cette petite société d’exploration de cuivre en Espagne.",
-      "priority": "medium",
-      "ticker": "AQSE:AJAX / OSL:AJAXR",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Nueva%2BCelti%2BCopper%2BProject%2BUpdate/27498038.html"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Accord définitif attendu avant fin décembre mais non signé, financement du forage, permis, résultats géologiques, liquidité. Aucune ressource minérale conforme à un standard international encore établie."
-    },
-    {
-      "id": "2026-12-21-bgeo-citadele-acquisition",
-      "published_at": "2026-12-21T07:00:00Z",
-      "title": "Lion Finance Group : acquisition de Citadele pour environ 580 M€",
-      "summary": "Accords signés pour acquérir jusqu’à 90 % de Citadele Banka en numéraire, avec finalisation envisagée au T3 2027. La cible compte 5,6 Md€ d’actifs et 4,5 Md€ de dépôts à fin septembre 2026. L’opération diversifierait le groupe vers les pays baltes et le marché bancaire de l’UE, avec possibilités de mutualisation numérique.",
-      "priority": "high",
-      "ticker": "LSE:BGEO",
-      "sources": [
-        "https://www.cblgroup.com/en/media/press-releases/2026/lion-finance-group-citadele/",
-        "https://www.investegate.co.uk/announcement/rns/lion-finance-group-plc--bgeo/lfg-signs-the-acquisition-of-citadele-banka/9935209"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Autorisations BCE et régulateurs baltes, coût final, impact sur les fonds propres, intégration et qualité du crédit. Vérifier le financement, les options sur les 10 % restants et la rentabilité réelle."
     }
   ]
 }
