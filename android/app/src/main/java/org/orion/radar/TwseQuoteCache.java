@@ -89,6 +89,8 @@ final class TwseQuoteCache {
                 LocalDate first = entries.get(0).quote().session();
                 LocalDate last = entries.get(count - 1).quote().session();
                 description += "\nDu " + first + " au " + last + " (dates de séance, Taïwan).";
+                if (!TwseDailyQuote.recent(last, today))
+                    description += "\nDernière séance ancienne (plus de " + TwseDailyQuote.MAX_AGE_DAYS + " jours calendaires).";
             }
             if (count < MIN_HISTORY)
                 description += "\nEncore " + (MIN_HISTORY - count) + " séance(s) conservée(s) requise(s) pour analyser.";
@@ -104,7 +106,9 @@ final class TwseQuoteCache {
         try {
             List<Entry> entries = history(raw, symbol, today);
             int count = entries.size();
-            return count == 0 ? "0" : count + " · " + entries.get(count - 1).quote().session();
+            if (count == 0) return "0";
+            LocalDate last = entries.get(count - 1).quote().session();
+            return count + (TwseDailyQuote.recent(last, today) ? " · " : " · ancien · ") + last;
         } catch (IllegalArgumentException invalid) { return "indisponible"; }
     }
 

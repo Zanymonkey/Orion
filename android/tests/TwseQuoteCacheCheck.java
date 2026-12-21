@@ -42,6 +42,21 @@ public final class TwseQuoteCacheCheck {
             check(TwseQuoteCache.widgetHistory(readyHistory, code, today).equals("15 · " + today));
             check(TwseQuoteCache.widgetHistory(readyHistory, code, today.minusDays(1)).equals("indisponible"));
             check(TwseQuoteCache.widgetHistory(readyHistory, code.equals("2330") ? "2317" : "2330", today).equals("indisponible"));
+            // The archive remains descriptive and usable even when its newest session is old.
+            check(TwseQuoteCache.widgetHistory(readyHistory, code, today.plusDays(4)).equals("15 · " + today));
+            check(TwseQuoteCache.widgetHistory(readyHistory, code, today.plusDays(5)).equals("15 · ancien · " + today));
+            var boundary = TwseQuoteCache.historyStatus(readyHistory, code, today.plusDays(4));
+            check(boundary.ready() && !boundary.text().contains("Dernière séance ancienne"));
+            var stale = TwseQuoteCache.historyStatus(readyHistory, code, today.plusDays(5));
+            check(stale.ready() && stale.text().contains("Dernière séance ancienne (plus de 4 jours calendaires)."));
+            var shortStale = TwseQuoteCache.historyStatus(shortHistory, code, today.plusDays(5));
+            check(!shortStale.ready() && shortStale.text().contains("Dernière séance ancienne")
+                    && shortStale.text().contains("Encore 1 "));
+            check(TwseQuoteCache.widgetHistory(shortHistory, code, today.plusDays(5))
+                    .equals("14 · ancien · " + today.minusDays(2)));
+            String recovered = TwseQuoteCache.appendHistory(readyHistory, entry(code, today.plusDays(6)), today.plusDays(6));
+            check(TwseQuoteCache.widgetHistory(recovered, code, today.plusDays(6)).equals("16 · " + today.plusDays(6)));
+            check(!TwseQuoteCache.historyStatus(recovered, code, today.plusDays(6)).text().contains("Dernière séance ancienne"));
             var ready = TwseQuoteCache.historyStatus(readyHistory, code, today.plusDays(100));
             check(ready.ready() && ready.text().contains("15 / 250")
                     && ready.text().contains(today.toString())

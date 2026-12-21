@@ -2621,6 +2621,47 @@ public final class RuntimeSmoke extends Instrumentation {
                                 "Export and on-device analysis use identical bytes");
                     }
                 }
+                if ("2317".equals(code)) {
+                    // Both pilot histories are now populated with old synthetic sessions.
+                    var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+                    var previousSettings = settings.getAll();
+                    boolean hadMask = previousSettings.containsKey(OrionWidget.PAGE_MASK);
+                    boolean hadConsent = previousSettings.containsKey(WidgetSettings.TWSE_PAGE_OPT_IN);
+                    Object previousMask = previousSettings.get(OrionWidget.PAGE_MASK);
+                    Object previousConsent = previousSettings.get(WidgetSettings.TWSE_PAGE_OPT_IN);
+                    // The fixture only changes well-typed or absent preferences.
+                    check(!hadMask || previousMask instanceof Integer, "Well-typed prior page mask");
+                    check(!hadConsent || previousConsent instanceof Boolean, "Well-typed prior page consent");
+                    try {
+                        check(settings.edit().putInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES)
+                                        .putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, false).commit(),
+                                "Select the page without granting consent");
+                        runOnMainSync(() -> {
+                            View hidden = OrionWidget.views(context, 100009, WidgetStatus.TWSE_PAGE)
+                                    .apply(context, new FrameLayout(context));
+                            TextView body = hidden.findViewById(R.id.body);
+                            check(body != null && body.getText().toString().equals("Volet de collecte masqué."),
+                                    "Archive age remains private without explicit widget consent");
+                        });
+                        check(settings.edit().putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, true).commit(),
+                                "Explicit synthetic consent for the archive widget page");
+                        runOnMainSync(() -> {
+                            View widget = OrionWidget.views(context, 100009, WidgetStatus.TWSE_PAGE)
+                                    .apply(context, new FrameLayout(context));
+                            TextView body = widget.findViewById(R.id.body);
+                            check(body != null && body.getText().toString().contains("TSMC : 15 · ancien · 2021-01-25")
+                                            && body.getText().toString().contains("Hon Hai : 15 · ancien · 2021-01-25"),
+                                    "Archive widget renders the age of both independent local histories");
+                        });
+                    } finally {
+                        var restore = settings.edit();
+                        if (hadMask) restore.putInt(OrionWidget.PAGE_MASK, (Integer) previousMask);
+                        else restore.remove(OrionWidget.PAGE_MASK);
+                        if (hadConsent) restore.putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, (Boolean) previousConsent);
+                        else restore.remove(WidgetSettings.TWSE_PAGE_OPT_IN);
+                        check(restore.commit(), "Restore widget page mask and consent");
+                    }
+                }
                 boolean failed = false;
                 try {
                     TwseQuoteActivity.writeHistory(context, code, today, () -> new java.io.OutputStream() {
@@ -2638,7 +2679,9 @@ public final class RuntimeSmoke extends Instrumentation {
                         View root = screen.getWindow().getDecorView();
                         var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
                         check(containsText(root, "15 / 250") && containsText(root, "2021-01-25")
-                                && containsText(root, "2020-12-28"), "Show actual retained dates before reading");
+                                && containsText(root, "2020-12-28")
+                                && containsText(root, "Dernière séance ancienne"),
+                                "Show actual retained dates and age before reading");
                         check(findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
                                 "A usable local history can be exported");
                         check(button != null && button.isEnabled() && button.performClick(), "Open the saved history locally");
