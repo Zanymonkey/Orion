@@ -15,6 +15,14 @@ final class TwseArchiveStatusCheck {
                 .compact().equals("Auto : désactivée"));
         check(TwseArchiveStatus.read(Map.of("enabled", "true"), today).invalid());
         check(TwseArchiveStatus.read(Map.of("enabled", true), today).compact().equals("Auto : sans essai"));
+        // An orphaned result is not proof that no request has been attempted today.
+        for (Object result : new Object[]{"pending", "0", "1", "2", "", 2, true}) {
+            var orphan = Map.of("enabled", true, "result", result);
+            check(TwseArchiveStatus.read(orphan, today).invalid());
+            check(TwseArchiveStatus.read(orphan, today).compact().equals("Auto : état illisible"));
+            check(!TwseArchiveStatus.canAttempt(orphan, today));
+        }
+        check(!TwseArchiveStatus.canAttempt(Map.of("enabled", false, "result", "pending"), today));
         for (String n : new String[]{"0", "1", "2"}) {
             var state = TwseArchiveStatus.read(Map.of("enabled", true, "attempt", previous, "result", n), today);
             check(!state.invalid() && state.day().equals(today.minusDays(1)));
