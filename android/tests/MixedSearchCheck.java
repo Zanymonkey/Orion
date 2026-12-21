@@ -27,6 +27,24 @@ final class MixedSearchCheck {
         var ambiguous = new LocalAssetIndex(List.of(a, b, conflict));
         check(ambiguous.search("fictive EF @XPAR").entries().equals(List.of(a)));
         check(ambiguous.analysisKey(a).isEmpty());
+        var multi = new LocalAssetIndex.Entry("Fiction Alpha", "FA", "NYSE American", "", "");
+        var otherMarket = new LocalAssetIndex.Entry("Fiction Alpha", "FA", "NYSE", "", "");
+        var multiIndex = new LocalAssetIndex(List.of(multi, otherMarket));
+        check(multiIndex.search("Fiction NYSE American:FA").entries().equals(List.of(multi)));
+        check(multiIndex.search("NYSE American:FA Alpha").entries().equals(List.of(multi)));
+        check(multiIndex.search("Fiction NYSE American:FA Alpha").entries().equals(List.of(multi)));
+        check(multiIndex.search("Fiction NYSE American:FA @NYSE American").entries().equals(List.of(multi)));
+        check(multiIndex.search("Fiction NYSE American:FA @NYSE").total() == 0);
+        check(multiIndex.search("Fiction American:FA").total() == 0);
+        check(multiIndex.search("Fiction XNYSE American:FA").total() == 0);
+        check(multiIndex.search("Fiction NYSE American:FAX").total() == 0);
+        check(multiIndex.search("Fiction NYSE American:FA unknown").total() == 0);
+        check(multiIndex.search("NYSE American:FA").entries().equals(List.of(multi)));
+        check(multiIndex.analysisKey(multi).equals("NYSE American:FA"));
+        var multiConflict = new LocalAssetIndex.Entry("Other identity", "FA", "NYSE American", "", "");
+        var multiAmbiguous = new LocalAssetIndex(List.of(multi, multiConflict));
+        check(multiAmbiguous.search("Fiction NYSE American:FA").entries().equals(List.of(multi)));
+        check(multiAmbiguous.analysisKey(multi).isEmpty());
         System.out.println("Mixed local asset search: " + count + " checks passed");
     }
 }
