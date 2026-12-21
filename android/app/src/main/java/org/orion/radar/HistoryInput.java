@@ -1,5 +1,7 @@
 package org.orion.radar;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -9,6 +11,21 @@ import java.time.format.DateTimeParseException;
 /** Shared input rules for private daily OHLC files. Never repairs invalid bytes or dates. */
 final class HistoryInput {
     private HistoryInput() {}
+
+    static byte[] readBounded(InputStream input, int maxBytes) throws IOException {
+        if (input == null || maxBytes < 0) throw new IOException("Fichier indisponible.");
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        while (true) {
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Lecture interrompue.");
+            int count = input.read(buffer);
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Lecture interrompue.");
+            if (count == -1) return bytes.toByteArray();
+            if (count <= 0 || count > buffer.length) throw new IOException("Lecture sans progression ou invalide.");
+            if (count > maxBytes - bytes.size()) throw new IOException("Fichier supérieur à 5 Mo.");
+            bytes.write(buffer, 0, count);
+        }
+    }
 
     static String decode(byte[] raw) throws IOException {
         if (raw == null) throw new IOException("Fichier indisponible.");
