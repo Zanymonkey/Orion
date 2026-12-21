@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T19:58:51Z",
+  "updated_at": "2026-12-21T20:58:55Z",
   "alerts": [
+    {
+      "id": "2026-12-21-twl-origin-cyber-incident",
+      "published_at": "2026-12-21T20:20:00Z",
+      "title": "TradeWindow : incident cyber sur la plateforme Origin",
+      "summary": "Reuters rapporte le 21 décembre à 20 h 20 UTC (22 décembre en Nouvelle-Zélande) la divulgation d'un incident survenu du 15 au 17 décembre, touchant 2 443 dossiers utilisateurs. Selon l'entreprise, l'accès non autorisé est contenu et aucune donnée financière ou carte bancaire client n'a été consultée. Risque de coûts de remédiation et de perte de confiance pour ce petit éditeur de logiciels de commerce international, qui a annoncé 9,8 M NZD de revenus récurrents annualisés et une perte nette semestrielle de 0,7 M NZD en novembre.",
+      "priority": "medium",
+      "ticker": "NZX:TWL / ASX:TWL",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/New%2BZealand%27s%2BTrade%2BWindow%2Bsays%2Bcyber%2Bincident%C2%A0exposed%2B2%2C443%2Buser%2Brecords/27501781.html",
+        "https://www.nzx.com/announcements/484458",
+        "https://www.nzx.com/companies/TWL/analysis"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquête en cours; coûts, attrition client, responsabilité réglementaire, couverture assurance et impact sur le retour à l'équilibre non chiffrés. Le communiqué original de l'incident n'a pas été retrouvé; Reuters relaie les déclarations de l'entreprise."
+    },
+    {
+      "id": "2026-12-21-phia-respironics-doj-final-settlement",
+      "published_at": "2026-12-21T20:11:00Z",
+      "title": "Philips : finalisation de l'accord fédéral Respironics aux États-Unis",
+      "summary": "Philips annonce la finalisation des accords pénal et civil liés au rappel de 2021. Montant total d'environ 335 M USD hors intérêts, déjà provisionné à hauteur de 288 M EUR au T3 2026. La conclusion réduit une incertitude juridique sans constituer une économie nouvelle ni autoriser la reprise des ventes américaines. Le volet pénal comporte un accord de poursuites différées de deux ans; les accords Medicaid avec les États participants restent en cours de finalisation.",
+      "priority": "medium",
+      "ticker": "AEX:PHIA / NYSE:PHG",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Philips+Respironics+finalizes+previously+announced+agreement+in+principle+with+the+US+Department+of+Justice/27501739.html",
+        "https://www.medtechdive.com/news/philips-settles-with-doj-over-recalled-cpap-machines/873738/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Intérêts, décaissement, accords Medicaid, enquêtes des procureurs des États et restrictions FDA distinctes. Vérifier conditions de conformité et calendrier de retour au marché américain; communiqué du DOJ non retrouvé."
+    },
     {
       "id": "2026-12-21-ant-claude-opus-sonnet-5-6-launch",
       "published_at": "2026-12-21T19:38:00Z",
@@ -650,33 +679,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Autorisation, clôture visée au S2 2027, financement, prix payé, intégration et synergies non garanties."
-    },
-    {
-      "id": "2026-12-21-nesr-kuwait-north-africa-contracts",
-      "published_at": "2026-12-21T11:00:00Z",
-      "title": "NESR : contrats de services pétroliers de 350 M USD",
-      "summary": "Contrats de coiled tubing et stimulation au Koweït et en Afrique du Nord, valeur annoncée de 350 M USD sur cinq ans. Visibilité commerciale accrue et signal de demande en services de production régionaux.",
-      "priority": "medium",
-      "ticker": "NASDAQ:NESR",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/NESR+Secures+$350+Million+in+Coiled+Tubing+and+Stimulation+Contracts+Across+Kuwait+and+North+Africa/27498280.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Montants annuels non garantis; exécution, marges, paiement clients, risques politiques et opérationnels."
-    },
-    {
-      "id": "2026-12-21-adj-creditor-financing-amendments",
-      "published_at": "2026-12-21T09:32:00Z",
-      "title": "Adler Group : nouvelles modifications proposées aux financements",
-      "summary": "Adler sollicite l’accord des créanciers pour prolonger un financement 1.5L de 716 M€ jusqu’au 31 octobre 2030 au lieu du 31 décembre 2029, avec 10 M€ supplémentaires. Le groupe propose de subordonner 700 M€ de titres DE000A3L3AH7 sans échéance fixe pour les classer en capitaux propres IFRS, et de faciliter une éventuelle prolongation du financement 1L de 1,036 Md€. Cela pourrait donner du temps aux cessions immobilières mais modifie potentiellement les droits économiques des créanciers; le reclassement ne constitue pas un apport de liquidités.",
-      "priority": "high",
-      "ticker": "ETR:ADJ",
-      "sources": [
-        "https://www.eqs-news.com/news/ad-hoc/adler-group-s-a-adler-group-s-a-proposes-amendments-to-its-key-financing-arrangements/67ec7acb-7ff2-4879-8e38-c64a6b2398ff_en",
-        "https://www.adler-group.com/en/investors/shares-voting-securities-bonds/voting-securities-information"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Consentements et autres conditions non acquis; finalisation visée au T1 2027. Vérifier rang, coupons, recouvrement, liquidité réelle, valorisations et cessions berlinoises. Aucun désendettement en numéraire démontré."
     }
   ]
 }

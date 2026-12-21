@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-nesr-kuwait-north-africa-contracts",
+      "published_at": "2026-12-21T11:00:00Z",
+      "title": "NESR : contrats de services pétroliers de 350 M USD",
+      "summary": "Contrats de coiled tubing et stimulation au Koweït et en Afrique du Nord, valeur annoncée de 350 M USD sur cinq ans. Visibilité commerciale accrue et signal de demande en services de production régionaux.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NESR",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/NESR+Secures+$350+Million+in+Coiled+Tubing+and+Stimulation+Contracts+Across+Kuwait+and+North+Africa/27498280.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Montants annuels non garantis; exécution, marges, paiement clients, risques politiques et opérationnels."
+    },
+    {
+      "id": "2026-12-21-adj-creditor-financing-amendments",
+      "published_at": "2026-12-21T09:32:00Z",
+      "title": "Adler Group : nouvelles modifications proposées aux financements",
+      "summary": "Adler sollicite l’accord des créanciers pour prolonger un financement 1.5L de 716 M€ jusqu’au 31 octobre 2030 au lieu du 31 décembre 2029, avec 10 M€ supplémentaires. Le groupe propose de subordonner 700 M€ de titres DE000A3L3AH7 sans échéance fixe pour les classer en capitaux propres IFRS, et de faciliter une éventuelle prolongation du financement 1L de 1,036 Md€. Cela pourrait donner du temps aux cessions immobilières mais modifie potentiellement les droits économiques des créanciers; le reclassement ne constitue pas un apport de liquidités.",
+      "priority": "high",
+      "ticker": "ETR:ADJ",
+      "sources": [
+        "https://www.eqs-news.com/news/ad-hoc/adler-group-s-a-adler-group-s-a-proposes-amendments-to-its-key-financing-arrangements/67ec7acb-7ff2-4879-8e38-c64a6b2398ff_en",
+        "https://www.adler-group.com/en/investors/shares-voting-securities-bonds/voting-securities-information"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Consentements et autres conditions non acquis; finalisation visée au T1 2027. Vérifier rang, coupons, recouvrement, liquidité réelle, valorisations et cessions berlinoises. Aucun désendettement en numéraire démontré."
+    },
+    {
       "id": "2026-12-21-vme-virocap-derma-recall",
       "published_at": "2026-12-21T09:20:00Z",
       "title": "Viromed Medical : rappel réglementaire de dispositifs ViroCAP derma",
