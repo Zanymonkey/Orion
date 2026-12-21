@@ -1,7 +1,47 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T16:59:12Z",
+  "updated_at": "2026-12-21T17:58:57Z",
   "alerts": [
+    {
+      "id": "2026-12-21-abld-ansm-genopole-authorization",
+      "published_at": "2026-12-21T17:00:00Z",
+      "title": "ABL Texcell Diagnostics : autorisation ANSM pour le site Genopole",
+      "summary": "La société annonce une autorisation d'établissement pharmaceutique datée du 18 décembre 2026 (2026_221_1), couvrant le contrôle qualité biologique et microbiologique des médicaments humains et expérimentaux, hors essais de stérilité. Après le rachat des actifs de Texcell France en juillet, cette autorisation réduit le risque réglementaire pesant sur la continuité et le développement des prestations de biosécurité pharmaceutique.",
+      "priority": "medium",
+      "ticker": "EPA:ABLD",
+      "sources": [
+        "https://www.streetinsider.com/Business%2BWire/ABL%2BTexcell%2BDiagnostics%2BSecures%2BANSM%2BAuthorization%2Band%2BAdvances%2BIts%2BInternational%2BBiosafety%2BStrategy/27500786.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Autorisation confirmée par l'émetteur, registre ANSM non consulté directement. Vérifier périmètre réglementaire, nouveaux contrats, chiffre d'affaires, trésorerie et dilution; faible liquidité."
+    },
+    {
+      "id": "2026-12-21-edf-nuclear-output-2029-estimate",
+      "published_at": "2026-12-21T17:00:00Z",
+      "title": "EDF : première estimation de production nucléaire française pour 2029",
+      "summary": "EDF annonce une estimation de 345 à 375 TWh en 2029 et maintient 350 à 370 TWh pour 2026. Les arrêts de maintenance incluent Flamanville 3 et les visites décennales de plusieurs paliers. Le calendrier influence la disponibilité électrique, les besoins de maintenance industrielle et les risques de crédit et de prix de l'électricité.",
+      "priority": "medium",
+      "ticker": "EDF (obligations; actions non cotées)",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/EDF:%2BEstimated%2Bnuclear%2Bgeneration%2Bin%2BFrance/27500761.html",
+        "https://www.globenewswire.com/news-release/2026/07/31/3336598/0/fr/edf-r%C3%A9sultats-semestriels-2026-performance-op%C3%A9rationnelle-solide-hausse-de-la-production-nucl%C3%A9aire-en-france-cash-flow-positif-permettant-une-stabilit%C3%A9-de-la-dette-financi%C3%A8re-nette.html"
+      ],
+      "horizon": "2–4 ans",
+      "risks": "Le relais du communiqué comporte une incohérence sur l'année 2027/2028 par rapport aux prévisions antérieures; ne pas en déduire une révision avant confirmation du document original. Vérifier disponibilité, modulation, contraintes environnementales, coûts de maintenance et prix réalisés."
+    },
+    {
+      "id": "2026-12-21-s30-italy-ev-charging-contracts",
+      "published_at": "2026-12-21T17:00:00Z",
+      "title": "Solutions30 : deux contrats italiens de déploiement de bornes de recharge",
+      "summary": "Deux nouveaux contrats couvrent les travaux, l'installation et la mise en service de bornes pour sites logistiques et parkings publics en Italie. Potentiel combiné estimé par la société à 260 stations par an en 2027 et 2028. Le signal renforce la diversification vers les infrastructures électriques et les services d'installation.",
+      "priority": "medium",
+      "ticker": "EPA:S30",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Solutions30%2BWins%2BTwo%2BNew%2BContracts%2Bin%2Bthe%2BEnergy%2BSector%2Bin%2BItaly/27500763.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Valeur des contrats, volumes fermes, marges et contreparties non communiqués; vérifier raccordements, calendrier et conversion en trésorerie. Potentiel estimé, pas un volume garanti."
+    },
     {
       "id": "2026-12-21-almkt-has-cellvizio-favorable-opinion",
       "published_at": "2026-12-21T16:45:00Z",
@@ -635,48 +675,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Autorisations BCE et régulateurs baltes, coût final, impact sur les fonds propres, intégration et qualité du crédit. Vérifier le financement, les options sur les 10 % restants et la rentabilité réelle."
-    },
-    {
-      "id": "2026-12-21-casino-plesio-lockup-delay",
-      "published_at": "2026-12-21T07:00:00Z",
-      "title": "Casino / Plesio : nouveau report de l’accord de restructuration",
-      "summary": "La signature de l’accord de restructuration financière, initialement attendue le 19 décembre, est reportée au 23 décembre. Les consentements TLB, RCF et financements opérationnels restent valables jusqu’au 4 janvier 2027 sous réserve de signature au plus tard le 23 décembre ; consentements des obligataires Quatrim jusqu’au 15 janvier. Risque de financement et de dilution pour les actionnaires ; enjeu direct pour les créanciers.",
-      "priority": "high",
-      "ticker": "EPA:CO",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/PLESIO%3A%2BSigning%2Bof%2Bthe%2Block-up%2Bagreement%2Bon%2Bthe%2Bfinancial%2Brestructuring%2Bpostponed%2Bto%2B23%2BDecember%2B2026/27498036.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Signature effective, modalités de restructuration, liquidité, rang et recouvrement des créances, dilution. Le report ne prouve ni défaut ni échec de la négociation."
-    },
-    {
-      "id": "2026-12-21-imb-fourth-altria-jt-proposal",
-      "published_at": "2026-12-21T07:00:00Z",
-      "title": "Imperial Brands : quatrième proposition de rachat d’Altria et Japan Tobacco",
-      "summary": "Le consortium propose 38,50 GBP en numéraire par action, contre 38 GBP le 16 décembre, plus des dividendes autorisés sous conditions. Proposition indicative non contraignante après trois rejets. Une opération redessinerait le marché mondial du tabac et pourrait entraîner une cession partielle de la participation indirecte dans Logista.",
-      "priority": "high",
-      "ticker": "LSE:IMB / NYSE:MO / TSE:2914",
-      "sources": [
-        "https://www.streetinsider.com/Business%2BWire/Altria%2BAnnounces%2BFurther%2BImproved%2BPossible%2BOffer%2Bfor%2BImperial%2BBrands%2Bplc/27498054.html",
-        "https://www.investegate.co.uk/announcement/rns/imperial-brands--imb/statement-re-possible-offer/9935081",
-        "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Aucune offre ferme garantie, réponse du conseil, concurrence, financement, fiscalité et coûts de séparation. Échéance réglementaire du 24 décembre 2026 à 17 h Londres sauf prolongation."
-    },
-    {
-      "id": "2026-12-21-ker-valentino-impairment",
-      "published_at": "2026-12-21T06:45:00Z",
-      "title": "Kering : dépréciation de 1,2 Md€ de Valentino",
-      "summary": "Kering annonce une dépréciation non monétaire d’environ 1,2 milliard d’euros sur sa participation de 30 % dans Valentino, dans les comptes 2026. La baisse de valeur signale une trajectoire économique moins favorable. Le groupe réexaminera également les engagements liés aux options de vente sur les 70 % restants, exerçables en 2028 et 2029. Aucun effet immédiat sur la trésorerie, la dette nette ou le calcul du dividende selon Kering.",
-      "priority": "high",
-      "ticker": "EPA:KER",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Kering%3A%2BKering%2Bupdates%2Bthe%2Bvaluation%2Bof%2Bits%2BValentino%2Binvestment/27498027.html",
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier la valorisation des options et les engagements futurs lors des résultats du 10 février 2027, le redressement de Valentino et la capacité de financement. La dépréciation ne constitue pas un décaissement."
     }
   ]
 }
