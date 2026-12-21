@@ -2624,11 +2624,27 @@ public final class RuntimeSmoke extends Instrumentation {
                 if ("2317".equals(code)) {
                     // Both pilot histories are now populated with old synthetic sessions.
                     var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
-                    boolean hadMask = settings.contains(OrionWidget.PAGE_MASK);
-                    int previousMask = settings.getInt(OrionWidget.PAGE_MASK, WidgetStatus.DEFAULT_PAGES);
+                    var previousSettings = settings.getAll();
+                    boolean hadMask = previousSettings.containsKey(OrionWidget.PAGE_MASK);
+                    boolean hadConsent = previousSettings.containsKey(WidgetSettings.TWSE_PAGE_OPT_IN);
+                    Object previousMask = previousSettings.get(OrionWidget.PAGE_MASK);
+                    Object previousConsent = previousSettings.get(WidgetSettings.TWSE_PAGE_OPT_IN);
+                    // The fixture only changes well-typed or absent preferences.
+                    check(!hadMask || previousMask instanceof Integer, "Well-typed prior page mask");
+                    check(!hadConsent || previousConsent instanceof Boolean, "Well-typed prior page consent");
                     try {
-                        check(settings.edit().putInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES).commit(),
-                                "Select the archive widget page for the fixture");
+                        check(settings.edit().putInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES)
+                                        .putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, false).commit(),
+                                "Select the page without granting consent");
+                        runOnMainSync(() -> {
+                            View hidden = OrionWidget.views(context, 100009, WidgetStatus.TWSE_PAGE)
+                                    .apply(context, new FrameLayout(context));
+                            TextView body = hidden.findViewById(R.id.body);
+                            check(body != null && body.getText().toString().equals("Volet de collecte masqué."),
+                                    "Archive age remains private without explicit widget consent");
+                        });
+                        check(settings.edit().putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, true).commit(),
+                                "Explicit synthetic consent for the archive widget page");
                         runOnMainSync(() -> {
                             View widget = OrionWidget.views(context, 100009, WidgetStatus.TWSE_PAGE)
                                     .apply(context, new FrameLayout(context));
@@ -2639,9 +2655,11 @@ public final class RuntimeSmoke extends Instrumentation {
                         });
                     } finally {
                         var restore = settings.edit();
-                        if (hadMask) restore.putInt(OrionWidget.PAGE_MASK, previousMask);
+                        if (hadMask) restore.putInt(OrionWidget.PAGE_MASK, (Integer) previousMask);
                         else restore.remove(OrionWidget.PAGE_MASK);
-                        check(restore.commit(), "Restore widget page preferences");
+                        if (hadConsent) restore.putBoolean(WidgetSettings.TWSE_PAGE_OPT_IN, (Boolean) previousConsent);
+                        else restore.remove(WidgetSettings.TWSE_PAGE_OPT_IN);
+                        check(restore.commit(), "Restore widget page mask and consent");
                     }
                 }
                 boolean failed = false;
