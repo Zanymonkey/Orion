@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-schouw-biomar-chile-antitrust-ruling",
+      "published_at": "2026-12-18T16:31:00Z",
+      "title": "Schouw & Co. / BioMar : sanction de première instance au Chili",
+      "summary": "Schouw annonce une amende d'environ 119 M DKK contre BioMar Chile dans un dossier de concurrence portant sur des faits historiques. La demande initiale était d'environ 180 M DKK. Le jugement n'est pas définitif et BioMar conteste les faits et prévoit un recours. Le dossier concerne aussi Skretting (Nutreco) et pourrait entraîner des coûts juridiques et financiers pour la filière des aliments aquacoles. La direction de Schouw indique que les activités courantes ne sont pas affectées.",
+      "priority": "medium",
+      "ticker": "CPH:SCHO",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374191-first-instance-ruling-in-the-case-concerning-biomar-chile-s-a/",
+        "https://kommunikasjon.ntb.no/pressemelding/19183262/dom-i-forste-instans-i-sagen-vedrorende-biomar-chile-sa?lang=da&publisherId=4954260",
+        "https://www.emol.com/noticias/Economia/2026/12/18/1220375/tdlc-colusion-alimentos-salmones.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Recours, montant définitif, provisions comptables, calendrier de paiement et éventuels litiges civils à vérifier. Pas d'impact opérationnel démontré à ce stade."
+    },
+    {
       "id": "2026-12-18-hcai-registered-direct-offering-warrants",
       "published_at": "2026-12-18T16:27:00Z",
       "title": "Huachen AI Parking : financement de 4 M USD et risque majeur de dilution",

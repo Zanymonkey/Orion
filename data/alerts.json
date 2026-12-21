@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T00:58:52Z",
+  "updated_at": "2026-12-21T03:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-21-6806-palliser-capital-buyback-proposal",
+      "published_at": "2026-12-21T03:00:00Z",
+      "title": "Hirose Electric : Palliser réclame 200 milliards JPY de rachats d’actions",
+      "summary": "Palliser Capital, actionnaire de Hirose Electric, publie le 21 décembre une proposition de rachat de 200 milliards de yens sur deux exercices et de réforme de l’allocation du capital, avec un taux de distribution d’au moins 50 %. Le fabricant japonais de connecteurs dessert notamment l’automatisation, l’automobile et les équipements électroniques. Si elle était acceptée, la réduction des fonds propres et du nombre de titres pourrait améliorer le rendement des capitaux et le bénéfice par action, à résultat constant. Aucun engagement de Hirose à exécuter ce nouveau programme n’est confirmé.",
+      "priority": "medium",
+      "ticker": "TSE:6806",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261220951468/en/",
+        "https://www.streetinsider.com/Business%2BWire/Palliser%2BCapital%2BPublishes%2BValue%2BEnhancement%2BProposals%2Bfor%2BHirose%2BElectric/27497958.html",
+        "https://www.hirose.com/corporate/en/ir/frp/",
+        "https://www.hirose.com/corporate/en/about/corporate_data/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Proposition d’un investisseur intéressé, non décision du conseil ; vérifier réaction de la direction, trésorerie réellement disponible, calendrier et autorisations, prix de rachat, besoins d’investissement et cycle des composants. Les estimations de valorisation du fonds ne sont pas des objectifs validés."
+    },
     {
       "id": "2026-12-21-innovent-puhe-biopharma-acquisition",
       "published_at": "2026-12-21T00:00:00Z",
@@ -691,21 +707,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Prix net de cession non précisé dans les sources consultées, clôture, autonomie de trésorerie, pertes opérationnelles et financement complémentaire."
-    },
-    {
-      "id": "2026-12-18-schouw-biomar-chile-antitrust-ruling",
-      "published_at": "2026-12-18T16:31:00Z",
-      "title": "Schouw & Co. / BioMar : sanction de première instance au Chili",
-      "summary": "Schouw annonce une amende d'environ 119 M DKK contre BioMar Chile dans un dossier de concurrence portant sur des faits historiques. La demande initiale était d'environ 180 M DKK. Le jugement n'est pas définitif et BioMar conteste les faits et prévoit un recours. Le dossier concerne aussi Skretting (Nutreco) et pourrait entraîner des coûts juridiques et financiers pour la filière des aliments aquacoles. La direction de Schouw indique que les activités courantes ne sont pas affectées.",
-      "priority": "medium",
-      "ticker": "CPH:SCHO",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374191-first-instance-ruling-in-the-case-concerning-biomar-chile-s-a/",
-        "https://kommunikasjon.ntb.no/pressemelding/19183262/dom-i-forste-instans-i-sagen-vedrorende-biomar-chile-sa?lang=da&publisherId=4954260",
-        "https://www.emol.com/noticias/Economia/2026/12/18/1220375/tdlc-colusion-alimentos-salmones.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Recours, montant définitif, provisions comptables, calendrier de paiement et éventuels litiges civils à vérifier. Pas d'impact opérationnel démontré à ce stade."
     }
   ]
 }
