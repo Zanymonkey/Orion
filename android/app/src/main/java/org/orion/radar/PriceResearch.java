@@ -18,9 +18,11 @@ final class PriceResearch {
     private record Position(double units, double stop, double target, double cost, LocalDate opened) {}
 
     static void validate(List<Bar> bars) {
+        if (bars == null) throw new IllegalArgumentException("Historique absent.");
         LocalDate previous = LocalDate.MIN;
         for (Bar bar : bars) {
-            if (!bar.date().isAfter(previous)
+            if (bar == null || bar.date() == null || bar.date().getYear() < 1
+                    || bar.date().getYear() > 9999 || !bar.date().isAfter(previous)
                     || !positive(bar.open()) || !positive(bar.high())
                     || !positive(bar.low()) || !positive(bar.close())
                     || bar.low() > Math.min(bar.open(), bar.close())
