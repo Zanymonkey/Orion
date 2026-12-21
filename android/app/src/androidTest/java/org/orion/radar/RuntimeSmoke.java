@@ -2621,6 +2621,29 @@ public final class RuntimeSmoke extends Instrumentation {
                                 "Export and on-device analysis use identical bytes");
                     }
                 }
+                if ("2317".equals(code)) {
+                    // Both pilot histories are now populated with old synthetic sessions.
+                    var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+                    boolean hadMask = settings.contains(OrionWidget.PAGE_MASK);
+                    int previousMask = settings.getInt(OrionWidget.PAGE_MASK, WidgetStatus.DEFAULT_PAGES);
+                    try {
+                        check(settings.edit().putInt(OrionWidget.PAGE_MASK, WidgetStatus.ALL_PAGES).commit(),
+                                "Select the archive widget page for the fixture");
+                        runOnMainSync(() -> {
+                            View widget = OrionWidget.views(context, 100009, WidgetStatus.TWSE_PAGE)
+                                    .apply(context, new FrameLayout(context));
+                            TextView body = widget.findViewById(R.id.body);
+                            check(body != null && body.getText().toString().contains("TSMC : 15 · ancien · 2021-01-25")
+                                            && body.getText().toString().contains("Hon Hai : 15 · ancien · 2021-01-25"),
+                                    "Archive widget renders the age of both independent local histories");
+                        });
+                    } finally {
+                        var restore = settings.edit();
+                        if (hadMask) restore.putInt(OrionWidget.PAGE_MASK, previousMask);
+                        else restore.remove(OrionWidget.PAGE_MASK);
+                        check(restore.commit(), "Restore widget page preferences");
+                    }
+                }
                 boolean failed = false;
                 try {
                     TwseQuoteActivity.writeHistory(context, code, today, () -> new java.io.OutputStream() {
@@ -2638,7 +2661,9 @@ public final class RuntimeSmoke extends Instrumentation {
                         View root = screen.getWindow().getDecorView();
                         var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
                         check(containsText(root, "15 / 250") && containsText(root, "2021-01-25")
-                                && containsText(root, "2020-12-28"), "Show actual retained dates before reading");
+                                && containsText(root, "2020-12-28")
+                                && containsText(root, "Dernière séance ancienne"),
+                                "Show actual retained dates and age before reading");
                         check(findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
                                 "A usable local history can be exported");
                         check(button != null && button.isEnabled() && button.performClick(), "Open the saved history locally");
