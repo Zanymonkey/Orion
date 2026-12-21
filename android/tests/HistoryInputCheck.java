@@ -11,12 +11,18 @@ public final class HistoryInputCheck {
         require(HistoryInput.decode("cours".getBytes(StandardCharsets.UTF_8)).equals("cours"));
         require(HistoryInput.sessionDate("2026-12-15", today).equals(today));
         require(HistoryInput.sessionDate("2024-02-29", today).equals(LocalDate.of(2024, 2, 29)));
-        for (String invalid : new String[]{"2026-12-16", "0000-01-01", "2026-02-29", "2026-1-01", " 2026-01-01"}) {
+        for (String invalid : new String[]{"2026-12-16", "0000-01-01", "2026-02-29", "2026-1-01", " 2026-01-01", null}) {
             reject(() -> HistoryInput.sessionDate(invalid, today));
         }
+        for (LocalDate invalid : new LocalDate[]{null, LocalDate.MIN, LocalDate.of(0, 12, 31), LocalDate.of(10000, 1, 1), LocalDate.MAX}) {
+            reject(() -> HistoryInput.sessionDate("2026-12-15", invalid));
+        }
+        require(HistoryInput.sessionDate("0001-01-01", LocalDate.of(1, 1, 1)).equals(LocalDate.of(1, 1, 1)));
+        require(HistoryInput.sessionDate("9999-12-31", LocalDate.of(9999, 12, 31)).equals(LocalDate.of(9999, 12, 31)));
         reject(() -> HistoryInput.decode(new byte[]{(byte) 0xff}));
         reject(() -> HistoryInput.decode(new byte[]{(byte) 0xc3}));
-        System.out.println("OHLC input: 4 positive checks, 7 rejection cases");
+        reject(() -> HistoryInput.decode(null));
+        System.out.println("OHLC input: 6 positive checks, 14 rejection cases");
     }
 
     private static void require(boolean valid) {
