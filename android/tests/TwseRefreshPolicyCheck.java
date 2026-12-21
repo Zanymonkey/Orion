@@ -46,7 +46,25 @@ final class TwseRefreshPolicyCheck {
                 "Display-only fallback never enters the policy");
         check(decide(next, next, pre, coverage, true) == TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE,
                 "Duplicate session never enters the policy");
-        System.out.println("TWSE refresh policy: 20 checks passed");
+        // The date contract must agree with the position and quote validators.
+        LocalDate zero = LocalDate.of(0, 12, 31), far = LocalDate.of(10000, 1, 2);
+        check(!TwseRefreshPolicy.newer(zero, today, today), "Invalid previous date");
+        check(!TwseRefreshPolicy.newer(zero.minusDays(1), zero, LocalDate.of(1, 1, 1)), "Invalid next date");
+        check(!TwseRefreshPolicy.newer(far.minusDays(2), far.minusDays(1), far), "Invalid clock");
+        check(!TwseRefreshPolicy.newer(LocalDate.MIN, LocalDate.MIN.plusDays(1), LocalDate.MIN.plusDays(2)), "Extreme dates");
+        check(TwseRefreshPolicy.newer(LocalDate.of(1, 1, 1), LocalDate.of(1, 1, 2), LocalDate.of(1, 1, 2)), "Valid lower boundary");
+        check(TwseRefreshPolicy.newer(LocalDate.of(9999, 12, 30), LocalDate.of(9999, 12, 31), LocalDate.of(9999, 12, 31)), "Valid upper boundary");
+        check(decide(prior, next, zero, coverage, true) == TwseRefreshPolicy.ThresholdDecision.CONFIRM_BASIS, "Invalid basis");
+        rejectCoverage(zero, next, java.util.List.of());
+        rejectCoverage(pre, far, java.util.List.of());
+        rejectCoverage(pre, next, java.util.List.of(zero));
+        System.out.println("TWSE refresh policy: 30 checks passed");
+    }
+    private static void rejectCoverage(LocalDate from, LocalDate through, java.util.List<LocalDate> events) {
+        try {
+            new TwseRefreshPolicy.VerifiedActions(from, through, events);
+            throw new AssertionError("Invalid coverage accepted");
+        } catch (IllegalArgumentException expected) { }
     }
     private static TwseRefreshPolicy.ThresholdDecision decide(LocalDate previous, LocalDate next, LocalDate basis,
             TwseRefreshPolicy.VerifiedActions coverage, boolean primary) {
