@@ -59,6 +59,23 @@ public class EcbRatesCheck {
                 good + "\n", good.replace("150.0", "1e2"), good.replace("150.0", "12345678901"),
                 good.replace("150.0", "0.00000000001"), "x".repeat(161)})
             check(!EcbRates.validCachedSummary(invalid));
-        System.out.println("46 ECB reference rate checks passed (synthetic XML and cache)");
+        for (LocalDate invalidClock : new LocalDate[] {null, LocalDate.of(0, 12, 31), LocalDate.of(10000, 1, 1)}) {
+            check(!EcbRates.acceptsFixing(r.date, null, invalidClock));
+            check(EcbRates.stale(r.date, invalidClock));
+            check(EcbRates.cachedText(r.date.toString(), good, invalidClock).equals(EcbRates.SOURCE + "\nDate invalide"));
+            boolean refused = false;
+            try { EcbRates.parse(new ByteArrayInputStream(XML.getBytes(StandardCharsets.UTF_8)), invalidClock); }
+            catch (IllegalArgumentException expected) { refused = true; }
+            check(refused);
+        }
+        check(EcbRates.stale(TODAY.plusDays(1), TODAY));
+        check(!EcbRates.stale(TODAY.minusDays(4), TODAY));
+        check(EcbRates.cachedText("2026-12-09", good, TODAY).endsWith("\nFixing du 2026-12-09"));
+        check(EcbRates.cachedText("2026-12-08", good, TODAY).endsWith("\nPérimé · 2026-12-08"));
+        check(EcbRates.cachedText("2026-12-14", good, TODAY).equals(EcbRates.SOURCE + "\nDate invalide"));
+        check(EcbRates.cachedText(42, good, TODAY).equals(EcbRates.SOURCE + "\nDate inconnue"));
+        check(EcbRates.cachedText("2026-12-11", null, TODAY).equals(EcbRates.SOURCE + "\nFixing local incomplet ou illisible · 2026-12-11"));
+        check(EcbRates.cachedText(r.date.toString(), good, TODAY).equals(EcbRates.SOURCE + "\n" + good + "\nFixing du 2026-12-11"));
+        System.out.println("66 ECB reference rate checks passed (synthetic XML and cache)");
     }
 }
