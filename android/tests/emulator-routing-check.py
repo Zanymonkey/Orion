@@ -17,7 +17,11 @@ esac
 [[ "$1" == -s && "$2" == "$MOCK_SERIAL" ]] || exit 99
 shift 2
 case "$*" in
-    'shell getprop sys.boot_completed') echo 1 ;;
+    'shell getprop sys.boot_completed')
+        if [[ "$MOCK_BOOT_START" == fail && "$(grep -Fc 'shell getprop sys.boot_completed' "$ADB_TRACE")" == 1 ]]; then
+            echo 1; exit 255
+        fi
+        echo 1 ;;
     'shell getprop ro.build.version.sdk')
         if [[ "$(grep -Fc 'shell getprop ro.build.version.sdk' "$ADB_TRACE")" == 1 ]]; then
             case "$MOCK_SDK_START" in
@@ -26,7 +30,14 @@ case "$*" in
             esac
         fi
         echo "$MOCK_SDK" ;;
-    'shell pm path android') echo 'package:/system/framework/framework-res.apk' ;;
+    'shell pm path android')
+        if [[ "$(grep -Fc 'shell pm path android' "$ADB_TRACE")" == 1 ]]; then
+            case "$MOCK_PM_START" in
+                empty) exit 0 ;;
+                error) echo 'Error: service unavailable'; exit 0 ;;
+            esac
+        fi
+        echo 'package:/system/framework/framework-res.apk' ;;
     'shell input keyevent 82'|'shell wm dismiss-keyguard') ;;
     'shell pm list packages org.orion.radar') ;;
     install*|uninstall*) echo Success ;;
@@ -69,7 +80,7 @@ exec bash "$1"
 
 
 class RoutingCheck(unittest.TestCase):
-    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok", sdk_start="normal"):
+    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok", sdk_start="normal", boot_start="normal", pm_start="normal"):
         with tempfile.TemporaryDirectory(prefix="orion-emulator-routing-") as temp:
             root = Path(temp)
             bin_dir = root / "bin"
@@ -95,6 +106,7 @@ class RoutingCheck(unittest.TestCase):
                        ORION_CI_RELEASE_FIXTURE=str(fixture), ORION_EXPECTED_SDK=expected,
                        MOCK_SDK=sdk, MOCK_DEVICES=devices, MOCK_SERIAL=serial,
                        MOCK_INSTRUMENTATION=instrumentation, MOCK_SDK_START=sdk_start,
+                       MOCK_BOOT_START=boot_start, MOCK_PM_START=pm_start,
                        ADB_TRACE=str(adb_trace), EMU_TRACE=str(emu_trace))
             if port:
                 env["ORION_EMULATOR_PORT"] = port
@@ -115,6 +127,14 @@ class RoutingCheck(unittest.TestCase):
                     second = [i for i, line in enumerate(calls) if "getprop ro.build.version.sdk" in line][1]
                     self.assertTrue(all(i > second for i, line in enumerate(calls)
                                         if " install " in line or " uninstall " in line))
+            if boot_start != "normal" or pm_start != "normal":
+                stage = "boot-property" if boot_start != "normal" else "package-manager"
+                self.assertIn(f"Android boot waiting: {stage}", result.stderr)
+                probe = "getprop sys.boot_completed" if boot_start != "normal" else "pm path android"
+                reads = [i for i, line in enumerate(calls) if probe in line]
+                self.assertEqual(len(reads), 2)
+                self.assertTrue(all(i > reads[1] for i, line in enumerate(calls)
+                                    if "getprop ro.build.version.sdk" in line or " install " in line))
             diagnostics = [line for line in calls if " logcat " in line]
             if instrumentation != "ok":
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -155,6 +175,15 @@ class RoutingCheck(unittest.TestCase):
 
     def test_api26_wrong_sdk_after_transient_failure(self):
         self.run_case("5556", "26", "35", "", False, True, sdk_start="fail")
+
+    def test_api26_boot_read_failure_with_plausible_output(self):
+        self.run_case("5556", "26", "26", "", True, True, boot_start="fail")
+
+    def test_api26_empty_package_manager_response(self):
+        self.run_case("5556", "26", "26", "", True, True, pm_start="empty")
+
+    def test_api26_package_manager_error_with_zero_exit(self):
+        self.run_case("5556", "26", "26", "", True, True, pm_start="error")
 
     def test_api35_default(self):
         self.run_case(None, "35", "35", "", True, True)

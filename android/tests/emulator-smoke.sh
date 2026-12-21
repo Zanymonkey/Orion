@@ -61,27 +61,46 @@ cleanup() {
     exit "$status"
 }
 trap cleanup EXIT
+probe_boot() {
+    boot_stage=boot-property
+    if ! boot_value="$(timeout 10 adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" || [[ "$boot_value" != 1 ]]; then
+        return 1
+    fi
+    boot_stage=package-manager
+    if ! framework_path="$(timeout 10 adb -s "$serial" shell pm path android 2>/dev/null | tr -d '\r')" || [[ ! "$framework_path" =~ ^package:/[^[:space:]]+$ ]]; then
+        return 1
+    fi
+    boot_stage=sdk-property
+    if ! runtime_sdk="$(timeout 10 adb -s "$serial" shell getprop ro.build.version.sdk | tr -d '\r')" || [[ -z "$runtime_sdk" ]]; then
+        return 1
+    fi
+    return 0
+}
 booted=false
+last_boot_stage=none
 deadline=$((SECONDS + 600))
 while (( SECONDS < deadline )); do
     if ! kill -0 "$emulator_pid" 2>/dev/null; then
         echo 'Emulator exited before Android boot completed' >&2
         exit 1
     fi
-    if [[ "$(timeout 10 adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]] &&
-       timeout 10 adb -s "$serial" shell pm path android >/dev/null 2>&1; then
-        if runtime_sdk="$(timeout 10 adb -s "$serial" shell getprop ro.build.version.sdk | tr -d '\r')" && [[ -n "$runtime_sdk" ]]; then
-            echo "Android SDK in emulator: $runtime_sdk (expected $expected_sdk)"
-            [[ "$runtime_sdk" == "$expected_sdk" ]] || exit 1
-            booted=true
-            break
+    if probe_boot; then
+        echo "Android SDK in emulator: $runtime_sdk (expected $expected_sdk)"
+        [[ "$runtime_sdk" == "$expected_sdk" ]] || exit 1
+        booted=true
+        break
+    fi
+    if [[ "$boot_stage" != "$last_boot_stage" ]]; then
+        echo "Android boot waiting: $boot_stage" >&2
+        if [[ "$boot_stage" == sdk-property ]]; then
+            echo 'SDK verification not ready; retrying within boot deadline' >&2
         fi
-        echo 'SDK verification not ready; retrying within boot deadline' >&2
+        last_boot_stage="$boot_stage"
     fi
     sleep 5
 done
 if [[ "$booted" != true ]]; then
-    echo 'Android boot/SDK verification timed out' >&2
+    echo "Android boot/SDK verification timed out (last stage: $last_boot_stage)" >&2
     exit 1
 fi
 verified_device=true
