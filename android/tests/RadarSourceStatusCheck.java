@@ -52,6 +52,21 @@ final class RadarSourceStatusCheck {
         check(RadarSourceStatus.entryCountSuffix(false, 40).isEmpty());
         check(RadarSourceStatus.entryCountSuffix(true, 0).endsWith(": 0"));
         check(RadarSourceStatus.entryCountSuffix(true, null).contains("non renseign"));
-        System.out.println("Radar source health: 42 checks passed");
+        Instant control = Instant.parse("2026-12-21T22:00:00Z");
+        String future = "2026-12-21T22:29:48.208261+00:00";
+        String canonical = "2026-12-21T22:29:48.208261Z";
+        check(RadarSourceStatus.retryAfter(false, future, control).equals(canonical));
+        check(RadarSourceStatus.retrySuffix(false, future, control, control).endsWith("(en cours)"));
+        check(RadarSourceStatus.retrySuffix(false, future, control, Instant.parse(canonical)).endsWith("(\u00e9chu)"));
+        check(RadarSourceStatus.retrySuffix(false, future, control, Instant.parse(canonical).plusSeconds(1)).contains("reprise non confirm\u00e9e"));
+        for (Object bad : new Object[]{null, true, 123, "invalid", "", "x".repeat(65), control.toString(), control.minusSeconds(1).toString()}) {
+            check(RadarSourceStatus.retryAfter(false, bad, control).isEmpty());
+            check(RadarSourceStatus.retrySuffix(false, bad, control, control).isEmpty());
+        }
+        check(RadarSourceStatus.retryAfter(true, future, control).isEmpty());
+        check(RadarSourceStatus.retrySuffix(true, future, control, control).isEmpty());
+        check(RadarSourceStatus.retryAfter(false, future, null).isEmpty());
+        check(RadarSourceStatus.retrySuffix(false, future, control, null).isEmpty());
+        System.out.println("Radar source health: 66 checks passed");
     }
 }

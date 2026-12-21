@@ -100,9 +100,9 @@ public final class RuntimeSmoke extends Instrumentation {
         Instant now = Instant.parse("2026-12-14T20:00:00Z");
         JSONObject data = new JSONObject("""
                 {"B":{"ok":true,"entries":0,"title":"Do not copy this article"},
-                 "A":{"ok":false,"entries":99,"last_ok_at":"2026-12-14T16:00:00Z"},
+                 "A":{"ok":false,"entries":99,"last_ok_at":"2026-12-14T16:00:00Z","retry_after":"2026-12-14T21:00:00+00:00"},
                  "C":{"ok":false,"last_ok_at":"2026-12-15T00:00:00Z"},
-                 "D":{"ok":true,"entries":"0"}}
+                 "D":{"ok":true,"entries":"0","retry_after":"2026-12-14T21:00:00Z"}}
                 """);
         String snapshot = RadarHealth.snapshot(data, now);
         String details = RadarHealth.details(snapshot, now.toString(), now);
@@ -116,6 +116,14 @@ public final class RuntimeSmoke extends Instrumentation {
                 && details.contains("D — accessible au contrôle ; dernière réussite : " + now
                     + " ; nombre d’entrées non renseigné")
                 && !details.contains(" : 99"), "Explicit zero differs from failure or unknown count");
+        check(details.contains("reprise non confirmée") && details.contains("2026-12-14T21:00:00Z (en cours)"),
+                "Published retry delay visible during outage");
+        String expired = RadarHealth.details(snapshot, now.toString(), now.plusSeconds(3600));
+        check(expired.contains("2026-12-14T21:00:00Z (échu)") && expired.contains("A — en échec"),
+                "Expired delay is not proof of recovery");
+        org.json.JSONArray sourceRows = new org.json.JSONArray(snapshot);
+        check(sourceRows.getJSONObject(0).has("retry_after") && !sourceRows.getJSONObject(3).has("retry_after"),
+                "Retry delay retained only for failed source");
         check(RadarHealth.details("", "", now).contains("indisponible"), "Legacy cache");
         check(RadarHealth.details("invalid", now.toString(), now).contains("illisible"), "Invalid cache");
         check(RadarHealth.details(42, now.toString(), now).contains("illisible"), "Wrong detail type");

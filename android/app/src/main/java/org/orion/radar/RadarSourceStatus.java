@@ -47,6 +47,21 @@ final class RadarSourceStatus {
                 : " ; entr\u00e9es renvoy\u00e9es au contr\u00f4le : " + count;
     }
 
+    static String retryAfter(boolean ok, Object raw, Instant checkedAt) {
+        if (ok || checkedAt == null || !(raw instanceof String value) || value.length() > 64) return "";
+        try {
+            Instant retry = Instant.parse(value);
+            return retry.isAfter(checkedAt) ? retry.toString() : "";
+        } catch (RuntimeException invalid) { return ""; }
+    }
+
+    static String retrySuffix(boolean ok, Object raw, Instant checkedAt, Instant now) {
+        String retry = retryAfter(ok, raw, checkedAt);
+        if (retry.isEmpty() || now == null) return "";
+        return " ; reprise non confirm\u00e9e, d\u00e9lai publi\u00e9 jusqu\u2019au " + retry
+                + (Instant.parse(retry).isAfter(now) ? " (en cours)" : " (\u00e9chu)");
+    }
+
     static String line(String name, boolean ok, String last, Instant checkedAt, Instant now) {
         String clean = name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
         if (clean.length() > 120) {
