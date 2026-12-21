@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-hcai-registered-direct-offering-warrants",
+      "published_at": "2026-12-18T16:27:00Z",
+      "title": "Huachen AI Parking : financement de 4 M USD et risque majeur de dilution",
+      "summary": "Huachen annonce une émission de 8 millions d'actions de classe A ou de bons préfinancés, avec des bons supplémentaires, pour 4 M USD bruts. Une option d'exercice sans paiement supplémentaire peut conduire à l'émission de jusqu'à 144 millions d'actions via l'ensemble des bons ordinaires. Les fonds visent le besoin en fonds de roulement et les dépenses générales. Le financement peut soutenir l'exploitation mais le mécanisme de bons expose fortement les actionnaires existants à la dilution.",
+      "priority": "high",
+      "ticker": "NASDAQ:HCAI",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374187-huachen-ai-parking-management-technology-holding-co-ltd-announces-pricing-of-4-0-million-registered-direct-offering/",
+        "https://www.stocktitan.net/sec-filings/HCAI/6-k-huachen-ai-parking-management-technology-holding-co-ltd-current-r-dd540f84b44e.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Clôture envisagée le 21 décembre 2026, exercice effectif des bons et conditions du prospectus SEC à vérifier, nombre actualisé de titres, trésorerie et maintien de la cotation Nasdaq. Le plafond de 144 millions n'est pas une émission certaine."
+    },
+    {
       "id": "2026-12-18-access-bank-at1-non-call",
       "published_at": "2026-12-18T16:06:00Z",
       "title": "Access Bank : non-remboursement optionnel de 500 M USD de dette AT1 perpétuelle",

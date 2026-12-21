@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T18:58:51Z",
+  "updated_at": "2026-12-21T00:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-21-innovent-puhe-biopharma-acquisition",
+      "published_at": "2026-12-21T00:00:00Z",
+      "title": "Innovent Biologics : acquisition de Puhe Biopharma pour 1,5 milliard CNY",
+      "summary": "Innovent annonce l'acquisition de 100 % de Puhe Biopharma contre 1,5 milliard de yuans en numéraire et des paiements éventuels indexés sur les revenus de licences. Le groupe acquiert une équipe et une plateforme de petites molécules en oncologie et maladies chroniques, dont des programmes RAS, PRMT5 et MAT2A. Puhe avait concédé à Bayer en 2025 une licence mondiale exclusive sur PH020 : l'opération renforce le potentiel de diversification et de partenariats sans garantir de nouveaux revenus.",
+      "priority": "medium",
+      "ticker": "HKEX:1801",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/innovent-announces-strategic-acquisition-of-puhe-biopharma-to-strengthen-small-molecule-rd-capabilities-and-build-a-cutting-edge-pipeline-portfolio-302972317.html",
+        "https://www.streetinsider.com/Mergers%2Band%2BAcquisitions/Innovent%2Bto%2Bacquire%2BPuhe%2BBiopharma%2Bfor%2BRMB1.5%2Bbillion/27497936.html",
+        "https://www.bayer.com/media/en-us/bayer-and-puhe-biopharma-enter-into-global-license-agreement-for-clinical-phase-i-prmt5-inhibitor/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Consommation de trésorerie, intégration, échec clinique, concurrence, droits déjà concédés à Bayer et paiements conditionnels. Vérifier clôture, financement, clauses de licence et progrès cliniques; pas d'impact chiffré sur les bénéfices annoncé."
+    },
     {
       "id": "2026-12-20-dxlg-fullbeauty-conditional-tender-commitment",
       "published_at": "2026-12-20T17:19:00Z",
@@ -691,20 +706,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Recours, montant définitif, provisions comptables, calendrier de paiement et éventuels litiges civils à vérifier. Pas d'impact opérationnel démontré à ce stade."
-    },
-    {
-      "id": "2026-12-18-hcai-registered-direct-offering-warrants",
-      "published_at": "2026-12-18T16:27:00Z",
-      "title": "Huachen AI Parking : financement de 4 M USD et risque majeur de dilution",
-      "summary": "Huachen annonce une émission de 8 millions d'actions de classe A ou de bons préfinancés, avec des bons supplémentaires, pour 4 M USD bruts. Une option d'exercice sans paiement supplémentaire peut conduire à l'émission de jusqu'à 144 millions d'actions via l'ensemble des bons ordinaires. Les fonds visent le besoin en fonds de roulement et les dépenses générales. Le financement peut soutenir l'exploitation mais le mécanisme de bons expose fortement les actionnaires existants à la dilution.",
-      "priority": "high",
-      "ticker": "NASDAQ:HCAI",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374187-huachen-ai-parking-management-technology-holding-co-ltd-announces-pricing-of-4-0-million-registered-direct-offering/",
-        "https://www.stocktitan.net/sec-filings/HCAI/6-k-huachen-ai-parking-management-technology-holding-co-ltd-current-r-dd540f84b44e.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Clôture envisagée le 21 décembre 2026, exercice effectif des bons et conditions du prospectus SEC à vérifier, nombre actualisé de titres, trésorerie et maintien de la cotation Nasdaq. Le plafond de 144 millions n'est pas une émission certaine."
     }
   ]
 }
