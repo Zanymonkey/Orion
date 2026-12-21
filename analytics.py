@@ -1,5 +1,6 @@
 """Deterministic technical indicators; no network or investment orders."""
 import math
+from datetime import date
 
 def finite(value):
     if not math.isfinite(value):
@@ -11,10 +12,12 @@ def validate(bars):
         raise ValueError("No price history")
     previous = ""
     for b in bars:
-        date = b["date"]
-        if not isinstance(date, str) or date <= previous:
+        day = b["date"]
+        if not isinstance(day, str) or day <= previous:
             raise ValueError("Dates must be unique and ascending")
-        previous = date
+        if len(day) != 10 or date.fromisoformat(day).isoformat() != day:
+            raise ValueError("Expected a valid ISO session date (YYYY-MM-DD)")
+        previous = day
         o,h,l,c = (b[k] for k in ("open","high","low","close"))
         if not all(math.isfinite(x) and x > 0 for x in (o,h,l,c)) or l > min(o,c) or h < max(o,c):
             raise ValueError("Invalid OHLC")
