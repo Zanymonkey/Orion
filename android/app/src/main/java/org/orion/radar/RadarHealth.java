@@ -26,7 +26,7 @@ final class RadarHealth {
     static void accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
             throws JSONException {
         if (!current.getAsBoolean()) return;
-        Instant checkedAt = Instant.parse(data.getString("checked_at"));
+        Instant checkedAt = RadarSourceStatus.parsePublishedInstant(data.getString("checked_at"));
         if (checkedAt.isAfter(now.plusSeconds(300))) throw new IllegalArgumentException("Future radar");
         Map<String, ?> cached = store.getAll();
         Object cachedDate = cached.get("radar_date");

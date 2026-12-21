@@ -67,6 +67,24 @@ final class RadarSourceStatusCheck {
         check(RadarSourceStatus.retrySuffix(true, future, control, control).isEmpty());
         check(RadarSourceStatus.retryAfter(false, future, null).isEmpty());
         check(RadarSourceStatus.retrySuffix(false, future, control, null).isEmpty());
-        System.out.println("Radar source health: 66 checks passed");
+        for (String equivalent : new String[]{canonical, future,
+                "2026-12-22T00:29:48.208261+02:00", "2026-12-21T17:29:48.208261-05:00"}) {
+            check(RadarSourceStatus.parsePublishedInstant(equivalent).toString().equals(canonical));
+            check(RadarSourceStatus.retryAfter(false, equivalent, control).equals(canonical));
+            check(RadarSourceStatus.lastSuccess(false, equivalent, Instant.parse(canonical)).equals(canonical));
+        }
+        for (String invalid : new String[]{null, "", "2026-12-21T22:29:48", "2026-12-21T22:29Z",
+                "2026-02-30T22:29:48Z", "2026-12-21T24:00:00Z", "2026-12-21T22:29:60Z",
+                "2026-12-21T22:29:48+19:00", "2026-12-21T22:29:48+0000",
+                "2026-12-21T22:29:48.1234567890Z", "2026-12-21T22:29:48Z ", "x".repeat(65)}) {
+            boolean rejected = false;
+            try { RadarSourceStatus.parsePublishedInstant(invalid); }
+            catch (RuntimeException expected) { rejected = true; }
+            check(rejected);
+            check(RadarSourceStatus.retryAfter(false, invalid, control).isEmpty());
+            check(RadarSourceStatus.lastSuccess(false, invalid, control).isEmpty());
+        }
+        check(RadarSourceStatus.retryAfter(false, "2026-12-22T00:00:00+02:00", control).isEmpty());
+        System.out.println("Radar source health: 115 checks passed");
     }
 }
