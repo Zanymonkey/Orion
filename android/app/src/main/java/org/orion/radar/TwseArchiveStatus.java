@@ -53,7 +53,10 @@ final class TwseArchiveStatus {
         if (values.containsKey(ENABLED) && !(values.get(ENABLED) instanceof Boolean))
             return unavailable();
         if (!Boolean.TRUE.equals(values.get(ENABLED))) return new State(false, null, "", false);
-        if (!values.containsKey(ATTEMPT)) return new State(true, null, "", false);
+        // The reservation writes both fields atomically. An orphaned result cannot
+        // establish that today's request has not already been made.
+        if (!values.containsKey(ATTEMPT))
+            return values.containsKey(RESULT) ? unavailable() : new State(true, null, "", false);
         try {
             if (!(values.get(ATTEMPT) instanceof String raw)) return unavailable();
             LocalDate day = LocalDate.parse(raw);
