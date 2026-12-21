@@ -1,7 +1,100 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T13:58:51Z",
+  "updated_at": "2026-12-21T14:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-21-rway-affiliated-tender",
+      "published_at": "2026-12-21T14:27:00Z",
+      "title": "Runway Growth Finance : offre partielle de rachat par des investisseurs affiliés",
+      "summary": "Offre en numéraire à 7 USD par action sur un maximum initial de 1,975 million de titres (4,8 % des actions), soit 13,825 M USD. Le prix est inférieur de 41,4 % à la valeur nette d'actif publiée au 30 septembre (11,94 USD). Échéance prévue le 11 mars 2027. Signal de décote du crédit privé et d'intérêts potentiellement divergents entre gestionnaire et actionnaires.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RWAY",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Runway%2BGrowth%2BCapital%2C%2BBC%2BPartners%2BCredit%2C%2BMount%2BLogan%2Band%2BAffiliated%2BPurchasers%2BCommence%2BTender%2BOffer%2Bfor%2BInitially%2BUp%2Bto%2B1%2C975%2C000%2BShares%2Bof%2BRunway%2BGrowth%2BFinance%2BCorp.%2B%28Nasdaq%3A%2BRWAY%29%2Bat%2B%247.00%2BPer%2BS/27500020.html"
+      ],
+      "horizon": "3–36 mois",
+      "risks": "Offre limitée et proratisation, conflits d'intérêts, valorisation réelle des prêts, défauts, dividendes et liquidité; décote comptable non synonyme de rendement assuré."
+    },
+    {
+      "id": "2026-12-21-sbmt-ocean-partners-definitive",
+      "published_at": "2026-12-21T14:20:00Z",
+      "title": "Silver Bow Mining : accords contraignants de financement et garanties de 88 M USD",
+      "summary": "Signature d'accords avec Ocean Partners après la lettre d'intention de septembre: 40 M USD de prépaiements sur concentrés, 43,1 M USD de garanties environnementales et engagement futur de 5 M USD en actions. Le crédit relais passe à 10 M USD, inclus dans les 40 M USD. Contrats d'achat de concentrés de zinc et plomb sur dix ans pour Rainbow Block; ceux de Montana Tunnels restent liés à la clôture de l'acquisition.",
+      "priority": "medium",
+      "ticker": "NYSE American:SBMT",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Silver%2BBow%2BMining%2BSigns%2BDefinitive%2BAgreements%2Bwith%2BOcean%2BPartners%2Bfor%2BUS%2488%2BMillion%2BFunding%2Band%2BCredit%2BSupport%2BPackage/27499985.html",
+        "https://www.silverbowmining.com/news/silver-bow-mining-signs-term-sheet-with-ocean-partners-for-potential-us88-million-funding-and-credit-support-package-and-tenyear-zinc-and-lead-concentrate"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Garanties et tranches conditionnelles, acquisition et permis, coût du financement SOFR +6,75 %, dilution et faisabilité; 88 M USD ne sont pas un encaissement."
+    },
+    {
+      "id": "2026-12-21-mux-rio-stellantis-los-azules",
+      "published_at": "2026-12-21T14:12:00Z",
+      "title": "McEwen Copper : Rio Tinto porte sa participation à 35,4 %",
+      "summary": "Rio Tinto rachète à Stellantis 6 millions de titres de McEwen Copper pour 228 M USD. La transaction secondaire valorise implicitement la société non cotée à 1,25 Md USD, 27 % au-dessus du financement de 2024. McEwen conserve 46,3 %; les droits d'achat de cuivre de Stellantis cessent. Signal de soutien industriel au projet Los Azules en Argentine, sans apport de fonds au projet.",
+      "priority": "high",
+      "ticker": "NYSE:RIO / NYSE:MUX / NYSE:STLA",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/McEwen%2BCopper%3A%2BRio%2BTinto%2BIncreases%2BInterest%2Bto%2B35.4%25/27499955.html"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Décision finale d'investissement, financement de la construction, permis, coûts et prix du cuivre. Valorisation privée indicative, non un objectif de cours."
+    },
+    {
+      "id": "2026-12-21-amgn-souffle-sirna",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "Amgen : extension du partenariat siRNA avec Soufflé Therapeutics",
+      "summary": "Accord de recherche et licences pluriannuel visant l'administration de siRNA à des tissus autres que le foie. Paiement initial de 500 M USD, prise de participation prévue de 150 à 200 M USD sous conditions, jusqu'à 6,35 Md USD de jalons contingents. Le maximum de 7,1 Md USD hors redevances n'est pas garanti.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMGN",
+      "sources": [
+        "https://www.streetinsider.com/Business%2BWire/Amgen%2Band%2BSouffl%C3%A9%2BTherapeutics%2BAnnounce%2BBroad%2BStrategic%2BCollaboration%2Bto%2BAdvance%2BsiRNA%2BMedicines/27499808.html",
+        "https://www.businesswire.com/news/home/20261220322316/en/"
+      ],
+      "horizon": "3–8 ans",
+      "risks": "Validation préclinique et clinique, efficacité de ciblage, toxicité, coûts, concurrence et jalons conditionnels."
+    },
+    {
+      "id": "2026-12-21-asts-us-carrier-jv-selection",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "AST SpaceMobile : sélection par la coentreprise des trois opérateurs américains",
+      "summary": "AT&T, T-Mobile et Verizon sélectionnent AST SpaceMobile comme premier partenaire satellitaire direct-to-device de leur coentreprise. Accord de principe non exclusif, avec service commercial visé en 2027 sur smartphones existants. Mutualisation du spectre et des intégrations réseau susceptible d'élargir la distribution.",
+      "priority": "high",
+      "ticker": "NASDAQ:ASTS / NYSE:T / NASDAQ:TMUS / NYSE:VZ",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/AT%26amp%3BT%2C%2BT-Mobile%2C%2Band%2BVerizon%2BJoint%2BVenture%2BSelects%2BAST%2BSpaceMobile%2Bas%2BFirst%2BStrategic%2BDirect-to-Device%2BSatellite%2BPartner%2Bto%2BHelp%2BEnd%2BDead%2BZones/27499814.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Accords définitifs à négocier, lancements, autorisations, capacité réseau, financement, concurrence et modèle tarifaire; aucun revenu garanti."
+    },
+    {
+      "id": "2026-12-21-cris-nasdaq-delisting-strategic-review",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "Curis : décision de radiation Nasdaq et revue stratégique",
+      "summary": "Le groupe annonce le refus du maintien de sa cotation par le panel Nasdaq, avec suspension prévue à l'ouverture du 22 décembre, malgré un regroupement d'actions de 1 pour 12. Le conseil examine vente, fusion, financement ou cessation d'activité. Risque matériel de liquidité et de continuité pour cette biotech.",
+      "priority": "high",
+      "ticker": "NASDAQ:CRIS",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Curis%2BAnnounces%2BReview%2Bof%2BStrategic%2BAlternatives%2Bto%2BMaximize%2BStockholder%2BValue%2Band%2BReceipt%2Bof%2BNasdaq%2BDelisting%2BDetermination/27499829.html"
+      ],
+      "horizon": "Immédiat à 24 mois",
+      "risks": "Vérifier suspension effective, éventuelle négociation OTC, trésorerie, financement des essais, dilution et recouvrement en cas de liquidation; aucune transaction garantie."
+    },
+    {
+      "id": "2026-12-21-seg-solar-tomball-3",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "SEG Solar : projet d'usine photovoltaïque de 4 GW au Texas",
+      "summary": "Projet Tomball #3, investissement estimé à 350 M USD pour quatre lignes automatisées de modules à hétérojonction, livraison visée fin 2027. Capacité américaine annoncée de 14,6 GW à terme. Signal de relocalisation sous l'effet des droits de douane, avec débouchés indirects pour automatisation, contrôle qualité et équipements électriques.",
+      "priority": "medium",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html",
+        "https://www.streetinsider.com/PRNewswire/SEG%2BSolar%2Bto%2BBuild%2BAI-Powered%2C%2BFully%2BAutomated%2B4%2BGW%2BModule%2BFactory%2Bin%2BTexas/27499841.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Financement, réalisation et montée en cadence, politique tarifaire, approvisionnement en cellules, prix des modules et surcapacités; aucun fournisseur coté identifié."
+    },
     {
       "id": "2026-12-21-lpth-infrared-order",
       "published_at": "2026-12-21T13:31:00Z",
@@ -584,113 +677,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Vérifier remboursement national, conditions exactes de l’autorisation, adoption clinique, sécurité, prix et concurrence. Autorisation potentiellement anticipée après les données cliniques."
-    },
-    {
-      "id": "2026-12-21-6806-palliser-capital-buyback-proposal",
-      "published_at": "2026-12-21T03:00:00Z",
-      "title": "Hirose Electric : Palliser réclame 200 milliards JPY de rachats d’actions",
-      "summary": "Palliser Capital, actionnaire de Hirose Electric, publie le 21 décembre une proposition de rachat de 200 milliards de yens sur deux exercices et de réforme de l’allocation du capital, avec un taux de distribution d’au moins 50 %. Le fabricant japonais de connecteurs dessert notamment l’automatisation, l’automobile et les équipements électroniques. Si elle était acceptée, la réduction des fonds propres et du nombre de titres pourrait améliorer le rendement des capitaux et le bénéfice par action, à résultat constant. Aucun engagement de Hirose à exécuter ce nouveau programme n’est confirmé.",
-      "priority": "medium",
-      "ticker": "TSE:6806",
-      "sources": [
-        "https://www.businesswire.com/news/home/20261220951468/en/",
-        "https://www.streetinsider.com/Business%2BWire/Palliser%2BCapital%2BPublishes%2BValue%2BEnhancement%2BProposals%2Bfor%2BHirose%2BElectric/27497958.html",
-        "https://www.hirose.com/corporate/en/ir/frp/",
-        "https://www.hirose.com/corporate/en/about/corporate_data/"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Proposition d’un investisseur intéressé, non décision du conseil ; vérifier réaction de la direction, trésorerie réellement disponible, calendrier et autorisations, prix de rachat, besoins d’investissement et cycle des composants. Les estimations de valorisation du fonds ne sont pas des objectifs validés."
-    },
-    {
-      "id": "2026-12-21-innovent-puhe-biopharma-acquisition",
-      "published_at": "2026-12-21T00:00:00Z",
-      "title": "Innovent Biologics : acquisition de Puhe Biopharma pour 1,5 milliard CNY",
-      "summary": "Innovent annonce l'acquisition de 100 % de Puhe Biopharma contre 1,5 milliard de yuans en numéraire et des paiements éventuels indexés sur les revenus de licences. Le groupe acquiert une équipe et une plateforme de petites molécules en oncologie et maladies chroniques, dont des programmes RAS, PRMT5 et MAT2A. Puhe avait concédé à Bayer en 2025 une licence mondiale exclusive sur PH020 : l'opération renforce le potentiel de diversification et de partenariats sans garantir de nouveaux revenus.",
-      "priority": "medium",
-      "ticker": "HKEX:1801",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/innovent-announces-strategic-acquisition-of-puhe-biopharma-to-strengthen-small-molecule-rd-capabilities-and-build-a-cutting-edge-pipeline-portfolio-302972317.html",
-        "https://www.streetinsider.com/Mergers%2Band%2BAcquisitions/Innovent%2Bto%2Bacquire%2BPuhe%2BBiopharma%2Bfor%2BRMB1.5%2Bbillion/27497936.html",
-        "https://www.bayer.com/media/en-us/bayer-and-puhe-biopharma-enter-into-global-license-agreement-for-clinical-phase-i-prmt5-inhibitor/"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Consommation de trésorerie, intégration, échec clinique, concurrence, droits déjà concédés à Bayer et paiements conditionnels. Vérifier clôture, financement, clauses de licence et progrès cliniques; pas d'impact chiffré sur les bénéfices annoncé."
-    },
-    {
-      "id": "2026-12-20-dxlg-fullbeauty-conditional-tender-commitment",
-      "published_at": "2026-12-20T17:19:00Z",
-      "title": "Destination XL : engagement d'offre de rachat partielle à 0,85 USD sous condition de fusion",
-      "summary": "FullBeauty annonce que ses prêteurs seniors s'engagent à proposer jusqu'à 20 M USD pour acheter au maximum 23,5 millions d'actions DXLG à 0,85 USD, contre un cours de clôture de 0,40 USD le 18 décembre. L'offre, financée par les prêteurs, n'est pas ouverte et dépend de la finalisation de la fusion ainsi que de l'approbation du conseil de la société combinée. Le vote du 21 décembre est déterminant : le conseil de DXL recommande de voter contre l'émission d'actions nécessaire à la fusion. Le dispositif pourrait modifier les incitations au vote et apporter une liquidité partielle aux actionnaires, sans garantir la valorisation du solde ni résoudre le risque financier de l'entreprise.",
-      "priority": "high",
-      "ticker": "NASDAQ:DXLG",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374574-destination-xl-nasdaq-dxlg-shareholders-to-be-offered-0-85-per-share-an-approximately-113-premium-to-dxl-s-current-share-price-in-tender-offer-committed-by-fullbeauty-brands-senior-lenders/",
-        "https://www.sec.gov/Archives/edgar/data/813298/000119312526500293/defa14a_specmtg_pr_12_17.htm"
-      ],
-      "horizon": "6–24 mois ; vote le 21 décembre 2026",
-      "risks": "Échec de la fusion, opposition du conseil, proratisation si sursouscription, approbation du futur conseil, endettement et rentabilité du groupe combiné, risque de dilution lié à la fusion. Vérifier le vote, la clôture de la fusion et le dépôt SEC Schedule TO. Le prix annoncé n'est ni un plancher boursier ni une offre sur toutes les actions."
-    },
-    {
-      "id": "2026-12-20-iraq-kurdistan-border-security-agreement",
-      "published_at": "2026-12-20T14:24:00Z",
-      "title": "Irak–Kurdistan : accord sécuritaire ouvrant une voie au règlement budgétaire et pétrolier",
-      "summary": "Reuters rapporte le 20 décembre à 14 h 24 UTC, en citant le bureau du Premier ministre irakien, un accord de coordination de la sécurité des frontières entre Bagdad et les autorités kurdes. Un centre de coordination conjoint et un comité technique sont prévus. La sécurité frontalière constituait un point de blocage majeur du budget 2027, dont le vote gouvernemental a été reporté au 26 décembre. Si l'accord est appliqué et suivi d'un règlement budgétaire, la visibilité sur les exportations et les paiements aux producteurs du Kurdistan pourrait s'améliorer, notamment pour Gulf Keystone et ShaMaran, avec un effet potentiel sur leur risque de crédit et leurs investissements. Aucun changement de volume, de contrat ou de paiement n'est annoncé.",
-      "priority": "medium",
-      "ticker": "LSE:GKP, OSE:GKP, SNM (Oslo, Stockholm)",
-      "sources": [
-        "https://www.marketscreener.com/news/iraqi-kurdish-authorities-agree-to-coordinate-international-border-security-ce7850d2df8cf623",
-        "https://www.aol.com/articles/iraqi-kurdish-authorities-agree-coordinate-142652000.html",
-        "https://www.rudaw.net/english/categories/iraq/1080683/iraqi-government-schedules-2027-budget-vote-for-next-saturday",
-        "https://www.rudaw.net/english/categories/iraq/1080643/baghdad-says-oil-customs-disputes-with-erbil-settled-border-deployment-unresolved",
-        "https://www.gulfkeystone.com/gulf-keystone-to-combine-with-shamaran-petroleum/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Accord rapporté par Reuters sur la base de la déclaration de Bagdad ; déclaration originale et confirmation kurde distincte non consultées. Vérifier l'application de l'accord, le vote du budget, les transferts régionaux, les modalités de rémunération et les paiements de SOMO, la continuité des exportations et la sécurité régionale. Aucun effet financier individuel quantifié."
-    },
-    {
-      "id": "2026-12-20-cvs-medicare-pharmacist-congress-passage",
-      "published_at": "2026-12-20T11:09:00Z",
-      "title": "CVS Health : le Congrès adopte l'élargissement de la prise en charge Medicare des soins en pharmacie",
-      "summary": "CVS confirme dans un communiqué du 20 décembre à 11 h 09 UTC l'adoption par le Sénat du paquet H.R. 11321, déjà voté à la Chambre le 14 décembre. Politico confirme l'adoption d'un paquet santé. Sous réserve de signature présidentielle, Medicare pourra couvrir certains tests et traitements réalisés par des pharmaciens dans les États qui les autorisent. Opportunité de nouveaux revenus de services pour CVS et les pharmacies de proximité ; possible transfert de soins simples hors cabinets médicaux. Les quelque 9 000 pharmacies CVS constituent un réseau de distribution pertinent, mais aucun effet sur le résultat n'est chiffré.",
-      "priority": "medium",
-      "ticker": "NYSE:CVS",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/cvs-health-celebrates-passage-of-legislation-expanding-access-to-pharmacist-provided-care-302972315.html",
-        "https://www.politico.com/news/2026/12/20/senate-final-votes-2026-01222122",
-        "https://news.ashp.org/News/ashp-news/2026/12/15/ashp-applauds-house-passage-of-legislation-expanding-medicare-access-to-pharmacist-services"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Signature présidentielle, texte final et calendrier d'application, tarifs Medicare, droits d'exercice selon les États, coûts de personnel, réforme parallèle des intermédiaires pharmaceutiques susceptible de peser sur certaines activités de CVS. Le registre législatif final n'a pas pu être consulté ; vérifier la publication de la loi et les modalités CMS."
-    },
-    {
-      "id": "2026-12-20-peri-competing-merger-proposal-withdrawn",
-      "published_at": "2026-12-20T11:00:00Z",
-      "title": "Perion : retrait de l'offre concurrente au rachat par Affle",
-      "summary": "Perion annonce le 20 décembre à 11 h UTC que le tiers ayant présenté une proposition non contraignante a retiré son offre. Le contrat de fusion avec Affle demeure en vigueur à 11,70 USD par action en numéraire, et le conseil maintient sa recommandation. La disparition du seul candidat concurrent identifié réduit la perspective d'une surenchère et recentre la valeur de l'action sur l'exécution du contrat existant ; le rapprochement renforcerait Affle dans la publicité numérique si réalisé. Vote des actionnaires prévu le 31 décembre.",
-      "priority": "medium",
-      "ticker": "NASDAQ:PERI / TASE:PERI",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374560-perion-announces-next-steps-in-merger-with-affle/",
-        "https://perion.com/investors/press/perion-announces-expiration-of-go-shop-period-under-merger-agreement-with-affle/",
-        "https://www.sec.gov/Archives/edgar/data/1338940/000117891326004939/zk2636299.htm"
-      ],
-      "horizon": "1–12 mois",
-      "risks": "Vote des actionnaires, autorisations réglementaires, conditions de clôture, risque de rupture et de retour à une valorisation autonome ; le prix de 11,70 USD est contractuel et non un cours de marché ni une garantie. Les raisons du retrait ne sont pas publiées. Le communiqué du jour est intégralement repris par Stock Analysis, mais la page Business Wire originale et le dépôt réglementaire du jour n'ont pas été accessibles."
-    },
-    {
-      "id": "2026-12-20-china-us-gallium-customs-confirmation",
-      "published_at": "2026-12-20T09:24:00Z",
-      "title": "Gallium : les douanes chinoises confirment une première expédition vers les États-Unis depuis 2023",
-      "summary": "Reuters rapporte le 20 décembre à 09 h 24 UTC que les statistiques douanières chinoises confirment une expédition en novembre vers les États-Unis, une première depuis les contrôles de 2023. La licence avait été rapportée le 8 décembre ; la confirmation statistique du flux effectif est nouvelle. Signal de détente partielle pour les chaînes des semi-conducteurs et de l'électronique de puissance, mais sans normalisation démontrée. Une reprise durable pourrait réduire la prime de rareté et la pression sur les coûts des utilisateurs ; les projets de diversification, dont celui d'Alcoa à Wagerup (NYSE:AA / ASX:AAI), restent stratégiques.",
-      "priority": "medium",
-      "sources": [
-        "https://www.marketscreener.com/news/china-records-first-shipment-of-gallium-to-the-us-since-2023-ce7850d2df8bf023",
-        "https://www.investing.com/news/economy-news/exclusivechina-approves-first-us-gallium-shipment-since-2023-sources-say-5072741",
-        "https://source.benchmarkminerals.com/article/china-approves-first-gallium-shipment-to-us-since-2023-but-restrictions-unchanged",
-        "https://investors.alcoa.com/press-releases/press-release-details/2026/Australia-Japan-the-United-States-and-Alcoa-Announce-Final-Investment-Decision-for-Gallium-Project-in-Western-Australia/default.aspx"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Licence individuelle, volume limité, trêve commerciale temporaire jusqu'au 27 janvier 2027 pour les restrictions visées, réversibilité politique. Vérifier les volumes par destination, les prochaines licences, la reconduction de la suspension et les contrats de fourniture hors Chine. Les données douanières brutes et le texte intégral de la dépêche récente ne sont pas directement accessibles ; le titre et l'extrait Reuters attribuant la confirmation aux douanes sont disponibles. Aucun impact financier propre à Alcoa n'est établi."
     }
   ]
 }
