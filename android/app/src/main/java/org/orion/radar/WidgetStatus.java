@@ -100,6 +100,17 @@ final class WidgetStatus {
         return prefix + radarSummary(ok, total, last, now);
     }
 
+    static String radarHeadlineNotice(Instant bulletin, Object checked, Instant now) {
+        if (!(checked instanceof String stamp)) return "Comparaison titres / contrôle indisponible.";
+        try {
+            Instant control = Instant.parse(stamp);
+            if (control.isAfter(now.plusSeconds(300))) return "Comparaison titres / contrôle indisponible.";
+            if (bulletin.isBefore(control)) return "Titres conservés d’un contrôle antérieur ; le dernier contrôle ne les actualise pas.";
+            if (bulletin.isAfter(control)) return "Copie des titres plus récente que le contrôle disponible ; couverture non confirmée.";
+            return "";
+        } catch (RuntimeException invalid) { return "Comparaison titres / contrôle indisponible."; }
+    }
+
     // Only the validated bulletin supplies the count, headline and dates.
     static String alertSummary(Instant bulletin, int count, String title, Instant published,
                                Instant now, String suffix) {

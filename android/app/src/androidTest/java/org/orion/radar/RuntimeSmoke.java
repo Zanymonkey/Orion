@@ -2833,6 +2833,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "Synthetic radar title 0")
                         && containsText(content, "Copie locale du bulletin")
                         && containsText(content, "Dernière mise à jour des titres en échec")
+                        && containsText(content, "Titres conservés d’un contrôle antérieur")
                         && !containsText(content, "NOT_CACHED_FIXTURE_BODY")
                         && findButton(content, "Lien externe · example.org") != null,
                         "Native radar renders dated retained copy and external link without network");
@@ -2842,6 +2843,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "Synthetic radar title 49")
                         && !containsText(content, "Synthetic radar title 1")
                         && containsText(content, "1 résultat(s) sur 50")
+                        && containsText(content, "Titres conservés d’un contrôle antérieur")
                         && containsText(content, "Copie locale du bulletin"),
                         "Filter matches title and source without hiding freshness");
                 field.setText("absent-fixture");
@@ -2861,6 +2863,13 @@ public final class RuntimeSmoke extends Instrumentation {
             var after = RadarHeadlines.cached(store.getAll(), now);
             check(after != null && after.headlines().isEmpty() && !store.contains(RadarHeadlines.ERROR),
                     "Valid empty recovery replaces old content and clears only content diagnostic");
+            checkUi(() -> {
+                View content = opened.getWindow().getDecorView();
+                check(containsText(content, "Aucun titre dans cette copie du bulletin")
+                        && !containsText(content, "Titres conservés d’un contrôle antérieur")
+                        && !containsText(content, "Dernière mise à jour des titres en échec"),
+                        "Native radar clears retained-copy notice on valid empty recovery");
+            });
 
             // The producer emits an explicit JSON null for an unknown publication date.
             JSONObject unknown = new JSONObject().put("id", "undated").put("title", "Undated fixture")

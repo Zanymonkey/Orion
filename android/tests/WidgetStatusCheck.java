@@ -99,6 +99,14 @@ public class WidgetStatusCheck {
         check(recovery.contains(recentControl));
         cache.put("radar_success", 42);
         check(WidgetStatus.radarCachedSummary(cache, now).startsWith("Contrôle du " + recentControl));
+        check(WidgetStatus.radarHeadlineNotice(now.minusSeconds(60), now.toString(), now).contains("contrôle antérieur"));
+        check(WidgetStatus.radarHeadlineNotice(now, now.toString(), now).isEmpty());
+        check(WidgetStatus.radarHeadlineNotice(now, "2026-12-13T10:00:00+00:00", now).isEmpty());
+        check(WidgetStatus.radarHeadlineNotice(now, recentControl, now).contains("couverture non confirmée"));
+        check(WidgetStatus.radarHeadlineNotice(now, null, now).contains("indisponible"));
+        check(WidgetStatus.radarHeadlineNotice(now, 42, now).contains("indisponible"));
+        check(WidgetStatus.radarHeadlineNotice(now, "bad", now).contains("indisponible"));
+        check(WidgetStatus.radarHeadlineNotice(now, now.plusSeconds(301).toString(), now).contains("indisponible"));
         check(WidgetStatus.refreshFailureSuffix(null).isEmpty());
         check(WidgetStatus.refreshFailureSuffix("").isEmpty());
         check(WidgetStatus.refreshFailureSuffix("fetch").contains("en échec"));
