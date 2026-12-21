@@ -99,6 +99,8 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             return;
         }
         label(entries, "Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
+        String notice = WidgetStatus.radarHeadlineNotice(bulletin.checked(), snapshot.get("radar_date"), now);
+        if (!notice.isEmpty()) label(entries, notice);
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
         else label(entries, bulletin.headlines().size() + " titres disponibles (maximum 50). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
