@@ -1,7 +1,62 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T06:58:51Z",
+  "updated_at": "2026-12-21T07:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-21-bgeo-citadele-acquisition",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Lion Finance Group : acquisition de Citadele pour environ 580 M€",
+      "summary": "Accords signés pour acquérir jusqu’à 90 % de Citadele Banka en numéraire, avec finalisation envisagée au T3 2027. La cible compte 5,6 Md€ d’actifs et 4,5 Md€ de dépôts à fin septembre 2026. L’opération diversifierait le groupe vers les pays baltes et le marché bancaire de l’UE, avec possibilités de mutualisation numérique.",
+      "priority": "high",
+      "ticker": "LSE:BGEO",
+      "sources": [
+        "https://www.cblgroup.com/en/media/press-releases/2026/lion-finance-group-citadele/",
+        "https://www.investegate.co.uk/announcement/rns/lion-finance-group-plc--bgeo/lfg-signs-the-acquisition-of-citadele-banka/9935209"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Autorisations BCE et régulateurs baltes, coût final, impact sur les fonds propres, intégration et qualité du crédit. Vérifier le financement, les options sur les 10 % restants et la rentabilité réelle."
+    },
+    {
+      "id": "2026-12-21-imb-fourth-altria-jt-proposal",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Imperial Brands : quatrième proposition de rachat d’Altria et Japan Tobacco",
+      "summary": "Le consortium propose 38,50 GBP en numéraire par action, contre 38 GBP le 16 décembre, plus des dividendes autorisés sous conditions. Proposition indicative non contraignante après trois rejets. Une opération redessinerait le marché mondial du tabac et pourrait entraîner une cession partielle de la participation indirecte dans Logista.",
+      "priority": "high",
+      "ticker": "LSE:IMB / NYSE:MO / TSE:2914",
+      "sources": [
+        "https://www.streetinsider.com/Business%2BWire/Altria%2BAnnounces%2BFurther%2BImproved%2BPossible%2BOffer%2Bfor%2BImperial%2BBrands%2Bplc/27498054.html",
+        "https://www.investegate.co.uk/announcement/rns/imperial-brands--imb/statement-re-possible-offer/9935081",
+        "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Aucune offre ferme garantie, réponse du conseil, concurrence, financement, fiscalité et coûts de séparation. Échéance réglementaire du 24 décembre 2026 à 17 h Londres sauf prolongation."
+    },
+    {
+      "id": "2026-12-21-casino-plesio-lockup-delay",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Casino / Plesio : nouveau report de l’accord de restructuration",
+      "summary": "La signature de l’accord de restructuration financière, initialement attendue le 19 décembre, est reportée au 23 décembre. Les consentements TLB, RCF et financements opérationnels restent valables jusqu’au 4 janvier 2027 sous réserve de signature au plus tard le 23 décembre ; consentements des obligataires Quatrim jusqu’au 15 janvier. Risque de financement et de dilution pour les actionnaires ; enjeu direct pour les créanciers.",
+      "priority": "high",
+      "ticker": "EPA:CO",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/PLESIO%3A%2BSigning%2Bof%2Bthe%2Block-up%2Bagreement%2Bon%2Bthe%2Bfinancial%2Brestructuring%2Bpostponed%2Bto%2B23%2BDecember%2B2026/27498036.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Signature effective, modalités de restructuration, liquidité, rang et recouvrement des créances, dilution. Le report ne prouve ni défaut ni échec de la négociation."
+    },
+    {
+      "id": "2026-12-21-ajax-nueva-celti-option-delay",
+      "published_at": "2026-12-21T07:00:00Z",
+      "title": "Ajax Resources : acquisition du projet de cuivre Nueva Celti retardée",
+      "summary": "L’exercice de l’option d’achat est retardé par des formalités canadiennes. Un accord révisé est négocié pour permettre l’exploitation au sens d’opérateur du projet dès le 4 janvier 2027 et une option jusqu’à fin 2027. Prix envisagé de 145 000 USD inchangé, programme de forage de 3 000 m prévu en janvier sous conditions. Signal mixte pour cette petite société d’exploration de cuivre en Espagne.",
+      "priority": "medium",
+      "ticker": "AQSE:AJAX / OSL:AJAXR",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Nueva%2BCelti%2BCopper%2BProject%2BUpdate/27498038.html"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Accord définitif attendu avant fin décembre mais non signé, financement du forage, permis, résultats géologiques, liquidité. Aucune ressource minérale conforme à un standard international encore établie."
+    },
     {
       "id": "2026-12-21-ker-valentino-impairment",
       "published_at": "2026-12-21T06:45:00Z",
@@ -654,62 +709,6 @@
       ],
       "horizon": "24–60 mois",
       "risks": "Texte promulgué intégral non consulté, décrets d'application, éligibilité sectorielle, réserves en devises, stabilité politique, sécurité juridique et réformes FMI. Aucun nouveau projet minier ni financement privé confirmé."
-    },
-    {
-      "id": "2026-12-18-cttt-compensation-options-rsu",
-      "published_at": "2026-12-18T19:15:00Z",
-      "title": "Critical Infrastructure Technologies : 13,8 millions de titres potentiels de rémunération",
-      "summary": "CiTech annonce 8 millions d'options immédiatement acquises, exerçables à 0,20 CAD pendant deux ans, et 5,8 millions d'unités d'actions restreintes (3,95 millions acquises après quatre mois, 1,85 million le 30 juin 2027). Les attributions portent le total d'options et RSU octroyées à 18,6 millions, avec 4,421 millions encore disponibles au titre du plan plafonné à 15 % du capital au moment de l'octroi. Risque de dilution significatif et charges de rémunération; les options pourraient apporter des liquidités si exercées.",
-      "priority": "medium",
-      "ticker": "CSE:CTTT / OTCQB:CITLF",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374314-critical-infrastructure-technologies-ltd-announces-grant-of-compensation-securities/",
-        "https://www.stockwatch.com/News/Item/Z-C%21CTTT-3894883/C/CTTT"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Vérifier nombre d'actions actualisé, exercices et règlements effectifs, charges comptables, gouvernance, liquidité et commercialisation. Aucun financement certain ni nouvelle commande annoncés."
-    },
-    {
-      "id": "2026-12-18-blsh-equiniti-digital-share-bridge",
-      "published_at": "2026-12-18T19:03:00Z",
-      "title": "Bullish / Equiniti : étape réglementaire pour la conversion des actions en titres numériques",
-      "summary": "Les deux sociétés annoncent que les services de la SEC ont accordé une mesure de non-intervention aux émetteurs participant au programme de conversion d'Equiniti. Le Digital Share Bridge, attendu début 2027, vise la conversion en temps réel et 24 h/24 entre formats classique et blockchain, sans création d'actions ni modification des droits économiques. Potentiel de réduction des frictions de transfert et de développement des services de tenue de registre. L'acquisition d'Equiniti par Bullish, valorisée 4,2 Md USD, est attendue le 6 janvier 2027 selon le dépôt SEC de la veille.",
-      "priority": "high",
-      "ticker": "NYSE:BLSH",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374312-equiniti-and-bullish-announce-first-ever-facility-for-real-time-conversion-of-traditional-shares-to-digital-shares/",
-        "https://www.sec.gov/Archives/edgar/data/1872195/000143774926040089/ex_1059479.htm"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Lettre de non-intervention non consultée directement; portée limitée au programme, pas une autorisation générale. Vérifier conditions exactes, clôture de l'acquisition, déploiement, adoption des émetteurs, interopérabilité, cybersécurité et revenus effectifs."
-    },
-    {
-      "id": "2026-12-18-pinn-financing-close-256m",
-      "published_at": "2026-12-18T18:30:00Z",
-      "title": "Pinnacle Silver and Gold : clôture d'un placement de 2,56 M CAD",
-      "summary": "La junior minière annonce la clôture d'un placement de 2,556 M CAD bruts, contre 1,3 M CAD initialement visés le 1er décembre puis 2,3 M CAD le 3 décembre. L'opération porte sur 27,763 millions d'actions flow-through et 4,788 millions d'unités comprenant une action et un demi-bon. Environ 2,22 M CAD bruts sont affectés à des dépenses d'exploration admissibles en Ontario; le reste finance notamment El Potrero au Mexique et le fonds de roulement. Amélioration du financement de l'exploration mais dilution significative.",
-      "priority": "medium",
-      "ticker": "TSXV:PINN / OTCQB:PSGCF",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374278-pinnacle-closes-non-brokered-flow-through-and-non-flow-through-private-placement-for-gross-proceeds-of-c-2-56-million/",
-        "https://pinnaclesilverandgold.com/pinnacle-arranges-non-brokered-flow-through-and-non-flow-through-private-placement/",
-        "https://www.stockwatch.com/News/Item/Z-C%21PINN-3890334/C/PINN"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Approbation TSXV, dilution et exercice des bons, trésorerie libre limitée par l'affectation fiscale, résultats de forage, faisabilité, financements ultérieurs. Vérifier le nombre actualisé de titres en circulation."
-    },
-    {
-      "id": "2026-12-18-iran-us-petroleum-petrochemical-sanctions",
-      "published_at": "2026-12-18T18:11:00Z",
-      "title": "Iran : nouvelles sanctions américaines sur le commerce pétrolier et pétrochimique",
-      "summary": "Reuters rapporte le 18 décembre de nouvelles sanctions américaines visant notamment des intermédiaires douaniers, maritimes et commerciaux en lien avec les produits pétroliers et pétrochimiques iraniens, y compris des acteurs indiens, pakistanais et turcs. Risque accru de conformité, d'assurance et de coûts logistiques; effet possible sur les marges des raffineurs et producteurs de pétrochimie et sur les prix de l'énergie. Aucune baisse additionnelle de l'offre physique n'est établie.",
-      "priority": "high",
-      "sources": [
-        "https://malaysia.news.yahoo.com/us-issues-iran-related-sanctions-181134286.html",
-        "https://www.arabnews.com/world/us-issues-iran-related-sanctions-targeting-petroleum-and-petrochemical-products-trade-3017008"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier la liste officielle des entités et licences, l'exécution des sanctions, les flux physiques, les primes d'assurance et les réactions diplomatiques. Communiqué officiel intégral non accessible lors de la veille."
     }
   ]
 }

@@ -2,6 +2,62 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-18-cttt-compensation-options-rsu",
+      "published_at": "2026-12-18T19:15:00Z",
+      "title": "Critical Infrastructure Technologies : 13,8 millions de titres potentiels de rémunération",
+      "summary": "CiTech annonce 8 millions d'options immédiatement acquises, exerçables à 0,20 CAD pendant deux ans, et 5,8 millions d'unités d'actions restreintes (3,95 millions acquises après quatre mois, 1,85 million le 30 juin 2027). Les attributions portent le total d'options et RSU octroyées à 18,6 millions, avec 4,421 millions encore disponibles au titre du plan plafonné à 15 % du capital au moment de l'octroi. Risque de dilution significatif et charges de rémunération; les options pourraient apporter des liquidités si exercées.",
+      "priority": "medium",
+      "ticker": "CSE:CTTT / OTCQB:CITLF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374314-critical-infrastructure-technologies-ltd-announces-grant-of-compensation-securities/",
+        "https://www.stockwatch.com/News/Item/Z-C%21CTTT-3894883/C/CTTT"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier nombre d'actions actualisé, exercices et règlements effectifs, charges comptables, gouvernance, liquidité et commercialisation. Aucun financement certain ni nouvelle commande annoncés."
+    },
+    {
+      "id": "2026-12-18-blsh-equiniti-digital-share-bridge",
+      "published_at": "2026-12-18T19:03:00Z",
+      "title": "Bullish / Equiniti : étape réglementaire pour la conversion des actions en titres numériques",
+      "summary": "Les deux sociétés annoncent que les services de la SEC ont accordé une mesure de non-intervention aux émetteurs participant au programme de conversion d'Equiniti. Le Digital Share Bridge, attendu début 2027, vise la conversion en temps réel et 24 h/24 entre formats classique et blockchain, sans création d'actions ni modification des droits économiques. Potentiel de réduction des frictions de transfert et de développement des services de tenue de registre. L'acquisition d'Equiniti par Bullish, valorisée 4,2 Md USD, est attendue le 6 janvier 2027 selon le dépôt SEC de la veille.",
+      "priority": "high",
+      "ticker": "NYSE:BLSH",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374312-equiniti-and-bullish-announce-first-ever-facility-for-real-time-conversion-of-traditional-shares-to-digital-shares/",
+        "https://www.sec.gov/Archives/edgar/data/1872195/000143774926040089/ex_1059479.htm"
+      ],
+      "horizon": "12–60 mois",
+      "risks": "Lettre de non-intervention non consultée directement; portée limitée au programme, pas une autorisation générale. Vérifier conditions exactes, clôture de l'acquisition, déploiement, adoption des émetteurs, interopérabilité, cybersécurité et revenus effectifs."
+    },
+    {
+      "id": "2026-12-18-pinn-financing-close-256m",
+      "published_at": "2026-12-18T18:30:00Z",
+      "title": "Pinnacle Silver and Gold : clôture d'un placement de 2,56 M CAD",
+      "summary": "La junior minière annonce la clôture d'un placement de 2,556 M CAD bruts, contre 1,3 M CAD initialement visés le 1er décembre puis 2,3 M CAD le 3 décembre. L'opération porte sur 27,763 millions d'actions flow-through et 4,788 millions d'unités comprenant une action et un demi-bon. Environ 2,22 M CAD bruts sont affectés à des dépenses d'exploration admissibles en Ontario; le reste finance notamment El Potrero au Mexique et le fonds de roulement. Amélioration du financement de l'exploration mais dilution significative.",
+      "priority": "medium",
+      "ticker": "TSXV:PINN / OTCQB:PSGCF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374278-pinnacle-closes-non-brokered-flow-through-and-non-flow-through-private-placement-for-gross-proceeds-of-c-2-56-million/",
+        "https://pinnaclesilverandgold.com/pinnacle-arranges-non-brokered-flow-through-and-non-flow-through-private-placement/",
+        "https://www.stockwatch.com/News/Item/Z-C%21PINN-3890334/C/PINN"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Approbation TSXV, dilution et exercice des bons, trésorerie libre limitée par l'affectation fiscale, résultats de forage, faisabilité, financements ultérieurs. Vérifier le nombre actualisé de titres en circulation."
+    },
+    {
+      "id": "2026-12-18-iran-us-petroleum-petrochemical-sanctions",
+      "published_at": "2026-12-18T18:11:00Z",
+      "title": "Iran : nouvelles sanctions américaines sur le commerce pétrolier et pétrochimique",
+      "summary": "Reuters rapporte le 18 décembre de nouvelles sanctions américaines visant notamment des intermédiaires douaniers, maritimes et commerciaux en lien avec les produits pétroliers et pétrochimiques iraniens, y compris des acteurs indiens, pakistanais et turcs. Risque accru de conformité, d'assurance et de coûts logistiques; effet possible sur les marges des raffineurs et producteurs de pétrochimie et sur les prix de l'énergie. Aucune baisse additionnelle de l'offre physique n'est établie.",
+      "priority": "high",
+      "sources": [
+        "https://malaysia.news.yahoo.com/us-issues-iran-related-sanctions-181134286.html",
+        "https://www.arabnews.com/world/us-issues-iran-related-sanctions-targeting-petroleum-and-petrochemical-products-trade-3017008"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier la liste officielle des entités et licences, l'exécution des sanctions, les flux physiques, les primes d'assurance et les réactions diplomatiques. Communiqué officiel intégral non accessible lors de la veille."
+    },
+    {
       "id": "2026-12-18-gpus-dowagiac-building-permit",
       "published_at": "2026-12-18T18:01:00Z",
       "title": "Hyperscale Data : permis annoncé pour 20 MW de calcul IA au Michigan",
