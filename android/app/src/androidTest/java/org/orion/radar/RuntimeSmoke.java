@@ -2979,9 +2979,20 @@ public final class RuntimeSmoke extends Instrumentation {
                     "{\"A\":{\"ok\":true},\"B\":{\"ok\":false}}"), recovered, () -> true);
             View updated = OrionWidget.views(context, 100000, 0).apply(context, new FrameLayout(context));
             String recoveredText = ((TextView) updated.findViewById(R.id.body)).getText().toString();
-            check(recoveredText.contains("1/2 sources") && recoveredText.contains(recovered.toString())
+            check(recoveredText.contains("1/2 sources") && recoveredText.contains("contrôle partiel")
+                    && recoveredText.contains(recovered.toString())
                     && !recoveredText.contains("Dernière actualisation en échec"),
-                    "Valid partial recovery appears in the actual widget");
+                    "Valid partial recovery appears explicitly in the actual widget");
+            // A subsequent fully healthy check clears the partial marker, without network.
+            Instant full = recovered.plusMillis(1);
+            RadarHealth.accept(cache, healthBulletin(full,
+                    "{\"A\":{\"ok\":true},\"B\":{\"ok\":true}}"), full, () -> true);
+            View fullyUpdated = OrionWidget.views(context, 100000, 0).apply(context, new FrameLayout(context));
+            String fullText = ((TextView) fullyUpdated.findViewById(R.id.body)).getText().toString();
+            check(fullText.contains("2/2 sources") && fullText.contains(full.toString())
+                    && !fullText.contains("contrôle partiel")
+                    && !fullText.contains("Dernière actualisation en échec"),
+                    "Full recovery clears the partial marker in the actual widget");
         } catch (JSONException e) {
             throw new AssertionError(e);
         } finally {

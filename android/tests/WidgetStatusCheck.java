@@ -20,6 +20,15 @@ public class WidgetStatusCheck {
         check(WidgetStatus.radarSummary(0, 4, prior, now).contains("Périmé"));
         check(WidgetStatus.radarSummary(0, 4, "", now).contains("inconnue"));
         check(WidgetStatus.radarSummary(2, 4, now.toString(), now).contains("2/4"));
+        for (int total = 1; total <= 100; total++) {
+            for (int ok = 0; ok <= total; ok++) {
+                String status = WidgetStatus.radarSummary(ok, total, now.toString(), now);
+                check(status.contains("contrôle partiel") == (ok > 0 && ok < total));
+                check(status.contains(now.toString()));
+                if (ok > 0) check(status.startsWith(ok + "/" + total + " sources accessibles"));
+                else check(status.startsWith("Aucune source"));
+            }
+        }
         String cachedControl = "2026-12-13T05:00:00Z";
         String remembered = WidgetStatus.cachedRadarSuccess(prior, cachedControl);
         check(remembered.equals(prior));

@@ -64,7 +64,8 @@ final class WidgetStatus {
     }
 
     static String radarSummary(int ok, int total, String lastOk, Instant now) {
-        String coverage = ok + "/" + total + " sources accessibles au dernier contrôle";
+        String coverage = ok + "/" + total + " sources accessibles"
+                + (ok < total ? " · contrôle partiel" : " au dernier contrôle");
         String date = lastOk.isEmpty() ? "Dernière collecte réussie : inconnue"
                 : "Dernière collecte réussie : " + freshness(lastOk, now, 3);
         return (ok == 0 ? "Aucune source disponible au dernier contrôle" : coverage) + "\n" + date;
