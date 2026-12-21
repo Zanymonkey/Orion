@@ -334,6 +334,14 @@ public final class RuntimeSmoke extends Instrumentation {
         metadata.put("adjusted", false);
         check(PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
                 .canAssociatePosition(), "JSON explicitly documented raw is eligible");
+        metadata.put("symbol", "NYSE American:FA");
+        PriceHistory namedMarket = PriceHistory.read(new ByteArrayInputStream(
+                metadata.toString().getBytes(StandardCharsets.UTF_8)));
+        check(!namedMarket.canAssociatePosition() && namedMarket.bars().size() == 62,
+                "Raw JSON with a literal market remains descriptive but cannot route to a position");
+        check(ResearchActivity.summarize(namedMarket, start.plusDays(61))
+                .contains("identifiant PLACE:SYMBOLE incompatible"), "Explain incompatible position key");
+        metadata.put("symbol", "XPAR:TEST");
         metadata.remove("price_basis");
         check(!PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
                 .canAssociatePosition(), "Legacy false flag alone does not confirm the close is raw");
@@ -761,6 +769,27 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Free CSV with compatible currency remains usable");
             });
+            PriceHistory namedMarket = PriceHistory.readCsv(new ByteArrayInputStream(csv),
+                    "NYSE American:FA", "USD", "Synthetic CSV", false, true, today);
+            check(!namedMarket.canAssociatePosition(), "Raw CSV with a named market cannot feed a position");
+            try {
+                PositionsActivity.forHistory(getTargetContext(), namedMarket);
+                throw new AssertionError("Incompatible named market accepted by position handoff");
+            } catch (IllegalArgumentException expectedRefusal) { /* Required. */ }
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
+                    new ResearchActivity.CsvMetadata("NYSE American:FA", "USD", "Synthetic CSV", false, true)));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                check(containsText(root, "Clôture :") && containsText(root, "identifiant PLACE:SYMBOLE incompatible")
+                        && !findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "Unsupported position key stays readable without offering association");
+            });
+            runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
+                    new ResearchActivity.CsvMetadata("xpar:ef", "EUR", "Synthetic CSV", false, true)));
+            awaitHistoryImport(screen);
+            runOnMainSync(() -> check(findButton(screen.getWindow().getDecorView(),
+                    "Associer la clôture à une position").isEnabled(), "Compatible ASCII key restores association"));
         } finally { runOnMainSync(screen::finish); }
     }
 

@@ -21,7 +21,8 @@ import java.util.Map;
 final class PositionBook {
     record Asset(String symbol, String currency) {
         Asset {
-            if (!symbol.matches("[A-Z0-9._-]{1,16}:[A-Z0-9._/-]{1,32}") || !currency.matches("[A-Z]{3}")) {
+            String canonical = HistorySelection.positionSymbol(symbol);
+            if (canonical.isEmpty() || !canonical.equals(symbol) || currency == null || !currency.matches("[A-Z]{3}")) {
                 throw new IllegalArgumentException("Indiquez PLACE:SYMBOLE et une devise ISO.");
             }
         }

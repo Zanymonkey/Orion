@@ -91,6 +91,7 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
     boolean canAssociatePosition() {
         return declaredRaw && !adjusted && !TwseDailyQuote.POSITION_SOURCE.equals(source)
                 && !TWSE_ARCHIVE_SOURCE.equals(source)
+                && !HistorySelection.positionSymbol(symbol).isEmpty()
                 && HistorySelection.acceptsCurrency("", symbol, currency);
     }
 

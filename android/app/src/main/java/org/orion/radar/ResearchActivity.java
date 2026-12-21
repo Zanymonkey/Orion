@@ -537,7 +537,10 @@ public final class ResearchActivity extends Activity {
             report.append("\nArchive TWSE : format des empreintes et marqueurs contrôlé ; origine et exactitude non authentifiées.");
         long age = ChronoUnit.DAYS.between(last.date(), today);
         PriceResearch.Plan plan = PriceResearchAudit.currentCandidate(data.adjusted(), age, analysis);
-        if (!data.canAssociatePosition())
+        if (HistorySelection.positionSymbol(data.symbol()).isEmpty())
+            report.append("\nPortefeuille : identifiant PLACE:SYMBOLE incompatible avec le format des positions. "
+                    + "Cet historique reste consultable. Ne pas déduire un alias de marché.");
+        else if (!data.canAssociatePosition())
             report.append("\nPortefeuille : une clôture brute documentée est requise. Cet historique reste consultable.");
         if (plan != null) {
             report.append("\n\nCandidat technique expérimental à la clôture")
