@@ -121,6 +121,15 @@ public final class TwseDailyQuoteCheck {
                 .equals(LocalDate.of(2026, 12, 28)), "Taipei date before midnight");
         check(TwseDailyQuote.marketDate(java.time.Instant.parse("2026-12-28T16:00:00Z"))
                 .equals(LocalDate.of(2026, 12, 29)), "Taipei date at midnight");
+        for (LocalDate invalid : new LocalDate[]{null, LocalDate.MIN, LocalDate.of(0, 12, 31), LocalDate.of(10000, 1, 1), LocalDate.MAX}) {
+            check(!TwseDailyQuote.recent(NOW, invalid), "Invalid reference clock");
+            check(!TwseDailyQuote.recent(invalid, NOW), "Invalid session clock");
+            check(!q.canAssociate(invalid), "Invalid clock cannot associate");
+            try {
+                TwseDailyQuote.lookup(new StringReader(HEADER + ROW), "2330", invalid);
+                throw new AssertionError("Invalid reference accepted");
+            } catch (IllegalArgumentException expected) { }
+        }
         System.out.println("TWSE primary checks passed (synthetic CSV)");
     }
 }

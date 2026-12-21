@@ -21,6 +21,10 @@ final class PositionQuoteDatesCheck {
         check(!PositionQuoteDates.historical(LocalDate.of(10000, 1, 1), LocalDate.of(10000, 1, 1)));
         check(!PositionQuoteDates.historical(null, today));
         check(!PositionQuoteDates.historical(today, null));
+        check(!PositionQuoteDates.historical(today, LocalDate.of(10000, 1, 1)));
+        check(!PositionQuoteDates.historical(today, LocalDate.MAX));
+        check(!PositionQuoteDates.historical(today, LocalDate.MIN));
+        check(PositionQuoteDates.historical(today, LocalDate.of(9999, 12, 31)));
         System.out.println("Position quote dates: " + checks + " checks passed");
     }
 }

@@ -49,13 +49,18 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
 
     static LocalDate marketDate(Instant instant) { return instant.atZone(TAIPEI).toLocalDate(); }
 
+    static boolean civil(LocalDate day) {
+        return day != null && day.getYear() >= 1 && day.getYear() <= 9999;
+    }
+
     static boolean recent(LocalDate session, LocalDate today) {
-        return !session.isAfter(today) && !session.isBefore(today.minusDays(MAX_AGE_DAYS));
+        return civil(session) && civil(today) && !session.isAfter(today)
+                && !session.isBefore(today.minusDays(MAX_AGE_DAYS));
     }
 
     boolean canAssociate(LocalDate today) {
-        return isPositionPilot(code) && !session.isBefore(FIRST_LICENSED_SESSION)
-                && recent(session, today) && close.signum() > 0;
+        return isPositionPilot(code) && recent(session, today)
+                && !session.isBefore(FIRST_LICENSED_SESSION) && close.signum() > 0;
     }
     private static final List<String> HEADER = Collections.unmodifiableList(Arrays.asList("日期", "證券代號", "證券名稱", "成交股數", "成交金額",
             "開盤價", "最高價", "最低價", "收盤價", "漲跌價差", "成交筆數"));
@@ -79,6 +84,7 @@ record TwseDailyQuote(String code, LocalDate session, BigDecimal open, BigDecima
     static final String UNVERIFIED_CURRENCY = "Devise non vérifiée pour ce code. Clôtures TWD : 2330 (TSMC), 2317 (Hon Hai) et 2454 (MediaTek).";
 
     static TwseDailyQuote lookup(Reader input, String code, LocalDate today) throws IOException {
+        if (!civil(today)) throw new IllegalArgumentException("Horloge TWSE incohérente.");
         if (!validCode(code)) throw new IllegalArgumentException("Code TWSE invalide.");
         if (!hasVerifiedTwd(code)) throw new IllegalArgumentException(UNVERIFIED_CURRENCY);
         BufferedReader reader = new BufferedReader(input);

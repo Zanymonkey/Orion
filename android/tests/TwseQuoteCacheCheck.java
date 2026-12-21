@@ -109,6 +109,15 @@ public final class TwseQuoteCacheCheck {
         check(TwseQuoteCache.visible(third.encode(), "2454", today).display(today).contains("Consultation seule"));
         check(TwseQuoteCache.visible(third.encode(), "2330", today) == null);
         check(TwseQuoteCache.visible(stored, "2454", today) == null);
+        for (LocalDate invalid : new LocalDate[]{null, LocalDate.MIN, LocalDate.of(0, 12, 31), LocalDate.of(10000, 1, 1), LocalDate.MAX}) {
+            check(TwseQuoteCache.visible(stored, "2330", invalid) == null);
+            check(!TwseQuoteCache.canReplace(stored, current, invalid));
+            check(!TwseQuoteCache.historyStatus(stored, "2330", invalid).ready());
+            check(TwseQuoteCache.widgetHistory(stored, "2330", invalid).equals("indisponible"));
+            check(TwseQuoteCache.widgetHistory(null, "2330", invalid).equals("indisponible"));
+            rejects(() -> TwseQuoteCache.appendHistory(stored, current, invalid));
+        }
+        check(TwseQuoteCache.visible(stored, "2330", LocalDate.of(9999, 12, 31)) != null);
         historyChecks(today);
         System.out.println("TWSE quote cache: " + checks + " checks passed");
     }
