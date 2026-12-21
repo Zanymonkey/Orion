@@ -89,8 +89,9 @@ jobs:
       - name: Test offline asset index
         run: |
           mkdir -p /tmp/orion-local-index
-          javac -encoding UTF-8 -d /tmp/orion-local-index android/app/src/main/java/org/orion/radar/LocalAssetIndex.java android/app/src/main/java/org/orion/radar/HistorySelection.java android/tests/LocalAssetIndexCheck.java
+          javac -encoding UTF-8 -d /tmp/orion-local-index android/app/src/main/java/org/orion/radar/LocalAssetIndex.java android/app/src/main/java/org/orion/radar/HistorySelection.java android/tests/LocalAssetIndexCheck.java android/tests/MixedSearchCheck.java
           java -cp /tmp/orion-local-index org.orion.radar.LocalAssetIndexCheck
+          java -cp /tmp/orion-local-index org.orion.radar.MixedSearchCheck
           javac -encoding UTF-8 -d /tmp/orion-local-index android/app/src/main/java/org/orion/radar/HistorySelection.java android/tests/HistorySelectionCheck.java android/tests/PositionCurrencyCheck.java
           java -cp /tmp/orion-local-index org.orion.radar.HistorySelectionCheck
           java -cp /tmp/orion-local-index org.orion.radar.PositionCurrencyCheck
