@@ -1,9 +1,10 @@
-from analytics import validate, finite
+from analytics import validate, finite, is_finite_number
 from strategy import candidate
 
 def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
     validate(bars)
-    if len(bars)<62 or finite(capital)<=0 or not 0<risk_fraction<=1 or not 0<=fee<.1:
+    if (len(bars)<62 or not all(is_finite_number(x) for x in (capital, risk_fraction, fee))
+            or capital<=0 or not 0<risk_fraction<=1 or not 0<=fee<.1):
         raise ValueError("Invalid backtest parameters")
     cash=capital
     position=None
@@ -49,9 +50,9 @@ def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
 def metrics(equity, periods_per_year=252, annual_risk_free=0):
     import math
     import statistics
-    if (len(equity) < 3 or any(not math.isfinite(x) or x <= 0 for x in equity)
-            or not math.isfinite(periods_per_year) or periods_per_year <= 0
-            or not math.isfinite(annual_risk_free) or annual_risk_free <= -1):
+    if (len(equity) < 3 or any(not is_finite_number(x) or x <= 0 for x in equity)
+            or not is_finite_number(periods_per_year) or periods_per_year <= 0
+            or not is_finite_number(annual_risk_free) or annual_risk_free <= -1):
         raise ValueError("Invalid equity history")
     try:
         returns = [finite(b / a - 1) for a, b in zip(equity, equity[1:])]

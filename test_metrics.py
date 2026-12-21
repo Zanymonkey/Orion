@@ -31,3 +31,11 @@ class MetricsTests(unittest.TestCase):
         for equity, kwargs in cases:
             with self.subTest(equity=equity, kwargs=kwargs), self.assertRaises(ValueError):
                 metrics(equity, **kwargs)
+
+    def test_invalid_metrics_numeric_types(self):
+        for bad in (True, False, "1", None, 10**400):
+            with self.subTest(equity=bad), self.assertRaises(ValueError):
+                metrics([100, bad, 105])
+            for kwargs in ({"periods_per_year": bad}, {"annual_risk_free": bad}):
+                with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                    metrics([100, 110, 105], **kwargs)

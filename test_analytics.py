@@ -32,6 +32,30 @@ class AnalyticsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             indicators(bars)
 
+    def test_invalid_numeric_ohlc(self):
+        base = dict(date="2026-01-01", open=1, high=2, low=.5, close=1)
+        for key in ("open", "high", "low", "close"):
+            for bad in (True, False, "1", None, 10**400, float("nan"), float("inf"), 0, -1):
+                with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                    validate([dict(base, **{key: bad})])
+        self.assertEqual(validate([base]), [base])
+        validate([dict(base, open=1.5, close=1.25)])
+
+    def test_invalid_indicator_period(self):
+        for bad in (True, False, 14.0, "14", None, 1):
+            with self.subTest(period=bad), self.assertRaises(ValueError):
+                indicators(self.bars(), period=bad)
+
+    def test_invalid_plan_numeric_types(self):
+        for bad in (True, False, "1", None, 10**400):
+            for args in ((bad, 90, [120], 10000, .01),
+                         (100, bad, [120], 10000, .01),
+                         (100, 90, [bad], 10000, .01),
+                         (100, 90, [120], bad, .01),
+                         (100, 90, [120], 10000, bad)):
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    long_plan(*args)
+
     def test_short(self):
         with self.assertRaises(ValueError):
             indicators(self.bars()[:3])
