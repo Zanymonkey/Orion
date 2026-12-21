@@ -2,6 +2,117 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-19-vjc-confirmed-aircraft-delivery-plan",
+      "published_at": "2026-12-19T01:13:00Z",
+      "title": "Vietjet : calendrier annoncé de 14 livraisons Airbus et Boeing après le blocage juridique",
+      "summary": "Vietjet annonce 14 livraisons d'avions sur deux semaines, dont 2 A330neo, 6 A321neo ACF et 6 Boeing 737-8. Cinq Airbus sont attendus le 19 décembre. Reuters avait rapporté la veille un début de règlement du litige avec FW Aviation. Le calendrier confirmé par la compagnie constitue un nouveau signal de reprise de l'expansion, notamment vers l'Europe, et de déblocage potentiel des livraisons pour les constructeurs. Il ne s'agit pas de nouvelles commandes.",
+      "priority": "medium",
+      "ticker": "HOSE:VJC / EPA:AIR / NYSE:BA",
+      "sources": [
+        "https://www.aol.com/articles/vietnams-vietjet-delivery-14-airbus-011302000.html",
+        "https://www.investing.com/news/stock-market-news/vietjet-settles-lessor-dispute-clearing-way-for-airbus-boeing-deliveries-sources-say-5094367"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier livraisons effectives, levée définitive des restrictions judiciaires, financement des appareils, coûts de carburant, change et rentabilité des nouvelles lignes. Conditions du règlement non confirmées directement."
+    },
+    {
+      "id": "2026-12-19-hnsa-idefirix-ema-validation",
+      "published_at": "2026-12-19T00:41:00Z",
+      "title": "Hansa Biopharma : validation du dossier Idefirix et paiement de 5 M€",
+      "summary": "Hansa annonce la validation par l'EMA du dossier de conversion de l'autorisation conditionnelle d'Idefirix (imlifidase) en autorisation standard. L'examen CHMP doit commencer le 28 décembre 2026. La validation déclenche un paiement contractuel de 5 M€ par SERB, en complément des 110 M€ versés en juillet. L'événement réduit le risque administratif et apporte une créance contractuelle, sans constituer une approbation définitive. La décision américaine attendue le 19 décembre est un catalyseur distinct, non confirmé à ce stade.",
+      "priority": "medium",
+      "ticker": "NASDAQ Stockholm:HNSA",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/hansa-biopharma-announce-successful-ema-validation-of-application-for-full-marketing-authorization-of-idefirix-in-europe-302972106.html",
+        "https://www.hansabiopharma.com/media/press-releases/2026/serb-pharmaceuticals-and-hansa-biopharma-announce-submission-to-ema-for-conversion-to-standard-marketing-authorization-of-idefirix-in-the-eu/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier encaissement du paiement, décision CHMP/Commission européenne, suivi de sécurité et décision FDA distincte. La validation administrative ne garantit pas l'autorisation standard."
+    },
+    {
+      "id": "2026-12-19-ena-tsx-uplisting",
+      "published_at": "2026-12-19T00:28:00Z",
+      "title": "Enablence Technologies : transfert de cotation vers le marché principal de Toronto",
+      "summary": "Enablence, fabricant de circuits photoniques pour centres de données, télécoms et automatisation, annonce l'accord de cotation au TSX sous conditions usuelles. Première séance envisagée le 23 décembre 2026, ticker ENA inchangé, sortie du TSXV le 22 décembre. Le transfert peut élargir l'accès aux investisseurs institutionnels et améliorer la liquidité, sans lever de capitaux par lui-même. Les résultats publiés fin novembre montraient 4,2 M USD de chiffre d'affaires trimestriel contre 0,8 M USD et une perte nette de 5,7 M USD : croissance mais risque de financement persistant.",
+      "priority": "medium",
+      "ticker": "TSXV:ENA (TSX:ENA prévu)",
+      "sources": [
+        "https://www.tmxnewsfile.com/release/329430/Enablence-Technologies-Announces-Uplisting-to-Toronto-Stock-Exchange",
+        "https://stockanalysis.com/news/pr/374495-enablence-technologies-announces-uplisting-to-toronto-stock-exchange/",
+        "https://www.newsfile-prod.tmx.cloud/release/325670/Enablence-Technologies-Announces-First-Quarter-Fiscal-Year-2027-Financial-Results"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier conditions de cotation, séance effective, volumes, trésorerie, marges, financement, montée en cadence et concentration clients. Aucun achat institutionnel ni inclusion indicielle garanti."
+    },
+    {
+      "id": "2026-12-18-apx-jersey-emerald-placement-close",
+      "published_at": "2026-12-18T23:00:00Z",
+      "title": "Apex Resources : financement de l'exploration de Jersey-Emerald",
+      "summary": "La junior canadienne confirme la clôture d'un placement de 407 000 CAD bruts, avec 7,4 millions d'actions et 3,7 millions de bons à 0,08 CAD sur deux ans, plus 444 000 bons d'intermédiaires. Les fonds sont dédiés à l'exploration de Jersey-Emerald, ancien district de tungstène, zinc et plomb. Sur la base des 83,26 millions d'actions rapportées en novembre, les nouvelles actions représenteraient environ 8,2 % du capital post-placement, hors autres mouvements et bons. Le financement réduit le risque immédiat de report des travaux mais ne garantit ni découverte économique ni exploitation.",
+      "priority": "medium",
+      "ticker": "TSXV:APX / OTCID:SLMLF",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374475-apex-announces-closing-flow-through-non-brokered-private-placement/",
+        "https://www.streetinsider.com/Equity%2BOfferings/Apex%2BResources%2Bcloses%2B%24407%2C000%2Bflow-through%2Bprivate%2Bplacement/27497475.html",
+        "https://apxresources.com/",
+        "https://www.stockwatch.com/News/Item/Z-C%21APX-3882833/C/APX"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution supplémentaire, faible liquidité, résultats d'exploration, droits miniers sous option, qualification fiscale des dépenses, financement ultérieur et approbation finale TSXV; vérifier le capital actualisé et le programme de travaux."
+    },
+    {
+      "id": "2026-12-18-thh-offering-close",
+      "published_at": "2026-12-18T22:38:00Z",
+      "title": "TryHard Holdings : dilution majeure après clôture du placement",
+      "summary": "Le groupe japonais a levé 5,45 M USD bruts en émettant 5 millions d'actions et 20 millions de bons à 0,01 USD, tous exercés à la clôture. Le nombre d'actions ordinaires atteint 30 025 929, contre environ 5,03 millions avant l'opération. Le financement renforce la liquidité mais réduit fortement la part des anciens actionnaires; la société perd le statut Nasdaq de société contrôlée.",
+      "priority": "high",
+      "ticker": "NASDAQ:THH",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374471-tryhard-holdings-limited-announces-pricing-and-closing-of-the-public-offering-of-ordinary-shares-and-common-warrants/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Utilisation des fonds, rentabilité des activités, gouvernance, liquidité boursière; vérifier les documents SEC et le capital entièrement dilué."
+    },
+    {
+      "id": "2026-12-18-pharmala-jupiter-license-termination",
+      "published_at": "2026-12-18T22:28:00Z",
+      "title": "PharmAla : récupération des droits américains sur ALA-002",
+      "summary": "À la suite de la fusion Jupiter/Vibes du 17 décembre, la licence américaine ALA-002 est résiliée. PharmAla récupère les droits et doit recevoir 250 000 USD en numéraire et des titres préférentiels Jupiter valorisés contractuellement à 350 000 USD. Le laboratoire peut rechercher de nouveaux partenaires mais reprend le risque de développement.",
+      "priority": "medium",
+      "ticker": "CSE:MDMA / OTCQB:MDXXF / NASDAQ:JUNS",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374464-pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002/"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Encaissement, liquidité et valeur des titres reçus, financement clinique, autorisations, nouveaux partenaires; aucune commercialisation garantie."
+    },
+    {
+      "id": "2026-12-18-ecopetrol-moodys-affirmation-negative",
+      "published_at": "2026-12-18T22:21:00Z",
+      "title": "Ecopetrol : Moody’s confirme Ba2, perspective négative",
+      "summary": "Moody’s confirme Ba2 et la qualité de crédit intrinsèque b1, malgré une perspective négative liée notamment au souverain colombien. Le refinancement obligataire de 2 Md USD en novembre a réduit le risque à court terme; les créances sur le fonds de stabilisation des carburants atteignaient environ 11,4 billions COP en septembre. Une dégradation souveraine pourrait peser sur le crédit du groupe malgré l'amélioration de ses ratios.",
+      "priority": "medium",
+      "ticker": "NYSE:EC / BVC:ECOPETROL",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374461-moody-s-affirms-ecopetrol-s-global-and-standalone-credit-ratings-at-ba2-and-b1-respectively/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Paiements publics, dette souveraine, prix du pétrole, réserves, liquidité; vérifier le paiement prévu de 1,56 billion COP avant fin mars 2027. Pas de baisse de note annoncée."
+    },
+    {
+      "id": "2026-12-18-cprt-new-credit-facilities",
+      "published_at": "2026-12-18T22:20:00Z",
+      "title": "Copart : 2,25 Md USD de nouveaux financements engagés",
+      "summary": "Copart augmente de 500 M USD sa ligne renouvelable à 1,75 Md USD et conclut un prêt senior non garanti de 1,75 Md USD échéance décembre 2029. Les nouveaux engagements totalisent 2,25 Md USD et peuvent soutenir l'investissement ou d'autres usages généraux, sans projet d'acquisition annoncé.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CPRT",
+      "sources": [
+        "https://stockanalysis.com/news/pr/374460-copart-announces-500-million-upsize-of-revolving-credit-facility-and-new-1-75-billion-term-loan-a/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Tirages effectifs, dette nette, taux SOFR et marge, allocation du capital; consulter le prochain 8-K."
+    },
+    {
       "id": "2026-12-18-hims-novo-glemway-distribution",
       "published_at": "2026-12-18T22:10:00Z",
       "title": "Hims & Hers : distribution du nouveau traitement Glemway de Novo",
