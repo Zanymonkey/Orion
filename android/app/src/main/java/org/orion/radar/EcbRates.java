@@ -22,6 +22,7 @@ final class EcbRates {
         this.rates = new TreeMap<>(rates);
     }
     static EcbRates parse(InputStream input, LocalDate today) throws Exception {
+        if (!civil(today)) throw new IllegalArgumentException("Invalid reference date");
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buffer = new byte[4096];
         int n;
@@ -85,8 +86,7 @@ final class EcbRates {
 
     /** Keep a valid cache monotonic; repair a malformed date only with a recent fixing. */
     static boolean acceptsFixing(LocalDate candidate, Object cached, LocalDate today) {
-        if (candidate == null || today == null || candidate.getYear() < 1
-                || candidate.getYear() > 9999 || candidate.isAfter(today)) return false;
+        if (!historical(candidate, today)) return false;
         if (cached == null || "".equals(cached)) return true;
         if (!(cached instanceof String)) return !stale(candidate, today);
         final LocalDate previous;
@@ -99,7 +99,28 @@ final class EcbRates {
         return !candidate.isBefore(previous);
     }
 
-    static boolean stale(LocalDate date, LocalDate today) { return date.isBefore(today.minusDays(4)); }
+    private static boolean civil(LocalDate date) {
+        return date != null && date.getYear() >= 1 && date.getYear() <= 9999;
+    }
+
+    private static boolean historical(LocalDate date, LocalDate today) {
+        return civil(date) && civil(today) && !date.isAfter(today);
+    }
+
+    static boolean stale(LocalDate date, LocalDate today) {
+        return !historical(date, today) || date.isBefore(today.minusDays(4));
+    }
+
+    // The same date contract governs both acceptance and the offline widget.
+    static String cachedText(Object dateValue, Object summary, LocalDate today) {
+        final LocalDate date;
+        try { date = parseDate((String) dateValue); }
+        catch (RuntimeException invalid) { return SOURCE + "\nDate inconnue"; }
+        if (!historical(date, today)) return SOURCE + "\nDate invalide";
+        if (!validCachedSummary(summary))
+            return SOURCE + "\nFixing local incomplet ou illisible · " + date;
+        return SOURCE + "\n" + summary + "\n" + (stale(date, today) ? "Périmé · " : "Fixing du ") + date;
+    }
     // The local summary is a display cache, not a price or an FX execution quote.
     private static final String CACHE_DECIMAL = "([0-9]{1,10}(?:\\.[0-9]{1,10})?)";
     private static final java.util.regex.Pattern CACHE_SUMMARY = java.util.regex.Pattern.compile(

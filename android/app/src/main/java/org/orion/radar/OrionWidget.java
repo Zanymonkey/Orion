@@ -59,16 +59,8 @@ public class OrionWidget extends AppWidgetProvider {
                         now, suffix);
             case 5:
                 if (!snapshot.containsKey("fx_date")) return EcbRates.SOURCE + "\nDonnées indisponibles" + suffix;
-                try {
-                    java.time.LocalDate date = EcbRates.parseDate((String) snapshot.get("fx_date"));
-                    java.time.LocalDate today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris"));
-                    if (date.isAfter(today)) return EcbRates.SOURCE + "\nDate invalide" + suffix;
-                    Object summary = snapshot.get("fx_summary");
-                    if (!EcbRates.validCachedSummary(summary))
-                        return EcbRates.SOURCE + "\nFixing local incomplet ou illisible · " + date + suffix;
-                    return EcbRates.SOURCE + "\n" + summary + "\n"
-                        + (EcbRates.stale(date, today) ? "Périmé · " : "Fixing du ") + date + suffix;
-                } catch (RuntimeException e) { return EcbRates.SOURCE + "\nDate inconnue" + suffix; }
+                return EcbRates.cachedText(snapshot.get("fx_date"), snapshot.get("fx_summary"),
+                        now.atZone(java.time.ZoneId.of("Europe/Paris")).toLocalDate()) + suffix;
             case WidgetStatus.TWSE_PAGE:
                 if ((WidgetSettings.enabled(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PAGE_MASK)
                         & (1 << WidgetStatus.TWSE_PAGE)) == 0) return "Volet de collecte masqué.";
