@@ -4,7 +4,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
@@ -96,15 +95,7 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
     }
 
     private static byte[] readBytes(InputStream input) throws IOException {
-        if (input == null) throw new IOException("Fichier indisponible.");
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int count;
-        while ((count = input.read(buffer)) != -1) {
-            if (count > MAX_BYTES - bytes.size()) throw new IOException("Fichier supérieur à 5 Mo.");
-            bytes.write(buffer, 0, count);
-        }
-        return bytes.toByteArray();
+        return HistoryInput.readBounded(input, MAX_BYTES);
     }
 
     private static String text(JSONObject object, String key, int maxLength) throws JSONException {
