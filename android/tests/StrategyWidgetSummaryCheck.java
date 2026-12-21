@@ -27,6 +27,13 @@ final class StrategyWidgetSummaryCheck {
         check(StrategyWidgetSummary.render("2026-12-14|private symbol", today).equals(StrategyWidgetSummary.EMPTY));
         check(StrategyWidgetSummary.render("", today).equals(StrategyWidgetSummary.EMPTY));
         check(StrategyWidgetSummary.render(null, today).equals(StrategyWidgetSummary.EMPTY));
+        check(StrategyWidgetSummary.render("0000-12-31|candidate", today).equals(StrategyWidgetSummary.EMPTY));
+        check(StrategyWidgetSummary.snapshot(LocalDate.of(0, 12, 31), LocalDate.of(1, 1, 1), true, 60, true).isEmpty());
+        for (int year : new int[]{-1, 0, 10000}) {
+            LocalDate invalid = LocalDate.of(year, 1, 1);
+            check(StrategyWidgetSummary.snapshot(invalid, invalid, true, 60, true).isEmpty());
+            check(StrategyWidgetSummary.render(candidate, invalid).equals(StrategyWidgetSummary.EMPTY));
+        }
         System.out.println("Strategy widget: " + checks + " checks passed");
     }
 }

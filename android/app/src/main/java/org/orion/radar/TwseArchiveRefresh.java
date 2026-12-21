@@ -58,13 +58,10 @@ final class TwseArchiveRefresh {
                     || now.getDayOfWeek() == DayOfWeek.SUNDAY) return;
             final long lease;
             synchronized (TwseQuoteActivity.class) {
-                if (!active.getAsBoolean() || !enabled(context)) return;
+                if (!active.getAsBoolean()) return;
                 var store = prefs(context);
-                var state = store.getAll();
-                if (state.containsKey(ATTEMPT)) {
-                    Object raw = state.get(ATTEMPT);
-                    if (!(raw instanceof String value) || !LocalDate.parse(value).isBefore(day)) return;
-                }
+                // Use the same typed, civil-date validation as the visible status.
+                if (!TwseArchiveStatus.canAttempt(store.getAll(), day)) return;
                 // Persist the attempt BEFORE networking; no retries on this Taipei day,
                 // including a process restart, denial, interruption or HTTP error.
                 var reservation = store.edit().putString(ATTEMPT, day.toString()).putString(RESULT, "pending");

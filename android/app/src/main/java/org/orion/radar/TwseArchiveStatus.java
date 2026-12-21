@@ -39,8 +39,17 @@ final class TwseArchiveStatus {
         return new State(false, null, "", true);
     }
 
+    private static boolean civil(LocalDate day) {
+        return day != null && day.getYear() >= 1 && day.getYear() <= 9999;
+    }
+
+    static boolean canAttempt(Map<String, ?> values, LocalDate today) {
+        State state = read(values, today);
+        return !state.invalid() && state.enabled() && (state.day() == null || state.day().isBefore(today));
+    }
+
     static State read(Map<String, ?> values, LocalDate today) {
-        if (values == null || today == null) return unavailable();
+        if (values == null || !civil(today)) return unavailable();
         if (values.containsKey(ENABLED) && !(values.get(ENABLED) instanceof Boolean))
             return unavailable();
         if (!Boolean.TRUE.equals(values.get(ENABLED))) return new State(false, null, "", false);
@@ -48,7 +57,7 @@ final class TwseArchiveStatus {
         try {
             if (!(values.get(ATTEMPT) instanceof String raw)) return unavailable();
             LocalDate day = LocalDate.parse(raw);
-            if (!day.toString().equals(raw) || day.isAfter(today)) return unavailable();
+            if (!civil(day) || !day.toString().equals(raw) || day.isAfter(today)) return unavailable();
             Object rawResult = values.get(RESULT);
             return new State(true, day, rawResult instanceof String value ? value : "", false);
         } catch (RuntimeException invalid) { return unavailable(); }
