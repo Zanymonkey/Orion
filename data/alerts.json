@@ -1,7 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T14:58:52Z",
+  "updated_at": "2026-12-21T15:58:56Z",
   "alerts": [
+    {
+      "id": "2026-12-21-bte-viking-close-guidance",
+      "published_at": "2026-12-21T15:10:00Z",
+      "title": "Baytex Energy : cession Viking finalisée et perspectives 2027–2029 révisées",
+      "summary": "Cession finalisée pour 253 M CAD avant ajustements. La direction vise désormais 9–11 % de croissance annuelle de production jusqu'en 2029 sur un périmètre réduit, avec 83 000 bep/j en 2029, contre 92 000 dans le plan de novembre. Prévisions 2027 ramenées à 66 500–69 500 bep/j et investissements à 675–750 M CAD. Le recentrage sur Duvernay et les huiles lourdes réduit les besoins de capital, mais accroît la concentration.",
+      "priority": "medium",
+      "ticker": "TSX:BTE / NYSE:BTE",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/Baytex+Completes+Portfolio+Transformation+with+Close+of+Viking+Sale;+Targets+9%25+to+11%25+Annual+Growth+Through+2029/27500243.html",
+        "https://www.sec.gov/Archives/edgar/data/1279495/000127949526000046/a995-q32026pressrelease.htm",
+        "https://www.sec.gov/Archives/edgar/data/1279495/000106299326006388/exhibit99-1.htm"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Prix du pétrole, décotes canadiennes, coûts et productivité des puits, réalisation des objectifs sur le nouveau périmètre; hausse du taux de croissance ne signifiant pas hausse du volume absolu."
+    },
+    {
+      "id": "2026-12-21-amen-q3-earnings-tax",
+      "published_at": "2026-12-21T15:00:00Z",
+      "title": "Amen Properties : résultat trimestriel négatif et bénéfice cumulé essentiellement non récurrent",
+      "summary": "Au T3, revenus pétroliers et gaziers de 718 000 USD contre 546 000 un an plus tôt, perte nette de 522 000 USD contre bénéfice de 273 000. Provision fiscale de 910 000 USD. Sur neuf mois, bénéfice de 3,47 M USD dont la hausse provient principalement de cessions de droits pour 3,29 M USD. Dividende annoncé de 12,50 USD par action. Risque de surestimation du bénéfice durable si les cessions sont extrapolées.",
+      "priority": "medium",
+      "ticker": "OTC:AMEN",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221726190/en/",
+        "https://www.streetinsider.com/Business+Wire/Amen+Properties+Reports+Results+for+Third+Quarter+of+2026+and+Announces+Dividend/27500181.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Très faible liquidité potentielle, marché OTC, récurrence des cessions, réserves et revenus des actifs résiduels, trésorerie après fiscalité et dividendes."
+    },
+    {
+      "id": "2026-12-21-apiject-yairpa-bfs-fda",
+      "published_at": "2026-12-21T15:00:00Z",
+      "title": "Apiject : première autorisation de produit combiné fabriqué par Blow-Fill-Seal",
+      "summary": "Apiject annonce l'autorisation FDA de YAIRPA, glycopyrrolate en dispositif prérempli. Le procédé BFS pourrait améliorer la compétitivité de la production américaine de génériques injectables. Le partenaire coté Amneal (AMRX) dispose d'un accord industriel préexistant; aucun nouveau contrat ni revenu pour Amneal n'est annoncé. Apiject estime les économies de remplissage et conditionnement à 40–70 % selon produit et conditions, non vérifiées indépendamment.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMRX (exposition indirecte)",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/apiject-announces-fda-approval-of-injectable-liquid-medicine--glycopyrrolate--using-high-speed-low-cost-advanced-manufacturing-technology-302972394.html",
+        "https://www.sec.gov/Archives/edgar/data/1723128/000172312825000062/amrx-20250930.htm"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Autorisation rapportée par l'émetteur, non confirmée directement par la FDA; qualification d'autres médicaments, coûts réels, volumes, financement de l'usine et rentabilité à démontrer."
+    },
     {
       "id": "2026-12-21-rway-affiliated-tender",
       "published_at": "2026-12-21T14:27:00Z",
@@ -636,47 +679,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Fourchette de classification, pas de montant ferme communiqué ; vérifier préfinancement, ventes de données, coûts d’acquisition, délais, demande et risque géopolitique. Aucune découverte de gaz annoncée."
-    },
-    {
-      "id": "2026-12-21-alrib-quantum-mbe412-order",
-      "published_at": "2026-12-21T06:00:00Z",
-      "title": "Riber : commande ferme d’un système d’épitaxie pour le quantique photonique",
-      "summary": "Riber annonce la commande d’un système automatisé MBE 412 Cluster par un acteur européen du calcul quantique photonique, avec livraison prévue en 2027. L’équipement produira des structures semi-conductrices destinées à des sources de photons uniques. Cette commande concrétise la demande industrielle pour les équipements amont, indépendamment du choix des futurs gagnants du calcul quantique. Montant et client non divulgués.",
-      "priority": "medium",
-      "ticker": "EPA:ALRIB",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/RIBER%2BRECEIVES%2BAN%2BORDER%2BFROM%2BA%2BEUROPEAN%2BLEADER%2BIN%2BPHOTONIC%2BQUANTUM%2BCOMPUTING%2BFOR%2BAN%2BMBE%2B412%2BCLUSTER%2BSYSTEM/27497986.html",
-        "https://www.riber.com/fr/financial_documents/riber-affiche-une-progression-de-ses-resultats-au-premier-semestre-2026/",
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Vérifier valeur du contrat, marge, carnet de commandes, réception de l’équipement, commandes récurrentes et adoption commerciale du quantique ; liquidité de la PME."
-    },
-    {
-      "id": "2026-12-21-novn-ianalumab-vayhit1-phase3-failure",
-      "published_at": "2026-12-21T06:00:00Z",
-      "title": "Novartis : échec du critère principal de phase III VAYHIT1",
-      "summary": "L’essai VAYHIT1 d’ianalumab en première ligne de thrombopénie immunitaire n’a pas atteint son critère principal de réponse durable sans traitement à 12 mois. La différence numérique n’était pas statistiquement significative. Cela fragilise l’opportunité commerciale en première ligne, sans invalider les résultats positifs de VAYHIT2 en deuxième ligne ni les autres indications.",
-      "priority": "medium",
-      "ticker": "SIX:NOVN",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Novartis%2Bprovides%2Bupdate%2Bon%2BPhase%2BIII%2BVAYHIT1%2Bstudy%2Bof%2Bianalumab%2Bin%2Bfirst-line%2Bimmune%2Bthrombocytopenia/27497990.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Vérifier données complètes, décisions réglementaires, programme de deuxième ligne et éventuelle réallocation des dépenses ; impact groupe non chiffré."
-    },
-    {
-      "id": "2026-12-21-roche-gazyvaro-eu-sle-approval",
-      "published_at": "2026-12-21T06:00:00Z",
-      "title": "Roche : nouvelle indication européenne de Gazyvaro dans le lupus systémique",
-      "summary": "Roche annonce l’autorisation européenne de l’obinutuzumab comme traitement additionnel chez certains adultes atteints de lupus systémique actif modéré à sévère. Cette extension, distincte de l’indication existante dans la néphrite lupique, ouvre un marché supplémentaire et confirme la stratégie d’expansion en immunologie. La concurrence entre traitements ciblant les lymphocytes B peut évoluer ; aucun revenu supplémentaire chiffré n’est annoncé.",
-      "priority": "medium",
-      "ticker": "SIX:ROP / SIX:RO",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/European%2BCommission%2Bapproves%2BRoche%E2%80%99s%2BGazyvaGazyvaro%2Bfor%2Bsystemic%2Blupus%2Berythematosus%2C%2Bthe%2Bmost%2Bcommon%2Bform%2Bof%2Blupus/27497987.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Vérifier remboursement national, conditions exactes de l’autorisation, adoption clinique, sécurité, prix et concurrence. Autorisation potentiellement anticipée après les données cliniques."
     }
   ]
 }

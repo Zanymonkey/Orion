@@ -2,6 +2,47 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-alrib-quantum-mbe412-order",
+      "published_at": "2026-12-21T06:00:00Z",
+      "title": "Riber : commande ferme d’un système d’épitaxie pour le quantique photonique",
+      "summary": "Riber annonce la commande d’un système automatisé MBE 412 Cluster par un acteur européen du calcul quantique photonique, avec livraison prévue en 2027. L’équipement produira des structures semi-conductrices destinées à des sources de photons uniques. Cette commande concrétise la demande industrielle pour les équipements amont, indépendamment du choix des futurs gagnants du calcul quantique. Montant et client non divulgués.",
+      "priority": "medium",
+      "ticker": "EPA:ALRIB",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/RIBER%2BRECEIVES%2BAN%2BORDER%2BFROM%2BA%2BEUROPEAN%2BLEADER%2BIN%2BPHOTONIC%2BQUANTUM%2BCOMPUTING%2BFOR%2BAN%2BMBE%2B412%2BCLUSTER%2BSYSTEM/27497986.html",
+        "https://www.riber.com/fr/financial_documents/riber-affiche-une-progression-de-ses-resultats-au-premier-semestre-2026/",
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier valeur du contrat, marge, carnet de commandes, réception de l’équipement, commandes récurrentes et adoption commerciale du quantique ; liquidité de la PME."
+    },
+    {
+      "id": "2026-12-21-novn-ianalumab-vayhit1-phase3-failure",
+      "published_at": "2026-12-21T06:00:00Z",
+      "title": "Novartis : échec du critère principal de phase III VAYHIT1",
+      "summary": "L’essai VAYHIT1 d’ianalumab en première ligne de thrombopénie immunitaire n’a pas atteint son critère principal de réponse durable sans traitement à 12 mois. La différence numérique n’était pas statistiquement significative. Cela fragilise l’opportunité commerciale en première ligne, sans invalider les résultats positifs de VAYHIT2 en deuxième ligne ni les autres indications.",
+      "priority": "medium",
+      "ticker": "SIX:NOVN",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Novartis%2Bprovides%2Bupdate%2Bon%2BPhase%2BIII%2BVAYHIT1%2Bstudy%2Bof%2Bianalumab%2Bin%2Bfirst-line%2Bimmune%2Bthrombocytopenia/27497990.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier données complètes, décisions réglementaires, programme de deuxième ligne et éventuelle réallocation des dépenses ; impact groupe non chiffré."
+    },
+    {
+      "id": "2026-12-21-roche-gazyvaro-eu-sle-approval",
+      "published_at": "2026-12-21T06:00:00Z",
+      "title": "Roche : nouvelle indication européenne de Gazyvaro dans le lupus systémique",
+      "summary": "Roche annonce l’autorisation européenne de l’obinutuzumab comme traitement additionnel chez certains adultes atteints de lupus systémique actif modéré à sévère. Cette extension, distincte de l’indication existante dans la néphrite lupique, ouvre un marché supplémentaire et confirme la stratégie d’expansion en immunologie. La concurrence entre traitements ciblant les lymphocytes B peut évoluer ; aucun revenu supplémentaire chiffré n’est annoncé.",
+      "priority": "medium",
+      "ticker": "SIX:ROP / SIX:RO",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/European%2BCommission%2Bapproves%2BRoche%E2%80%99s%2BGazyvaGazyvaro%2Bfor%2Bsystemic%2Blupus%2Berythematosus%2C%2Bthe%2Bmost%2Bcommon%2Bform%2Bof%2Blupus/27497987.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Vérifier remboursement national, conditions exactes de l’autorisation, adoption clinique, sécurité, prix et concurrence. Autorisation potentiellement anticipée après les données cliniques."
+    },
+    {
       "id": "2026-12-21-6806-palliser-capital-buyback-proposal",
       "published_at": "2026-12-21T03:00:00Z",
       "title": "Hirose Electric : Palliser réclame 200 milliards JPY de rachats d’actions",
