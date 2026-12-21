@@ -45,14 +45,14 @@ final class TwseQuoteCache {
 
     static Entry visible(Object raw, String symbol, LocalDate today) {
         Entry entry = decode(raw, symbol);
-        return entry == null || today == null || entry.quote().session().isAfter(today) ? null : entry;
+        return entry == null || !TwseDailyQuote.civil(today) || entry.quote().session().isAfter(today) ? null : entry;
     }
 
     // A rolling, descriptive history of successful primary readings only.
     static final int MAX_HISTORY = 250;
 
     static List<Entry> history(Object raw, String symbol, LocalDate today) {
-        if (!TwseDailyQuote.hasVerifiedTwd(symbol) || today == null)
+        if (!TwseDailyQuote.hasVerifiedTwd(symbol) || !TwseDailyQuote.civil(today))
             throw new IllegalArgumentException("Invalid history selection");
         if (raw == null) return Collections.emptyList();
         if (!(raw instanceof String value) || value.isEmpty()
@@ -132,7 +132,7 @@ final class TwseQuoteCache {
     }
 
     static boolean canReplace(Object retained, Entry incoming, LocalDate today) {
-        if (incoming == null || today == null) return false;
+        if (incoming == null || !TwseDailyQuote.civil(today)) return false;
         String symbol = incoming.quote().code();
         Entry candidate = visible(incoming.encode(), symbol, today);
         if (candidate == null) return false;

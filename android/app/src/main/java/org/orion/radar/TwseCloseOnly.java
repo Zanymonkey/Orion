@@ -20,6 +20,7 @@ record TwseCloseOnly(String code, LocalDate session, BigDecimal close) {
     }
 
     static TwseCloseOnly lookup(Reader input, String code, LocalDate today) throws IOException {
+        if (!TwseDailyQuote.civil(today)) throw new IllegalArgumentException("Horloge TWSE incohérente.");
         if (!TwseDailyQuote.isPositionPilot(code))
             throw new IllegalArgumentException("Secours TWSE vérifié uniquement pour le pilote 2330.");
         BufferedReader reader = new BufferedReader(input);

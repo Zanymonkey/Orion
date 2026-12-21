@@ -8,6 +8,7 @@ final class PositionQuoteDates {
 
     static boolean historical(LocalDate session, LocalDate today) {
         return session != null && today != null && session.getYear() >= 1
-                && session.getYear() <= 9999 && !session.isAfter(today);
+                && session.getYear() <= 9999 && today.getYear() >= 1
+                && today.getYear() <= 9999 && !session.isAfter(today);
     }
 }
