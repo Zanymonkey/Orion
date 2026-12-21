@@ -1,7 +1,114 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T12:58:51Z",
+  "updated_at": "2026-12-21T13:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-21-lpth-infrared-order",
+      "published_at": "2026-12-21T13:31:00Z",
+      "title": "LightPath Technologies : commande de 9,8 M USD",
+      "summary": "Commande de caméras infrarouges pour surveillance frontalière, livraisons attendues été 2027. S'ajoute à la commande optique de 19,9 M USD annoncée le 15 décembre; matérialité notable face aux 20,8 M USD de ventes du dernier trimestre publié. Signal de transmission des budgets publics aux fournisseurs industriels.",
+      "priority": "medium",
+      "ticker": "NASDAQ:LPTH",
+      "sources": [
+        "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/lightpath-technologies-receives-9.8-million-infrared-camera-order-1555814",
+        "https://company-1006888.suite.accessnewswire.com/browse/pr"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Calendrier, annulation éventuelle, concentration client, capacité de production, marge et conversion du carnet en trésorerie."
+    },
+    {
+      "id": "2026-12-21-crml-velta-acquisition-divestment",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Critical Metals : acquisition de Velta et projet de cession",
+      "summary": "Accord contraignant pour acquérir Velta (titane ukrainien) contre 7,785 millions d'actions ajustables et prêt préalable de 13 M USD; lettre d'intention distincte non contraignante pour une revente contre 31,5 M USD bruts et 33 % de l'acquéreur. Objectif de recentrage sur Tanbreez au Groenland.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CRML",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Critical%2BMetals%2BCorp.%2BAnnounces%2BVelta%2B%28Titanium%29%2BAcquisition%2Band%2BSubsequently%2BExecutes%2Ba%2BLetter%2Bof%2BIntent%2Bfor%2BIts%2BProposed%2BDivestment%2BInvolving%2BUS%2431.5%2BMillion%2BCash%2Band%2BPurchaser%2BEquity/27499544.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Guerre en Ukraine, dilution potentiellement non plafonnée, financement de Velta, autorisations, cession incertaine; valeur de la participation non vérifiée."
+    },
+    {
+      "id": "2026-12-21-krmn-new-long-term-agreement",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Karman Space & Defense : nouvel accord industriel de 180 M USD",
+      "summary": "Nouvel accord de sept ans estimé à 180 M USD; quatre accords pluriannuels de 2026 totalisent environ 950 M USD, dont trois déjà annoncés. Visibilité sur la demande et les investissements de capacité de la chaîne industrielle de défense et spatiale américaine.",
+      "priority": "high",
+      "ticker": "NYSE:KRMN",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221969941/en/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Volumes et calendriers définitifs, marges, dépenses de capacité, dépendance aux budgets publics; 950 M USD n'est pas un nouveau contrat unique."
+    },
+    {
+      "id": "2026-12-21-mgrx-grand-assets-loi",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Mangoceuticals : projet de rapprochement avec Grand Assets",
+      "summary": "Lettre d'intention avec ACON pour acquérir son fabricant de connecteurs Grand Assets par échange d'actions donnant le contrôle aux actionnaires d'ACON. Selon les comptes audités examinés par MGRX, la cible a réalisé 115,6 M USD de ventes en 2025. Dépôt de 15 M USD de titres prévu à la signature définitive; diversification potentielle vers les interconnexions industrielles.",
+      "priority": "medium",
+      "ticker": "NASDAQ:MGRX / TWSE:3710",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Mangoceuticals%2BSigns%2BLetter%2Bof%2BIntent%2Bwith%2BACON%2BHolding%2C%2BInc.%2Bto%2Bacquire%2BGrand%2BAssets%2C%2Ban%2BInterconnect%2BManufacturer%2Bwith%2BUS%24115.6%2BMillion%2Bin%2B2025%2BRevenue/27499537.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Accord définitif absent, changement de contrôle et dilution, approbation Nasdaq, données de la cible à vérifier, exposition Chine et Laos."
+    },
+    {
+      "id": "2026-12-21-stke-sol-sale-debt",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "SOL Strategies : cession de SOL pour rembourser la dette",
+      "summary": "Cession de 70 000 SOL pour environ 4,028 M USD afin de financer des remboursements de dette, dont 2,5 M USD de convertible, et dernière échéance Houdini. Solde annoncé de 302 000 SOL. Programme d'émission au marché arrêté à compter du 28 décembre.",
+      "priority": "medium",
+      "ticker": "NASDAQ:STKE / CSE:HODL",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/SOL%2BStrategies%2BTerminates%2BAt-The-Market%2BEquity%2BProgram%2Band%2BSells%2B70%2C000%2BSOL%2Bfor%2BApproximately%2BUS%244.03%2BMillion/27499613.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Remboursements effectifs, volatilité du SOL, liquidité, dette résiduelle et revenus de staking; réduction de l'exposition au SOL."
+    },
+    {
+      "id": "2026-12-21-upxi-debt-warrants",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Upexi : conversion de 16,4 M USD de dette",
+      "summary": "Accord d'échange de 16,4 M USD de dette contre des bons préfinancés donnant droit à 32 415 889 actions. Gain comptable attendu de 6,3 M USD, sans apport de liquidités correspondant. Réduit la dette au prix d'une dilution potentielle.",
+      "priority": "medium",
+      "ticker": "NASDAQ:UPXI",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Upexi%2C%2BInc.%2BAnnounces%2BExtinguishment%2Bof%2B~%2416.4%2BMillion%2Bof%2BDebt/27499539.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Capital dilué, réalisation de l'échange, dette résiduelle, volatilité des actifs numériques et liquidité."
+    },
+    {
+      "id": "2026-12-21-sana-sc451-ind-financing",
+      "published_at": "2026-12-21T13:18:00Z",
+      "title": "Sana Biotechnology : autorisation d'essai SC451 et financement de 100 M USD",
+      "summary": "La FDA a autorisé selon Sana le démarrage d'un essai de phase 1/2 de cellules d'îlots pancréatiques SC451 pour le diabète de type 1; premier site ouvert. Placement de 100 M USD bruts annoncé séparément à 13:13 UTC, horizon de trésorerie attendu en 2028. Preuve de concept visée en 2027, non démontrée pour SC451.",
+      "priority": "high",
+      "ticker": "NASDAQ:SANA",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Sana%2BBiotechnology%2BAnnounces%2BFDA%2BClearance%2Bof%2BInvestigational%2BNew%2BDrug%2BApplication%2Bfor%2BSC451%2C%2Ba%2BHypoimmune%2BPancreatic%2BIslet%2BCell%2BTherapy%3B%2BActivation%2Bof%2BFirst%2BClinical%2BSite%3B%2BInitiation%2Bof%2BPhase%2B12%2BStu/27499483.html",
+        "https://www.streetinsider.com/Globe%2BNewswire/Sana%2BBiotechnology%2BAnnounces%2BExecution%2Bof%2B%24100%2BMillion%2BEquity%2BFinancing/27499455.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Sécurité, efficacité, persistance des cellules, industrialisation, dilution et clôture du financement; autorisation d'essai et non de commercialisation."
+    },
+    {
+      "id": "2026-12-21-cars-capital-one-acquisition",
+      "published_at": "2026-12-21T13:00:00Z",
+      "title": "Capital One / Cars.com : accord de rachat de 993 M USD",
+      "summary": "Accord définitif en numéraire à 17 USD par action Cars.com, soit environ 993 M USD de valeur des fonds propres. Intégration de la plateforme automobile au financement et aux logiciels des concessionnaires; clôture envisagée au T1 2027, sous conditions.",
+      "priority": "high",
+      "ticker": "NYSE:COF / NYSE:CARS",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221129816/en/",
+        "https://www.streetinsider.com/Business%2BWire/Capital%2BOne%2Bto%2BAcquire%2BCars.com/27499280.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Autorisations concurrence américaines et canadiennes, apport de la majorité des titres, intégration et synergies non garanties."
+    },
     {
       "id": "2026-12-21-klng-five-year-subsea-contract",
       "published_at": "2026-12-21T12:40:00Z",
@@ -584,127 +691,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Licence individuelle, volume limité, trêve commerciale temporaire jusqu'au 27 janvier 2027 pour les restrictions visées, réversibilité politique. Vérifier les volumes par destination, les prochaines licences, la reconduction de la suspension et les contrats de fourniture hors Chine. Les données douanières brutes et le texte intégral de la dépêche récente ne sont pas directement accessibles ; le titre et l'extrait Reuters attribuant la confirmation aux douanes sont disponibles. Aucun impact financier propre à Alcoa n'est établi."
-    },
-    {
-      "id": "2026-12-19-allg-private-placement-close",
-      "published_at": "2026-12-19T21:21:00Z",
-      "title": "Allegiance Resources : financement de 250 000 CAD clôturé, forte dilution",
-      "summary": "Communiqué du 19 décembre à 21 h 21 UTC : l'explorateur de tungstène nord-américain confirme la clôture du placement annoncé le 4 décembre, avec 7 142 857 actions et autant de bons de souscription, pour 250 000 CAD bruts. Sur la base des 14 852 057 actions antérieures affichées par la CSE, le nombre d'actions augmente d'environ 48 %, et la part proportionnelle des anciens actionnaires baisse d'environ 32,5 % avant exercice des bons. Les fonds sont destinés au fonds de roulement, non à un programme d'exploration chiffré. Le financement réduit le risque de liquidité immédiat après l'abandon d'un placement précédent plus ambitieux, mais ne garantit pas la viabilité des projets. Le bouclage effectif est l'information nouvelle.",
-      "priority": "medium",
-      "ticker": "CSE:ALLG / FSE:BG5",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374548-allegiance-resources-closes-non-brokered-private-placement-of-c-250-000/",
-        "https://thecse.com/listings/allegiance-resources-corp/",
-        "https://www.investing.com/news/company-news/allegiance-resources-plans-250k-private-placement-names-new-director-93CH-5068540",
-        "https://allegianceresources.com/facts/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Microcapitalisation peu liquide, dilution supplémentaire possible par exercice des bons (dont 203 950 bons d'intermédiaire), nouveaux besoins de financement, absence de participation des initiés, incertitudes géologiques et économiques. Vérifier la trésorerie nette, le nombre d'actions actualisé, le budget d'exploration et la levée de la restriction de revente le 19 avril 2027. Le communiqué original Newsfile n'est pas directement accessible ; texte intégral repris et horodaté par Stock Analysis."
-    },
-    {
-      "id": "2026-12-19-5paisa-gst-demand-order",
-      "published_at": "2026-12-19T15:05:00Z",
-      "title": "5paisa Capital : redressement GST confirmé pour 157,4 M INR, recours annoncé",
-      "summary": "Publication NSE le 19 décembre à 15 h 05 UTC : le courtier indien a reçu le 18 décembre une décision confirmant 143,09 M INR de GST et 14,31 M INR de pénalité pour 2022-2023, après réduction partielle de la demande initiale divulguée le 1er octobre. Le total de 157,4 M INR représente environ 36 % du bénéfice net consolidé de l'exercice clos en mars 2026 (441,86 M INR), et 84 % du bénéfice semestriel clos en septembre (186,29 M INR). La décision est une nouvelle étape du litige, non une perte certaine ou une nouvelle dette indépendante de la demande initiale. La société conteste et prévoit un recours. Effets possibles sur les provisions, la trésorerie et le risque réglementaire.",
-      "priority": "medium",
-      "ticker": "NSE:5PAISA / BSE:540776",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/5PAISA_19122026203352_EXINTIMATION.pdf",
-        "https://alfafinder.com/filings/5paisa-capital/2026-12-19-legal-regulatory-le7gbrnd/",
-        "https://storage.googleapis.com/5paisa-prod-storage/files/investor_relations/2026-10/quarterly-results-for-the-quarter-ended-september-30-2026.pdf"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Issue et durée du recours, éventuels intérêts, provisions existantes, calendrier et montant des décaissements, autres litiges fiscaux. La demande initiale a été partiellement réduite ; aucune perte définitive ni incidence nette chiffrée n'est confirmée."
-    },
-    {
-      "id": "2026-12-19-sfr-binding-acquisition-agreement",
-      "published_at": "2026-12-19T07:45:00Z",
-      "title": "SFR : accord de cession contraignant signé par Bouygues, Free et Orange",
-      "summary": "Le 19 décembre à 07 h 45 UTC, les acheteurs annoncent la signature du contrat d'acquisition des principaux actifs de SFR, valorisés à 20,35 Md EUR. Un acompte de 750 M EUR est prévu à la signature, imputable au prix ou à d'éventuelles indemnités de rupture. Répartition indicative du prix : Bouygues Telecom 42 %, Free-iliad 31 %, Orange 27 %. L'accord social signé le 18 décembre concerne 8 000 salariés. La signature contraignante réduit l'incertitude d'exécution mais la clôture reste conditionnelle, envisagée d'ici fin 2027. Le passage potentiel de quatre à trois opérateurs mobiles pourrait modifier la concurrence, les investissements réseaux et les besoins en intégration informatique.",
-      "priority": "high",
-      "ticker": "EPA:EN / EPA:ORA",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374526-acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions/",
-        "https://information.tv5monde.com/economie/vente-de-sfr-apres-de-longues-negociations-acheteurs-vendeur-et-syndicats-sentendent-sur-deux-accords-sociaux-2849480"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Autorisation de concurrence, remèdes éventuels, financement, ajustements du prix, coûts de migration et d'intégration, attrition des clients. La transaction n'est pas finalisée ; les synergies ne sont pas garanties."
-    },
-    {
-      "id": "2026-12-19-pboc-macao-lusophone-rmb-clearing",
-      "published_at": "2026-12-19T07:02:16Z",
-      "title": "Chine : Macao désigné centre de compensation en renminbi pour les pays lusophones",
-      "summary": "Le 19 décembre, une dépêche Sina horodatée à 07 h 02 UTC rapporte que la Banque populaire de Chine a autorisé la succursale de Macao de Bank of China à assurer la compensation en renminbi pour les pays de langue portugaise. La décision vise à faciliter les échanges et investissements. Elle pourrait réduire les frictions de règlement en yuan pour les partenaires commerciaux, notamment au Brésil, au Portugal et en Angola, et soutenir les services de transaction bancaire. Signal d'internationalisation du renminbi, sans volume ni impact financier chiffré annoncé.",
-      "priority": "medium",
-      "ticker": "HKEX:3988 / SSE:601988",
-      "sources": [
-        "https://finance.sina.com.cn/stock/?oid=2026%E5%B9%B45%E6%9C%8813%E6%97%A5",
-        "https://stcn.com/article/detail/4388242.html",
-        "https://www.dahecube.com/live/911999.html",
-        "https://www.gmt8press.com/flash/detail/1669082"
-      ],
-      "horizon": "12–60 mois",
-      "risks": "Adoption effective par les banques et entreprises, liquidité offshore du renminbi, convertibilité, coûts de change, règles locales et géopolitique. Vérifier le calendrier de mise en service et les volumes ; communiqué original de la banque centrale non consulté directement."
-    },
-    {
-      "id": "2026-12-19-hwo-return-capital-final-amount",
-      "published_at": "2026-12-19T04:00:00Z",
-      "title": "High Arctic Energy Services : montant du retour de capital fixé avant retrait de cote",
-      "summary": "Le 19 décembre à 04 h UTC, High Arctic annonce un remboursement de capital de 0,2755 CAD par action, soit 3,498 M CAD, financé par la cession d'actifs immobiliers non stratégiques. Date d'enregistrement : 23 décembre ; paiement prévu le 31 décembre. Le rachat par Newport Capital à 1,59 CAD par action sous réserve d'ajustements, approuvé par le tribunal le 18 décembre, reste attendu au plus tard le 31 décembre. Le montant nominal combiné de 1,8655 CAD est conditionnel ; le retrait de cote suivrait la clôture. La fixation du montant réduit l'incertitude sur les flux aux actionnaires et confirme une consolidation des services pétroliers canadiens.",
-      "priority": "medium",
-      "ticker": "TSX:HWO",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/19/3424766/0/en/high-arctic-announces-return-of-capital-and-distribution-dates.html",
-        "https://www.globenewswire.com/news-release/2026/12/19/3424760/0/en/high-arctic-announces-receipt-of-final-order-for-arrangement.html",
-        "https://www.globenewswire.com/news-release/2026/11/14/3403026/0/en/high-arctic-energy-services-inc-enters-into-a-definitive-agreement-to-be-acquired-by-newport-capital-in-a-go-private-transaction-and-announces-intent-to-make-a-cash-distribution-to.html"
-      ],
-      "horizon": "Décembre 2026 à 12 mois ; retrait de cote durable",
-      "risks": "Approbation finale TSX, conditions de clôture et ajustements du prix, date de détachement et modalités de règlement, faible liquidité et fiscalité du retour de capital. Aucun paiement ni rendement d'arbitrage garanti."
-    },
-    {
-      "id": "2026-12-19-jac-maextro-recall-compensation",
-      "published_at": "2026-12-19T02:07:00Z",
-      "title": "JAC Motors : rappel de 25 321 Maextro et extension des garanties",
-      "summary": "Le 19 décembre, le régulateur chinois SAMR annonce le rappel de 21 161 S800, 3 667 V800 et 493 V680 pour un défaut de conception de la pédale de frein. L'enquête attribue la rupture à une résistance structurelle insuffisamment évaluée lors de la modification du V800. Le dispositif de compensation détaillé à 10 h 07 en Chine ajoute une garantie à vie du freinage, deux ans d'extension de garantie des pièces et 20 000 points applicatifs. Risque de coûts de garantie, de réputation et de ralentissement commercial pour la marque premium développée avec Huawei.",
-      "priority": "high",
-      "ticker": "SSE:600418",
-      "sources": [
-        "https://www.samr.gov.cn/zw/zh/art/2026/art_c149d770cdfe410d8734b52ec7fcb5b3.html",
-        "https://finance.sina.com.cn/tech/shenji/2026-12-19/doc-inkerrvu0267659.shtml",
-        "https://www.bjnews.com.cn/detail/1797640237129756.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Montant des provisions inconnu ; vérifier coût par véhicule, taux de réalisation du rappel, ventes, responsabilité contractuelle des partenaires et validation des corrections. Aucune faute de fabrication identifiée par l'enquête."
-    },
-    {
-      "id": "2026-12-19-ant-claude-pretraining-restrictions",
-      "published_at": "2026-12-19T02:01:00Z",
-      "title": "Anthropic : nouvelles restrictions de recherche IA sur le prochain Opus",
-      "summary": "Reuters rapporte à 21 h 01 EST le 18 décembre une politique confirmée par Anthropic : le prochain Opus bloquera certaines tâches de recherche sur le préentraînement des grands modèles de langage et les modèles publics progresseront plus lentement dans ce domaine. Les utilisateurs pourront revenir à un modèle antérieur ; le travail sur les modèles hors LLM n'est pas ciblé. Risque de substitution chez certains clients R&D, mais potentiel de réduction des risques réglementaires et de sécurité ; effet indirect incertain sur la demande de calcul et la concurrence entre fournisseurs.",
-      "priority": "medium",
-      "ticker": "NASDAQ:ANT",
-      "sources": [
-        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-        "https://www.streetinsider.com/Reuters/Anthropic%2Bexpands%2BClaude%2Bsafeguards%2C%2Bto%2Bblock%2Bpretraining%2Bresearch/27497658.html",
-        "https://www.nasdaq.com/newsroom/anthropic-marks-ipo-at-nasdaq?_bhlid=4908c7382c04ad523e54601814f9f46c36948405"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Vérifier lancement effectif, périmètre des restrictions, réactions clients et concurrents, revenus et dépenses de calcul. Heure du billet officiel non indiquée ; horodatage de la dépêche Reuters. Aucun impact financier chiffré annoncé."
-    },
-    {
-      "id": "2026-12-19-bvci-debt-settlement-placement",
-      "published_at": "2026-12-19T01:21:00Z",
-      "title": "Blockchain Venture Capital : règlement de dettes en actions et financement conditionnel",
-      "summary": "BVCI approuve 1,408 million d'actions pour régler 281 600 CAD de dettes de prestataires, dont une partie auprès d'une société liée à la direction. Le groupe propose aussi un placement de 1 million d'actions à 0,20 CAD pour 200 000 CAD bruts et attribue 300 000 options. Sur les 41,831 millions d'actions recensées par la CSE, les deux émissions représenteraient environ 5,4 % du capital après opération, hors options. Le règlement préserve la trésorerie mais signale un besoin de financement et un risque de gouvernance.",
-      "priority": "medium",
-      "ticker": "CSE:BVCI",
-      "sources": [
-        "https://stockanalysis.com/news/pr/374510-blockchain-venture-capital-inc-announces-share-issuances-to-contractors-director-stock-options-and-proposed-private-placement/",
-        "https://thecse.com/listings/blockchain-venture-capital-inc/",
-        "https://stockanalysis.com/quote/cse/BVCI/statistics/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Vérifier approbation CSE, clôture du placement, capital actualisé, dettes à court terme, liquidité et transactions avec parties liées. Aucun financement encaissé confirmé."
     }
   ]
 }
