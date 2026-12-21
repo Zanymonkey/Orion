@@ -1,7 +1,63 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T15:58:56Z",
+  "updated_at": "2026-12-21T16:59:12Z",
   "alerts": [
+    {
+      "id": "2026-12-21-almkt-has-cellvizio-favorable-opinion",
+      "published_at": "2026-12-21T16:45:00Z",
+      "title": "Mauna Kea Technologies : avis favorable de la HAS pour Cellvizio",
+      "summary": "Le 21 décembre, la société annonce un avis favorable de la HAS daté du 17 décembre (2026.0086/AC/SEAP) pour la caractérisation de certaines lésions kystiques pancréatiques. Service attendu suffisant, ASA IV. Étape vers le remboursement français et la diversification européenne; les États-Unis représentaient 77 % des ventes de produits et consommables hors licences en 2025. Le remboursement effectif n'est pas acquis.",
+      "priority": "high",
+      "ticker": "EPA:ALMKT",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Mauna+Kea+Technologies+Obtains+a+Favorable+Opinion+from+the+French+National+Authority+for+Health+(HAS)+for+the+Reimbursement+of+Cellvizio%C2%AE+in+the+Characterization+of+Pancreatic+Cystic+Lesions+in+Fran/27500703.html",
+        "https://live.euronext.com/en/listview/company-press-release/FR0010609263"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Vérifier texte HAS directement, inscription CCAM, tarification UNCAM, adoption, trésorerie et dilution; faible liquidité. L'avis n'est pas un remboursement effectif."
+    },
+    {
+      "id": "2026-12-21-schp-flamme-acquisition-abandoned",
+      "published_at": "2026-12-21T16:45:00Z",
+      "title": "Séché Environnement : abandon du projet d'acquisition du groupe Flamme",
+      "summary": "Les parties abandonnent l'acquisition des trois sociétés A.R.F., Flamme Environnement et Flamme Assainissement annoncée en juin 2025, malgré l'autorisation conditionnelle de l'Autorité de la concurrence du 27 novembre 2026. La croissance externe attendue ne se réalisera pas; le financement prévu pourrait rester disponible pour d'autres usages.",
+      "priority": "medium",
+      "ticker": "EPA:SCHP",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/S%C3%A9ch%C3%A9+Environnement:+Proposed+acquisition+of+Flamme+Group/27500700.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Motifs détaillés non communiqués; vérifier frais engagés, objectifs de croissance et réallocation des capitaux aux résultats du 15 mars 2027."
+    },
+    {
+      "id": "2026-12-21-amzn-skokie-nlrb-complaint",
+      "published_at": "2026-12-21T16:27:00Z",
+      "title": "Amazon : plainte du NLRB visant son modèle de livraison sous-traitée",
+      "summary": "Le syndicat Teamsters annonce le 21 décembre qu'une plainte régionale du NLRB a été déposée le vendredi 18 décembre concernant le site de Skokie (Illinois), alléguant un statut de coemployeur d'Amazon, une obligation de négocier et des licenciements illégaux. Reuters avait anticipé la plainte le 15 décembre. Si la thèse est retenue et étendue, les coûts du dernier kilomètre et les responsabilités sociales pourraient augmenter.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMZN",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/NLRB:+AMAZON+IS+EMPLOYER+OF+DSP+DRIVERS,+MUST+BARGAIN+WITH+TEAMSTERS+UNION/27500644.html",
+        "https://www.investing.com/news/stock-market-news/exclusiveamazon-to-face-new-labor-complaint-over-chicago-area-delivery-drivers-emails-show-5088484"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Plainte et non jugement définitif; texte officiel de la plainte non consulté. Vérifier procédure, recours, périmètre et effets financiers. Amazon conteste la qualification de coemployeur."
+    },
+    {
+      "id": "2026-12-21-pdn-pls-cnsc-hearing-dates",
+      "published_at": "2026-12-21T16:00:00Z",
+      "title": "Paladin Energy : calendrier de l'audience réglementaire du projet d'uranium PLS",
+      "summary": "Paladin annonce que l'audience de la Commission canadienne de sûreté nucléaire pour le permis de préparation et de construction de Patterson Lake South est fixée du 29 novembre au 3 décembre 2027. Le registre de la Commission confirme le début le 29 novembre. Cette précision réduit une incertitude de calendrier pour l'ingénierie et les futurs approvisionnements en uranium, sans avancer le calendrier prévu ni autoriser la construction.",
+      "priority": "medium",
+      "ticker": "ASX:PDN / TSX:PDN / OTCQX:PALAF",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/CNSC+Sets+Hearing+Schedule+For+PLS+Project/27500510.html",
+        "https://www.cnsc-ccsn.gc.ca/eng/the-commission/hearings-meetings/search-hearing-documents/",
+        "https://www.cnsc-ccsn.gc.ca/eng/uranium/mines-and-mills/patterson-lake/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Licence non obtenue, consultations autochtones, recours, financement, coûts de construction et prix de l'uranium. Des documents réglementaires étaient déjà publiés le 15 décembre."
+    },
     {
       "id": "2026-12-21-bte-viking-close-guidance",
       "published_at": "2026-12-21T15:10:00Z",
@@ -621,64 +677,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Vérifier la valorisation des options et les engagements futurs lors des résultats du 10 février 2027, le redressement de Valentino et la capacité de financement. La dépréciation ne constitue pas un décaissement."
-    },
-    {
-      "id": "2026-12-21-allln-colombia-public-contracts",
-      "published_at": "2026-12-21T06:37:00Z",
-      "title": "Lleida.net : 1,42 M€ de contrats publics colombiens",
-      "summary": "La PME de services numériques divulgue des contrats signés en 2026 avec trois administrations colombiennes, pour 1,42 M€ au total, dont environ 945 000 € de prestations prévues exclusivement en 2027–2028. Les renouvellements et extensions renforcent la visibilité commerciale. À comparer aux 9,234 M€ de ventes du premier semestre 2026, sans assimiler le total contractuel à du chiffre d’affaires additionnel immédiat.",
-      "priority": "medium",
-      "ticker": "EPA:ALLLN / BME:LLN",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Lleida.net%2Bsigns%2Bcontracts%2Bworth%2B%E2%82%AC1.42%2Bmillion%2Bwith%2BColombia%27s%2Bpublic%2Badministration/27498011.html",
-        "https://investors.lleida.net/en/press?prid=2664",
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
-      ],
-      "horizon": "12–24 mois",
-      "risks": "Contrats partiellement renouvelés et non intégralement nouveaux ; vérifier marges, calendrier de facturation, encaissements, risque de change et liquidité du titre."
-    },
-    {
-      "id": "2026-12-21-ipn-corellia-adc-license",
-      "published_at": "2026-12-21T06:30:00Z",
-      "title": "Ipsen : licence mondiale Corellia en oncologie",
-      "summary": "Ipsen obtient une licence mondiale exclusive sur un conjugué anticorps-médicament préclinique destiné aux cancers hématologiques. L’accord prévoit un paiement initial non détaillé et des paiements d’étapes pour un total potentiel de 880 M USD, plus redevances. Il diversifie le portefeuille et illustre la demande pour les plateformes de découverte combinant IA et biologie. Le maximum contractuel n’est ni une dépense certaine ni un revenu garanti.",
-      "priority": "medium",
-      "ticker": "EPA:IPN",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Ipsen%2Bstrengthens%2Boncology%2Bpipeline%2Bthrough%2Bexclusive%2Blicensing%2Bagreement%2Bwith%2BCorellia%2Bto%2Badvance%2Bdifferentiated%2Bantibody-drug%2Bconjugate/27498004.html",
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
-      ],
-      "horizon": "3–7 ans",
-      "risks": "Actif préclinique ; vérifier paiement initial, coûts de développement, toxicité, efficacité humaine, concurrence et conditions des paiements d’étapes."
-    },
-    {
-      "id": "2026-12-21-nano-royalty-second-tranche",
-      "published_at": "2026-12-21T06:30:00Z",
-      "title": "Nanobiotix : seconde tranche non dilutive de 21 M USD déclenchée",
-      "summary": "Les conditions cliniques contractuelles relatives aux études NANORAY-312 et CONVERGE sont remplies, déclenchant la seconde tranche de 21 M USD du financement de redevances HealthCare Royalty, soit 71 M USD au total. La direction maintient un horizon de trésorerie en 2029 hors éventuels paiements d’étapes Janssen. Cette confirmation réduit le risque de financement immédiat, sans valider l’efficacité clinique.",
-      "priority": "medium",
-      "ticker": "EPA:NANO / NASDAQ:NBTX",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/NANOBIOTIX%2Bto%2BReceive%2B%2421%2BMillion%2BSecond%2BTranche%2BUnder%2BStrategic%2BRoyalty%2BMonetization%2BAgreement%2Bwith%2BHealthcare%2BRoyalty/27498005.html",
-        "https://ir.nanobiotix.com/news-releases/news-release-details/nanobiotix-provides-first-half-2026-operational-and-financial",
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Vérifier encaissement, consommation de trésorerie, part de redevances cédée, résultats des essais et calendrier clinique révisé. Horizon 2029 déjà annoncé et non garanti."
-    },
-    {
-      "id": "2026-12-21-viri-egas-obn-survey-launch",
-      "published_at": "2026-12-21T06:30:00Z",
-      "title": "Viridien : lancement d’une campagne sismique en Égypte",
-      "summary": "Viridien lance la première campagne multi-clients OBN au titre de son accord EGAS d’octobre 2025, sur 330 km² en Méditerranée. Le projet est en acquisition et qualifié de significatif par la société (catégorie de revenus annuels attendus de 10 à moins de 50 M USD). Premiers produits attendus fin avril 2027 et résultats définitifs en octobre. Signal opérationnel favorable pour la monétisation des données et l’exploration gazière régionale.",
-      "priority": "medium",
-      "ticker": "EPA:VIRI",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Viridien%2Blaunches%2Bfirst%2Bmulti-client%2BOBN%2Bsurvey%2Boffshore%2BEgypt%2Bunder%2BEGAS%2Bagreement/27498003.html",
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Fourchette de classification, pas de montant ferme communiqué ; vérifier préfinancement, ventes de données, coûts d’acquisition, délais, demande et risque géopolitique. Aucune découverte de gaz annoncée."
     }
   ]
 }
