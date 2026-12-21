@@ -23,6 +23,12 @@ class BacktestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             backtest(bars)
 
+    def test_invalid_backtest_numeric_types(self):
+        for key in ("capital", "risk_fraction", "fee"):
+            for bad in (True, False, "1", None, 10**400):
+                with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                    backtest(self.bars(), **{key: bad})
+
     def test_short(self):
         with self.assertRaises(ValueError):
             backtest(self.bars()[:20])

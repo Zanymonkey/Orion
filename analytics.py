@@ -2,6 +2,15 @@
 import math
 from datetime import date
 
+def is_finite_number(value):
+    """Accept JSON numbers, not booleans or coercible strings."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
 def finite(value):
     if not math.isfinite(value):
         raise ValueError("Calculation outside finite numeric range")
@@ -19,13 +28,13 @@ def validate(bars):
             raise ValueError("Expected a valid ISO session date (YYYY-MM-DD)")
         previous = day
         o,h,l,c = (b[k] for k in ("open","high","low","close"))
-        if not all(math.isfinite(x) and x > 0 for x in (o,h,l,c)) or l > min(o,c) or h < max(o,c):
+        if not all(is_finite_number(x) and x > 0 for x in (o,h,l,c)) or l > min(o,c) or h < max(o,c):
             raise ValueError("Invalid OHLC")
     return bars
 
 def indicators(bars, period=14):
     validate(bars)
-    if period < 2 or len(bars) < period+1:
+    if isinstance(period, bool) or not isinstance(period, int) or period < 2 or len(bars) < period+1:
         raise ValueError("Insufficient history")
     closes = [b["close"] for b in bars]
     tr = [max(b["high"]-b["low"],abs(b["high"]-p["close"]),abs(b["low"]-p["close"])) for p,b in zip(bars,bars[1:])]
@@ -44,7 +53,7 @@ def indicators(bars, period=14):
             "sma200":finite(sum(closes[-200:])/200) if len(closes)>=200 else None}
 
 def long_plan(entry, stop, targets, capital, risk_fraction):
-    if not all(math.isfinite(x) for x in [entry,stop,capital,risk_fraction,*targets]) or not (0<stop<entry and capital>0 and 0<risk_fraction<=1 and targets and all(t>entry for t in targets)):
+    if not all(is_finite_number(x) for x in [entry,stop,capital,risk_fraction,*targets]) or not (0<stop<entry and capital>0 and 0<risk_fraction<=1 and targets and all(t>entry for t in targets)):
         raise ValueError("Invalid long plan")
     risk = entry-stop
     return {"risk_per_unit":risk,"reward_risk":[finite((t-entry)/risk) for t in targets],
