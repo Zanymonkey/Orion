@@ -206,6 +206,7 @@ public final class ResearchActivity extends Activity {
         super.onResume();
         if (localTwse != null) TwseQuoteActivity.cachePrefs(this).registerOnSharedPreferenceChangeListener(historyChanges);
         refreshLocalTwse();
+        refreshShareAvailability(LocalDate.now(ZoneOffset.UTC));
     }
 
     @Override protected void onPause() {
@@ -308,16 +309,26 @@ public final class ResearchActivity extends Activity {
         auditToggle.setVisibility(details == null ? android.view.View.GONE : android.view.View.VISIBLE);
     }
 
+    boolean refreshShareAvailability(LocalDate today) {
+        boolean eligible = StrategyWidgetSummary.shareEligible(widgetSnapshot, today);
+        shareSummary.setEnabled(eligible);
+        return eligible;
+    }
+
     // The same confirmation is used by the UI and instrumented consent checks.
     AlertDialog showShareConfirmation() {
         String snapshot = widgetSnapshot;
         long version = consentVersion;
-        if (snapshot.isEmpty() || !shareSummary.isEnabled()) return null;
+        if (!refreshShareAvailability(LocalDate.now(ZoneOffset.UTC))) return null;
         return new AlertDialog.Builder(this).setTitle("Afficher sur l’écran d’accueil ?")
                 .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
                 .setNegativeButton("Annuler", null)
                 .setPositiveButton("Afficher", (dialog, which) -> {
                     if (version != consentVersion || !snapshot.equals(widgetSnapshot) || !shareSummary.isEnabled() || isFinishing() || isDestroyed()) return;
+                    if (!refreshShareAvailability(LocalDate.now(ZoneOffset.UTC))) {
+                        android.widget.Toast.makeText(this, "Analyse périmée ou date invalide. Réimportez un historique récent.", android.widget.Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
                             .putString(StrategyWidgetSummary.KEY, snapshot).apply();
                     OrionWidget.renderAll(this);
@@ -475,7 +486,7 @@ public final class ResearchActivity extends Activity {
                 importedHistory = history;
                 assessPosition.setEnabled(history != null && history.canAssociatePosition());
                 widgetSnapshot = shared;
-                shareSummary.setEnabled(!shared.isEmpty());
+                refreshShareAvailability(LocalDate.now(ZoneOffset.UTC));
             });
             return null;
         });
@@ -525,6 +536,7 @@ public final class ResearchActivity extends Activity {
         PriceResearch.Indicators indicators = analysis.indicators();
         PriceResearch.Bar last = bars.get(bars.size() - 1);
         StringBuilder report = new StringBuilder(data.symbol()).append(" · ").append(data.currency())
+                .append("\nAnalyse calculée le ").append(today).append(" (UTC) · instantané, pas de suivi automatique.")
                 .append("\nSource déclarée : ").append(data.source())
                 .append("\nSHA-256 : ").append(data.sha256())
                 .append("\nSéances : ").append(bars.size()).append(" · du ").append(bars.get(0).date())

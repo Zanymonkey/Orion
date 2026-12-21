@@ -34,6 +34,17 @@ final class StrategyWidgetSummaryCheck {
             check(StrategyWidgetSummary.snapshot(invalid, invalid, true, 60, true).isEmpty());
             check(StrategyWidgetSummary.render(candidate, invalid).equals(StrategyWidgetSummary.EMPTY));
         }
+        check(StrategyWidgetSummary.shareEligible(candidate, today));
+        check(StrategyWidgetSummary.shareEligible(none, today));
+        check(!StrategyWidgetSummary.shareEligible(none, today.plusDays(1)));
+        check(!StrategyWidgetSummary.shareEligible(candidate, today.minusDays(1)));
+        check(!StrategyWidgetSummary.shareEligible(candidate, null));
+        check(!StrategyWidgetSummary.shareEligible(candidate, LocalDate.of(10000, 1, 1)));
+        check(!StrategyWidgetSummary.shareEligible("0000-12-31|candidate", LocalDate.of(1, 1, 1)));
+        check(!StrategyWidgetSummary.shareEligible("2026-02-31|candidate", today));
+        check(!StrategyWidgetSummary.shareEligible("2026-12-14|private", today));
+        check(!StrategyWidgetSummary.shareEligible("", today));
+        check(!StrategyWidgetSummary.shareEligible(null, today));
         System.out.println("Strategy widget: " + checks + " checks passed");
     }
 }

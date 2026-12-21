@@ -23,6 +23,13 @@ final class StrategyWidgetSummary {
         return age >= 0 && age <= 7;
     }
 
+    static boolean shareEligible(String snapshot, LocalDate today) {
+        if (snapshot == null || !snapshot.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}\\|(?:candidate|none)")) return false;
+        try {
+            return recent(LocalDate.parse(snapshot.substring(0, 10)), today);
+        } catch (RuntimeException invalid) { return false; }
+    }
+
     static String render(String snapshot, LocalDate today) {
         if (snapshot == null || !snapshot.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}\\|(?:candidate|none)")) return EMPTY;
         try {
