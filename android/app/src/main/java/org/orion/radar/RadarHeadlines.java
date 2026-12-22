@@ -18,9 +18,9 @@ import org.json.JSONObject;
 final class RadarHeadlines {
     static final String KEY = "radar_headlines_v1";
     static final String ERROR = "radar_headlines_error";
-    static final int LIMIT = 50;
-    // Matches collector.py MAX_ITEMS; the network byte ceiling and 50-title cache stay independent.
-    private static final int WIRE_LIMIT = 500;
+    // Matches collector.py MAX_ITEMS; rendering remains capped separately at 50.
+    static final int LIMIT = 500;
+    private static final int WIRE_LIMIT = LIMIT;
     private static final int MAX_CACHE_CHARS = 524288;
 
     record Headline(String id, String title, String source, Instant published, AlertSourceLink link) {}
@@ -72,14 +72,19 @@ final class RadarHeadlines {
 
     private static String encode(Bulletin bulletin) throws JSONException {
         JSONArray rows = new JSONArray();
+        JSONObject envelope = new JSONObject().put("checked_at", bulletin.checked().toString()).put("items", rows);
+        int length = envelope.toString().length();
         for (Headline row : bulletin.headlines()) {
             JSONObject item = new JSONObject().put("id", row.id()).put("title", row.title())
                     .put("source", row.source()).put("published", row.published() == null ? JSONObject.NULL : row.published().toString());
             if (row.link() != null) item.put("url", row.link().url());
+            // Retain the newest prefix that fits the existing cache ceiling.
+            int extra = item.toString().length() + (rows.length() == 0 ? 0 : 1);
+            if (extra > MAX_CACHE_CHARS - length) break;
             rows.put(item);
+            length += extra;
         }
-        String encoded = new JSONObject().put("checked_at", bulletin.checked().toString())
-                .put("items", rows).toString();
+        String encoded = envelope.toString();
         if (encoded.length() > MAX_CACHE_CHARS) throw new IllegalArgumentException("Radar cache too large");
         return encoded;
     }

@@ -2944,7 +2944,7 @@ public final class RuntimeSmoke extends Instrumentation {
             var baseline = RadarHeadlines.cached(store.getAll(), now);
             check(first.toString().equals(store.getString("radar_date", "")),
                     "Python offset normalized in health cache");
-            check(baseline != null && baseline.checked().equals(first) && baseline.headlines().size() == 50
+            check(baseline != null && baseline.checked().equals(first) && baseline.headlines().size() == 500
                     && baseline.headlines().get(0).id().equals("fixture-0")
                     && baseline.headlines().get(0).link() != null
                     && baseline.headlines().get(1).link() == null, "Bounded sorted safe radar copy");
@@ -2958,7 +2958,7 @@ public final class RuntimeSmoke extends Instrumentation {
             try { RadarHeadlines.accept(store, healthy, now, () -> true); }
             catch (JSONException | RuntimeException expected) { oversizedRejected = true; }
             check(oversizedRejected && saved.equals(store.getString(RadarHeadlines.KEY, "")),
-                    "501 wire entries rejected without replacing the 50-title cache");
+                    "501 wire entries rejected without replacing the bounded cache");
             items.remove(500);
             JSONObject oldest = items.getJSONObject(0);
             oldest.put("published", first.plusSeconds(1).toString());
@@ -2966,8 +2966,21 @@ public final class RuntimeSmoke extends Instrumentation {
             try { RadarHeadlines.accept(store, healthy, now, () -> true); }
             catch (JSONException | RuntimeException expected) { invalidTailRejected = true; }
             check(invalidTailRejected && saved.equals(store.getString(RadarHeadlines.KEY, "")),
-                    "Full wire list validated even outside the 50 retained titles");
+                    "Full wire list validated before replacing the cache");
             oldest.put("published", first.minusSeconds(499).toString());
+            // A valid but very large synthetic payload must retain a newest prefix under the cache cap.
+            String longUrl = "https://example.org/" + "a".repeat(1900);
+            for (int i = 0; i < items.length(); i++) items.getJSONObject(i).put("url", longUrl);
+            RadarHeadlines.accept(store, healthy, now, () -> true);
+            var bounded = RadarHeadlines.cached(store.getAll(), now);
+            check(bounded != null && bounded.headlines().size() >= 50 && bounded.headlines().size() < 500
+                    && bounded.headlines().get(0).id().equals("fixture-0")
+                    && store.getString(RadarHeadlines.KEY, "").length() <= 524288,
+                    "Large radar retains newest searchable prefix within original cache ceiling");
+            for (int i = 0; i < items.length(); i++) items.getJSONObject(i).put("url",
+                    i == 499 ? "https://example.org/news" : "javascript:alert(1)");
+            RadarHeadlines.accept(store, healthy, now, () -> true);
+            check(saved.equals(store.getString(RadarHeadlines.KEY, "")), "Normal radar cache restored after size-bound fixture");
             JSONObject outage = healthBulletin(second, "{\"Fixture\":{\"ok\":false}}")
                     .put("items", new org.json.JSONArray());
             RadarHealth.accept(store, outage, now, () -> true);
@@ -2999,13 +3012,20 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Native radar renders dated retained copy and external link without network");
                 android.widget.EditText field = radarSearchField(content);
                 check(field != null, "Offline radar search field available");
-                field.setText("FIXTURE title 49");
-                check(containsText(content, "Synthetic radar title 49")
+                check(containsText(content, "50 premiers titres affichés sur 500")
+                        && !containsText(content, "Synthetic radar title 499"), "Initial view remains bounded");
+                field.setText("FIXTURE title 499");
+                check(containsText(content, "Synthetic radar title 499")
                         && !containsText(content, "Synthetic radar title 1")
-                        && containsText(content, "1 résultat(s) sur 50")
+                        && containsText(content, "1 résultat(s) sur 500")
                         && containsText(content, "Titres conservés d’un contrôle antérieur")
                         && containsText(content, "Copie locale du bulletin"),
                         "Filter matches title and source without hiding freshness");
+                field.setText("fixture");
+                check(containsText(content, "500 résultat(s) sur 500")
+                        && containsText(content, "50 premiers titres affichés sur 500")
+                        && !containsText(content, "Synthetic radar title 499"),
+                        "Broad search counts all matches but renders only 50");
                 field.setText("absent-fixture");
                 check(containsText(content, "Aucun titre correspondant")
                         && !containsText(content, "Synthetic radar title 0"),

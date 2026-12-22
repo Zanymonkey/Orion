@@ -102,17 +102,16 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         String notice = WidgetStatus.radarHeadlineNotice(bulletin.checked(), snapshot.get("radar_date"), now);
         if (!notice.isEmpty()) label(entries, notice);
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
-        else label(entries, bulletin.headlines().size() + " titres disponibles (maximum 50). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
+        else label(entries, bulletin.headlines().size() + " titres disponibles en cache (maximum 500, dans la limite de taille). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
-        int visible = 0;
+        var results = filter.select(bulletin.headlines(), RadarHeadlines.Headline::title, RadarHeadlines.Headline::source);
         if (filter.active()) {
-            for (RadarHeadlines.Headline row : bulletin.headlines())
-                if (filter.matches(row.title(), row.source())) visible++;
-            label(entries, visible + " résultat(s) sur " + bulletin.headlines().size() + " titres en cache local.");
-            if (visible == 0) label(entries, "Aucun titre correspondant dans cette copie locale.");
+            label(entries, results.total() + " résultat(s) sur " + bulletin.headlines().size() + " titres en cache local.");
+            if (results.total() == 0) label(entries, "Aucun titre correspondant dans cette copie locale.");
         }
-        for (RadarHeadlines.Headline row : bulletin.headlines()) {
-            if (!filter.matches(row.title(), row.source())) continue;
+        if (results.total() > results.visible().size())
+            label(entries, results.visible().size() + " premiers titres affichés sur " + results.total() + " ; affinez le filtre pour les autres.");
+        for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published()));
             if (row.link() != null) {
