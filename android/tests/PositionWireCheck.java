@@ -19,6 +19,22 @@ final class PositionWireCheck {
             try { PositionWire.requiredText(invalid); } catch (IllegalArgumentException expected) { refused = true; }
             check(refused);
         }
+        check(PositionWire.optionalText(null).isEmpty());
+        check(PositionWire.optionalText("UNFLAGGED_NUMERIC").equals("UNFLAGGED_NUMERIC"));
+        check(PositionWire.optionalText("UNKNOWN").equals("UNKNOWN"));
+        check(!PositionWire.optionalBoolean(null));
+        check(!PositionWire.optionalBoolean(false));
+        check(PositionWire.optionalBoolean(true));
+        for (Object invalid : new Object[]{0, 1, true, List.of(), Map.of(), new Object()}) {
+            boolean refused = false;
+            try { PositionWire.optionalText(invalid); } catch (IllegalArgumentException expected) { refused = true; }
+            check(refused);
+        }
+        for (Object invalid : new Object[]{0, 1, "true", "false", "", List.of(), Map.of(), new Object()}) {
+            boolean refused = false;
+            try { PositionWire.optionalBoolean(invalid); } catch (IllegalArgumentException expected) { refused = true; }
+            check(refused);
+        }
         System.out.println("Position wire: " + checks + " checks passed");
     }
 }
