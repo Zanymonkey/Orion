@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-knop-knutsen-buyout-proposal",
+      "published_at": "2026-12-21T12:09:00Z",
+      "title": "KNOT Offshore Partners : proposition de rachat à 12,50 USD",
+      "summary": "Knutsen NYK propose de racheter toutes les parts ordinaires détenues par le public à 12,50 USD en numéraire; accord distinct de rachat de 4 036 424 parts du groupe activiste et retrait de ses candidats. Proposition de fusion non contraignante.",
+      "priority": "high",
+      "ticker": "NYSE:KNOP",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/683+Capital+Investor+Group+Agrees+to+Withdraw+Director+Nominations+for+KNOP+Annual+Meeting+and+to+Sell+Common+Units+to+Knutsen+NYK;+Knutsen+NYK+Makes+Buyout+Offer+to+KNOP/27498927.html",
+        "https://www.businesswire.com/news/home/20261221332938/en/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Comité indépendant, approbations, prix définitif, échec possible, retrait de cote éventuel."
+    },
+    {
+      "id": "2026-12-21-cnp-houston-grid-growth",
+      "published_at": "2026-12-21T12:00:00Z",
+      "title": "CenterPoint Energy : expansion du réseau de Houston",
+      "summary": "Le groupe prévoit de raccorder environ 14 GW de nouvelle demande d'ici fin 2030 contre un pic actuel de 22 GW. Plan décennal de 70,7 Md USD, dont 4 Md supplémentaires et 1,5 Md d'investissements avancés. Signal pour équipements électriques et services de réseau.",
+      "priority": "high",
+      "ticker": "NYSE:CNP",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/centerpoint-energy-advances-houston-electric-growth-and-potential-for-5-billion-in-customer-savings-over-the-next-decade-302972550.html"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Raccordements non garantis, financement, autorisations, recouvrement tarifaire, calendrier ERCOT."
+    },
+    {
       "id": "2026-12-21-mlys-lohypto-fda",
       "published_at": "2026-12-21T12:00:00Z",
       "title": "Mineralys Therapeutics : autorisation américaine de Lohypto",

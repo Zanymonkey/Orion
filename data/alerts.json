@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:58:50Z",
+  "updated_at": "2026-12-21T23:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-21-esaf-deferred-shares-soec-milestones",
+      "published_at": "2026-12-21T23:01:00Z",
+      "title": "Syntholene Energy : franchissement de jalons SOEC et dilution",
+      "summary": "La société annonce l'émission de 6,45 millions d'actions différées après réalisation de jalons de conception et d'essais. Son démonstrateur islandais a produit environ 8,6 tonnes d'hydrogène et cumulé plus de 2 800 heures d'essais selon l'émetteur. L'intégration de chaleur géothermique et d'électrolyse haute température pourrait réduire les besoins électriques des carburants de synthèse; la validation commerciale reste à établir.",
+      "priority": "medium",
+      "ticker": "TSXV:ESAF / OTCQB:SYNTF / FSE:3DD0",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/Syntholene%2BEnergy%2BCorp.%2BAnnounces%2BAchievement%2Bof%2BMilestones%2BUnlocking%2BDeferred%2BConsideration%2BShares/27503208.html",
+        "https://syntholene.com/independent-review-of-syntholene-facility-confirms-world-class-proof-of-performance-supports-potential-for-cost-competitive-synthetic-aviation-fuel/",
+        "https://syntholene.com/syntholene-energy-corp-announces-completion-of-conceptual-design-report-and-technoeconomic-analysis/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Dilution effective et jusqu'à 4,3 millions d'actions différées supplémentaires conditionnelles; vérifier coût complet de l'hydrogène et des e-carburants, durabilité des cellules, financement et contrats d'achat. Résultats industriels à grande échelle non démontrés."
+    },
+    {
+      "id": "2026-12-21-fmc-dividend-suspension-liquidity",
+      "published_at": "2026-12-21T23:00:00Z",
+      "title": "FMC : suspension du dividende et retrait des prévisions de trésorerie",
+      "summary": "FMC suspend immédiatement son dividende, préservant environ 50 M USD par an. Les prêteurs assouplissent certains covenants; la prévision annuelle de flux de trésorerie disponible est retirée en raison d'incertitudes sur les avances clients, surtout en Amérique du Nord. L'EBITDA ajusté du T4 reste attendu entre 210 et 230 M USD. Signal de tension financière dans la protection des cultures, avec effet potentiel sur les créanciers et fournisseurs.",
+      "priority": "high",
+      "ticker": "NYSE:FMC",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/FMC%2BCorporation%2BSuspends%2BQuarterly%2BDividend%2Bto%2BReinforce%2BLiquidity,%2BReaffirms%2BFourth-Quarter%2B2026%2BAdjusted%2BEBITDA%2BOutlook/27503199.html",
+        "https://www.fitchratings.com/research/corporate-finance/fitch-downgrades-fmc-rating-to-bb-outlook-negative-03-12-2026",
+        "https://www.sec.gov/Archives/edgar/data/37785/000003778526000171/fmc-20260930.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Refinancement envisagé au S1 2027, covenants à vérifier dans le 8-K, concurrence générique, encaissements clients et dette. Le report de trésorerie vers 2027 est une hypothèse de la direction."
+    },
     {
       "id": "2026-12-21-voyg-nasa-lid1-moon-base-award",
       "published_at": "2026-12-21T22:46:00Z",
@@ -655,33 +685,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Tirages effectifs, marges de contrats, carnet de commandes, besoin en fonds de roulement et levier."
-    },
-    {
-      "id": "2026-12-21-knop-knutsen-buyout-proposal",
-      "published_at": "2026-12-21T12:09:00Z",
-      "title": "KNOT Offshore Partners : proposition de rachat à 12,50 USD",
-      "summary": "Knutsen NYK propose de racheter toutes les parts ordinaires détenues par le public à 12,50 USD en numéraire; accord distinct de rachat de 4 036 424 parts du groupe activiste et retrait de ses candidats. Proposition de fusion non contraignante.",
-      "priority": "high",
-      "ticker": "NYSE:KNOP",
-      "sources": [
-        "https://www.streetinsider.com/Business+Wire/683+Capital+Investor+Group+Agrees+to+Withdraw+Director+Nominations+for+KNOP+Annual+Meeting+and+to+Sell+Common+Units+to+Knutsen+NYK;+Knutsen+NYK+Makes+Buyout+Offer+to+KNOP/27498927.html",
-        "https://www.businesswire.com/news/home/20261221332938/en/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Comité indépendant, approbations, prix définitif, échec possible, retrait de cote éventuel."
-    },
-    {
-      "id": "2026-12-21-cnp-houston-grid-growth",
-      "published_at": "2026-12-21T12:00:00Z",
-      "title": "CenterPoint Energy : expansion du réseau de Houston",
-      "summary": "Le groupe prévoit de raccorder environ 14 GW de nouvelle demande d'ici fin 2030 contre un pic actuel de 22 GW. Plan décennal de 70,7 Md USD, dont 4 Md supplémentaires et 1,5 Md d'investissements avancés. Signal pour équipements électriques et services de réseau.",
-      "priority": "high",
-      "ticker": "NYSE:CNP",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/centerpoint-energy-advances-houston-electric-growth-and-potential-for-5-billion-in-customer-savings-over-the-next-decade-302972550.html"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Raccordements non garantis, financement, autorisations, recouvrement tarifaire, calendrier ERCOT."
     }
   ]
 }
