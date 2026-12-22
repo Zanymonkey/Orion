@@ -16,6 +16,20 @@ final class AlertPolicy {
     record PriorityAlert(String id, Instant published, String title) {}
     record Batch(Instant newest, int count, List<String> titles) {}
 
+    // Android JSONObject getters may coerce numbers and strings. Require the
+    // actual wire types for mandatory fields before accepting a bulletin.
+    static void requireSchema(Object version) {
+        if (!(version instanceof Integer || version instanceof Long)
+                || ((Number) version).longValue() != 1L)
+            throw new IllegalArgumentException("Schéma d’alertes inconnu.");
+    }
+
+    static String requiredText(Object value) {
+        if (!(value instanceof String text))
+            throw new IllegalArgumentException("Champ d’alerte publique invalide.");
+        return text;
+    }
+
     /** Caller passes the unique high-priority items from the bounded, validated bulletin. */
     static Batch batch(Cursor cursor, Instant feedDate, List<PriorityAlert> alerts, Instant now) {
         if (cursor == null || alerts == null || alerts.isEmpty()) return null;

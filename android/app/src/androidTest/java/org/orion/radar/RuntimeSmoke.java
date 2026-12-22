@@ -2080,6 +2080,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Seed deterministic prior opt-in and publication cursor");
             JSONObject old = alertFixture("fixture-old", now.minusSeconds(2), "Première alerte fictive");
             JSONObject latestA = alertFixture("fixture-a", now, "Priorité fictive A")
+                    .put("published_at", now.toString().replace("Z", "+00:00"))
                     .put("ticker", "XPAR:ef, XBRU:EF, XPAR:ef")
                     .put("sources", new org.json.JSONArray()
                             .put("http://not-https.example/page")
@@ -2095,7 +2096,8 @@ public final class RuntimeSmoke extends Instrumentation {
             JSONObject medium = alertFixture("fixture-medium", now, "Niveau moyen fictif")
                     .put("priority", "medium").put("ticker", "bad / value");
             JSONObject seen = alertFixture("fixture-seen", now.minusSeconds(10), "Déjà signalée");
-            JSONObject data = new JSONObject().put("schema_version", 1).put("updated_at", now.toString())
+            JSONObject data = new JSONObject().put("schema_version", 1)
+                    .put("updated_at", now.toString().replace("Z", "+00:00"))
                     .put("alerts", new org.json.JSONArray().put(old).put(latestB).put(medium)
                             .put(latestA).put(old).put(seen));
             check(cache.edit().putString(PublicAlertInbox.ERROR, "fetch").commit(), "Seed previous refresh error");
@@ -2149,6 +2151,33 @@ public final class RuntimeSmoke extends Instrumentation {
             PublicAlertInbox.Bulletin saved = PublicAlertInbox.cached(context, now);
             check(saved != null && saved.date().equals(now) && saved.entries().size() == 5,
                     "Invalid fetch preserves last valid dated bulletin and deduplicated IDs");
+            check(now.toString().equals(cache.getString("alerts_date", ""))
+                            && now.equals(saved.entries().get(0).date()),
+                    "Explicit offsets normalized before caching and notification");
+            String retainedJson = cache.getString(PublicAlertInbox.KEY, "");
+            String retainedCursor = notifyPrefs.getString("seen_publication", "");
+            java.util.List<JSONObject> badBulletins = new java.util.ArrayList<>();
+            for (Object version : new Object[]{"1", 1.0, 1.5, true, JSONObject.NULL}) {
+                badBulletins.add(new JSONObject(data.toString()).put("schema_version", version));
+            }
+            for (String field : new String[]{"id", "title", "published_at"}) {
+                JSONObject bad = new JSONObject(data.toString());
+                bad.getJSONArray("alerts").getJSONObject(0).put(field, 42);
+                badBulletins.add(bad);
+            }
+            badBulletins.add(new JSONObject(data.toString()).put("updated_at", 42));
+            badBulletins.add(new JSONObject(data.toString()).put("updated_at", "2026-12-22T00:00:00"));
+            badBulletins.add(new JSONObject(data.toString()).put("updated_at", now.plusSeconds(1).toString()));
+            for (JSONObject bad : badBulletins) {
+                try {
+                    PublicAlertInbox.accept(context, bad, now);
+                    throw new AssertionError("Invalid required alert field accepted");
+                } catch (IllegalArgumentException expected) { /* refuse before persistence */ }
+                check(retainedJson.equals(cache.getString(PublicAlertInbox.KEY, ""))
+                                && retainedCursor.equals(notifyPrefs.getString("seen_publication", "")),
+                        "Malformed bulletin cannot overwrite the cache or advance the cursor");
+            }
+            check(manager.getActiveNotifications().length == 0, "Malformed bulletin cannot post a notification");
             check(OrionWidget.body(context, 3).contains("Priorité fictive A")
                             && OrionWidget.body(context, 3).contains("5 alertes dans le flux"),
                     "Widget reads the same deduplicated bulletin as the inbox");
