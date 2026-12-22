@@ -363,6 +363,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Unrecognized basis remains readable but cannot enable analysis requiring adjustment");
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
+        check(report.contains("Trades gagnants / perdants / neutres : 0 / 0 / 0")
+                && report.contains("Résultat net des trades clôturés : 0 ")
+                && report.contains("Taux de réussite (sur tous les trades clôturés) : —")
+                && report.contains("Facteur de profit : —")
+                && report.contains("position finale ouverte exclue"), "No closed trades have undefined ratios");
         check(report.contains("Volatilité / risque baissier par observation importée")
                 && report.contains("Sharpe / Sortino par observation importée")
                 && report.contains("Non annualisés ; n = 2")
@@ -825,7 +830,8 @@ public final class RuntimeSmoke extends Instrumentation {
             awaitHistoryImport(activity);
             runOnMainSync(() -> {
                 View screen = activity.getWindow().getDecorView();
-                check(containsText(screen, "Backtest historique") && containsText(screen, "Synthetic flow fixture"),
+                check(containsText(screen, "Backtest historique") && containsText(screen, "Synthetic flow fixture")
+                                && containsText(screen, "Résultat net des trades clôturés"),
                         "Selected JSON reaches local analytics");
                 check(!findButton(screen, "Associer la clôture à une position").isEnabled()
                         && findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
