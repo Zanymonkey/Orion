@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-seg-solar-tomball-3",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "SEG Solar : projet d'usine photovoltaïque de 4 GW au Texas",
+      "summary": "Projet Tomball #3, investissement estimé à 350 M USD pour quatre lignes automatisées de modules à hétérojonction, livraison visée fin 2027. Capacité américaine annoncée de 14,6 GW à terme. Signal de relocalisation sous l'effet des droits de douane, avec débouchés indirects pour automatisation, contrôle qualité et équipements électriques.",
+      "priority": "medium",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html",
+        "https://www.streetinsider.com/PRNewswire/SEG%2BSolar%2Bto%2BBuild%2BAI-Powered%2C%2BFully%2BAutomated%2B4%2BGW%2BModule%2BFactory%2Bin%2BTexas/27499841.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Financement, réalisation et montée en cadence, politique tarifaire, approvisionnement en cellules, prix des modules et surcapacités; aucun fournisseur coté identifié."
+    },
+    {
+      "id": "2026-12-21-lpth-infrared-order",
+      "published_at": "2026-12-21T13:31:00Z",
+      "title": "LightPath Technologies : commande de 9,8 M USD",
+      "summary": "Commande de caméras infrarouges pour surveillance frontalière, livraisons attendues été 2027. S'ajoute à la commande optique de 19,9 M USD annoncée le 15 décembre; matérialité notable face aux 20,8 M USD de ventes du dernier trimestre publié. Signal de transmission des budgets publics aux fournisseurs industriels.",
+      "priority": "medium",
+      "ticker": "NASDAQ:LPTH",
+      "sources": [
+        "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/lightpath-technologies-receives-9.8-million-infrared-camera-order-1555814",
+        "https://company-1006888.suite.accessnewswire.com/browse/pr"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Calendrier, annulation éventuelle, concentration client, capacité de production, marge et conversion du carnet en trésorerie."
+    },
+    {
       "id": "2026-12-21-crml-velta-acquisition-divestment",
       "published_at": "2026-12-21T13:30:00Z",
       "title": "Critical Metals : acquisition de Velta et projet de cession",

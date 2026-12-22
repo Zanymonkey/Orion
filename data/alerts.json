@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T02:58:51Z",
+  "updated_at": "2026-12-22T03:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-22-vlrs-viva-conditional-antitrust-approval",
+      "published_at": "2026-12-22T03:38:00Z",
+      "title": "Volaris : autorisation conditionnelle du rapprochement avec Viva Aerobus",
+      "summary": "Volaris annonce le 21 décembre avoir reçu notification de la décision adoptée le 18 décembre par la Commission nationale antimonopole mexicaine, autorisant sous conditions le rapprochement soumis en décembre 2025 avec Viva Aerobus. Un obstacle réglementaire important est levé, mais la transaction n'est pas clôturée. Synergies potentielles de flotte, de réseau et de coûts, avec effets possibles pour les concurrents, aéroports et loueurs.",
+      "priority": "high",
+      "ticker": "NYSE:VLRS / BMV:VOLAR",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Volaris+Announces+Resolution+Issued+by+the+Plenary+of+the+Mexican+National+Antitrust+Commission/27503538.html",
+        "https://elceo.com/negocios/fusion-de-volaris-y-viva-podria-concretarse-hasta-2027/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Conditions de concurrence non détaillées, autres conditions de clôture, intégration, carburant et change. Vérifier le texte de la décision CNA, les concessions imposées, les modalités financières et le calendrier. Heure de publication selon le flux de diffusion."
+    },
+    {
+      "id": "2026-12-22-senegal-imf-board-ecf-debt-waiver",
+      "published_at": "2026-12-22T03:00:00Z",
+      "title": "Sénégal : le FMI approuve un nouveau programme de financement et des dérogations",
+      "summary": "Reuters rapporte la décision du conseil du FMI du 21 décembre : programme de trois ans d'environ 2 milliards USD (1,5371 milliard DTS, montant en DTS inchangé), décaissement immédiat de 365,6 M USD et dérogations évitant un remboursement anticipé d'environ 882 M USD. Le Sénégal a demandé un traitement de sa dette au titre du cadre commun du G20. Cette confirmation officielle rapportée par Reuters, après l'annonce antérieure du parti présidentiel, réduit le risque de liquidité immédiat mais ne règle pas la solvabilité ni le sort des euro-obligations.",
+      "priority": "high",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/IMF%2Bapproves%2B%242%2Bbillion%2BSenegal%2Bprogramme%2C%2Bwaives%2B%27deliberate%27%2Bmisreporting/27503530.html",
+        "https://www.imf.org/fr/news/articles/2026/09/01/pr26282-senegal-imf-reaches-sla-ecf-arrangement",
+        "https://ca.marketscreener.com/news/senegal-president-s-party-says-imf-approves-loan-programme-to-disburse-365-million-ce7850d3dd81f723"
+      ],
+      "horizon": "6 mois à 5 ans",
+      "risks": "Restructuration de la dette, pertes potentielles pour les créanciers, exécution budgétaire et tensions politiques. Vérifier le communiqué final du FMI (non consulté directement), les conditions des créanciers privés et les échéances de paiement."
+    },
     {
       "id": "2026-12-22-murata-mlcc-supply-chain-reuters",
       "published_at": "2026-12-22T02:26:00Z",
@@ -661,33 +689,6 @@
       ],
       "horizon": "Immédiat à 24 mois",
       "risks": "Vérifier suspension effective, éventuelle négociation OTC, trésorerie, financement des essais, dilution et recouvrement en cas de liquidation; aucune transaction garantie."
-    },
-    {
-      "id": "2026-12-21-seg-solar-tomball-3",
-      "published_at": "2026-12-21T14:00:00Z",
-      "title": "SEG Solar : projet d'usine photovoltaïque de 4 GW au Texas",
-      "summary": "Projet Tomball #3, investissement estimé à 350 M USD pour quatre lignes automatisées de modules à hétérojonction, livraison visée fin 2027. Capacité américaine annoncée de 14,6 GW à terme. Signal de relocalisation sous l'effet des droits de douane, avec débouchés indirects pour automatisation, contrôle qualité et équipements électriques.",
-      "priority": "medium",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html",
-        "https://www.streetinsider.com/PRNewswire/SEG%2BSolar%2Bto%2BBuild%2BAI-Powered%2C%2BFully%2BAutomated%2B4%2BGW%2BModule%2BFactory%2Bin%2BTexas/27499841.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Financement, réalisation et montée en cadence, politique tarifaire, approvisionnement en cellules, prix des modules et surcapacités; aucun fournisseur coté identifié."
-    },
-    {
-      "id": "2026-12-21-lpth-infrared-order",
-      "published_at": "2026-12-21T13:31:00Z",
-      "title": "LightPath Technologies : commande de 9,8 M USD",
-      "summary": "Commande de caméras infrarouges pour surveillance frontalière, livraisons attendues été 2027. S'ajoute à la commande optique de 19,9 M USD annoncée le 15 décembre; matérialité notable face aux 20,8 M USD de ventes du dernier trimestre publié. Signal de transmission des budgets publics aux fournisseurs industriels.",
-      "priority": "medium",
-      "ticker": "NASDAQ:LPTH",
-      "sources": [
-        "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/lightpath-technologies-receives-9.8-million-infrared-camera-order-1555814",
-        "https://company-1006888.suite.accessnewswire.com/browse/pr"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Calendrier, annulation éventuelle, concentration client, capacité de production, marge et conversion du carnet en trésorerie."
     }
   ]
 }
