@@ -1,7 +1,73 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T23:58:52Z",
+  "updated_at": "2026-12-22T00:59:07Z",
   "alerts": [
+    {
+      "id": "2026-12-22-cgm-miminiska-financing-close",
+      "published_at": "2026-12-22T00:43:00Z",
+      "title": "Canadian Goldfields Discovery : financement d'exploration clôturé à 7,3 M CAD",
+      "summary": "Placement privé clôturé au-delà des 6 M CAD précédemment visés, avec 5,255 M CAD affectés aux dépenses admissibles d'exploration de Miminiska et le solde brut destiné au fonds de roulement. Programme de forage ciblé au T1 2027. La clôture réduit le risque de financement immédiat du programme aurifère.",
+      "priority": "medium",
+      "ticker": "TSXV:CGM / OTCQB:CGMXF",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Canadian%2BGoldfields%2BCloses%2BUpsized%2BPrivate%2BPlacement%2BFinancing/27503377.html",
+        "https://canadiangoldfields.com/2026/canadian-goldfields-increases-private-placement-financing-to-6-million/"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "48,51 millions d'actions nouvelles via le placement et bons de souscription, dilution, risques géologiques, liquidité et absence de démonstration de rentabilité. Vérifier résultats des forages et capital dilué."
+    },
+    {
+      "id": "2026-12-22-rba-minutes-data-centre-credit-risk",
+      "published_at": "2026-12-22T00:30:00Z",
+      "title": "RBA : risque de financement des centres de données et politique monétaire à double sens",
+      "summary": "Le compte rendu des 7–8 décembre, publié le 22 décembre, indique que les centres de données représentent environ un cinquième de la hausse de la dette des entreprises australiennes en 2026. Certaines banques approchent leurs limites d'exposition, ce qui pourrait déplacer le financement vers les marchés de capitaux. La RBA a maintenu son taux à 4,85 % et envisage des scénarios de resserrement comme d'assouplissement en 2027. Signal pour le crédit, les obligations australiennes et l'investissement IA.",
+      "priority": "high",
+      "sources": [
+        "https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-12-08.html",
+        "https://www.rba.gov.au/coming-up/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Pas de nouvelle décision de taux ni de crise du crédit constatée. Vérifier spreads, émissions obligataires des opérateurs, inflation, emploi et exposition bancaire; les anticipations de baisse des taux ne constituent pas un engagement."
+    },
+    {
+      "id": "2026-12-22-saudi-us-satellite-warning-possible-sale",
+      "published_at": "2026-12-22T00:29:00Z",
+      "title": "Arabie saoudite : autorisation américaine de vente potentielle de 12 Mds USD",
+      "summary": "Reuters rapporte le 21 décembre l'autorisation américaine d'une vente éventuelle de systèmes d'alerte et de communications satellitaires, estimée à 12 Mds USD; le Congrès avait été notifié le 18 décembre. Signal de dépenses de sécurité et de résilience des infrastructures dans le Golfe; débouchés possibles pour le secteur spatial, électronique et communications.",
+      "priority": "high",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/US%2Bapproves%2Bpossible%2Bsale%2Bto%2BSaudi%2Bof%2Bballistic%2Bmissile%2Bwarning%2C%2Bsatellite%2Bcommunications%2Bsystem/27503366.html"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Vente non conclue; titulaire à sélectionner par mise en concurrence, aucune attribution ni recette garantie. Vérifier notification officielle, budgets et calendrier; première publication officielle non retrouvée."
+    },
+    {
+      "id": "2026-12-22-gsi-fy2026-results",
+      "published_at": "2026-12-22T00:10:00Z",
+      "title": "Gatekeeper Systems : retour au bénéfice opérationnel et croissance des abonnements",
+      "summary": "Résultats annuels audités au 31 août : chiffre d'affaires 42,6 M CAD (+34 %), marge brute 46 % contre 41 %, résultat opérationnel +2,76 M contre −3,84 M CAD. Revenus d'abonnements hébergés +93 % à 1,8 M CAD. Contrats annoncés sur l'exercice d'environ 77 M CAD dont 17 M comptabilisés; visibilité potentielle dans la vidéo embarquée et les transports.",
+      "priority": "medium",
+      "ticker": "TSXV:GSI / OTC:GKPRF",
+      "sources": [
+        "https://www.stocktitan.net/news/GKPRF/gatekeeper-reports-record-fy2026-results-with-42-6m-revenue-34-k9in5riwfmql.html",
+        "https://www.streetinsider.com/Newsfile/Gatekeeper%2BReports%2BRecord%2BFY2026%2BResults%2Bwith%2B%2442.6M%2BRevenue%2C%2B34%25%2BGrowth%2C%2Band%2B%243.9M%2BAdjusted%2BEBITDA/27503354.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Stocks à 21,8 M CAD contre 11,8 M; calendrier du contrat Long Island Rail Road de 19,55 M USD repoussé potentiellement jusqu'à fin 2030, contrat Moyen-Orient annulé. Vérifier flux de trésorerie et calendrier lors de l'appel du 22 décembre."
+    },
+    {
+      "id": "2026-12-22-1801-sintbilo-monotherapy-filing",
+      "published_at": "2026-12-22T00:00:00Z",
+      "title": "Innovent Biologics : dossier SINTBILO en monothérapie accepté pour examen en Chine",
+      "summary": "L'émetteur annonce que le régulateur chinois accepte d'examiner une extension d'indication du tafolecimab à la monothérapie de l'hypercholestérolémie non familiale ou de la dyslipidémie mixte. L'essai CREDIT-5 a montré une diminution du LDL-C de plus de 60 % à 12 semaines sous traitement. Une autorisation pourrait élargir le marché du produit existant.",
+      "priority": "medium",
+      "ticker": "HKEX:1801",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Innovent%2BAnnounces%2BNMPA%2BAcceptance%2Bof%2Ba%2BNew%2BIndication%2BApplication%2Bfor%2BSINTBILO%C2%AE%2Bas%2BFirst-Line%2BMonotherapy%2Bfor%2BHyperlipidemia/27503339.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Acceptation administrative et non autorisation de commercialisation; vérifier décision NMPA, prix, remboursement, adoption et concurrence. Données rapportées par l'émetteur."
+    },
     {
       "id": "2026-12-21-esaf-deferred-shares-soec-milestones",
       "published_at": "2026-12-21T23:01:00Z",
@@ -619,72 +685,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Autorisations concurrence américaines et canadiennes, apport de la majorité des titres, intégration et synergies non garanties."
-    },
-    {
-      "id": "2026-12-21-klng-five-year-subsea-contract",
-      "published_at": "2026-12-21T12:40:00Z",
-      "title": "KOIL Energy : contrat sous-marin de cinq ans",
-      "summary": "Contrat de cinq ans avec une compagnie pétrolière internationale pour équipements de distribution sous-marine, couvrant ingénierie, fabrication et essais à Houston. La direction attend une contribution significative aux revenus annuels; montant non communiqué.",
-      "priority": "medium",
-      "ticker": "OTCQB:KLNG",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/21/3425062/0/en/koil-energy-awarded-significant-multi-year-contract.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Volumes fermes, valeur contractuelle, concentration client, marges, cycle offshore et faible liquidité potentielle."
-    },
-    {
-      "id": "2026-12-21-abbv-raynovent-license",
-      "published_at": "2026-12-21T12:30:00Z",
-      "title": "AbbVie : licence exclusive de traitements métaboliques Raynovent",
-      "summary": "Accord hors Grande Chine pour les peptides GLP-1/GIP dont RAY1225; 150 M USD initiaux et jusqu'à 2,05 Md USD de jalons conditionnels, plus redevances. Renforce le portefeuille obésité et la concurrence potentielle.",
-      "priority": "medium",
-      "ticker": "NYSE:ABBV",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/AbbVie+Enters+into+Exclusive+Licensing+Agreement+with+Raynovent,+Expanding+Obesity+Pipeline/27499020.html"
-      ],
-      "horizon": "3–7 ans",
-      "risks": "Validation réglementaire hors Chine, tolérance, concurrence, résultats comparatifs et jalons non garantis."
-    },
-    {
-      "id": "2026-12-21-apm-golden-queen-mine-plan",
-      "published_at": "2026-12-21T12:30:00Z",
-      "title": "Andean Precious Metals : durée de vie de Golden Queen prolongée",
-      "summary": "Étude technique actualisée NI 43-101 : plan d'exploitation jusqu'en 2031 et lixiviation résiduelle jusqu'en 2033, soit trois ans supplémentaires. Réserves annoncées de 360 000 oz d'or et 5 millions oz d'argent.",
-      "priority": "medium",
-      "ticker": "TSX:APM / OTCQX:ANPMF",
-      "sources": [
-        "https://www.businesswire.com/news/home/20261221871772/en/",
-        "https://www.streetinsider.com/Business+Wire/Andean+Precious+Metals+Reports+Updated+Technical+Studies+for+the+Golden+Queen+Mine/27499025.html"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Hypothèses de prix de l'or, coûts, récupération métallurgique, investissements de 152 M USD et financement; vérifier le rapport complet."
-    },
-    {
-      "id": "2026-12-21-fvr-term-loan-refinance",
-      "published_at": "2026-12-21T12:30:00Z",
-      "title": "FrontView REIT : refinancement de 200 M USD et couverture de taux",
-      "summary": "Nouveau prêt non garanti de 200 M USD à échéance janvier 2032 remplaçant celui d'octobre 2028, marge SOFR +0,90 %. Prolongation de swaps sur 300 M USD. Réduit le risque de refinancement à court terme sans réduction automatique de la dette.",
-      "priority": "medium",
-      "ticker": "NYSE:FVR",
-      "sources": [
-        "https://www.streetinsider.com/Business+Wire/FrontView+REIT+Announces+$200+Million+Term+Loan+and+Extension+of+$300+Million+of+Interest+Rate+Swaps/27499016.html"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Levier, qualité des locataires, couverture expirant avant le prêt, coût du capital et covenants."
-    },
-    {
-      "id": "2026-12-21-mwh-revolver-expansion",
-      "published_at": "2026-12-21T12:30:00Z",
-      "title": "SOLV Energy : ligne de crédit augmentée de 150 M USD",
-      "summary": "Facilité renouvelable portée de 200 à 350 M USD, échéance février 2031 et conditions inchangées. Capacité accrue de financement du besoin en fonds de roulement et de la croissance des services d'infrastructures électriques.",
-      "priority": "medium",
-      "ticker": "NASDAQ:MWH",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/21/3425053/0/en/solv-energy-upsizes-revolving-credit-facility-to-350-million.html"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Tirages effectifs, marges de contrats, carnet de commandes, besoin en fonds de roulement et levier."
     }
   ]
 }

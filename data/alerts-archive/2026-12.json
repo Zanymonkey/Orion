@@ -2,6 +2,72 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-klng-five-year-subsea-contract",
+      "published_at": "2026-12-21T12:40:00Z",
+      "title": "KOIL Energy : contrat sous-marin de cinq ans",
+      "summary": "Contrat de cinq ans avec une compagnie pétrolière internationale pour équipements de distribution sous-marine, couvrant ingénierie, fabrication et essais à Houston. La direction attend une contribution significative aux revenus annuels; montant non communiqué.",
+      "priority": "medium",
+      "ticker": "OTCQB:KLNG",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/21/3425062/0/en/koil-energy-awarded-significant-multi-year-contract.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Volumes fermes, valeur contractuelle, concentration client, marges, cycle offshore et faible liquidité potentielle."
+    },
+    {
+      "id": "2026-12-21-abbv-raynovent-license",
+      "published_at": "2026-12-21T12:30:00Z",
+      "title": "AbbVie : licence exclusive de traitements métaboliques Raynovent",
+      "summary": "Accord hors Grande Chine pour les peptides GLP-1/GIP dont RAY1225; 150 M USD initiaux et jusqu'à 2,05 Md USD de jalons conditionnels, plus redevances. Renforce le portefeuille obésité et la concurrence potentielle.",
+      "priority": "medium",
+      "ticker": "NYSE:ABBV",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/AbbVie+Enters+into+Exclusive+Licensing+Agreement+with+Raynovent,+Expanding+Obesity+Pipeline/27499020.html"
+      ],
+      "horizon": "3–7 ans",
+      "risks": "Validation réglementaire hors Chine, tolérance, concurrence, résultats comparatifs et jalons non garantis."
+    },
+    {
+      "id": "2026-12-21-apm-golden-queen-mine-plan",
+      "published_at": "2026-12-21T12:30:00Z",
+      "title": "Andean Precious Metals : durée de vie de Golden Queen prolongée",
+      "summary": "Étude technique actualisée NI 43-101 : plan d'exploitation jusqu'en 2031 et lixiviation résiduelle jusqu'en 2033, soit trois ans supplémentaires. Réserves annoncées de 360 000 oz d'or et 5 millions oz d'argent.",
+      "priority": "medium",
+      "ticker": "TSX:APM / OTCQX:ANPMF",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221871772/en/",
+        "https://www.streetinsider.com/Business+Wire/Andean+Precious+Metals+Reports+Updated+Technical+Studies+for+the+Golden+Queen+Mine/27499025.html"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Hypothèses de prix de l'or, coûts, récupération métallurgique, investissements de 152 M USD et financement; vérifier le rapport complet."
+    },
+    {
+      "id": "2026-12-21-fvr-term-loan-refinance",
+      "published_at": "2026-12-21T12:30:00Z",
+      "title": "FrontView REIT : refinancement de 200 M USD et couverture de taux",
+      "summary": "Nouveau prêt non garanti de 200 M USD à échéance janvier 2032 remplaçant celui d'octobre 2028, marge SOFR +0,90 %. Prolongation de swaps sur 300 M USD. Réduit le risque de refinancement à court terme sans réduction automatique de la dette.",
+      "priority": "medium",
+      "ticker": "NYSE:FVR",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/FrontView+REIT+Announces+$200+Million+Term+Loan+and+Extension+of+$300+Million+of+Interest+Rate+Swaps/27499016.html"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Levier, qualité des locataires, couverture expirant avant le prêt, coût du capital et covenants."
+    },
+    {
+      "id": "2026-12-21-mwh-revolver-expansion",
+      "published_at": "2026-12-21T12:30:00Z",
+      "title": "SOLV Energy : ligne de crédit augmentée de 150 M USD",
+      "summary": "Facilité renouvelable portée de 200 à 350 M USD, échéance février 2031 et conditions inchangées. Capacité accrue de financement du besoin en fonds de roulement et de la croissance des services d'infrastructures électriques.",
+      "priority": "medium",
+      "ticker": "NASDAQ:MWH",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/21/3425053/0/en/solv-energy-upsizes-revolving-credit-facility-to-350-million.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Tirages effectifs, marges de contrats, carnet de commandes, besoin en fonds de roulement et levier."
+    },
+    {
       "id": "2026-12-21-knop-knutsen-buyout-proposal",
       "published_at": "2026-12-21T12:09:00Z",
       "title": "KNOT Offshore Partners : proposition de rachat à 12,50 USD",
