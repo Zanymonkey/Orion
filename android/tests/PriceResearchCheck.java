@@ -29,7 +29,13 @@ public final class PriceResearchCheck {
                     + "," + test.openPosition() + "," + test.observations());
             BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
             if (risk == null) throw new AssertionError("Missing risk metrics");
-            System.out.println(risk.volatility() + "," + risk.sharpe() + "," + risk.sortino());
+            System.out.println(risk.volatility() + "," + risk.sharpe() + "," + risk.sortino() + "," + risk.downside());
+            StringBuilder equity = new StringBuilder();
+            for (double value : test.equityPath()) {
+                if (equity.length() > 0) equity.append(',');
+                equity.append(value);
+            }
+            System.out.println(equity);
             List<Double> pnls = new ArrayList<>();
             for (PriceResearch.Trade trade : test.trades()) pnls.add(trade.pnl());
             BacktestRisk.ClosedTrades closed = BacktestRisk.closedTrades(pnls);

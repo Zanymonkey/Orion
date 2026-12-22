@@ -60,11 +60,16 @@ class ResearchParity(unittest.TestCase):
             self.assertEqual(lines, [])
             return
         expected = backtest(bars, fee=fee)
-        stats, risk, closed_summary, *trades = lines
+        stats, risk, equity_line, closed_summary, *trades = lines
+        self.assert_numbers(equity_line.split(","), expected["equity"])
         reference_risk = metrics(expected["equity"], periods_per_year=1)
         risk_values = risk.split(",")
-        self.assertEqual(len(risk_values), 3)
-        for actual, key in zip(risk_values, ("annualized_volatility", "sharpe", "sortino")):
+        self.assertEqual(len(risk_values), 4)
+        equity = expected["equity"]
+        returns = [b / a - 1 for a, b in zip(equity, equity[1:])]
+        downside = math.sqrt(math.fsum(min(value, 0) ** 2 for value in returns) / len(returns))
+        self.assert_numbers(risk_values[3:], [downside])
+        for actual, key in zip(risk_values[:3], ("annualized_volatility", "sharpe", "sortino")):
             reference_value = reference_risk[key]
             if reference_value is None:
                 self.assertEqual(actual, "null")
@@ -116,8 +121,19 @@ class ResearchParity(unittest.TestCase):
         self.compare(bars, fee=0)
         self.compare(bars)
         for fee, expected in ((0, -100), (.001, -104.06)):
-            _, _, _, _, _, trade = android_results(bars, fee)
+            _, _, _, _, _, _, trade = android_results(bars, fee)
             self.assert_numbers([trade.split(",")[2]], [expected])
+
+    def test_long_series_with_sma200(self):
+        from datetime import date, timedelta
+        bars = []
+        for i in range(240):
+            close = 100 + (i % 40) * .125 + (i // 40) * .5
+            bars.append(dict(date=str(date(2025, 1, 1) + timedelta(days=i)),
+                             open=close, high=close + 1, low=close - 1, close=close))
+        for fee in (0, .001):
+            with self.subTest(fee=fee):
+                self.compare(bars, fee)
 
     def test_invalid_calendar_and_ohlc(self):
         for invalid in ({"date": "2025-02-30"}, {"low": 1000}, {"date": "2025-01-01"}):

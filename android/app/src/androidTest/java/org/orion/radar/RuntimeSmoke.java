@@ -363,6 +363,10 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Unrecognized basis remains readable but cannot enable analysis requiring adjustment");
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
+        check(report.contains("Période simulée : du " + start.plusDays(60) + " au " + start.plusDays(61))
+                && report.contains("Capital final simulé : 10000 EUR")
+                && report.contains("position ouverte valorisée, frais de sortie simulés inclus"),
+                "Backtest dates exclude warmup and final equity includes marked open positions");
         check(report.contains("Trades gagnants / perdants / neutres : 0 / 0 / 0")
                 && report.contains("Résultat net des trades clôturés : 0 ")
                 && report.contains("Taux de réussite (sur tous les trades clôturés) : —")
