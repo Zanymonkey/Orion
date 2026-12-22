@@ -159,14 +159,17 @@ final class PositionBook {
     }
 
     private static Position decode(JSONObject data) throws JSONException {
-        Asset asset = new Asset(data.getString("symbol"), data.getString("currency"));
+        Asset asset = new Asset(PositionWire.requiredText(data.opt("symbol")), PositionWire.requiredText(data.opt("currency")));
         JSONObject mark = data.has("quote") ? data.getJSONObject("quote") : null;
-        Quote quote = mark == null ? null : new Quote(quotedPrice(mark.getString("close")),
-                LocalDate.parse(mark.getString("date")), mark.getString("source"), mark.getString("sha256"),
+        Quote quote = mark == null ? null : new Quote(quotedPrice(PositionWire.requiredText(mark.opt("close"))),
+                LocalDate.parse(PositionWire.requiredText(mark.opt("date"))),
+                PositionWire.requiredText(mark.opt("source")), PositionWire.requiredText(mark.opt("sha256")),
                 TwseDailyQuote.ComparisonHint.stored(mark.optString("twse_comparison", "")), Boolean.TRUE.equals(mark.opt("raw_history")));
-        return new Position(asset, decimal(data.getString("quantity")), decimal(data.getString("entry")),
-                decimal(data.getString("stop")), decimal(data.getString("target")), quote,
-                data.has("twse_basis_session") ? LocalDate.parse(data.getString("twse_basis_session")) : null);
+        return new Position(asset, decimal(PositionWire.requiredText(data.opt("quantity"))),
+                decimal(PositionWire.requiredText(data.opt("entry"))),
+                decimal(PositionWire.requiredText(data.opt("stop"))),
+                decimal(PositionWire.requiredText(data.opt("target"))), quote,
+                data.has("twse_basis_session") ? LocalDate.parse(PositionWire.requiredText(data.opt("twse_basis_session"))) : null);
     }
 
     private static BigDecimal quotedPrice(String raw) {
@@ -249,7 +252,7 @@ final class PositionBook {
     }
 
     static List<Position> decodeBackup(JSONObject backup, Instant now) throws JSONException {
-        if (!"orion.positions.v1".equals(backup.getString("format")))
+        if (!"orion.positions.v1".equals(backup.opt("format")))
             throw new IllegalArgumentException("Format de sauvegarde inconnu.");
         JSONArray rows = backup.getJSONArray("positions");
         if (rows.length() > 100) throw new IllegalArgumentException("Trop de positions.");

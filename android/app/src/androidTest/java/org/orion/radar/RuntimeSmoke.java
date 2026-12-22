@@ -1900,6 +1900,27 @@ public final class RuntimeSmoke extends Instrumentation {
         char[] password = "phrase de test uniquement".toCharArray();
         try {
             check(book.save(original), "Seed backup position");
+            String validBackup = book.exportPositions().toString();
+            String[] fields = {"quantity", "entry", "stop", "target"};
+            Object[] coerced = {3, 100, 90, 120};
+            for (int i = 0; i < fields.length; i++) {
+                JSONObject invalid = new JSONObject(validBackup);
+                invalid.getJSONArray("positions").getJSONObject(0).put(fields[i], coerced[i]);
+                boolean refused = false;
+                try { PositionBook.decodeBackup(invalid, atNoonUtc(day)); }
+                catch (IllegalArgumentException expected) { refused = true; }
+                check(refused, "Numeric position field refused rather than coerced: " + fields[i]);
+            }
+            for (String field : new String[]{"close", "source"}) {
+                JSONObject invalid = new JSONObject(validBackup);
+                invalid.getJSONArray("positions").getJSONObject(0).getJSONObject("quote")
+                        .put(field, field.equals("close") ? 101.25 : 42);
+                boolean refused = false;
+                try { PositionBook.decodeBackup(invalid, atNoonUtc(day)); }
+                catch (IllegalArgumentException expected) { refused = true; }
+                check(refused, "Numeric quote field refused rather than coerced: " + field);
+            }
+            check(original.equals(book.get(asset.key())), "Invalid backup validation cannot change existing position");
             byte[] encrypted = PositionBackupCrypto.encrypt(book.exportPositions().toString().getBytes(StandardCharsets.UTF_8), password);
             check(book.remove(asset.key()), "Simulate absent local position");
             byte[] clear = PositionBackupCrypto.decrypt(encrypted, password);
