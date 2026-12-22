@@ -26,7 +26,7 @@ final class RadarHealth {
     static void accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
             throws JSONException {
         if (!current.getAsBoolean()) return;
-        Instant checkedAt = Instant.parse(data.getString("checked_at"));
+        Instant checkedAt = RadarSourceStatus.parsePublishedInstant(data.getString("checked_at"));
         if (checkedAt.isAfter(now.plusSeconds(300))) throw new IllegalArgumentException("Future radar");
         Map<String, ?> cached = store.getAll();
         Object cachedDate = cached.get("radar_date");
@@ -94,6 +94,8 @@ final class RadarHealth {
                             previous.get(name), previousCheck));
             Integer count = RadarSourceStatus.entryCount(ok, source.opt("entries"));
             if (count != null) row.put("entries", count);
+            String retry = RadarSourceStatus.retryAfter(ok, source.opt("retry_after"), checkedAt);
+            if (!retry.isEmpty()) row.put("retry_after", retry);
             result.put(row);
         }
         return result.toString();
@@ -117,7 +119,8 @@ final class RadarHealth {
                 boolean ok = sourceOk(source);
                 result.append("\n").append(RadarSourceStatus.line(source.getString("name"),
                         ok, source.getString("last"), date, now))
-                        .append(RadarSourceStatus.entryCountSuffix(ok, source.opt("entries")));
+                        .append(RadarSourceStatus.entryCountSuffix(ok, source.opt("entries")))
+                        .append(RadarSourceStatus.retrySuffix(ok, source.opt("retry_after"), date, now));
             }
             return result.toString();
         } catch (JSONException | RuntimeException e) {

@@ -36,7 +36,7 @@ final class RadarHeadlines {
         Object value = row.get("published");
         if (value == JSONObject.NULL) return null;
         if (!(value instanceof String text)) throw new IllegalArgumentException("Invalid radar date");
-        return Instant.parse(text);
+        return RadarSourceStatus.parsePublishedInstant(text);
     }
 
     static String publicationLabel(Instant published) {
@@ -44,7 +44,7 @@ final class RadarHeadlines {
     }
 
     private static Bulletin parse(JSONObject data, int max) throws JSONException {
-        Instant checked = Instant.parse(string(data, "checked_at"));
+        Instant checked = RadarSourceStatus.parsePublishedInstant(string(data, "checked_at"));
         JSONArray rows = data.getJSONArray("items");
         if (rows.length() > max) throw new IllegalArgumentException("Too many radar headlines");
         List<Headline> ordered = new ArrayList<>();
@@ -100,7 +100,7 @@ final class RadarHeadlines {
             throws JSONException {
         if (!current.getAsBoolean()) return;
         Map<String, ?> snapshot = store.getAll();
-        Instant checked = Instant.parse(string(data, "checked_at"));
+        Instant checked = RadarSourceStatus.parsePublishedInstant(string(data, "checked_at"));
         if (!checked.toString().equals(snapshot.get("radar_date"))
                 || checked.isAfter(now.plusSeconds(300)))
             throw new IllegalArgumentException("Radar health not accepted");

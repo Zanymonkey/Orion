@@ -2,11 +2,21 @@ package org.orion.radar;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 
 /** Public feed health only; never renders article titles or portfolio data. */
 final class RadarSourceStatus {
     private static final Duration MAX_AGE = Duration.ofHours(3);
     private RadarSourceStatus() {}
+
+    // Android API 26 Instant.parse accepts Z but not the offset emitted by Python.
+    // Require a complete timestamp with explicit offset, never local time.
+    static Instant parsePublishedInstant(String value) {
+        if (value == null || value.length() > 64
+                || !value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})"))
+            throw new IllegalArgumentException("Invalid radar timestamp");
+        return OffsetDateTime.parse(value).toInstant();
+    }
 
     // Null represents an absent preference; unexpected types are never cast by the UI.
     static String cacheIssue(Object cached, Object checked) {
@@ -19,7 +29,7 @@ final class RadarSourceStatus {
     static String lastSuccess(boolean ok, String previous, Instant checkedAt) {
         if (ok) return checkedAt.toString();
         try {
-            Instant date = Instant.parse(previous);
+            Instant date = parsePublishedInstant(previous);
             return date.isAfter(checkedAt) ? "" : date.toString();
         } catch (RuntimeException e) { return ""; }
     }
@@ -45,6 +55,21 @@ final class RadarSourceStatus {
         Integer count = entryCount(ok, raw);
         return count == null ? " ; nombre d\u2019entr\u00e9es non renseign\u00e9"
                 : " ; entr\u00e9es renvoy\u00e9es au contr\u00f4le : " + count;
+    }
+
+    static String retryAfter(boolean ok, Object raw, Instant checkedAt) {
+        if (ok || checkedAt == null || !(raw instanceof String value) || value.length() > 64) return "";
+        try {
+            Instant retry = parsePublishedInstant(value);
+            return retry.isAfter(checkedAt) ? retry.toString() : "";
+        } catch (RuntimeException invalid) { return ""; }
+    }
+
+    static String retrySuffix(boolean ok, Object raw, Instant checkedAt, Instant now) {
+        String retry = retryAfter(ok, raw, checkedAt);
+        if (retry.isEmpty() || now == null) return "";
+        return " ; reprise non confirm\u00e9e, d\u00e9lai publi\u00e9 jusqu\u2019au " + retry
+                + (Instant.parse(retry).isAfter(now) ? " (en cours)" : " (\u00e9chu)");
     }
 
     static String line(String name, boolean ok, String last, Instant checkedAt, Instant now) {

@@ -100,9 +100,9 @@ public final class RuntimeSmoke extends Instrumentation {
         Instant now = Instant.parse("2026-12-14T20:00:00Z");
         JSONObject data = new JSONObject("""
                 {"B":{"ok":true,"entries":0,"title":"Do not copy this article"},
-                 "A":{"ok":false,"entries":99,"last_ok_at":"2026-12-14T16:00:00Z"},
+                 "A":{"ok":false,"entries":99,"last_ok_at":"2026-12-14T17:00:00+01:00","retry_after":"2026-12-14T21:00:00+00:00"},
                  "C":{"ok":false,"last_ok_at":"2026-12-15T00:00:00Z"},
-                 "D":{"ok":true,"entries":"0"}}
+                 "D":{"ok":true,"entries":"0","retry_after":"2026-12-14T21:00:00Z"}}
                 """);
         String snapshot = RadarHealth.snapshot(data, now);
         String details = RadarHealth.details(snapshot, now.toString(), now);
@@ -116,6 +116,15 @@ public final class RuntimeSmoke extends Instrumentation {
                 && details.contains("D — accessible au contrôle ; dernière réussite : " + now
                     + " ; nombre d’entrées non renseigné")
                 && !details.contains(" : 99"), "Explicit zero differs from failure or unknown count");
+        check(details.contains("dernière réussite : 2026-12-14T16:00:00Z"), "Explicit source offset normalized");
+        check(details.contains("reprise non confirmée") && details.contains("2026-12-14T21:00:00Z (en cours)"),
+                "Published retry delay visible during outage");
+        String expired = RadarHealth.details(snapshot, now.toString(), now.plusSeconds(3600));
+        check(expired.contains("2026-12-14T21:00:00Z (échu)") && expired.contains("A — en échec"),
+                "Expired delay is not proof of recovery");
+        org.json.JSONArray sourceRows = new org.json.JSONArray(snapshot);
+        check(sourceRows.getJSONObject(0).has("retry_after") && !sourceRows.getJSONObject(3).has("retry_after"),
+                "Retry delay retained only for failed source");
         check(RadarHealth.details("", "", now).contains("indisponible"), "Legacy cache");
         check(RadarHealth.details("invalid", now.toString(), now).contains("illisible"), "Invalid cache");
         check(RadarHealth.details(42, now.toString(), now).contains("illisible"), "Wrong detail type");
@@ -2850,14 +2859,15 @@ public final class RuntimeSmoke extends Instrumentation {
         Instant second = now.minusSeconds(3600);
         Activity screen = null;
         try {
-            JSONObject healthy = healthBulletin(first, "{\"Fixture\":{\"ok\":true}}");
+            JSONObject healthy = healthBulletin(first, "{\"Fixture\":{\"ok\":true}}")
+                    .put("checked_at", first.toString().replace("Z", "+00:00"));
             org.json.JSONArray items = new org.json.JSONArray();
             // Match the full producer contract and put the freshest items last on the wire.
             for (int i = 499; i >= 0; i--) {
                 items.put(new JSONObject().put("id", "fixture-" + i)
                         .put("title", "Synthetic radar title " + i)
                         .put("source", "Fixture")
-                        .put("published", first.minusSeconds(i).toString())
+                        .put("published", first.minusSeconds(i).toString().replace("Z", "+00:00"))
                         .put("url", i == 0 ? "https://example.org/news" : "javascript:alert(1)")
                         .put("summary", "NOT_CACHED_FIXTURE_BODY"));
             }
@@ -2865,7 +2875,9 @@ public final class RuntimeSmoke extends Instrumentation {
             RadarHealth.accept(store, healthy, now, () -> true);
             RadarHeadlines.accept(store, healthy, now, () -> true);
             var baseline = RadarHeadlines.cached(store.getAll(), now);
-            check(baseline != null && baseline.headlines().size() == 50
+            check(first.toString().equals(store.getString("radar_date", "")),
+                    "Python offset normalized in health cache");
+            check(baseline != null && baseline.checked().equals(first) && baseline.headlines().size() == 50
                     && baseline.headlines().get(0).id().equals("fixture-0")
                     && baseline.headlines().get(0).link() != null
                     && baseline.headlines().get(1).link() == null, "Bounded sorted safe radar copy");
