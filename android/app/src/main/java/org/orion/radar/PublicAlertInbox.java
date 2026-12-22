@@ -34,8 +34,8 @@ final class PublicAlertInbox {
     }
 
     private static Bulletin parse(JSONObject data, Instant now, int recordLimit) throws JSONException {
-        if (data.getInt("schema_version") != 1) throw new IllegalArgumentException("Schéma d’alertes inconnu.");
-        Instant date = Instant.parse(data.getString("updated_at"));
+        AlertPolicy.requireSchema(data.get("schema_version"));
+        Instant date = RadarSourceStatus.parsePublishedInstant(AlertPolicy.requiredText(data.get("updated_at")));
         // Accept no future publications. A bad refresh cannot overwrite the last good bulletin.
         if (date.isAfter(now)) throw new IllegalArgumentException("Date du flux future.");
         JSONArray list = data.getJSONArray("alerts");
@@ -43,9 +43,10 @@ final class PublicAlertInbox {
         List<Entry> ordered = new ArrayList<>();
         for (int i = 0; i < list.length(); i++) {
             JSONObject item = list.getJSONObject(i);
-            String id = item.getString("id");
-            String title = WidgetStatus.clean(item.getString("title"), 160);
-            Instant published = Instant.parse(item.getString("published_at"));
+            String id = AlertPolicy.requiredText(item.get("id"));
+            String title = WidgetStatus.clean(AlertPolicy.requiredText(item.get("title")), 160);
+            Instant published = RadarSourceStatus.parsePublishedInstant(
+                    AlertPolicy.requiredText(item.get("published_at")));
             if (id.isEmpty() || id.length() > 160 || title.isEmpty() || published.isAfter(date))
                 throw new IllegalArgumentException("Alerte publique invalide.");
             String priority = item.optString("priority", "");

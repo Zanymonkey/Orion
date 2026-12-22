@@ -8,6 +8,11 @@ final class AlertCachePolicyCheck {
         if (!ok) throw new AssertionError("Check " + (checks + 1));
         checks++;
     }
+    private static void rejected(Runnable action) {
+        boolean refused = false;
+        try { action.run(); } catch (IllegalArgumentException expected) { refused = true; }
+        check(refused);
+    }
     public static void main(String[] args) {
         Instant saved = Instant.parse("2026-12-16T10:00:00Z");
         Instant older = saved.minusSeconds(1), newer = saved.plusSeconds(1);
@@ -27,6 +32,15 @@ final class AlertCachePolicyCheck {
         check(AlertPolicy.hasRefreshError("fetch"));
         check(AlertPolicy.hasRefreshError(42));
         check(AlertPolicy.hasRefreshError(false));
+        AlertPolicy.requireSchema(1);
+        AlertPolicy.requireSchema(1L);
+        for (Object invalid : new Object[]{null, true, "1", 1.0, 1.5, 0, 2, Long.MAX_VALUE}) {
+            rejected(() -> AlertPolicy.requireSchema(invalid));
+        }
+        check(AlertPolicy.requiredText("fixture").equals("fixture"));
+        for (Object invalid : new Object[]{null, true, 1, 1.0, java.util.List.of(), java.util.Map.of()}) {
+            rejected(() -> AlertPolicy.requiredText(invalid));
+        }
         System.out.println("Alert cache policy: " + checks + " checks passed");
     }
 }
