@@ -3014,7 +3014,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Native radar renders dated retained copy and external link without network");
                 android.widget.EditText field = radarSearchField(content);
                 check(field != null, "Offline radar search field available");
-                check(containsText(content, "50 premiers titres affichés sur 500")
+                check(containsText(content, "Titres 1 à 50 sur 500")
                         && !containsText(content, "Synthetic radar title 499"), "Initial view remains bounded");
                 field.setText("FIXTURE title 499");
                 check(containsText(content, "Synthetic radar title 499")
@@ -3025,9 +3025,32 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Filter matches title and source without hiding freshness");
                 field.setText("fixture");
                 check(containsText(content, "500 résultat(s) sur 500")
-                        && containsText(content, "50 premiers titres affichés sur 500")
+                        && containsText(content, "Titres 1 à 50 sur 500")
                         && !containsText(content, "Synthetic radar title 499"),
                         "Broad search counts all matches but renders only 50");
+                android.widget.Button nextPage = findButton(content, "Page suivante");
+                android.widget.Button previousPage = findButton(content, "Page précédente");
+                check(nextPage != null && nextPage.isEnabled() && previousPage != null
+                        && !previousPage.isEnabled(), "First radar page navigation");
+                nextPage.performClick();
+                check(containsText(content, "Titres 51 à 100 sur 500")
+                        && containsText(content, "Synthetic radar title 99")
+                        && !containsText(content, "Synthetic radar title 0")
+                        && containsText(content, "Titres conservés d’un contrôle antérieur"),
+                        "Next page stays local and preserves freshness notice");
+                findButton(content, "Page précédente").performClick();
+                check(containsText(content, "Titres 1 à 50 sur 500")
+                        && containsText(content, "Synthetic radar title 0"), "Previous page restores first titles");
+                for (int i = 0; i < 9; i++) findButton(content, "Page suivante").performClick();
+                check(containsText(content, "Titres 451 à 500 sur 500")
+                        && containsText(content, "Synthetic radar title 499")
+                        && !findButton(content, "Page suivante").isEnabled(), "Last page is bounded");
+                field.setText("fixture title 499");
+                check(containsText(content, "1 résultat(s) sur 500")
+                        && containsText(content, "Synthetic radar title 499")
+                        && findButton(content, "Page suivante") == null, "Narrowed search resets navigation");
+                field.setText("fixture");
+                check(containsText(content, "Titres 1 à 50 sur 500"), "New broad search starts at first page");
                 field.setText("absent-fixture");
                 check(containsText(content, "Aucun titre correspondant")
                         && !containsText(content, "Synthetic radar title 0"),

@@ -30,17 +30,23 @@ final class RadarHeadlineSearch {
 
     boolean active() { return terms.length != 0; }
 
-    record Results<T>(int total, List<T> visible) {}
+    record Results<T>(int total, List<T> visible, int page) {}
 
     <T> Results<T> select(List<T> ordered, Function<T, String> title, Function<T, String> source) {
-        int total = 0;
-        List<T> visible = new ArrayList<>();
+        return select(ordered, title, source, 0);
+    }
+
+    <T> Results<T> select(List<T> ordered, Function<T, String> title, Function<T, String> source, int requestedPage) {
+        List<T> matches = new ArrayList<>();
         for (T row : ordered) {
-            if (!matches(title.apply(row), source.apply(row))) continue;
-            total++;
-            if (visible.size() < MAX_VISIBLE) visible.add(row);
+            if (matches(title.apply(row), source.apply(row))) matches.add(row);
         }
-        return new Results<>(total, Collections.unmodifiableList(visible));
+        int total = matches.size();
+        int lastPage = total == 0 ? 0 : (total - 1) / MAX_VISIBLE;
+        int page = Math.max(0, Math.min(lastPage, requestedPage));
+        int start = page * MAX_VISIBLE;
+        int end = start + Math.min(MAX_VISIBLE, total - start);
+        return new Results<>(total, Collections.unmodifiableList(new ArrayList<>(matches.subList(start, end))), page);
     }
 
     boolean matches(String title, String source) {

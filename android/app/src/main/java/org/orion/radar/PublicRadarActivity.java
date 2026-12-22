@@ -24,6 +24,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private SharedPreferences cache;
     private LinearLayout entries;
     private EditText search;
+    private int page;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -64,7 +65,10 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         setContentView(scroll);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { render(); }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                page = 0;
+                render();
+            }
             @Override public void afterTextChanged(Editable s) {}
         });
     }
@@ -95,6 +99,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             label(entries, "Dernière mise à jour des titres en échec ; copie précédente si disponible.");
         RadarHeadlines.Bulletin bulletin = RadarHeadlines.cached(snapshot, now);
         if (bulletin == null) {
+            page = 0;
             label(entries, "Aucune copie de titres exploitable sur cet appareil.");
             return;
         }
@@ -104,13 +109,30 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
         else label(entries, bulletin.headlines().size() + " titres disponibles en cache (maximum 500, dans la limite de taille). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
-        var results = filter.select(bulletin.headlines(), RadarHeadlines.Headline::title, RadarHeadlines.Headline::source);
+        var results = filter.select(bulletin.headlines(), RadarHeadlines.Headline::title, RadarHeadlines.Headline::source, page);
+        page = results.page();
         if (filter.active()) {
             label(entries, results.total() + " résultat(s) sur " + bulletin.headlines().size() + " titres en cache local.");
             if (results.total() == 0) label(entries, "Aucun titre correspondant dans cette copie locale.");
         }
-        if (results.total() > results.visible().size())
-            label(entries, results.visible().size() + " premiers titres affichés sur " + results.total() + " ; affinez le filtre pour les autres.");
+        if (results.total() > RadarHeadlineSearch.MAX_VISIBLE) {
+            int start = page * RadarHeadlineSearch.MAX_VISIBLE;
+            int end = start + results.visible().size();
+            label(entries, "Titres " + (start + 1) + " à " + end + " sur " + results.total());
+            LinearLayout navigation = new LinearLayout(this);
+            navigation.setOrientation(LinearLayout.HORIZONTAL);
+            Button previous = new Button(this);
+            previous.setText("Page précédente");
+            previous.setEnabled(page > 0);
+            previous.setOnClickListener(v -> { page--; render(); });
+            navigation.addView(previous, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+            Button next = new Button(this);
+            next.setText("Page suivante");
+            next.setEnabled(end < results.total());
+            next.setOnClickListener(v -> { page++; render(); });
+            navigation.addView(next, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+            entries.addView(navigation);
+        }
         for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published()));

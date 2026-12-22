@@ -34,6 +34,20 @@ public final class RadarHeadlineSearchCheck {
         check(none.total() == 0 && none.visible().isEmpty());
         try { all.visible().clear(); throw new AssertionError("mutable"); }
         catch (UnsupportedOperationException expected) { count++; }
+        var filter = new RadarHeadlineSearch("fixture");
+        var next = filter.select(titles, s -> s, s -> "Fixture", 1);
+        check(next.total() == 500 && next.page() == 1 && next.visible().size() == 50);
+        check(next.visible().get(0).endsWith(" 50") && next.visible().get(49).endsWith(" 99"));
+        var last = filter.select(titles.subList(0, 329), s -> s, s -> "Fixture", Integer.MAX_VALUE);
+        check(last.page() == 6 && last.visible().size() == 29 && last.visible().get(28).endsWith(" 328"));
+        check(filter.select(titles, s -> s, s -> "Fixture", -1).page() == 0);
+        var narrowed = new RadarHeadlineSearch("title 499").select(titles, s -> s, s -> "Fixture", 9);
+        check(narrowed.page() == 0 && narrowed.total() == 1 && narrowed.visible().get(0).endsWith(" 499"));
+        var empty = filter.select(java.util.Collections.<String>emptyList(), s -> s, s -> "Fixture", 9);
+        check(empty.page() == 0 && empty.total() == 0 && empty.visible().isEmpty());
+        var seen = new java.util.ArrayList<String>();
+        for (int i = 0; i < 10; i++) seen.addAll(filter.select(titles, s -> s, s -> "Fixture", i).visible());
+        check(seen.equals(titles));
         System.out.println(count + " radar headline search checks passed");
     }
 }
