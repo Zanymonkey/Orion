@@ -2,6 +2,46 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-abld-ansm-genopole-authorization",
+      "published_at": "2026-12-21T17:00:00Z",
+      "title": "ABL Texcell Diagnostics : autorisation ANSM pour le site Genopole",
+      "summary": "La société annonce une autorisation d'établissement pharmaceutique datée du 18 décembre 2026 (2026_221_1), couvrant le contrôle qualité biologique et microbiologique des médicaments humains et expérimentaux, hors essais de stérilité. Après le rachat des actifs de Texcell France en juillet, cette autorisation réduit le risque réglementaire pesant sur la continuité et le développement des prestations de biosécurité pharmaceutique.",
+      "priority": "medium",
+      "ticker": "EPA:ABLD",
+      "sources": [
+        "https://www.streetinsider.com/Business%2BWire/ABL%2BTexcell%2BDiagnostics%2BSecures%2BANSM%2BAuthorization%2Band%2BAdvances%2BIts%2BInternational%2BBiosafety%2BStrategy/27500786.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Autorisation confirmée par l'émetteur, registre ANSM non consulté directement. Vérifier périmètre réglementaire, nouveaux contrats, chiffre d'affaires, trésorerie et dilution; faible liquidité."
+    },
+    {
+      "id": "2026-12-21-edf-nuclear-output-2029-estimate",
+      "published_at": "2026-12-21T17:00:00Z",
+      "title": "EDF : première estimation de production nucléaire française pour 2029",
+      "summary": "EDF annonce une estimation de 345 à 375 TWh en 2029 et maintient 350 à 370 TWh pour 2026. Les arrêts de maintenance incluent Flamanville 3 et les visites décennales de plusieurs paliers. Le calendrier influence la disponibilité électrique, les besoins de maintenance industrielle et les risques de crédit et de prix de l'électricité.",
+      "priority": "medium",
+      "ticker": "EDF (obligations; actions non cotées)",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/EDF:%2BEstimated%2Bnuclear%2Bgeneration%2Bin%2BFrance/27500761.html",
+        "https://www.globenewswire.com/news-release/2026/07/31/3336598/0/fr/edf-r%C3%A9sultats-semestriels-2026-performance-op%C3%A9rationnelle-solide-hausse-de-la-production-nucl%C3%A9aire-en-france-cash-flow-positif-permettant-une-stabilit%C3%A9-de-la-dette-financi%C3%A8re-nette.html"
+      ],
+      "horizon": "2–4 ans",
+      "risks": "Le relais du communiqué comporte une incohérence sur l'année 2027/2028 par rapport aux prévisions antérieures; ne pas en déduire une révision avant confirmation du document original. Vérifier disponibilité, modulation, contraintes environnementales, coûts de maintenance et prix réalisés."
+    },
+    {
+      "id": "2026-12-21-s30-italy-ev-charging-contracts",
+      "published_at": "2026-12-21T17:00:00Z",
+      "title": "Solutions30 : deux contrats italiens de déploiement de bornes de recharge",
+      "summary": "Deux nouveaux contrats couvrent les travaux, l'installation et la mise en service de bornes pour sites logistiques et parkings publics en Italie. Potentiel combiné estimé par la société à 260 stations par an en 2027 et 2028. Le signal renforce la diversification vers les infrastructures électriques et les services d'installation.",
+      "priority": "medium",
+      "ticker": "EPA:S30",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Solutions30%2BWins%2BTwo%2BNew%2BContracts%2Bin%2Bthe%2BEnergy%2BSector%2Bin%2BItaly/27500763.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Valeur des contrats, volumes fermes, marges et contreparties non communiqués; vérifier raccordements, calendrier et conversion en trésorerie. Potentiel estimé, pas un volume garanti."
+    },
+    {
       "id": "2026-12-21-almkt-has-cellvizio-favorable-opinion",
       "published_at": "2026-12-21T16:45:00Z",
       "title": "Mauna Kea Technologies : avis favorable de la HAS pour Cellvizio",

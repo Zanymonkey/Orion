@@ -1,7 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T08:58:50Z",
+  "updated_at": "2026-12-22T09:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-22-kongsberg-automotive-bond-call-condition-satisfied",
+      "published_at": "2026-12-22T09:17:00Z",
+      "title": "Kongsberg Automotive : condition de remboursement obligataire anticipé satisfaite",
+      "summary": "Euronext publie à 10 h 17 CET un avis de satisfaction de la condition d'exercice du call KOA01. Cette étape réduit le risque d'exécution du refinancement annoncé le 10 décembre : 175 M EUR de facilités bancaires à cinq ans, dont 100 M EUR de prêt et 75 M EUR de crédit renouvelable, destinées notamment au remboursement des 110 M EUR d'obligations restantes. L'équipementier estime les économies annuelles d'intérêts à 3,5 M EUR aux niveaux actuels d'endettement. Clôture prévue le 29 décembre, non encore réalisée.",
+      "priority": "medium",
+      "ticker": "OSE:KOA / ISIN NO0013260943",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
+        "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-signs-new-five-year-bank-financing-with-dnb-and-danske-bank-improving-credit-terms/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier l'avis intégral du 22 décembre, le remboursement effectif le 29 décembre, la prime de remboursement de 3,7 M EUR, le respect des covenants, les amortissements et le cycle automobile. Le titre de l'avis est vérifié sur Euronext, pas son texte intégral."
+    },
+    {
+      "id": "2026-12-22-nxera-quviviq-taiwan-commercial-launch",
+      "published_at": "2026-12-22T09:05:00Z",
+      "title": "Nxera Pharma : lancement commercial de QUVIVIQ à Taïwan",
+      "summary": "Le partenaire Holling a lancé le daridorexant contre l'insomnie chez l'adulte à Taïwan. Nxera fournit le produit et peut percevoir des paiements liés aux ventes, des redevances et des revenus de fourniture. Le lancement effectif, après l'autorisation déjà annoncée, soutient la diversification commerciale en Asie-Pacifique après le Japon.",
+      "priority": "medium",
+      "ticker": "TSE:4565",
+      "sources": [
+        "https://finance.yahoo.com/healthcare/articles/nxera-pharma-announces-launch-daridorexant-090500792.html",
+        "https://www.streetinsider.com/Globe%2BNewswire/Nxera%2BPharma%2BAnnounces%2BLaunch%2Bof%2B%2BDaridorexant%2Bin%2BTaiwan%2Bfor%2Bthe%2BTreatment%2Bof%2B%2BInsomnia/27503767.html",
+        "https://www.globenewswire.com/news-release/2026/10/30/3392032/0/en/nxera-pharma-operational-highlights-and-consolidated-results-for-the-third-quarter-2026.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Vérifier ventes effectives, remboursement, prix, concurrence et redevances. Impact financier additionnel non chiffré; lancement attendu auparavant, pas une nouvelle autorisation."
+    },
+    {
+      "id": "2026-12-22-statkraft-ireland-renewables-portfolio-sale",
+      "published_at": "2026-12-22T09:00:00Z",
+      "title": "Statkraft : accord de cession de 343 MW d'actifs renouvelables irlandais",
+      "summary": "Statkraft annonce un accord avec Bedrock Power and Infrastructure (fonds iCON) portant sur cinq projets éoliens, solaires et batteries en Irlande. La valeur de l'opération dépasse 3,6 Mds NOK, investissements futurs inclus; ce montant n'est donc pas le produit net de cession. Statkraft conserve des responsabilités de construction et des prestations d'exploitation. Recyclage de capital susceptible de soutenir la flexibilité financière de l'émetteur obligataire et de nouveaux projets.",
+      "priority": "medium",
+      "ticker": "Obligations Statkraft AS / ISIN XS2779792337, XS2631822868",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Statkraft%2Bagrees%2Bsale%2Bof%2B343MW%2Brenewable%2Benergy%2Bportfolio%2Bin%2BIreland/27503756.html",
+        "https://www.statkraft.com/IR/funding-and-credit-rating/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Vérifier clôture, produit net, dette, coûts de construction, prix de l'électricité, obligations résiduelles et effet réel sur le crédit. Actions Statkraft non cotées; aucune amélioration de notation confirmée."
+    },
     {
       "id": "2026-12-22-ress-life-legacy-portfolio-settlement",
       "published_at": "2026-12-22T08:45:00Z",
@@ -652,46 +695,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Audience judiciaire prévue le 4 janvier 2027, autres conditions de clôture, financement et dilution. Aucun gisement économiquement viable démontré ni ressources/réserves estimées; Universal Nickel non cotée, liquidité future non garantie."
-    },
-    {
-      "id": "2026-12-21-abld-ansm-genopole-authorization",
-      "published_at": "2026-12-21T17:00:00Z",
-      "title": "ABL Texcell Diagnostics : autorisation ANSM pour le site Genopole",
-      "summary": "La société annonce une autorisation d'établissement pharmaceutique datée du 18 décembre 2026 (2026_221_1), couvrant le contrôle qualité biologique et microbiologique des médicaments humains et expérimentaux, hors essais de stérilité. Après le rachat des actifs de Texcell France en juillet, cette autorisation réduit le risque réglementaire pesant sur la continuité et le développement des prestations de biosécurité pharmaceutique.",
-      "priority": "medium",
-      "ticker": "EPA:ABLD",
-      "sources": [
-        "https://www.streetinsider.com/Business%2BWire/ABL%2BTexcell%2BDiagnostics%2BSecures%2BANSM%2BAuthorization%2Band%2BAdvances%2BIts%2BInternational%2BBiosafety%2BStrategy/27500786.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Autorisation confirmée par l'émetteur, registre ANSM non consulté directement. Vérifier périmètre réglementaire, nouveaux contrats, chiffre d'affaires, trésorerie et dilution; faible liquidité."
-    },
-    {
-      "id": "2026-12-21-edf-nuclear-output-2029-estimate",
-      "published_at": "2026-12-21T17:00:00Z",
-      "title": "EDF : première estimation de production nucléaire française pour 2029",
-      "summary": "EDF annonce une estimation de 345 à 375 TWh en 2029 et maintient 350 à 370 TWh pour 2026. Les arrêts de maintenance incluent Flamanville 3 et les visites décennales de plusieurs paliers. Le calendrier influence la disponibilité électrique, les besoins de maintenance industrielle et les risques de crédit et de prix de l'électricité.",
-      "priority": "medium",
-      "ticker": "EDF (obligations; actions non cotées)",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/EDF:%2BEstimated%2Bnuclear%2Bgeneration%2Bin%2BFrance/27500761.html",
-        "https://www.globenewswire.com/news-release/2026/07/31/3336598/0/fr/edf-r%C3%A9sultats-semestriels-2026-performance-op%C3%A9rationnelle-solide-hausse-de-la-production-nucl%C3%A9aire-en-france-cash-flow-positif-permettant-une-stabilit%C3%A9-de-la-dette-financi%C3%A8re-nette.html"
-      ],
-      "horizon": "2–4 ans",
-      "risks": "Le relais du communiqué comporte une incohérence sur l'année 2027/2028 par rapport aux prévisions antérieures; ne pas en déduire une révision avant confirmation du document original. Vérifier disponibilité, modulation, contraintes environnementales, coûts de maintenance et prix réalisés."
-    },
-    {
-      "id": "2026-12-21-s30-italy-ev-charging-contracts",
-      "published_at": "2026-12-21T17:00:00Z",
-      "title": "Solutions30 : deux contrats italiens de déploiement de bornes de recharge",
-      "summary": "Deux nouveaux contrats couvrent les travaux, l'installation et la mise en service de bornes pour sites logistiques et parkings publics en Italie. Potentiel combiné estimé par la société à 260 stations par an en 2027 et 2028. Le signal renforce la diversification vers les infrastructures électriques et les services d'installation.",
-      "priority": "medium",
-      "ticker": "EPA:S30",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Solutions30%2BWins%2BTwo%2BNew%2BContracts%2Bin%2Bthe%2BEnergy%2BSector%2Bin%2BItaly/27500763.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Valeur des contrats, volumes fermes, marges et contreparties non communiqués; vérifier raccordements, calendrier et conversion en trésorerie. Potentiel estimé, pas un volume garanti."
     }
   ]
 }
