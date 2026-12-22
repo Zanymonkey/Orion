@@ -2,6 +2,87 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-apiject-yairpa-bfs-fda",
+      "published_at": "2026-12-21T15:00:00Z",
+      "title": "Apiject : première autorisation de produit combiné fabriqué par Blow-Fill-Seal",
+      "summary": "Apiject annonce l'autorisation FDA de YAIRPA, glycopyrrolate en dispositif prérempli. Le procédé BFS pourrait améliorer la compétitivité de la production américaine de génériques injectables. Le partenaire coté Amneal (AMRX) dispose d'un accord industriel préexistant; aucun nouveau contrat ni revenu pour Amneal n'est annoncé. Apiject estime les économies de remplissage et conditionnement à 40–70 % selon produit et conditions, non vérifiées indépendamment.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMRX (exposition indirecte)",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/apiject-announces-fda-approval-of-injectable-liquid-medicine--glycopyrrolate--using-high-speed-low-cost-advanced-manufacturing-technology-302972394.html",
+        "https://www.sec.gov/Archives/edgar/data/1723128/000172312825000062/amrx-20250930.htm"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Autorisation rapportée par l'émetteur, non confirmée directement par la FDA; qualification d'autres médicaments, coûts réels, volumes, financement de l'usine et rentabilité à démontrer."
+    },
+    {
+      "id": "2026-12-21-rway-affiliated-tender",
+      "published_at": "2026-12-21T14:27:00Z",
+      "title": "Runway Growth Finance : offre partielle de rachat par des investisseurs affiliés",
+      "summary": "Offre en numéraire à 7 USD par action sur un maximum initial de 1,975 million de titres (4,8 % des actions), soit 13,825 M USD. Le prix est inférieur de 41,4 % à la valeur nette d'actif publiée au 30 septembre (11,94 USD). Échéance prévue le 11 mars 2027. Signal de décote du crédit privé et d'intérêts potentiellement divergents entre gestionnaire et actionnaires.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RWAY",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Runway%2BGrowth%2BCapital%2C%2BBC%2BPartners%2BCredit%2C%2BMount%2BLogan%2Band%2BAffiliated%2BPurchasers%2BCommence%2BTender%2BOffer%2Bfor%2BInitially%2BUp%2Bto%2B1%2C975%2C000%2BShares%2Bof%2BRunway%2BGrowth%2BFinance%2BCorp.%2B%28Nasdaq%3A%2BRWAY%29%2Bat%2B%247.00%2BPer%2BS/27500020.html"
+      ],
+      "horizon": "3–36 mois",
+      "risks": "Offre limitée et proratisation, conflits d'intérêts, valorisation réelle des prêts, défauts, dividendes et liquidité; décote comptable non synonyme de rendement assuré."
+    },
+    {
+      "id": "2026-12-21-sbmt-ocean-partners-definitive",
+      "published_at": "2026-12-21T14:20:00Z",
+      "title": "Silver Bow Mining : accords contraignants de financement et garanties de 88 M USD",
+      "summary": "Signature d'accords avec Ocean Partners après la lettre d'intention de septembre: 40 M USD de prépaiements sur concentrés, 43,1 M USD de garanties environnementales et engagement futur de 5 M USD en actions. Le crédit relais passe à 10 M USD, inclus dans les 40 M USD. Contrats d'achat de concentrés de zinc et plomb sur dix ans pour Rainbow Block; ceux de Montana Tunnels restent liés à la clôture de l'acquisition.",
+      "priority": "medium",
+      "ticker": "NYSE American:SBMT",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Silver%2BBow%2BMining%2BSigns%2BDefinitive%2BAgreements%2Bwith%2BOcean%2BPartners%2Bfor%2BUS%2488%2BMillion%2BFunding%2Band%2BCredit%2BSupport%2BPackage/27499985.html",
+        "https://www.silverbowmining.com/news/silver-bow-mining-signs-term-sheet-with-ocean-partners-for-potential-us88-million-funding-and-credit-support-package-and-tenyear-zinc-and-lead-concentrate"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Garanties et tranches conditionnelles, acquisition et permis, coût du financement SOFR +6,75 %, dilution et faisabilité; 88 M USD ne sont pas un encaissement."
+    },
+    {
+      "id": "2026-12-21-mux-rio-stellantis-los-azules",
+      "published_at": "2026-12-21T14:12:00Z",
+      "title": "McEwen Copper : Rio Tinto porte sa participation à 35,4 %",
+      "summary": "Rio Tinto rachète à Stellantis 6 millions de titres de McEwen Copper pour 228 M USD. La transaction secondaire valorise implicitement la société non cotée à 1,25 Md USD, 27 % au-dessus du financement de 2024. McEwen conserve 46,3 %; les droits d'achat de cuivre de Stellantis cessent. Signal de soutien industriel au projet Los Azules en Argentine, sans apport de fonds au projet.",
+      "priority": "high",
+      "ticker": "NYSE:RIO / NYSE:MUX / NYSE:STLA",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/McEwen%2BCopper%3A%2BRio%2BTinto%2BIncreases%2BInterest%2Bto%2B35.4%25/27499955.html"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Décision finale d'investissement, financement de la construction, permis, coûts et prix du cuivre. Valorisation privée indicative, non un objectif de cours."
+    },
+    {
+      "id": "2026-12-21-amgn-souffle-sirna",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "Amgen : extension du partenariat siRNA avec Soufflé Therapeutics",
+      "summary": "Accord de recherche et licences pluriannuel visant l'administration de siRNA à des tissus autres que le foie. Paiement initial de 500 M USD, prise de participation prévue de 150 à 200 M USD sous conditions, jusqu'à 6,35 Md USD de jalons contingents. Le maximum de 7,1 Md USD hors redevances n'est pas garanti.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMGN",
+      "sources": [
+        "https://www.streetinsider.com/Business%2BWire/Amgen%2Band%2BSouffl%C3%A9%2BTherapeutics%2BAnnounce%2BBroad%2BStrategic%2BCollaboration%2Bto%2BAdvance%2BsiRNA%2BMedicines/27499808.html",
+        "https://www.businesswire.com/news/home/20261220322316/en/"
+      ],
+      "horizon": "3–8 ans",
+      "risks": "Validation préclinique et clinique, efficacité de ciblage, toxicité, coûts, concurrence et jalons conditionnels."
+    },
+    {
+      "id": "2026-12-21-asts-us-carrier-jv-selection",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "AST SpaceMobile : sélection par la coentreprise des trois opérateurs américains",
+      "summary": "AT&T, T-Mobile et Verizon sélectionnent AST SpaceMobile comme premier partenaire satellitaire direct-to-device de leur coentreprise. Accord de principe non exclusif, avec service commercial visé en 2027 sur smartphones existants. Mutualisation du spectre et des intégrations réseau susceptible d'élargir la distribution.",
+      "priority": "high",
+      "ticker": "NASDAQ:ASTS / NYSE:T / NASDAQ:TMUS / NYSE:VZ",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/AT%26amp%3BT%2C%2BT-Mobile%2C%2Band%2BVerizon%2BJoint%2BVenture%2BSelects%2BAST%2BSpaceMobile%2Bas%2BFirst%2BStrategic%2BDirect-to-Device%2BSatellite%2BPartner%2Bto%2BHelp%2BEnd%2BDead%2BZones/27499814.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Accords définitifs à négocier, lancements, autorisations, capacité réseau, financement, concurrence et modèle tarifaire; aucun revenu garanti."
+    },
+    {
       "id": "2026-12-21-cris-nasdaq-delisting-strategic-review",
       "published_at": "2026-12-21T14:00:00Z",
       "title": "Curis : décision de radiation Nasdaq et revue stratégique",

@@ -1,7 +1,92 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T05:58:51Z",
+  "updated_at": "2026-12-22T06:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-22-civinity-pinoy385-acquisition",
+      "published_at": "2026-12-22T06:55:00Z",
+      "title": "Civinity : acquisition de 51 % de Pinoy 385, exposition obligataire",
+      "summary": "Communiqué du 22 décembre : acquisition de 51 % de Pinoy 385 pour 10,7 M EUR, signée et clôturée le 21 décembre. La cible de recrutement international en Croatie et Slovénie a réalisé 13,49 M EUR de chiffre d'affaires et 3,3 M EUR d'EBITDA en 2025, selon Civinity. Le groupe annonce une base pro forma 2026 d'environ 180 M EUR de revenus et 18 M EUR d'EBITDA incluant aussi Stell. Accès à la main-d'œuvre qualifiée et diversification des revenus, mais effet sur le crédit dépendant du financement et de la conversion en trésorerie.",
+      "priority": "medium",
+      "ticker": "NASDAQ VILNIUS:CIVB100029A / ISIN LT0000134413",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Civinity+acquires+51%25+stake+in+major+Croatian+recruitment+company+Pinoy+385/27503625.html",
+        "https://view.news.eu.nasdaq.com/view?id=bc38a7e7a56a80e6159da9dfeba90fe99&lang=en&src=notices",
+        "https://view.news.eu.nasdaq.com/view?id=b95144b45826ea1eb9b018dae2c8b2df1&lang=en&src=listed"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Financement exact, endettement consolidé, couverture du service de la dette, intégration, droit du travail et immigration. Pro forma non assimilable à des résultats audités; vérifier les prochains comptes et la liquidité de l'obligation."
+    },
+    {
+      "id": "2026-12-22-nib-cyber-incidents",
+      "published_at": "2026-12-22T06:41:00Z",
+      "title": "nib Group : deux incidents cyber distincts",
+      "summary": "Reuters rapporte le 22 décembre que l'assureur australien enquête sur deux incidents, dont un accès non autorisé à des données historiques d'environ 60 000 assurés et un incident chez un prestataire touchant moins de 50 assurés GU Health. Selon nib les incidents sont circonscrits, sans signe de problème systémique plus large à ce stade. Nouveau signal de coûts de remédiation, de responsabilité et de risque opérationnel dans le secteur australien.",
+      "priority": "medium",
+      "ticker": "ASX:NHF",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Australian%2Binsurer%2Bnib%2Bprobes%2Bunauthorised%2Baccess%2Bto%2Bmember%2Bdata/27503621.html",
+        "https://www.theaustralian.com.au/business/suspected-cyber-attack-forces-bank-property-software-provider-dye-durham-offline/news-story/acfd2db79d437458590d45d765408afd"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Coûts, litiges, sanctions et rétention clients non quantifiés; vérifier les annonces de l'assureur, les autorités de protection des données et la couverture assurantielle. Aucun impact financier chiffré ni lien avec les autres attaques établi."
+    },
+    {
+      "id": "2026-12-22-sivers-wt-inp-laser-order",
+      "published_at": "2026-12-22T06:35:00Z",
+      "title": "Sivers Semiconductors : commande initiale de lasers InP de 5,8 M USD",
+      "summary": "Sivers annonce le 22 décembre une commande initiale de WT Microelectronics de 5,8 M USD (montant dans le titre du communiqué) pour des lasers destinés aux modules optiques 800G et 1,6T des centres de données IA. Le partenariat de distribution annoncé le 11 novembre se concrétise. Au T3 2026, chiffre d'affaires de 30,8 M SEK et EBITDA ajusté de -49,5 M SEK. Le passage aux commandes de produits peut soutenir le changement de modèle commercial.",
+      "priority": "medium",
+      "ticker": "STO:SIVE / TWSE:3036",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/sivers-semiconductors-announces-5-8m-initial-inp-laser-purchase-order-from-wt-microelectronics-302973413.html",
+        "https://www.sivers-semiconductors.com/press/sivers-semiconductors-reports-q3-2026-results-and-reaffirms-q4-2026-revenue-inflection/",
+        "https://www.sivers-semiconductors.com/2026/11/30/vickram-vathulyas-letter-to-shareholders-interim-report-q3-2026/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Qualification des clients finaux, commandes de suivi, rendement industriel, capacité des sous-traitants, pertes et dépenses d'usine. Extension de Glasgow visée à partir de 2028; vérifier livraisons, reconnaissance du chiffre d'affaires et marges. Cotation retenue Stockholm, confirmée par les résultats officiels antérieurs; une cotation américaine n'est pas confirmée."
+    },
+    {
+      "id": "2026-12-22-intel-china-crescent-island-commitments",
+      "published_at": "2026-12-22T06:32:00Z",
+      "title": "Intel : engagements d'achat potentiels de puces IA en Chine, selon Reuters",
+      "summary": "Reuters rapporte le 22 décembre, citant trois sources informées, que de grands groupes chinois s'intéressent à Crescent Island (GPU D-Series). Une source évoque plus de 2 millions de puces pour ByteDance, Alibaba et Tencent, soit 16–22 Mds USD d'engagements estimés selon les prix rapportés; la fermeté des commandes n'est pas établie. La production de masse serait visée au T2 2027. Possible diversification de l'offre de puces d'inférence face à Nvidia et aux restrictions américaines. Intel n'a pas confirmé les clients ni les volumes.",
+      "priority": "high",
+      "ticker": "NASDAQ:INTC / NASDAQ:NVDA",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Exclusive-Intel%2Bwins%2Bmajor%2BChina%2BAI%2Bchip%2Bcommitments%2Bas%2BNvidia%2Bfalters/27503615.html",
+        "https://www.calcalistech.com/ctechnews/article/5ktcs698b"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Informations anonymes, engagements non assimilables à des ventes, divergence sur le statut des commandes; licences d'exportation, capacité, prix, rendement, concurrence locale et marges. Vérifier contrats fermes, autorisations, calendrier de production et revenus reconnus. Le commentaire antérieur du dirigeant sur un client non identifié ne confirme pas ces nouveaux chiffres."
+    },
+    {
+      "id": "2026-12-22-alpet-financial-restructuring-agreements",
+      "published_at": "2026-12-22T06:30:00Z",
+      "title": "Pet Service Holding : accords de restructuration pour restaurer les fonds propres",
+      "summary": "Communiqué réglementaire du 22 décembre : accords portant sur un renforcement attendu des fonds propres de 1,25 M EUR, dont conversion de 650 000 EUR d'obligations, restructuration hypothécaire et cession-bail. Échéance de 425 000 EUR d'obligations reportée à fin 2028. Émission attendue de 315 081 actions (+10,35 % du nombre existant). Le chiffre d'affaires 2026 visé reste 13 M EUR. Réduction du risque de liquidité immédiat mais aucun accord définitif pour la levée de 3,5–4 M EUR envisagée.",
+      "priority": "medium",
+      "ticker": "EURONEXT GROWTH PARIS:ALPET",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Pet+Service+Holding+Strengthens+Its+Financial+Structure+and+Provides+a+Business+Update/27503614.html",
+        "https://www.businesswire.com/news/home/20261221217729/en/"
+      ],
+      "horizon": "6 mois à 3 ans",
+      "risks": "Transactions non toutes clôturées, traitement comptable final, dilution, loyer futur, financement complémentaire et rentabilité des magasins. Vérifier fonds propres effectivement restaurés, trésorerie, conditions des obligations et résultats 2026."
+    },
+    {
+      "id": "2026-12-22-bw-offshore-opal-stake-increase",
+      "published_at": "2026-12-22T06:30:00Z",
+      "title": "BW Offshore : accord pour porter sa participation dans BW Opal à 75 %",
+      "summary": "BW Offshore annonce le 22 décembre l'acquisition conditionnelle de 24 % supplémentaires de la société détenant le FPSO BW Opal pour 86,75 M USD, sous réserve d'ajustements. Participation de 51 à 75 %, ajout annoncé d'environ 520 M USD de flux opérationnels contractuels restant à percevoir, et environ 140 M USD de dividendes nominaux supplémentaires jusqu'en 2042 sous hypothèse de refinancement. Le contrat de disponibilité de 15 ans avec Santos alimente le GNL australien destiné à l'Asie. Le chiffre d'affaires et l'EBITDA de l'affrètement sont déjà intégralement consolidés.",
+      "priority": "medium",
+      "ticker": "OSLO:BWO",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/BW+Offshore:+Increases+ownership+in+BW+Opal+to+75%25/27503613.html"
+      ],
+      "horizon": "2–10 ans",
+      "risks": "Autorisation FIRB et accords de prêteurs/actionnaires, clôture visée T1 2027, réception technique visée T2 2027, refinancement non garanti, disponibilité de l'installation et ajustements du prix. Les flux contractuels ne sont pas un bénéfice net."
+    },
     {
       "id": "2026-12-22-china-memory-chipmakers-duv-supply-review",
       "published_at": "2026-12-22T05:28:00Z",
@@ -609,87 +694,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Très faible liquidité potentielle, marché OTC, récurrence des cessions, réserves et revenus des actifs résiduels, trésorerie après fiscalité et dividendes."
-    },
-    {
-      "id": "2026-12-21-apiject-yairpa-bfs-fda",
-      "published_at": "2026-12-21T15:00:00Z",
-      "title": "Apiject : première autorisation de produit combiné fabriqué par Blow-Fill-Seal",
-      "summary": "Apiject annonce l'autorisation FDA de YAIRPA, glycopyrrolate en dispositif prérempli. Le procédé BFS pourrait améliorer la compétitivité de la production américaine de génériques injectables. Le partenaire coté Amneal (AMRX) dispose d'un accord industriel préexistant; aucun nouveau contrat ni revenu pour Amneal n'est annoncé. Apiject estime les économies de remplissage et conditionnement à 40–70 % selon produit et conditions, non vérifiées indépendamment.",
-      "priority": "medium",
-      "ticker": "NASDAQ:AMRX (exposition indirecte)",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/apiject-announces-fda-approval-of-injectable-liquid-medicine--glycopyrrolate--using-high-speed-low-cost-advanced-manufacturing-technology-302972394.html",
-        "https://www.sec.gov/Archives/edgar/data/1723128/000172312825000062/amrx-20250930.htm"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Autorisation rapportée par l'émetteur, non confirmée directement par la FDA; qualification d'autres médicaments, coûts réels, volumes, financement de l'usine et rentabilité à démontrer."
-    },
-    {
-      "id": "2026-12-21-rway-affiliated-tender",
-      "published_at": "2026-12-21T14:27:00Z",
-      "title": "Runway Growth Finance : offre partielle de rachat par des investisseurs affiliés",
-      "summary": "Offre en numéraire à 7 USD par action sur un maximum initial de 1,975 million de titres (4,8 % des actions), soit 13,825 M USD. Le prix est inférieur de 41,4 % à la valeur nette d'actif publiée au 30 septembre (11,94 USD). Échéance prévue le 11 mars 2027. Signal de décote du crédit privé et d'intérêts potentiellement divergents entre gestionnaire et actionnaires.",
-      "priority": "medium",
-      "ticker": "NASDAQ:RWAY",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/Runway%2BGrowth%2BCapital%2C%2BBC%2BPartners%2BCredit%2C%2BMount%2BLogan%2Band%2BAffiliated%2BPurchasers%2BCommence%2BTender%2BOffer%2Bfor%2BInitially%2BUp%2Bto%2B1%2C975%2C000%2BShares%2Bof%2BRunway%2BGrowth%2BFinance%2BCorp.%2B%28Nasdaq%3A%2BRWAY%29%2Bat%2B%247.00%2BPer%2BS/27500020.html"
-      ],
-      "horizon": "3–36 mois",
-      "risks": "Offre limitée et proratisation, conflits d'intérêts, valorisation réelle des prêts, défauts, dividendes et liquidité; décote comptable non synonyme de rendement assuré."
-    },
-    {
-      "id": "2026-12-21-sbmt-ocean-partners-definitive",
-      "published_at": "2026-12-21T14:20:00Z",
-      "title": "Silver Bow Mining : accords contraignants de financement et garanties de 88 M USD",
-      "summary": "Signature d'accords avec Ocean Partners après la lettre d'intention de septembre: 40 M USD de prépaiements sur concentrés, 43,1 M USD de garanties environnementales et engagement futur de 5 M USD en actions. Le crédit relais passe à 10 M USD, inclus dans les 40 M USD. Contrats d'achat de concentrés de zinc et plomb sur dix ans pour Rainbow Block; ceux de Montana Tunnels restent liés à la clôture de l'acquisition.",
-      "priority": "medium",
-      "ticker": "NYSE American:SBMT",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Silver%2BBow%2BMining%2BSigns%2BDefinitive%2BAgreements%2Bwith%2BOcean%2BPartners%2Bfor%2BUS%2488%2BMillion%2BFunding%2Band%2BCredit%2BSupport%2BPackage/27499985.html",
-        "https://www.silverbowmining.com/news/silver-bow-mining-signs-term-sheet-with-ocean-partners-for-potential-us88-million-funding-and-credit-support-package-and-tenyear-zinc-and-lead-concentrate"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Garanties et tranches conditionnelles, acquisition et permis, coût du financement SOFR +6,75 %, dilution et faisabilité; 88 M USD ne sont pas un encaissement."
-    },
-    {
-      "id": "2026-12-21-mux-rio-stellantis-los-azules",
-      "published_at": "2026-12-21T14:12:00Z",
-      "title": "McEwen Copper : Rio Tinto porte sa participation à 35,4 %",
-      "summary": "Rio Tinto rachète à Stellantis 6 millions de titres de McEwen Copper pour 228 M USD. La transaction secondaire valorise implicitement la société non cotée à 1,25 Md USD, 27 % au-dessus du financement de 2024. McEwen conserve 46,3 %; les droits d'achat de cuivre de Stellantis cessent. Signal de soutien industriel au projet Los Azules en Argentine, sans apport de fonds au projet.",
-      "priority": "high",
-      "ticker": "NYSE:RIO / NYSE:MUX / NYSE:STLA",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/McEwen%2BCopper%3A%2BRio%2BTinto%2BIncreases%2BInterest%2Bto%2B35.4%25/27499955.html"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Décision finale d'investissement, financement de la construction, permis, coûts et prix du cuivre. Valorisation privée indicative, non un objectif de cours."
-    },
-    {
-      "id": "2026-12-21-amgn-souffle-sirna",
-      "published_at": "2026-12-21T14:00:00Z",
-      "title": "Amgen : extension du partenariat siRNA avec Soufflé Therapeutics",
-      "summary": "Accord de recherche et licences pluriannuel visant l'administration de siRNA à des tissus autres que le foie. Paiement initial de 500 M USD, prise de participation prévue de 150 à 200 M USD sous conditions, jusqu'à 6,35 Md USD de jalons contingents. Le maximum de 7,1 Md USD hors redevances n'est pas garanti.",
-      "priority": "medium",
-      "ticker": "NASDAQ:AMGN",
-      "sources": [
-        "https://www.streetinsider.com/Business%2BWire/Amgen%2Band%2BSouffl%C3%A9%2BTherapeutics%2BAnnounce%2BBroad%2BStrategic%2BCollaboration%2Bto%2BAdvance%2BsiRNA%2BMedicines/27499808.html",
-        "https://www.businesswire.com/news/home/20261220322316/en/"
-      ],
-      "horizon": "3–8 ans",
-      "risks": "Validation préclinique et clinique, efficacité de ciblage, toxicité, coûts, concurrence et jalons conditionnels."
-    },
-    {
-      "id": "2026-12-21-asts-us-carrier-jv-selection",
-      "published_at": "2026-12-21T14:00:00Z",
-      "title": "AST SpaceMobile : sélection par la coentreprise des trois opérateurs américains",
-      "summary": "AT&T, T-Mobile et Verizon sélectionnent AST SpaceMobile comme premier partenaire satellitaire direct-to-device de leur coentreprise. Accord de principe non exclusif, avec service commercial visé en 2027 sur smartphones existants. Mutualisation du spectre et des intégrations réseau susceptible d'élargir la distribution.",
-      "priority": "high",
-      "ticker": "NASDAQ:ASTS / NYSE:T / NASDAQ:TMUS / NYSE:VZ",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/AT%26amp%3BT%2C%2BT-Mobile%2C%2Band%2BVerizon%2BJoint%2BVenture%2BSelects%2BAST%2BSpaceMobile%2Bas%2BFirst%2BStrategic%2BDirect-to-Device%2BSatellite%2BPartner%2Bto%2BHelp%2BEnd%2BDead%2BZones/27499814.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Accords définitifs à négocier, lancements, autorisations, capacité réseau, financement, concurrence et modèle tarifaire; aucun revenu garanti."
     }
   ]
 }
