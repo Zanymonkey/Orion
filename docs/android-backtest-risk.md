@@ -30,3 +30,33 @@ Reprise : vérifier le commit de la PR et les tests API 26/35, puis les
 contrôles sur main ; poursuivre la couverture des opérations sur titres
 avant surveillance automatique TWSE. La garde de comparaison TWSE est
 inchangée. Les branches Android existantes restent intactes.
+
+## 22 décembre 2026 — capital simulé et parité de la trajectoire (candidat)
+
+Le rapport affiche la période effectivement simulée (première observation après
+les 60 séances d’amorçage jusqu’à la dernière clôture importée) et le capital
+final en devise du fichier, directement issu de la trajectoire d’équité. La
+position ouverte éventuelle est valorisée à la dernière clôture, frais de sortie
+simulés inclus ; ce capital n’est ni un solde bancaire ni le seul PnL des trades
+clôturés. Aucun changement de stratégie, de seuil ou de données.
+
+La comparaison Java/Python vérifie désormais chaque valeur d’équité (capital
+initial compris) et le risque baissier par observation, avec un cas synthétique
+long de 240 séances et un contrôle de l’affichage instrumenté. Aucun résultat de
+ces nouveaux tests revendiqué avant la CI exacte. Git direct DNS indisponible,
+Gradle et ADB absents localement.
+
+Reprise main `3fb008e61bb24df4b35d7e9691a8f551943dca11` ; aucune PR ouverte au relevé, six workflows relus.
+[CI main 51008496493](https://github.com/Zanymonkey/Orion/actions/runs/51008496493)
+réussie au deuxième essai : toutes étapes, API 26/35, widget, signature jetable et
+continuité de mise à jour. [Radar 51016852039](https://github.com/Zanymonkey/Orion/actions/runs/51016852039)
+réussi à 09:00 UTC, 329 titres, SEC 40, 4/5 sources, GlobeNewswire 403 avec délai
+jusqu’à 23:00:29 UTC ; [TWSE 50854059808](https://github.com/Zanymonkey/Orion/actions/runs/50854059808)
+réussi le 21 décembre. 304 artefacts recensés, quota global inaccessible.
+Runners standard publics gratuits (https://docs.github.com/en/actions/concepts/billing-and-usage),
+licence TWSE 11549 (https://data.gov.tw/en/datasets/11549) revérifiées. Aucun
+achat, nouvelle permission, dépendance, horaire, rétention ou publication de cours.
+Candidat distribution code 6 distinct inchangé, CI push 50656459130 réussie ;
+aucune signature durable ni essai physique vérifié. Pas d’alerte automatique TWSE brute.
+Suite : contrôler la CI push exacte de ce candidat, revoir diff et conflits avant
+fusion, puis CI main ; poursuivre la distribution unique séparément. V1 non livrée.

@@ -566,6 +566,9 @@ public final class ResearchActivity extends Activity {
             BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
             report.append("\n\nBacktest historique · capital 10 000 ").append(data.currency())
                     .append("\nDimensionnement : 1 % de risque brut, hors frais et écarts de cours · frais 0,1 % par côté")
+                    .append("\nPériode simulée : du ").append(bars.get(60).date()).append(" au ").append(last.date())
+                    .append("\nCapital final simulé : ").append(price(test.equityPath().get(test.equityPath().size() - 1)))
+                    .append(" ").append(data.currency()).append(" (position ouverte valorisée, frais de sortie simulés inclus)")
                     .append("\nRendement : ").append(percent(test.performance()))
                     .append(" · Achat-conservation : ").append(percent(test.benchmark()))
                     .append("\nBaisse maximale : ").append(percent(test.drawdown()))
