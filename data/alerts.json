@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T01:58:51Z",
+  "updated_at": "2026-12-22T02:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-22-murata-mlcc-supply-chain-reuters",
+      "published_at": "2026-12-22T02:26:00Z",
+      "title": "Murata : tension sur les condensateurs IA et diversification du dysprosium",
+      "summary": "Dans un nouvel entretien Reuters, le PDG confirme une demande de condensateurs céramiques multicouches supérieure aux capacités, une production annuelle d'environ 1 500 milliards d'unités et un plan d'investissement d'environ 1 000 milliards de yens déjà évoqué auparavant. Il précise que les stocks de dysprosium suffisent actuellement et que des sources alternatives australiennes sont étudiées. Signal de tension pour les équipementiers et fournisseurs de matières, sans nouveau montant d'investissement confirmé.",
+      "priority": "medium",
+      "ticker": "TSE:6981",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/World%27s%2Btop%2Bcapacitor%2Bmaker%2BMurata%2Braces%2Bto%2Bmeet%2BAI%2Bdata%2Bcentre%2Bdemand%2C%2BCEO%2Bsays/27503491.html",
+        "https://www.trendforce.com/news/2026/12/18/news-murata-reportedly-plans-jpy-1t-mlcc-expansion-on-ai-boom-but-inventory-concerns-and-softer-spot-prices-cloud-outlook"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Ralentissement des investissements IA, surcapacités dans les applications grand public, restrictions chinoises et coûts du dysprosium. Vérifier commandes fermes, marges, calendrier de capacité et contrats de diversification; aucun fournisseur australien identifié."
+    },
+    {
+      "id": "2026-12-22-tt-total-metals-second-placement-close",
+      "published_at": "2026-12-22T02:25:00Z",
+      "title": "Total Metals : deuxième tranche de financement minier clôturée",
+      "summary": "Clôture de 2,5322 M CAD bruts supplémentaires, portant le financement cumulé à 5,33228 M CAD, pour 22 749 500 unités émises depuis la première tranche. La nouvelle tranche comprend 1,118 M CAD bruts de titres ordinaires non flow-through et 5 666 250 bons de souscription, hors bons d'intermédiaires. Le financement réduit le risque immédiat de financement des projets d'exploration, sans garantir leur viabilité.",
+      "priority": "medium",
+      "ticker": "TSXV:TT / OTCQB:TTTMF",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Total+Metals+Announces+Closing+of+Second+Tranche+of+Non-Brokered+Private+Placement,+Adoption+of+2026+Equity+Incentive+Plan+and+Renewal+of+Marketing+Agreement/27503489.html",
+        "https://kalkine.ca/news/mining/total-metals-corp-tsxvtt-closes-c28-million-first-tranche-of-flow-through-private-placement"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Dilution, bons supplémentaires, dépenses d'exploration obligatoires pour les titres flow-through, acceptation finale TSXV, liquidité et risque géologique. Vérifier trésorerie nette, résultats des forages et éventuelles tranches suivantes."
+    },
     {
       "id": "2026-12-22-australia-cyber-supply-chain-cabinet",
       "published_at": "2026-12-22T01:52:00Z",
@@ -660,32 +688,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Calendrier, annulation éventuelle, concentration client, capacité de production, marge et conversion du carnet en trésorerie."
-    },
-    {
-      "id": "2026-12-21-crml-velta-acquisition-divestment",
-      "published_at": "2026-12-21T13:30:00Z",
-      "title": "Critical Metals : acquisition de Velta et projet de cession",
-      "summary": "Accord contraignant pour acquérir Velta (titane ukrainien) contre 7,785 millions d'actions ajustables et prêt préalable de 13 M USD; lettre d'intention distincte non contraignante pour une revente contre 31,5 M USD bruts et 33 % de l'acquéreur. Objectif de recentrage sur Tanbreez au Groenland.",
-      "priority": "medium",
-      "ticker": "NASDAQ:CRML",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Critical%2BMetals%2BCorp.%2BAnnounces%2BVelta%2B%28Titanium%29%2BAcquisition%2Band%2BSubsequently%2BExecutes%2Ba%2BLetter%2Bof%2BIntent%2Bfor%2BIts%2BProposed%2BDivestment%2BInvolving%2BUS%2431.5%2BMillion%2BCash%2Band%2BPurchaser%2BEquity/27499544.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Guerre en Ukraine, dilution potentiellement non plafonnée, financement de Velta, autorisations, cession incertaine; valeur de la participation non vérifiée."
-    },
-    {
-      "id": "2026-12-21-krmn-new-long-term-agreement",
-      "published_at": "2026-12-21T13:30:00Z",
-      "title": "Karman Space & Defense : nouvel accord industriel de 180 M USD",
-      "summary": "Nouvel accord de sept ans estimé à 180 M USD; quatre accords pluriannuels de 2026 totalisent environ 950 M USD, dont trois déjà annoncés. Visibilité sur la demande et les investissements de capacité de la chaîne industrielle de défense et spatiale américaine.",
-      "priority": "high",
-      "ticker": "NYSE:KRMN",
-      "sources": [
-        "https://www.businesswire.com/news/home/20261221969941/en/"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Volumes et calendriers définitifs, marges, dépenses de capacité, dépendance aux budgets publics; 950 M USD n'est pas un nouveau contrat unique."
     }
   ]
 }

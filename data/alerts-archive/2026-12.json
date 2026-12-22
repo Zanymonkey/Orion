@@ -2,6 +2,32 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-crml-velta-acquisition-divestment",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Critical Metals : acquisition de Velta et projet de cession",
+      "summary": "Accord contraignant pour acquérir Velta (titane ukrainien) contre 7,785 millions d'actions ajustables et prêt préalable de 13 M USD; lettre d'intention distincte non contraignante pour une revente contre 31,5 M USD bruts et 33 % de l'acquéreur. Objectif de recentrage sur Tanbreez au Groenland.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CRML",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Critical%2BMetals%2BCorp.%2BAnnounces%2BVelta%2B%28Titanium%29%2BAcquisition%2Band%2BSubsequently%2BExecutes%2Ba%2BLetter%2Bof%2BIntent%2Bfor%2BIts%2BProposed%2BDivestment%2BInvolving%2BUS%2431.5%2BMillion%2BCash%2Band%2BPurchaser%2BEquity/27499544.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Guerre en Ukraine, dilution potentiellement non plafonnée, financement de Velta, autorisations, cession incertaine; valeur de la participation non vérifiée."
+    },
+    {
+      "id": "2026-12-21-krmn-new-long-term-agreement",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Karman Space & Defense : nouvel accord industriel de 180 M USD",
+      "summary": "Nouvel accord de sept ans estimé à 180 M USD; quatre accords pluriannuels de 2026 totalisent environ 950 M USD, dont trois déjà annoncés. Visibilité sur la demande et les investissements de capacité de la chaîne industrielle de défense et spatiale américaine.",
+      "priority": "high",
+      "ticker": "NYSE:KRMN",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221969941/en/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Volumes et calendriers définitifs, marges, dépenses de capacité, dépendance aux budgets publics; 950 M USD n'est pas un nouveau contrat unique."
+    },
+    {
       "id": "2026-12-21-mgrx-grand-assets-loi",
       "published_at": "2026-12-21T13:30:00Z",
       "title": "Mangoceuticals : projet de rapprochement avec Grand Assets",
