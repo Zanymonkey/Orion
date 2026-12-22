@@ -592,6 +592,7 @@ public final class ResearchActivity extends Activity {
                         .append("\nFrais inclus ; position finale ouverte exclue de ces statistiques. ")
                         .append("Facteur de profit = gains / pertes absolues ; indéfini sans perte ou hors plage numérique.");
             } else report.append("\nStatistiques des trades clôturés indisponibles.");
+            report.append(PriceResearchAudit.describeClosedTrades(test.trades(), data.currency()));
             if (risk != null) {
                 report.append("\nVolatilité / risque baissier par observation importée : ")
                         .append(percent(risk.volatility())).append(" / ").append(percent(risk.downside()))

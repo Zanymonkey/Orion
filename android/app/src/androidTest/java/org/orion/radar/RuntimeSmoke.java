@@ -372,6 +372,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 && report.contains("Taux de réussite (sur tous les trades clôturés) : —")
                 && report.contains("Facteur de profit : —")
                 && report.contains("position finale ouverte exclue"), "No closed trades have undefined ratios");
+        check(report.contains("Journal des trades simulés : aucun trade clôturé."), "Empty simulated trade journal visible");
         check(report.contains("Volatilité / risque baissier par observation importée")
                 && report.contains("Sharpe / Sortino par observation importée")
                 && report.contains("Non annualisés ; n = 2")
