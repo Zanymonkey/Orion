@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T07:58:51Z",
+  "updated_at": "2026-12-22T08:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-22-ress-life-legacy-portfolio-settlement",
+      "published_at": "2026-12-22T08:45:00Z",
+      "title": "Ress Life Investments : accord transactionnel sur le portefeuille historique",
+      "summary": "Le fonds alternatif coté à Copenhague annonce le règlement définitif du litige avec l'acquéreur de son portefeuille historique. La vente se poursuit selon des termes révisés, le fonds conserve 25 % du portefeuille et le seuil de rendement de l'acquéreur passe de 13 % à 11,5 % avec effet au 23 janvier 2025. Le fonds estime l'effet positif sur son actif net à 9,3 M USD, soit environ 4 %. Le règlement réduit l'incertitude juridique, sans garantir une hausse équivalente du cours ni un encaissement immédiat.",
+      "priority": "medium",
+      "ticker": "XCSE:RLAINV / ISIN DK0060315604",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Corporate+Announcement+402026+-+Settlement+with+Purchaser+of+Insurance+Portfolio/27503724.html",
+        "https://www.resscapital.com/fund/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier la prochaine valeur liquidative, les flux effectifs du portefeuille, la solvabilité de la contrepartie, les hypothèses actuarielles, les primes et taux d'actualisation, la liquidité du titre. L'effet annoncé est une estimation de valorisation, pas un rendement garanti."
+    },
     {
       "id": "2026-12-22-multitude-bond-covenant-amendments-effective",
       "published_at": "2026-12-22T07:50:00Z",
@@ -678,20 +692,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Valeur des contrats, volumes fermes, marges et contreparties non communiqués; vérifier raccordements, calendrier et conversion en trésorerie. Potentiel estimé, pas un volume garanti."
-    },
-    {
-      "id": "2026-12-21-almkt-has-cellvizio-favorable-opinion",
-      "published_at": "2026-12-21T16:45:00Z",
-      "title": "Mauna Kea Technologies : avis favorable de la HAS pour Cellvizio",
-      "summary": "Le 21 décembre, la société annonce un avis favorable de la HAS daté du 17 décembre (2026.0086/AC/SEAP) pour la caractérisation de certaines lésions kystiques pancréatiques. Service attendu suffisant, ASA IV. Étape vers le remboursement français et la diversification européenne; les États-Unis représentaient 77 % des ventes de produits et consommables hors licences en 2025. Le remboursement effectif n'est pas acquis.",
-      "priority": "high",
-      "ticker": "EPA:ALMKT",
-      "sources": [
-        "https://www.streetinsider.com/Business+Wire/Mauna+Kea+Technologies+Obtains+a+Favorable+Opinion+from+the+French+National+Authority+for+Health+(HAS)+for+the+Reimbursement+of+Cellvizio%C2%AE+in+the+Characterization+of+Pancreatic+Cystic+Lesions+in+Fran/27500703.html",
-        "https://live.euronext.com/en/listview/company-press-release/FR0010609263"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Vérifier texte HAS directement, inscription CCAM, tarification UNCAM, adoption, trésorerie et dilution; faible liquidité. L'avis n'est pas un remboursement effectif."
     }
   ]
 }
