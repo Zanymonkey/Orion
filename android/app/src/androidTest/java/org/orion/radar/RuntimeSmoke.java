@@ -1920,6 +1920,22 @@ public final class RuntimeSmoke extends Instrumentation {
                 catch (IllegalArgumentException expected) { refused = true; }
                 check(refused, "Numeric quote field refused rather than coerced: " + field);
             }
+            for (String field : new String[]{"twse_comparison", "raw_history"}) {
+                for (Object value : new Object[]{42, JSONObject.NULL, new JSONArray(),
+                        field.equals("raw_history") ? "true" : Boolean.TRUE}) {
+                    JSONObject invalid = new JSONObject(validBackup);
+                    invalid.getJSONArray("positions").getJSONObject(0).getJSONObject("quote").put(field, value);
+                    boolean refused = false;
+                    try { PositionBook.decodeBackup(invalid, atNoonUtc(day)); }
+                    catch (IllegalArgumentException expected) { refused = true; }
+                    check(refused, "Malformed optional quote marker refused: " + field);
+                }
+            }
+            JSONObject explicit = new JSONObject(validBackup);
+            explicit.getJSONArray("positions").getJSONObject(0).getJSONObject("quote")
+                    .put("raw_history", false).put("twse_comparison", "UNKNOWN");
+            check(PositionBook.decodeBackup(explicit, atNoonUtc(day)).contains(original),
+                    "Explicit legacy false and unknown markers remain readable");
             check(original.equals(book.get(asset.key())), "Invalid backup validation cannot change existing position");
             byte[] encrypted = PositionBackupCrypto.encrypt(book.exportPositions().toString().getBytes(StandardCharsets.UTF_8), password);
             check(book.remove(asset.key()), "Simulate absent local position");

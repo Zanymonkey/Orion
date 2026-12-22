@@ -164,7 +164,8 @@ final class PositionBook {
         Quote quote = mark == null ? null : new Quote(quotedPrice(PositionWire.requiredText(mark.opt("close"))),
                 LocalDate.parse(PositionWire.requiredText(mark.opt("date"))),
                 PositionWire.requiredText(mark.opt("source")), PositionWire.requiredText(mark.opt("sha256")),
-                TwseDailyQuote.ComparisonHint.stored(mark.optString("twse_comparison", "")), Boolean.TRUE.equals(mark.opt("raw_history")));
+                TwseDailyQuote.ComparisonHint.stored(PositionWire.optionalText(mark.opt("twse_comparison"))),
+                PositionWire.optionalBoolean(mark.opt("raw_history")));
         return new Position(asset, decimal(PositionWire.requiredText(data.opt("quantity"))),
                 decimal(PositionWire.requiredText(data.opt("entry"))),
                 decimal(PositionWire.requiredText(data.opt("stop"))),
