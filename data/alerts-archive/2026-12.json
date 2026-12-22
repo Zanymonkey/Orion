@@ -2,6 +2,63 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-schp-flamme-acquisition-abandoned",
+      "published_at": "2026-12-21T16:45:00Z",
+      "title": "Séché Environnement : abandon du projet d'acquisition du groupe Flamme",
+      "summary": "Les parties abandonnent l'acquisition des trois sociétés A.R.F., Flamme Environnement et Flamme Assainissement annoncée en juin 2025, malgré l'autorisation conditionnelle de l'Autorité de la concurrence du 27 novembre 2026. La croissance externe attendue ne se réalisera pas; le financement prévu pourrait rester disponible pour d'autres usages.",
+      "priority": "medium",
+      "ticker": "EPA:SCHP",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/S%C3%A9ch%C3%A9+Environnement:+Proposed+acquisition+of+Flamme+Group/27500700.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Motifs détaillés non communiqués; vérifier frais engagés, objectifs de croissance et réallocation des capitaux aux résultats du 15 mars 2027."
+    },
+    {
+      "id": "2026-12-21-amzn-skokie-nlrb-complaint",
+      "published_at": "2026-12-21T16:27:00Z",
+      "title": "Amazon : plainte du NLRB visant son modèle de livraison sous-traitée",
+      "summary": "Le syndicat Teamsters annonce le 21 décembre qu'une plainte régionale du NLRB a été déposée le vendredi 18 décembre concernant le site de Skokie (Illinois), alléguant un statut de coemployeur d'Amazon, une obligation de négocier et des licenciements illégaux. Reuters avait anticipé la plainte le 15 décembre. Si la thèse est retenue et étendue, les coûts du dernier kilomètre et les responsabilités sociales pourraient augmenter.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMZN",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/NLRB:+AMAZON+IS+EMPLOYER+OF+DSP+DRIVERS,+MUST+BARGAIN+WITH+TEAMSTERS+UNION/27500644.html",
+        "https://www.investing.com/news/stock-market-news/exclusiveamazon-to-face-new-labor-complaint-over-chicago-area-delivery-drivers-emails-show-5088484"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Plainte et non jugement définitif; texte officiel de la plainte non consulté. Vérifier procédure, recours, périmètre et effets financiers. Amazon conteste la qualification de coemployeur."
+    },
+    {
+      "id": "2026-12-21-pdn-pls-cnsc-hearing-dates",
+      "published_at": "2026-12-21T16:00:00Z",
+      "title": "Paladin Energy : calendrier de l'audience réglementaire du projet d'uranium PLS",
+      "summary": "Paladin annonce que l'audience de la Commission canadienne de sûreté nucléaire pour le permis de préparation et de construction de Patterson Lake South est fixée du 29 novembre au 3 décembre 2027. Le registre de la Commission confirme le début le 29 novembre. Cette précision réduit une incertitude de calendrier pour l'ingénierie et les futurs approvisionnements en uranium, sans avancer le calendrier prévu ni autoriser la construction.",
+      "priority": "medium",
+      "ticker": "ASX:PDN / TSX:PDN / OTCQX:PALAF",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/CNSC+Sets+Hearing+Schedule+For+PLS+Project/27500510.html",
+        "https://www.cnsc-ccsn.gc.ca/eng/the-commission/hearings-meetings/search-hearing-documents/",
+        "https://www.cnsc-ccsn.gc.ca/eng/uranium/mines-and-mills/patterson-lake/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Licence non obtenue, consultations autochtones, recours, financement, coûts de construction et prix de l'uranium. Des documents réglementaires étaient déjà publiés le 15 décembre."
+    },
+    {
+      "id": "2026-12-21-bte-viking-close-guidance",
+      "published_at": "2026-12-21T15:10:00Z",
+      "title": "Baytex Energy : cession Viking finalisée et perspectives 2027–2029 révisées",
+      "summary": "Cession finalisée pour 253 M CAD avant ajustements. La direction vise désormais 9–11 % de croissance annuelle de production jusqu'en 2029 sur un périmètre réduit, avec 83 000 bep/j en 2029, contre 92 000 dans le plan de novembre. Prévisions 2027 ramenées à 66 500–69 500 bep/j et investissements à 675–750 M CAD. Le recentrage sur Duvernay et les huiles lourdes réduit les besoins de capital, mais accroît la concentration.",
+      "priority": "medium",
+      "ticker": "TSX:BTE / NYSE:BTE",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/Baytex+Completes+Portfolio+Transformation+with+Close+of+Viking+Sale;+Targets+9%25+to+11%25+Annual+Growth+Through+2029/27500243.html",
+        "https://www.sec.gov/Archives/edgar/data/1279495/000127949526000046/a995-q32026pressrelease.htm",
+        "https://www.sec.gov/Archives/edgar/data/1279495/000106299326006388/exhibit99-1.htm"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Prix du pétrole, décotes canadiennes, coûts et productivité des puits, réalisation des objectifs sur le nouveau périmètre; hausse du taux de croissance ne signifiant pas hausse du volume absolu."
+    },
+    {
       "id": "2026-12-21-apiject-yairpa-bfs-fda",
       "published_at": "2026-12-21T15:00:00Z",
       "title": "Apiject : première autorisation de produit combiné fabriqué par Blow-Fill-Seal",
@@ -14,6 +71,20 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Autorisation rapportée par l'émetteur, non confirmée directement par la FDA; qualification d'autres médicaments, coûts réels, volumes, financement de l'usine et rentabilité à démontrer."
+    },
+    {
+      "id": "2026-12-21-amen-q3-earnings-tax",
+      "published_at": "2026-12-21T15:00:00Z",
+      "title": "Amen Properties : résultat trimestriel négatif et bénéfice cumulé essentiellement non récurrent",
+      "summary": "Au T3, revenus pétroliers et gaziers de 718 000 USD contre 546 000 un an plus tôt, perte nette de 522 000 USD contre bénéfice de 273 000. Provision fiscale de 910 000 USD. Sur neuf mois, bénéfice de 3,47 M USD dont la hausse provient principalement de cessions de droits pour 3,29 M USD. Dividende annoncé de 12,50 USD par action. Risque de surestimation du bénéfice durable si les cessions sont extrapolées.",
+      "priority": "medium",
+      "ticker": "OTC:AMEN",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221726190/en/",
+        "https://www.streetinsider.com/Business+Wire/Amen+Properties+Reports+Results+for+Third+Quarter+of+2026+and+Announces+Dividend/27500181.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Très faible liquidité potentielle, marché OTC, récurrence des cessions, réserves et revenus des actifs résiduels, trésorerie après fiscalité et dividendes."
     },
     {
       "id": "2026-12-21-rway-affiliated-tender",
