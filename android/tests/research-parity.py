@@ -21,6 +21,18 @@ def android_results(bars, fee):
     ).stdout.splitlines()
 
 
+def expected_closed_trades(trades):
+    """Independent oracle based only on the reference engine's closed trades."""
+    pnl = [trade["pnl"] for trade in trades]
+    wins = [value for value in pnl if value > 0]
+    losses = [value for value in pnl if value < 0]
+    gains = math.fsum(wins)
+    loss_amount = -math.fsum(losses)
+    return (len(wins), len(losses), len(pnl) - len(wins) - len(losses),
+            math.fsum(pnl), len(wins) / len(pnl) if pnl else None,
+            gains / loss_amount if loss_amount else None)
+
+
 class ResearchParity(unittest.TestCase):
     def assert_numbers(self, actual, expected):
         self.assertEqual(len(actual), len(expected))
@@ -48,9 +60,11 @@ class ResearchParity(unittest.TestCase):
             self.assertEqual(lines, [])
             return
         expected = backtest(bars, fee=fee)
-        stats, risk, *trades = lines
+        stats, risk, closed_summary, *trades = lines
         reference_risk = metrics(expected["equity"], periods_per_year=1)
-        for actual, key in zip(risk.split(","), ("annualized_volatility", "sharpe", "sortino")):
+        risk_values = risk.split(",")
+        self.assertEqual(len(risk_values), 3)
+        for actual, key in zip(risk_values, ("annualized_volatility", "sharpe", "sortino")):
             reference_value = reference_risk[key]
             if reference_value is None:
                 self.assertEqual(actual, "null")
@@ -62,6 +76,15 @@ class ResearchParity(unittest.TestCase):
         ])
         self.assertEqual(open_position, str(expected["open_position"]).lower())
         self.assertEqual(int(observations), expected["observations"])
+        closed_values = closed_summary.split(",")
+        closed_reference = expected_closed_trades(expected["trades"])
+        self.assertEqual(len(closed_values), len(closed_reference))
+        self.assertEqual(tuple(map(int, closed_values[:3])), closed_reference[:3])
+        for actual, reference_value in zip(closed_values[3:], closed_reference[3:]):
+            if reference_value is None:
+                self.assertEqual(actual, "null")
+            else:
+                self.assert_numbers([actual], [reference_value])
         self.assertEqual(len(trades), len(expected["trades"]))
         for actual, trade in zip(trades, expected["trades"]):
             opened, closed, pnl = actual.split(",")
@@ -93,7 +116,7 @@ class ResearchParity(unittest.TestCase):
         self.compare(bars, fee=0)
         self.compare(bars)
         for fee, expected in ((0, -100), (.001, -104.06)):
-            _, _, _, _, trade = android_results(bars, fee)
+            _, _, _, _, _, trade = android_results(bars, fee)
             self.assert_numbers([trade.split(",")[2]], [expected])
 
     def test_invalid_calendar_and_ohlc(self):

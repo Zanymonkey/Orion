@@ -30,6 +30,12 @@ public final class PriceResearchCheck {
             BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
             if (risk == null) throw new AssertionError("Missing risk metrics");
             System.out.println(risk.volatility() + "," + risk.sharpe() + "," + risk.sortino());
+            List<Double> pnls = new ArrayList<>();
+            for (PriceResearch.Trade trade : test.trades()) pnls.add(trade.pnl());
+            BacktestRisk.ClosedTrades closed = BacktestRisk.closedTrades(pnls);
+            if (closed == null) throw new AssertionError("Missing closed trade metrics");
+            System.out.println(closed.wins() + "," + closed.losses() + "," + closed.flat() + ","
+                    + closed.netPnl() + "," + closed.winRate() + "," + closed.profitFactor());
             for (PriceResearch.Trade trade : test.trades()) {
                 System.out.println(trade.opened() + "," + trade.closed() + "," + trade.pnl());
             }
