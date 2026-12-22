@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-cris-nasdaq-delisting-strategic-review",
+      "published_at": "2026-12-21T14:00:00Z",
+      "title": "Curis : décision de radiation Nasdaq et revue stratégique",
+      "summary": "Le groupe annonce le refus du maintien de sa cotation par le panel Nasdaq, avec suspension prévue à l'ouverture du 22 décembre, malgré un regroupement d'actions de 1 pour 12. Le conseil examine vente, fusion, financement ou cessation d'activité. Risque matériel de liquidité et de continuité pour cette biotech.",
+      "priority": "high",
+      "ticker": "NASDAQ:CRIS",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Curis%2BAnnounces%2BReview%2Bof%2BStrategic%2BAlternatives%2Bto%2BMaximize%2BStockholder%2BValue%2Band%2BReceipt%2Bof%2BNasdaq%2BDelisting%2BDetermination/27499829.html"
+      ],
+      "horizon": "Immédiat à 24 mois",
+      "risks": "Vérifier suspension effective, éventuelle négociation OTC, trésorerie, financement des essais, dilution et recouvrement en cas de liquidation; aucune transaction garantie."
+    },
+    {
       "id": "2026-12-21-seg-solar-tomball-3",
       "published_at": "2026-12-21T14:00:00Z",
       "title": "SEG Solar : projet d'usine photovoltaïque de 4 GW au Texas",

@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T03:58:52Z",
+  "updated_at": "2026-12-22T05:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-22-china-memory-chipmakers-duv-supply-review",
+      "published_at": "2026-12-22T05:28:00Z",
+      "title": "Chine : revue des stocks d'équipements de lithographie des fabricants de mémoires, selon le Financial Times",
+      "summary": "Le 22 décembre, le Financial Times rapporte, sur la foi de deux sources, que la NDRC a convoqué CXMT et YMTC la semaine précédente pour évaluer leurs stocks de machines de lithographie DUV et de pièces de rechange face au nouveau projet américain de contrôle des exportations. Reuters a relayé l'information à 05:28 UTC sans pouvoir la vérifier indépendamment. Si les restrictions sont étendues aux machines et à leur maintenance, la production chinoise de DRAM et NAND pourrait être freinée, avec des effets possibles sur les ventes d'équipements occidentaux et japonais, les prix des mémoires et la substitution locale.",
+      "priority": "high",
+      "ticker": "ASML / NASDAQ:MU (expositions indirectes)",
+      "sources": [
+        "https://www.ft.com/content/c1b84838-575f-4ec2-a9f6-05d81f144bb2",
+        "https://www.streetinsider.com/Reuters/China%2Bsummons%2Bchipmakers%2Bover%2Bthreat%2Bfrom%2Bnew%2BUS%2Bexport%2Bcontrols%2C%2BFT%2Breports/27503571.html"
+      ],
+      "horizon": "6 mois à 3 ans",
+      "risks": "Réunion rapportée mais non confirmée officiellement; Reuters ne l'a pas vérifiée indépendamment. Signature et modalités américaines, alignement des alliés, mesures chinoises, stocks réels et effets sur la production inconnus. Vérifier les communications de la NDRC, les licences DUV, la maintenance et les perspectives DRAM/NAND. Aucun arrêt de production confirmé."
+    },
     {
       "id": "2026-12-22-vlrs-viva-conditional-antitrust-approval",
       "published_at": "2026-12-22T03:38:00Z",
@@ -676,19 +690,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Accords définitifs à négocier, lancements, autorisations, capacité réseau, financement, concurrence et modèle tarifaire; aucun revenu garanti."
-    },
-    {
-      "id": "2026-12-21-cris-nasdaq-delisting-strategic-review",
-      "published_at": "2026-12-21T14:00:00Z",
-      "title": "Curis : décision de radiation Nasdaq et revue stratégique",
-      "summary": "Le groupe annonce le refus du maintien de sa cotation par le panel Nasdaq, avec suspension prévue à l'ouverture du 22 décembre, malgré un regroupement d'actions de 1 pour 12. Le conseil examine vente, fusion, financement ou cessation d'activité. Risque matériel de liquidité et de continuité pour cette biotech.",
-      "priority": "high",
-      "ticker": "NASDAQ:CRIS",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/Curis%2BAnnounces%2BReview%2Bof%2BStrategic%2BAlternatives%2Bto%2BMaximize%2BStockholder%2BValue%2Band%2BReceipt%2Bof%2BNasdaq%2BDelisting%2BDetermination/27499829.html"
-      ],
-      "horizon": "Immédiat à 24 mois",
-      "risks": "Vérifier suspension effective, éventuelle négociation OTC, trésorerie, financement des essais, dilution et recouvrement en cas de liquidation; aucune transaction garantie."
     }
   ]
 }
