@@ -2969,7 +2969,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Full wire list validated before replacing the cache");
             oldest.put("published", first.minusSeconds(499).toString());
             // A valid but very large synthetic payload must retain a newest prefix under the cache cap.
-            String longUrl = "https://example.org/" + "a".repeat(1900);
+            StringBuilder longUrlBuilder = new StringBuilder("https://example.org/");
+            for (int i = 0; i < 1900; i++) longUrlBuilder.append('a');
+            String longUrl = longUrlBuilder.toString();
             for (int i = 0; i < items.length(); i++) items.getJSONObject(i).put("url", longUrl);
             RadarHeadlines.accept(store, healthy, now, () -> true);
             var bounded = RadarHeadlines.cached(store.getAll(), now);
