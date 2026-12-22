@@ -54,6 +54,20 @@ public final class PriceResearchAuditCheck {
                 "Audit formulas reflect original engine");
         check(explanation.contains("pas une preuve d’exactitude") && explanation.contains("pas un ordre"),
                 "No assertion of provider validation or investment instruction");
+        LocalDate day = LocalDate.of(2025, 1, 1);
+        check(PriceResearchAudit.describeClosedTrades(List.of(), "EUR").contains("aucun trade clôturé"), "Empty ledger");
+        var single = List.of(new PriceResearch.Trade(day, day, -1.25));
+        String one = PriceResearchAudit.describeClosedTrades(single, "TWD");
+        check(one.contains("1 / 1") && one.contains("2025-01-01 → 2025-01-01 : -1,25 TWD")
+                && !one.contains("non affichés"), "Single closed trade, exact PnL and currency");
+        var trades = new ArrayList<PriceResearch.Trade>();
+        for (int i = 0; i < 12; i++) trades.add(new PriceResearch.Trade(day.plusDays(i), day.plusDays(i), i - 2.0));
+        String ledger = PriceResearchAudit.describeClosedTrades(trades, "EUR");
+        check(ledger.contains("10 / 12") && ledger.contains("Trades plus anciens non affichés : 2"), "Bounded ledger");
+        check(ledger.contains("2025-01-03 → 2025-01-03 : 0 EUR") && !ledger.contains("2025-01-02")
+                && !ledger.contains("2025-01-01"), "Only latest ten, including flat trade");
+        check(ledger.indexOf("2025-01-12") < ledger.indexOf("2025-01-03") && ledger.contains("frais inclus"), "Newest first, net PnL");
+        check(trades.size() == 12 && trades.get(0).opened().equals(day), "No mutation of engine results");
         System.out.println("ORION_LOCAL_AUDIT_OK");
     }
 }

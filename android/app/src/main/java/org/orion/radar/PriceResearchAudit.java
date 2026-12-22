@@ -40,6 +40,21 @@ final class PriceResearchAudit {
         return body + PROVENANCE;
     }
 
+    /** Bounded local audit view; closed trades are already ordered by execution. */
+    static String describeClosedTrades(java.util.List<PriceResearch.Trade> trades, String currency) {
+        if (trades.isEmpty()) return "\nJournal des trades simulés : aucun trade clôturé.";
+        int shown = Math.min(10, trades.size());
+        StringBuilder report = new StringBuilder("\nJournal simulé : ").append(shown)
+                .append(" / ").append(trades.size()).append(" trades clôturés (les plus récents d’abord, frais inclus)");
+        for (int i = trades.size() - 1; i >= trades.size() - shown; i--) {
+            PriceResearch.Trade trade = trades.get(i);
+            report.append("\n").append(trade.opened()).append(" → ").append(trade.closed())
+                    .append(" : ").append(price(trade.pnl())).append(" ").append(currency);
+        }
+        if (shown < trades.size()) report.append("\nTrades plus anciens non affichés : ").append(trades.size() - shown);
+        return report.toString();
+    }
+
     static String price(double value) {
         if (!Double.isFinite(value)) return "—";
         if (value == 0.0) return "0";

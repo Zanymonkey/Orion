@@ -60,3 +60,14 @@ Candidat distribution code 6 distinct inchangé, CI push 50656459130 réussie ;
 aucune signature durable ni essai physique vérifié. Pas d’alerte automatique TWSE brute.
 Suite : contrôler la CI push exacte de ce candidat, revoir diff et conflits avant
 fusion, puis CI main ; poursuivre la distribution unique séparément. V1 non livrée.
+
+
+## 22 décembre 2026 — journal local des trades simulés (candidat)
+
+PR #217 déjà intégrée sur `e07cec7429187b2d2c3ada04a82962b1079338a3`. CI exacte push [51027402568](https://github.com/Zanymonkey/Orion/actions/runs/51027402568) et CI main [51032968995](https://github.com/Zanymonkey/Orion/actions/runs/51032968995) réussies : parité Java/Python, lint, compilation, signature jetable, émulateurs API 26/35, widget et continuité de mise à jour. Aucun PR ouvert au relevé initial ; six workflows relus.
+
+Le rapport affiche les dix derniers trades simulés clôturés avec dates d’entrée et sortie, PnL net dans la devise du fichier, ordre du plus récent au plus ancien et compteur explicite des trades non affichés. L’absence de trades est expliquée. Le journal est local, borné, sans nouvelle collecte ni modification du moteur, des seuils, du portefeuille réel ou du candidat de distribution. Les statistiques agrégées continuent à inclure tous les trades clôturés. Six assertions locales réussies sur la méthode isolée avec record Trade identique, cible Java 17 ; tests intégrés et instrumentation à confirmer en CI exacte. Git direct DNS indisponible, Gradle et ADB absents ; aucun essai physique.
+
+Radar planifié [51016852039](https://github.com/Zanymonkey/Orion/actions/runs/51016852039) réussi à 09:00 UTC, 329 titres, SEC 40, 4/5 sources, GlobeNewswire 403 et pause jusqu’à 23:00:29 UTC ; TWSE indépendant [50854059808](https://github.com/Zanymonkey/Orion/actions/runs/50854059808) réussi le 21 décembre. Cadence planifiée irrégulière. 302 artefacts recensés, quota global inaccessible. Dépôt public, runners standards, aucune dépense, nouvelle permission, dépendance, horaire, rétention ou publication de données. Documentation de gratuité : https://docs.github.com/en/actions/concepts/billing-and-usage.
+
+Candidat distribution code 6 `73175a65cc78af1fb262879b4c39546b67416c4a` intact, CI push [50656459130](https://github.com/Zanymonkey/Orion/actions/runs/50656459130) réussie. Aucune release GitHub ni nouvelle preuve accessible de signature durable ou essai physique. Poste privé approuvé sous garde du propriétaire ou signature locale requis ; jamais de transmission de clé ou mot de passe, aucun dossier concurrent ni désinstallation. Aucune alerte automatique TWSE brute. Suite : contrôler diff, conflits et CI exacte du nouveau candidat, puis main ; poursuivre la distribution unique séparément. V1 non livrée.
