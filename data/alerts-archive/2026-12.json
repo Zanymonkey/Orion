@@ -2,6 +2,73 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-mgrx-grand-assets-loi",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Mangoceuticals : projet de rapprochement avec Grand Assets",
+      "summary": "Lettre d'intention avec ACON pour acquérir son fabricant de connecteurs Grand Assets par échange d'actions donnant le contrôle aux actionnaires d'ACON. Selon les comptes audités examinés par MGRX, la cible a réalisé 115,6 M USD de ventes en 2025. Dépôt de 15 M USD de titres prévu à la signature définitive; diversification potentielle vers les interconnexions industrielles.",
+      "priority": "medium",
+      "ticker": "NASDAQ:MGRX / TWSE:3710",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Mangoceuticals%2BSigns%2BLetter%2Bof%2BIntent%2Bwith%2BACON%2BHolding%2C%2BInc.%2Bto%2Bacquire%2BGrand%2BAssets%2C%2Ban%2BInterconnect%2BManufacturer%2Bwith%2BUS%24115.6%2BMillion%2Bin%2B2025%2BRevenue/27499537.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Accord définitif absent, changement de contrôle et dilution, approbation Nasdaq, données de la cible à vérifier, exposition Chine et Laos."
+    },
+    {
+      "id": "2026-12-21-stke-sol-sale-debt",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "SOL Strategies : cession de SOL pour rembourser la dette",
+      "summary": "Cession de 70 000 SOL pour environ 4,028 M USD afin de financer des remboursements de dette, dont 2,5 M USD de convertible, et dernière échéance Houdini. Solde annoncé de 302 000 SOL. Programme d'émission au marché arrêté à compter du 28 décembre.",
+      "priority": "medium",
+      "ticker": "NASDAQ:STKE / CSE:HODL",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/SOL%2BStrategies%2BTerminates%2BAt-The-Market%2BEquity%2BProgram%2Band%2BSells%2B70%2C000%2BSOL%2Bfor%2BApproximately%2BUS%244.03%2BMillion/27499613.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Remboursements effectifs, volatilité du SOL, liquidité, dette résiduelle et revenus de staking; réduction de l'exposition au SOL."
+    },
+    {
+      "id": "2026-12-21-upxi-debt-warrants",
+      "published_at": "2026-12-21T13:30:00Z",
+      "title": "Upexi : conversion de 16,4 M USD de dette",
+      "summary": "Accord d'échange de 16,4 M USD de dette contre des bons préfinancés donnant droit à 32 415 889 actions. Gain comptable attendu de 6,3 M USD, sans apport de liquidités correspondant. Réduit la dette au prix d'une dilution potentielle.",
+      "priority": "medium",
+      "ticker": "NASDAQ:UPXI",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Upexi%2C%2BInc.%2BAnnounces%2BExtinguishment%2Bof%2B~%2416.4%2BMillion%2Bof%2BDebt/27499539.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Capital dilué, réalisation de l'échange, dette résiduelle, volatilité des actifs numériques et liquidité."
+    },
+    {
+      "id": "2026-12-21-sana-sc451-ind-financing",
+      "published_at": "2026-12-21T13:18:00Z",
+      "title": "Sana Biotechnology : autorisation d'essai SC451 et financement de 100 M USD",
+      "summary": "La FDA a autorisé selon Sana le démarrage d'un essai de phase 1/2 de cellules d'îlots pancréatiques SC451 pour le diabète de type 1; premier site ouvert. Placement de 100 M USD bruts annoncé séparément à 13:13 UTC, horizon de trésorerie attendu en 2028. Preuve de concept visée en 2027, non démontrée pour SC451.",
+      "priority": "high",
+      "ticker": "NASDAQ:SANA",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Sana%2BBiotechnology%2BAnnounces%2BFDA%2BClearance%2Bof%2BInvestigational%2BNew%2BDrug%2BApplication%2Bfor%2BSC451%2C%2Ba%2BHypoimmune%2BPancreatic%2BIslet%2BCell%2BTherapy%3B%2BActivation%2Bof%2BFirst%2BClinical%2BSite%3B%2BInitiation%2Bof%2BPhase%2B12%2BStu/27499483.html",
+        "https://www.streetinsider.com/Globe%2BNewswire/Sana%2BBiotechnology%2BAnnounces%2BExecution%2Bof%2B%24100%2BMillion%2BEquity%2BFinancing/27499455.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Sécurité, efficacité, persistance des cellules, industrialisation, dilution et clôture du financement; autorisation d'essai et non de commercialisation."
+    },
+    {
+      "id": "2026-12-21-cars-capital-one-acquisition",
+      "published_at": "2026-12-21T13:00:00Z",
+      "title": "Capital One / Cars.com : accord de rachat de 993 M USD",
+      "summary": "Accord définitif en numéraire à 17 USD par action Cars.com, soit environ 993 M USD de valeur des fonds propres. Intégration de la plateforme automobile au financement et aux logiciels des concessionnaires; clôture envisagée au T1 2027, sous conditions.",
+      "priority": "high",
+      "ticker": "NYSE:COF / NYSE:CARS",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261221129816/en/",
+        "https://www.streetinsider.com/Business%2BWire/Capital%2BOne%2Bto%2BAcquire%2BCars.com/27499280.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Autorisations concurrence américaines et canadiennes, apport de la majorité des titres, intégration et synergies non garanties."
+    },
+    {
       "id": "2026-12-21-klng-five-year-subsea-contract",
       "published_at": "2026-12-21T12:40:00Z",
       "title": "KOIL Energy : contrat sous-marin de cinq ans",

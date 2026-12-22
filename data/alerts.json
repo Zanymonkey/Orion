@@ -1,7 +1,75 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T00:59:07Z",
+  "updated_at": "2026-12-22T01:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-22-australia-cyber-supply-chain-cabinet",
+      "published_at": "2026-12-22T01:52:00Z",
+      "title": "Australie : stabilisation partielle des approvisionnements après la vague de cyberattaques",
+      "summary": "Après une réunion des dirigeants fédéraux et régionaux, le gouvernement annonce une amélioration des approvisionnements de Woolworths malgré des pénuries locales et une activité en ligne toujours interrompue. Les attaques touchent plusieurs secteurs; l'agence de renseignement cyber privilégie des groupes criminels et ne voit pas de stratégie délibérée visant le pays. Signal de risque opérationnel et de besoins de résilience numérique.",
+      "priority": "medium",
+      "ticker": "ASX:WOW",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Australias%2BAlbanese%2Bvows%2Bto%2Bprotect%2Bsupply%2Bchains%2Bamid%2Bwave%2Bof%2Bcyberattacks/27503468.html",
+        "https://www.news.com.au/technology/online/hacking/tony-burke-warns-holiday-staffing-levels-raise-risk-of-crippling-australian-cyber-attacks/news-story/de086aaab52fb47041f46110d2bd9217"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vague initiale déjà connue; nouvelle information limitée au bilan gouvernemental et à la stabilisation partielle. Vérifier reprise des ventes en ligne, pertes financières, assurance et mesures de cybersécurité; aucun contrat fournisseur garanti."
+    },
+    {
+      "id": "2026-12-22-korea-mofe-2027-outlook",
+      "published_at": "2026-12-22T01:37:00Z",
+      "title": "Corée du Sud : prévision gouvernementale de croissance 2027 relevée à 3,9 %",
+      "summary": "Le ministère des Finances relève sa prévision de croissance 2027 de 2,2 % à 3,9 % et celle de 2026 de 3,0 % à 3,8 %, selon Reuters. Il prévoit des mesures pour l'emploi, le financement des ménages et PME et le logement. Le cycle des semi-conducteurs soutient les exportations tandis que la demande intérieure reste fragile; inflation 2027 anticipée à 2,4 % contre 2,2 % auparavant.",
+      "priority": "medium",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/South%2BKorea%2Bsees%2Bstronger%2Beconomic%2Bgrowth%2Bnext%2Byear,%2Baims%2Bto%2Btarget%2Binequality/27503454.html",
+        "https://english.mofe.go.kr/gn/selectTbGraphicNewsDtl.do?boardCd=G0001&seq=4380"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Prévisions non réalisées; concentration sur les puces IA, restrictions américaines, inflation, taux, change et demande intérieure. Vérifier publication ministérielle intégrale et exécution budgétaire."
+    },
+    {
+      "id": "2026-12-22-sony-tamron-withdrawal-confirmed",
+      "published_at": "2026-12-22T01:06:00Z",
+      "title": "Sony / Tamron : confirmation de l'abandon du projet de rachat",
+      "summary": "Reuters rapporte le 22 décembre la confirmation par les sociétés du retrait de la proposition non contraignante de Sony, faute d'accord sur la création de valeur. La rumeur avait été publiée par Nikkei le 21 décembre; la confirmation est nouvelle. Disparition du catalyseur de rachat pour Tamron, maintien potentiel de son indépendance comme fournisseur de plusieurs fabricants.",
+      "priority": "medium",
+      "ticker": "TSE:6758 / TSE:7740",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Sony%2Bpulls%2Bbid%2Bfor%2BJapanese%2Blens%2Bmaker%2BTamron/27503407.html",
+        "https://in.marketscreener.com/news/sony-pulls-bid-for-japanese-lens-maker-tamron-nikkei-reports-ce7850d3db8ef52d"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Pression sur les coûts des composants, concurrence et évolution de la participation de Sony; vérifier communiqués originaux et stratégie autonome de Tamron. Aucun autre acquéreur confirmé."
+    },
+    {
+      "id": "2026-12-22-fwtc-debt-settlement-proposal",
+      "published_at": "2026-12-22T01:00:00Z",
+      "title": "Forward Water Technologies : conversion de près de 1,2 M CAD de dette en titres proposée",
+      "summary": "Le spécialiste canadien de l'osmose directe propose d'éteindre 1 195 606 CAD de principal et intérêts par émission de 23 912 110 actions et 11 956 058 bons. L'opération préserverait la trésorerie et allégerait le passif sans apporter de nouveaux fonds. Clôture envisagée en janvier 2027.",
+      "priority": "medium",
+      "ticker": "TSXV:FWTC",
+      "sources": [
+        "https://www.streetinsider.com/ACCESS+Newswire/Forward+Water+Technologies+Announces+Proposed+$1.2+Million+Debt+Settlement/27503392.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Accord des créanciers et autorisation TSXV nécessaires, participation de parties liées, dilution et absence de preuve de rentabilité commerciale. Vérifier clôture, trésorerie et contrats industriels."
+    },
+    {
+      "id": "2026-12-22-sxtp-offering-delisting-risk",
+      "published_at": "2026-12-22T01:00:00Z",
+      "title": "60 Degrees Pharmaceuticals : financement inférieur aux besoins et risque de radiation",
+      "summary": "Fixation d'une émission de 1 600 006 actions ou bons préfinancés pour environ 1,2 M USD bruts, plus deux séries de bons susceptibles de rapporter 2,4 M USD uniquement si exercés en numéraire. Le S-1 du 16 décembre indiquait des besoins de 4 M USD sur six mois et 6 M USD en 2027, avec audience Nasdaq le 7 janvier 2027. Le financement réduit la tension immédiate sans résoudre le risque de continuité.",
+      "priority": "high",
+      "ticker": "NASDAQ:SXTP",
+      "sources": [
+        "https://www.stocktitan.net/news/SXTP/60-degrees-pharmaceuticals-announces-pricing-of-up-to-3-6-million-lpp3gpspp9mh.html",
+        "https://www.sec.gov/Archives/edgar/data/1946563/000121390026129951/ea0314856-s1_60degrees.htm"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Clôture prévue le 23 décembre sous conditions; dilution majeure, bons non garantis, exigences de cotation non satisfaites selon le S-1, risque de restructuration et de perte totale. Vérifier produit net, prospectus définitif et décision Nasdaq."
+    },
     {
       "id": "2026-12-22-cgm-miminiska-financing-close",
       "published_at": "2026-12-22T00:43:00Z",
@@ -618,73 +686,6 @@
       ],
       "horizon": "2–7 ans",
       "risks": "Volumes et calendriers définitifs, marges, dépenses de capacité, dépendance aux budgets publics; 950 M USD n'est pas un nouveau contrat unique."
-    },
-    {
-      "id": "2026-12-21-mgrx-grand-assets-loi",
-      "published_at": "2026-12-21T13:30:00Z",
-      "title": "Mangoceuticals : projet de rapprochement avec Grand Assets",
-      "summary": "Lettre d'intention avec ACON pour acquérir son fabricant de connecteurs Grand Assets par échange d'actions donnant le contrôle aux actionnaires d'ACON. Selon les comptes audités examinés par MGRX, la cible a réalisé 115,6 M USD de ventes en 2025. Dépôt de 15 M USD de titres prévu à la signature définitive; diversification potentielle vers les interconnexions industrielles.",
-      "priority": "medium",
-      "ticker": "NASDAQ:MGRX / TWSE:3710",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Mangoceuticals%2BSigns%2BLetter%2Bof%2BIntent%2Bwith%2BACON%2BHolding%2C%2BInc.%2Bto%2Bacquire%2BGrand%2BAssets%2C%2Ban%2BInterconnect%2BManufacturer%2Bwith%2BUS%24115.6%2BMillion%2Bin%2B2025%2BRevenue/27499537.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Accord définitif absent, changement de contrôle et dilution, approbation Nasdaq, données de la cible à vérifier, exposition Chine et Laos."
-    },
-    {
-      "id": "2026-12-21-stke-sol-sale-debt",
-      "published_at": "2026-12-21T13:30:00Z",
-      "title": "SOL Strategies : cession de SOL pour rembourser la dette",
-      "summary": "Cession de 70 000 SOL pour environ 4,028 M USD afin de financer des remboursements de dette, dont 2,5 M USD de convertible, et dernière échéance Houdini. Solde annoncé de 302 000 SOL. Programme d'émission au marché arrêté à compter du 28 décembre.",
-      "priority": "medium",
-      "ticker": "NASDAQ:STKE / CSE:HODL",
-      "sources": [
-        "https://www.streetinsider.com/Newsfile/SOL%2BStrategies%2BTerminates%2BAt-The-Market%2BEquity%2BProgram%2Band%2BSells%2B70%2C000%2BSOL%2Bfor%2BApproximately%2BUS%244.03%2BMillion/27499613.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Remboursements effectifs, volatilité du SOL, liquidité, dette résiduelle et revenus de staking; réduction de l'exposition au SOL."
-    },
-    {
-      "id": "2026-12-21-upxi-debt-warrants",
-      "published_at": "2026-12-21T13:30:00Z",
-      "title": "Upexi : conversion de 16,4 M USD de dette",
-      "summary": "Accord d'échange de 16,4 M USD de dette contre des bons préfinancés donnant droit à 32 415 889 actions. Gain comptable attendu de 6,3 M USD, sans apport de liquidités correspondant. Réduit la dette au prix d'une dilution potentielle.",
-      "priority": "medium",
-      "ticker": "NASDAQ:UPXI",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Upexi%2C%2BInc.%2BAnnounces%2BExtinguishment%2Bof%2B~%2416.4%2BMillion%2Bof%2BDebt/27499539.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Capital dilué, réalisation de l'échange, dette résiduelle, volatilité des actifs numériques et liquidité."
-    },
-    {
-      "id": "2026-12-21-sana-sc451-ind-financing",
-      "published_at": "2026-12-21T13:18:00Z",
-      "title": "Sana Biotechnology : autorisation d'essai SC451 et financement de 100 M USD",
-      "summary": "La FDA a autorisé selon Sana le démarrage d'un essai de phase 1/2 de cellules d'îlots pancréatiques SC451 pour le diabète de type 1; premier site ouvert. Placement de 100 M USD bruts annoncé séparément à 13:13 UTC, horizon de trésorerie attendu en 2028. Preuve de concept visée en 2027, non démontrée pour SC451.",
-      "priority": "high",
-      "ticker": "NASDAQ:SANA",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Sana%2BBiotechnology%2BAnnounces%2BFDA%2BClearance%2Bof%2BInvestigational%2BNew%2BDrug%2BApplication%2Bfor%2BSC451%2C%2Ba%2BHypoimmune%2BPancreatic%2BIslet%2BCell%2BTherapy%3B%2BActivation%2Bof%2BFirst%2BClinical%2BSite%3B%2BInitiation%2Bof%2BPhase%2B12%2BStu/27499483.html",
-        "https://www.streetinsider.com/Globe%2BNewswire/Sana%2BBiotechnology%2BAnnounces%2BExecution%2Bof%2B%24100%2BMillion%2BEquity%2BFinancing/27499455.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Sécurité, efficacité, persistance des cellules, industrialisation, dilution et clôture du financement; autorisation d'essai et non de commercialisation."
-    },
-    {
-      "id": "2026-12-21-cars-capital-one-acquisition",
-      "published_at": "2026-12-21T13:00:00Z",
-      "title": "Capital One / Cars.com : accord de rachat de 993 M USD",
-      "summary": "Accord définitif en numéraire à 17 USD par action Cars.com, soit environ 993 M USD de valeur des fonds propres. Intégration de la plateforme automobile au financement et aux logiciels des concessionnaires; clôture envisagée au T1 2027, sous conditions.",
-      "priority": "high",
-      "ticker": "NYSE:COF / NYSE:CARS",
-      "sources": [
-        "https://www.businesswire.com/news/home/20261221129816/en/",
-        "https://www.streetinsider.com/Business%2BWire/Capital%2BOne%2Bto%2BAcquire%2BCars.com/27499280.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Autorisations concurrence américaines et canadiennes, apport de la majorité des titres, intégration et synergies non garanties."
     }
   ]
 }
