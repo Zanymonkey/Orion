@@ -6,7 +6,25 @@ import java.util.List;
 final class BacktestRisk {
     record Metrics(double volatility, double downside, Double sharpe, Double sortino) {}
 
+    record ClosedTrades(int wins, int losses, int flat, double netPnl, Double winRate, Double profitFactor) {}
+
     private BacktestRisk() {}
+
+    /** Closed simulated trades only: PnL already includes entry and exit fees. */
+    static ClosedTrades closedTrades(List<Double> pnl) {
+        if (pnl == null) return null;
+        int wins = 0, losses = 0, flat = 0;
+        double gains = 0, lossesAmount = 0;
+        for (Double value : pnl) {
+            if (value == null || !Double.isFinite(value)) return null;
+            if (value > 0) { wins++; gains += value; }
+            else if (value < 0) { losses++; lossesAmount -= value; }
+            else flat++;
+            if (!Double.isFinite(gains) || !Double.isFinite(lossesAmount)) return null;
+        }
+        return new ClosedTrades(wins, losses, flat, gains - lossesAmount,
+                pnl.isEmpty() ? null : (double) wins / pnl.size(), ratio(gains, lossesAmount));
+    }
 
     static Metrics calculate(List<Double> equity) {
         if (equity == null || equity.size() < 3) return null;

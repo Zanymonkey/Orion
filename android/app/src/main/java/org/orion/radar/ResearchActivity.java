@@ -574,6 +574,21 @@ public final class ResearchActivity extends Activity {
                     .append(" · Position finale : ").append(test.openPosition() ? "ouverte" : "aucune")
                     .append("\nEntrée à l’ouverture suivante. Stop prioritaire si les deux seuils sont touchés dans la séance. "
                             + "Aucun modèle de spread ni de liquidité.");
+            List<Double> closedPnl = new java.util.ArrayList<>();
+            for (PriceResearch.Trade trade : test.trades()) closedPnl.add(trade.pnl());
+            BacktestRisk.ClosedTrades closed = BacktestRisk.closedTrades(closedPnl);
+            if (closed != null) {
+                report.append("\nTrades gagnants / perdants / neutres : ").append(closed.wins())
+                        .append(" / ").append(closed.losses()).append(" / ").append(closed.flat())
+                        .append("\nRésultat net des trades clôturés : ").append(price(closed.netPnl()))
+                        .append(" ").append(data.currency())
+                        .append("\nTaux de réussite (sur tous les trades clôturés) : ")
+                        .append(closed.winRate() == null ? "—" : percent(closed.winRate()))
+                        .append(" · Facteur de profit : ")
+                        .append(closed.profitFactor() == null ? "—" : price(closed.profitFactor()))
+                        .append("\nFrais inclus ; position finale ouverte exclue de ces statistiques. ")
+                        .append("Facteur de profit = gains / pertes absolues ; indéfini sans perte ou hors plage numérique.");
+            } else report.append("\nStatistiques des trades clôturés indisponibles.");
             if (risk != null) {
                 report.append("\nVolatilité / risque baissier par observation importée : ")
                         .append(percent(risk.volatility())).append(" / ").append(percent(risk.downside()))
