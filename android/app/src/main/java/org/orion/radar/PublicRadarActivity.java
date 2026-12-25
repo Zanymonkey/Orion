@@ -7,6 +7,8 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -17,6 +19,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Offline access to the already collected public titles, never a financial recommendation. */
 public final class PublicRadarActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
@@ -25,6 +29,14 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private LinearLayout entries;
     private EditText search;
     private int page;
+    private List<String> renderedStatus = List.of();
+    private final Handler foreground = new Handler(Looper.getMainLooper());
+    private final Runnable freshnessTick = new Runnable() {
+        @Override public void run() {
+            refreshFreshness(Instant.now());
+            foreground.postDelayed(this, 60_000);
+        }
+    };
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -77,9 +89,12 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         super.onStart();
         cache.registerOnSharedPreferenceChangeListener(this);
         render();
+        foreground.removeCallbacks(freshnessTick);
+        foreground.postDelayed(freshnessTick, 60_000);
     }
 
     @Override protected void onStop() {
+        foreground.removeCallbacks(freshnessTick);
         cache.unregisterOnSharedPreferenceChangeListener(this);
         super.onStop();
     }
@@ -89,23 +104,39 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     }
 
     private void render() {
-        entries.removeAllViews();
-        Instant now = Instant.now();
+        renderAt(Instant.now(), false);
+    }
+
+    // Only re-evaluate the local display: no network request or background job.
+    // Avoid replacing article views on ordinary ticks, preserving reading and focus.
+    void refreshFreshness(Instant now) {
+        renderAt(now, true);
+    }
+
+    private void renderAt(Instant now, boolean onlyIfStatusChanged) {
         var snapshot = cache.getAll();
-        label(entries, WidgetStatus.radarCachedSummary(snapshot, now)
+        List<String> status = new ArrayList<>();
+        status.add(WidgetStatus.radarCachedSummary(snapshot, now)
                 + WidgetStatus.refreshFailureSuffix(snapshot.get("radar_error")));
-        label(entries, RadarHealth.details(snapshot.get("radar_sources"), snapshot.get("radar_date"), now));
+        status.add(RadarHealth.details(snapshot.get("radar_sources"), snapshot.get("radar_date"), now));
         if (AlertPolicy.hasRefreshError(snapshot.get(RadarHeadlines.ERROR)))
-            label(entries, "Dernière mise à jour des titres en échec ; copie précédente si disponible.");
+            status.add("Dernière mise à jour des titres en échec ; copie précédente si disponible.");
         RadarHeadlines.Bulletin bulletin = RadarHeadlines.cached(snapshot, now);
         if (bulletin == null) {
+            status.add("Aucune copie de titres exploitable sur cet appareil.");
+        } else {
+            status.add("Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
+            String notice = WidgetStatus.radarHeadlineNotice(bulletin.checked(), snapshot.get("radar_date"), now);
+            if (!notice.isEmpty()) status.add(notice);
+        }
+        if (onlyIfStatusChanged && status.equals(renderedStatus)) return;
+        renderedStatus = status;
+        entries.removeAllViews();
+        for (String line : status) label(entries, line);
+        if (bulletin == null) {
             page = 0;
-            label(entries, "Aucune copie de titres exploitable sur cet appareil.");
             return;
         }
-        label(entries, "Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
-        String notice = WidgetStatus.radarHeadlineNotice(bulletin.checked(), snapshot.get("radar_date"), now);
-        if (!notice.isEmpty()) label(entries, notice);
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
         else label(entries, bulletin.headlines().size() + " titres disponibles en cache (maximum 500, dans la limite de taille). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());

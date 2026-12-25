@@ -3049,6 +3049,22 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !containsText(content, "Synthetic radar title 0")
                         && containsText(content, "Titres conservés d’un contrôle antérieur"),
                         "Next page stays local and preserves freshness notice");
+                // A foreground age tick is independent of the network and cache writes.
+                PublicRadarActivity radarScreen = (PublicRadarActivity) opened;
+                android.widget.Button unchanged = findButton(content, "Page précédente");
+                radarScreen.refreshFreshness(now);
+                check(findButton(content, "Page précédente") == unchanged,
+                        "Unchanged age tick preserves the existing article views");
+                radarScreen.refreshFreshness(now.plusSeconds(4 * 3600));
+                check(containsText(content, "Copie locale du bulletin : Périmé")
+                        && containsText(content, "Titres 51 à 100 sur 500")
+                        && containsText(content, "Synthetic radar title 99")
+                        && field.getText().toString().equals("fixture"),
+                        "Foreground age transition preserves search and page without a new fetch");
+                radarScreen.refreshFreshness(now);
+                check(!containsText(content, "Copie locale du bulletin : Périmé")
+                        && containsText(content, "Titres 51 à 100 sur 500"),
+                        "A clock correction recomputes freshness in place");
                 findButton(content, "Page précédente").performClick();
                 check(containsText(content, "Titres 1 à 50 sur 500")
                         && containsText(content, "Synthetic radar title 0"), "Previous page restores first titles");
