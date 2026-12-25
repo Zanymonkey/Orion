@@ -1,7 +1,92 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T09:58:52Z",
+  "updated_at": "2026-12-25T22:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-25-ukraine-holiday-truce-us-monitoring",
+      "published_at": "2026-12-25T17:31:00Z",
+      "title": "Ukraine : première trêve de Noël largement respectée selon le commandement américain",
+      "summary": "Le 25 décembre, le commandement européen américain a indiqué qu'aucune frappe majeure à longue portée n'avait été signalée depuis le début de la trêve, malgré des violations alléguées. Les dirigeants européens ont demandé le 24 décembre une pause continue jusqu'au 8 janvier. Une désescalade durable pourrait réduire la prime de risque sur l'énergie et soutenir la reconstruction, mais les pauses temporaires ne constituent pas un accord de paix.",
+      "priority": "medium",
+      "sources": [
+        "https://theprint.in/world/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire/3136691/",
+        "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier la prolongation effective, le mécanisme de surveillance, les prochaines pauses, les frappes contre les infrastructures et les conditions d'un accord durable. Aucune levée de sanctions acquise."
+    },
+    {
+      "id": "2026-12-25-japan-fy2027-record-budget-approved",
+      "published_at": "2026-12-25T00:19:00Z",
+      "title": "Japon : adoption gouvernementale d'un budget 2027 record",
+      "summary": "Le cabinet japonais a approuvé le 25 décembre un projet de budget de 151 700 milliards JPY pour l'exercice 2027, avec 39 500 milliards de nouvelles émissions obligataires et environ 34 700 milliards de service de la dette. Les dépenses d'investissement et de défense soutiennent potentiellement l'industrie locale, tandis que le coût du financement et les arbitrages des investisseurs japonais pourraient affecter les obligations mondiales.",
+      "priority": "high",
+      "sources": [
+        "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/index.html",
+        "https://www.mof.go.jp/about_mof/mof_budget/budget/fy2027/20261225.html",
+        "https://sa.marketscreener.com/news/japan-s-cabinet-approves-record-budget-raising-sustainability-questions-ce7959dbdb81f523"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vote parlementaire, recettes fiscales projetées, inflation, taux de la BoJ, adjudications des JGB et évolution du yen. Une partie de la hausse budgétaire résulte d'un changement de périmètre des dépenses."
+    },
+    {
+      "id": "2026-12-24-us-china-truce-extension-chip-bill-sign-intent",
+      "published_at": "2026-12-24T19:03:00Z",
+      "title": "États-Unis–Chine : trêve commerciale prolongée, nouvelles restrictions sur les puces envisagées",
+      "summary": "Les deux pays ont confirmé une prolongation de la trêve jusqu'au 10 juillet 2027, préservant notamment l'accès américain aux minerais critiques. Le 24 décembre, Donald Trump a déclaré vouloir signer le texte voté par le Congrès renforçant les contrôles à l'exportation de puces avancées. La détente tarifaire réduit un risque pour les chaînes industrielles, mais les restrictions technologiques et une possible riposte chinoise créent un risque distinct pour les fabricants de puces et d'équipements.",
+      "priority": "high",
+      "ticker": "NASDAQ:NVDA / NASDAQ:AMD / AMS:ASML (expositions indicatives)",
+      "sources": [
+        "https://www.investing.com/news/world-news/us-and-china-agree-on-6month-extension-of-busan-trade-pact-5102970",
+        "https://apnews.com/article/35c0c1d24eaae230333cc930de3d7061",
+        "https://ca.finance.yahoo.com/news/trump-administration-says-us-china-213004027.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Signature et date d'application non confirmées, périmètre des licences, riposte chinoise sur minerais ou équipements, durée limitée de la trêve. Vérifier les textes officiels et l'exposition géographique réelle des entreprises."
+    },
+    {
+      "id": "2026-12-24-oman-tanker-tug-ukmto-attacks",
+      "published_at": "2026-12-24T10:11:00Z",
+      "title": "Golfe d'Oman : nouveaux incidents maritimes confirmés par UKMTO",
+      "summary": "Le 24 décembre, UKMTO a signalé un pétrolier touché par un projectile non identifié et a précisé qu'un autre incident concernait un remorqueur attaché à un pétrolier. La répétition des incidents peut renchérir le fret, les assurances et l'approvisionnement en pétrole et GNL, avec effets sur l'inflation et les marges des industries énergivores. Les allégations iraniennes sur les mines ne sont pas confirmées indépendamment.",
+      "priority": "high",
+      "sources": [
+        "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_268-26.pdf?rev=114e111d28004b86b2c7418dc00a7b02",
+        "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26-update_001.pdf",
+        "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+        "https://www.thenationalnews.com/news/mena/2026/12/25/live-iran-war-tanker-strikes-iraq-damage-shipping/"
+      ],
+      "horizon": "3–18 mois",
+      "risks": "Attribution et nature des projectiles inconnues, perturbation durable des volumes non établie. Vérifier transits, chargements de GNL, primes d'assurance et éventuelles mesures diplomatiques."
+    },
+    {
+      "id": "2026-12-24-liberty-gold-black-pine-financing",
+      "published_at": "2026-12-24T03:47:00Z",
+      "title": "Liberty Gold : accords de financement stratégique et dette proposée pour Black Pine",
+      "summary": "Le 23 décembre à 22 h 47 ET, Liberty Gold a annoncé des accords de souscription de 32 M USD et une lettre de mission avec Macquarie pour une dette senior garantie proposée de 300 M USD. Les fonds propres envisagés soutiennent l'ingénierie et les permis du projet aurifère Black Pine en Idaho. La dette reste non contraignante et n'est pas acquise.",
+      "priority": "medium",
+      "ticker": "TSX:LGD / OTCQX:LGDTF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/24/3427194/0/en/liberty-gold-announces-us-32-million-in-strategic-investments-and-appointment-of-macquarie-as-lead-debt-arranger-for-a-us-300-million-project-finance-facility.html",
+        "https://thedeepdive.ca/macquarie-backs-liberty-gold-with-equity-stake-and-proposed-us300-million-debt-package/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Clôture des fonds propres attendue en janvier 2027, dilution par titres et warrants, approbation crédit et documentation définitive attendues au T1 2027, permis, capex et prix de l'or."
+    },
+    {
+      "id": "2026-12-23-calidi-cld001-placement-license-effective",
+      "published_at": "2026-12-23T21:50:00Z",
+      "title": "Calidi Biotherapeutics : placement de 20 M USD clôturé et licence CLD-001 effective",
+      "summary": "Le 23 décembre, Calidi a confirmé la clôture du financement de 20 M USD bruts et l'entrée en vigueur de la licence mondiale exclusive de CLD-001, thérapie cellulaire expérimentale pour l'ischémie chronique menaçant un membre. Le financement permet de poursuivre le développement et de préparer une phase III, sans garantir le succès clinique ni couvrir nécessairement tous les besoins futurs.",
+      "priority": "medium",
+      "ticker": "NYSE American:CLDI",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/23/3427147/0/en/calidi-biotherapeutics-announces-closing-of-20-million-private-placement.html?utm_medium%E2%80%A6=undefinedpage%2F3%2F",
+        "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-ex99_1.htm"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Dilution par actions et warrants préfinancés, trésorerie disponible, initiation et résultats de phase III, autorisations réglementaires et financement additionnel."
+    },
     {
       "id": "2026-12-22-kongsberg-automotive-bond-call-condition-satisfied",
       "published_at": "2026-12-22T09:17:00Z",
@@ -609,92 +694,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Marge brute trimestrielle en recul de 36,8 % à 33,1 %, carnet de commandes de 16,6 M USD au 21 décembre contre 17,1 M USD fin octobre, conversion commerciale et liquidité du titre."
-    },
-    {
-      "id": "2026-12-21-twl-origin-cyber-incident",
-      "published_at": "2026-12-21T20:20:00Z",
-      "title": "TradeWindow : incident cyber sur la plateforme Origin",
-      "summary": "Reuters rapporte le 21 décembre à 20 h 20 UTC (22 décembre en Nouvelle-Zélande) la divulgation d'un incident survenu du 15 au 17 décembre, touchant 2 443 dossiers utilisateurs. Selon l'entreprise, l'accès non autorisé est contenu et aucune donnée financière ou carte bancaire client n'a été consultée. Risque de coûts de remédiation et de perte de confiance pour ce petit éditeur de logiciels de commerce international, qui a annoncé 9,8 M NZD de revenus récurrents annualisés et une perte nette semestrielle de 0,7 M NZD en novembre.",
-      "priority": "medium",
-      "ticker": "NZX:TWL / ASX:TWL",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/New%2BZealand%27s%2BTrade%2BWindow%2Bsays%2Bcyber%2Bincident%C2%A0exposed%2B2%2C443%2Buser%2Brecords/27501781.html",
-        "https://www.nzx.com/announcements/484458",
-        "https://www.nzx.com/companies/TWL/analysis"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquête en cours; coûts, attrition client, responsabilité réglementaire, couverture assurance et impact sur le retour à l'équilibre non chiffrés. Le communiqué original de l'incident n'a pas été retrouvé; Reuters relaie les déclarations de l'entreprise."
-    },
-    {
-      "id": "2026-12-21-phia-respironics-doj-final-settlement",
-      "published_at": "2026-12-21T20:11:00Z",
-      "title": "Philips : finalisation de l'accord fédéral Respironics aux États-Unis",
-      "summary": "Philips annonce la finalisation des accords pénal et civil liés au rappel de 2021. Montant total d'environ 335 M USD hors intérêts, déjà provisionné à hauteur de 288 M EUR au T3 2026. La conclusion réduit une incertitude juridique sans constituer une économie nouvelle ni autoriser la reprise des ventes américaines. Le volet pénal comporte un accord de poursuites différées de deux ans; les accords Medicaid avec les États participants restent en cours de finalisation.",
-      "priority": "medium",
-      "ticker": "AEX:PHIA / NYSE:PHG",
-      "sources": [
-        "https://www.streetinsider.com/Globe+Newswire/Philips+Respironics+finalizes+previously+announced+agreement+in+principle+with+the+US+Department+of+Justice/27501739.html",
-        "https://www.medtechdive.com/news/philips-settles-with-doj-over-recalled-cpap-machines/873738/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Intérêts, décaissement, accords Medicaid, enquêtes des procureurs des États et restrictions FDA distinctes. Vérifier conditions de conformité et calendrier de retour au marché américain; communiqué du DOJ non retrouvé."
-    },
-    {
-      "id": "2026-12-21-ant-claude-opus-sonnet-5-6-launch",
-      "published_at": "2026-12-21T19:38:00Z",
-      "title": "Anthropic : lancement de Claude Opus et Sonnet 5.6",
-      "summary": "Reuters rapporte à 19 h 38 UTC le lancement des deux modèles, avec des capacités annoncées en programmation et tâches professionnelles améliorées, à tarifs inchangés. Le renforcement des restrictions sur certains usages de recherche IA accompagne le lancement. Signal de concurrence accrue sur les API et logiciels professionnels : une meilleure performance à prix constant peut favoriser les volumes mais accentuer la pression sur les marges, selon les coûts de calcul.",
-      "priority": "medium",
-      "ticker": "NASDAQ:ANT",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Anthropic%2Blaunches%2BClaude%2B5.6%2Bmodels%2Bwith%2Btighter%2Bsafeguards/27501607.html",
-        "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-        "https://www.anthropic.com/news/ipo-close?int_medium=2026-11-21&int_source=bussol"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Performances annoncées par l'entreprise, non validées indépendamment; adoption, coûts d'inférence, réactions concurrentes, restrictions d'usage et disponibilité réelle des API à vérifier. Communiqué de lancement original non accessible."
-    },
-    {
-      "id": "2026-12-21-us-s4035-prediction-markets-house-passage",
-      "published_at": "2026-12-21T19:34:00Z",
-      "title": "États-Unis : adoption parlementaire du DEATH BETS Act",
-      "summary": "Reuters rapporte à 19 h 34 UTC que la Chambre des représentants a adopté S.4035, déjà approuvé par le Sénat en novembre. Sous réserve de promulgation, le texte interdit aux plateformes de dérivés enregistrées au niveau fédéral certains contrats liés à la guerre, au terrorisme, aux assassinats ou aux décès. Le nouveau cadre réduirait l'univers de produits autorisés et le risque de certains abus, sans trancher le conflit de compétence relatif aux contrats sportifs.",
-      "priority": "medium",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/US%2BHouse%2Badopts%2Bban%2Bon%2Bprediction%2Bmarkets%2Bfor%2Bwar%2Band%2Bterrorism/27501588.html",
-        "https://apnews.com/article/6aca06ef931f6f0e6226e7f50007e0e9",
-        "https://rg.org/news/prediction-markets/house-schedules-death-bets-act-s4035-suspension-calendar-dec-21"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Signature présidentielle et mise en œuvre à vérifier. Portée limitée aux entités et contrats visés; effets sur volumes et revenus non chiffrés. Contentieux fédéraux et des États sur les contrats sportifs toujours distincts; texte officiel du Congrès inaccessible lors de la vérification."
-    },
-    {
-      "id": "2026-12-21-sec-finra-broad-street-srn-etf-fraud",
-      "published_at": "2026-12-21T18:37:00Z",
-      "title": "SEC / FINRA : sanctions et poursuites liées à trois ETF Siren",
-      "summary": "Le 21 décembre, la FINRA annonce l'exclusion de Broad Street Capital Markets et la SEC engage des poursuites pour plus de 68 M USD de coûts de courtage cachés présumés sur BLCN, LEAD et DFND entre 2020 et 2026. La FINRA établit plus de 60 M USD de majorations injustifiées concernant BLCN, liquidé en juillet 2026. Ces montants se recoupent et ne doivent pas être additionnés. Risque de contrepartie, de gouvernance et de sous-performance des fonds lié aux coûts réels d'exécution.",
-      "priority": "high",
-      "ticker": "BLCN / LEAD / DFND",
-      "sources": [
-        "https://www.streetinsider.com/Newsfile/SEC%2BCharges%2BBroad%2BStreet%2BCapital%2BMarkets,%2BIts%2BCEO,%2Band%2BHead%2BTrader,%2Band%2BSRN%2BAdvisors%2Band%2BIts%2BCo-Founders%2Bin%2B$68%2BMillion%2BFraud%2BScheme/27501245.html",
-        "https://www.streetinsider.com/Business%2BWire/FINRA%2BExpels%2BBroad%2BStreet%2BCapital%2BMarkets,%2BBars%2BThree%2BIndividuals%2BIncluding%2BCEO/27501073.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Poursuites SEC non jugées; règlement FINRA sans admission ni dénégation. Vérifier les décisions originales, le statut de LEAD et DFND, la restitution éventuelle et les contrôles d'exécution des fonds comparables. Pas de preuve d'un risque systémique pour tous les ETF."
-    },
-    {
-      "id": "2026-12-21-aurr-universal-nickel-spinout-vote",
-      "published_at": "2026-12-21T18:01:00Z",
-      "title": "Aurbis Resources : approbation de la scission d'Universal Nickel",
-      "summary": "Le communiqué du 21 décembre confirme le vote du 18 décembre favorable à 99,93 % des voix exprimées pour séparer le projet d'exploration Ducros Nickel au Québec. Aurbis se recentrerait sur son portefeuille restant, notamment l'or au Nevada, tandis que ses actionnaires recevraient directement les titres Universal Nickel. L'accord de novembre prévoyait environ 0,196 titre Universal Nickel par action Aurbis, sous réserve de réalisation.",
-      "priority": "medium",
-      "ticker": "CSE:AURR / OTCQB:QNICF",
-      "sources": [
-        "https://www.streetinsider.com/Newsfile/Aurbis%2BResources%2BAnnounces%2BSecurityholder%2BApproval%2Bof%2BProposed%2BSpin-Out%2Bof%2BUniversal%2BNickel/27501071.html",
-        "https://www2.newsfilecorp.com/release/324041/"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Audience judiciaire prévue le 4 janvier 2027, autres conditions de clôture, financement et dilution. Aucun gisement économiquement viable démontré ni ressources/réserves estimées; Universal Nickel non cotée, liquidité future non garantie."
     }
   ]
 }
