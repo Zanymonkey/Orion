@@ -3360,6 +3360,13 @@ public final class RuntimeSmoke extends Instrumentation {
                     && baseline.headlines().get(0).id().equals("fixture-0")
                     && baseline.headlines().get(0).link() != null
                     && baseline.headlines().get(1).link() == null, "Bounded sorted safe radar copy");
+            String widgetHealthy = OrionWidget.body(context, 0, store.getAll(), now);
+            check(widgetHealthy.contains("Titres en cache : 500")
+                    && widgetHealthy.contains("Fixture · Synthetic radar title 0")
+                    && widgetHealthy.contains("Publié : " + first)
+                    && !widgetHealthy.contains("NOT_CACHED_FIXTURE_BODY")
+                    && !widgetHealthy.contains("https://")
+                    && !widgetHealthy.contains("copie antérieure"), "Widget reports dated public titles from the validated cache");
             String saved = store.getString(RadarHeadlines.KEY, "");
             check(!saved.contains("NOT_CACHED_FIXTURE_BODY") && !saved.contains("javascript:"),
                     "Only permitted headline fields retained locally");
@@ -3401,6 +3408,10 @@ public final class RuntimeSmoke extends Instrumentation {
             RadarHeadlines.accept(store, outage, now, () -> true);
             check(saved.equals(store.getString(RadarHeadlines.KEY, "")),
                     "Total outage retains older dated headline copy");
+            String widgetOutage = OrionWidget.body(context, 0, store.getAll(), now.plusSeconds(7200));
+            check(widgetOutage.contains("Aucune source") && widgetOutage.contains("copie antérieure")
+                    && widgetOutage.contains("Copie : Périmé")
+                    && widgetOutage.contains("Synthetic radar title 0"), "Widget distinguishes retained stale titles from outage");
             JSONObject malformed = healthBulletin(now, "{\"Fixture\":{\"ok\":true}}")
                     .put("items", new org.json.JSONArray().put(new JSONObject().put("id", "broken")));
             RadarHealth.accept(store, malformed, now, () -> true);
@@ -3410,6 +3421,16 @@ public final class RuntimeSmoke extends Instrumentation {
             check(rejected && saved.equals(store.getString(RadarHeadlines.KEY, ""))
                     && store.getInt("radar_ok", 0) == 1, "Malformed content does not discard health or prior copy");
             store.edit().putString(RadarHeadlines.ERROR, "fetch").commit();
+            String widgetFailed = OrionWidget.body(context, 0, store.getAll(), now);
+            check(widgetFailed.contains("1/1 sources") && widgetFailed.contains("actualisation en échec")
+                    && widgetFailed.contains("copie antérieure"), "Widget reports title failure despite healthy source control");
+            View renderedRadar = OrionWidget.views(context, 100010, 0, store.getAll(), now)
+                    .apply(context, new FrameLayout(context));
+            check(((android.widget.TextView) renderedRadar.findViewById(R.id.body)).getText().toString().equals(widgetFailed),
+                    "Radar RemoteViews contains the same independent content diagnostic");
+            String widgetFuture = OrionWidget.body(context, 0, store.getAll(), first.minusSeconds(301));
+            check(widgetFuture.contains("copie absente ou illisible")
+                    && !widgetFuture.contains("Synthetic radar title 0"), "Widget suppresses a future title cache");
             check(RadarHeadlines.cached(store.getAll(), first.minusSeconds(301)) == null,
                     "Future local headline cache hidden after clock correction");
             screen = startActivitySync(new Intent(context, PublicRadarActivity.class)
@@ -3496,6 +3517,11 @@ public final class RuntimeSmoke extends Instrumentation {
             var after = RadarHeadlines.cached(store.getAll(), now);
             check(after != null && after.headlines().isEmpty() && !store.contains(RadarHeadlines.ERROR),
                     "Valid empty recovery replaces old content and clears only content diagnostic");
+            String widgetRecovered = OrionWidget.body(context, 0, store.getAll(), now);
+            check(widgetRecovered.contains("Titres en cache : 0")
+                    && !widgetRecovered.contains("actualisation en échec")
+                    && !widgetRecovered.contains("copie antérieure")
+                    && !widgetRecovered.contains("Synthetic radar title 0"), "Widget clears stale title and failure on empty recovery");
             checkUi(() -> {
                 View content = opened.getWindow().getDecorView();
                 check(containsText(content, "Aucun titre dans cette copie du bulletin")
