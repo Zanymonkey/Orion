@@ -157,12 +157,9 @@ public class OrionWidget extends AppWidgetProvider {
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        LocalAlertNotifications.restoreSchedule(c);
-        try { renderAll(c); }
-        catch (RuntimeException unavailable) {
-            android.util.Log.w("ORION", "Widget batch render unavailable");
-        }
-        requestRefresh(c);
+        PublicFeedCycle.widgetUpdate(() -> LocalAlertNotifications.restoreSchedule(c),
+                () -> renderAll(c), () -> requestRefresh(c),
+                stage -> android.util.Log.w("ORION", "Widget update stage failed: " + stage));
     }
 
     @Override public void onDeleted(Context c, int[] ids) {
