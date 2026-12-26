@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:58:51Z",
+  "updated_at": "2026-12-26T20:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-26-shalpaints-fujairah-clinker-commissioning-plan",
+      "published_at": "2026-12-26T17:54:58Z",
+      "title": "Shalimar Paints : calendrier de mise en service de la cimenterie de clinker de Fujairah",
+      "summary": "Déclaration boursière du 26 décembre 2026 : Pure Cement construit aux Émirats arabes unis une unité de clinker de 2,1 millions de tonnes par an, coût total estimé de 135,97 M USD. Montage attendu en février 2027, exploitation commerciale visée en avril 2027. Une filiale indirecte de Shalimar détient 40 % de RSC Holding, propriétaire de Pure Cement, avec droit de monter à 50 %. L'intégration de l'approvisionnement en clinker pourrait réduire la dépendance aux fournisseurs externes et servir les marchés émirati, bangladais et africains. Il s'agit d'une mise à jour de calendrier, non d'une mise en production effective ni d'un investissement nouvellement engagé.",
+      "priority": "medium",
+      "ticker": "NSE:SHALPAINTS / BSE:509874",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SHALPAINTS_26122026231736_BSENSEReg30ClinkerPlant.pdf",
+        "https://www.bsenexus.in/announcement/db60e857-3f23-40b7-b8f3-9b6583159422",
+        "https://bazaarwatch.com/announcement/407500/shalimar-paints-limited-commencement-of-commercial-production-operations"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Retards de construction et de qualification, dépassement du budget, coûts énergétiques, CO2, concurrence, fret et risque régional. Vérifier financement, mise en service réelle, montée en cadence, volumes et contribution économique attribuable à Shalimar compte tenu de la participation indirecte; le coût total du projet n'est pas son engagement propre."
+    },
     {
       "id": "2026-12-26-tanfac-downstream-fluorochemicals-phase1-commercial-start",
       "published_at": "2026-12-26T15:26:07Z",
@@ -693,21 +708,6 @@
       ],
       "horizon": "2–7 ans",
       "risks": "Dilution effective et jusqu'à 4,3 millions d'actions différées supplémentaires conditionnelles; vérifier coût complet de l'hydrogène et des e-carburants, durabilité des cellules, financement et contrats d'achat. Résultats industriels à grande échelle non démontrés."
-    },
-    {
-      "id": "2026-12-21-fmc-dividend-suspension-liquidity",
-      "published_at": "2026-12-21T23:00:00Z",
-      "title": "FMC : suspension du dividende et retrait des prévisions de trésorerie",
-      "summary": "FMC suspend immédiatement son dividende, préservant environ 50 M USD par an. Les prêteurs assouplissent certains covenants; la prévision annuelle de flux de trésorerie disponible est retirée en raison d'incertitudes sur les avances clients, surtout en Amérique du Nord. L'EBITDA ajusté du T4 reste attendu entre 210 et 230 M USD. Signal de tension financière dans la protection des cultures, avec effet potentiel sur les créanciers et fournisseurs.",
-      "priority": "high",
-      "ticker": "NYSE:FMC",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/FMC%2BCorporation%2BSuspends%2BQuarterly%2BDividend%2Bto%2BReinforce%2BLiquidity,%2BReaffirms%2BFourth-Quarter%2B2026%2BAdjusted%2BEBITDA%2BOutlook/27503199.html",
-        "https://www.fitchratings.com/research/corporate-finance/fitch-downgrades-fmc-rating-to-bb-outlook-negative-03-12-2026",
-        "https://www.sec.gov/Archives/edgar/data/37785/000003778526000171/fmc-20260930.htm"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Refinancement envisagé au S1 2027, covenants à vérifier dans le 8-K, concurrence générique, encaissements clients et dette. Le report de trésorerie vers 2027 est une hypothèse de la direction."
     }
   ]
 }

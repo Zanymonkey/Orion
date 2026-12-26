@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-fmc-dividend-suspension-liquidity",
+      "published_at": "2026-12-21T23:00:00Z",
+      "title": "FMC : suspension du dividende et retrait des prévisions de trésorerie",
+      "summary": "FMC suspend immédiatement son dividende, préservant environ 50 M USD par an. Les prêteurs assouplissent certains covenants; la prévision annuelle de flux de trésorerie disponible est retirée en raison d'incertitudes sur les avances clients, surtout en Amérique du Nord. L'EBITDA ajusté du T4 reste attendu entre 210 et 230 M USD. Signal de tension financière dans la protection des cultures, avec effet potentiel sur les créanciers et fournisseurs.",
+      "priority": "high",
+      "ticker": "NYSE:FMC",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/FMC%2BCorporation%2BSuspends%2BQuarterly%2BDividend%2Bto%2BReinforce%2BLiquidity,%2BReaffirms%2BFourth-Quarter%2B2026%2BAdjusted%2BEBITDA%2BOutlook/27503199.html",
+        "https://www.fitchratings.com/research/corporate-finance/fitch-downgrades-fmc-rating-to-bb-outlook-negative-03-12-2026",
+        "https://www.sec.gov/Archives/edgar/data/37785/000003778526000171/fmc-20260930.htm"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Refinancement envisagé au S1 2027, covenants à vérifier dans le 8-K, concurrence générique, encaissements clients et dette. Le report de trésorerie vers 2027 est une hypothèse de la direction."
+    },
+    {
       "id": "2026-12-21-voyg-nasa-lid1-moon-base-award",
       "published_at": "2026-12-21T22:46:00Z",
       "title": "Voyager Technologies : nouvelle mission lunaire NASA de 160 M USD",
