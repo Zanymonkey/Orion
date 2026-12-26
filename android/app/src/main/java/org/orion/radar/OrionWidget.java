@@ -19,17 +19,19 @@ public class OrionWidget extends AppWidgetProvider {
     static final int JOB_ID = 1042;
 
     static String body(Context c, int page) {
+        // Read status and payload from one preference snapshot, including on a failed refresh.
+        return body(c, page, c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).getAll(), Instant.now());
+    }
+
+    static String body(Context c, int page, java.util.Map<String, ?> snapshot, Instant now) {
         try {
-            return pageBody(c, WidgetStatus.page(page));
+            return pageBody(c, WidgetStatus.page(page), snapshot, now);
         } catch (ClassCastException corruptCache) {
             return "Données locales illisibles. Actualiser dans ORION.";
         }
     }
 
-    private static String pageBody(Context c, int page) {
-        SharedPreferences p = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE);
-        // Read status and payload from one preference snapshot, including on a failed refresh.
-        var snapshot = p.getAll();
+    private static String pageBody(Context c, int page, java.util.Map<String, ?> snapshot, Instant now) {
         Object error = switch (page) {
             case 0 -> snapshot.get("radar_error");
             case 3 -> snapshot.get("alerts_error");
@@ -37,7 +39,6 @@ public class OrionWidget extends AppWidgetProvider {
             default -> null;
         };
         String suffix = WidgetStatus.refreshFailureSuffix(error);
-        Instant now = Instant.now();
         switch (page) {
             case 0:
                 return WidgetStatus.radarCachedSummary(snapshot, now) + suffix;

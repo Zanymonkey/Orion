@@ -10,6 +10,10 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import java.time.Instant;
+import java.util.Map;
 import android.content.pm.PackageManager;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -29,6 +33,13 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private SharedPreferences cache;
     private CheckBox twseArchive;
     private TextView twseArchiveState;
+    private final Handler foreground = new Handler(Looper.getMainLooper());
+    private final Runnable freshnessTick = new Runnable() {
+        @Override public void run() {
+            render();
+            foreground.postDelayed(this, 60_000);
+        }
+    };
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
         ScrollView scroll = new ScrollView(this);
@@ -217,12 +228,20 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         return t;
     }
     private void render() {
-        radar.setText("Radar public\n" + OrionWidget.body(this, 0));
-        var radarCache = cache.getAll();
-        radarDetails.setText(RadarHealth.details(radarCache.get("radar_sources"),
-                radarCache.get("radar_date"), java.time.Instant.now()));
-        alerts.setText("Alertes publiques\n" + OrionWidget.body(this, 3));
-        fx.setText("Devises\n" + OrionWidget.body(this, 5));
+        renderAt(Instant.now(), cache.getAll());
+    }
+
+    // One local snapshot and clock for all public summaries; no fetch or notifications.
+    void renderAt(Instant now, Map<String, ?> snapshot) {
+        setChanged(radar, "Radar public\n" + OrionWidget.body(this, 0, snapshot, now));
+        setChanged(radarDetails, RadarHealth.details(snapshot.get("radar_sources"),
+                snapshot.get("radar_date"), now));
+        setChanged(alerts, "Alertes publiques\n" + OrionWidget.body(this, 3, snapshot, now));
+        setChanged(fx, "Devises\n" + OrionWidget.body(this, 5, snapshot, now));
+    }
+
+    private static void setChanged(TextView view, String text) {
+        if (!text.contentEquals(view.getText())) view.setText(text);
     }
     @Override protected void onStart() {
         super.onStart();
@@ -230,9 +249,12 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         TwseArchiveRefresh.prefs(this).registerOnSharedPreferenceChangeListener(this);
         renderTwseArchive();
         render();
+        foreground.removeCallbacks(freshnessTick);
+        foreground.postDelayed(freshnessTick, 60_000);
         OrionWidget.requestRefresh(this);
     }
     @Override protected void onStop() {
+        foreground.removeCallbacks(freshnessTick);
         cache.unregisterOnSharedPreferenceChangeListener(this);
         TwseArchiveRefresh.prefs(this).unregisterOnSharedPreferenceChangeListener(this);
         super.onStop();
