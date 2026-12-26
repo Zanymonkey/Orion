@@ -96,6 +96,16 @@ final class LocalAssetIndexCheck {
         check(forward.search("CIK=123").entries().equals(List.of(a))
                 && forward.analysisKey(a).isEmpty());
         check(issuerIndex.search("CIK=0000000123 @XNAS").entries().equals(List.of(padded)));
-        System.out.println("Local asset index: 50 existing and 9 pagination checks passed");
+        var fullRows = new ArrayList<LocalAssetIndex.Entry>();
+        for (int i = 0; i < LocalAssetIndex.MAX_ENTRIES; i++)
+            fullRows.add(new LocalAssetIndex.Entry("Full fixture " + i, "F" + i, "X", "", ""));
+        var full = new LocalAssetIndex(fullRows);
+        var fullFirst = full.search("full fixture", 0);
+        var fullLast = full.search("full fixture", Integer.MAX_VALUE);
+        check(fullFirst.total() == 20_000 && fullFirst.pages() == 667 && fullFirst.entries().size() == 30);
+        check(fullLast.page() == 666 && fullLast.entries().size() == 20 && fullLast.total() == 20_000);
+        check(java.util.Collections.disjoint(fullFirst.entries(), fullLast.entries()));
+        check(full.search("full fixture", 665).entries().size() == 30);
+        System.out.println("Local asset index: existing, pagination and full-capacity checks passed");
     }
 }
