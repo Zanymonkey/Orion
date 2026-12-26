@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T11:58:50Z",
+  "updated_at": "2026-12-26T12:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-26-iraq-kataib-hezbollah-business-banking-threats",
+      "published_at": "2026-12-26T12:06:00Z",
+      "title": "Irak : nouvelles menaces contre les intérêts économiques liés au Premier ministre",
+      "summary": "Le 26 décembre, Reuters rapporte que Kataib Hezbollah, groupe armé soutenu par l'Iran, menace des partenaires économiques du Premier ministre irakien et appelle à des retraits dans une banque qu'il lui attribue. Le signal accroît le risque de tensions de liquidité locales, d'incertitude pour les investisseurs et, indirectement, de surcoûts de sécurité pour les opérateurs pétroliers et logistiques. Le contexte comprend une attaque revendiquée au Koweït le 24 décembre. Aucune interruption nouvelle des exportations ni retrait bancaire effectif n'est établi.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/Iraq%27s%2BKataib%2BHezbollah%2Bwarns%2Bresidents%2Bnear%2BUS%2Bembassy%2Bto%2Bmove%2Baway/27514828.html",
+        "https://www.jpost.com/middle-east/article-919397",
+        "https://www.rudaw.net/english/categories/iraq/1080784/kata-ib-hezbollah-threatens-us-embassy-zaidi-s-business-interests-and-uae",
+        "https://new.streetinsider.com/Reuters/Iran-backed%2BIraq%2Bmilitia%2Bsays%2Bit%2Battacked%2BUS%2Bbase%2Bin%2BKuwait/27514790.html"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Menaces non équivalentes à des actes réalisés ; vérifier la réalité des liens capitalistiques évoqués, les déclarations de la banque centrale, les retraits effectifs, les mesures des autorités, les exportations de pétrole irakiennes et les primes d'assurance maritime. Aucun impact financier chiffré ni arrêt de production confirmé."
+    },
     {
       "id": "2026-12-26-pgel-sri-city-supa-trial-production",
       "published_at": "2026-12-26T11:07:41Z",
@@ -687,20 +702,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Aucun dégât pétrolier ni interruption d'exportation confirmé pour ce nouvel épisode. Vérifier communiqués officiels, flux d'exportation, coûts de fret et d'assurance; ne pas inférer de hausse certaine du pétrole."
-    },
-    {
-      "id": "2026-12-21-incy-opzelura-hs-phase3",
-      "published_at": "2026-12-21T21:30:00Z",
-      "title": "Incyte : résultats contrastés de phase III pour Opzelura",
-      "summary": "Un des deux essais de phase III dans l'hidradénite suppurée légère à modérée atteint le critère principal, l'autre non. L'analyse groupée est positive (p=0,0034). L'extension d'indication pourrait diversifier les revenus, mais le résultat divergent fragilise le dossier réglementaire.",
-      "priority": "medium",
-      "ticker": "NASDAQ:INCY",
-      "sources": [
-        "https://www.stocktitan.net/news/INCY/incyte-reports-topline-results-from-phase-3-t-ru-e-hs-program-cr7jsqwsmqh4.html",
-        "https://www.businesswire.com/news/home/20261221740139/en/"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Données complètes, discussion avec les autorités, éventuel essai supplémentaire, concurrence et adoption. Aucune nouvelle autorisation acquise."
     }
   ]
 }

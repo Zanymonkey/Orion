@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-incy-opzelura-hs-phase3",
+      "published_at": "2026-12-21T21:30:00Z",
+      "title": "Incyte : résultats contrastés de phase III pour Opzelura",
+      "summary": "Un des deux essais de phase III dans l'hidradénite suppurée légère à modérée atteint le critère principal, l'autre non. L'analyse groupée est positive (p=0,0034). L'extension d'indication pourrait diversifier les revenus, mais le résultat divergent fragilise le dossier réglementaire.",
+      "priority": "medium",
+      "ticker": "NASDAQ:INCY",
+      "sources": [
+        "https://www.stocktitan.net/news/INCY/incyte-reports-topline-results-from-phase-3-t-ru-e-hs-program-cr7jsqwsmqh4.html",
+        "https://www.businesswire.com/news/home/20261221740139/en/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Données complètes, discussion avec les autorités, éventuel essai supplémentaire, concurrence et adoption. Aucune nouvelle autorisation acquise."
+    },
+    {
       "id": "2026-12-21-ufi-asset-based-refinancing",
       "published_at": "2026-12-21T21:30:00Z",
       "title": "Unifi : refinancement de 80 M USD",
