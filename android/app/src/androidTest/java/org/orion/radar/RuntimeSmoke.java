@@ -1139,6 +1139,66 @@ public final class RuntimeSmoke extends Instrumentation {
             check(badDate, "Invalid registry timestamp rejected");
         }
     }
+    private void checkRegistryImportRecovery() throws Exception {
+        LocalAssetRegistry previous = localRegistryFixture();
+        byte[] replacement = """
+                {"source":"Replacement fixture","assets":[{"name":"Replacement","ticker":"NEW","market":"XPAR"}]}
+                """.getBytes(StandardCharsets.UTF_8);
+        var started = new java.util.concurrent.CountDownLatch(1);
+        var release = new java.util.concurrent.CountDownLatch(1);
+        var closed = new java.util.concurrent.CountDownLatch(1);
+        Activity screen = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            runOnMainSync(() -> {
+                AssetSearchActivity activity = (AssetSearchActivity) screen;
+                activity.installRegistry(previous);
+                activity.readRegistry(() -> {
+                    started.countDown();
+                    while (true) {
+                        try { release.await(); break; }
+                        catch (InterruptedException ignored) { /* simulate blocked document provider */ }
+                    }
+                    return new ByteArrayInputStream(replacement) {
+                        @Override public void close() { closed.countDown(); }
+                    };
+                }, 1_000);
+            });
+            check(started.await(5, java.util.concurrent.TimeUnit.SECONDS), "Synthetic registry provider started");
+            long deadline = SystemClock.elapsedRealtime() + 5_000;
+            var recovered = new java.util.concurrent.atomic.AtomicBoolean();
+            do {
+                runOnMainSync(() -> {
+                    View root = screen.getWindow().getDecorView();
+                    recovered.set(containsText(root, "Lecture du registre trop longue.")
+                            && containsText(root, "Registre précédent conservé.")
+                            && findButton(root, "Rechercher hors ligne").isEnabled());
+                });
+                if (!recovered.get()) SystemClock.sleep(50);
+            } while (!recovered.get() && SystemClock.elapsedRealtime() < deadline);
+            check(recovered.get(), "Timed out registry preserves prior registry and unlocks search");
+            release.countDown();
+            check(closed.await(5, java.util.concurrent.TimeUnit.SECONDS), "Late provider stream closed");
+            // A successful explicit retry must still replace the previous registry.
+            runOnMainSync(() -> ((AssetSearchActivity) screen).readRegistry(
+                    () -> new ByteArrayInputStream(replacement), 5_000));
+            deadline = SystemClock.elapsedRealtime() + 5_000;
+            var retried = new java.util.concurrent.atomic.AtomicBoolean();
+            do {
+                runOnMainSync(() -> {
+                    View root = screen.getWindow().getDecorView();
+                    retried.set(containsText(root, "Replacement fixture")
+                            && findButton(root, "Rechercher hors ligne").isEnabled());
+                });
+                if (!retried.get()) SystemClock.sleep(50);
+            } while (!retried.get() && SystemClock.elapsedRealtime() < deadline);
+            check(retried.get(), "Explicit retry installs the replacement registry");
+        } finally {
+            release.countDown();
+            runOnMainSync(screen::finish);
+        }
+    }
+
     private void checkExportedTwseRegistry() throws Exception {
         LocalAssetRegistry registry;
         try (java.io.InputStream input = getContext().getAssets().open("twse-synthetic-registry.json")) {
@@ -3588,6 +3648,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkSelectedHistoryFlow();
             checkAssetSearch();
             checkLocalRegistry();
+            checkRegistryImportRecovery();
             checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());

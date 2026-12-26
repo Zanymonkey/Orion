@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputFilter;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -23,6 +25,11 @@ import java.util.List;
 import java.io.InputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public final class AssetSearchActivity extends Activity {
     private EditText name;
@@ -33,6 +40,23 @@ public final class AssetSearchActivity extends Activity {
     private static final String ALERT_HINT = "orion_alert_security_hint";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private LocalAssetRegistry registry;
+    private static final long REGISTRY_TIMEOUT_MS = 15_000;
+    // Bound blocked file providers across activity recreation; never queue reads.
+    private static final ThreadPoolExecutor REGISTRY_READS = new ThreadPoolExecutor(0, 2, 20, TimeUnit.SECONDS,
+            new SynchronousQueue<>(), task -> {
+                Thread thread = new Thread(task, "orion-registry");
+                thread.setDaemon(true);
+                return thread;
+            });
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    @FunctionalInterface interface RegistryInput { InputStream open() throws IOException; }
+    private static final class RegistryRun {
+        FutureTask<Void> task;
+        Runnable timeout;
+    }
+    private RegistryRun activeRegistry;
+    private Button cancelRegistry;
+    private boolean registryPickerPending;
     private Button importRegistry, searchRegistry, clearRegistry, searchTwse;
     private TextView registryStatus;
     private boolean busy;
@@ -86,11 +110,16 @@ public final class AssetSearchActivity extends Activity {
         searchTwse.setText("Rechercher dans les trois cotations TWSE");
         searchTwse.setOnClickListener(v -> searchTwsePilot());
         content.addView(searchTwse);
-        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre, avec un ticker, un ISIN ou une clé exacte (ex. énergie EF @XPAR). Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
+        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Choisissez un fichier disponible sur l’appareil ; le fournisseur de fichiers peut synchroniser ses dossiers. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre, avec un ticker, un ISIN ou une clé exacte (ex. énergie EF @XPAR). Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
         importRegistry = new Button(this);
         importRegistry.setText("Importer un registre local");
         importRegistry.setOnClickListener(v -> chooseRegistry());
         content.addView(importRegistry);
+        cancelRegistry = new Button(this);
+        cancelRegistry.setText("Annuler l’import du registre");
+        cancelRegistry.setVisibility(android.view.View.GONE);
+        cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
+        content.addView(cancelRegistry);
         searchRegistry = new Button(this);
         searchRegistry.setText("Rechercher hors ligne");
         searchRegistry.setEnabled(false);
@@ -192,36 +221,84 @@ public final class AssetSearchActivity extends Activity {
     }
 
     private void chooseRegistry() {
-        if (busy) return;
+        if (busy || registryPickerPending) return;
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("application/json");
+                .setType("application/json").putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        registryPickerPending = true;
         try { startActivityForResult(intent, IMPORT_REGISTRY); }
-        catch (ActivityNotFoundException e) { registryStatus.setText("Sélecteur indisponible."); }
+        catch (ActivityNotFoundException | SecurityException e) {
+            registryPickerPending = false;
+            registryStatus.setText("Sélecteur indisponible." + previousRegistry());
+        }
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != IMPORT_REGISTRY || resultCode != RESULT_OK || data == null || data.getData() == null || busy) return;
+        if (requestCode != IMPORT_REGISTRY || !registryPickerPending) return;
+        registryPickerPending = false;
+        if (resultCode != RESULT_OK || data == null || busy) return;
         Uri uri = data.getData();
+        if (uri == null || !"content".equals(uri.getScheme())) {
+            registryStatus.setText("Fichier local non confirmé." + previousRegistry());
+            return;
+        }
+        readRegistry(() -> getContentResolver().openInputStream(uri), REGISTRY_TIMEOUT_MS);
+    }
+
+    // Package-visible for deterministic synthetic provider tests.
+    void readRegistry(RegistryInput input, long timeoutMs) {
+        if (busy || isFinishing() || isDestroyed()) return;
+        RegistryRun run = new RegistryRun();
+        activeRegistry = run;
         setBusy(true);
+        results.removeAllViews();
+        cancelRegistry.setVisibility(android.view.View.VISIBLE);
         registryStatus.setText("Lecture du registre local…");
-        worker.execute(() -> {
+        run.timeout = () -> {
+            if (activeRegistry == run) cancelRegistry("Lecture du registre trop longue.");
+        };
+        run.task = new FutureTask<>(() -> {
             LocalAssetRegistry loaded = null;
-            try (InputStream input = getContentResolver().openInputStream(uri)) {
-                loaded = LocalAssetRegistry.read(input);
+            try (InputStream stream = input.open()) {
+                loaded = LocalAssetRegistry.read(stream);
             } catch (IOException | JSONException | RuntimeException e) {
                 // Never log a private file, URI, search or provider payload.
             }
             LocalAssetRegistry candidate = loaded;
-            runOnUiThread(() -> {
-                if (isDestroyed() || isFinishing()) return;
-                if (candidate == null) {
-                    registryStatus.setText("Import refusé : vérifier le format et la taille."
-                            + (registry == null ? "" : "\nRegistre précédent conservé.\n" + registry.description()));
-                    setBusy(false);
-                } else installRegistry(candidate);
+            ui.post(() -> {
+                if (activeRegistry != run || isDestroyed() || isFinishing()) return;
+                finishRegistry(run, candidate, "Import refusé : vérifier le format et la taille.");
             });
+            return null;
         });
+        try {
+            REGISTRY_READS.execute(run.task);
+            ui.postDelayed(run.timeout, timeoutMs);
+        } catch (RejectedExecutionException saturated) {
+            finishRegistry(run, null, "Deux lectures attendent leur fournisseur. Réessayez plus tard.");
+        }
+    }
+
+    private String previousRegistry() {
+        return registry == null ? "" : "\nRegistre précédent conservé.\n" + registry.description();
+    }
+
+    private void cancelRegistry(String message) {
+        RegistryRun run = activeRegistry;
+        if (run == null) return;
+        run.task.cancel(true);
+        finishRegistry(run, null, message);
+    }
+
+    private void finishRegistry(RegistryRun run, LocalAssetRegistry candidate, String message) {
+        if (activeRegistry != run) return;
+        activeRegistry = null;
+        ui.removeCallbacks(run.timeout);
+        cancelRegistry.setVisibility(android.view.View.GONE);
+        if (candidate == null) {
+            registryStatus.setText(message + previousRegistry());
+            setBusy(false);
+        } else installRegistry(candidate);
     }
 
     void installRegistry(LocalAssetRegistry loaded) {
@@ -322,6 +399,12 @@ public final class AssetSearchActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        RegistryRun run = activeRegistry;
+        activeRegistry = null;
+        if (run != null) {
+            ui.removeCallbacks(run.timeout);
+            run.task.cancel(true);
+        }
         worker.shutdownNow();
         registry = null;
         super.onDestroy();
