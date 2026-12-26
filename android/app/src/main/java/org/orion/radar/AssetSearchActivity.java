@@ -91,8 +91,10 @@ public final class AssetSearchActivity extends Activity {
         name.setId(R.id.asset_search_query);
         // Do not put a private search term in the activity saved-state Bundle.
         name.setSaveEnabled(false);
+        // Request privacy from the OS input services as well; these are not guarantees.
+        name.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
         name.setFilters(new InputFilter[] { new InputFilter.LengthFilter(100) });
-        name.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        name.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         if (!prefill.isEmpty()) {
             name.setText(prefill);
             name.setSelection(prefill.length());
@@ -106,6 +108,7 @@ public final class AssetSearchActivity extends Activity {
             return true;
         });
         content.addView(name);
+        label(content, "Le clavier et les services de saisie du téléphone peuvent accéder au texte. ORION demande de ne pas apprendre ces recherches ni proposer de remplissage automatique ; utilisez un clavier de confiance.");
         submit = new Button(this);
         submit.setText("Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
