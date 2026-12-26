@@ -499,6 +499,51 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void checkHistoryProviderFailures(ResearchActivity activity, byte[] valid, String published,
+                                             android.content.SharedPreferences prefs) {
+        final String privateMarker = "PRIVATE synthetic provider detail";
+        for (int stage = 0; stage < 4; stage++) {
+            final int failureStage = stage;
+            runOnMainSync(() -> activity.readHistory(() -> {
+                if (failureStage == 0) throw new IllegalStateException(privateMarker);
+                if (failureStage == 1) return null;
+                return new java.io.FilterInputStream(new ByteArrayInputStream(valid)) {
+                    @Override public int read(byte[] bytes, int offset, int count) throws java.io.IOException {
+                        if (failureStage == 2) throw new UnsupportedOperationException(privateMarker);
+                        return super.read(bytes, offset, count);
+                    }
+                    @Override public int read() throws java.io.IOException {
+                        if (failureStage == 2) throw new UnsupportedOperationException(privateMarker);
+                        return super.read();
+                    }
+                    @Override public void close() throws java.io.IOException {
+                        super.close();
+                        if (failureStage == 3) throw new IllegalStateException(privateMarker);
+                    }
+                };
+            }, null, 5_000));
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                View root = activity.getWindow().getDecorView();
+                check(containsText(root, "Lecture impossible"), "Provider failure gives immediate generic error");
+                check(!containsText(root, privateMarker), "Provider error detail stays private");
+                check(!findButton(root, ResearchActivity.AUDIT_LABEL).isShown(), "Failed import clears audit");
+                check(!findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "Failed import cannot associate a position");
+                check(activity.showShareConfirmation() == null, "Failed import cannot share a strategy");
+                activity.readHistory(() -> new ByteArrayInputStream(valid), null);
+            });
+            awaitHistoryImport(activity);
+            runOnMainSync(() -> {
+                View root = activity.getWindow().getDecorView();
+                check(containsText(root, "Synthetic flow fixture"), "Successful retry restores report");
+                check(findButton(root, ResearchActivity.AUDIT_LABEL).isShown(), "Successful retry restores audit");
+            });
+            check(published.equals(prefs.getString(StrategyWidgetSummary.KEY, "")),
+                    "Provider failure and retry preserve prior explicit widget consent");
+        }
+    }
+
     private void checkLicensedHistoryFiles() throws Exception {
         android.content.res.AssetManager assets = getContext().getAssets();
         String symbol = "XNAS:AAPL";
@@ -1018,6 +1063,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !body.contains("100"), "Consent renders minimal strategy data");
             });
             checkHistoryRecovery(activity, valid, published, prefs);
+            checkHistoryProviderFailures(activity, valid, published, prefs);
             runOnMainSync(() -> activity.readHistory(() -> new ByteArrayInputStream(wrong), null));
             awaitHistoryImport(activity);
             runOnMainSync(() -> check(activity.showShareConfirmation() == null,
