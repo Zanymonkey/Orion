@@ -2,6 +2,32 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-rblx-ftc-child-safety-lawsuit",
+      "published_at": "2026-12-21T21:13:00Z",
+      "title": "Roblox : action judiciaire fédérale sur la sécurité des mineurs",
+      "summary": "Reuters cite un responsable de la FTC annonçant des poursuites pour allégations de communications trompeuses sur la sécurité des enfants, avec participation de la Pennsylvanie et de l'Utah. Des restrictions supplémentaires pourraient augmenter les coûts de modération et affecter l'engagement et la monétisation.",
+      "priority": "high",
+      "ticker": "NYSE:RBLX",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/FTC%2Bsuing%2BRoblox%2Bfor%2Bmisleading%2Bparents%2Bon%2Bchild%2Bsafety%2B%C2%A0/27502231.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Plainte originale non consultée, allégations non jugées, défense de Roblox, sanctions ou remèdes éventuels et impact sur les revenus."
+    },
+    {
+      "id": "2026-12-21-rfil-fy2026-operating-profit",
+      "published_at": "2026-12-21T21:05:00Z",
+      "title": "RF Industries : progression de la rentabilité opérationnelle",
+      "summary": "Pour l'exercice clos le 31 octobre, chiffre d'affaires de 88,5 M USD (+10 %) et résultat opérationnel de 4,7 M USD (+166 %). Le bénéfice net du quatrième trimestre inclut un avantage fiscal non monétaire de 3,7 M USD. Signal de levier opérationnel pour ce fabricant de connectique.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RFIL",
+      "sources": [
+        "https://www.stocktitan.net/news/RFIL/rf-industries-reports-fourth-quarter-and-fiscal-year-2026-financial-a6z2cjazhvos.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Marge brute trimestrielle en recul de 36,8 % à 33,1 %, carnet de commandes de 16,6 M USD au 21 décembre contre 17,1 M USD fin octobre, conversion commerciale et liquidité du titre."
+    },
+    {
       "id": "2026-12-21-twl-origin-cyber-incident",
       "published_at": "2026-12-21T20:20:00Z",
       "title": "TradeWindow : incident cyber sur la plateforme Origin",

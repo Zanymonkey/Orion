@@ -2117,11 +2117,23 @@ public final class RuntimeSmoke extends Instrumentation {
                 "alert_title", "alert_published"};
         android.content.SharedPreferences.Editor fresh = cache.edit();
         for (String key : keys) fresh.remove(key);
-        fresh.commit();
+        check(fresh.commit(), "Clear inbox fixture before cancellation tests");
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         try {
             check(PublicAlertInbox.cached(context, Instant.now()) == null, "Blank inbox does not invent an alert");
-            check(LocalAlertNotifications.enable(context), "Enable notifications for inbox fixture");
+            // Establish the platform prerequisites without enabling the real
+            // periodic refresh. Its JobService can enqueue a separate public
+            // feed job even after the periodic job itself has been cancelled.
+            check(!LocalAlertNotifications.enabled(context), "Inbox fixture starts opted out");
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                getUiAutomation().grantRuntimePermission(context.getPackageName(),
+                        android.Manifest.permission.POST_NOTIFICATIONS);
+            }
+            check(LocalAlertNotifications.allowed(context), "System notifications allowed for fixture");
+            manager.createNotificationChannel(new android.app.NotificationChannel(
+                    "orion_public_alerts", LocalAlertNotifications.LABEL, NotificationManager.IMPORTANCE_DEFAULT));
+            check(manager.getNotificationChannel("orion_public_alerts") != null,
+                    "Notification channel exists without enabling a periodic job");
             Instant now = Instant.now();
             var notifyPrefs = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE);
             check(notifyPrefs.edit().putString("enabled_since", now.minusSeconds(30).toString())
@@ -3352,6 +3364,15 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTwseAutomaticAnalysis();
             check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
                     "Synthetic archive checks do not schedule a public refresh");
+            // Run the inbox before either real scheduling path: opening the
+            // home or exercising opt-in can enqueue a public network refresh.
+            checkPublicAlertInbox(getTargetContext());
+            check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
+                    "Synthetic inbox checks do not schedule a public refresh");
+            // Keep the real opt-in, persisted scheduling, recovery, delivery
+            // and opt-out checks. A previously enqueued public feed may now
+            // legitimately run, so no empty-cache fixture follows this test.
+            checkPublicNotifications(getTargetContext());
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
@@ -3495,8 +3516,6 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTwseRefresh(getTargetContext());
             checkTwseBasis(getTargetContext());
             checkEncryptedBackup(getTargetContext());
-            checkPublicNotifications(getTargetContext());
-            checkPublicAlertInbox(getTargetContext());
             Activity research = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
