@@ -3368,6 +3368,29 @@ public final class RuntimeSmoke extends Instrumentation {
                     && !widgetHealthy.contains("https://")
                     && !widgetHealthy.contains("copie antérieure")
                     && !widgetHealthy.contains("couverture non confirmée"), "Widget reports dated public titles from the validated cache");
+            var sourceAvailability = RadarHealth.headlineSources(store.getAll(), now);
+            check(Boolean.TRUE.equals(sourceAvailability.get("Fixture"))
+                    && RadarHealth.headlineSourceNotice(sourceAvailability, "Unknown").contains("non confirmé"),
+                    "Per-headline source availability is declared and unknown sources stay unknown");
+            var partialHealth = new java.util.HashMap<String, Object>(store.getAll());
+            partialHealth.put("radar_sources", RadarHealth.snapshot(
+                    new JSONObject("{\"Fixture\":{\"ok\":false},\"Other\":{\"ok\":true}}"), first));
+            partialHealth.put("radar_total", 2);
+            String partialSourceWidget = OrionWidget.body(context, 0, partialHealth, now);
+            check(partialSourceWidget.contains("1/2 sources")
+                    && partialSourceWidget.contains("Source en échec au dernier contrôle")
+                    && partialSourceWidget.contains("Synthetic radar title 0"),
+                    "Partial coverage does not hide the failed source of retained widget headlines");
+            partialHealth.put("radar_ok", 2);
+            check(RadarHealth.headlineSources(partialHealth, now).isEmpty()
+                    && OrionWidget.body(context, 0, partialHealth, now).contains("État de la source non confirmé"),
+                    "Inconsistent aggregate and detail never confirm a source");
+            partialHealth.put("radar_ok", 1);
+            partialHealth.put("radar_sources", "[{\"name\":\"Fixture\",\"ok\":false},{\"name\":\"Fixture\",\"ok\":true}]");
+            check(RadarHealth.headlineSources(partialHealth, now).isEmpty(),
+                    "Ambiguous normalized source identities are not confirmed");
+            check(RadarHealth.headlineSources(store.getAll(), first.minusSeconds(301)).isEmpty(),
+                    "Future source control cannot establish availability");
             var inconsistentHealth = new java.util.HashMap<String, Object>(store.getAll());
             inconsistentHealth.put("radar_ok", 0);
             String sameDateOutage = OrionWidget.body(context, 0, inconsistentHealth, now);
@@ -3452,6 +3475,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "Synthetic radar title 0")
                         && containsText(content, "Copie locale du bulletin")
                         && containsText(content, "Dernière mise à jour des titres en échec")
+                        && containsText(content, "Source accessible au dernier contrôle")
                         && containsText(content, "Titres conservés d’un contrôle antérieur")
                         && !containsText(content, "NOT_CACHED_FIXTURE_BODY")
                         && findButton(content, "Lien externe · example.org") != null,
