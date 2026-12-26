@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T20:58:51Z",
+  "updated_at": "2026-12-26T22:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-26-lebanon-beirut-airport-flight-suspension",
+      "published_at": "2026-12-26T22:00:00Z",
+      "title": "Liban : suspension générale des vols à Beyrouth le 27 décembre",
+      "summary": "Le 26 décembre, les autorités de l'aviation civile et de l'aéroport de Beyrouth ont annoncé l'interruption des vols du 27 décembre de 04:00 à 10:00 UTC, après des blocages routiers par des partisans du Hezbollah empêchant le personnel de rejoindre son lieu de travail. Le NOTAM A0334/26 a été émis à 20:51 UTC; la confirmation médiatique de TF1/AFP est publiée à 22:00 UTC. Middle East Airlines a annoncé 36 annulations selon MTV Lebanon. Le passage de perturbations ponctuelles à une suspension générale constitue un signal de risque opérationnel et institutionnel pour le tourisme, le fret aérien, les assurances et les obligations souveraines libanaises déjà en défaut. L'effet durable dépend de la répétition des interruptions.",
+      "priority": "medium",
+      "sources": [
+        "https://www.tf1info.fr/international/liban-bloque-par-le-hezbollah-l-aeroport-de-beyrouth-annonce-la-suspension-des-vols-dimanche-matin-2484999.html",
+        "https://www.wam.ae/en/article/17lgtbn-beirut-airport-suspends-flights-for-six-hours-due",
+        "https://notac.aero/notams/16420d3e-c1d0-4440-a50a-15f28cba83b7/",
+        "https://www.mtv.com.lb/en/news/1771840"
+      ],
+      "horizon": "3–24 mois si les perturbations persistent",
+      "risks": "Vérifier la réouverture effective, les nouvelles annulations, les alternatives aéroportuaires, les coûts d'assurance et de fret, les recettes touristiques et la situation politique. Suspension prévue de six heures seulement; aucune perte financière chiffrée ni interruption durable confirmée. Middle East Airlines n'est pas une action cotée."
+    },
     {
       "id": "2026-12-26-shalpaints-fujairah-clinker-commissioning-plan",
       "published_at": "2026-12-26T17:54:58Z",
@@ -693,21 +708,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Acceptation administrative et non autorisation de commercialisation; vérifier décision NMPA, prix, remboursement, adoption et concurrence. Données rapportées par l'émetteur."
-    },
-    {
-      "id": "2026-12-21-esaf-deferred-shares-soec-milestones",
-      "published_at": "2026-12-21T23:01:00Z",
-      "title": "Syntholene Energy : franchissement de jalons SOEC et dilution",
-      "summary": "La société annonce l'émission de 6,45 millions d'actions différées après réalisation de jalons de conception et d'essais. Son démonstrateur islandais a produit environ 8,6 tonnes d'hydrogène et cumulé plus de 2 800 heures d'essais selon l'émetteur. L'intégration de chaleur géothermique et d'électrolyse haute température pourrait réduire les besoins électriques des carburants de synthèse; la validation commerciale reste à établir.",
-      "priority": "medium",
-      "ticker": "TSXV:ESAF / OTCQB:SYNTF / FSE:3DD0",
-      "sources": [
-        "https://www.streetinsider.com/Newsfile/Syntholene%2BEnergy%2BCorp.%2BAnnounces%2BAchievement%2Bof%2BMilestones%2BUnlocking%2BDeferred%2BConsideration%2BShares/27503208.html",
-        "https://syntholene.com/independent-review-of-syntholene-facility-confirms-world-class-proof-of-performance-supports-potential-for-cost-competitive-synthetic-aviation-fuel/",
-        "https://syntholene.com/syntholene-energy-corp-announces-completion-of-conceptual-design-report-and-technoeconomic-analysis/"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Dilution effective et jusqu'à 4,3 millions d'actions différées supplémentaires conditionnelles; vérifier coût complet de l'hydrogène et des e-carburants, durabilité des cellules, financement et contrats d'achat. Résultats industriels à grande échelle non démontrés."
     }
   ]
 }

@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-esaf-deferred-shares-soec-milestones",
+      "published_at": "2026-12-21T23:01:00Z",
+      "title": "Syntholene Energy : franchissement de jalons SOEC et dilution",
+      "summary": "La société annonce l'émission de 6,45 millions d'actions différées après réalisation de jalons de conception et d'essais. Son démonstrateur islandais a produit environ 8,6 tonnes d'hydrogène et cumulé plus de 2 800 heures d'essais selon l'émetteur. L'intégration de chaleur géothermique et d'électrolyse haute température pourrait réduire les besoins électriques des carburants de synthèse; la validation commerciale reste à établir.",
+      "priority": "medium",
+      "ticker": "TSXV:ESAF / OTCQB:SYNTF / FSE:3DD0",
+      "sources": [
+        "https://www.streetinsider.com/Newsfile/Syntholene%2BEnergy%2BCorp.%2BAnnounces%2BAchievement%2Bof%2BMilestones%2BUnlocking%2BDeferred%2BConsideration%2BShares/27503208.html",
+        "https://syntholene.com/independent-review-of-syntholene-facility-confirms-world-class-proof-of-performance-supports-potential-for-cost-competitive-synthetic-aviation-fuel/",
+        "https://syntholene.com/syntholene-energy-corp-announces-completion-of-conceptual-design-report-and-technoeconomic-analysis/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Dilution effective et jusqu'à 4,3 millions d'actions différées supplémentaires conditionnelles; vérifier coût complet de l'hydrogène et des e-carburants, durabilité des cellules, financement et contrats d'achat. Résultats industriels à grande échelle non démontrés."
+    },
+    {
       "id": "2026-12-21-fmc-dividend-suspension-liquidity",
       "published_at": "2026-12-21T23:00:00Z",
       "title": "FMC : suspension du dividende et retrait des prévisions de trésorerie",
