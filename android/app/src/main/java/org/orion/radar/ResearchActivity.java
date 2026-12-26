@@ -34,6 +34,8 @@ public final class ResearchActivity extends Activity {
     private static final int IMPORT_HISTORY = 1;
     private static final int IMPORT_CSV = 2;
     private static final int EXPORT_TWSE = 3;
+    private static final String HISTORY_PICKER_PENDING = "history_picker_pending";
+    private int historyPickerPending;
     private static final long IMPORT_TIMEOUT_MS = 15_000;
     // Process-wide cap: an unresponsive provider can ignore interruption and keep a slot.
     // No queue means a saturated provider cannot accumulate pending imports.
@@ -96,6 +98,11 @@ public final class ResearchActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        // Only a request code is retained, never a document URI, metadata or result.
+        if (state != null) {
+            int pending = state.getInt(HISTORY_PICKER_PENDING, 0);
+            if (pending == IMPORT_HISTORY || pending == IMPORT_CSV) historyPickerPending = pending;
+        }
         ScrollView scroll = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -200,6 +207,18 @@ public final class ResearchActivity extends Activity {
         content.addView(result);
         scroll.addView(content);
         setContentView(scroll);
+        refreshImportPickers();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putInt(HISTORY_PICKER_PENDING, historyPickerPending);
+    }
+
+    private void refreshImportPickers() {
+        boolean enabled = activeImport == null && historyPickerPending == 0;
+        selectFile.setEnabled(enabled);
+        selectCsv.setEnabled(enabled);
     }
 
     @Override protected void onResume() {
@@ -219,8 +238,8 @@ public final class ResearchActivity extends Activity {
         var status = TwseQuoteActivity.historyStatus(this, localTwseCode,
                 TwseDailyQuote.marketDate(java.time.Instant.now()));
         localTwseStatus.setText(status.text());
-        localTwse.setEnabled(activeImport == null && status.ready());
-        exportTwse.setEnabled(activeImport == null && status.ready()
+        localTwse.setEnabled(activeImport == null && historyPickerPending == 0 && status.ready());
+        exportTwse.setEnabled(activeImport == null && historyPickerPending == 0 && status.ready()
                 && !exportPickerPending && activeExport == null);
         return localTwse.isEnabled();
     }
@@ -337,15 +356,22 @@ public final class ResearchActivity extends Activity {
     }
 
     private void chooseFile(boolean csv) {
+        if (activeImport != null || historyPickerPending != 0) return;
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(csv ? "*/*" : "application/json");
         if (csv) intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/csv", "text/plain",
                 "text/comma-separated-values", "application/csv", "application/vnd.ms-excel",
                 "application/octet-stream"});
+        historyPickerPending = csv ? IMPORT_CSV : IMPORT_HISTORY;
+        refreshImportPickers();
+        refreshLocalTwse();
         try {
-            startActivityForResult(intent, csv ? IMPORT_CSV : IMPORT_HISTORY);
-        } catch (android.content.ActivityNotFoundException e) {
-            result.setText("Sélecteur de fichiers indisponible.");
+            startActivityForResult(intent, historyPickerPending);
+        } catch (android.content.ActivityNotFoundException | SecurityException e) {
+            historyPickerPending = 0;
+            refreshImportPickers();
+            refreshLocalTwse();
+            android.widget.Toast.makeText(this, "Sélecteur de fichiers indisponible.", android.widget.Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -408,9 +434,16 @@ public final class ResearchActivity extends Activity {
             return;
         }
         if ((requestCode != IMPORT_HISTORY && requestCode != IMPORT_CSV)
-                || resultCode != RESULT_OK || data == null) return;
+                || requestCode != historyPickerPending) return;
+        historyPickerPending = 0;
+        refreshImportPickers();
+        refreshLocalTwse();
+        if (resultCode != RESULT_OK || data == null) return;
         Uri uri = data.getData();
-        if (uri == null || !"content".equals(uri.getScheme())) return;
+        if (uri == null || !"content".equals(uri.getScheme())) {
+            android.widget.Toast.makeText(this, "Fichier local non confirmé.", android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (requestCode == IMPORT_CSV) describeCsv(uri);
         else readHistory(uri, null);
     }
@@ -425,7 +458,7 @@ public final class ResearchActivity extends Activity {
     }
 
     void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs) {
-        if (activeImport != null || isFinishing() || isDestroyed()) return;
+        if (activeImport != null || historyPickerPending != 0 || isFinishing() || isDestroyed()) return;
         ImportRun run = new ImportRun();
         activeImport = run;
         consentVersion++;
@@ -435,8 +468,7 @@ public final class ResearchActivity extends Activity {
         widgetSnapshot = "";
         shareSummary.setEnabled(false);
         assessPosition.setEnabled(false);
-        selectFile.setEnabled(false);
-        selectCsv.setEnabled(false);
+        refreshImportPickers();
         if (localTwse != null) localTwse.setEnabled(false);
         if (exportTwse != null) exportTwse.setEnabled(false);
         cancelImport.setVisibility(android.view.View.VISIBLE);
@@ -502,8 +534,7 @@ public final class ResearchActivity extends Activity {
     private void finishImport(ImportRun run) {
         activeImport = null;
         ui.removeCallbacks(run.timeout);
-        selectFile.setEnabled(true);
-        selectCsv.setEnabled(true);
+        refreshImportPickers();
         refreshLocalTwse();
         cancelImport.setVisibility(android.view.View.GONE);
     }
