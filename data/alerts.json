@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:58:52Z",
+  "updated_at": "2026-12-26T03:58:56Z",
   "alerts": [
+    {
+      "id": "2026-12-26-cuba-us-naval-presence-reuters-verification",
+      "published_at": "2026-12-26T01:14:00Z",
+      "title": "Cuba : présence navale américaine vérifiée, risque régional à surveiller",
+      "summary": "Reuters a publié le 26 décembre à 01 h 14 UTC une vérification d'images du 24 décembre établissant la présence d'un bâtiment de la marine américaine au large de Cuba. Cette confirmation intervient après les exercices militaires régionaux et l'opposition officielle exprimée par Pékin le 25 décembre aux menaces de recours à la force. En cas d'escalade, les croisiéristes, transporteurs et assureurs exposés aux Caraïbes pourraient subir des modifications d'itinéraires, des surcoûts ou une baisse de la demande; les sanctions et approvisionnements énergétiques régionaux constituent d'autres canaux possibles. Aucune intervention ou interruption commerciale nouvelle n'est confirmée.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/US%2Bwarship%2Bspotted%2Boff%2BCuba%2Bas%2Bfears%2Bof%2Bmilitary%2Bstrike%2Bmount/27514801.html",
+        "https://www.boursorama.com/actualite-economique/actualites/un-navire-de-guerre-americain-repere-au-large-de-cuba-1d027241dae9e6283263e70611081537",
+        "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/lxjzh/202612/t20261225_12086533.html"
+      ],
+      "horizon": "3–18 mois",
+      "risks": "La présence navale peut correspondre à un exercice ordinaire et ne prouve ni une décision d'intervenir ni une modification des sanctions. Vérifier les décisions officielles de Washington, les avis de navigation, les changements d'itinéraires des croisiéristes et les coûts d'assurance. Exposition indirecte possible de Carnival (CCL), Royal Caribbean (RCL) et Norwegian Cruise Line (NCLH), sans impact financier établi."
+    },
     {
       "id": "2026-12-25-ukraine-kyiv-strikes-after-christmas-truce",
       "published_at": "2026-12-25T23:41:00Z",
@@ -682,19 +696,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Trésorerie, autres programmes, coûts de clôture et possibilité de partenariat. Décision FDA rapportée par l'émetteur."
-    },
-    {
-      "id": "2026-12-21-rblx-ftc-child-safety-lawsuit",
-      "published_at": "2026-12-21T21:13:00Z",
-      "title": "Roblox : action judiciaire fédérale sur la sécurité des mineurs",
-      "summary": "Reuters cite un responsable de la FTC annonçant des poursuites pour allégations de communications trompeuses sur la sécurité des enfants, avec participation de la Pennsylvanie et de l'Utah. Des restrictions supplémentaires pourraient augmenter les coûts de modération et affecter l'engagement et la monétisation.",
-      "priority": "high",
-      "ticker": "NYSE:RBLX",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/FTC%2Bsuing%2BRoblox%2Bfor%2Bmisleading%2Bparents%2Bon%2Bchild%2Bsafety%2B%C2%A0/27502231.html"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Plainte originale non consultée, allégations non jugées, défense de Roblox, sanctions ou remèdes éventuels et impact sur les revenus."
     }
   ]
 }

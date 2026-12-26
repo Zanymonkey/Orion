@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-rblx-ftc-child-safety-lawsuit",
+      "published_at": "2026-12-21T21:13:00Z",
+      "title": "Roblox : action judiciaire fédérale sur la sécurité des mineurs",
+      "summary": "Reuters cite un responsable de la FTC annonçant des poursuites pour allégations de communications trompeuses sur la sécurité des enfants, avec participation de la Pennsylvanie et de l'Utah. Des restrictions supplémentaires pourraient augmenter les coûts de modération et affecter l'engagement et la monétisation.",
+      "priority": "high",
+      "ticker": "NYSE:RBLX",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/FTC%2Bsuing%2BRoblox%2Bfor%2Bmisleading%2Bparents%2Bon%2Bchild%2Bsafety%2B%C2%A0/27502231.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Plainte originale non consultée, allégations non jugées, défense de Roblox, sanctions ou remèdes éventuels et impact sur les revenus."
+    },
+    {
       "id": "2026-12-21-rfil-fy2026-operating-profit",
       "published_at": "2026-12-21T21:05:00Z",
       "title": "RF Industries : progression de la rentabilité opérationnelle",
