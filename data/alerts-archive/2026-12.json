@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-pgc-niobium-exploration-placement",
+      "published_at": "2026-12-21T22:28:00Z",
+      "title": "Plato Gold : financement envisagé de l'exploration du niobium",
+      "summary": "Projet de placement privé pouvant atteindre 2 M CAD par émission de 66,67 millions d'actions à 0,03 CAD. Environ 80 % des fonds iraient au projet Good Hope et 20 % à Ruffle Lake en Ontario. La levée est significative à l'échelle de la microcapitalisation et financerait des travaux d'exploration en 2027.",
+      "priority": "medium",
+      "ticker": "TSXV:PGC / OTCQB:NIOVF",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Plato%2BGold%2BCorp.%2BAnnounces%2BCritical-Mineral%2BFlow-Through%2BPrivate%2BPlacement%2Bto%2BAdvance%2BGood%2BHope%2Band%2BRuffle%2BLake%2BExploration/27503116.html",
+        "https://www.platogold.com/investor-relations/"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Placement non clôturé, dilution importante, autorisation boursière, résultats de forage et viabilité économique non établis; liquidité faible."
+    },
+    {
       "id": "2026-12-21-ffm-green-bay-early-works",
       "published_at": "2026-12-21T22:23:00Z",
       "title": "FireFly Metals : début des travaux préparatoires à Green Bay",

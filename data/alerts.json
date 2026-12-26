@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T13:58:52Z",
+  "updated_at": "2026-12-26T14:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-26-iraq-nationwide-maximum-security-alert",
+      "published_at": "2026-12-26T14:05:00Z",
+      "title": "Irak : relèvement de l'alerte sécuritaire au niveau maximal dans tout le pays",
+      "summary": "Reuters confirme à 14 h 05 UTC, le 26 décembre, un ordre national de mise en alerte maximale des forces de sécurité et de renforcement du renseignement, annoncé auparavant dans les médias locaux. Il s'agit d'une réponse institutionnelle distincte des menaces de Kataib Hezbollah déjà signalées par ORION. Le risque pays et les coûts de protection des installations, de l'assurance et du financement des projets peuvent augmenter si les tensions persistent. Expositions indirectes : Brent, dette souveraine irakienne, TotalEnergies et BP. Aucune interruption pétrolière nouvelle ni attaque contre une installation n'est établie par ces sources.",
+      "priority": "medium",
+      "sources": [
+        "https://malaysia.news.yahoo.com/iraq-puts-security-forces-highest-140514858.html",
+        "https://www.aa.com.tr/en/middle-east/iraq-orders-highest-alert-for-military-security-forces-after-kataib-hezbollah-threats/4171874",
+        "https://www.shafaq.com/en/Security/Iraq-raises-military-alert-to-highest-level"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Mesure préventive, pas preuve d'un conflit ouvert ni de rupture de production. Vérifier les exportations de pétrole, les avis de sécurité des opérateurs, les primes d'assurance et les réactions du gouvernement. Les répercussions financières restent conditionnelles."
+    },
     {
       "id": "2026-12-26-rrp-semiconductor-capital-reduction-business-pivot",
       "published_at": "2026-12-26T13:03:37Z",
@@ -691,20 +705,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Adoption clinique, remboursements, sécurité, concurrence et ventes incrémentales non chiffrées. Décision rapportée par l'émetteur; nouvelle notice FDA non consultée."
-    },
-    {
-      "id": "2026-12-21-pgc-niobium-exploration-placement",
-      "published_at": "2026-12-21T22:28:00Z",
-      "title": "Plato Gold : financement envisagé de l'exploration du niobium",
-      "summary": "Projet de placement privé pouvant atteindre 2 M CAD par émission de 66,67 millions d'actions à 0,03 CAD. Environ 80 % des fonds iraient au projet Good Hope et 20 % à Ruffle Lake en Ontario. La levée est significative à l'échelle de la microcapitalisation et financerait des travaux d'exploration en 2027.",
-      "priority": "medium",
-      "ticker": "TSXV:PGC / OTCQB:NIOVF",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Plato%2BGold%2BCorp.%2BAnnounces%2BCritical-Mineral%2BFlow-Through%2BPrivate%2BPlacement%2Bto%2BAdvance%2BGood%2BHope%2Band%2BRuffle%2BLake%2BExploration/27503116.html",
-        "https://www.platogold.com/investor-relations/"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Placement non clôturé, dilution importante, autorisation boursière, résultats de forage et viabilité économique non établis; liquidité faible."
     }
   ]
 }
