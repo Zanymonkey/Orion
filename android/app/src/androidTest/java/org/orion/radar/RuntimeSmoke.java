@@ -3375,6 +3375,35 @@ public final class RuntimeSmoke extends Instrumentation {
                             radarCache.edit().putString("radar_sources", prior).apply();
                         else radarCache.edit().remove("radar_sources").apply();
                     }
+                    // Re-evaluate the exact native home labels with one synthetic snapshot.
+                    // No cache writes or network calls are necessary for the time transition.
+                    Instant observed = Instant.parse("2026-01-05T10:00:00Z");
+                    var fixture = java.util.Map.<String, Object>of(
+                            "radar_date", observed.toString(), "radar_success", observed.toString(),
+                            "radar_ok", 1, "radar_total", 2, "radar_error", "fetch",
+                            PublicAlertInbox.KEY, "{\"schema_version\":1,\"updated_at\":\"" + observed + "\",\"alerts\":[]}",
+                            "fx_date", "2026-01-05",
+                            "fx_summary", "1 EUR = 1.1 USD · 0.8 GBP · 0.9 CHF · 160 JPY");
+                    MainActivity home = (MainActivity) a;
+                    home.renderAt(observed, fixture);
+                    check(containsText(content, "1/2 sources accessibles")
+                                    && containsText(content, "Flux : Daté du")
+                                    && containsText(content, "Fixing du 2026-01-05")
+                                    && containsText(content, "Dernière actualisation en échec"),
+                            "Fresh home summaries retain partial coverage and failure");
+                    home.renderAt(observed.plusSeconds(5 * 24 * 3600), fixture);
+                    check(containsText(content, "Contrôle périmé")
+                                    && containsText(content, "Flux : Périmé")
+                                    && containsText(content, "Périmé · 2026-01-05")
+                                    && containsText(content, "Dernière actualisation en échec"),
+                            "Home ages all public summaries locally without replacing data");
+                    home.renderAt(observed.minusSeconds(1), fixture);
+                    check(containsText(content, "Bulletin local illisible ou date invalide")
+                                    && !containsText(content, "Flux : Périmé"),
+                            "Future alert bulletin is no longer presented after clock rollback");
+                    home.renderAt(observed, fixture);
+                    check(containsText(content, "Flux : Daté du"), "Home recovers valid local bulletin");
+                    home.renderAt(Instant.now(), radarCache.getAll());
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
