@@ -28,6 +28,7 @@ public final class AssetSearchActivity extends Activity {
     private EditText name;
     private Button submit;
     private LinearLayout results;
+    private ScrollView scroll;
     private static final int IMPORT_REGISTRY = 3;
     private static final String ALERT_HINT = "orion_alert_security_hint";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -42,7 +43,7 @@ public final class AssetSearchActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        ScrollView scroll = new ScrollView(this);
+        scroll = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
@@ -252,7 +253,15 @@ public final class AssetSearchActivity extends Activity {
                     if (found == null) {
                         results.removeAllViews();
                         label(results, "Recherche locale indisponible. Réessayez.");
-                    } else showLocalResults(found);
+                    } else {
+                        showLocalResults(found);
+                        scroll.post(() -> {
+                            if (!isDestroyed() && !isFinishing() && selected == registry
+                                    && query.equals(name.getText().toString().trim())) {
+                                scroll.scrollTo(0, results.getTop());
+                            }
+                        });
+                    }
                 }
             });
         });
@@ -261,21 +270,7 @@ public final class AssetSearchActivity extends Activity {
     void showLocalResults(LocalAssetIndex.Results found) {
         results.removeAllViews();
         label(results, "Registre local · " + found.total() + " correspondance(s)");
-        if (found.pages() > 1) {
-            label(results, "Page " + (found.page() + 1) + " / " + found.pages());
-            if (found.page() > 0) {
-                Button previous = new Button(this);
-                previous.setText("Page précédente du registre");
-                previous.setOnClickListener(v -> searchLocal(found.page() - 1));
-                results.addView(previous);
-            }
-            if (found.page() + 1 < found.pages()) {
-                Button next = new Button(this);
-                next.setText("Page suivante du registre");
-                next.setOnClickListener(v -> searchLocal(found.page() + 1));
-                results.addView(next);
-            }
-        }
+        addPageControls(found, false);
         for (LocalAssetIndex.Entry entry : found.entries()) {
             TextView detail = label(results, entry.name() + "\n" + entry.ticker() + " · " + entry.market()
                     + (entry.isin().isEmpty() ? "" : "\nISIN : " + entry.isin())
@@ -304,6 +299,25 @@ public final class AssetSearchActivity extends Activity {
             analysis.setText("Analyser un historique autorisé");
             analysis.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
             results.addView(analysis);
+        }
+        addPageControls(found, true);
+    }
+
+    private void addPageControls(LocalAssetIndex.Results found, boolean bottom) {
+        if (found.pages() <= 1) return;
+        label(results, "Page " + (found.page() + 1) + " / " + found.pages());
+        String suffix = bottom ? " (bas de page)" : "";
+        if (found.page() > 0) {
+            Button previous = new Button(this);
+            previous.setText("Page précédente du registre" + suffix);
+            previous.setOnClickListener(v -> searchLocal(found.page() - 1));
+            results.addView(previous);
+        }
+        if (found.page() + 1 < found.pages()) {
+            Button next = new Button(this);
+            next.setText("Page suivante du registre" + suffix);
+            next.setOnClickListener(v -> searchLocal(found.page() + 1));
+            results.addView(next);
         }
     }
 

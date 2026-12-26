@@ -1179,8 +1179,10 @@ public final class RuntimeSmoke extends Instrumentation {
                 assetScreen.showLocalResults(many);
                 check(containsText(root, "Page 1 / 47")
                         && findButton(root, "Page précédente du registre") == null
-                        && findButton(root, "Page suivante du registre").performClick(),
-                        "First page offers a real offline next-page action");
+                        && findButton(root, "Page précédente du registre (bas de page)") == null
+                        && findButton(root, "Page suivante du registre") != null
+                        && findButton(root, "Page suivante du registre (bas de page)").performClick(),
+                        "First page offers next-page actions at both ends");
             });
             long deadline = SystemClock.elapsedRealtime() + 8_000;
             var nextShown = new java.util.concurrent.atomic.AtomicBoolean();
@@ -1203,11 +1205,31 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(root, "Analyser " + firstKey) == null
                         && findButton(root, "Analyser " + secondKey) != null,
                         "Page two replaces old analysis routes with its own results");
+                check(findButton(root, "Page suivante du registre (bas de page)") != null
+                        && findButton(root, "Page précédente du registre (bas de page)").performClick(),
+                        "Bottom navigation returns to the previous page");
+            });
+            long previousDeadline = SystemClock.elapsedRealtime() + 8_000;
+            var previousShown = new java.util.concurrent.atomic.AtomicBoolean();
+            do {
+                runOnMainSync(() -> {
+                    View root = screen.getWindow().getDecorView();
+                    previousShown.set(containsText(root, "Page 1 / 47")
+                            && findButton(root, "Page précédente du registre (bas de page)") == null
+                            && findButton(root, "Analyser " + registry.index().analysisKey(many.entries().get(0))) != null);
+                });
+                if (!previousShown.get()) SystemClock.sleep(50);
+            } while (!previousShown.get() && SystemClock.elapsedRealtime() < previousDeadline);
+            check(previousShown.get(), "Previous page restores its original analysis routes");
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                String firstKey = registry.index().analysisKey(many.entries().get(0));
                 var query = (android.widget.EditText) root.findViewById(R.id.asset_search_query);
                 query.setText("nouvelle recherche");
                 check(findButton(root, "Page suivante du registre") == null
-                        && findButton(root, "Analyser " + secondKey) == null,
-                        "Editing the query invalidates page navigation and old analysis routes");
+                        && findButton(root, "Page suivante du registre (bas de page)") == null
+                        && findButton(root, "Analyser " + firstKey) == null,
+                        "Editing the query invalidates both navigation controls and old analysis routes");
                 findButton(root, "Oublier le registre local").performClick();
                 check(!findButton(root, "Rechercher hors ligne").isEnabled()
                         && !containsText(root, "CSV SHA-256"), "Explicit forgetting removes the imported registry");
