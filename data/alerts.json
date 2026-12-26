@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T03:58:56Z",
+  "updated_at": "2026-12-26T05:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-26-south-korea-nuclear-submarine-design-budget",
+      "published_at": "2026-12-26T04:13:00Z",
+      "title": "Corée du Sud : étape budgétaire et études détaillées du sous-marin à propulsion nucléaire",
+      "summary": "Le 26 décembre, le président sud-coréen Lee Jae Myung a confirmé l'engagement des démarches du programme, la recherche de crédits pour les études détaillées et la poursuite des discussions avec Washington sur l'approvisionnement en combustible. Cette avancée d'un programme déjà annoncé pourrait soutenir à terme les chantiers navals et leurs sous-traitants industriels. Hanwha Ocean et HD Hyundai Heavy Industries figurent parmi les candidats potentiels selon la presse sectorielle; aucune nouvelle attribution de marché n'est confirmée.",
+      "priority": "medium",
+      "ticker": "KRX:042660 / KRX:329180 (expositions indicatives)",
+      "sources": [
+        "https://ca.marketscreener.com/news/south-korea-to-begin-work-on-nuclear-powered-submarine-seeks-us-fuel-ce7959dbdd8bf22c",
+        "https://world.kbs.co.kr/service/news_view.htm?Seq_Code=206399&lang=e",
+        "https://www.koreajoongangdaily.com/business/koreas-20b-nuclear-submarine-project-sparks-fresh-shipbuilding-rivalry/12982848"
+      ],
+      "horizon": "2–10 ans",
+      "risks": "Programme connu antérieurement; la nouveauté est l'avancement des démarches budgétaires et de conception. Vérifier les crédits effectivement votés, le calendrier des appels d'offres, la sélection des industriels, l'accord d'approvisionnement américain et les risques de retards et de surcoûts. Aucun revenu nouveau acquis."
+    },
     {
       "id": "2026-12-26-cuba-us-naval-presence-reuters-verification",
       "published_at": "2026-12-26T01:14:00Z",
@@ -683,19 +698,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Décision du Surface Transportation Board, conditions éventuelles, concurrence, opposition syndicale. Cette lettre n'est ni une interdiction ni une décision réglementaire."
-    },
-    {
-      "id": "2026-12-21-mgnx-lorigerlimab-discontinuation",
-      "published_at": "2026-12-21T21:15:00Z",
-      "title": "MacroGenics : arrêt du développement du lorigerlimab",
-      "summary": "Arrêt du développement dans les cancers gynécologiques à cellules claires et absence de poursuite interne prévue, après événements indésirables graves dont deux de grade 4 à médiation immunitaire. Selon la société, la FDA a suspendu partiellement l'essai LINNET. Perte d'un catalyseur clinique et redéploiement des ressources.",
-      "priority": "high",
-      "ticker": "NASDAQ:MGNX",
-      "sources": [
-        "https://www.stocktitan.net/news/MGNX/macro-genics-discontinues-lorigerlimab-development-in-clear-cell-rmnzymsx2xfb.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Trésorerie, autres programmes, coûts de clôture et possibilité de partenariat. Décision FDA rapportée par l'émetteur."
     }
   ]
 }
