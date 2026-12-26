@@ -467,8 +467,9 @@ public final class ResearchActivity extends Activity {
                             today, history.adjusted(), history.bars().size(), analysis.candidate() != null);
                     imported = history;
                 }
-            } catch (IOException | JSONException | IllegalArgumentException | SecurityException e) {
-                // A provider or parser error can contain private paths or document contents.
+            } catch (IOException | JSONException | RuntimeException e) {
+                // A provider can also throw unchecked exceptions while opening, reading or closing.
+                // Fail closed immediately; never expose private paths or document contents.
                 imported = null;
                 snapshot = "";
                 explanation = null;
