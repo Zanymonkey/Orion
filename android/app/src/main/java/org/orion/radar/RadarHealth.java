@@ -101,6 +101,42 @@ final class RadarHealth {
         return result.toString();
     }
 
+    // The title declares its source; the last dated control only measures source
+    // availability, not whether an individual article is new or independently verified.
+    static Map<String, Boolean> headlineSources(Map<String, ?> cache, Instant now) {
+        if (!(cache.get("radar_sources") instanceof String raw) || raw.length() > 524288
+                || !(cache.get("radar_date") instanceof String stamp)
+                || !(cache.get("radar_ok") instanceof Integer expectedOk)
+                || !(cache.get("radar_total") instanceof Integer expectedTotal)
+                || expectedTotal < 1 || expectedTotal > 100 || expectedOk < 0 || expectedOk > expectedTotal)
+            return Collections.emptyMap();
+        try {
+            Instant checked = Instant.parse(stamp);
+            if (checked.isAfter(now.plusSeconds(300))) return Collections.emptyMap();
+            JSONArray rows = new JSONArray(raw);
+            if (rows.length() != expectedTotal) return Collections.emptyMap();
+            Map<String, Boolean> sources = new HashMap<>();
+            int okCount = 0;
+            for (int i = 0; i < rows.length(); i++) {
+                JSONObject row = rows.getJSONObject(i);
+                if (!(row.get("name") instanceof String name)) return Collections.emptyMap();
+                String key = WidgetStatus.clean(name, 100);
+                boolean ok = sourceOk(row);
+                if (key.isEmpty() || sources.put(key, ok) != null) return Collections.emptyMap();
+                if (ok) okCount++;
+            }
+            return okCount == expectedOk ? Collections.unmodifiableMap(sources) : Collections.emptyMap();
+        } catch (JSONException | RuntimeException invalid) {
+            return Collections.emptyMap();
+        }
+    }
+
+    static String headlineSourceNotice(Map<String, Boolean> sources, String source) {
+        Boolean available = sources.get(source);
+        if (available == null) return "État de la source non confirmé";
+        return available ? "Source accessible au dernier contrôle" : "Source en échec au dernier contrôle";
+    }
+
     static String details(Object cachedValue, Object checkedValue, Instant now) {
         String heading = "État détaillé des sources du radar";
         String issue = RadarSourceStatus.cacheIssue(cachedValue, checkedValue);

@@ -114,7 +114,10 @@ final class RadarHeadlines {
                 + "\nCopie : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3);
         if (bulletin.headlines().isEmpty()) return summary;
         Headline first = bulletin.headlines().get(0);
-        return summary + "\n" + WidgetStatus.clean(first.source(), 32) + " · "
+        Map<String, Boolean> sources = RadarHealth.headlineSources(snapshot, now);
+        String sourceWarning = Boolean.TRUE.equals(sources.get(first.source())) ? ""
+                : "\n" + RadarHealth.headlineSourceNotice(sources, first.source());
+        return summary + sourceWarning + "\n" + WidgetStatus.clean(first.source(), 32) + " · "
                 + WidgetStatus.clean(first.title(), 72)
                 + "\n" + publicationLabel(first.published());
     }
