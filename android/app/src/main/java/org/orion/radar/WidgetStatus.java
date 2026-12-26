@@ -33,6 +33,18 @@ final class WidgetStatus {
         catch (RuntimeException unavailable) { return false; }
     }
 
+    // A launcher failure for one instance must not prevent updating the others.
+    // The diagnostic deliberately receives no widget ID, exception or private content.
+    static void renderEach(int[] ids, java.util.function.IntConsumer render, Runnable failed) {
+        for (int id : ids) {
+            try { render.accept(id); }
+            catch (RuntimeException unavailable) {
+                try { failed.run(); }
+                catch (RuntimeException diagnosticUnavailable) { /* continue with other instances */ }
+            }
+        }
+    }
+
     static String freshness(String iso, Instant now, long hours) {
         try {
             Instant time = Instant.parse(iso);

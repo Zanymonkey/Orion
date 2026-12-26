@@ -150,15 +150,18 @@ public class OrionWidget extends AppWidgetProvider {
         if (ids.length == 0) return;
         var publicSnapshot = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).getAll();
         Instant now = Instant.now();
-        for (int id : ids) {
+        WidgetStatus.renderEach(ids, id -> {
             int page = WidgetStatus.selectedPage(WidgetSettings.selected(settings, "p" + id), enabled);
             m.updateAppWidget(id, views(c, id, page, publicSnapshot, now));
-        }
+        }, () -> android.util.Log.w("ORION", "Widget instance render failed"));
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         LocalAlertNotifications.restoreSchedule(c);
-        renderAll(c);
+        try { renderAll(c); }
+        catch (RuntimeException unavailable) {
+            android.util.Log.w("ORION", "Widget batch render unavailable");
+        }
         requestRefresh(c);
     }
 
