@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T05:58:52Z",
+  "updated_at": "2026-12-26T08:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-26-cholafin-qip-securities-allotted",
+      "published_at": "2026-12-26T06:53:00Z",
+      "title": "Cholamandalam Investment and Finance : attribution effective de 50 milliards INR de titres",
+      "summary": "Le 26 décembre, le prêteur indien a approuvé l'attribution de 30 milliards INR en actions et de 20 milliards INR en obligations obligatoirement convertibles portant un coupon de 8,30 %. Le placement institutionnel était clôturé depuis le 24 décembre ; l'attribution est la nouvelle étape confirmée. L'opération renforce les ressources disponibles pour financer la croissance du crédit, notamment automobile et aux entreprises, sans garantir une amélioration de la rentabilité.",
+      "priority": "medium",
+      "ticker": "NSE:CHOLAFIN / BSE:511243",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/lakshmits_26122026122116_Stock_Exchange_intimation_-_Allotment.pdf",
+        "https://bazaarwatch.com/announcement/407348/cholamandalam-investment-and-finance-company-limited-allotment-of-securities",
+        "https://bazaarwatch.com/announcement/405299/cholamandalam-investment-and-finance-company-ltd-intimation-on-qualified-institutions-placement-issu"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution immédiate puis à la conversion, coût du coupon, hausse des impayés, coût de refinancement et compression des marges. Vérifier les conditions de conversion, le ratio de capital réglementaire, la qualité des créances, l'allocation des fonds et le rendement des capitaux."
+    },
     {
       "id": "2026-12-26-south-korea-nuclear-submarine-design-budget",
       "published_at": "2026-12-26T04:13:00Z",
@@ -685,19 +700,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Part effectivement convertie, dilution finale, trésorerie et dette restante. Les obligations non converties seront remboursées au pair avec intérêts courus."
-    },
-    {
-      "id": "2026-12-21-unp-nsc-cantwell-merger-concerns",
-      "published_at": "2026-12-21T21:18:00Z",
-      "title": "Union Pacific / Norfolk Southern : nouvelles réserves politiques sur la fusion",
-      "summary": "Reuters rapporte que la future présidente de la commission du Commerce du Sénat soulève auprès du régulateur des inquiétudes sur le pouvoir de marché du rapprochement de 85 Mds USD annoncé en 2025. Enjeu indirect pour les expéditeurs, les concurrents ferroviaires et le transport routier.",
-      "priority": "medium",
-      "ticker": "NYSE:UNP / NYSE:NSC",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Senate%2BDemocrat%2BCantwell%2Braises%2Bconcerns%2Babout%2Bproposed%2BUS%2Brailroad%2Bmerger/27502339.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Décision du Surface Transportation Board, conditions éventuelles, concurrence, opposition syndicale. Cette lettre n'est ni une interdiction ni une décision réglementaire."
     }
   ]
 }

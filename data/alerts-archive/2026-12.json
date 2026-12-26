@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-unp-nsc-cantwell-merger-concerns",
+      "published_at": "2026-12-21T21:18:00Z",
+      "title": "Union Pacific / Norfolk Southern : nouvelles réserves politiques sur la fusion",
+      "summary": "Reuters rapporte que la future présidente de la commission du Commerce du Sénat soulève auprès du régulateur des inquiétudes sur le pouvoir de marché du rapprochement de 85 Mds USD annoncé en 2025. Enjeu indirect pour les expéditeurs, les concurrents ferroviaires et le transport routier.",
+      "priority": "medium",
+      "ticker": "NYSE:UNP / NYSE:NSC",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Senate%2BDemocrat%2BCantwell%2Braises%2Bconcerns%2Babout%2Bproposed%2BUS%2Brailroad%2Bmerger/27502339.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Décision du Surface Transportation Board, conditions éventuelles, concurrence, opposition syndicale. Cette lettre n'est ni une interdiction ni une décision réglementaire."
+    },
+    {
       "id": "2026-12-21-mgnx-lorigerlimab-discontinuation",
       "published_at": "2026-12-21T21:15:00Z",
       "title": "MacroGenics : arrêt du développement du lorigerlimab",
