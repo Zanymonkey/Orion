@@ -1139,6 +1139,18 @@ public final class RuntimeSmoke extends Instrumentation {
             check(badDate, "Invalid registry timestamp rejected");
         }
     }
+    private static void checkSearchInputPrivacy(android.widget.EditText field) {
+        check(!field.isSaveEnabled(), "Private search state saving disabled");
+        check(field.getImportantForAutofill() == View.IMPORTANT_FOR_AUTOFILL_NO,
+                "Private search not marked important for autofill");
+        int options = field.getImeOptions();
+        check((options & android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0,
+                "Private search requests no keyboard personalized learning");
+        check((options & android.view.inputmethod.EditorInfo.IME_MASK_ACTION)
+                        == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH,
+                "Search keyboard action preserved");
+    }
+
     private void checkRegistryPickerRecreation() throws Exception {
         LocalAssetRegistry fixture = localRegistryFixture();
         Activity original = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
@@ -1154,6 +1166,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 AssetSearchActivity a = (AssetSearchActivity) original;
                 a.installRegistry(fixture);
                 var field = (android.widget.EditText) a.findViewById(R.id.asset_search_query);
+                checkSearchInputPrivacy(field);
                 field.setText("Private synthetic query");
                 check(findButton(a.getWindow().getDecorView(), "Importer un registre local").performClick(),
                         "Explicit registry picker request");
@@ -1165,6 +1178,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 AssetSearchActivity a = (AssetSearchActivity) recreated;
                 View root = a.getWindow().getDecorView();
                 var field = (android.widget.EditText) a.findViewById(R.id.asset_search_query);
+                checkSearchInputPrivacy(field);
                 check(field.getText().length() == 0, "Private query not restored from activity state");
                 check(!findButton(root, "Rechercher hors ligne").isEnabled(),
                         "Private registry not restored from activity state");
