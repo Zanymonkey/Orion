@@ -107,7 +107,7 @@ final class RadarHeadlines {
                 ? " · actualisation en échec" : "";
         Bulletin bulletin = cached(snapshot, now);
         if (bulletin == null) return "Titres : copie absente ou illisible" + failure;
-        String comparison = WidgetStatus.radarHeadlineNotice(bulletin.checked(), snapshot.get("radar_date"), now);
+        String comparison = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now);
         String qualifier = comparison.isEmpty() ? ""
                 : comparison.startsWith("Titres conservés") ? " · copie antérieure" : " · couverture non confirmée";
         String summary = "Titres en cache : " + bulletin.headlines().size() + qualifier + failure

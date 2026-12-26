@@ -112,6 +112,20 @@ final class WidgetStatus {
         return prefix + radarSummary(ok, total, last, now);
     }
 
+    // A matching timestamp alone cannot establish that the independently cached
+    // health control measured any available sources. Keep old titles visible, but
+    // do not confirm their coverage when the counters are absent or contradictory.
+    static String radarHeadlineCoverageNotice(Instant bulletin, java.util.Map<String, ?> cache, Instant now) {
+        if (!(cache.get("radar_ok") instanceof Integer ok)
+                || !(cache.get("radar_total") instanceof Integer total)
+                || total < 1 || total > 100 || ok < 0 || ok > total)
+            return "Couverture des titres non confirmée : contrôle illisible.";
+        String dateNotice = radarHeadlineNotice(bulletin, cache.get("radar_date"), now);
+        if (!dateNotice.isEmpty()) return dateNotice;
+        return ok == 0 ? "Couverture des titres non confirmée : aucune source disponible au contrôle."
+                : "";
+    }
+
     static String radarHeadlineNotice(Instant bulletin, Object checked, Instant now) {
         if (!(checked instanceof String stamp)) return "Comparaison titres / contrôle indisponible.";
         try {

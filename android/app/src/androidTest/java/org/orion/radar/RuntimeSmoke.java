@@ -3366,7 +3366,18 @@ public final class RuntimeSmoke extends Instrumentation {
                     && widgetHealthy.contains("Publié : " + first)
                     && !widgetHealthy.contains("NOT_CACHED_FIXTURE_BODY")
                     && !widgetHealthy.contains("https://")
-                    && !widgetHealthy.contains("copie antérieure"), "Widget reports dated public titles from the validated cache");
+                    && !widgetHealthy.contains("copie antérieure")
+                    && !widgetHealthy.contains("couverture non confirmée"), "Widget reports dated public titles from the validated cache");
+            var inconsistentHealth = new java.util.HashMap<String, Object>(store.getAll());
+            inconsistentHealth.put("radar_ok", 0);
+            String sameDateOutage = OrionWidget.body(context, 0, inconsistentHealth, now);
+            check(sameDateOutage.contains("Aucune source") && sameDateOutage.contains("couverture non confirmée")
+                    && sameDateOutage.contains("Synthetic radar title 0"), "Same-date outage does not confirm retained headline coverage");
+            inconsistentHealth.put("radar_total", "invalid");
+            String corruptCoverage = OrionWidget.body(context, 0, inconsistentHealth, now);
+            check(corruptCoverage.contains("Couverture du radar illisible")
+                    && corruptCoverage.contains("couverture non confirmée")
+                    && corruptCoverage.contains("Synthetic radar title 0"), "Corrupt counters keep dated titles without confirming coverage");
             String saved = store.getString(RadarHeadlines.KEY, "");
             check(!saved.contains("NOT_CACHED_FIXTURE_BODY") && !saved.contains("javascript:"),
                     "Only permitted headline fields retained locally");
