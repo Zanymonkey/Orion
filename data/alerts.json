@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T15:59:47Z",
+  "updated_at": "2026-12-26T16:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-26-tanfac-downstream-fluorochemicals-phase1-commercial-start",
+      "published_at": "2026-12-26T15:26:07Z",
+      "title": "TANFAC Industries : démarrage commercial de la première phase de la nouvelle usine de chimie fluorée",
+      "summary": "Le 26 décembre 2026, TANFAC annonce la mise en exploitation commerciale de la première phase de son extension à Cuddalore (Inde). La capacité nominale du projet complet est de 20 000 tonnes par an; le solde doit être mis en service progressivement. L'investissement initial annoncé en janvier était de 4,95 milliards INR. La transformation aval de composés fluorés peut accroître les volumes vendus et la valeur ajoutée, notamment pour la chaîne du froid et la climatisation; l'effet sur les marges et sur les fournisseurs dépendra du mix de produits, du taux de charge et des contrats. Le démarrage commercial est confirmé, mais ni la capacité de cette seule phase ni ses volumes vendus ne sont publiés.",
+      "priority": "medium",
+      "ticker": "NSE:TANFACIND",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/TANFAC_26122026210007_Intimation.pdf",
+        "https://bsenexus.in/announcements",
+        "https://economictimes.indiatimes.com/industry/indl-goods/svs/chem-/-fertilisers/tanfac-industries-to-invest-rs-495-cr-on-new-plant-plans-to-raise-up-to-rs-500-cr-equity-funds/articleshow/126433201.cms",
+        "https://financialfilings.com/filings/tanfac-industries-ltd/annual-report/2026/59423135/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Montée en cadence, coûts des matières premières et de l'énergie, sécurité industrielle, réglementation des fluides fluorés, concurrence et rentabilité du capital. Vérifier la capacité réellement opérationnelle, les ventes, les marges, le calendrier des phases restantes et le coût final."
+    },
     {
       "id": "2026-12-26-saudi-riyadh-confirmed-civilian-damage-escalation",
       "published_at": "2026-12-26T15:05:00Z",
@@ -692,21 +708,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Refinancement envisagé au S1 2027, covenants à vérifier dans le 8-K, concurrence générique, encaissements clients et dette. Le report de trésorerie vers 2027 est une hypothèse de la direction."
-    },
-    {
-      "id": "2026-12-21-voyg-nasa-lid1-moon-base-award",
-      "published_at": "2026-12-21T22:46:00Z",
-      "title": "Voyager Technologies : nouvelle mission lunaire NASA de 160 M USD",
-      "summary": "Voyager annonce une commande NASA d'environ 160 M USD pour sa deuxième mission d'atterrisseur de classe infrastructure (650 kg), LID-1, prévue en 2029. Une annonce complémentaire à 22 h 55 UTC confirme sa participation au développement de Thunderbird Link avec Max Space, dont le montant n'est pas communiqué. Ces contrats renforcent la visibilité de l'activité spatiale et les débouchés potentiels des sous-traitants de systèmes thermiques, électriques et structures.",
-      "priority": "high",
-      "ticker": "NYSE:VOYG",
-      "sources": [
-        "https://www.streetinsider.com/Business%2BWire/Voyager%2BAwarded%2BNext%2BNASA%2BMoon%2BBase%2BLunar%2BMission/27503173.html",
-        "https://www.streetinsider.com/Business%2BWire/Voyager%E2%80%99s%2BPartnership%2BWith%2BMax%2BSpace%2BAchieves%2BNext%2BNASA%2BMoon%2BBase%2BContract/27503188.html",
-        "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Calendrier de lancement, exécution technique, budgets NASA, marges et jalons de paiement. La valeur de Thunderbird Link est inconnue. Attribution LID-1 vérifiée auprès de l'émetteur, pas directement auprès de la NASA."
     }
   ]
 }
