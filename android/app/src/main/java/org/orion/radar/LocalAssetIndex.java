@@ -31,7 +31,10 @@ final class LocalAssetIndex {
         }
     }
 
-    record Results(List<Entry> entries, int total) {}
+    record Results(List<Entry> entries, int total, int page) {
+        Results(List<Entry> entries, int total) { this(entries, total, 0); }
+        int pages() { return Math.max(1, (total + MAX_RESULTS - 1) / MAX_RESULTS); }
+    }
     private record Indexed(Entry entry, String name, String ticker, String market, String isin, String qualified) {}
     private record Ranked(Indexed indexed, int rank) {}
     private final List<Indexed> entries;
@@ -63,7 +66,9 @@ final class LocalAssetIndex {
 
     int size() { return entries.size(); }
 
-    Results search(String query) {
+    Results search(String query) { return search(query, 0); }
+
+    Results search(String query, int requestedPage) {
         if (query == null || query.length() > 100) throw new IllegalArgumentException("Recherche invalide");
         String key = normalize(query);
         if (key.isEmpty()) return new Results(Collections.emptyList(), 0);
@@ -95,8 +100,12 @@ final class LocalAssetIndex {
                 .thenComparing(r -> r.indexed().entry().isin())
                 .thenComparing(r -> r.indexed().entry().cik()));
         List<Entry> result = new ArrayList<>();
-        for (int i = 0; i < Math.min(found.size(), MAX_RESULTS); i++) result.add(found.get(i).indexed().entry());
-        return new Results(Collections.unmodifiableList(result), found.size());
+        int lastPage = Math.max(0, (found.size() - 1) / MAX_RESULTS);
+        int page = Math.max(0, Math.min(requestedPage, lastPage));
+        int start = page * MAX_RESULTS;
+        for (int i = start; i < Math.min(found.size(), start + MAX_RESULTS); i++)
+            result.add(found.get(i).indexed().entry());
+        return new Results(Collections.unmodifiableList(result), found.size(), page);
     }
 
     private static long issuerNumber(String value) {

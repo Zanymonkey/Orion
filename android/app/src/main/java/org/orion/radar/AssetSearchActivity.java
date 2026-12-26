@@ -230,7 +230,9 @@ public final class AssetSearchActivity extends Activity {
         setBusy(false);
     }
 
-    private void searchLocal() {
+    private void searchLocal() { searchLocal(0); }
+
+    private void searchLocal(int page) {
         if (busy || registry == null) return;
         String query = name.getText().toString().trim();
         if (query.isEmpty()) { name.setError("Saisissez un nom, ticker ou ISIN"); return; }
@@ -239,12 +241,18 @@ public final class AssetSearchActivity extends Activity {
         results.removeAllViews();
         label(results, "Recherche locale…");
         worker.execute(() -> {
-            LocalAssetIndex.Results found = selected.index().search(query);
+            LocalAssetIndex.Results pageResult;
+            try { pageResult = selected.index().search(query, page); }
+            catch (RuntimeException unavailable) { pageResult = null; }
+            LocalAssetIndex.Results found = pageResult;
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 setBusy(false);
                 if (selected == registry && query.equals(name.getText().toString().trim())) {
-                    showLocalResults(found);
+                    if (found == null) {
+                        results.removeAllViews();
+                        label(results, "Recherche locale indisponible. Réessayez.");
+                    } else showLocalResults(found);
                 }
             });
         });
@@ -252,8 +260,22 @@ public final class AssetSearchActivity extends Activity {
 
     void showLocalResults(LocalAssetIndex.Results found) {
         results.removeAllViews();
-        label(results, "Registre local · " + found.total() + " correspondance(s)"
-                + (found.total() > found.entries().size() ? " · 30 premières affichées, affiner la recherche" : ""));
+        label(results, "Registre local · " + found.total() + " correspondance(s)");
+        if (found.pages() > 1) {
+            label(results, "Page " + (found.page() + 1) + " / " + found.pages());
+            if (found.page() > 0) {
+                Button previous = new Button(this);
+                previous.setText("Page précédente du registre");
+                previous.setOnClickListener(v -> searchLocal(found.page() - 1));
+                results.addView(previous);
+            }
+            if (found.page() + 1 < found.pages()) {
+                Button next = new Button(this);
+                next.setText("Page suivante du registre");
+                next.setOnClickListener(v -> searchLocal(found.page() + 1));
+                results.addView(next);
+            }
+        }
         for (LocalAssetIndex.Entry entry : found.entries()) {
             TextView detail = label(results, entry.name() + "\n" + entry.ticker() + " · " + entry.market()
                     + (entry.isin().isEmpty() ? "" : "\nISIN : " + entry.isin())

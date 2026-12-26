@@ -1174,6 +1174,40 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(findButton(root, "Consulter la clôture officielle XTAI:2330") != null
                         && findButton(root, "Préparer une position XTAI:2330 / TWD") != null,
                         "Existing verified pilot route remains available");
+                var query = (android.widget.EditText) root.findViewById(R.id.asset_search_query);
+                query.setText("Fixture synthétique @XTAI");
+                assetScreen.showLocalResults(many);
+                check(containsText(root, "Page 1 / 47")
+                        && findButton(root, "Page précédente du registre") == null
+                        && findButton(root, "Page suivante du registre").performClick(),
+                        "First page offers a real offline next-page action");
+            });
+            long deadline = SystemClock.elapsedRealtime() + 8_000;
+            var nextShown = new java.util.concurrent.atomic.AtomicBoolean();
+            do {
+                runOnMainSync(() -> {
+                    View root = screen.getWindow().getDecorView();
+                    nextShown.set(containsText(root, "Page 2 / 47")
+                            && findButton(root, "Page précédente du registre") != null
+                            && findButton(root, "Page suivante du registre") != null);
+                });
+                if (!nextShown.get()) SystemClock.sleep(50);
+            } while (!nextShown.get() && SystemClock.elapsedRealtime() < deadline);
+            check(nextShown.get(), "Next page is rendered by the private search worker");
+            runOnMainSync(() -> {
+                View root = screen.getWindow().getDecorView();
+                String firstKey = registry.index().analysisKey(many.entries().get(0));
+                var secondPage = registry.index().search("Fixture synthétique @XTAI", 1);
+                String secondKey = registry.index().analysisKey(secondPage.entries().get(0));
+                check(!firstKey.isEmpty() && !secondKey.isEmpty()
+                        && findButton(root, "Analyser " + firstKey) == null
+                        && findButton(root, "Analyser " + secondKey) != null,
+                        "Page two replaces old analysis routes with its own results");
+                var query = (android.widget.EditText) root.findViewById(R.id.asset_search_query);
+                query.setText("nouvelle recherche");
+                check(findButton(root, "Page suivante du registre") == null
+                        && findButton(root, "Analyser " + secondKey) == null,
+                        "Editing the query invalidates page navigation and old analysis routes");
                 findButton(root, "Oublier le registre local").performClick();
                 check(!findButton(root, "Rechercher hors ligne").isEnabled()
                         && !containsText(root, "CSV SHA-256"), "Explicit forgetting removes the imported registry");

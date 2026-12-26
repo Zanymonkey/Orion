@@ -35,8 +35,23 @@ final class LocalAssetIndexCheck {
         rejects(() -> new LocalAssetIndex(List.of()));
         List<LocalAssetIndex.Entry> many = new ArrayList<>();
         for (int i=0;i<50;i++) many.add(new LocalAssetIndex.Entry("Test " + i, "T"+i, "X", "", ""));
-        var result = new LocalAssetIndex(many).search("test");
+        var paged = new LocalAssetIndex(many);
+        var result = paged.search("test");
         check(result.entries().size() == 30 && result.total() == 50);
+        var second = paged.search("test", 1);
+        check(result.page() == 0 && result.pages() == 2);
+        check(second.page() == 1 && second.pages() == 2 && second.total() == 50 && second.entries().size() == 20);
+        check(java.util.Collections.disjoint(result.entries(), second.entries()));
+        var combined = new ArrayList<>(result.entries());
+        combined.addAll(second.entries());
+        check(new java.util.HashSet<>(combined).equals(new java.util.HashSet<>(many)));
+        check(paged.search("test", Integer.MAX_VALUE).equals(second));
+        check(paged.search("test", Integer.MIN_VALUE).equals(result));
+        check(paged.search("missing", 100).page() == 0 && paged.search("missing", 100).pages() == 1);
+        check(index.search("ef @xpar", 1).entries().equals(List.of(a)));
+        var reversed = new ArrayList<>(many);
+        java.util.Collections.reverse(reversed);
+        check(new LocalAssetIndex(reversed).search("test", 1).equals(second));
         check(index.search("XPAR:EF").entries().equals(List.of(a)));
         check(index.search("xbru:ef").entries().equals(List.of(b)));
         check(index.search("XPAR:E").total() == 0);
@@ -81,6 +96,6 @@ final class LocalAssetIndexCheck {
         check(forward.search("CIK=123").entries().equals(List.of(a))
                 && forward.analysisKey(a).isEmpty());
         check(issuerIndex.search("CIK=0000000123 @XNAS").entries().equals(List.of(padded)));
-        System.out.println("Local asset index: 50 checks passed");
+        System.out.println("Local asset index: 50 existing and 9 pagination checks passed");
     }
 }
