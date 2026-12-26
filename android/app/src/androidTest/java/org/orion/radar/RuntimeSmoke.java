@@ -1067,6 +1067,33 @@ public final class RuntimeSmoke extends Instrumentation {
             check(settings.edit().putString(StrategyWidgetSummary.KEY, today.minusDays(8) + "|candidate").commit(), "Old summary fixture");
             check(OrionWidget.body(context, 2).contains("périmée")
                     && !OrionWidget.body(context, 2).contains("Candidat technique"), "Stale candidate suppressed");
+            // Exercise the real RemoteViews at fixed instants, independent of the emulator clock.
+            Instant lastValid = Instant.parse("2026-01-12T23:59:59Z");
+            var publicSnapshot = java.util.Map.<String, Object>of(
+                    "radar_date", lastValid.toString(), "radar_success", lastValid.toString(),
+                    "radar_ok", 1, "radar_total", 2, "radar_error", "fetch");
+            check(settings.edit().putString(StrategyWidgetSummary.KEY, "2026-01-05|candidate").commit(),
+                    "Seed synthetic opt-in strategy");
+            View dated = OrionWidget.views(context, 100002, 2, publicSnapshot, lastValid)
+                    .apply(context, new FrameLayout(context));
+            String datedBody = ((TextView) dated.findViewById(R.id.body)).getText().toString();
+            check(datedBody.contains("Candidat technique") && datedBody.contains("2026-01-05"),
+                    "Strategy uses rendering instant on last eligible UTC day");
+            View expired = OrionWidget.views(context, 100002, 2, publicSnapshot, lastValid.plusSeconds(1))
+                    .apply(context, new FrameLayout(context));
+            String expiredBody = ((TextView) expired.findViewById(R.id.body)).getText().toString();
+            check(expiredBody.contains("périmée") && !expiredBody.contains("Candidat technique"),
+                    "Strategy expires at UTC midnight without a fetch");
+            View radar = OrionWidget.views(context, 100003, 0, publicSnapshot, lastValid)
+                    .apply(context, new FrameLayout(context));
+            String radarBody = ((TextView) radar.findViewById(R.id.body)).getText().toString();
+            check(radarBody.contains("1/2 sources") && radarBody.contains("Dernière actualisation en échec"),
+                    "RemoteViews uses supplied public cache and retains partial failure");
+            check(settings.edit().remove(StrategyWidgetSummary.KEY).commit(), "Revoke synthetic sharing");
+            View revoked = OrionWidget.views(context, 100002, 2, publicSnapshot, lastValid)
+                    .apply(context, new FrameLayout(context));
+            check(((TextView) revoked.findViewById(R.id.body)).getText().toString().equals(StrategyWidgetSummary.EMPTY),
+                    "Same public snapshot cannot restore revoked private sharing");
         } finally {
             settings.edit().remove(StrategyWidgetSummary.KEY).commit();
         }

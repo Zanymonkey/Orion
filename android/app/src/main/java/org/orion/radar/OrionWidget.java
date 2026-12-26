@@ -48,7 +48,7 @@ public class OrionWidget extends AppWidgetProvider {
                 return new PositionBook(c).widgetSummary(now);
             case 2: return StrategyWidgetSummary.render(WidgetSettings.snapshot(
                     c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), StrategyWidgetSummary.KEY),
-                    java.time.LocalDate.now(java.time.ZoneOffset.UTC));
+                    now.atZone(java.time.ZoneOffset.UTC).toLocalDate());
             case 3:
                 if (!snapshot.containsKey(PublicAlertInbox.KEY)) return "Alertes non synchronisées" + suffix;
                 PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cachedSnapshot(snapshot, now);
@@ -108,10 +108,15 @@ public class OrionWidget extends AppWidgetProvider {
 
     // Construct the exact RemoteViews used by the launcher; also exercised on emulator.
     static RemoteViews views(Context c, int id, int value) {
+        return views(c, id, value, c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).getAll(), Instant.now());
+    }
+
+    // One public cache and clock per rendering batch. Private sharing consent is still read live.
+    static RemoteViews views(Context c, int id, int value, java.util.Map<String, ?> snapshot, Instant now) {
         int page = WidgetStatus.page(value);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         v.setTextViewText(R.id.title, "ORION · " + PAGES[page]);
-        v.setTextViewText(R.id.body, body(c, page));
+        v.setTextViewText(R.id.body, body(c, page, snapshot, now));
         Intent next = new Intent(c, OrionWidget.class).setAction(NEXT).putExtra("id", id);
         v.setOnClickPendingIntent(R.id.next, PendingIntent.getBroadcast(c, id, next,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
@@ -142,7 +147,13 @@ public class OrionWidget extends AppWidgetProvider {
         SharedPreferences p = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
         var settings = p.getAll();
         int enabled = WidgetSettings.enabled(settings, PAGE_MASK);
-        for (int id : ids) render(c, m, id, WidgetStatus.selectedPage(WidgetSettings.selected(settings, "p" + id), enabled));
+        if (ids.length == 0) return;
+        var publicSnapshot = c.getSharedPreferences(CACHE, Context.MODE_PRIVATE).getAll();
+        Instant now = Instant.now();
+        for (int id : ids) {
+            int page = WidgetStatus.selectedPage(WidgetSettings.selected(settings, "p" + id), enabled);
+            m.updateAppWidget(id, views(c, id, page, publicSnapshot, now));
+        }
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
