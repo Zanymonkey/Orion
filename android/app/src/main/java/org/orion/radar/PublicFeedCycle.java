@@ -25,6 +25,12 @@ final class PublicFeedCycle {
         }
     }
 
+    // A widget lifecycle callback has three independent best-effort stages.
+    // In particular, notification service failure must not block cached rendering or refresh.
+    static void widgetUpdate(Runnable restore, Runnable render, Runnable refresh, IntConsumer failed) {
+        run(() -> true, failed, restore, render, refresh);
+    }
+
     static void finish(BooleanSupplier active, Runnable render, Runnable complete) {
         if (!active.getAsBoolean()) return;
         try {
