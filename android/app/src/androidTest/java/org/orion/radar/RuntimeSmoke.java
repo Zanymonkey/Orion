@@ -1197,6 +1197,54 @@ public final class RuntimeSmoke extends Instrumentation {
                 "Search keyboard action preserved");
     }
 
+    private void checkHistoryPickerRecreation() throws Exception {
+        Activity original = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        Activity current = original;
+        android.content.IntentFilter filter = new android.content.IntentFilter(Intent.ACTION_OPEN_DOCUMENT);
+        filter.addCategory(Intent.CATEGORY_OPENABLE);
+        filter.addDataType("application/json");
+        ActivityMonitor picker = addMonitor(filter, null, true);
+        try {
+            checkUi(() -> {
+                View root = original.getWindow().getDecorView();
+                check(findButton(root, "Importer un historique OHLC").performClick(),
+                        "Explicit history picker request");
+                check(!findButton(root, "Importer un CSV de cours").isEnabled(),
+                        "Cannot open a second history picker");
+            });
+            check(picker.getHits() == 1, "History picker launch intercepted");
+            current = recreateActivity(original, ResearchActivity.class);
+            Activity recreated = current;
+            checkUi(() -> {
+                ResearchActivity a = (ResearchActivity) recreated;
+                View root = a.getWindow().getDecorView();
+                var json = findButton(root, "Importer un historique OHLC");
+                var csv = findButton(root, "Importer un CSV de cours");
+                check(!json.isEnabled() && !csv.isEnabled(), "Pending history picker survives recreation");
+                a.onActivityResult(2, Activity.RESULT_CANCELED, null);
+                check(!json.isEnabled(), "Other picker result cannot consume the JSON request");
+                a.onActivityResult(1, Activity.RESULT_OK,
+                        new Intent().setData(android.net.Uri.parse("file:///synthetic.json")));
+                check(json.isEnabled() && csv.isEnabled(), "Invalid URI consumes only the matching request");
+                a.onActivityResult(1, Activity.RESULT_OK,
+                        new Intent().setData(android.net.Uri.parse("content://invalid.synthetic/history")));
+                check(json.isEnabled() && csv.isEnabled(), "Unsolicited duplicate cannot start a worker");
+                check(!findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "No position association on an unsolicited result");
+                check(a.showShareConfirmation() == null, "No widget consent on an unsolicited result");
+                check(json.performClick(), "History picker usable again");
+                a.onActivityResult(1, Activity.RESULT_CANCELED, null);
+                check(json.isEnabled() && csv.isEnabled(), "Cancellation unlocks both pickers");
+            });
+            check(picker.getHits() == 2, "Second explicit history picker launch intercepted");
+        } finally {
+            removeMonitor(picker);
+            Activity finish = current;
+            runOnMainSync(finish::finish);
+        }
+    }
+
     private void checkRegistryPickerRecreation() throws Exception {
         LocalAssetRegistry fixture = localRegistryFixture();
         Activity original = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
@@ -3762,6 +3810,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkLocalRegistry();
             checkRegistryImportRecovery();
             checkRegistryPickerRecreation();
+            checkHistoryPickerRecreation();
             checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());
