@@ -5,10 +5,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.BooleanSupplier;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -61,13 +60,21 @@ final class RadarHeadlines {
         }
         ordered.sort(Comparator.comparing(Headline::published, Comparator.nullsLast(Comparator.reverseOrder()))
                 .thenComparing(Headline::id));
-        Set<String> seen = new HashSet<>();
+        return new Bulletin(checked, unique(ordered));
+    }
+
+    // The producer uses unique link identities. Identical normalized copies are
+    // harmless; conflicting copies cannot establish an article's provenance.
+    private static List<Headline> unique(List<Headline> ordered) {
+        Map<String, Headline> seen = new HashMap<>();
         List<Headline> unique = new ArrayList<>();
         for (Headline row : ordered) {
-            if (seen.add(row.id())) unique.add(row);
-            if (unique.size() == LIMIT) break;
+            Headline previous = seen.putIfAbsent(row.id(), row);
+            if (previous != null && !previous.equals(row))
+                throw new IllegalArgumentException("Conflicting radar headline identity");
+            if (previous == null && unique.size() < LIMIT) unique.add(row);
         }
-        return new Bulletin(checked, Collections.unmodifiableList(unique));
+        return Collections.unmodifiableList(unique);
     }
 
     private static String encode(Bulletin bulletin) throws JSONException {

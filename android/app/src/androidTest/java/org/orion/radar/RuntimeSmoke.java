@@ -3404,6 +3404,35 @@ public final class RuntimeSmoke extends Instrumentation {
             String saved = store.getString(RadarHeadlines.KEY, "");
             check(!saved.contains("NOT_CACHED_FIXTURE_BODY") && !saved.contains("javascript:"),
                     "Only permitted headline fields retained locally");
+            // A repeated link identity is only safe if the normalized visible fields agree.
+            JSONObject originalFirst = items.getJSONObject(0);
+            JSONObject repeated = new JSONObject(items.getJSONObject(499).toString());
+            items.put(0, repeated);
+            RadarHeadlines.accept(store, healthy, now, () -> true);
+            var deduplicated = RadarHeadlines.cached(store.getAll(), now);
+            check(deduplicated != null && deduplicated.headlines().size() == 499
+                    && deduplicated.headlines().get(0).id().equals("fixture-0"),
+                    "Identical normalized radar copies deduplicated");
+            String deduplicatedSaved = store.getString(RadarHeadlines.KEY, "");
+            String[][] conflicts = {
+                    {"source", "Other source"}, {"title", "Conflicting title"},
+                    {"published", first.minusSeconds(1).toString()},
+                    {"url", "https://example.org/other"}
+            };
+            for (String[] conflict : conflicts) {
+                JSONObject conflicting = new JSONObject(repeated.toString()).put(conflict[0], conflict[1]);
+                items.put(0, conflicting);
+                boolean conflictRejected = false;
+                try { RadarHeadlines.accept(store, healthy, now, () -> true); }
+                catch (JSONException | RuntimeException expected) { conflictRejected = true; }
+                check(conflictRejected && deduplicatedSaved.equals(store.getString(RadarHeadlines.KEY, ""))
+                        && store.getInt("radar_ok", 0) == 1,
+                        "Conflicting radar identity preserves last valid titles and health: " + conflict[0]);
+            }
+            items.put(0, originalFirst);
+            RadarHeadlines.accept(store, healthy, now, () -> true);
+            check(saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Complete valid radar recovers after conflicting identities");
             items.put(new JSONObject().put("id", "fixture-extra")
                     .put("title", "Extra synthetic title").put("source", "Fixture")
                     .put("published", first.minusSeconds(500).toString()));
