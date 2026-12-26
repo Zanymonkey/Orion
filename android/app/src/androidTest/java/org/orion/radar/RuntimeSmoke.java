@@ -1245,6 +1245,65 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static void collectCsvFields(View view, java.util.List<android.widget.EditText> fields) {
+        if (view instanceof android.widget.EditText edit) fields.add(edit);
+        if (view instanceof android.view.ViewGroup group)
+            for (int i = 0; i < group.getChildCount(); i++)
+                collectCsvFields(group.getChildAt(i), fields);
+    }
+
+    private void checkCsvMetadataLifecycle() throws Exception {
+        Activity original = startActivitySync(new Intent(getTargetContext(), ResearchActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        Activity current = original;
+        android.content.IntentFilter filter = new android.content.IntentFilter(Intent.ACTION_OPEN_DOCUMENT);
+        filter.addCategory(Intent.CATEGORY_OPENABLE);
+        filter.addDataType("*/*");
+        ActivityMonitor picker = addMonitor(filter, null, true);
+        try {
+            checkUi(() -> {
+                ResearchActivity a = (ResearchActivity) original;
+                View root = a.getWindow().getDecorView();
+                check(findButton(root, "Importer un CSV de cours").performClick(), "Explicit CSV picker");
+                a.onActivityResult(2, Activity.RESULT_OK,
+                        new Intent().setData(android.net.Uri.parse("content://invalid.synthetic/csv")));
+                android.app.AlertDialog dialog = a.currentCsvMetadataDialog();
+                check(dialog != null && dialog.isShowing(), "CSV metadata dialog visible");
+                check(!findButton(root, "Importer un historique OHLC").isEnabled()
+                        && !findButton(root, "Importer un CSV de cours").isEnabled(),
+                        "No second picker during metadata confirmation");
+                java.util.List<android.widget.EditText> fields = new java.util.ArrayList<>();
+                collectCsvFields(dialog.getWindow().getDecorView(), fields);
+                check(fields.size() == 3, "Three CSV metadata fields");
+                for (android.widget.EditText field : fields) {
+                    check(!field.isSaveEnabled(), "CSV metadata state saving disabled");
+                    check(field.getImportantForAutofill() == View.IMPORTANT_FOR_AUTOFILL_NO,
+                            "CSV metadata autofill discouraged");
+                    check((field.getImeOptions() & android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0,
+                            "CSV metadata keyboard learning discouraged");
+                    field.setText("SYNTHETIC");
+                }
+            });
+            check(picker.getHits() == 1, "CSV picker intercepted");
+            current = recreateActivity(original, ResearchActivity.class);
+            Activity recreated = current;
+            checkUi(() -> {
+                ResearchActivity a = (ResearchActivity) recreated;
+                View root = a.getWindow().getDecorView();
+                check(a.currentCsvMetadataDialog() == null, "Private CSV metadata dialog not restored");
+                check(findButton(root, "Importer un CSV de cours").isEnabled(),
+                        "CSV picker usable after recreation");
+                check(!findButton(root, "Associer la clôture à une position").isEnabled(),
+                        "Unconfirmed CSV cannot be associated");
+                check(a.showShareConfirmation() == null, "Unconfirmed CSV cannot be shared");
+            });
+        } finally {
+            removeMonitor(picker);
+            Activity finish = current;
+            runOnMainSync(finish::finish);
+        }
+    }
+
     private void checkRegistryPickerRecreation() throws Exception {
         LocalAssetRegistry fixture = localRegistryFixture();
         Activity original = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
@@ -3811,6 +3870,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkRegistryImportRecovery();
             checkRegistryPickerRecreation();
             checkHistoryPickerRecreation();
+            checkCsvMetadataLifecycle();
             checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());
