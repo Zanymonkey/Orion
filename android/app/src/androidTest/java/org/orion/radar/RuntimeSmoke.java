@@ -2121,11 +2121,19 @@ public final class RuntimeSmoke extends Instrumentation {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         try {
             check(PublicAlertInbox.cached(context, Instant.now()) == null, "Blank inbox does not invent an alert");
-            // The preceding notification test exercised the real periodic schedule
-            // and created the channel, then opted out. Seed only the synthetic
-            // consent/cursor here so no periodic job can fetch a real bulletin.
-            check(!LocalAlertNotifications.enabled(context) && LocalAlertNotifications.allowed(context),
-                    "Inbox fixture starts opted out with system notifications allowed");
+            // Establish the platform prerequisites without enabling the real
+            // periodic refresh. Its JobService can enqueue a separate public
+            // feed job even after the periodic job itself has been cancelled.
+            check(!LocalAlertNotifications.enabled(context), "Inbox fixture starts opted out");
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                getUiAutomation().grantRuntimePermission(context.getPackageName(),
+                        android.Manifest.permission.POST_NOTIFICATIONS);
+            }
+            check(LocalAlertNotifications.allowed(context), "System notifications allowed for fixture");
+            manager.createNotificationChannel(new android.app.NotificationChannel(
+                    "orion_public_alerts", LocalAlertNotifications.LABEL, NotificationManager.IMPORTANCE_DEFAULT));
+            check(manager.getNotificationChannel("orion_public_alerts") != null,
+                    "Notification channel exists without enabling a periodic job");
             Instant now = Instant.now();
             var notifyPrefs = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE);
             check(notifyPrefs.edit().putString("enabled_since", now.minusSeconds(30).toString())
@@ -3356,14 +3364,15 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTwseAutomaticAnalysis();
             check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
                     "Synthetic archive checks do not schedule a public refresh");
-            // The real public refresh scheduled by MainActivity must not race the
-            // deterministic alert inbox/notification fixtures below.
-            checkPublicNotifications(getTargetContext());
-            check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
-                    "No public feed job before synthetic inbox checks");
+            // Run the inbox before either real scheduling path: opening the
+            // home or exercising opt-in can enqueue a public network refresh.
             checkPublicAlertInbox(getTargetContext());
             check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
                     "Synthetic inbox checks do not schedule a public refresh");
+            // Keep the real opt-in, persisted scheduling, recovery, delivery
+            // and opt-out checks. A previously enqueued public feed may now
+            // legitimately run, so no empty-cache fixture follows this test.
+            checkPublicNotifications(getTargetContext());
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity = startActivitySync(intent);
             final Activity a = activity;
