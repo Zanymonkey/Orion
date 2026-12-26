@@ -2,6 +2,33 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-ufi-asset-based-refinancing",
+      "published_at": "2026-12-21T21:30:00Z",
+      "title": "Unifi : refinancement de 80 M USD",
+      "summary": "Le fabricant de fibres recyclées conclut une facilité renouvelable garantie de 80 M USD sur cinq ans, remplaçant ses précédentes lignes. Possibilité conditionnelle de 45 M USD supplémentaires. Cela améliore la visibilité de liquidité et, selon la direction, réduit les coûts d'intérêt.",
+      "priority": "medium",
+      "ticker": "NYSE:UFI",
+      "sources": [
+        "https://www.stocktitan.net/news/UFI/unifi-makers-of-repreve-announces-new-80-million-asset-based-credit-mywrmbszxkqc.html",
+        "https://www.businesswire.com/news/home/20261221105174/en/"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Disponibilité liée aux actifs éligibles, taux et covenants à vérifier dans le 8-K, rentabilité du textile et demande de fibres recyclées."
+    },
+    {
+      "id": "2026-12-21-ezpw-convertible-notes-redemption",
+      "published_at": "2026-12-21T21:26:00Z",
+      "title": "EZCORP : remboursement anticipé des convertibles 2029",
+      "summary": "Remboursement annoncé pour le 5 janvier 2027 de 230 M USD d'obligations convertibles à 3,75 %. Les conversions concernées seront réglées en actions de classe A, à raison de 92,6602 actions pour 1 000 USD de principal. Réduction de la dette et de la charge d'intérêt, contre dilution ou décaissement.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EZPW",
+      "sources": [
+        "https://www.stocktitan.net/news/EZPW/ezcorp-announces-full-redemption-of-its-3-75-convertible-senior-ewauq5g1sufa.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Part effectivement convertie, dilution finale, trésorerie et dette restante. Les obligations non converties seront remboursées au pair avec intérêts courus."
+    },
+    {
       "id": "2026-12-21-unp-nsc-cantwell-merger-concerns",
       "published_at": "2026-12-21T21:18:00Z",
       "title": "Union Pacific / Norfolk Southern : nouvelles réserves politiques sur la fusion",

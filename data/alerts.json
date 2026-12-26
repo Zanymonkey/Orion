@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:58:51Z",
+  "updated_at": "2026-12-26T11:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-26-pgel-sri-city-supa-trial-production",
+      "published_at": "2026-12-26T11:07:41Z",
+      "title": "PG Electroplast : démarrage des essais de production de réfrigérateurs et compresseurs",
+      "summary": "Le 26 décembre, PG Electroplast annonce le démarrage des deux sites de Sri City (réfrigérateurs) et Supa (compresseurs de climatiseurs). L'annexe réglementaire précise qu'il s'agit de production d'essai, pas d'une montée en cadence commerciale confirmée. Capacités nominales : 1,2 million de réfrigérateurs et 2 millions de compresseurs par an. Investissements estimés : 13,05 milliards INR sur 5 à 6 ans à Sri City et 4 milliards INR sur 2 à 3 ans à Supa. L'intégration amont peut réduire la dépendance aux importations et accroître l'offre locale, sous réserve de qualification et de volumes.",
+      "priority": "medium",
+      "ticker": "NSE:PGEL / BSE:533581",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/PGEL_26122026163724_DisclosureReg30PGTLNGM26122026.pdf",
+        "https://www.bsenexus.in/announcement/9ec27102-769e-4795-95cb-d86b05ac3668"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Montée en cadence, qualification clients, utilisation réelle, concurrence, coûts des composants, financement du capex et besoin en fonds de roulement. Vérifier la date de production commerciale en série, les commandes, les marges et la génération de trésorerie."
+    },
+    {
+      "id": "2026-12-26-olectra-bmtc-700-electric-buses-loa",
+      "published_at": "2026-12-26T10:58:24Z",
+      "title": "Olectra Greentech : attribution de 700 bus électriques pour Bengaluru via Evey Trans",
+      "summary": "Le 26 décembre, Olectra déclare que Evey Trans a reçu une lettre d'attribution de BMTC pour 700 autobus électriques. Evey doit les acheter à Olectra, pour une fourniture estimée à 8 milliards INR sur 20 mois. Olectra assurera également la maintenance durant le contrat de 12 ans ; sa rémunération de maintenance n'est pas chiffrée. L'attribution soutient la visibilité industrielle et peut bénéficier aux fournisseurs de batteries et composants électriques, sans commande indirecte confirmée.",
+      "priority": "medium",
+      "ticker": "NSE:OLECTRA / BSE:532439",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/OLECTRA_26122026162748_Disclosure26122026.pdf",
+        "https://downstox.com/announcements"
+      ],
+      "horizon": "1–3 ans pour les livraisons ; 12 ans pour la maintenance",
+      "risks": "Lettre d'attribution, calendrier de livraison, financement et encaissements, capacité de production, coûts des batteries, marge et obligations de maintenance. Transactions entre Olectra et Evey déclarées parties liées ; vérifier les modalités définitives, paiements et exécution."
+    },
     {
       "id": "2026-12-26-cholafin-qip-securities-allotted",
       "published_at": "2026-12-26T06:53:00Z",
@@ -673,33 +701,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Données complètes, discussion avec les autorités, éventuel essai supplémentaire, concurrence et adoption. Aucune nouvelle autorisation acquise."
-    },
-    {
-      "id": "2026-12-21-ufi-asset-based-refinancing",
-      "published_at": "2026-12-21T21:30:00Z",
-      "title": "Unifi : refinancement de 80 M USD",
-      "summary": "Le fabricant de fibres recyclées conclut une facilité renouvelable garantie de 80 M USD sur cinq ans, remplaçant ses précédentes lignes. Possibilité conditionnelle de 45 M USD supplémentaires. Cela améliore la visibilité de liquidité et, selon la direction, réduit les coûts d'intérêt.",
-      "priority": "medium",
-      "ticker": "NYSE:UFI",
-      "sources": [
-        "https://www.stocktitan.net/news/UFI/unifi-makers-of-repreve-announces-new-80-million-asset-based-credit-mywrmbszxkqc.html",
-        "https://www.businesswire.com/news/home/20261221105174/en/"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Disponibilité liée aux actifs éligibles, taux et covenants à vérifier dans le 8-K, rentabilité du textile et demande de fibres recyclées."
-    },
-    {
-      "id": "2026-12-21-ezpw-convertible-notes-redemption",
-      "published_at": "2026-12-21T21:26:00Z",
-      "title": "EZCORP : remboursement anticipé des convertibles 2029",
-      "summary": "Remboursement annoncé pour le 5 janvier 2027 de 230 M USD d'obligations convertibles à 3,75 %. Les conversions concernées seront réglées en actions de classe A, à raison de 92,6602 actions pour 1 000 USD de principal. Réduction de la dette et de la charge d'intérêt, contre dilution ou décaissement.",
-      "priority": "medium",
-      "ticker": "NASDAQ:EZPW",
-      "sources": [
-        "https://www.stocktitan.net/news/EZPW/ezcorp-announces-full-redemption-of-its-3-75-convertible-senior-ewauq5g1sufa.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Part effectivement convertie, dilution finale, trésorerie et dette restante. Les obligations non converties seront remboursées au pair avec intérêts courus."
     }
   ]
 }
