@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-tak-entyvio-pediatric-fda-approval",
+      "published_at": "2026-12-21T22:29:00Z",
+      "title": "Takeda : extension pédiatrique américaine d'Entyvio IV",
+      "summary": "Takeda annonce l'autorisation FDA du vedolizumab intraveineux pour les patients à partir de deux ans atteints de rectocolite hémorragique ou de maladie de Crohn modérément à sévèrement active. Extension du marché adressable d'un traitement existant, soutenue par deux essais de phase III.",
+      "priority": "medium",
+      "ticker": "TSE:4502 / NYSE:TAK",
+      "sources": [
+        "https://finance.yahoo.com/healthcare/articles/u-fda-approves-intravenous-entyvio-222900107.html",
+        "https://www.takeda.com/newsroom/newsreleases/2026/application-intravenous-entyvio-pediatric/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Adoption clinique, remboursements, sécurité, concurrence et ventes incrémentales non chiffrées. Décision rapportée par l'émetteur; nouvelle notice FDA non consultée."
+    },
+    {
       "id": "2026-12-21-pgc-niobium-exploration-placement",
       "published_at": "2026-12-21T22:28:00Z",
       "title": "Plato Gold : financement envisagé de l'exploration du niobium",

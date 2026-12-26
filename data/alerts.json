@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T14:58:51Z",
+  "updated_at": "2026-12-26T15:59:47Z",
   "alerts": [
+    {
+      "id": "2026-12-26-saudi-riyadh-confirmed-civilian-damage-escalation",
+      "published_at": "2026-12-26T15:05:00Z",
+      "title": "Arabie saoudite : nouvelles conséquences civiles confirmées à Riyad et risque régional",
+      "summary": "Le 26 décembre, la Défense civile saoudienne confirme des victimes civiles et des dégâts matériels limités après une interception à Riyad. Reuters a diffusé le bilan à 14 h 57 UTC; Sabq l'a publié à 15 h 05 UTC puis Saudi Gazette à 15 h 10 UTC. Ce nouvel épisode non signalé auparavant par ORION s'inscrit dans une intensification des hostilités saoudo-yéménites. Les revendications relatives aux installations électriques ne constituent pas une confirmation de dommages industriels. Risque conditionnel de hausse des coûts d'assurance, de protection et de financement, et de retards d'investissement. Expositions indirectes : Brent, Saudi Aramco et secteur électrique saoudien.",
+      "priority": "medium",
+      "sources": [
+        "https://www.spa.gov.sa/fr/N2765325",
+        "https://sabq.org/en/article/civil-defense-two-killed-24-injured-by-debris-from-intercepted-houthi-missile",
+        "https://saudigazette.com.sa/article/667238/saudi-arabia/houthi-missile-debris-kills-2-women-injures-24-in-riyadh",
+        "https://www.internazionale.it/ultime-notizie-reuters/2026/12/26/two-women-killed-by-shrapnel-from-intercepted-houthi-missile-in-riyadh-region-saudi-authorities-say",
+        "https://apnews.com/article/dc0c56ad2f4e5d4f32a0f20ad4e88818"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Aucun arrêt confirmé de production pétrolière ou électrique. Vérifier les déclarations des opérateurs, les flux pétroliers, les primes d'assurance et les reports de projets; impacts financiers non chiffrés."
+    },
     {
       "id": "2026-12-26-iraq-nationwide-maximum-security-alert",
       "published_at": "2026-12-26T14:05:00Z",
@@ -691,20 +707,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Calendrier de lancement, exécution technique, budgets NASA, marges et jalons de paiement. La valeur de Thunderbird Link est inconnue. Attribution LID-1 vérifiée auprès de l'émetteur, pas directement auprès de la NASA."
-    },
-    {
-      "id": "2026-12-21-tak-entyvio-pediatric-fda-approval",
-      "published_at": "2026-12-21T22:29:00Z",
-      "title": "Takeda : extension pédiatrique américaine d'Entyvio IV",
-      "summary": "Takeda annonce l'autorisation FDA du vedolizumab intraveineux pour les patients à partir de deux ans atteints de rectocolite hémorragique ou de maladie de Crohn modérément à sévèrement active. Extension du marché adressable d'un traitement existant, soutenue par deux essais de phase III.",
-      "priority": "medium",
-      "ticker": "TSE:4502 / NYSE:TAK",
-      "sources": [
-        "https://finance.yahoo.com/healthcare/articles/u-fda-approves-intravenous-entyvio-222900107.html",
-        "https://www.takeda.com/newsroom/newsreleases/2026/application-intravenous-entyvio-pediatric/"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Adoption clinique, remboursements, sécurité, concurrence et ventes incrémentales non chiffrées. Décision rapportée par l'émetteur; nouvelle notice FDA non consultée."
     }
   ]
 }
