@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T12:58:53Z",
+  "updated_at": "2026-12-26T13:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-26-rrp-semiconductor-capital-reduction-business-pivot",
+      "published_at": "2026-12-26T13:03:37Z",
+      "title": "RRP Semiconductor : projet de réduction du capital et abandon de l'orientation semi-conducteurs",
+      "summary": "Dans le compte rendu du conseil du 26 décembre diffusé sur BSE à 18 h 33 IST, la société indique ne pas pouvoir poursuivre son projet dans les semi-conducteurs. Le conseil approuve une proposition de suppression de 13 524 000 actions issues de placements de 2024, un changement d'objet social et un changement de nom envisagé en G D International. Un dépôt de 120 millions INR lié à un litige fait l'objet d'une provision envisagée sous conditions. Ces éléments remettent en cause la thèse sectorielle et la capacité de financement de la société.",
+      "priority": "high",
+      "ticker": "BSE:504346",
+      "sources": [
+        "https://eqdoc.com/pdf/ann/7641713.pdf",
+        "https://eqdoc.com/filing/504346-board-meeting-outcome-dated-26-12-2026-enclosed-herewith-c0ad3737a166",
+        "https://www.bsenexus.in/announcements"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Risque de liquidité, absence d'activité opérationnelle déclarée, incertitude sur le recouvrement, contentieux et autorisations. Réduction de capital conditionnelle; vérifier le recouvrement du chèque daté du 31 décembre 2026, l'assemblée du 16 février 2027, le tribunal NCLT et le nouveau modèle économique."
+    },
+    {
+      "id": "2026-12-26-idfcfirstb-egm-preferential-capital-approval",
+      "published_at": "2026-12-26T13:02:00Z",
+      "title": "IDFC FIRST Bank : les actionnaires approuvent une levée de capitaux pouvant atteindre 75 milliards INR",
+      "summary": "Les résultats de l'assemblée extraordinaire du 26 décembre, diffusés à 18 h 32 IST sur NSE, confirment l'approbation de l'émission réservée d'actions et de bons de souscription. La convocation du 4 décembre fixe un maximum de 75 milliards INR, dont 36 milliards en actions et 39 milliards en bons. Seuls 25 % du montant des bons sont exigibles à leur attribution, le solde lors de leur exercice sous 18 mois. Le renforcement potentiel des fonds propres peut soutenir le crédit et la capacité d'absorption des pertes; il ne constitue pas un encaissement confirmé.",
+      "priority": "medium",
+      "ticker": "NSE:IDFCFIRSTB",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/IDFCFIRSTB_26122026183131_IDFCFIRSTBank_Proceedings_of_2ndEGM_.pdf",
+        "https://nsearchives.nseindia.com/corporate/IDFCFIRSTB_04122026225315_IDFCFIRSTBEGMNotice_final.pdf",
+        "https://www.bsenexus.in/announcement/ef0e3230-4638-429c-a82d-ef0ee3caf54a"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, autorisations réglementaires, exercice non garanti des bons, qualité des crédits et rentabilité des capitaux. Vérifier attribution effective, encaissements, ratios de solvabilité et évolution des marges."
+    },
     {
       "id": "2026-12-26-iraq-kataib-hezbollah-business-banking-threats",
       "published_at": "2026-12-26T12:06:00Z",
@@ -675,33 +705,6 @@
       ],
       "horizon": "2–7 ans",
       "risks": "Placement non clôturé, dilution importante, autorisation boursière, résultats de forage et viabilité économique non établis; liquidité faible."
-    },
-    {
-      "id": "2026-12-21-ffm-green-bay-early-works",
-      "published_at": "2026-12-21T22:23:00Z",
-      "title": "FireFly Metals : début des travaux préparatoires à Green Bay",
-      "summary": "Le projet cuivre-or canadien engage des travaux d'accès, d'eau, de sécurité et d'alimentation électrique, dont 8 MVA supplémentaires. Des composants électriques ont été commandés. Objectif : réduire le délai entre la décision finale d'investissement et la reprise de production. L'étude de faisabilité est prévue au T1 2027; trésorerie et placements liquides de 349,7 M AUD au 30 septembre (non audités).",
-      "priority": "medium",
-      "ticker": "ASX:FFM / TSX:FFM",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Infrastructure%2Bworks%2Bunderway%2Bas%2Bpart%2Bof%2Bplan%2Bto%2Breduce%2Bproduction%2Bre-start%2Btimeline/27503044.html",
-        "https://discoveryalert.com/asx-stock-news/mining/ffm-firefly-metals-green-bay-infrastructure-december-2026/"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Aucune décision finale d'investissement; financement intégral, autorisations restantes, coûts et prix du cuivre. Les premiers travaux ne garantissent pas la reprise."
-    },
-    {
-      "id": "2026-12-21-kuwait-renewed-security-threats",
-      "published_at": "2026-12-21T22:06:00Z",
-      "title": "Koweït : nouvelles menaces sécuritaires et risque énergétique",
-      "summary": "Reuters rapporte une nouvelle déclaration de l'armée koweïtienne signalant des menaces aériennes hostiles le 21 décembre. Ce nouvel épisode s'inscrit dans un contexte de tensions répétées pesant déjà sur les investissements pétroliers et gaziers. Risque conditionnel de perturbations d'approvisionnement, d'assurance maritime et de reports de projets.",
-      "priority": "medium",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Kuwait%27s%2Barmy%2Bsays%2Bit%2Bis%2Bresponding%2Bto%2Bhostile%2Bdrone%2Band%2Bmissile%2Bthreats/27502894.html",
-        "https://guest.meed.com/continued-attacks-weigh-on-kuwaits-oil-and-gas-sector/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Aucun dégât pétrolier ni interruption d'exportation confirmé pour ce nouvel épisode. Vérifier communiqués officiels, flux d'exportation, coûts de fret et d'assurance; ne pas inférer de hausse certaine du pétrole."
     }
   ]
 }
