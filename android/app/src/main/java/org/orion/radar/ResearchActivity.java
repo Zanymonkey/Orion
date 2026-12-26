@@ -36,6 +36,9 @@ public final class ResearchActivity extends Activity {
     private static final int EXPORT_TWSE = 3;
     private static final String HISTORY_PICKER_PENDING = "history_picker_pending";
     private int historyPickerPending;
+    private AlertDialog csvMetadataDialog;
+
+    AlertDialog currentCsvMetadataDialog() { return csvMetadataDialog; }
     private static final long IMPORT_TIMEOUT_MS = 15_000;
     // Process-wide cap: an unresponsive provider can ignore interruption and keep a slot.
     // No queue means a saturated provider cannot accumulate pending imports.
@@ -216,7 +219,8 @@ public final class ResearchActivity extends Activity {
     }
 
     private void refreshImportPickers() {
-        boolean enabled = activeImport == null && historyPickerPending == 0;
+        boolean enabled = activeImport == null && historyPickerPending == 0
+                && csvMetadataDialog == null && !exportPickerPending;
         selectFile.setEnabled(enabled);
         selectCsv.setEnabled(enabled);
     }
@@ -238,9 +242,10 @@ public final class ResearchActivity extends Activity {
         var status = TwseQuoteActivity.historyStatus(this, localTwseCode,
                 TwseDailyQuote.marketDate(java.time.Instant.now()));
         localTwseStatus.setText(status.text());
-        localTwse.setEnabled(activeImport == null && historyPickerPending == 0 && status.ready());
-        exportTwse.setEnabled(activeImport == null && historyPickerPending == 0 && status.ready()
-                && !exportPickerPending && activeExport == null);
+        boolean available = activeImport == null && historyPickerPending == 0
+                && csvMetadataDialog == null && !exportPickerPending && status.ready();
+        localTwse.setEnabled(available);
+        exportTwse.setEnabled(available && activeExport == null);
         return localTwse.isEnabled();
     }
 
@@ -248,6 +253,7 @@ public final class ResearchActivity extends Activity {
         refreshLocalTwse();
         if (exportTwse == null || !exportTwse.isEnabled()) return;
         exportPickerPending = true;
+        refreshImportPickers();
         refreshLocalTwse();
         exportStatus.setText("Choisissez un nouveau fichier privé. Le fournisseur de fichiers peut synchroniser ses dossiers.");
         try {
@@ -257,6 +263,7 @@ public final class ResearchActivity extends Activity {
                     .putExtra(Intent.EXTRA_TITLE, "ORION-XTAI-" + localTwseCode + ".json"), EXPORT_TWSE);
         } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
             exportPickerPending = false;
+            refreshImportPickers();
             exportStatus.setText("Sélecteur de fichiers indisponible.");
             refreshLocalTwse();
         }
@@ -267,6 +274,7 @@ public final class ResearchActivity extends Activity {
         // pending user action is retained; never write in that case.
         if (exportTwse == null || !exportPickerPending) return;
         exportPickerPending = false;
+        refreshImportPickers();
         Uri uri = data == null ? null : data.getData();
         if (resultCode != RESULT_OK || uri == null || !"content".equals(uri.getScheme())) {
             exportStatus.setText("Export annulé.");
@@ -356,7 +364,8 @@ public final class ResearchActivity extends Activity {
     }
 
     private void chooseFile(boolean csv) {
-        if (activeImport != null || historyPickerPending != 0) return;
+        if (activeImport != null || historyPickerPending != 0 || csvMetadataDialog != null
+                || exportPickerPending) return;
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(csv ? "*/*" : "application/json");
         if (csv) intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/csv", "text/plain",
@@ -376,6 +385,8 @@ public final class ResearchActivity extends Activity {
     }
 
     private void describeCsv(Uri uri) {
+        if (csvMetadataDialog != null || activeImport != null || exportPickerPending
+                || isFinishing() || isDestroyed()) return;
         LinearLayout metadata = new LinearLayout(this);
         metadata.setOrientation(LinearLayout.VERTICAL);
         int inset = Math.round(24 * getResources().getDisplayMetrics().density);
@@ -396,8 +407,19 @@ public final class ResearchActivity extends Activity {
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Provenance du CSV")
                 .setView(scroll).setNegativeButton("Annuler", null)
                 .setPositiveButton("Analyser", null).create();
+        csvMetadataDialog = dialog;
+        refreshImportPickers();
+        refreshLocalTwse();
+        dialog.setOnDismissListener(ignored -> {
+            if (csvMetadataDialog == dialog) {
+                csvMetadataDialog = null;
+                refreshImportPickers();
+                refreshLocalTwse();
+            }
+        });
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (csvMetadataDialog != dialog || isDestroyed() || isFinishing()) return;
             String instrument = symbol.getText().toString().trim();
             String unit = currency.getText().toString().trim().toUpperCase(Locale.ROOT);
             String provenance = source.getText().toString().trim();
@@ -413,6 +435,8 @@ public final class ResearchActivity extends Activity {
             if (raw.isChecked() && adjusted.isChecked()) {
                 raw.setError("Choisissez une seule base de prix."); return;
             }
+            // Dismiss callbacks are asynchronous; release only this exact dialog before importing.
+            csvMetadataDialog = null;
             dialog.dismiss();
             readHistory(uri, new CsvMetadata(instrument, unit, provenance, adjusted.isChecked(), raw.isChecked()));
         });
@@ -422,6 +446,10 @@ public final class ResearchActivity extends Activity {
         EditText field = new EditText(this);
         field.setSingleLine(true);
         field.setHint(hint);
+        // Metadata can reveal the instrument and private source. Request OS input privacy.
+        field.setSaveEnabled(false);
+        field.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
+        field.setImeOptions(field.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(maxLength)});
         parent.addView(field);
         return field;
@@ -458,7 +486,8 @@ public final class ResearchActivity extends Activity {
     }
 
     void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs) {
-        if (activeImport != null || historyPickerPending != 0 || isFinishing() || isDestroyed()) return;
+        if (activeImport != null || historyPickerPending != 0 || csvMetadataDialog != null
+                || exportPickerPending || isFinishing() || isDestroyed()) return;
         ImportRun run = new ImportRun();
         activeImport = run;
         consentVersion++;
@@ -548,6 +577,11 @@ public final class ResearchActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (csvMetadataDialog != null) {
+            AlertDialog dialog = csvMetadataDialog;
+            csvMetadataDialog = null;
+            dialog.dismiss();
+        }
         cancelImport("");
         exportPickerPending = false;
         if (activeExport != null) {
