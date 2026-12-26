@@ -32,12 +32,22 @@ final class PriceResearchAudit {
                     yield "Candidat expérimental, pas un ordre.\nSupport des séances précédentes : " + price(analysis.support())
                             + " · Résistance : " + price(plan.resistance())
                             + "\nEntrée = clôture : " + price(plan.entry()) + " · ATR 14 : " + price(atr)
-                            + "\nStop = le plus bas du support et de l’entrée − 2 × ATR : " + price(plan.stop())
-                            + "\nObjectif = entrée + 2 × (entrée − stop) : " + price(plan.target()) + ".";
+                            + "\nStop = minimum(support, entrée − 2 × ATR) : " + price(plan.stop())
+                            + "\nObjectif = entrée + 2 × (entrée − stop) : " + price(plan.target()) + "."
+                            + "\n" + describeRisk(plan);
                 }
             };
         }
         return body + PROVENANCE;
+    }
+
+    // Describe the plan already calculated, not a position size or a maximum loss.
+    static String describeRisk(PriceResearch.Plan plan) {
+        double risk = plan.entry() - plan.stop();
+        if (!Double.isFinite(risk) || risk <= 0 || !Double.isFinite(plan.entry()) || plan.stop() <= 0)
+            return "Distance au stop indisponible.";
+        return "Distance au stop : " + price(risk) + " par unité (" + price(100 * (risk / plan.entry()))
+                + " % de l’entrée). Risque brut théorique, hors frais et écarts d’exécution.";
     }
 
     /** Bounded local audit view; closed trades are already ordered by execution. */

@@ -623,7 +623,9 @@ public final class ResearchActivity extends Activity {
         if (plan != null) {
             report.append("\n\nCandidat technique expérimental à la clôture")
                     .append("\nEntrée : ").append(price(plan.entry())).append(" · Stop : ").append(price(plan.stop()))
-                    .append("\nObjectifs : ").append(price(plan.target())).append(" / ").append(price(plan.resistance()));
+                    .append("\nObjectif théorique : ").append(price(plan.target()))
+                    .append("\nRésistance observée : ").append(price(plan.resistance()))
+                    .append("\n").append(PriceResearchAudit.describeRisk(plan));
         } else {
             report.append("\n\nPlan indisponible. Il requiert une série ajustée déclarée, une clôture datant de 0 à 7 jours et un signal technique.");
         }
