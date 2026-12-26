@@ -134,7 +134,7 @@ public final class RuntimeSmoke extends Instrumentation {
         check(RadarHealth.details(null, null, now).contains("indisponible"), "Missing cache");
         check(RadarHealth.details(snapshot, now.plusSeconds(301).toString(), now).contains("illisible"),
                 "Future check not trusted");
-        check(RadarHealth.details(" ".repeat(524289), now.toString(), now).contains("illisible"),
+        check(RadarHealth.details(new String(new char[524289]), now.toString(), now).contains("illisible"),
                 "Oversized source detail never parsed");
         JSONArray ambiguous = new JSONArray(snapshot);
         ambiguous.getJSONObject(1).put("name", " A ");
@@ -181,8 +181,8 @@ public final class RuntimeSmoke extends Instrumentation {
                     healthBulletin(recovered, "{\" \":{\"ok\":true}}"),
                     healthBulletin(recovered, "{\"A\":{\"ok\":true},\" A \":{\"ok\":false}}"),
                     healthBulletin(recovered, "{}").put("sources", new JSONObject()
-                            .put("x".repeat(101), new JSONObject().put("ok", true))
-                            .put("x".repeat(100) + "y", new JSONObject().put("ok", false))),
+                            .put(new String(new char[101]).replace('\0', 'x'), new JSONObject().put("ok", true))
+                            .put(new String(new char[100]).replace('\0', 'x') + "y", new JSONObject().put("ok", false))),
                     healthBulletin(recovered, "{\"A\":{\"ok\":true}}").put("checked_at", 42),
                     healthBulletin(initial, "{\"A\":{\"ok\":true}}"),
                     healthBulletin(recovered.plusSeconds(301), "{\"A\":{\"ok\":true}}")}) {
