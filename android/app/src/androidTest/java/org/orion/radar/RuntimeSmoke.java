@@ -2130,6 +2130,11 @@ public final class RuntimeSmoke extends Instrumentation {
     private static void setPositionField(View screen, String hint, String value) {
         android.widget.EditText field = findPositionField(screen, hint);
         check(field != null, "Recreated position field missing: " + hint);
+        check(!field.isSaveEnabled(), "Private position field must not save view state");
+        check(field.getImportantForAutofill() == View.IMPORTANT_FOR_AUTOFILL_NO,
+                "Private position field must discourage autofill");
+        check((field.getImeOptions() & android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0,
+                "Private position field must discourage keyboard learning");
         field.setText(value);
     }
 
