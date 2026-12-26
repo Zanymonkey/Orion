@@ -38,6 +38,7 @@ public final class AssetSearchActivity extends Activity {
     private ScrollView scroll;
     private static final int IMPORT_REGISTRY = 3;
     private static final String ALERT_HINT = "orion_alert_security_hint";
+    private static final String REGISTRY_PICKER_PENDING = "orion_registry_picker_pending";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private LocalAssetRegistry registry;
     private static final long REGISTRY_TIMEOUT_MS = 15_000;
@@ -67,6 +68,8 @@ public final class AssetSearchActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        // Only the fact that a user-requested picker is outstanding survives recreation.
+        registryPickerPending = state != null && state.getBoolean(REGISTRY_PICKER_PENDING, false);
         scroll = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -86,6 +89,8 @@ public final class AssetSearchActivity extends Activity {
         name.setHint("Nom, ticker ou ISIN");
         name.setSingleLine();
         name.setId(R.id.asset_search_query);
+        // Do not put a private search term in the activity saved-state Bundle.
+        name.setSaveEnabled(false);
         name.setFilters(new InputFilter[] { new InputFilter.LengthFilter(100) });
         name.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         if (!prefill.isEmpty()) {
@@ -230,6 +235,11 @@ public final class AssetSearchActivity extends Activity {
             registryPickerPending = false;
             registryStatus.setText("Sélecteur indisponible." + previousRegistry());
         }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean(REGISTRY_PICKER_PENDING, registryPickerPending);
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {

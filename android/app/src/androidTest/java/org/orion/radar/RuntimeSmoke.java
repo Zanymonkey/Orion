@@ -1139,6 +1139,54 @@ public final class RuntimeSmoke extends Instrumentation {
             check(badDate, "Invalid registry timestamp rejected");
         }
     }
+    private void checkRegistryPickerRecreation() throws Exception {
+        LocalAssetRegistry fixture = localRegistryFixture();
+        Activity original = startActivitySync(new Intent(getTargetContext(), AssetSearchActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        Activity current = original;
+        // Intercept the external launch, then deliver a synthetic result after actual recreation.
+        android.content.IntentFilter filter = new android.content.IntentFilter(Intent.ACTION_OPEN_DOCUMENT);
+        filter.addCategory(Intent.CATEGORY_OPENABLE);
+        filter.addDataType("application/json");
+        ActivityMonitor picker = addMonitor(filter, null, true);
+        try {
+            checkUi(() -> {
+                AssetSearchActivity a = (AssetSearchActivity) original;
+                a.installRegistry(fixture);
+                var field = (android.widget.EditText) a.findViewById(R.id.asset_search_query);
+                field.setText("Private synthetic query");
+                check(findButton(a.getWindow().getDecorView(), "Importer un registre local").performClick(),
+                        "Explicit registry picker request");
+            });
+            check(picker.getHits() == 1, "Registry picker launch intercepted");
+            current = recreateActivity(original, AssetSearchActivity.class);
+            Activity recreated = current;
+            checkUi(() -> {
+                AssetSearchActivity a = (AssetSearchActivity) recreated;
+                View root = a.getWindow().getDecorView();
+                var field = (android.widget.EditText) a.findViewById(R.id.asset_search_query);
+                check(field.getText().length() == 0, "Private query not restored from activity state");
+                check(!findButton(root, "Rechercher hors ligne").isEnabled(),
+                        "Private registry not restored from activity state");
+                Intent invalid = new Intent().setData(android.net.Uri.parse("file:///synthetic.json"));
+                a.onActivityResult(3, Activity.RESULT_OK, invalid);
+                check(containsText(root, "Fichier local non confirmé."),
+                        "Outstanding picker result handled after recreation");
+                a.installRegistry(fixture);
+                a.onActivityResult(3, Activity.RESULT_OK, invalid);
+                check(!containsText(root, "Fichier local non confirmé."),
+                        "Unsolicited duplicate result ignored");
+                check(findButton(root, "Importer un registre local").performClick(),
+                        "Picker usable again after result");
+            });
+            check(picker.getHits() == 2, "Second explicit picker launch intercepted");
+        } finally {
+            removeMonitor(picker);
+            Activity finish = current;
+            runOnMainSync(finish::finish);
+        }
+    }
+
     private void checkRegistryImportRecovery() throws Exception {
         LocalAssetRegistry previous = localRegistryFixture();
         byte[] replacement = """
@@ -1867,6 +1915,10 @@ public final class RuntimeSmoke extends Instrumentation {
 
     /** Observe a real activity relaunch with the original intent. */
     private Activity recreatePositions(Activity old) throws InterruptedException {
+        return recreateActivity(old, PositionsActivity.class);
+    }
+
+    private Activity recreateActivity(Activity old, Class<? extends Activity> type) throws InterruptedException {
         android.app.Application application = old.getApplication();
         int task = old.getTaskId();
         java.util.concurrent.CountDownLatch resumed = new java.util.concurrent.CountDownLatch(1);
@@ -1877,7 +1929,7 @@ public final class RuntimeSmoke extends Instrumentation {
             @Override public void onActivityCreated(Activity a, Bundle state) {}
             @Override public void onActivityStarted(Activity a) {}
             @Override public void onActivityResumed(Activity a) {
-                if (a instanceof PositionsActivity && a != old && a.getTaskId() == task
+                if (type.isInstance(a) && a != old && a.getTaskId() == task
                         && replacement.compareAndSet(null, a)) resumed.countDown();
             }
             @Override public void onActivityPaused(Activity a) {}
@@ -1889,7 +1941,7 @@ public final class RuntimeSmoke extends Instrumentation {
         try {
             checkUi(old::recreate);
             check(resumed.await(15, java.util.concurrent.TimeUnit.SECONDS),
-                    "Recreated PositionsActivity did not resume");
+                    "Recreated " + type.getSimpleName() + " did not resume");
             waitForIdleSync();
             return replacement.get();
         } finally {
@@ -3649,6 +3701,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkAssetSearch();
             checkLocalRegistry();
             checkRegistryImportRecovery();
+            checkRegistryPickerRecreation();
             checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());
