@@ -8,11 +8,14 @@ import android.net.Uri;
 import android.view.View;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.time.Instant;
+import java.util.Objects;
 
 public final class PublicAlertsActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
     static final String LABEL = "Consulter les alertes publiques";
@@ -21,6 +24,16 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     static final String HIDE_SOURCES = "Masquer les sources";
     private LinearLayout entries;
     private SharedPreferences cache;
+    private PublicAlertInbox.Bulletin renderedBulletin;
+    private boolean renderedFailed;
+    private TextView freshnessLabel;
+    private final Handler foreground = new Handler(Looper.getMainLooper());
+    private final Runnable freshnessTick = new Runnable() {
+        @Override public void run() {
+            refreshFreshness(Instant.now());
+            foreground.postDelayed(this, 60_000);
+        }
+    };
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -47,9 +60,12 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         super.onStart();
         cache.registerOnSharedPreferenceChangeListener(this);
         render();
+        foreground.removeCallbacks(freshnessTick);
+        foreground.postDelayed(freshnessTick, 60_000);
     }
 
     @Override protected void onStop() {
+        foreground.removeCallbacks(freshnessTick);
         cache.unregisterOnSharedPreferenceChangeListener(this);
         super.onStop();
     }
@@ -59,16 +75,36 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     }
 
     private void render() {
+        renderAt(Instant.now(), false);
+    }
+
+    // Local display only: the timer neither fetches a bulletin nor evaluates notifications.
+    void refreshFreshness(Instant now) {
+        renderAt(now, true);
+    }
+
+    private void renderAt(Instant now, boolean freshnessOnly) {
+        var snapshot = cache.getAll();
+        PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cachedSnapshot(snapshot, now);
+        boolean failed = AlertPolicy.hasRefreshError(snapshot.get(PublicAlertInbox.ERROR));
+        if (freshnessOnly && failed == renderedFailed && Objects.equals(renderedBulletin, bulletin)) {
+            if (bulletin != null && freshnessLabel != null) {
+                String status = freshnessText(bulletin, now);
+                if (!status.contentEquals(freshnessLabel.getText())) freshnessLabel.setText(status);
+            }
+            return;
+        }
+        // A clock correction can invalidate a previously visible future-dated bulletin.
+        renderedBulletin = bulletin;
+        renderedFailed = failed;
+        freshnessLabel = null;
         entries.removeAllViews();
-        Instant now = Instant.now();
-        PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cached(this, now);
-        boolean failed = AlertPolicy.hasRefreshError(cache.getAll().get(PublicAlertInbox.ERROR));
         if (failed) label(entries, "Dernière actualisation en échec.");
         if (bulletin == null) {
             label(entries, "Aucun bulletin disponible sur cet appareil.");
             return;
         }
-        label(entries, "Dernier bulletin enregistré : " + WidgetStatus.freshness(bulletin.date().toString(), now, 48));
+        freshnessLabel = label(entries, freshnessText(bulletin, now));
         if (bulletin.entries().isEmpty()) label(entries, "Aucune alerte dans ce bulletin.");
         else if (bulletin.entries().size() == PublicAlertInbox.CACHE_LIMIT) {
             label(entries, "Les 50 alertes les plus récentes du bulletin sont affichées.");
@@ -92,6 +128,10 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
             }
             if (!e.sources().isEmpty()) addSources(e);
         }
+    }
+
+    private static String freshnessText(PublicAlertInbox.Bulletin bulletin, Instant now) {
+        return "Dernier bulletin enregistré : " + WidgetStatus.freshness(bulletin.date().toString(), now, 48);
     }
 
     private void addSources(PublicAlertInbox.Entry alert) {

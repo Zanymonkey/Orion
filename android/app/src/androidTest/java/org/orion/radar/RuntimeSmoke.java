@@ -2296,7 +2296,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         "The native bulletin retains priority and non-priority entries");
                 check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
             });
-            checkAlertSources(screen);
+            checkAlertSources(screen, now);
             LocalAssetRegistry lookupRegistry = localRegistryFixture();
             ActivityMonitor lookup = addMonitor(AssetSearchActivity.class.getName(), null, false);
             Activity searched = null;
@@ -2362,7 +2362,7 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
-    private void checkAlertSources(Activity screen) {
+    private void checkAlertSources(Activity screen, Instant now) {
         android.content.IntentFilter expected = new android.content.IntentFilter(Intent.ACTION_VIEW);
         expected.addCategory(Intent.CATEGORY_BROWSABLE);
         expected.addDataScheme("https");
@@ -2382,9 +2382,31 @@ public final class RuntimeSmoke extends Instrumentation {
                                 && findButton(root, "Source 3 · other.example") != null
                                 && findButton(root, "Source 4 · skipped.example") == null,
                         "Expansion shows actual hosts and opens nothing");
+                PublicAlertsActivity alertsScreen = (PublicAlertsActivity) screen;
+                alertsScreen.refreshFreshness(now.plusSeconds(49 * 3600));
+                check(containsText(root, "Dernier bulletin enregistré : Périmé")
+                                && findButton(root, "Source 1 · news.example") == source
+                                && source.isShown() && open.getHits() == 0,
+                        "Age transition updates only the label and preserves expanded sources");
+                alertsScreen.refreshFreshness(now);
+                check(containsText(root, "Dernier bulletin enregistré : Daté du")
+                                && source.isShown() && open.getHits() == 0,
+                        "Clock correction refreshes the label without collapsing links");
                 check(source.performClick() && open.getHits() == 1, "Explicit tap sends the exact external HTTPS intent");
                 check(toggle.performClick() && !source.isShown() && open.getHits() == 1,
                         "Closing sources sends no external intent");
+                alertsScreen.refreshFreshness(now.minusSeconds(1));
+                check(containsText(root, "Aucun bulletin disponible sur cet appareil")
+                                && !containsText(root, "Priorité fictive A")
+                                && findButton(root, "Source 1 · news.example") == null,
+                        "A clock rollback hides the future-dated bulletin, including its links");
+                alertsScreen.refreshFreshness(now);
+                check(containsText(root, "Priorité fictive A")
+                                && containsText(root, "Dernière actualisation en échec")
+                                && findButton(root, "Source 1 · news.example") != null
+                                && !findButton(root, "Source 1 · news.example").isShown()
+                                && open.getHits() == 1,
+                        "Valid local bulletin is restored without opening sources or fetching");
             });
             Bundle evidence = new Bundle();
             evidence.putInt("ORION_ALERT_SOURCES_OK", android.os.Build.VERSION.SDK_INT);
