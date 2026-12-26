@@ -2073,10 +2073,30 @@ public final class RuntimeSmoke extends Instrumentation {
                 return text.startsWith("Radar non synchronisé") || text.contains("Dernière collecte réussie");
             }, "Radar freshness or absence is visible directly on Home");
             launcherStage("tap_next");
+            int widgetId = manager.getAppWidgetIds(provider)[0];
+            var widgetPrefs = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+            String selectionKey = "p" + widgetId;
+            var beforeTap = widgetPrefs.getAll();
+            int pageBefore = WidgetSettings.selected(beforeTap, selectionKey);
+            int enabledBefore = WidgetSettings.enabled(beforeTap, OrionWidget.PAGE_MASK);
             clickLauncherNode(ui, n -> "Volet suivant".contentEquals(nodeText(n.getContentDescription())),
                     "Click the actual widget navigation control");
-            awaitLauncherNode(ui, n -> "ORION · Portefeuille".contentEquals(nodeText(n.getText())),
-                    "Real tap shows the next enabled home-screen pane");
+            try {
+                awaitLauncherNode(ui, n -> "ORION · Portefeuille".contentEquals(nodeText(n.getText())),
+                        "Real tap shows the next enabled home-screen pane");
+            } catch (AssertionError failure) {
+                // Diagnose delivery of the single real tap without retrying it or reading private summaries.
+                var afterTap = widgetPrefs.getAll();
+                throw new AssertionError(failure.getMessage()
+                        + "; selectedBefore=" + pageBefore
+                        + "; selectedAfter=" + WidgetSettings.selected(afterTap, selectionKey)
+                        + "; selectionStored=" + afterTap.containsKey(selectionKey)
+                        + "; enabledBefore=" + enabledBefore
+                        + "; enabledAfter=" + WidgetSettings.enabled(afterTap, OrionWidget.PAGE_MASK)
+                        + "; boundCount=" + manager.getAppWidgetIds(provider).length, failure);
+            }
+            check(WidgetSettings.selected(widgetPrefs.getAll(), selectionKey) == 1,
+                    "The visible portfolio pane corresponds to the stored selection");
             check(launcher.equals(foregroundPackage(ui)), "Tapping next keeps the launcher, not the app");
         } finally {
             if (screen != null) runOnMainSync(screen::finish);
