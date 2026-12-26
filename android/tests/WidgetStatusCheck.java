@@ -124,6 +124,25 @@ public class WidgetStatusCheck {
         check(WidgetStatus.refreshFailureSuffix(42).contains("état illisible"));
         check(WidgetStatus.refreshFailureSuffix(false).contains("état illisible"));
         check(!WidgetStatus.refreshFailureSuffix("private marker").contains("private marker"));
+        // A failed launcher update or diagnostic must not block other instances.
+        var attempted = new java.util.ArrayList<Integer>();
+        var rendered = new java.util.ArrayList<Integer>();
+        var renderFailures = new java.util.concurrent.atomic.AtomicInteger();
+        WidgetStatus.renderEach(new int[]{10, 20, 30, 40}, id -> {
+            attempted.add(id);
+            if (id == 10 || id == 30) throw new IllegalStateException("synthetic launcher failure");
+            rendered.add(id);
+        }, () -> {
+            renderFailures.incrementAndGet();
+            throw new IllegalStateException("synthetic diagnostic failure");
+        });
+        check(attempted.equals(java.util.List.of(10, 20, 30, 40)));
+        check(rendered.equals(java.util.List.of(20, 40)));
+        check(renderFailures.get() == 2);
+        WidgetStatus.renderEach(new int[0], id -> { throw new AssertionError("Unexpected render"); },
+                () -> { throw new AssertionError("Unexpected diagnostic"); });
+        WidgetStatus.renderEach(new int[]{50}, rendered::add, renderFailures::incrementAndGet);
+        check(rendered.equals(java.util.List.of(20, 40, 50)) && renderFailures.get() == 2);
         // Exhaustively check every nonempty page configuration and starting page.
         for (int mask = 1; mask <= WidgetStatus.ALL_PAGES; mask++) {
             for (int page = -6; page <= 12; page++) {
