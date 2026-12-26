@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T22:58:51Z",
+  "updated_at": "2026-12-26T00:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-25-ukraine-kyiv-strikes-after-christmas-truce",
+      "published_at": "2026-12-25T23:41:00Z",
+      "title": "Ukraine : reprise des frappes après la trêve de Noël, infrastructure touchée à Kyiv",
+      "summary": "Dans la nuit du 25 au 26 décembre, la reprise des frappes russes à Kyiv après l'expiration de la trêve de Noël a été confirmée par le maire, qui a aussi signalé un impact sur une infrastructure. Reuters a publié la confirmation le 25 décembre à 23 h 41 UTC. Ce développement distinct du bilan positif de la trêve réduit la visibilité sur une désescalade durable. Risque de maintien de la prime géopolitique sur le gaz européen, les actifs ukrainiens et les coûts industriels; besoins potentiels de réparation des réseaux et de défense, sans commandes nouvelles confirmées.",
+      "priority": "medium",
+      "sources": [
+        "https://www.marketscreener.com/news/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-ce7959dbdd88f727",
+        "https://interfax.com.ua/news/general/1258128.html",
+        "https://www.afp.com/fr/node/3859564"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Étendue des dommages et des coupures non confirmée indépendamment; vérifier les communications des opérateurs de réseau, les prochaines trêves et négociations, les flux énergétiques européens. La reprise après expiration ne prouve pas une violation de la trêve ni l'échec définitif des négociations."
+    },
     {
       "id": "2026-12-25-ukraine-holiday-truce-us-monitoring",
       "published_at": "2026-12-25T17:31:00Z",
@@ -681,19 +695,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Plainte originale non consultée, allégations non jugées, défense de Roblox, sanctions ou remèdes éventuels et impact sur les revenus."
-    },
-    {
-      "id": "2026-12-21-rfil-fy2026-operating-profit",
-      "published_at": "2026-12-21T21:05:00Z",
-      "title": "RF Industries : progression de la rentabilité opérationnelle",
-      "summary": "Pour l'exercice clos le 31 octobre, chiffre d'affaires de 88,5 M USD (+10 %) et résultat opérationnel de 4,7 M USD (+166 %). Le bénéfice net du quatrième trimestre inclut un avantage fiscal non monétaire de 3,7 M USD. Signal de levier opérationnel pour ce fabricant de connectique.",
-      "priority": "medium",
-      "ticker": "NASDAQ:RFIL",
-      "sources": [
-        "https://www.stocktitan.net/news/RFIL/rf-industries-reports-fourth-quarter-and-fiscal-year-2026-financial-a6z2cjazhvos.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Marge brute trimestrielle en recul de 36,8 % à 33,1 %, carnet de commandes de 16,6 M USD au 21 décembre contre 17,1 M USD fin octobre, conversion commerciale et liquidité du titre."
     }
   ]
 }

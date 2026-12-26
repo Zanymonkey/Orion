@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-21-rfil-fy2026-operating-profit",
+      "published_at": "2026-12-21T21:05:00Z",
+      "title": "RF Industries : progression de la rentabilité opérationnelle",
+      "summary": "Pour l'exercice clos le 31 octobre, chiffre d'affaires de 88,5 M USD (+10 %) et résultat opérationnel de 4,7 M USD (+166 %). Le bénéfice net du quatrième trimestre inclut un avantage fiscal non monétaire de 3,7 M USD. Signal de levier opérationnel pour ce fabricant de connectique.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RFIL",
+      "sources": [
+        "https://www.stocktitan.net/news/RFIL/rf-industries-reports-fourth-quarter-and-fiscal-year-2026-financial-a6z2cjazhvos.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Marge brute trimestrielle en recul de 36,8 % à 33,1 %, carnet de commandes de 16,6 M USD au 21 décembre contre 17,1 M USD fin octobre, conversion commerciale et liquidité du titre."
+    },
+    {
       "id": "2026-12-21-twl-origin-cyber-incident",
       "published_at": "2026-12-21T20:20:00Z",
       "title": "TradeWindow : incident cyber sur la plateforme Origin",
