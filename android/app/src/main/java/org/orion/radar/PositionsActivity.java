@@ -76,7 +76,9 @@ public final class PositionsActivity extends Activity {
         content.addView(heading);
         TextView details = new TextView(this);
         details.setText("Une position agrégée par titre et devise. Après un import OHLC ou une lecture TWSE, associez la clôture "
-                + "si le titre, la devise et la base de prix correspondent. Calcul hors frais et fiscalité.");
+                + "si le titre, la devise et la base de prix correspondent. Calcul hors frais et fiscalité. "
+                + "Les champs demandent au clavier et au remplissage automatique de ne pas mémoriser vos données ; "
+                + "ORION ne peut pas garantir le comportement des services tiers.");
         content.addView(details);
         symbol = field(content, "Place et symbole, ex. XPAR:AI", false, 49);
         currency = field(content, "Devise, ex. EUR", false, 3);
@@ -150,6 +152,10 @@ public final class PositionsActivity extends Activity {
         field.setSingleLine();
         field.setHint(hint);
         if (numeric) field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        // Holdings, quantities and thresholds are private, including on activity recreation.
+        field.setSaveEnabled(false);
+        field.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
+        field.setImeOptions(field.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         field.setFilters(new InputFilter[] { new InputFilter.LengthFilter(limit) });
         content.addView(field);
         return field;
