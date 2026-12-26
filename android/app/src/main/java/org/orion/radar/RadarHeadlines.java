@@ -100,6 +100,25 @@ final class RadarHeadlines {
         return value == null || value.checked().isAfter(now.plusSeconds(300)) ? null : value;
     }
 
+    // The widget must distinguish the cached titles from the independent source-health control.
+    // No article body, URL, private search, or position is included.
+    static String widgetSummary(Map<String, ?> snapshot, Instant now) {
+        String failure = AlertPolicy.hasRefreshError(snapshot.get(ERROR))
+                ? " · actualisation en échec" : "";
+        Bulletin bulletin = cached(snapshot, now);
+        if (bulletin == null) return "Titres : copie absente ou illisible" + failure;
+        String comparison = WidgetStatus.radarHeadlineNotice(bulletin.checked(), snapshot.get("radar_date"), now);
+        String qualifier = comparison.isEmpty() ? ""
+                : comparison.startsWith("Titres conservés") ? " · copie antérieure" : " · couverture non confirmée";
+        String summary = "Titres en cache : " + bulletin.headlines().size() + qualifier + failure
+                + "\nCopie : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3);
+        if (bulletin.headlines().isEmpty()) return summary;
+        Headline first = bulletin.headlines().get(0);
+        return summary + "\n" + WidgetStatus.clean(first.source(), 32) + " · "
+                + WidgetStatus.clean(first.title(), 72)
+                + "\n" + publicationLabel(first.published());
+    }
+
     /** Health is accepted first; a bad headline list must not invalidate that independent observation. */
     static void accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
             throws JSONException {
