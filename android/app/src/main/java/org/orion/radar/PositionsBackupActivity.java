@@ -172,17 +172,26 @@ public final class PositionsBackupActivity extends Activity {
             return;
         }
         worker.execute(() -> {
-            try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
-                if (out == null) throw new IllegalStateException();
-                out.write(encrypted);
-                out.flush();
-            } catch (Exception ignored) {
-                done("Échec d’écriture. Ce fichier n’est pas une sauvegarde utilisable.");
-                return;
+            try {
+                try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    if (out == null) throw new IllegalStateException();
+                    out.write(encrypted);
+                    out.flush();
+                } catch (Exception ignored) {
+                    done("Échec d’écriture. Ce fichier n’est pas une sauvegarde utilisable.");
+                    return;
+                }
+                boolean matches;
+                try (InputStream input = getContentResolver().openInputStream(uri)) {
+                    matches = PositionBackupCrypto.matchesWritten(input, encrypted);
+                } catch (Exception ignored) {
+                    matches = false;
+                }
+                done(matches ? "Sauvegarde chiffrée enregistrée et relue à l’identique. Restauration non testée."
+                        : "Écriture terminée, mais relecture non confirmée. Ne te fie pas à ce fichier seul.");
             } finally {
                 Arrays.fill(encrypted, (byte) 0);
             }
-            done("Sauvegarde chiffrée enregistrée.");
         });
     }
 
