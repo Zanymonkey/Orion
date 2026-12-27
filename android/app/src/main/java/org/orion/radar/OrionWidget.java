@@ -41,8 +41,10 @@ public class OrionWidget extends AppWidgetProvider {
         String suffix = WidgetStatus.refreshFailureSuffix(error);
         switch (page) {
             case 0:
+                String tpex = RadarTpexCoverage.compact(snapshot, now);
                 return WidgetStatus.radarCachedSummary(snapshot, now) + suffix
-                        + "\n" + RadarHeadlines.widgetSummary(snapshot, now);
+                        + "\n" + RadarHeadlines.widgetSummary(snapshot, now)
+                        + (tpex.isEmpty() ? "" : "\n" + tpex);
             case 1:
                 if (!WidgetSettings.consent(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PORTFOLIO_VISIBLE))
                     return "Ouvrir les positions locales dans ORION.";

@@ -188,6 +188,14 @@ public final class RuntimeSmoke extends Instrumentation {
                     && displayed.contains(catalog) && displayed.contains(license)
                     && displayed.contains("ni toutes les sociétés"), "TPEx validated coverage and attribution");
             check(store.getInt("radar_total", -1) == 1, "TPEx is not an RSS source count");
+            String widget = OrionWidget.body(context, 0, store.getAll(), first);
+            check(widget.contains("1/1 sources") && widget.contains("TPEx : accessible au contrôle")
+                    && widget.contains("4 codes distincts · édition 2026-12-27")
+                    && !widget.contains("https://"), "Widget adds descriptive TPEx separately from RSS");
+            View rendered = OrionWidget.views(context, 100011, 0, store.getAll(), first)
+                    .apply(context, new FrameLayout(context));
+            check(((android.widget.TextView) rendered.findViewById(R.id.body)).getText().toString().equals(widget),
+                    "TPEx diagnostic is in the actual widget RemoteViews");
             JSONObject down = new JSONObject().put("ok", false).put("url", catalog).put("license", license);
             RadarHealth.accept(store, healthBulletin(later, "{\"A\":{\"ok\":true}}")
                     .put("tpex_coverage", down), later, () -> true);
@@ -195,6 +203,10 @@ public final class RuntimeSmoke extends Instrumentation {
             check(displayed.contains("indisponible") && displayed.contains("Dernière édition validée")
                     && displayed.contains("4 codes") && displayed.contains("Périmé"),
                     "TPEx outage preserves dated previous edition without claiming success");
+            widget = OrionWidget.body(context, 0, store.getAll(), later);
+            check(widget.contains("TPEx : collecte indisponible") && widget.contains("4 codes distincts")
+                    && widget.contains("Périmé") && !widget.contains("TPEx : accessible"),
+                    "Widget retains stale TPEx edition without claiming recovery");
             Instant next = later.plusSeconds(60);
             for (JSONObject invalid : new JSONObject[]{
                     new JSONObject(valid.toString()).put("distinct_issuer_codes", "9"),
@@ -211,6 +223,9 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(displayed.contains("invalides") && displayed.contains("4 codes")
                         && !displayed.contains("Accessible"), "Invalid TPEx does not replace valid cache");
                 check(store.getInt("radar_ok", -1) == 1, "TPEx failure does not invalidate RSS");
+                check(RadarTpexCoverage.compact(store.getAll(), next).contains("métadonnées invalides")
+                        && RadarTpexCoverage.compact(store.getAll(), next).contains("4 codes distincts"),
+                        "Widget retains the last valid TPEx edition on malformed input");
             }
             RadarHealth.accept(store, healthBulletin(next, "{\"A\":{\"ok\":true}}"), next, () -> true);
             check(RadarTpexCoverage.text(store.getAll(), next).contains("non confirmée")
@@ -225,6 +240,12 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Valid TPEx recovery replaces previous count");
             check(RadarTpexCoverage.text(store.getAll(), first).contains("indisponibles"),
                     "Future local TPEx cache suppressed");
+            check(RadarTpexCoverage.compact(store.getAll(), next).contains("5 codes distincts")
+                    && RadarTpexCoverage.compact(store.getAll(), next).contains("accessible au contrôle")
+                    && !RadarTpexCoverage.compact(store.getAll(), first).contains("5 codes"),
+                    "Widget reflects recovery and rejects a future control");
+            check(RadarTpexCoverage.compact(java.util.Collections.emptyMap(), first).isEmpty(),
+                    "Legacy widget remains unchanged without TPEx metadata");
         } finally { store.edit().clear().commit(); }
     }
 
@@ -3465,6 +3486,13 @@ public final class RuntimeSmoke extends Instrumentation {
                         .put("summary", "NOT_CACHED_FIXTURE_BODY"));
             }
             healthy.put("items", items);
+            // Exercise the real producer's offset timestamps through the native screen.
+            healthy.put("tpex_coverage", new JSONObject().put("ok", true)
+                    .put("url", "https://data.gov.tw/en/datasets/18418")
+                    .put("license", "https://data.gov.tw/en/license")
+                    .put("edition_date", first.atZone(java.time.ZoneId.of("Asia/Taipei")).toLocalDate().toString())
+                    .put("last_ok_at", first.toString().replace("Z", "+00:00"))
+                    .put("distinct_issuer_codes", 4));
             RadarHealth.accept(store, healthy, now, () -> true);
             RadarHeadlines.accept(store, healthy, now, () -> true);
             var baseline = RadarHeadlines.cached(store.getAll(), now);
@@ -3481,7 +3509,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     && !widgetHealthy.contains("NOT_CACHED_FIXTURE_BODY")
                     && !widgetHealthy.contains("https://")
                     && !widgetHealthy.contains("copie antérieure")
-                    && !widgetHealthy.contains("couverture non confirmée"), "Widget reports dated public titles from the validated cache");
+                    && !widgetHealthy.contains("couverture non confirmée")
+                    && widgetHealthy.contains("TPEx : accessible au contrôle"),
+                    "Widget reports dated public titles and separate descriptive coverage from the validated cache");
             var sourceAvailability = RadarHealth.headlineSources(store.getAll(), now);
             check(Boolean.TRUE.equals(sourceAvailability.get("Fixture"))
                     && RadarHealth.headlineSourceNotice(sourceAvailability, "Unknown").contains("non confirmé"),
@@ -3620,6 +3650,9 @@ public final class RuntimeSmoke extends Instrumentation {
                         && containsText(content, "Dernière mise à jour des titres en échec")
                         && containsText(content, "Source accessible au dernier contrôle")
                         && containsText(content, "Titres conservés d’un contrôle antérieur")
+                        && containsText(content, "Couverture non confirmée au dernier contrôle")
+                        && containsText(content, "4 codes émetteurs distincts")
+                        && containsText(content, "https://data.gov.tw/en/datasets/18418")
                         && !containsText(content, "NOT_CACHED_FIXTURE_BODY")
                         && findButton(content, "Lien externe · example.org") != null,
                         "Native radar renders dated retained copy and external link without network");
