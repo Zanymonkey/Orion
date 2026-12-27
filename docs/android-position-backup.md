@@ -9,6 +9,13 @@ Android, ce fournisseur reçoit uniquement le fichier chiffré. Conserve
 le fichier et la phrase séparément : il n’existe pas de récupération
 de phrase secrète.
 
+Pour contrôler une copie déjà enregistrée, choisir **Vérifier une
+sauvegarde sans restauration**, sélectionner le fichier et saisir la même
+phrase. ORION authentifie et déchiffre le fichier, valide son format et
+indique le nombre de positions lisibles, sans en ajouter ni en modifier.
+Cette vérification ne remplace pas un essai de restauration sur une
+installation de test et ne confirme pas la disponibilité future du fichier.
+
 Pour restaurer, sélectionner le fichier et saisir la même phrase. ORION
 vérifie l’intégrité du fichier et le format des positions avant de demander
 confirmation. Il ajoute uniquement les positions manquantes : une position

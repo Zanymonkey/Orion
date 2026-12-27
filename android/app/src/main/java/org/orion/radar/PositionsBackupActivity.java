@@ -25,11 +25,11 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 public final class PositionsBackupActivity extends Activity {
-    private static final int EXPORT = 61, IMPORT = 62;
+    private static final int EXPORT = 61, IMPORT = 62, VERIFY = 63;
     private static final String MIME = "application/octet-stream";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private PositionBook book;
-    private Button export, restore;
+    private Button export, restore, verify;
     private TextView status;
     private byte[] pendingExport;
 
@@ -54,6 +54,11 @@ public final class PositionsBackupActivity extends Activity {
         restore.setOnClickListener(v -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), IMPORT));
         content.addView(restore);
+        verify = new Button(this);
+        verify.setText("Vérifier une sauvegarde sans restauration");
+        verify.setOnClickListener(v -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), VERIFY));
+        content.addView(verify);
         status = new TextView(this);
         content.addView(status);
         setContentView(content);
@@ -71,6 +76,7 @@ public final class PositionsBackupActivity extends Activity {
     private void busy(boolean busy) {
         export.setEnabled(!busy);
         restore.setEnabled(!busy);
+        verify.setEnabled(!busy);
     }
 
     private EditText passwordField(String hint) {
@@ -151,7 +157,7 @@ public final class PositionsBackupActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != IMPORT && requestCode != EXPORT) return;
+        if (requestCode != IMPORT && requestCode != EXPORT && requestCode != VERIFY) return;
         Uri uri = data == null ? null : data.getData();
         if (resultCode != RESULT_OK || uri == null || !"content".equals(uri.getScheme())) {
             clearPending();
@@ -160,7 +166,7 @@ public final class PositionsBackupActivity extends Activity {
             return;
         }
         if (requestCode == EXPORT) writeExport(uri);
-        else askPassword(false, password -> readBackup(uri, password));
+        else askPassword(false, password -> readBackup(uri, password, requestCode == VERIFY));
     }
 
     private void writeExport(Uri uri) {
@@ -195,25 +201,38 @@ public final class PositionsBackupActivity extends Activity {
         });
     }
 
-    private void readBackup(Uri uri, char[] password) {
+    // Shared authenticated, read-only validation for both verification and restoration.
+    static List<PositionBook.Position> decodeVerifiedBackup(InputStream input, char[] password, Instant now)
+            throws Exception {
+        byte[] plain = null;
+        try {
+            plain = PositionBackupCrypto.decrypt(PositionBackupCrypto.read(input), password);
+            return PositionBook.decodeBackup(plain, now);
+        } finally {
+            if (plain != null) Arrays.fill(plain, (byte) 0);
+        }
+    }
+
+    private void readBackup(Uri uri, char[] password, boolean verifyOnly) {
         busy(true);
         status.setText("Vérification de la sauvegarde…");
         worker.execute(() -> {
-            byte[] plain = null;
             List<PositionBook.Position> decoded;
             try (InputStream input = getContentResolver().openInputStream(uri)) {
-                plain = PositionBackupCrypto.decrypt(PositionBackupCrypto.read(input), password);
-                decoded = PositionBook.decodeBackup(plain, Instant.now());
+                decoded = decodeVerifiedBackup(input, password, Instant.now());
             } catch (Exception ignored) {
                 done("Sauvegarde illisible, altérée ou phrase secrète incorrecte. Aucune position modifiée.");
                 return;
             } finally {
                 Arrays.fill(password, '\0');
-                if (plain != null) Arrays.fill(plain, (byte) 0);
             }
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 busy(false);
+                if (verifyOnly) {
+                    status.setText(decoded.size() + " positions vérifiées (intégrité et format). Rien n’a été modifié. Restauration non testée.");
+                    return;
+                }
                 status.setText(decoded.size() + " positions lues. Rien n’a été modifié.");
                 new AlertDialog.Builder(this).setTitle("Restaurer les positions manquantes ?")
                         .setMessage(decoded.size() + " positions dans la sauvegarde. Les positions déjà présentes sont conservées.")
