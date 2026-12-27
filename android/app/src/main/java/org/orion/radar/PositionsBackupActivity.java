@@ -230,7 +230,22 @@ public final class PositionsBackupActivity extends Activity {
                 if (isDestroyed() || isFinishing()) return;
                 busy(false);
                 if (verifyOnly) {
-                    status.setText(decoded.size() + " positions vérifiées (intégrité et format). Rien n’a été modifié. Restauration non testée.");
+                    String result = decoded.size() + " positions vérifiées (intégrité et format).";
+                    try {
+                        PositionBook.BackupCoverage coverage = book.backupCoverage(decoded);
+                        result += "\nComparaison avec les positions locales actuelles : "
+                                + coverage.identical() + " identiques sur " + coverage.localCount()
+                                + ", " + coverage.different() + " différentes, "
+                                + coverage.absent() + " absentes de la sauvegarde, "
+                                + coverage.backupOnly() + " uniquement dans la sauvegarde.";
+                        if (coverage.localCount() == 0) result += "\nAucune position locale à comparer.";
+                        else if (coverage.identical() == coverage.localCount())
+                            result += "\nToutes les positions locales actuelles sont présentes à l’identique.";
+                        else result += "\nCette sauvegarde ne reproduit pas toutes les positions locales actuelles.";
+                    } catch (Exception ignored) {
+                        result += "\nComparaison locale non confirmée.";
+                    }
+                    status.setText(result + "\nRien n’a été modifié. Restauration non testée.");
                     return;
                 }
                 status.setText(decoded.size() + " positions lues. Rien n’a été modifié.");
