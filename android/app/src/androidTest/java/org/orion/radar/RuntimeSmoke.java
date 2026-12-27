@@ -527,6 +527,20 @@ public final class RuntimeSmoke extends Instrumentation {
                 && partialReport.contains("Backtest indisponible : calcul hors plage numérique")
                 && !partialReport.contains("Capital final simulé") && !partialReport.contains("Rendement :"),
                 "Simulation overflow keeps independent analysis without fabricated performance");
+        // A finite benchmark can overflow only when converted to a percentage.
+        var large = new java.util.ArrayList<PriceResearch.Bar>();
+        for (int i = 0; i < 62; i++) {
+            double price = i == 61 ? 1e307 : 1;
+            large.add(new PriceResearch.Bar(start.plusDays(i), price, price, price, price));
+        }
+        var largeHistory = new PriceHistory("XPAR:TEST", "EUR", "Synthetic percentage fixture",
+                true, large, history.sha256(), false);
+        String largeReport = ResearchActivity.summarize(largeHistory, start.plusDays(61));
+        check(largeReport.contains("Achat-conservation : ")
+                && largeReport.contains("E+308 %")
+                && !largeReport.contains("Infinity") && !largeReport.contains("∞")
+                && largeReport.contains("Capital final simulé"),
+                "Representable simulation keeps a finite percentage presentation");
         String future = ResearchActivity.summarize(history, start.plusDays(60));
         check(!future.contains("Backtest historique"), "Future prices excluded");
         LocalDate today = start.plusDays(61);

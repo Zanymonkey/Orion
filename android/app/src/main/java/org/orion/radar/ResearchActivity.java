@@ -686,6 +686,6 @@ public final class ResearchActivity extends Activity {
     }
 
     private static String percent(double fraction) {
-        return String.format(Locale.FRANCE, "%.2f %%", fraction * 100);
+        return PriceResearchAudit.percent(fraction);
     }
 }
