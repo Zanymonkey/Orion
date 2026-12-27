@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-1801-sintbilo-monotherapy-filing",
+      "published_at": "2026-12-22T00:00:00Z",
+      "title": "Innovent Biologics : dossier SINTBILO en monothérapie accepté pour examen en Chine",
+      "summary": "L'émetteur annonce que le régulateur chinois accepte d'examiner une extension d'indication du tafolecimab à la monothérapie de l'hypercholestérolémie non familiale ou de la dyslipidémie mixte. L'essai CREDIT-5 a montré une diminution du LDL-C de plus de 60 % à 12 semaines sous traitement. Une autorisation pourrait élargir le marché du produit existant.",
+      "priority": "medium",
+      "ticker": "HKEX:1801",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Innovent%2BAnnounces%2BNMPA%2BAcceptance%2Bof%2Ba%2BNew%2BIndication%2BApplication%2Bfor%2BSINTBILO%C2%AE%2Bas%2BFirst-Line%2BMonotherapy%2Bfor%2BHyperlipidemia/27503339.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Acceptation administrative et non autorisation de commercialisation; vérifier décision NMPA, prix, remboursement, adoption et concurrence. Données rapportées par l'émetteur."
+    },
+    {
       "id": "2026-12-21-esaf-deferred-shares-soec-milestones",
       "published_at": "2026-12-21T23:01:00Z",
       "title": "Syntholene Energy : franchissement de jalons SOEC et dilution",
