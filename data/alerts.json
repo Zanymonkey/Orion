@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T09:58:51Z",
+  "updated_at": "2026-12-27T11:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-27-rieter-heinsberg-restructuring-confirmed",
+      "published_at": "2026-12-27T10:38:00Z",
+      "title": "Rieter : transfert partiel de production vers la Chine et suppression d'environ 100 postes en Allemagne",
+      "summary": "Le 27 décembre 2026 à 11 h 38 CET, Reuters rapporte que Rieter confirme la réorganisation de son usine de Heinsberg : environ 100 postes sur 240 devraient disparaître d'ici au premier semestre 2028. Les machines standard destinées au marché asiatique seront transférées à Changzhou; les machines spécialisées, les tambours de série, la R&D et la gestion mondiale des produits resteront en Allemagne. Cette confirmation nuance la déclaration antérieure de l'actionnaire principal évoquant une fermeture complète. Le plan de redressement annoncé le 23 décembre prévoit une perte nette 2026 d'environ 280 millions CHF, dont environ 115 millions CHF de dépréciation non monétaire du goodwill, et une dérogation bancaire. Le transfert pourrait améliorer la compétitivité à terme mais expose aux coûts de restructuration et à une demande textile durablement faible. Risque indirect pour les sous-traitants allemands; possibilité de gains de volumes pour des fournisseurs asiatiques, sans commande confirmée.",
+      "priority": "medium",
+      "ticker": "SIX:RIEN",
+      "sources": [
+        "https://www.zonebourse.com/actualite-bourse/le-suisse-rieter-va-supprimer-100-emplois-dans-son-usine-de-heinsberg-en-allemagne-ce7959dbdc8bf62d",
+        "https://www.blick.ch/fr/monde/rieter-une-centaine-demplois-supprimes-a-heinsberg/czb732x",
+        "https://www.rieter.com/media/media-releases/newsdetail/rieter-prepares-broad-based-turnaround",
+        "https://www.rieter.com/investor-relations/share-information/basic-data-of-the-rieter-share"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Économies et coûts de transfert non chiffrés; fermeture complète non confirmée. Vérifier commandes, liquidité, covenants bancaires, calendrier social, coûts de restructuration et maintien des compétences; risque de dilution ou de refinancement si les pertes persistent."
+    },
     {
       "id": "2026-12-27-china-us-trade-barrier-probes-final-conclusions",
       "published_at": "2026-12-27T08:59:00Z",
@@ -711,20 +727,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Prévisions non réalisées; concentration sur les puces IA, restrictions américaines, inflation, taux, change et demande intérieure. Vérifier publication ministérielle intégrale et exécution budgétaire."
-    },
-    {
-      "id": "2026-12-22-sony-tamron-withdrawal-confirmed",
-      "published_at": "2026-12-22T01:06:00Z",
-      "title": "Sony / Tamron : confirmation de l'abandon du projet de rachat",
-      "summary": "Reuters rapporte le 22 décembre la confirmation par les sociétés du retrait de la proposition non contraignante de Sony, faute d'accord sur la création de valeur. La rumeur avait été publiée par Nikkei le 21 décembre; la confirmation est nouvelle. Disparition du catalyseur de rachat pour Tamron, maintien potentiel de son indépendance comme fournisseur de plusieurs fabricants.",
-      "priority": "medium",
-      "ticker": "TSE:6758 / TSE:7740",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Sony%2Bpulls%2Bbid%2Bfor%2BJapanese%2Blens%2Bmaker%2BTamron/27503407.html",
-        "https://in.marketscreener.com/news/sony-pulls-bid-for-japanese-lens-maker-tamron-nikkei-reports-ce7850d3db8ef52d"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Pression sur les coûts des composants, concurrence et évolution de la participation de Sony; vérifier communiqués originaux et stratégie autonome de Tamron. Aucun autre acquéreur confirmé."
     }
   ]
 }

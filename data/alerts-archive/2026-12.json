@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-sony-tamron-withdrawal-confirmed",
+      "published_at": "2026-12-22T01:06:00Z",
+      "title": "Sony / Tamron : confirmation de l'abandon du projet de rachat",
+      "summary": "Reuters rapporte le 22 décembre la confirmation par les sociétés du retrait de la proposition non contraignante de Sony, faute d'accord sur la création de valeur. La rumeur avait été publiée par Nikkei le 21 décembre; la confirmation est nouvelle. Disparition du catalyseur de rachat pour Tamron, maintien potentiel de son indépendance comme fournisseur de plusieurs fabricants.",
+      "priority": "medium",
+      "ticker": "TSE:6758 / TSE:7740",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Sony%2Bpulls%2Bbid%2Bfor%2BJapanese%2Blens%2Bmaker%2BTamron/27503407.html",
+        "https://in.marketscreener.com/news/sony-pulls-bid-for-japanese-lens-maker-tamron-nikkei-reports-ce7850d3db8ef52d"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Pression sur les coûts des composants, concurrence et évolution de la participation de Sony; vérifier communiqués originaux et stratégie autonome de Tamron. Aucun autre acquéreur confirmé."
+    },
+    {
       "id": "2026-12-22-fwtc-debt-settlement-proposal",
       "published_at": "2026-12-22T01:00:00Z",
       "title": "Forward Water Technologies : conversion de près de 1,2 M CAD de dette en titres proposée",
