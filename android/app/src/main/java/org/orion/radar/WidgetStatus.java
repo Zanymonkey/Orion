@@ -112,6 +112,12 @@ final class WidgetStatus {
         return prefix + radarSummary(ok, total, last, now);
     }
 
+    // A dated control can describe past coverage without confirming current availability.
+    static boolean radarControlFresh(Instant control, Instant now) {
+        return control != null && now != null && !control.isAfter(now.plusSeconds(300))
+                && Duration.between(control, now).compareTo(Duration.ofHours(3)) <= 0;
+    }
+
     // A matching timestamp alone cannot establish that the independently cached
     // health control measured any available sources. Keep old titles visible, but
     // do not confirm their coverage when the counters are absent or contradictory.
@@ -122,6 +128,9 @@ final class WidgetStatus {
             return "Couverture des titres non confirmée : contrôle illisible.";
         String dateNotice = radarHeadlineNotice(bulletin, cache.get("radar_date"), now);
         if (!dateNotice.isEmpty()) return dateNotice;
+        // An identical date is not sufficient after the shared freshness window.
+        if (!radarControlFresh(bulletin, now))
+            return "Couverture des titres non confirmée : contrôle périmé.";
         return ok == 0 ? "Couverture des titres non confirmée : aucune source disponible au contrôle."
                 : "";
     }

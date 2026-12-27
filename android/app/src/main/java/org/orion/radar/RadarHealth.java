@@ -137,7 +137,9 @@ final class RadarHealth {
             return Collections.emptyMap();
         try {
             Instant checked = Instant.parse(stamp);
-            if (checked.isAfter(now.plusSeconds(300))) return Collections.emptyMap();
+            // Preserve dated historical details, but no current per-title confirmation
+            // after the same three-hour window as the widget's freshness indicator.
+            if (!WidgetStatus.radarControlFresh(checked, now)) return Collections.emptyMap();
             JSONArray rows = new JSONArray(raw);
             if (rows.length() != expectedTotal) return Collections.emptyMap();
             Map<String, Boolean> sources = new HashMap<>();

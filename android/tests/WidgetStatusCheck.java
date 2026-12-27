@@ -112,6 +112,15 @@ public class WidgetStatusCheck {
         headlineHealth.put("radar_ok", 1);
         headlineHealth.put("radar_total", 2);
         check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now).isEmpty());
+        check(WidgetStatus.radarControlFresh(now.minusSeconds(10800), now));
+        check(!WidgetStatus.radarControlFresh(now.minusSeconds(10801), now));
+        check(WidgetStatus.radarControlFresh(now.plusSeconds(300), now));
+        check(!WidgetStatus.radarControlFresh(now.plusSeconds(301), now));
+        check(!WidgetStatus.radarControlFresh(null, now));
+        check(!WidgetStatus.radarControlFresh(now, null));
+        check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now.plusSeconds(10800)).isEmpty());
+        check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now.plusSeconds(10801)).contains("contrôle périmé"));
+        check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now.plusSeconds(301)).isEmpty());
         headlineHealth.put("radar_ok", 0);
         check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now).contains("non confirmée"));
         check(WidgetStatus.radarHeadlineCoverageNotice(now.minusSeconds(1), headlineHealth, now).contains("contrôle antérieur"));
