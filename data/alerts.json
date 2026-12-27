@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:58:52Z",
+  "updated_at": "2026-12-27T19:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-27-saudi-electricity-infrastructure-houthi-confirmation",
+      "published_at": "2026-12-27T19:24:00Z",
+      "title": "Arabie saoudite : nouvelle confirmation d’une attaque contre le réseau électrique",
+      "summary": "Le 27 décembre 2026, la coalition dirigée par l’Arabie saoudite a confirmé une attaque contre une infrastructure électrique (communiqué SPA à 13 h 55 UTC). Reuters a relayé à 19 h 24 UTC une revendication houthie concordante et des revendications supplémentaires non confirmées. Ce nouvel épisode est distinct de celui du 26 décembre déjà signalé. La répétition des incidents peut accroître les coûts de protection, d’assurance et de financement, ainsi que le risque de perturbation des activités industrielles et logistiques. Expositions indirectes : Brent, électricité saoudienne, transport maritime et dette régionale. Aucun arrêt de production pétrolière ni interruption électrique significative n’est établi.",
+      "priority": "medium",
+      "sources": [
+        "https://y94.com/2026/12/27/houthis-claim-responsibility-for-attack-on-saudi-power-station/",
+        "https://www.spa.gov.sa/en/N2765962",
+        "https://www.spa.gov.sa/fr/N2765968",
+        "https://apnews.com/article/dc0c56ad2f4e5d4f32a0f20ad4e88818"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Vérifier l’ampleur des dégâts, la continuité électrique, les déclarations des opérateurs, les flux pétroliers et les primes d’assurance. Les revendications supplémentaires ne sont pas corroborées et aucune perte financière n’est chiffrée. Une désescalade réduirait la prime de risque."
+    },
     {
       "id": "2026-12-27-us-somalia-remittance-ban-proposal",
       "published_at": "2026-12-27T17:11:00Z",
@@ -716,20 +731,6 @@
       ],
       "horizon": "6 mois à 5 ans",
       "risks": "Restructuration de la dette, pertes potentielles pour les créanciers, exécution budgétaire et tensions politiques. Vérifier le communiqué final du FMI (non consulté directement), les conditions des créanciers privés et les échéances de paiement."
-    },
-    {
-      "id": "2026-12-22-murata-mlcc-supply-chain-reuters",
-      "published_at": "2026-12-22T02:26:00Z",
-      "title": "Murata : tension sur les condensateurs IA et diversification du dysprosium",
-      "summary": "Dans un nouvel entretien Reuters, le PDG confirme une demande de condensateurs céramiques multicouches supérieure aux capacités, une production annuelle d'environ 1 500 milliards d'unités et un plan d'investissement d'environ 1 000 milliards de yens déjà évoqué auparavant. Il précise que les stocks de dysprosium suffisent actuellement et que des sources alternatives australiennes sont étudiées. Signal de tension pour les équipementiers et fournisseurs de matières, sans nouveau montant d'investissement confirmé.",
-      "priority": "medium",
-      "ticker": "TSE:6981",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/World%27s%2Btop%2Bcapacitor%2Bmaker%2BMurata%2Braces%2Bto%2Bmeet%2BAI%2Bdata%2Bcentre%2Bdemand%2C%2BCEO%2Bsays/27503491.html",
-        "https://www.trendforce.com/news/2026/12/18/news-murata-reportedly-plans-jpy-1t-mlcc-expansion-on-ai-boom-but-inventory-concerns-and-softer-spot-prices-cloud-outlook"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Ralentissement des investissements IA, surcapacités dans les applications grand public, restrictions chinoises et coûts du dysprosium. Vérifier commandes fermes, marges, calendrier de capacité et contrats de diversification; aucun fournisseur australien identifié."
     }
   ]
 }

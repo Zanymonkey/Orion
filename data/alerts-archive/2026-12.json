@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-murata-mlcc-supply-chain-reuters",
+      "published_at": "2026-12-22T02:26:00Z",
+      "title": "Murata : tension sur les condensateurs IA et diversification du dysprosium",
+      "summary": "Dans un nouvel entretien Reuters, le PDG confirme une demande de condensateurs céramiques multicouches supérieure aux capacités, une production annuelle d'environ 1 500 milliards d'unités et un plan d'investissement d'environ 1 000 milliards de yens déjà évoqué auparavant. Il précise que les stocks de dysprosium suffisent actuellement et que des sources alternatives australiennes sont étudiées. Signal de tension pour les équipementiers et fournisseurs de matières, sans nouveau montant d'investissement confirmé.",
+      "priority": "medium",
+      "ticker": "TSE:6981",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/World%27s%2Btop%2Bcapacitor%2Bmaker%2BMurata%2Braces%2Bto%2Bmeet%2BAI%2Bdata%2Bcentre%2Bdemand%2C%2BCEO%2Bsays/27503491.html",
+        "https://www.trendforce.com/news/2026/12/18/news-murata-reportedly-plans-jpy-1t-mlcc-expansion-on-ai-boom-but-inventory-concerns-and-softer-spot-prices-cloud-outlook"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Ralentissement des investissements IA, surcapacités dans les applications grand public, restrictions chinoises et coûts du dysprosium. Vérifier commandes fermes, marges, calendrier de capacité et contrats de diversification; aucun fournisseur australien identifié."
+    },
+    {
       "id": "2026-12-22-tt-total-metals-second-placement-close",
       "published_at": "2026-12-22T02:25:00Z",
       "title": "Total Metals : deuxième tranche de financement minier clôturée",
