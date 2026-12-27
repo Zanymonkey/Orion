@@ -83,6 +83,27 @@ final class RadarTpexCoverage {
         editor.putString(KEY, normalized.toString());
     }
 
+    // The full attribution and limits are available in the Radar destination.
+    static String compact(Map<String, ?> cache, Instant now) {
+        if (!cache.containsKey(KEY)) return "";
+        JSONObject row = cached(cache);
+        Instant checked = control(cache);
+        if (checked == null || checked.isAfter(now.plusSeconds(300)))
+            return "TPEx : couverture non confirmée";
+        Edition last = edition(row, checked);
+        String state = row.optString("state", "");
+        boolean current = "ok".equals(state) && last != null && last.last().equals(checked);
+        if (last == null && "missing".equals(state)) return "";
+        String status = current ? "accessible au contrôle" : switch (state) {
+            case "unavailable" -> "collecte indisponible";
+            case "invalid" -> "métadonnées invalides";
+            default -> "non confirmée";
+        };
+        return "TPEx : " + status + (last == null ? "" :
+                "\n" + last.count() + " codes distincts · édition " + last.date()
+                + "\n" + WidgetStatus.freshness(last.last().toString(), now, 3));
+    }
+
     static String text(Map<String, ?> cache, Instant now) {
         JSONObject row = cached(cache);
         Instant checked = control(cache);
