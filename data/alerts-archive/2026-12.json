@@ -2,6 +2,18 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-saudi-us-satellite-warning-possible-sale",
+      "published_at": "2026-12-22T00:29:00Z",
+      "title": "Arabie saoudite : autorisation américaine de vente potentielle de 12 Mds USD",
+      "summary": "Reuters rapporte le 21 décembre l'autorisation américaine d'une vente éventuelle de systèmes d'alerte et de communications satellitaires, estimée à 12 Mds USD; le Congrès avait été notifié le 18 décembre. Signal de dépenses de sécurité et de résilience des infrastructures dans le Golfe; débouchés possibles pour le secteur spatial, électronique et communications.",
+      "priority": "high",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/US%2Bapproves%2Bpossible%2Bsale%2Bto%2BSaudi%2Bof%2Bballistic%2Bmissile%2Bwarning%2C%2Bsatellite%2Bcommunications%2Bsystem/27503366.html"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Vente non conclue; titulaire à sélectionner par mise en concurrence, aucune attribution ni recette garantie. Vérifier notification officielle, budgets et calendrier; première publication officielle non retrouvée."
+    },
+    {
       "id": "2026-12-22-gsi-fy2026-results",
       "published_at": "2026-12-22T00:10:00Z",
       "title": "Gatekeeper Systems : retour au bénéfice opérationnel et croissance des abonnements",

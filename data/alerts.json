@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T01:58:52Z",
+  "updated_at": "2026-12-27T03:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-27-south-korea-q1-2027-manufacturing-bsi-divergence",
+      "published_at": "2026-12-27T03:00:00Z",
+      "title": "Corée du Sud : perspectives manufacturières en baisse, record de confiance dans les semi-conducteurs",
+      "summary": "La chambre de commerce et d'industrie sud-coréenne (KCCI), selon Yonhap le 27 décembre à midi KST, publie une enquête auprès de 2 393 industriels : BSI du T1 2027 à 79 contre 86 au trimestre précédent (seuil neutre 100); semi-conducteurs 151 (+12 points, record depuis leur suivi séparé en 2024), acier 69, automobile 73, raffinage/pétrochimie 72. 72,3 % envisagent une gestion défensive ou de crise. En parallèle, la KITA publie un indicateur d'exportation à 101,7 contre 111,3, avec 9 catégories sur 15 en détérioration anticipée. L'investissement IA soutient les mémoires, équipements et composants électroniques, mais le ralentissement des autres industries pourrait peser sur les commandes, les marges et le crédit des sous-traitants, notamment PME. Signal convergent avec les bénéfices industriels chinois et le lancement HBM4E de SK hynix.",
+      "priority": "medium",
+      "ticker": "KRX:000660 / KRX:005930 / KRX:005490 / KRX:005380",
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261227024900003?section=industry%2Fall",
+        "https://www.etnews.com/20261227000034",
+        "https://www.etoday.co.kr/news/view/2665447",
+        "https://www.etnews.com/20261227000001",
+        "https://www.kita.net/?logGb=A9400_20201028"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquêtes d'opinion, pas de commandes fermes ni de bénéfices réalisés; saisonnalité hivernale, coûts des intrants, demande intérieure, tarifs douaniers, concentration IA et cyclicité mémoire. Vérifier commandes, résultats T1 2027, investissements réels, exportations et défauts des sous-traitants."
+    },
     {
       "id": "2026-12-27-china-november-industrial-profits-slowdown",
       "published_at": "2026-12-27T01:30:00Z",
@@ -699,18 +716,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Pas de nouvelle décision de taux ni de crise du crédit constatée. Vérifier spreads, émissions obligataires des opérateurs, inflation, emploi et exposition bancaire; les anticipations de baisse des taux ne constituent pas un engagement."
-    },
-    {
-      "id": "2026-12-22-saudi-us-satellite-warning-possible-sale",
-      "published_at": "2026-12-22T00:29:00Z",
-      "title": "Arabie saoudite : autorisation américaine de vente potentielle de 12 Mds USD",
-      "summary": "Reuters rapporte le 21 décembre l'autorisation américaine d'une vente éventuelle de systèmes d'alerte et de communications satellitaires, estimée à 12 Mds USD; le Congrès avait été notifié le 18 décembre. Signal de dépenses de sécurité et de résilience des infrastructures dans le Golfe; débouchés possibles pour le secteur spatial, électronique et communications.",
-      "priority": "high",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/US%2Bapproves%2Bpossible%2Bsale%2Bto%2BSaudi%2Bof%2Bballistic%2Bmissile%2Bwarning%2C%2Bsatellite%2Bcommunications%2Bsystem/27503366.html"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Vente non conclue; titulaire à sélectionner par mise en concurrence, aucune attribution ni recette garantie. Vérifier notification officielle, budgets et calendrier; première publication officielle non retrouvée."
     }
   ]
 }
