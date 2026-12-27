@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-fwtc-debt-settlement-proposal",
+      "published_at": "2026-12-22T01:00:00Z",
+      "title": "Forward Water Technologies : conversion de près de 1,2 M CAD de dette en titres proposée",
+      "summary": "Le spécialiste canadien de l'osmose directe propose d'éteindre 1 195 606 CAD de principal et intérêts par émission de 23 912 110 actions et 11 956 058 bons. L'opération préserverait la trésorerie et allégerait le passif sans apporter de nouveaux fonds. Clôture envisagée en janvier 2027.",
+      "priority": "medium",
+      "ticker": "TSXV:FWTC",
+      "sources": [
+        "https://www.streetinsider.com/ACCESS+Newswire/Forward+Water+Technologies+Announces+Proposed+$1.2+Million+Debt+Settlement/27503392.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Accord des créanciers et autorisation TSXV nécessaires, participation de parties liées, dilution et absence de preuve de rentabilité commerciale. Vérifier clôture, trésorerie et contrats industriels."
+    },
+    {
       "id": "2026-12-22-sxtp-offering-delisting-risk",
       "published_at": "2026-12-22T01:00:00Z",
       "title": "60 Degrees Pharmaceuticals : financement inférieur aux besoins et risque de radiation",
