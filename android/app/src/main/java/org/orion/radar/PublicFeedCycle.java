@@ -25,6 +25,30 @@ final class PublicFeedCycle {
         }
     }
 
+    @FunctionalInterface interface CheckedRead<T> { T read() throws Exception; }
+    @FunctionalInterface interface CheckedAccept<T> { void accept(T value) throws Exception; }
+
+    // Stage 0 is shared transport/health; stage 1 is independent headline content.
+    // A failed upstream stage cannot confirm a headline refresh. A content-only
+    // failure must not invalidate health that has already been accepted.
+    static <T> void radar(BooleanSupplier active, CheckedRead<T> health,
+                          CheckedAccept<T> headlines, IntConsumer failed) {
+        if (!active.getAsBoolean()) return;
+        T value;
+        try {
+            value = health.read();
+        } catch (Exception unavailable) {
+            if (active.getAsBoolean()) failed.accept(0);
+            return;
+        }
+        if (!active.getAsBoolean()) return;
+        try {
+            headlines.accept(value);
+        } catch (Exception unavailable) {
+            if (active.getAsBoolean()) failed.accept(1);
+        }
+    }
+
     // A widget lifecycle callback has three independent best-effort stages.
     // In particular, notification service failure must not block cached rendering or refresh.
     static void widgetUpdate(Runnable restore, Runnable render, Runnable refresh, IntConsumer failed) {

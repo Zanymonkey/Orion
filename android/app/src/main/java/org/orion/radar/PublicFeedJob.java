@@ -116,24 +116,27 @@ public class PublicFeedJob extends JobService {
     private SharedPreferences prefs() { return getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE); }
     private void fetchRadar(long run) {
         if (!active(run)) return;
-        try {
-            JSONObject data = read("radar.json", run);
-            Instant now = Instant.now();
-            RadarHealth.accept(prefs(), data, now, () -> active(run));
-            if (active(run)) {
-                try { RadarHeadlines.accept(prefs(), data, now, () -> active(run)); }
-                catch (Exception invalidContent) {
-                    if (active(run)) {
-                        try { prefs().edit().putString(RadarHeadlines.ERROR, "fetch").apply(); }
-                        catch (RuntimeException unavailable) {
-                            android.util.Log.w("ORION", "Radar headline diagnostic unavailable");
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            if (active(run)) prefs().edit().putString("radar_error", "fetch").apply();
-        }
+        refreshRadar(prefs(), () -> read("radar.json", run), Instant::now, () -> active(run));
+    }
+
+    private record RadarObservation(JSONObject data, Instant observedAt) {}
+
+    // Shared by the real job and deterministic offline recovery tests.
+    static void refreshRadar(SharedPreferences store, PublicFeedCycle.CheckedRead<JSONObject> source,
+                             java.util.function.Supplier<Instant> clock,
+                             java.util.function.BooleanSupplier current) {
+        PublicFeedCycle.radar(current, () -> {
+            JSONObject data = source.read();
+            Instant now = clock.get();
+            RadarHealth.accept(store, data, now, current);
+            return new RadarObservation(data, now);
+        }, observation -> RadarHeadlines.accept(store, observation.data(), observation.observedAt(), current),
+                stage -> {
+                    if (!current.getAsBoolean()) return;
+                    SharedPreferences.Editor editor = store.edit().putString(RadarHeadlines.ERROR, "fetch");
+                    if (stage == 0) editor.putString("radar_error", "fetch");
+                    if (current.getAsBoolean()) editor.apply();
+                });
     }
 
     private void fetchAlerts(long run) {

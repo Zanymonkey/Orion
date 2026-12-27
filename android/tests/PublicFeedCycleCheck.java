@@ -69,6 +69,45 @@ public final class PublicFeedCycleCheck {
             });
             check(events.equals(expected));
         }
-        System.out.println("PublicFeedCycle: 10 existing checks and 8 widget failure combinations passed");
+        // Offline radar path: transport/health, titles, interruption and recovery.
+        active.set(true);
+        for (int mask = 0; mask < 4; mask++) {
+            final int failureMask = mask;
+            events.clear();
+            PublicFeedCycle.radar(active::get, () -> {
+                events.add(1);
+                if ((failureMask & 1) != 0) throw new java.io.IOException("synthetic transport");
+                return 42;
+            }, value -> {
+                check(value == 42);
+                events.add(2);
+                if ((failureMask & 2) != 0) throw new IllegalArgumentException("synthetic content");
+            }, stage -> events.add(-stage - 1));
+            check(events.equals((mask & 1) != 0 ? List.of(1, -1)
+                    : (mask & 2) != 0 ? List.of(1, 2, -2) : List.of(1, 2)));
+        }
+        events.clear();
+        PublicFeedCycle.radar(active::get, () -> { active.set(false); return 42; },
+                value -> events.add(2), stage -> events.add(-stage - 1));
+        check(events.isEmpty());
+        PublicFeedCycle.radar(active::get, () -> { events.add(1); return 42; },
+                value -> events.add(2), stage -> events.add(-stage - 1));
+        check(events.isEmpty());
+        active.set(true);
+        PublicFeedCycle.radar(active::get, () -> {
+            active.set(false);
+            throw new java.io.IOException("cancelled");
+        }, value -> events.add(2), stage -> events.add(-stage - 1));
+        check(events.isEmpty());
+        active.set(true);
+        PublicFeedCycle.radar(active::get, () -> 42, value -> {
+            active.set(false);
+            throw new IllegalStateException("cancelled");
+        }, stage -> events.add(-stage - 1));
+        check(events.isEmpty());
+        active.set(true);
+        PublicFeedCycle.radar(active::get, () -> 42, events::add, stage -> events.add(-stage - 1));
+        check(events.equals(List.of(42)));
+        System.out.println("PublicFeedCycle: 10 existing checks, 8 widget failure combinations and 9 radar scenarios passed");
     }
 }

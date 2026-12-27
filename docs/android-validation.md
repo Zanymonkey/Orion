@@ -1,5 +1,7 @@
 # Android validation
 
+**Current distribution rule (27 December 2026):** the installation directions below are historical test notes, not a user delivery. Codes 3, 4 and 5 are withdrawn. Use only the existing private code 6 qualification path described in the [README](../README.md); a durable signature and physical validation are still required. Do not install a CI preview or uninstall an existing app containing data without a verified encrypted backup. No signing key or password is to be shared.
+
 13 December 2026: [build 4](https://github.com/Zanymonkey/Orion/actions/runs/49039123248) succeeded for commit `5d3b4b83f1c50d1ca29f7973c59bb9cd7cc6f063`. APK signature v2 verified, min SDK 26, target SDK 35. Artifact `orion-android-debug` available until 19 December 2026. Unit-test task reported NO-SOURCE; no device installation or widget runtime test was performed. Debug prototype, not a V1 delivery.
 
 ## Native public feed integration
