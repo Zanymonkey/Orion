@@ -114,14 +114,14 @@ final class RadarHeadlines {
                 ? " · actualisation en échec" : "";
         Bulletin bulletin = cached(snapshot, now);
         if (bulletin == null) return "Titres : copie absente ou illisible" + failure;
-        String comparison = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now);
+        Map<String, Boolean> sources = RadarHealth.headlineSources(snapshot, bulletin.checked(), now);
+        String comparison = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now, !sources.isEmpty());
         String qualifier = comparison.isEmpty() ? ""
                 : comparison.startsWith("Titres conservés") ? " · copie antérieure" : " · couverture non confirmée";
         String summary = "Titres en cache : " + bulletin.headlines().size() + qualifier + failure
                 + "\nCopie : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3);
         if (bulletin.headlines().isEmpty()) return summary;
         Headline first = bulletin.headlines().get(0);
-        Map<String, Boolean> sources = RadarHealth.headlineSources(snapshot, bulletin.checked(), now);
         String sourceWarning = Boolean.TRUE.equals(sources.get(first.source())) ? ""
                 : "\n" + RadarHealth.headlineSourceNotice(sources, first.source());
         return summary + sourceWarning + "\n" + WidgetStatus.clean(first.source(), 32) + " · "

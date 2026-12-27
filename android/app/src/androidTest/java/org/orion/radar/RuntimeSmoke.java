@@ -3667,13 +3667,21 @@ public final class RuntimeSmoke extends Instrumentation {
                     && partialSourceWidget.contains("Synthetic radar title 0"),
                     "Partial coverage does not hide the failed source of retained widget headlines");
             partialHealth.put("radar_ok", 2);
+            String contradictoryWidget = OrionWidget.body(context, 0, partialHealth, now);
             check(RadarHealth.headlineSources(partialHealth, first, now).isEmpty()
-                    && OrionWidget.body(context, 0, partialHealth, now).contains("État de la source non confirmé"),
-                    "Inconsistent aggregate and detail never confirm a source");
+                    && contradictoryWidget.contains("État de la source non confirmé")
+                    && contradictoryWidget.contains("couverture non confirmée")
+                    && contradictoryWidget.contains("Synthetic radar title 0"),
+                    "Inconsistent aggregate and detail never confirm source or overall headline coverage");
+            var missingDetail = new java.util.HashMap<String, Object>(store.getAll());
+            missingDetail.remove("radar_sources");
+            check(OrionWidget.body(context, 0, missingDetail, now).contains("couverture non confirmée"),
+                    "Matching dates and valid counters cannot replace missing source detail");
             partialHealth.put("radar_ok", 1);
             partialHealth.put("radar_sources", "[{\"name\":\"Fixture\",\"ok\":false},{\"name\":\"Fixture\",\"ok\":true}]");
-            check(RadarHealth.headlineSources(partialHealth, first, now).isEmpty(),
-                    "Ambiguous normalized source identities are not confirmed");
+            check(RadarHealth.headlineSources(partialHealth, first, now).isEmpty()
+                    && OrionWidget.body(context, 0, partialHealth, now).contains("couverture non confirmée"),
+                    "Ambiguous normalized source identities cannot confirm headline coverage");
             check(RadarHealth.headlineSources(store.getAll(), first, first.minusSeconds(301)).isEmpty(),
                     "Future source control cannot establish availability");
             var inconsistentHealth = new java.util.HashMap<String, Object>(store.getAll());
