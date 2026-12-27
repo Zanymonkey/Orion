@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:58:52Z",
+  "updated_at": "2026-12-27T20:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-27-us-iran-direct-talks-iranian-source",
+      "published_at": "2026-12-27T20:25:00Z",
+      "title": "États-Unis–Iran : proposition de négociations directes corroborée, sans réponse de Téhéran",
+      "summary": "Le 27 décembre à 20:25 UTC, Reuters publie une dépêche détaillée citant un haut responsable iranien : Washington a proposé des discussions directes début décembre, sans réponse de Téhéran à ce stade. Axios avait obtenu une copie du message daté du 5 décembre, qui exclut un allègement immédiat des sanctions et du blocus. La corroboration renforce la crédibilité de l'ouverture diplomatique, sans établir de négociations effectives. Une désescalade pourrait réduire les primes de risque sur le Brent, le WTI, le GNL, le fret et les assurances maritimes et les coûts des industries importatrices; un échec maintiendrait les tensions sur l'offre et les risques inflationnistes.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/US%2Basked%2BIran%2Bfor%2Bdirect%2Btalks%2C%2Bsays%2Bsenior%2BIranian%2Bofficial/27514936.html",
+        "https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks",
+        "https://www.investing.com/news/world-news/iran-says-no-serious-negotiation-process-with-us-underway-5093420"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Source iranienne anonyme; absence de confirmation officielle américaine et de réponse iranienne; désaccords nucléaires et sécuritaires; vérifier calendrier de discussions, sanctions, trafic maritime à Ormuz et volumes exportés. Aucun changement de flux confirmé."
+    },
     {
       "id": "2026-12-27-saudi-electricity-infrastructure-houthi-confirmation",
       "published_at": "2026-12-27T19:24:00Z",
@@ -717,20 +731,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Conditions de concurrence non détaillées, autres conditions de clôture, intégration, carburant et change. Vérifier le texte de la décision CNA, les concessions imposées, les modalités financières et le calendrier. Heure de publication selon le flux de diffusion."
-    },
-    {
-      "id": "2026-12-22-senegal-imf-board-ecf-debt-waiver",
-      "published_at": "2026-12-22T03:00:00Z",
-      "title": "Sénégal : le FMI approuve un nouveau programme de financement et des dérogations",
-      "summary": "Reuters rapporte la décision du conseil du FMI du 21 décembre : programme de trois ans d'environ 2 milliards USD (1,5371 milliard DTS, montant en DTS inchangé), décaissement immédiat de 365,6 M USD et dérogations évitant un remboursement anticipé d'environ 882 M USD. Le Sénégal a demandé un traitement de sa dette au titre du cadre commun du G20. Cette confirmation officielle rapportée par Reuters, après l'annonce antérieure du parti présidentiel, réduit le risque de liquidité immédiat mais ne règle pas la solvabilité ni le sort des euro-obligations.",
-      "priority": "high",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/IMF%2Bapproves%2B%242%2Bbillion%2BSenegal%2Bprogramme%2C%2Bwaives%2B%27deliberate%27%2Bmisreporting/27503530.html",
-        "https://www.imf.org/fr/news/articles/2026/09/01/pr26282-senegal-imf-reaches-sla-ecf-arrangement",
-        "https://ca.marketscreener.com/news/senegal-president-s-party-says-imf-approves-loan-programme-to-disburse-365-million-ce7850d3dd81f723"
-      ],
-      "horizon": "6 mois à 5 ans",
-      "risks": "Restructuration de la dette, pertes potentielles pour les créanciers, exécution budgétaire et tensions politiques. Vérifier le communiqué final du FMI (non consulté directement), les conditions des créanciers privés et les échéances de paiement."
     }
   ]
 }
