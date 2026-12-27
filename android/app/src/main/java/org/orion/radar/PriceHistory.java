@@ -30,7 +30,15 @@ record PriceHistory(String symbol, String currency, String source, boolean adjus
 
     static PriceHistory read(InputStream input, LocalDate today) throws IOException, JSONException {
         byte[] bytes = readBytes(input);
-        JSONObject data = new JSONObject(HistoryInput.decode(bytes));
+        // Apply the same strict structural boundary as the public feeds. Private
+        // history bytes already have a separate 5 MB bound and strict UTF-8 decoding.
+        String json = HistoryInput.decode(bytes);
+        JSONObject data;
+        try {
+            data = PublicFeedJson.parse(json);
+        } catch (IOException | JSONException | IllegalStateException invalid) {
+            throw new IOException("Structure JSON invalide ou ambiguë.", invalid);
+        }
         String symbol = text(data, "symbol", 100);
         String currency = text(data, "currency", 3);
         String source = text(data, "source", 500);
