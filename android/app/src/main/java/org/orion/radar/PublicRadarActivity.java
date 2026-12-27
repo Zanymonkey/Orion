@@ -65,6 +65,8 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(RadarHeadlineSearch.MAX_QUERY)});
+        // Ask the input service not to learn private local search terms (best effort).
+        search.setImeOptions(search.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         search.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
         search.setSaveEnabled(false);
         root.setFocusableInTouchMode(true);
