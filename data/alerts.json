@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T04:58:52Z",
+  "updated_at": "2026-12-27T05:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-27-cnnp-xuwei-unit-2-first-concrete",
+      "published_at": "2026-12-27T04:25:00Z",
+      "title": "China National Nuclear Power : démarrage du chantier du réacteur 2 de Xuwei, couplé à la pétrochimie",
+      "summary": "Le 27 décembre 2026, China National Nuclear Power (filiale de CNNC) annonce le premier béton de l’îlot nucléaire du réacteur 2 Hualong One à Xuwei (Jiangsu), relayé à 12 h 25 heure de Pékin par Securities Times. Les deux réacteurs à eau pressurisée et le réacteur à haute température de la phase 1 sont désormais tous en construction. Selon le groupe, la phase 1 vise une fourniture annuelle de 32,5 millions de tonnes de vapeur industrielle et une production électrique maximale supérieure à 11,5 TWh. Le calendrier du régulateur publié en janvier prévoyait initialement le démarrage du réacteur 2 en 2027. Ce jalon renforce la crédibilité de la chaleur nucléaire pour la pétrochimie et les débouchés potentiels en équipements sous pression, métallurgie, soudage, contrôle qualité et réseaux de vapeur. Aucun contrat fournisseur supplémentaire ni revenu nouveau n’est confirmé.",
+      "priority": "medium",
+      "ticker": "SSE:601985",
+      "sources": [
+        "https://www.stcn.com/article/detail/4397297.html",
+        "https://www.yicai.com/news/103508363.html",
+        "https://www.caiwennews.cn/article/1766165.shtml",
+        "https://ecro.mee.gov.cn/syhdzzs/202601/t20260119_1141018.html",
+        "https://nnsa.mee.gov.cn/ywdt/gzdt/202611/t20261112_1186462.html"
+      ],
+      "horizon": "2–10 ans",
+      "risks": "Vérifier annonce directe de l’émetteur, jalons de sûreté, marchés effectivement attribués, coûts et financement, calendrier de mise en service, contrats de fourniture de vapeur et rentabilité du couplage industriel. Les volumes annoncés sont des objectifs de la phase 1, non des résultats. Risques de retards, surcoûts, intégration de deux technologies et concurrence; pas de commande ou bénéfice garanti."
+    },
     {
       "id": "2026-12-27-gcl-system-integration-wuhu-modular-data-centers-jv",
       "published_at": "2026-12-27T04:04:00Z",
@@ -706,20 +723,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Clôture prévue le 23 décembre sous conditions; dilution majeure, bons non garantis, exigences de cotation non satisfaites selon le S-1, risque de restructuration et de perte totale. Vérifier produit net, prospectus définitif et décision Nasdaq."
-    },
-    {
-      "id": "2026-12-22-cgm-miminiska-financing-close",
-      "published_at": "2026-12-22T00:43:00Z",
-      "title": "Canadian Goldfields Discovery : financement d'exploration clôturé à 7,3 M CAD",
-      "summary": "Placement privé clôturé au-delà des 6 M CAD précédemment visés, avec 5,255 M CAD affectés aux dépenses admissibles d'exploration de Miminiska et le solde brut destiné au fonds de roulement. Programme de forage ciblé au T1 2027. La clôture réduit le risque de financement immédiat du programme aurifère.",
-      "priority": "medium",
-      "ticker": "TSXV:CGM / OTCQB:CGMXF",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Canadian%2BGoldfields%2BCloses%2BUpsized%2BPrivate%2BPlacement%2BFinancing/27503377.html",
-        "https://canadiangoldfields.com/2026/canadian-goldfields-increases-private-placement-financing-to-6-million/"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "48,51 millions d'actions nouvelles via le placement et bons de souscription, dilution, risques géologiques, liquidité et absence de démonstration de rentabilité. Vérifier résultats des forages et capital dilué."
     }
   ]
 }

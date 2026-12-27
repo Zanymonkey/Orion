@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-cgm-miminiska-financing-close",
+      "published_at": "2026-12-22T00:43:00Z",
+      "title": "Canadian Goldfields Discovery : financement d'exploration clôturé à 7,3 M CAD",
+      "summary": "Placement privé clôturé au-delà des 6 M CAD précédemment visés, avec 5,255 M CAD affectés aux dépenses admissibles d'exploration de Miminiska et le solde brut destiné au fonds de roulement. Programme de forage ciblé au T1 2027. La clôture réduit le risque de financement immédiat du programme aurifère.",
+      "priority": "medium",
+      "ticker": "TSXV:CGM / OTCQB:CGMXF",
+      "sources": [
+        "https://www.streetinsider.com/Globe%2BNewswire/Canadian%2BGoldfields%2BCloses%2BUpsized%2BPrivate%2BPlacement%2BFinancing/27503377.html",
+        "https://canadiangoldfields.com/2026/canadian-goldfields-increases-private-placement-financing-to-6-million/"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "48,51 millions d'actions nouvelles via le placement et bons de souscription, dilution, risques géologiques, liquidité et absence de démonstration de rentabilité. Vérifier résultats des forages et capital dilué."
+    },
+    {
       "id": "2026-12-22-rba-minutes-data-centre-credit-risk",
       "published_at": "2026-12-22T00:30:00Z",
       "title": "RBA : risque de financement des centres de données et politique monétaire à double sens",
