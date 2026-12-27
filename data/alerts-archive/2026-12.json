@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-sxtp-offering-delisting-risk",
+      "published_at": "2026-12-22T01:00:00Z",
+      "title": "60 Degrees Pharmaceuticals : financement inférieur aux besoins et risque de radiation",
+      "summary": "Fixation d'une émission de 1 600 006 actions ou bons préfinancés pour environ 1,2 M USD bruts, plus deux séries de bons susceptibles de rapporter 2,4 M USD uniquement si exercés en numéraire. Le S-1 du 16 décembre indiquait des besoins de 4 M USD sur six mois et 6 M USD en 2027, avec audience Nasdaq le 7 janvier 2027. Le financement réduit la tension immédiate sans résoudre le risque de continuité.",
+      "priority": "high",
+      "ticker": "NASDAQ:SXTP",
+      "sources": [
+        "https://www.stocktitan.net/news/SXTP/60-degrees-pharmaceuticals-announces-pricing-of-up-to-3-6-million-lpp3gpspp9mh.html",
+        "https://www.sec.gov/Archives/edgar/data/1946563/000121390026129951/ea0314856-s1_60degrees.htm"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Clôture prévue le 23 décembre sous conditions; dilution majeure, bons non garantis, exigences de cotation non satisfaites selon le S-1, risque de restructuration et de perte totale. Vérifier produit net, prospectus définitif et décision Nasdaq."
+    },
+    {
       "id": "2026-12-22-cgm-miminiska-financing-close",
       "published_at": "2026-12-22T00:43:00Z",
       "title": "Canadian Goldfields Discovery : financement d'exploration clôturé à 7,3 M CAD",
