@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-vlrs-viva-conditional-antitrust-approval",
+      "published_at": "2026-12-22T03:38:00Z",
+      "title": "Volaris : autorisation conditionnelle du rapprochement avec Viva Aerobus",
+      "summary": "Volaris annonce le 21 décembre avoir reçu notification de la décision adoptée le 18 décembre par la Commission nationale antimonopole mexicaine, autorisant sous conditions le rapprochement soumis en décembre 2025 avec Viva Aerobus. Un obstacle réglementaire important est levé, mais la transaction n'est pas clôturée. Synergies potentielles de flotte, de réseau et de coûts, avec effets possibles pour les concurrents, aéroports et loueurs.",
+      "priority": "high",
+      "ticker": "NYSE:VLRS / BMV:VOLAR",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Volaris+Announces+Resolution+Issued+by+the+Plenary+of+the+Mexican+National+Antitrust+Commission/27503538.html",
+        "https://elceo.com/negocios/fusion-de-volaris-y-viva-podria-concretarse-hasta-2027/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Conditions de concurrence non détaillées, autres conditions de clôture, intégration, carburant et change. Vérifier le texte de la décision CNA, les concessions imposées, les modalités financières et le calendrier. Heure de publication selon le flux de diffusion."
+    },
+    {
       "id": "2026-12-22-senegal-imf-board-ecf-debt-waiver",
       "published_at": "2026-12-22T03:00:00Z",
       "title": "Sénégal : le FMI approuve un nouveau programme de financement et des dérogations",
