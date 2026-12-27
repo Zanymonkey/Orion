@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T13:58:52Z",
+  "updated_at": "2026-12-27T15:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-27-ukraine-domestic-missile-industrial-autonomy",
+      "published_at": "2026-12-27T15:05:00Z",
+      "title": "Ukraine : jalon annoncé dans l’autonomie industrielle de défense",
+      "summary": "Le 27 décembre 2026, Reuters publie à 15 h 05 UTC une déclaration du président ukrainien selon laquelle l’Ukraine a pour la première fois mené avec succès une opération en Russie en utilisant exclusivement ses capacités nationales de missiles. Des médias ukrainiens avaient relayé cette déclaration plus tôt dans la journée. Il s’agit d’un signal de maturité industrielle annoncé, et non d’une validation indépendante des résultats opérationnels. À moyen terme, la montée en capacité locale pourrait réduire certaines dépendances aux importations de systèmes complets et réorienter les dépenses vers les composants électroniques, la production, la maintenance et les partenariats industriels européens. Aucune commande, capacité de production ou incidence financière sur un émetteur coté n’est confirmée.",
+      "priority": "medium",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Ukraine%2Bstrikes%2BRussia%2Busing%2Bonly%2Bdomestic%2Bmissiles%2Bfor%2Bfirst%2Btime%2C%2BZelenskiy%2Bsays/27514915.html",
+        "https://www.pravda.com.ua/eng/news/2026/12/27/8069607/",
+        "https://www.ukrinform.net/rubric-ato/4199355-ukraines-own-ballistic-missiles-strike-russian-military-facility-for-first-time-zelensky.html"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Déclaration d’une partie au conflit, résultats opérationnels non vérifiés indépendamment; volumes, coûts, cadence industrielle, financement, contrats et dépendances aux composants étrangers inconnus. Surveiller les budgets, contrats publics, capacités de production confirmées et partenariats européens, ainsi que l’évolution du conflit. Le timestamp correspond à la dépêche Reuters nouvellement publiée et non à la première diffusion locale."
+    },
     {
       "id": "2026-12-27-bank-of-israel-yaron-early-departure",
       "published_at": "2026-12-27T13:05:00Z",
@@ -715,20 +729,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Dilution, bons supplémentaires, dépenses d'exploration obligatoires pour les titres flow-through, acceptation finale TSXV, liquidité et risque géologique. Vérifier trésorerie nette, résultats des forages et éventuelles tranches suivantes."
-    },
-    {
-      "id": "2026-12-22-australia-cyber-supply-chain-cabinet",
-      "published_at": "2026-12-22T01:52:00Z",
-      "title": "Australie : stabilisation partielle des approvisionnements après la vague de cyberattaques",
-      "summary": "Après une réunion des dirigeants fédéraux et régionaux, le gouvernement annonce une amélioration des approvisionnements de Woolworths malgré des pénuries locales et une activité en ligne toujours interrompue. Les attaques touchent plusieurs secteurs; l'agence de renseignement cyber privilégie des groupes criminels et ne voit pas de stratégie délibérée visant le pays. Signal de risque opérationnel et de besoins de résilience numérique.",
-      "priority": "medium",
-      "ticker": "ASX:WOW",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Australias%2BAlbanese%2Bvows%2Bto%2Bprotect%2Bsupply%2Bchains%2Bamid%2Bwave%2Bof%2Bcyberattacks/27503468.html",
-        "https://www.news.com.au/technology/online/hacking/tony-burke-warns-holiday-staffing-levels-raise-risk-of-crippling-australian-cyber-attacks/news-story/de086aaab52fb47041f46110d2bd9217"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vague initiale déjà connue; nouvelle information limitée au bilan gouvernemental et à la stabilisation partielle. Vérifier reprise des ventes en ligne, pertes financières, assurance et mesures de cybersécurité; aucun contrat fournisseur garanti."
     }
   ]
 }

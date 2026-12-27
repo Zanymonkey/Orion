@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-australia-cyber-supply-chain-cabinet",
+      "published_at": "2026-12-22T01:52:00Z",
+      "title": "Australie : stabilisation partielle des approvisionnements après la vague de cyberattaques",
+      "summary": "Après une réunion des dirigeants fédéraux et régionaux, le gouvernement annonce une amélioration des approvisionnements de Woolworths malgré des pénuries locales et une activité en ligne toujours interrompue. Les attaques touchent plusieurs secteurs; l'agence de renseignement cyber privilégie des groupes criminels et ne voit pas de stratégie délibérée visant le pays. Signal de risque opérationnel et de besoins de résilience numérique.",
+      "priority": "medium",
+      "ticker": "ASX:WOW",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Australias%2BAlbanese%2Bvows%2Bto%2Bprotect%2Bsupply%2Bchains%2Bamid%2Bwave%2Bof%2Bcyberattacks/27503468.html",
+        "https://www.news.com.au/technology/online/hacking/tony-burke-warns-holiday-staffing-levels-raise-risk-of-crippling-australian-cyber-attacks/news-story/de086aaab52fb47041f46110d2bd9217"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vague initiale déjà connue; nouvelle information limitée au bilan gouvernemental et à la stabilisation partielle. Vérifier reprise des ventes en ligne, pertes financières, assurance et mesures de cybersécurité; aucun contrat fournisseur garanti."
+    },
+    {
       "id": "2026-12-22-korea-mofe-2027-outlook",
       "published_at": "2026-12-22T01:37:00Z",
       "title": "Corée du Sud : prévision gouvernementale de croissance 2027 relevée à 3,9 %",
