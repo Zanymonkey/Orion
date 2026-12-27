@@ -3639,6 +3639,21 @@ public final class RuntimeSmoke extends Instrumentation {
             check(Boolean.TRUE.equals(sourceAvailability.get("Fixture"))
                     && RadarHealth.headlineSourceNotice(sourceAvailability, "Unknown").contains("non confirmé"),
                     "Per-headline source availability is declared and unknown sources stay unknown");
+            var atLimit = first.plusSeconds(10800);
+            var expired = atLimit.plusSeconds(1);
+            check(Boolean.TRUE.equals(RadarHealth.headlineSources(store.getAll(), atLimit).get("Fixture")),
+                    "Source control remains valid exactly at the freshness boundary");
+            check(RadarHealth.headlineSources(store.getAll(), expired).isEmpty(),
+                    "Expired source control cannot confirm current availability");
+            String staleWidget = OrionWidget.body(context, 0, store.getAll(), expired);
+            check(staleWidget.contains("couverture non confirmée")
+                    && staleWidget.contains("État de la source non confirmé")
+                    && staleWidget.contains("Copie : Périmé")
+                    && staleWidget.contains("Synthetic radar title 0"),
+                    "Expired control keeps dated titles visible without confirming source availability");
+            check(RadarHealth.details(store.getAll().get("radar_sources"),
+                    store.getAll().get("radar_date"), expired).contains("accessible au contrôle"),
+                    "Dated historical source details remain available");
             var partialHealth = new java.util.HashMap<String, Object>(store.getAll());
             partialHealth.put("radar_sources", RadarHealth.snapshot(
                     new JSONObject("{\"Fixture\":{\"ok\":false},\"Other\":{\"ok\":true}}"), first));
@@ -3820,7 +3835,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "Copie locale du bulletin : Périmé")
                         && containsText(content, "Titres 51 à 100 sur 500")
                         && containsText(content, "Synthetic radar title 99")
-                        && field.getText().toString().equals("fixture"),
+                        && field.getText().toString().equals("fixture")
+                        && containsText(content, "État de la source non confirmé"),
                         "Foreground age transition preserves search and page without a new fetch");
                 radarScreen.refreshFreshness(now);
                 check(!containsText(content, "Copie locale du bulletin : Périmé")
