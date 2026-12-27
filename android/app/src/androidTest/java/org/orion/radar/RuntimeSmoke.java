@@ -525,6 +525,23 @@ public final class RuntimeSmoke extends Instrumentation {
         rejectHistory(valid.replace(start.plusDays(1).toString(), start.toString())
                 .getBytes(StandardCharsets.UTF_8), today);
         rejectHistory(valid.replace("\"high\":101", "\"high\":98").getBytes(StandardCharsets.UTF_8), today);
+        // The private analysis/position boundary must reject ambiguous JSON before
+        // domain validation, rather than let JSONObject silently pick a field.
+        for (String invalid : new String[]{
+                valid.replace("\"adjusted\":true", "\"adjusted\":false,\"adjusted\":true"),
+                valid.replace("\"adjusted\":true", "\"\\u0061djusted\":false,\"adjusted\":true"),
+                valid.replace("\"currency\":\"EUR\"", "\"currency\":\"USD\",\"currency\":\"EUR\""),
+                valid.replace("\"close\":100", "\"close\":99,\"close\":100"),
+                valid + "{}",
+                valid + " /* trailing */",
+                valid.replace("\"symbol\":\"TEST\"", "'symbol':'TEST'"),
+                valid.substring(0, valid.length() - 1) + ",\"extra\":" +
+                        "[".repeat(32) + "0" + "]".repeat(32) + "}"}) {
+            rejectHistory(invalid.getBytes(StandardCharsets.UTF_8), today);
+        }
+        check(PriceHistory.read(new ByteArrayInputStream((" \t" + valid + "\r\n")
+                .getBytes(StandardCharsets.UTF_8)), today).bars().equals(history.bars()),
+                "Strict JSON accepts ordinary whitespace without modifying the data");
         byte[] malformed = valid.replace("Test fixture", "A").getBytes(StandardCharsets.UTF_8);
         int invalidByte = valid.replace("Test fixture", "A").indexOf("\"A\"") + 1;
         malformed[invalidByte] = (byte) 0xff;
