@@ -7,6 +7,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -250,6 +251,12 @@ final class PositionBook {
             if (value != null) rows.put(encode(value));
         }
         return new JSONObject().put("format", "orion.positions.v1").put("positions", rows);
+    }
+
+    // Decryption authenticates the bytes, but does not establish an unambiguous
+    // JSON representation. Reject invalid UTF-8 and duplicate fields before decoding.
+    static List<Position> decodeBackup(byte[] plain, Instant now) throws IOException, JSONException {
+        return decodeBackup(PublicFeedJson.parse(HistoryInput.decode(plain)), now);
     }
 
     static List<Position> decodeBackup(JSONObject backup, Instant now) throws JSONException {

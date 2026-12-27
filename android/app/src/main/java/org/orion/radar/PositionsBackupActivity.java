@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
-import org.json.JSONObject;
 
 public final class PositionsBackupActivity extends Activity {
     private static final int EXPORT = 61, IMPORT = 62;
@@ -195,8 +194,7 @@ public final class PositionsBackupActivity extends Activity {
             List<PositionBook.Position> decoded;
             try (InputStream input = getContentResolver().openInputStream(uri)) {
                 plain = PositionBackupCrypto.decrypt(PositionBackupCrypto.read(input), password);
-                decoded = PositionBook.decodeBackup(new JSONObject(new String(plain, StandardCharsets.UTF_8)),
-                        Instant.now());
+                decoded = PositionBook.decodeBackup(plain, Instant.now());
             } catch (Exception ignored) {
                 done("Sauvegarde illisible, altérée ou phrase secrète incorrecte. Aucune position modifiée.");
                 return;
