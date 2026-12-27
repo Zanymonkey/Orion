@@ -128,7 +128,7 @@ final class RadarHealth {
 
     // The title declares its source; the last dated control only measures source
     // availability, not whether an individual article is new or independently verified.
-    static Map<String, Boolean> headlineSources(Map<String, ?> cache, Instant now) {
+    static Map<String, Boolean> headlineSources(Map<String, ?> cache, Instant bulletin, Instant now) {
         if (!(cache.get("radar_sources") instanceof String raw) || raw.length() > MAX_CACHE_CHARS
                 || !(cache.get("radar_date") instanceof String stamp)
                 || !(cache.get("radar_ok") instanceof Integer expectedOk)
@@ -138,8 +138,8 @@ final class RadarHealth {
         try {
             Instant checked = Instant.parse(stamp);
             // Preserve dated historical details, but no current per-title confirmation
-            // after the same three-hour window as the widget's freshness indicator.
-            if (!WidgetStatus.radarControlFresh(checked, now)) return Collections.emptyMap();
+            // for a different bulletin or after the three-hour freshness window.
+            if (!WidgetStatus.radarControlMatches(bulletin, checked, now)) return Collections.emptyMap();
             JSONArray rows = new JSONArray(raw);
             if (rows.length() != expectedTotal) return Collections.emptyMap();
             Map<String, Boolean> sources = new HashMap<>();

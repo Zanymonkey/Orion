@@ -118,6 +118,11 @@ final class WidgetStatus {
                 && Duration.between(control, now).compareTo(Duration.ofHours(3)) <= 0;
     }
 
+    // A source-control snapshot cannot confirm a different cached bulletin.
+    static boolean radarControlMatches(Instant bulletin, Instant control, Instant now) {
+        return bulletin != null && bulletin.equals(control) && radarControlFresh(control, now);
+    }
+
     // A matching timestamp alone cannot establish that the independently cached
     // health control measured any available sources. Keep old titles visible, but
     // do not confirm their coverage when the counters are absent or contradictory.

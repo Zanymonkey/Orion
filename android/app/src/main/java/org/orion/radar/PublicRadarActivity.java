@@ -167,7 +167,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             navigation.addView(next, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
             entries.addView(navigation);
         }
-        var sourceAvailability = RadarHealth.headlineSources(snapshot, now);
+        var sourceAvailability = RadarHealth.headlineSources(snapshot, bulletin.checked(), now);
         for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published())

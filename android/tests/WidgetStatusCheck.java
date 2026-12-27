@@ -118,6 +118,16 @@ public class WidgetStatusCheck {
         check(!WidgetStatus.radarControlFresh(now.plusSeconds(301), now));
         check(!WidgetStatus.radarControlFresh(null, now));
         check(!WidgetStatus.radarControlFresh(now, null));
+        check(WidgetStatus.radarControlMatches(now, now, now));
+        check(!WidgetStatus.radarControlMatches(now.minusSeconds(1), now, now));
+        check(!WidgetStatus.radarControlMatches(now, now.minusSeconds(1), now));
+        check(WidgetStatus.radarControlMatches(now, now, now.plusSeconds(10800)));
+        check(!WidgetStatus.radarControlMatches(now, now, now.plusSeconds(10801)));
+        check(WidgetStatus.radarControlMatches(now, now, now.minusSeconds(300)));
+        check(!WidgetStatus.radarControlMatches(now, now, now.minusSeconds(301)));
+        check(!WidgetStatus.radarControlMatches(null, now, now));
+        check(!WidgetStatus.radarControlMatches(now, null, now));
+        check(!WidgetStatus.radarControlMatches(now, now, null));
         check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now.plusSeconds(10800)).isEmpty());
         check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now.plusSeconds(10801)).contains("contrôle périmé"));
         check(WidgetStatus.radarHeadlineCoverageNotice(now, headlineHealth, now.plusSeconds(301)).isEmpty());
