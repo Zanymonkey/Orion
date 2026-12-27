@@ -13,6 +13,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -61,7 +62,9 @@ public final class PositionsBackupActivity extends Activity {
         content.addView(verify);
         status = new TextView(this);
         content.addView(status);
-        setContentView(content);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(content);
+        setContentView(scroll);
     }
 
     private void pick(Intent intent, int request) {
@@ -248,17 +251,46 @@ public final class PositionsBackupActivity extends Activity {
                     status.setText(result + "\nRien n’a été modifié. Restauration non testée.");
                     return;
                 }
-                status.setText(decoded.size() + " positions lues. Rien n’a été modifié.");
-                new AlertDialog.Builder(this).setTitle("Restaurer les positions manquantes ?")
-                        .setMessage(decoded.size() + " positions dans la sauvegarde. Les positions déjà présentes sont conservées.")
-                        .setNegativeButton("Annuler", null)
-                        .setPositiveButton("Restaurer", (dialog, which) -> applyBackup(decoded)).show();
+                previewRestore(decoded);
             });
         });
     }
 
-    private void applyBackup(List<PositionBook.Position> decoded) {
+    private void previewRestore(List<PositionBook.Position> decoded) {
+        final PositionBook.BackupCoverage coverage;
         try {
+            coverage = book.backupCoverage(decoded);
+        } catch (Exception ignored) {
+            status.setText("Sauvegarde vérifiée, mais positions locales illisibles. Restauration non lancée.");
+            return;
+        }
+        String summary = coverage.backupOnly() + " à ajouter ; "
+                + coverage.identical() + " déjà identiques ; "
+                + coverage.different() + " différentes mais conservées ; "
+                + coverage.absent() + " locales hors sauvegarde conservées.";
+        if (!coverage.fitsLimit()) {
+            status.setText(summary + "\nLa limite de 100 positions serait dépassée. Rien n’a été modifié.");
+            return;
+        }
+        if (coverage.backupOnly() == 0) {
+            status.setText(summary + "\nAucune position manquante à restaurer. Rien n’a été modifié.");
+            return;
+        }
+        status.setText(summary + "\nRien n’a été modifié.");
+        new AlertDialog.Builder(this).setTitle("Restaurer les positions manquantes ?")
+                .setMessage(summary + "\nLes positions déjà présentes ne seront pas écrasées.")
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Restaurer", (dialog, which) -> applyBackup(decoded, coverage)).show();
+    }
+
+    private void applyBackup(List<PositionBook.Position> decoded, PositionBook.BackupCoverage expected) {
+        try {
+            // Recheck the counts on the UI thread after the confirmation dialog.
+            PositionBook.BackupCoverage current = book.backupCoverage(decoded);
+            if (!expected.equals(current) || !current.fitsLimit()) {
+                status.setText("La couverture locale a changé. Relance la vérification. Rien n’a été modifié.");
+                return;
+            }
             int added = book.restoreMissing(decoded);
             status.setText(added + " ajoutées ; " + (decoded.size() - added) + " déjà présentes conservées.");
             OrionWidget.renderAll(this);
