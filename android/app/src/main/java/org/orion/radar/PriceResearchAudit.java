@@ -65,6 +65,17 @@ final class PriceResearchAudit {
         return report.toString();
     }
 
+    static String percent(double fraction) {
+        if (!Double.isFinite(fraction)) return "—";
+        if (fraction == 0) return "0,00 %";
+        double magnitude = Math.abs(fraction);
+        if (magnitude < 0.00005 || magnitude >= 1e12) {
+            return java.math.BigDecimal.valueOf(fraction).scaleByPowerOfTen(2)
+                    .stripTrailingZeros().toString().replace('.', ',') + " %";
+        }
+        return String.format(java.util.Locale.FRANCE, "%.2f %%", fraction * 100);
+    }
+
     static String price(double value) {
         if (!Double.isFinite(value)) return "—";
         if (value == 0.0) return "0";

@@ -13,6 +13,19 @@ final class ResearchPriceFormatCheck {
         check(PriceResearchAudit.price(Double.NaN).equals("—"));
         check(PriceResearchAudit.price(Double.POSITIVE_INFINITY).equals("—"));
         check(PriceResearchAudit.price(Double.NEGATIVE_INFINITY).equals("—"));
-        System.out.println("17 formatting checks passed");
+        check(PriceResearchAudit.percent(.12345).equals("12,35 %"));
+        check(PriceResearchAudit.percent(-.25).equals("-25,00 %"));
+        check(PriceResearchAudit.percent(0).equals("0,00 %"));
+        check(PriceResearchAudit.percent(-0.0).equals("0,00 %"));
+        check(PriceResearchAudit.percent(Double.NaN).equals("—"));
+        check(PriceResearchAudit.percent(Double.POSITIVE_INFINITY).equals("—"));
+        check(PriceResearchAudit.percent(Double.NEGATIVE_INFINITY).equals("—"));
+        for (double fraction : new double[]{Double.MAX_VALUE, -Double.MAX_VALUE, Double.MIN_VALUE,
+                -Double.MIN_VALUE, 1e307, 1e12, .000001, -.000001}) {
+            String result = PriceResearchAudit.percent(fraction);
+            check(new java.math.BigDecimal(result.replace(',', '.').replace(" %", ""))
+                    .compareTo(java.math.BigDecimal.valueOf(fraction).scaleByPowerOfTen(2)) == 0);
+        }
+        System.out.println("17 price and 15 percentage formatting checks passed");
     }
 }
