@@ -3697,6 +3697,45 @@ public final class RuntimeSmoke extends Instrumentation {
             String saved = store.getString(RadarHeadlines.KEY, "");
             check(!saved.contains("NOT_CACHED_FIXTURE_BODY") && !saved.contains("javascript:"),
                     "Only permitted headline fields retained locally");
+            // Use the same injected entry point as the autonomous JobService; no live network.
+            var priorRadar = store.getAll();
+            PublicFeedJob.refreshRadar(store, () -> { throw new java.io.IOException("offline fixture"); },
+                    () -> now, () -> true);
+            check("fetch".equals(store.getAll().get("radar_error"))
+                    && "fetch".equals(store.getAll().get(RadarHeadlines.ERROR))
+                    && saved.equals(store.getString(RadarHeadlines.KEY, ""))
+                    && priorRadar.get("radar_date").equals(store.getAll().get("radar_date"))
+                    && priorRadar.get("radar_sources").equals(store.getAll().get("radar_sources")),
+                    "Transport failure marks both stages and retains both valid caches");
+            check(OrionWidget.body(context, 0, store.getAll(), now).contains("actualisation en échec")
+                    && OrionWidget.body(context, 0, store.getAll(), now).contains("Synthetic radar title 0"),
+                    "Offline refresh failure remains visible with cached title");
+            PublicFeedJob.refreshRadar(store, () -> healthy, () -> now, () -> true);
+            check(!store.contains("radar_error") && !store.contains(RadarHeadlines.ERROR)
+                    && saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Valid retry clears both diagnostics and retains the valid bulletin");
+            PublicFeedJob.refreshRadar(store, () -> new JSONObject().put("checked_at", first.toString()),
+                    () -> now, () -> true);
+            check(store.contains("radar_error") && store.contains(RadarHeadlines.ERROR)
+                    && saved.equals(store.getString(RadarHeadlines.KEY, ""))
+                    && priorRadar.get("radar_sources").equals(store.getAll().get("radar_sources")),
+                    "Invalid upstream health marks both stages and preserves the cache");
+            JSONObject invalidContent = new JSONObject(healthy.toString()).put("items", "invalid");
+            PublicFeedJob.refreshRadar(store, () -> invalidContent, () -> now, () -> true);
+            check(!store.contains("radar_error") && store.contains(RadarHeadlines.ERROR)
+                    && saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Valid health with invalid content clears only the health diagnostic");
+            var beforeCancellation = store.getAll();
+            java.util.concurrent.atomic.AtomicBoolean stillCurrent = new java.util.concurrent.atomic.AtomicBoolean(true);
+            PublicFeedJob.refreshRadar(store, () -> {
+                stillCurrent.set(false);
+                throw new java.io.IOException("cancelled fixture");
+            }, () -> now, stillCurrent::get);
+            check(beforeCancellation.equals(store.getAll()), "Cancelled refresh cannot modify diagnostics or caches");
+            PublicFeedJob.refreshRadar(store, () -> healthy, () -> now, () -> true);
+            check(!store.contains("radar_error") && !store.contains(RadarHeadlines.ERROR)
+                    && saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Independent content failure recovers on the next valid job");
             // A repeated link identity is only safe if the normalized visible fields agree.
             JSONObject originalFirst = items.getJSONObject(0);
             JSONObject repeated = new JSONObject(items.getJSONObject(499).toString());
