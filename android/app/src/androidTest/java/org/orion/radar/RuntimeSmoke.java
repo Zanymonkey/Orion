@@ -3635,15 +3635,18 @@ public final class RuntimeSmoke extends Instrumentation {
                     && !widgetHealthy.contains("couverture non confirmée")
                     && widgetHealthy.contains("TPEx : accessible au contrôle"),
                     "Widget reports dated public titles and separate descriptive coverage from the validated cache");
-            var sourceAvailability = RadarHealth.headlineSources(store.getAll(), now);
+            var sourceAvailability = RadarHealth.headlineSources(store.getAll(), first, now);
             check(Boolean.TRUE.equals(sourceAvailability.get("Fixture"))
                     && RadarHealth.headlineSourceNotice(sourceAvailability, "Unknown").contains("non confirmé"),
                     "Per-headline source availability is declared and unknown sources stay unknown");
+            check(RadarHealth.headlineSources(store.getAll(), first.minusSeconds(1), now).isEmpty()
+                    && RadarHealth.headlineSources(store.getAll(), first.plusSeconds(1), now).isEmpty(),
+                    "A fresh source control cannot confirm an earlier or later headline bulletin");
             var atLimit = first.plusSeconds(10800);
             var expired = atLimit.plusSeconds(1);
-            check(Boolean.TRUE.equals(RadarHealth.headlineSources(store.getAll(), atLimit).get("Fixture")),
+            check(Boolean.TRUE.equals(RadarHealth.headlineSources(store.getAll(), first, atLimit).get("Fixture")),
                     "Source control remains valid exactly at the freshness boundary");
-            check(RadarHealth.headlineSources(store.getAll(), expired).isEmpty(),
+            check(RadarHealth.headlineSources(store.getAll(), first, expired).isEmpty(),
                     "Expired source control cannot confirm current availability");
             String staleWidget = OrionWidget.body(context, 0, store.getAll(), expired);
             check(staleWidget.contains("couverture non confirmée")
@@ -3664,14 +3667,14 @@ public final class RuntimeSmoke extends Instrumentation {
                     && partialSourceWidget.contains("Synthetic radar title 0"),
                     "Partial coverage does not hide the failed source of retained widget headlines");
             partialHealth.put("radar_ok", 2);
-            check(RadarHealth.headlineSources(partialHealth, now).isEmpty()
+            check(RadarHealth.headlineSources(partialHealth, first, now).isEmpty()
                     && OrionWidget.body(context, 0, partialHealth, now).contains("État de la source non confirmé"),
                     "Inconsistent aggregate and detail never confirm a source");
             partialHealth.put("radar_ok", 1);
             partialHealth.put("radar_sources", "[{\"name\":\"Fixture\",\"ok\":false},{\"name\":\"Fixture\",\"ok\":true}]");
-            check(RadarHealth.headlineSources(partialHealth, now).isEmpty(),
+            check(RadarHealth.headlineSources(partialHealth, first, now).isEmpty(),
                     "Ambiguous normalized source identities are not confirmed");
-            check(RadarHealth.headlineSources(store.getAll(), first.minusSeconds(301)).isEmpty(),
+            check(RadarHealth.headlineSources(store.getAll(), first, first.minusSeconds(301)).isEmpty(),
                     "Future source control cannot establish availability");
             var inconsistentHealth = new java.util.HashMap<String, Object>(store.getAll());
             inconsistentHealth.put("radar_ok", 0);
@@ -3768,7 +3771,10 @@ public final class RuntimeSmoke extends Instrumentation {
             store.edit().putString(RadarHeadlines.ERROR, "fetch").commit();
             String widgetFailed = OrionWidget.body(context, 0, store.getAll(), now);
             check(widgetFailed.contains("1/1 sources") && widgetFailed.contains("actualisation en échec")
-                    && widgetFailed.contains("copie antérieure"), "Widget reports title failure despite healthy source control");
+                    && widgetFailed.contains("copie antérieure")
+                    && widgetFailed.contains("État de la source non confirmé")
+                    && widgetFailed.contains("Synthetic radar title 0"),
+                    "Widget reports title failure and retained copy without borrowing newer source coverage");
             View renderedRadar = OrionWidget.views(context, 100010, 0, store.getAll(), now)
                     .apply(context, new FrameLayout(context));
             check(((android.widget.TextView) renderedRadar.findViewById(R.id.body)).getText().toString().equals(widgetFailed),
@@ -3786,7 +3792,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(content, "Synthetic radar title 0")
                         && containsText(content, "Copie locale du bulletin")
                         && containsText(content, "Dernière mise à jour des titres en échec")
-                        && containsText(content, "Source accessible au dernier contrôle")
+                        && containsText(content, "État de la source non confirmé")
+                        && containsText(content, "accessible au contrôle")
                         && containsText(content, "Titres conservés d’un contrôle antérieur")
                         && containsText(content, "Couverture non confirmée au dernier contrôle")
                         && containsText(content, "4 codes émetteurs distincts")
@@ -3898,6 +3905,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     && mixed.headlines().get(1).id().equals("undated")
                     && mixed.headlines().get(1).published() == null,
                     "Explicit unknown dates survive cache roundtrip and sort after known dates");
+            check(Boolean.TRUE.equals(RadarHealth.headlineSources(store.getAll(), mixed.checked(), now).get("Fixture"))
+                    && !OrionWidget.body(context, 0, store.getAll(), now).contains("État de la source non confirmé"),
+                    "Matching recovered bulletin restores source confirmation");
             checkUi(() -> {
                 View content = opened.getWindow().getDecorView();
                 check(containsText(content, "Undated fixture")
