@@ -70,8 +70,12 @@ final class RadarTpexCoverage {
                     keep = candidate;
                     state = "ok";
                 } else if (!ok) {
-                    if (!hasEdition || nonRegressing) {
-                        if (nonRegressing) keep = candidate;
+                    // A failed control cannot establish a new success at its own timestamp.
+                    // An identical edition already observed locally may survive a replay.
+                    boolean historical = nonRegressing && (candidate.last().isBefore(checked)
+                            || candidate.equals(prior));
+                    if (!hasEdition || historical) {
+                        if (historical) keep = candidate;
                         state = "unavailable";
                     }
                 }
