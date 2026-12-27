@@ -181,6 +181,21 @@ public final class RuntimeSmoke extends Instrumentation {
                 .put("distinct_issuer_codes", 4);
         try {
             store.edit().clear().commit();
+            JSONObject falseFresh = new JSONObject(valid.toString()).put("ok", false);
+            RadarHealth.accept(store, healthBulletin(first, "{\"A\":{\"ok\":true}}")
+                    .put("tpex_coverage", falseFresh), first, () -> true);
+            check(RadarTpexCoverage.text(store.getAll(), first).contains("Métadonnées invalides")
+                    && RadarTpexCoverage.text(store.getAll(), first).contains("Aucune édition validée")
+                    && !RadarTpexCoverage.compact(store.getAll(), first).contains("4 codes"),
+                    "A failed first control cannot fabricate a success at its own time");
+            store.edit().clear().commit();
+            RadarHealth.accept(store, healthBulletin(later, "{\"A\":{\"ok\":true}}")
+                    .put("tpex_coverage", falseFresh), later, () -> true);
+            check(RadarTpexCoverage.compact(store.getAll(), later).contains("collecte indisponible")
+                    && RadarTpexCoverage.compact(store.getAll(), later).contains("4 codes distincts")
+                    && RadarTpexCoverage.compact(store.getAll(), later).contains("Périmé"),
+                    "Cold cache can recover a genuinely historical edition from a failed bulletin");
+            store.edit().clear().commit();
             RadarHealth.accept(store, healthBulletin(first, "{\"A\":{\"ok\":true}}")
                     .put("tpex_coverage", valid), first, () -> true);
             String displayed = RadarTpexCoverage.text(store.getAll(), first);
@@ -196,6 +211,11 @@ public final class RuntimeSmoke extends Instrumentation {
                     .apply(context, new FrameLayout(context));
             check(((android.widget.TextView) rendered.findViewById(R.id.body)).getText().toString().equals(widget),
                     "TPEx diagnostic is in the actual widget RemoteViews");
+            RadarHealth.accept(store, healthBulletin(first, "{\"A\":{\"ok\":true}}")
+                    .put("tpex_coverage", falseFresh), first, () -> true);
+            check(RadarTpexCoverage.compact(store.getAll(), first).contains("collecte indisponible")
+                    && RadarTpexCoverage.compact(store.getAll(), first).contains("4 codes distincts"),
+                    "Identical previously observed edition survives a failed replay");
             JSONObject down = new JSONObject().put("ok", false).put("url", catalog).put("license", license);
             RadarHealth.accept(store, healthBulletin(later, "{\"A\":{\"ok\":true}}")
                     .put("tpex_coverage", down), later, () -> true);
@@ -216,7 +236,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     new JSONObject(valid.toString()).put("last_ok_at", next.plusSeconds(1).toString()),
                     new JSONObject(valid.toString()).put("edition_date", "2026-12-26")
                             .put("last_ok_at", next.toString()),
-                    new JSONObject(valid.toString()).put("distinct_issuer_codes", 9)}) {
+                    new JSONObject(valid.toString()).put("distinct_issuer_codes", 9),
+                    new JSONObject(valid.toString()).put("ok", false)
+                            .put("last_ok_at", next.toString()).put("distinct_issuer_codes", 9)}) {
                 RadarHealth.accept(store, healthBulletin(next, "{\"A\":{\"ok\":true}}")
                         .put("tpex_coverage", invalid), next, () -> true);
                 displayed = RadarTpexCoverage.text(store.getAll(), next);
