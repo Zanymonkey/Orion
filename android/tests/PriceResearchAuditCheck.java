@@ -54,6 +54,24 @@ public final class PriceResearchAuditCheck {
                 "Audit formulas reflect original engine");
         check(explanation.contains("pas une preuve d’exactitude") && explanation.contains("pas un ordre"),
                 "No assertion of provider validation or investment instruction");
+        check(explanation.contains("minimum(support, entrée − 2 × ATR)")
+                        && explanation.contains(PriceResearchAudit.describeRisk(plan)),
+                "Unambiguous stop formula and same risk distance in audit");
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(100, 95, 110, 120))
+                        .contains("5 par unité (5 %"), "Risk distance in price units and percentage");
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(0.00001, 0.0000099, 0.0000102, 0.000011))
+                        .contains(" % de l’entrée"), "Small price risk remains expressible");
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(Double.MAX_VALUE, Double.MAX_VALUE / 2,
+                        Double.MAX_VALUE, Double.MAX_VALUE)).contains("50 %"), "Divide before scaling to avoid overflow");
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(100, 100, 110, 120))
+                        .contains("indisponible"), "Zero distance unavailable");
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(Double.NaN, 5, 10, 15))
+                        .contains("indisponible"), "Nonfinite entry unavailable");
+        check(PriceResearchAudit.describeRisk(plan).contains("hors frais et écarts d’exécution"),
+                "No guaranteed maximum loss");
+        check(!PriceResearchAudit.describe(true, 8, valid).contains("Distance au stop")
+                        && !PriceResearchAudit.describe(false, 0, valid).contains("Distance au stop"),
+                "No current risk distance from stale or raw series");
         LocalDate day = LocalDate.of(2025, 1, 1);
         check(PriceResearchAudit.describeClosedTrades(List.of(), "EUR").contains("aucun trade clôturé"), "Empty ledger");
         var single = List.of(new PriceResearch.Trade(day, day, -1.25));
