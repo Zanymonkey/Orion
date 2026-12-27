@@ -2519,11 +2519,19 @@ public final class RuntimeSmoke extends Instrumentation {
             check(original.equals(book.get(asset.key())), "Invalid backup validation cannot change existing position");
             byte[] encrypted = PositionBackupCrypto.encrypt(book.exportPositions().toString().getBytes(StandardCharsets.UTF_8), password);
             check(book.remove(asset.key()), "Simulate absent local position");
-            byte[] clear = PositionBackupCrypto.decrypt(encrypted, password);
-            List<PositionBook.Position> decoded;
+            List<PositionBook.Position> decoded = PositionsBackupActivity.decodeVerifiedBackup(
+                    new java.io.ByteArrayInputStream(encrypted), password, atNoonUtc(day));
+            check(decoded.contains(original) && book.get(asset.key()) == null,
+                    "Read-only verification authenticates without adding missing positions");
+            byte[] damaged = encrypted.clone();
+            damaged[damaged.length - 1] ^= 1;
+            boolean damagedRefused = false;
             try {
-                decoded = PositionBook.decodeBackup(clear, atNoonUtc(day));
-            } finally { java.util.Arrays.fill(clear, (byte) 0); }
+                PositionsBackupActivity.decodeVerifiedBackup(new java.io.ByteArrayInputStream(damaged),
+                        password, atNoonUtc(day));
+            } catch (java.security.GeneralSecurityException expected) { damagedRefused = true; }
+            check(damagedRefused && book.get(asset.key()) == null,
+                    "Tampered backup verification refuses without changing positions");
             check(book.restoreMissing(decoded) == 1 && original.equals(book.get(asset.key())),
                     "Encrypted backup restores quote, provenance and position");
             check(book.save(current), "Edit position before replay");
@@ -4410,6 +4418,15 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> {
                 check(containsText(positions.getWindow().getDecorView(), "Enregistrer la position"), "Positions screen");
                 positions.finish();
+            });
+            Activity backup = startActivitySync(new Intent(getTargetContext(), PositionsBackupActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            runOnMainSync(() -> {
+                View screen = backup.getWindow().getDecorView();
+                check(findButton(screen, "Vérifier une sauvegarde sans restauration").isEnabled()
+                        && findButton(screen, "Restaurer sans écraser les positions").isEnabled(),
+                        "Read-only backup verification and restoration are separate actions");
+                backup.finish();
             });
             result.putString("ORION_RUNTIME_OK", "1");
             finish(Activity.RESULT_OK, result);
