@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:58:51Z",
+  "updated_at": "2026-12-27T01:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-27-china-november-industrial-profits-slowdown",
+      "published_at": "2026-12-27T01:30:00Z",
+      "title": "Chine : net ralentissement des bénéfices industriels en novembre malgré la vigueur de l'électronique",
+      "summary": "Le Bureau national des statistiques chinois publie le 27 décembre à 09:30 heure de Pékin : bénéfices industriels de novembre +4,9 % sur un an, contre +20,1 % en octobre; cumul janvier-novembre +14,8 % contre +16,0 % à fin octobre. Sur onze mois, les bénéfices de l'électronique doublent et contribuent à hauteur de 10 points à la croissance totale; ceux de la fabrication de haute technologie progressent de 51,3 %, tandis que les services industriels d'électricité, chaleur, gaz et eau reculent de 17,6 %. La concentration des gains dans les chaînes technologiques renforce le signal IA observé avec SK hynix mais le ralentissement global signale une fragilité cyclique pour les exportateurs d'équipements, les métaux et les actifs chinois diversifiés. Les bénéfices ne mesurent pas directement les volumes de demande.",
+      "priority": "medium",
+      "sources": [
+        "https://www.stats.gov.cn/sj/sjjd/202612/t20261227_1966159.html",
+        "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261127_1965950.html",
+        "https://www.streetinsider.com/Reuters/China%27s%2Bindustrial%2Bprofits%2Brise%2B14.8%25%2Bin%2BJanuary-November/27514878.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier PMI de décembre, commandes à l'export, prix à la production, investissements IA et évolution des marges hors électronique. Risques de restrictions commerciales, surcapacités, effets de base et faiblesse de la demande intérieure. Statistiques couvrant les entreprises industrielles d'au moins 20 M CNY de chiffre d'affaires annuel; aucun signal direct sur les microentreprises ni prévision de rendement."
+    },
+    {
+      "id": "2026-12-27-skhynix-hbm4e-early-mass-production",
+      "published_at": "2026-12-26T23:31:00Z",
+      "title": "SK hynix : lancement anticipé de la production en série de mémoire HBM4E",
+      "summary": "SK hynix annonce le 27 décembre en Corée le démarrage anticipé de la fabrication de HBM4E à huit couches (32 Go), pour les accélérateurs d'IA. Le communiqué horodaté du 26 décembre à 18:31 EST indique un débit supérieur à 16 Gbit/s par broche et une efficacité énergétique améliorée de plus de 20 % par rapport à HBM4, selon le fabricant. La production vise notamment à fournir des unités pour qualification aux clients. Cette étape industrielle pourrait conforter sa position dans la mémoire IA et stimuler la demande d'équipements de fabrication, de packaging avancé et de test; elle accroît aussi la pression concurrentielle sur Samsung et Micron. Les clients, volumes commerciaux et calendrier de livraisons à grande échelle ne sont pas annoncés.",
+      "priority": "high",
+      "ticker": "KRX:000660",
+      "sources": [
+        "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "https://www.prnewswire.com/news-releases/sk-hynix-completes-development-and-begins-mass-production-of-hbm4e-302975041.html",
+        "https://www.channelnewsasia.com/business/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-6737946",
+        "https://www.yna.co.kr/view/AKR20261227012100003"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier qualifications clients, calendrier de livraisons, volumes, rendements de fabrication, prix et marges HBM, concurrence Samsung/Micron, restrictions d'exportation et investissements des centres de données. Le démarrage de production ne vaut pas confirmation de commandes fermes; performances déclarées par le fabricant."
+    },
     {
       "id": "2026-12-26-lebanon-beirut-airport-flight-suspension",
       "published_at": "2026-12-26T22:00:00Z",
@@ -681,33 +711,6 @@
       ],
       "horizon": "2–7 ans",
       "risks": "Vente non conclue; titulaire à sélectionner par mise en concurrence, aucune attribution ni recette garantie. Vérifier notification officielle, budgets et calendrier; première publication officielle non retrouvée."
-    },
-    {
-      "id": "2026-12-22-gsi-fy2026-results",
-      "published_at": "2026-12-22T00:10:00Z",
-      "title": "Gatekeeper Systems : retour au bénéfice opérationnel et croissance des abonnements",
-      "summary": "Résultats annuels audités au 31 août : chiffre d'affaires 42,6 M CAD (+34 %), marge brute 46 % contre 41 %, résultat opérationnel +2,76 M contre −3,84 M CAD. Revenus d'abonnements hébergés +93 % à 1,8 M CAD. Contrats annoncés sur l'exercice d'environ 77 M CAD dont 17 M comptabilisés; visibilité potentielle dans la vidéo embarquée et les transports.",
-      "priority": "medium",
-      "ticker": "TSXV:GSI / OTC:GKPRF",
-      "sources": [
-        "https://www.stocktitan.net/news/GKPRF/gatekeeper-reports-record-fy2026-results-with-42-6m-revenue-34-k9in5riwfmql.html",
-        "https://www.streetinsider.com/Newsfile/Gatekeeper%2BReports%2BRecord%2BFY2026%2BResults%2Bwith%2B%2442.6M%2BRevenue%2C%2B34%25%2BGrowth%2C%2Band%2B%243.9M%2BAdjusted%2BEBITDA/27503354.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Stocks à 21,8 M CAD contre 11,8 M; calendrier du contrat Long Island Rail Road de 19,55 M USD repoussé potentiellement jusqu'à fin 2030, contrat Moyen-Orient annulé. Vérifier flux de trésorerie et calendrier lors de l'appel du 22 décembre."
-    },
-    {
-      "id": "2026-12-22-1801-sintbilo-monotherapy-filing",
-      "published_at": "2026-12-22T00:00:00Z",
-      "title": "Innovent Biologics : dossier SINTBILO en monothérapie accepté pour examen en Chine",
-      "summary": "L'émetteur annonce que le régulateur chinois accepte d'examiner une extension d'indication du tafolecimab à la monothérapie de l'hypercholestérolémie non familiale ou de la dyslipidémie mixte. L'essai CREDIT-5 a montré une diminution du LDL-C de plus de 60 % à 12 semaines sous traitement. Une autorisation pourrait élargir le marché du produit existant.",
-      "priority": "medium",
-      "ticker": "HKEX:1801",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/Innovent%2BAnnounces%2BNMPA%2BAcceptance%2Bof%2Ba%2BNew%2BIndication%2BApplication%2Bfor%2BSINTBILO%C2%AE%2Bas%2BFirst-Line%2BMonotherapy%2Bfor%2BHyperlipidemia/27503339.html"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Acceptation administrative et non autorisation de commercialisation; vérifier décision NMPA, prix, remboursement, adoption et concurrence. Données rapportées par l'émetteur."
     }
   ]
 }
