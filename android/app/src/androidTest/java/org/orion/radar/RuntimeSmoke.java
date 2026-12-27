@@ -3543,6 +3543,11 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Native radar renders dated retained copy and external link without network");
                 android.widget.EditText field = radarSearchField(content);
                 check(field != null, "Offline radar search field available");
+                check(!field.isSaveEnabled(), "Local radar search must not save view state");
+                check(field.getImportantForAutofill() == View.IMPORTANT_FOR_AUTOFILL_NO,
+                        "Local radar search discourages autofill");
+                check((field.getImeOptions() & android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0,
+                        "Local radar search discourages personalized keyboard learning");
                 check(containsText(content, "Titres 1 à 50 sur 500")
                         && !containsText(content, "Synthetic radar title 499"), "Initial view remains bounded");
                 field.setText("FIXTURE title 499");
