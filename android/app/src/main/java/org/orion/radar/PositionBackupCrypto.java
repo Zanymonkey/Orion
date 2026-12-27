@@ -27,11 +27,19 @@ final class PositionBackupCrypto {
         if (input == null) throw new IOException("Fichier indisponible.");
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buffer = new byte[8192];
-        for (int n; (n = input.read(buffer)) != -1;) {
+        while (true) {
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Lecture interrompue.");
+            int n = input.read(buffer);
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Lecture interrompue.");
+            if (n == -1) return out.toByteArray();
+            if (n <= 0 || n > buffer.length) throw new IOException("Lecture sans progression ou invalide.");
             if (n > MAX_FILE - out.size()) throw new IOException("Sauvegarde trop volumineuse.");
             out.write(buffer, 0, n);
         }
-        return out.toByteArray();
+    }
+
+    static boolean matchesWritten(InputStream input, byte[] expected) throws IOException {
+        return Arrays.equals(expected, read(input));
     }
 
     static byte[] encrypt(byte[] data, char[] password) throws GeneralSecurityException {
