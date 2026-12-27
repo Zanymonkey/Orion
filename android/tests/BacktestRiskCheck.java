@@ -29,6 +29,19 @@ final class BacktestRiskCheck {
         check(BacktestRisk.calculate(List.of(100.0, Double.NaN, 90.0)) == null);
         check(BacktestRisk.calculate(Arrays.asList(100.0, null, 90.0)) == null);
         check(BacktestRisk.calculate(List.of(Double.MIN_VALUE, Double.MAX_VALUE, 1.0)) == null);
+        var large = BacktestRisk.calculate(List.of(1.0, 1e200, 1.0));
+        near(large.volatility() / 1e200, 1 / Math.sqrt(2));
+        near(large.downside(), 1 / Math.sqrt(2));
+        near(large.sharpe(), 1 / Math.sqrt(2));
+        near(large.sortino() / 1e200, 1 / Math.sqrt(2));
+        var maximum = BacktestRisk.calculate(List.of(1.0, Double.MAX_VALUE, 1.0));
+        near(maximum.volatility() / Double.MAX_VALUE, 1 / Math.sqrt(2));
+        near(maximum.sharpe(), 1 / Math.sqrt(2));
+        near(maximum.downside(), 1 / Math.sqrt(2));
+        var longPath = BacktestRisk.calculate(List.of(1.0, 1e200, 1.0, 1e200, 1.0));
+        near(longPath.volatility() / 1e200, 1 / Math.sqrt(3));
+        near(longPath.downside(), 1 / Math.sqrt(2));
+        near(longPath.sharpe(), Math.sqrt(3) / 2);
         var noTrades = BacktestRisk.closedTrades(List.of());
         check(noTrades.wins() == 0 && noTrades.losses() == 0 && noTrades.flat() == 0);
         near(noTrades.netPnl(), 0); check(noTrades.winRate() == null && noTrades.profitFactor() == null);
@@ -46,6 +59,6 @@ final class BacktestRiskCheck {
         check(BacktestRisk.closedTrades(List.of(Double.MAX_VALUE, Double.MAX_VALUE)) == null);
         var extreme = BacktestRisk.closedTrades(List.of(1.0, -Double.MIN_VALUE));
         check(extreme.profitFactor() == null && Double.isFinite(extreme.netPnl()));
-        System.out.println("Backtest risk: 18 scenarios passed (9 closed-trade scenarios)");
+        System.out.println("Backtest risk: 21 scenarios passed (9 closed-trade scenarios)");
     }
 }

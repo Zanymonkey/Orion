@@ -31,17 +31,23 @@ final class BacktestRisk {
         for (Double value : equity)
             if (value == null || !Double.isFinite(value) || value <= 0) return null;
         int n = equity.size() - 1;
-        double mean = 0, m2 = 0, negativeSquares = 0;
+        double[] returns = new double[n];
+        double mean = 0;
         for (int i = 1; i <= n; i++) {
             double r = equity.get(i) / equity.get(i - 1) - 1;
             if (!Double.isFinite(r)) return null;
-            double delta = r - mean;
-            mean += delta / i;
-            m2 += delta * (r - mean);
-            if (r < 0) negativeSquares += r * r;
+            returns[i - 1] = r;
+            mean += (r - mean) / i;
         }
-        double volatility = Math.sqrt(Math.max(0, m2) / (n - 1));
-        double downside = Math.sqrt(negativeSquares / n);
+        // Accumulate normalized Euclidean norms instead of squaring large
+        // returns. The final standard deviation may be finite even when its
+        // variance is outside the double range.
+        double volatility = 0, downside = 0;
+        double sampleScale = Math.sqrt(n - 1), downsideScale = Math.sqrt(n);
+        for (double r : returns) {
+            volatility = Math.hypot(volatility, (r - mean) / sampleScale);
+            if (r < 0) downside = Math.hypot(downside, r / downsideScale);
+        }
         if (!Double.isFinite(volatility) || !Double.isFinite(downside)) return null;
         return new Metrics(volatility, downside, ratio(mean, volatility), ratio(mean, downside));
     }
