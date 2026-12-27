@@ -630,46 +630,50 @@ public final class ResearchActivity extends Activity {
             report.append("\n\nPlan indisponible. Il requiert une série ajustée déclarée, une clôture datant de 0 à 7 jours et un signal technique.");
         }
         if (age >= 0 && data.adjusted() && bars.size() >= 62) {
-            PriceResearch.Backtest test = PriceResearch.backtest(bars, 10_000, .01, .001);
-            BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
-            report.append("\n\nBacktest historique · capital 10 000 ").append(data.currency())
-                    .append("\nDimensionnement : 1 % de risque brut, hors frais et écarts de cours · frais 0,1 % par côté")
-                    .append("\nPériode simulée : du ").append(bars.get(60).date()).append(" au ").append(last.date())
-                    .append("\nCapital final simulé : ").append(price(test.equityPath().get(test.equityPath().size() - 1)))
-                    .append(" ").append(data.currency()).append(" (position ouverte valorisée, frais de sortie simulés inclus)")
-                    .append("\nRendement : ").append(percent(test.performance()))
-                    .append(" · Achat-conservation : ").append(percent(test.benchmark()))
-                    .append("\nBaisse maximale : ").append(percent(test.drawdown()))
-                    .append(" · Séances testées : ").append(test.observations())
-                    .append("\nTrades clôturés : ").append(test.trades().size())
-                    .append(" · Position finale : ").append(test.openPosition() ? "ouverte" : "aucune")
-                    .append("\nEntrée à l’ouverture suivante. Stop prioritaire si les deux seuils sont touchés dans la séance. "
-                            + "Aucun modèle de spread ni de liquidité.");
-            List<Double> closedPnl = new java.util.ArrayList<>();
-            for (PriceResearch.Trade trade : test.trades()) closedPnl.add(trade.pnl());
-            BacktestRisk.ClosedTrades closed = BacktestRisk.closedTrades(closedPnl);
-            if (closed != null) {
-                report.append("\nTrades gagnants / perdants / neutres : ").append(closed.wins())
-                        .append(" / ").append(closed.losses()).append(" / ").append(closed.flat())
-                        .append("\nRésultat net des trades clôturés : ").append(price(closed.netPnl()))
-                        .append(" ").append(data.currency())
-                        .append("\nTaux de réussite (sur tous les trades clôturés) : ")
-                        .append(closed.winRate() == null ? "—" : percent(closed.winRate()))
-                        .append(" · Facteur de profit : ")
-                        .append(closed.profitFactor() == null ? "—" : price(closed.profitFactor()))
-                        .append("\nFrais inclus ; position finale ouverte exclue de ces statistiques. ")
-                        .append("Facteur de profit = gains / pertes absolues ; indéfini sans perte ou hors plage numérique.");
-            } else report.append("\nStatistiques des trades clôturés indisponibles.");
-            report.append(PriceResearchAudit.describeClosedTrades(test.trades(), data.currency()));
-            if (risk != null) {
-                report.append("\nVolatilité / risque baissier par observation importée : ")
-                        .append(percent(risk.volatility())).append(" / ").append(percent(risk.downside()))
-                        .append("\nSharpe / Sortino par observation importée (taux sans risque 0) : ")
-                        .append(risk.sharpe() == null ? "—" : price(risk.sharpe()))
-                        .append(" / ").append(risk.sortino() == null ? "—" : price(risk.sortino()))
-                        .append("\nNon annualisés ; n = ").append(test.observations())
-                        .append(" rendements mesurés après amorçage. Le calendrier du marché n’est pas vérifié ; aucune prévision de rendement.");
-            } else report.append("\nMesures de risque indisponibles pour cette série.");
+            PriceResearch.Backtest test = PriceResearch.backtestForReport(bars, 10_000, .01, .001);
+            if (test == null) {
+                report.append("\n\nBacktest indisponible : calcul hors plage numérique ; aucun résultat simulé affiché.");
+            } else {
+                BacktestRisk.Metrics risk = BacktestRisk.calculate(test.equityPath());
+                report.append("\n\nBacktest historique · capital 10 000 ").append(data.currency())
+                        .append("\nDimensionnement : 1 % de risque brut, hors frais et écarts de cours · frais 0,1 % par côté")
+                        .append("\nPériode simulée : du ").append(bars.get(60).date()).append(" au ").append(last.date())
+                        .append("\nCapital final simulé : ").append(price(test.equityPath().get(test.equityPath().size() - 1)))
+                        .append(" ").append(data.currency()).append(" (position ouverte valorisée, frais de sortie simulés inclus)")
+                        .append("\nRendement : ").append(percent(test.performance()))
+                        .append(" · Achat-conservation : ").append(percent(test.benchmark()))
+                        .append("\nBaisse maximale : ").append(percent(test.drawdown()))
+                        .append(" · Séances testées : ").append(test.observations())
+                        .append("\nTrades clôturés : ").append(test.trades().size())
+                        .append(" · Position finale : ").append(test.openPosition() ? "ouverte" : "aucune")
+                        .append("\nEntrée à l’ouverture suivante. Stop prioritaire si les deux seuils sont touchés dans la séance. "
+                                + "Aucun modèle de spread ni de liquidité.");
+                List<Double> closedPnl = new java.util.ArrayList<>();
+                for (PriceResearch.Trade trade : test.trades()) closedPnl.add(trade.pnl());
+                BacktestRisk.ClosedTrades closed = BacktestRisk.closedTrades(closedPnl);
+                if (closed != null) {
+                    report.append("\nTrades gagnants / perdants / neutres : ").append(closed.wins())
+                            .append(" / ").append(closed.losses()).append(" / ").append(closed.flat())
+                            .append("\nRésultat net des trades clôturés : ").append(price(closed.netPnl()))
+                            .append(" ").append(data.currency())
+                            .append("\nTaux de réussite (sur tous les trades clôturés) : ")
+                            .append(closed.winRate() == null ? "—" : percent(closed.winRate()))
+                            .append(" · Facteur de profit : ")
+                            .append(closed.profitFactor() == null ? "—" : price(closed.profitFactor()))
+                            .append("\nFrais inclus ; position finale ouverte exclue de ces statistiques. ")
+                            .append("Facteur de profit = gains / pertes absolues ; indéfini sans perte ou hors plage numérique.");
+                } else report.append("\nStatistiques des trades clôturés indisponibles.");
+                report.append(PriceResearchAudit.describeClosedTrades(test.trades(), data.currency()));
+                if (risk != null) {
+                    report.append("\nVolatilité / risque baissier par observation importée : ")
+                            .append(percent(risk.volatility())).append(" / ").append(percent(risk.downside()))
+                            .append("\nSharpe / Sortino par observation importée (taux sans risque 0) : ")
+                            .append(risk.sharpe() == null ? "—" : price(risk.sharpe()))
+                            .append(" / ").append(risk.sortino() == null ? "—" : price(risk.sortino()))
+                            .append("\nNon annualisés ; n = ").append(test.observations())
+                            .append(" rendements mesurés après amorçage. Le calendrier du marché n’est pas vérifié ; aucune prévision de rendement.");
+                } else report.append("\nMesures de risque indisponibles pour cette série.");
+            }
         } else {
             report.append("\n\nLe backtest requiert 62 observations ajustées déclarées et aucune date future.");
         }

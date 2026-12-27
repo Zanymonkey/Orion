@@ -37,8 +37,12 @@ final class PriceResearch {
         return Double.isFinite(value) && value > 0;
     }
 
+    static final class NumericRangeException extends IllegalArgumentException {
+        NumericRangeException() { super("Calcul hors plage numerique."); }
+    }
+
     private static double finite(double value) {
-        if (!Double.isFinite(value)) throw new IllegalArgumentException("Calcul hors plage numerique.");
+        if (!Double.isFinite(value)) throw new NumericRangeException();
         return value;
     }
 
@@ -130,6 +134,13 @@ final class PriceResearch {
         CandidateTrace trace = new CandidateTrace();
         Plan plan = history.candidate(trace);
         return new Analysis(history.indicators(), plan, trace.reason, trace.support);
+    }
+
+    // A report may keep independently calculated indicators when the simulation
+    // exceeds numeric range. Invalid input and programming errors still fail closed.
+    static Backtest backtestForReport(List<Bar> bars, double capital, double risk, double fee) {
+        try { return backtest(bars, capital, risk, fee); }
+        catch (NumericRangeException unavailable) { return null; }
     }
 
     static Backtest backtest(List<Bar> bars, double capital, double risk, double fee) {
