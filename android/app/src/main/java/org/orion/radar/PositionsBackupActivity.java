@@ -257,13 +257,14 @@ public final class PositionsBackupActivity extends Activity {
     }
 
     private void previewRestore(List<PositionBook.Position> decoded) {
-        final PositionBook.BackupCoverage coverage;
+        final PositionBook.BackupPreview preview;
         try {
-            coverage = book.backupCoverage(decoded);
+            preview = book.backupPreview(decoded);
         } catch (Exception ignored) {
             status.setText("Sauvegarde vérifiée, mais positions locales illisibles. Restauration non lancée.");
             return;
         }
+        PositionBook.BackupCoverage coverage = preview.coverage();
         String summary = coverage.backupOnly() + " à ajouter ; "
                 + coverage.identical() + " déjà identiques ; "
                 + coverage.different() + " différentes mais conservées ; "
@@ -280,18 +281,16 @@ public final class PositionsBackupActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("Restaurer les positions manquantes ?")
                 .setMessage(summary + "\nLes positions déjà présentes ne seront pas écrasées.")
                 .setNegativeButton("Annuler", null)
-                .setPositiveButton("Restaurer", (dialog, which) -> applyBackup(decoded, coverage)).show();
+                .setPositiveButton("Restaurer", (dialog, which) -> applyBackup(decoded, preview)).show();
     }
 
-    private void applyBackup(List<PositionBook.Position> decoded, PositionBook.BackupCoverage expected) {
+    private void applyBackup(List<PositionBook.Position> decoded, PositionBook.BackupPreview expected) {
         try {
-            // Recheck the counts on the UI thread after the confirmation dialog.
-            PositionBook.BackupCoverage current = book.backupCoverage(decoded);
-            if (!expected.equals(current) || !current.fitsLimit()) {
-                status.setText("La couverture locale a changé. Relance la vérification. Rien n’a été modifié.");
+            int added = book.restoreMissingIfUnchanged(decoded, expected);
+            if (added < 0) {
+                status.setText("Les positions locales ont changé. Relance la vérification. Rien n’a été modifié.");
                 return;
             }
-            int added = book.restoreMissing(decoded);
             status.setText(added + " ajoutées ; " + (decoded.size() - added) + " déjà présentes conservées.");
             OrionWidget.renderAll(this);
         } catch (IllegalArgumentException e) {
