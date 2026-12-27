@@ -536,7 +536,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 valid + " /* trailing */",
                 valid.replace("\"symbol\":\"TEST\"", "'symbol':'TEST'"),
                 valid.substring(0, valid.length() - 1) + ",\"extra\":" +
-                        "[".repeat(32) + "0" + "]".repeat(32) + "}"}) {
+                        "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"}) {
             rejectHistory(invalid.getBytes(StandardCharsets.UTF_8), today);
         }
         check(PriceHistory.read(new ByteArrayInputStream((" \t" + valid + "\r\n")
