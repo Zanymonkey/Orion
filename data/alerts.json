@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:58:50Z",
+  "updated_at": "2026-12-27T18:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-27-us-somalia-remittance-ban-proposal",
+      "published_at": "2026-12-27T17:11:00Z",
+      "title": "Somalie : projet américain d'interdiction des transferts d'argent des particuliers",
+      "summary": "Le 27 décembre 2026, le président américain annonce un futur décret visant les transferts d'argent des États-Unis vers la Somalie (Bloomberg à 17 h 11 UTC, Reuters à 17 h 26 UTC). Aucun décret publié ni date d'application confirmés à ce stade. Selon le rapport annuel 2025 de la Banque centrale de Somalie, les transferts individuels de toutes origines atteignaient 3,134 milliards USD, soit 24 % du PIB. Une restriction effective pourrait réduire les revenus des ménages, la consommation, les volumes des opérateurs de transfert et la liquidité en devises, avec des effets indirects sur les importateurs et les PME. La part américaine n'est pas établie; aucun impact financier sur une société cotée n'est quantifiable.",
+      "priority": "medium",
+      "sources": [
+        "https://news.bloomberglaw.com/banking-law/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia",
+        "https://www.investing.com/news/world-news/trump-seeks-to-ban-somalis-from-sending-money-from-us-to-somalia-5104205",
+        "https://www.aa.com.tr/en/americas/trump-vows-to-halt-remittances-from-us-to-somalia/4172672",
+        "https://centralbank.gov.so/wp-content/uploads/2026/11/CBS-Annual-Report-2025-1.pdf"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Projet annoncé, non mesure en vigueur. Vérifier décret signé, périmètre exact, exemptions humanitaires et commerciales, date d'application, contestations judiciaires, part des transferts provenant des États-Unis et exposition réelle des opérateurs. Risques de contraction de la consommation, de tensions de liquidité et de fragilisation des ménages. Les allégations générales de détournement avancées par le président ne sont pas étayées dans la dépêche Reuters."
+    },
     {
       "id": "2026-12-27-ukraine-domestic-missile-industrial-autonomy",
       "published_at": "2026-12-27T15:05:00Z",
@@ -715,20 +730,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Ralentissement des investissements IA, surcapacités dans les applications grand public, restrictions chinoises et coûts du dysprosium. Vérifier commandes fermes, marges, calendrier de capacité et contrats de diversification; aucun fournisseur australien identifié."
-    },
-    {
-      "id": "2026-12-22-tt-total-metals-second-placement-close",
-      "published_at": "2026-12-22T02:25:00Z",
-      "title": "Total Metals : deuxième tranche de financement minier clôturée",
-      "summary": "Clôture de 2,5322 M CAD bruts supplémentaires, portant le financement cumulé à 5,33228 M CAD, pour 22 749 500 unités émises depuis la première tranche. La nouvelle tranche comprend 1,118 M CAD bruts de titres ordinaires non flow-through et 5 666 250 bons de souscription, hors bons d'intermédiaires. Le financement réduit le risque immédiat de financement des projets d'exploration, sans garantir leur viabilité.",
-      "priority": "medium",
-      "ticker": "TSXV:TT / OTCQB:TTTMF",
-      "sources": [
-        "https://www.streetinsider.com/Globe+Newswire/Total+Metals+Announces+Closing+of+Second+Tranche+of+Non-Brokered+Private+Placement,+Adoption+of+2026+Equity+Incentive+Plan+and+Renewal+of+Marketing+Agreement/27503489.html",
-        "https://kalkine.ca/news/mining/total-metals-corp-tsxvtt-closes-c28-million-first-tranche-of-flow-through-private-placement"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Dilution, bons supplémentaires, dépenses d'exploration obligatoires pour les titres flow-through, acceptation finale TSXV, liquidité et risque géologique. Vérifier trésorerie nette, résultats des forages et éventuelles tranches suivantes."
     }
   ]
 }

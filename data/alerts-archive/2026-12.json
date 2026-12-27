@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-tt-total-metals-second-placement-close",
+      "published_at": "2026-12-22T02:25:00Z",
+      "title": "Total Metals : deuxième tranche de financement minier clôturée",
+      "summary": "Clôture de 2,5322 M CAD bruts supplémentaires, portant le financement cumulé à 5,33228 M CAD, pour 22 749 500 unités émises depuis la première tranche. La nouvelle tranche comprend 1,118 M CAD bruts de titres ordinaires non flow-through et 5 666 250 bons de souscription, hors bons d'intermédiaires. Le financement réduit le risque immédiat de financement des projets d'exploration, sans garantir leur viabilité.",
+      "priority": "medium",
+      "ticker": "TSXV:TT / OTCQB:TTTMF",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Total+Metals+Announces+Closing+of+Second+Tranche+of+Non-Brokered+Private+Placement,+Adoption+of+2026+Equity+Incentive+Plan+and+Renewal+of+Marketing+Agreement/27503489.html",
+        "https://kalkine.ca/news/mining/total-metals-corp-tsxvtt-closes-c28-million-first-tranche-of-flow-through-private-placement"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Dilution, bons supplémentaires, dépenses d'exploration obligatoires pour les titres flow-through, acceptation finale TSXV, liquidité et risque géologique. Vérifier trésorerie nette, résultats des forages et éventuelles tranches suivantes."
+    },
+    {
       "id": "2026-12-22-australia-cyber-supply-chain-cabinet",
       "published_at": "2026-12-22T01:52:00Z",
       "title": "Australie : stabilisation partielle des approvisionnements après la vague de cyberattaques",
