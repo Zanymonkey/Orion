@@ -15,6 +15,21 @@ close(H.backtest(data(g)).trades[0].pnl,-104.06,'gross risk excludes fees');
 for(const d of [data(flat,{adjusted:false}),data(flat.slice(0,61)),{...data(flat),twse:true},{...data(flat),bars:Array(2001).fill(flat[0])}]){
  check(!H.backtestAllowed(d),'blocked input');let failed=false;try{H.backtest(d)}catch{failed=true}check(failed,'engine rejects blocked input');
 }
+const flatRisk=H.riskMetrics(r.equity);
+check(flatRisk.volatility===0&&flatRisk.downside===0&&flatRisk.sharpe===null&&flatRisk.sortino===null,'flat risk ratios undefined');
+const mixed=H.riskMetrics([100,110,99]);
+close(mixed.volatility,Math.sqrt(.02),'sample volatility');close(mixed.downside,Math.sqrt(.005),'downside RMS');
+close(mixed.sharpe,0,'zero mean sharpe');close(mixed.sortino,0,'zero mean sortino');
+const large=H.riskMetrics([1,1e200,1]);close(large.volatility/1e200,1/Math.sqrt(2),'large finite deviation');
+close(large.downside,1/Math.sqrt(2),'large path downside');close(large.sharpe,1/Math.sqrt(2),'large path sharpe');
+const maximum=H.riskMetrics([1,Number.MAX_VALUE,1]);close(maximum.volatility/Number.MAX_VALUE,1/Math.sqrt(2),'maximum finite deviation');
+for(const bad of [null,[],[1,2],[1,0,2],[1,NaN,2],[1,Infinity,2],[Number.MIN_VALUE,Number.MAX_VALUE,1],Array(2001).fill(1)])
+ check(H.riskMetrics(bad)===null,'invalid equity refused');
+check(H.riskMetrics(stop.equity)!==null,'risk of actual synthetic stop simulation');
+check(H.formatPercent(Infinity)==='indisponible','nonfinite percent');
+check(!/[∞]|Infinity/.test(H.formatPercent(Number.MAX_VALUE)),'largest finite percentage');
+check(H.formatPercent(1e-10)!==H.formatPercent(0),'tiny nonzero percentage not rounded to zero');
+check(H.formatPercent(-1e-10).startsWith('-'),'negative tiny percentage sign');
 if(process.argv[2]){
  const cases=JSON.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
  for(const {name,bars,expected} of cases){

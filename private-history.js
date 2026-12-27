@@ -74,6 +74,32 @@ const PrivateHistory = (function historyFactory(){
    benchmark_fraction:finite(bars.at(-1).close/bars[60].open*(1-fee)/(1+fee)-1),
    open_position:position!==null,observations:bars.length-60,equity};
  }
- return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest};
+ // Match Android BacktestRisk: sample deviation and downside RMS per observation,
+ // zero risk-free rate, no assumption about the number of sessions per year.
+ function riskMetrics(equity){
+  if(!Array.isArray(equity)||equity.length<3||equity.length>MAX_BACKTEST_BARS||!equity.every(v=>Number.isFinite(v)&&v>0))return null;
+  const n=equity.length-1,returns=[];
+  let mean=0;
+  for(let i=1;i<=n;i++){
+   const r=equity[i]/equity[i-1]-1;
+   if(!Number.isFinite(r))return null;
+   returns.push(r);mean+=(r-mean)/i;
+  }
+  let volatility=0,downside=0;
+  const sampleScale=Math.sqrt(n-1),downsideScale=Math.sqrt(n);
+  for(const r of returns){
+   volatility=Math.hypot(volatility,(r-mean)/sampleScale);
+   if(r<0)downside=Math.hypot(downside,r/downsideScale);
+  }
+  if(!Number.isFinite(volatility)||!Number.isFinite(downside))return null;
+  const ratio=d=>d!==0&&Number.isFinite(mean/d)?mean/d:null;
+  return {volatility,downside,sharpe:ratio(volatility),sortino:ratio(downside)};
+ }
+ function formatPercent(value){
+  if(!Number.isFinite(value))return "indisponible";
+  const a=Math.abs(value);
+  return new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:4,notation:a>1e6||(a>0&&a<1e-6)?"scientific":"standard"}).format(value);
+ }
+ return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,formatPercent};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;
