@@ -20,6 +20,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 final class PositionBook {
+    private static final int MAX_POSITIONS = 100;
     record Asset(String symbol, String currency) {
         Asset {
             String canonical = HistorySelection.positionSymbol(symbol);
@@ -198,7 +199,7 @@ final class PositionBook {
     }
 
     boolean save(Position position) throws JSONException {
-        if (!preferences.contains(position.asset().key()) && preferences.getAll().size() >= 100) {
+        if (!preferences.contains(position.asset().key()) && preferences.getAll().size() >= MAX_POSITIONS) {
             throw new IllegalArgumentException("La limite locale de 100 positions est atteinte.");
         }
         return preferences.edit().putString(position.asset().key(), encode(position).toString()).commit();
@@ -263,7 +264,7 @@ final class PositionBook {
         if (!"orion.positions.v1".equals(backup.opt("format")))
             throw new IllegalArgumentException("Format de sauvegarde inconnu.");
         JSONArray rows = backup.getJSONArray("positions");
-        if (rows.length() > 100) throw new IllegalArgumentException("Trop de positions.");
+        if (rows.length() > MAX_POSITIONS) throw new IllegalArgumentException("Trop de positions.");
         Map<String, Position> unique = new LinkedHashMap<>();
         for (int i = 0; i < rows.length(); i++) {
             Position position = decode(rows.getJSONObject(i));
@@ -279,7 +280,9 @@ final class PositionBook {
 
     // Read-only comparison on the UI thread, like the ordinary position edits.
     // Equality deliberately includes the entire decoded record, not just the asset key.
-    record BackupCoverage(int localCount, int identical, int different, int absent, int backupOnly) {}
+    record BackupCoverage(int localCount, int identical, int different, int absent, int backupOnly) {
+        boolean fitsLimit() { return localCount <= MAX_POSITIONS && backupOnly <= MAX_POSITIONS - localCount; }
+    }
 
     BackupCoverage backupCoverage(List<Position> verified) throws JSONException {
         Map<String, Position> byKey = new LinkedHashMap<>();
@@ -306,7 +309,7 @@ final class PositionBook {
             String key = position.asset().key();
             if (!preferences.contains(key)) staged.put(key, encode(position).toString());
         }
-        if (preferences.getAll().size() + staged.size() > 100)
+        if (preferences.getAll().size() + staged.size() > MAX_POSITIONS)
             throw new IllegalArgumentException("La restauration dépasserait 100 positions.");
         if (staged.isEmpty()) return 0;
         SharedPreferences.Editor transaction = preferences.edit();

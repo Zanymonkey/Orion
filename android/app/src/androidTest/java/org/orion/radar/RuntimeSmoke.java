@@ -2526,6 +2526,13 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.backupCoverage(decoded).equals(new PositionBook.BackupCoverage(0, 0, 0, 0, 1)),
                     "Backup-only position is counted without claiming local coverage");
             check(book.get(asset.key()) == null, "Coverage comparison does not restore a position");
+            check(book.backupCoverage(decoded).fitsLimit(), "Missing position fits restoration capacity");
+            check(new PositionBook.BackupCoverage(99, 99, 0, 0, 1).fitsLimit(),
+                    "Restoration can fill final available slot");
+            check(!new PositionBook.BackupCoverage(99, 99, 0, 0, 2).fitsLimit(),
+                    "Restoration refuses more than remaining capacity");
+            check(new PositionBook.BackupCoverage(100, 100, 0, 0, 0).fitsLimit(),
+                    "Full book with no missing positions does not exceed capacity");
             byte[] damaged = encrypted.clone();
             damaged[damaged.length - 1] ^= 1;
             boolean damagedRefused = false;
@@ -2548,6 +2555,16 @@ public final class RuntimeSmoke extends Instrumentation {
             check(current.equals(book.get(asset.key())), "Coverage comparison never overwrites local edits");
             check(book.restoreMissing(decoded) == 0 && current.equals(book.get(asset.key())),
                     "Backup restore never overwrites an existing position");
+            check(book.backupCoverage(decoded).backupOnly() == 0,
+                    "Different existing position does not qualify as missing");
+            check(context.getSharedPreferences("private_positions", Context.MODE_PRIVATE).edit()
+                    .putString(asset.key(), "{").commit(), "Create synthetic unreadable local position");
+            boolean comparisonRefused = false;
+            try { book.backupCoverage(decoded); }
+            catch (JSONException expected) { comparisonRefused = true; }
+            check(comparisonRefused, "Unreadable local position blocks restoration preview");
+            check("{".equals(context.getSharedPreferences("private_positions", Context.MODE_PRIVATE)
+                    .getString(asset.key(), null)), "Failed preview leaves unreadable local record untouched");
         } finally {
             java.util.Arrays.fill(password, '\0');
             book.remove(asset.key());
