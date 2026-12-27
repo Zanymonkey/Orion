@@ -82,7 +82,7 @@ public class PublicFeedJob extends JobService {
                 }
                 String json = StandardCharsets.UTF_8.newDecoder()
                     .decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString();
-                return new JSONObject(json);
+                return PublicFeedJson.parse(json);
             }
         } finally { c.disconnect(); }
     }

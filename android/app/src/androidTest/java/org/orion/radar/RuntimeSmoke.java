@@ -97,6 +97,29 @@ public final class RuntimeSmoke extends Instrumentation {
         return false;
     }
 
+    private static void checkPublicFeedJson() throws Exception {
+        JSONObject valid = PublicFeedJson.parse(" \t{\"items\":[{\"id\":\"a\"},{\"id\":\"b\"}],\"n\":0,\"ok\":true,\"v\":null}\r\n");
+        check(valid.getJSONArray("items").length() == 2 && valid.getInt("n") == 0
+                && valid.getBoolean("ok") && valid.isNull("v"),
+                "Public JSON preserves valid independent records and value types");
+        StringBuilder nested = new StringBuilder("{\"v\":");
+        for (int i = 0; i < 32; i++) nested.append('[');
+        nested.append('0');
+        for (int i = 0; i < 32; i++) nested.append(']');
+        nested.append('}');
+        for (String invalid : new String[]{
+                "{}{}", "{} true", "{} /* trailing */", "[]",
+                "{\"sources\":{},\"sources\":{}}",
+                "{\"sources\":{\"A\":{},\"\\u0041\":{}}}",
+                "{\"items\":[{\"id\":\"a\",\"id\":\"b\"}]}",
+                "{\"x\":", nested.toString()}) {
+            boolean rejected = false;
+            try { PublicFeedJson.parse(invalid); }
+            catch (java.io.IOException | JSONException | IllegalStateException expected) { rejected = true; }
+            check(rejected, "Ambiguous or incomplete public JSON must be rejected");
+        }
+    }
+
     private static void checkRadarSourceHealth() throws Exception {
         Instant now = Instant.parse("2026-12-14T20:00:00Z");
         JSONObject data = new JSONObject("""
@@ -3988,6 +4011,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);
+            checkPublicFeedJson();
             checkRadarSourceHealth();
             checkRadarCacheRecovery(getTargetContext());
             checkHistoryImport();
