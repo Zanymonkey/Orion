@@ -169,6 +169,65 @@ public final class RuntimeSmoke extends Instrumentation {
         return new JSONObject().put("checked_at", date.toString()).put("sources", new JSONObject(sources));
     }
 
+    private static void checkTpexCoverage(Context context) throws Exception {
+        android.content.SharedPreferences store =
+                context.getSharedPreferences("runtime_smoke_tpex_coverage", Context.MODE_PRIVATE);
+        Instant first = Instant.parse("2026-12-27T03:59:54Z");
+        Instant later = first.plusSeconds(4 * 3600);
+        String catalog = "https://data.gov.tw/en/datasets/18418";
+        String license = "https://data.gov.tw/en/license";
+        JSONObject valid = new JSONObject().put("ok", true).put("url", catalog).put("license", license)
+                .put("edition_date", "2026-12-27").put("last_ok_at", first.toString())
+                .put("distinct_issuer_codes", 4);
+        try {
+            store.edit().clear().commit();
+            RadarHealth.accept(store, healthBulletin(first, "{\"A\":{\"ok\":true}}")
+                    .put("tpex_coverage", valid), first, () -> true);
+            String displayed = RadarTpexCoverage.text(store.getAll(), first);
+            check(displayed.contains("4 codes émetteurs distincts") && displayed.contains("Accessible")
+                    && displayed.contains(catalog) && displayed.contains(license)
+                    && displayed.contains("ni toutes les sociétés"), "TPEx validated coverage and attribution");
+            check(store.getInt("radar_total", -1) == 1, "TPEx is not an RSS source count");
+            JSONObject down = new JSONObject().put("ok", false).put("url", catalog).put("license", license);
+            RadarHealth.accept(store, healthBulletin(later, "{\"A\":{\"ok\":true}}")
+                    .put("tpex_coverage", down), later, () -> true);
+            displayed = RadarTpexCoverage.text(store.getAll(), later);
+            check(displayed.contains("indisponible") && displayed.contains("Dernière édition validée")
+                    && displayed.contains("4 codes") && displayed.contains("Périmé"),
+                    "TPEx outage preserves dated previous edition without claiming success");
+            Instant next = later.plusSeconds(60);
+            for (JSONObject invalid : new JSONObject[]{
+                    new JSONObject(valid.toString()).put("distinct_issuer_codes", "9"),
+                    new JSONObject(valid.toString()).put("distinct_issuer_codes", 5001),
+                    new JSONObject(valid.toString()).put("url", "https://example.org"),
+                    new JSONObject(valid.toString()).put("edition_date", "2026-12-28"),
+                    new JSONObject(valid.toString()).put("last_ok_at", next.plusSeconds(1).toString()),
+                    new JSONObject(valid.toString()).put("edition_date", "2026-12-26")
+                            .put("last_ok_at", next.toString()),
+                    new JSONObject(valid.toString()).put("distinct_issuer_codes", 9)}) {
+                RadarHealth.accept(store, healthBulletin(next, "{\"A\":{\"ok\":true}}")
+                        .put("tpex_coverage", invalid), next, () -> true);
+                displayed = RadarTpexCoverage.text(store.getAll(), next);
+                check(displayed.contains("invalides") && displayed.contains("4 codes")
+                        && !displayed.contains("Accessible"), "Invalid TPEx does not replace valid cache");
+                check(store.getInt("radar_ok", -1) == 1, "TPEx failure does not invalidate RSS");
+            }
+            RadarHealth.accept(store, healthBulletin(next, "{\"A\":{\"ok\":true}}"), next, () -> true);
+            check(RadarTpexCoverage.text(store.getAll(), next).contains("non confirmée")
+                    && RadarTpexCoverage.text(store.getAll(), next).contains("4 codes"),
+                    "Legacy bulletin retains earlier edition as unconfirmed");
+            JSONObject restored = new JSONObject(valid.toString()).put("last_ok_at", next.toString())
+                    .put("distinct_issuer_codes", 5);
+            RadarHealth.accept(store, healthBulletin(next, "{\"A\":{\"ok\":true}}")
+                    .put("tpex_coverage", restored), next, () -> true);
+            check(RadarTpexCoverage.text(store.getAll(), next).contains("5 codes")
+                    && RadarTpexCoverage.text(store.getAll(), next).contains("Accessible"),
+                    "Valid TPEx recovery replaces previous count");
+            check(RadarTpexCoverage.text(store.getAll(), first).contains("indisponibles"),
+                    "Future local TPEx cache suppressed");
+        } finally { store.edit().clear().commit(); }
+    }
+
     private static void checkRadarCacheRecovery(Context context) throws Exception {
         android.content.SharedPreferences store =
                 context.getSharedPreferences("runtime_smoke_radar_recovery", Context.MODE_PRIVATE);
@@ -4014,6 +4073,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkPublicFeedJson();
             checkRadarSourceHealth();
             checkRadarCacheRecovery(getTargetContext());
+            checkTpexCoverage(getTargetContext());
             checkHistoryImport();
             checkCsvHistoryImport();
             checkLicensedHistoryFiles();
