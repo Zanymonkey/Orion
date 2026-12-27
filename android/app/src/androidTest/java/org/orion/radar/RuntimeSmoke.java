@@ -2854,6 +2854,20 @@ public final class RuntimeSmoke extends Instrumentation {
             badBulletins.add(new JSONObject(data.toString()).put("updated_at", 42));
             badBulletins.add(new JSONObject(data.toString()).put("updated_at", "2026-12-22T00:00:00"));
             badBulletins.add(new JSONObject(data.toString()).put("updated_at", now.plusSeconds(1).toString()));
+            // The same identity and instant must not select a different notification
+            // merely because the sender changed the ordering of duplicate records.
+            for (String field : new String[]{"priority", "title", "summary", "ticker", "sources"}) {
+                JSONObject bad = new JSONObject(data.toString());
+                JSONObject duplicate = bad.getJSONArray("alerts").getJSONObject(4);
+                Object changed = switch (field) {
+                    case "priority" -> "low";
+                    case "ticker" -> "XPAR:OTHER";
+                    case "sources" -> new org.json.JSONArray().put("https://news.example/other");
+                    default -> "Conflicting fixture";
+                };
+                duplicate.put(field, changed);
+                badBulletins.add(bad);
+            }
             for (JSONObject bad : badBulletins) {
                 try {
                     PublicAlertInbox.accept(context, bad, now);

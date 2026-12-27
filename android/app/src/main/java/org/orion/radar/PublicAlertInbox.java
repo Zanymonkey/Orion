@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Collections;
 import java.net.URI;
 import java.util.HashSet;
@@ -55,14 +54,7 @@ final class PublicAlertInbox {
                     WidgetStatus.clean(item.optString("summary", ""), 600),
                     AlertSecurityHints.parse(item.opt("ticker")), sources(item.optJSONArray("sources"))));
         }
-        ordered.sort(Comparator.comparing(Entry::date).reversed().thenComparing(Entry::id));
-        Set<String> seen = new HashSet<>();
-        List<Entry> unique = new ArrayList<>();
-        for (Entry entry : ordered) {
-            if (seen.add(entry.id())) unique.add(entry);
-            if (unique.size() == CACHE_LIMIT) break;
-        }
-        return new Bulletin(date, unique);
+        return new Bulletin(date, AlertPolicy.uniqueNewest(ordered, Entry::id, Entry::date, CACHE_LIMIT));
     }
 
     private static List<AlertSourceLink> sources(JSONArray values) {

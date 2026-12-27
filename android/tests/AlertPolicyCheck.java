@@ -68,6 +68,25 @@ public final class AlertPolicyCheck {
         java.util.Collections.reverse(repeatedTitle);
         check(batch.equals(AlertPolicy.batch(new AlertPolicy.Cursor(since, since), feed, repeatedTitle, now)),
                 "Wire reordering cannot change the digest");
-        System.out.println("47 public-alert policy checks passed");
+        var a = new AlertPolicy.PriorityAlert("a", published, "A");
+        var b = new AlertPolicy.PriorityAlert("b", published, "B");
+        var older = new AlertPolicy.PriorityAlert("a", published.minusSeconds(1), "Old");
+        check(AlertPolicy.uniqueNewest(java.util.List.of(b, a, a, older), AlertPolicy.PriorityAlert::id,
+                AlertPolicy.PriorityAlert::published, 50).equals(java.util.List.of(a, b)), "Identical copies and older revisions");
+        check(AlertPolicy.uniqueNewest(java.util.List.of(older, a, b, a), AlertPolicy.PriorityAlert::id,
+                AlertPolicy.PriorityAlert::published, 50).equals(java.util.List.of(a, b)), "Stable wire reordering");
+        check(AlertPolicy.uniqueNewest(java.util.List.of(b, a, older), AlertPolicy.PriorityAlert::id,
+                AlertPolicy.PriorityAlert::published, 1).equals(java.util.List.of(a)), "Bounded retention");
+        check(AlertPolicy.uniqueNewest(java.util.List.<AlertPolicy.PriorityAlert>of(), AlertPolicy.PriorityAlert::id,
+                AlertPolicy.PriorityAlert::published, 50).isEmpty(), "Empty bulletin");
+        var conflicting = new AlertPolicy.PriorityAlert("a", published, "Different");
+        for (var pair : java.util.List.of(java.util.List.of(a, conflicting), java.util.List.of(conflicting, a),
+                java.util.List.of(a, b, older, new AlertPolicy.PriorityAlert("a", older.published(), "Different old")))) {
+            boolean rejected = false;
+            try { AlertPolicy.uniqueNewest(pair, AlertPolicy.PriorityAlert::id, AlertPolicy.PriorityAlert::published, 1); }
+            catch (IllegalArgumentException expected) { rejected = true; }
+            check(rejected, "Ambiguous publication rejected even outside the retained window");
+        }
+        System.out.println("47 existing public-alert checks and 7 publication identity scenarios passed");
     }
 }

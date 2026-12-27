@@ -16,6 +16,29 @@ final class AlertPolicy {
     record PriorityAlert(String id, Instant published, String title) {}
     record Batch(Instant newest, int count, List<String> titles) {}
 
+    private record Publication(String id, Instant date) {}
+
+    // Validate every normalized publication, even outside the retained window.
+    // Older versions of one ID remain admissible; tied conflicting copies do not.
+    static <T> List<T> uniqueNewest(List<T> entries, java.util.function.Function<T, String> id,
+                                     java.util.function.Function<T, Instant> date, int limit) {
+        var copies = new java.util.HashMap<Publication, T>();
+        for (T entry : entries) {
+            T previous = copies.putIfAbsent(new Publication(id.apply(entry), date.apply(entry)), entry);
+            if (previous != null && !previous.equals(entry))
+                throw new IllegalArgumentException("Conflicting public alert copies");
+        }
+        var ordered = new ArrayList<>(copies.values());
+        ordered.sort(Comparator.comparing(date).reversed().thenComparing(id));
+        var seen = new java.util.HashSet<String>();
+        var unique = new ArrayList<T>();
+        for (T entry : ordered) {
+            if (seen.add(id.apply(entry))) unique.add(entry);
+            if (unique.size() == limit) break;
+        }
+        return unique;
+    }
+
     // Android JSONObject getters may coerce numbers and strings. Require the
     // actual wire types for mandatory fields before accepting a bulletin.
     static void requireSchema(Object version) {
