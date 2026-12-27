@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T03:58:50Z",
+  "updated_at": "2026-12-27T04:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-27-gcl-system-integration-wuhu-modular-data-centers-jv",
+      "published_at": "2026-12-27T04:04:00Z",
+      "title": "GCL System Integration : accords pour une coentreprise de centres de données modulaires",
+      "summary": "Le 25 décembre 2026, GCL System Integration (002506.SZ) a signé des accords d’investissement et de coentreprise à Wuhu (Anhui), confirmés par la presse financière chinoise le 27 décembre à 12:04 heure de Pékin. Le projet prévoit la fabrication en usine de centres de données modulaires, de modules électriques et de refroidissement, ainsi que l’intégration, l’installation et la maintenance. Selon Securities Star, GCL SI doit contrôler et consolider la coentreprise. Cette diversification du photovoltaïque vers les infrastructures IA pourrait générer des débouchés industriels et réduire les délais de chantier; elle prolonge l’accord stratégique du 22 octobre. Aucun montant d’investissement, volume de commandes ni date de mise en service n’a été confirmé dans les sources consultées. Signal convergent avec les investissements dans les mémoires IA, mais risque de gouvernance important : enquête de la CSRC annoncée le 15 décembre pour soupçons de manquements à l’information financière, sans conclusion établie.",
+      "priority": "medium",
+      "ticker": "SZSE:002506",
+      "sources": [
+        "https://www.stcn.com/article/detail/4397288.html",
+        "https://m.10jqka.com.cn/20261227/c683306038.shtml",
+        "https://m.10jqka.com.cn/20261227/c683306117.shtml",
+        "https://www.stcn.com/article/detail/4382538.html",
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900015881&stockCode=002506"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Vérifier déclaration réglementaire de la coentreprise, participation exacte, capex, financement, commandes, marges, calendrier et conclusion de l’enquête CSRC. Risques de concurrence, surcapacité IA, besoins en fonds de roulement et exécution industrielle. Accord signé, non preuve de rentabilité ou de capacité opérationnelle."
+    },
     {
       "id": "2026-12-27-south-korea-q1-2027-manufacturing-bsi-divergence",
       "published_at": "2026-12-27T03:00:00Z",
@@ -703,19 +720,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "48,51 millions d'actions nouvelles via le placement et bons de souscription, dilution, risques géologiques, liquidité et absence de démonstration de rentabilité. Vérifier résultats des forages et capital dilué."
-    },
-    {
-      "id": "2026-12-22-rba-minutes-data-centre-credit-risk",
-      "published_at": "2026-12-22T00:30:00Z",
-      "title": "RBA : risque de financement des centres de données et politique monétaire à double sens",
-      "summary": "Le compte rendu des 7–8 décembre, publié le 22 décembre, indique que les centres de données représentent environ un cinquième de la hausse de la dette des entreprises australiennes en 2026. Certaines banques approchent leurs limites d'exposition, ce qui pourrait déplacer le financement vers les marchés de capitaux. La RBA a maintenu son taux à 4,85 % et envisage des scénarios de resserrement comme d'assouplissement en 2027. Signal pour le crédit, les obligations australiennes et l'investissement IA.",
-      "priority": "high",
-      "sources": [
-        "https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-12-08.html",
-        "https://www.rba.gov.au/coming-up/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Pas de nouvelle décision de taux ni de crise du crédit constatée. Vérifier spreads, émissions obligataires des opérateurs, inflation, emploi et exposition bancaire; les anticipations de baisse des taux ne constituent pas un engagement."
     }
   ]
 }
