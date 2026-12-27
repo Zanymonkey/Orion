@@ -140,6 +140,15 @@ final class WidgetStatus {
                 : "";
     }
 
+    // A plausible aggregate is insufficient if the independently cached detail
+    // cannot be validated against it.
+    static String radarHeadlineCoverageNotice(Instant bulletin, java.util.Map<String, ?> cache,
+                                              Instant now, boolean detailValidated) {
+        String notice = radarHeadlineCoverageNotice(bulletin, cache, now);
+        if (!notice.isEmpty() || detailValidated) return notice;
+        return "Couverture des titres non confirmée : détail des sources illisible ou incohérent.";
+    }
+
     static String radarHeadlineNotice(Instant bulletin, Object checked, Instant now) {
         if (!(checked instanceof String stamp)) return "Comparaison titres / contrôle indisponible.";
         try {

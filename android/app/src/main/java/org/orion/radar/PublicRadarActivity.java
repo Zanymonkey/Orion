@@ -125,11 +125,13 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         if (AlertPolicy.hasRefreshError(snapshot.get(RadarHeadlines.ERROR)))
             status.add("Dernière mise à jour des titres en échec ; copie précédente si disponible.");
         RadarHeadlines.Bulletin bulletin = RadarHeadlines.cached(snapshot, now);
+        var sourceAvailability = bulletin == null ? java.util.Collections.<String, Boolean>emptyMap()
+                : RadarHealth.headlineSources(snapshot, bulletin.checked(), now);
         if (bulletin == null) {
             status.add("Aucune copie de titres exploitable sur cet appareil.");
         } else {
             status.add("Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
-            String notice = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now);
+            String notice = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now, !sourceAvailability.isEmpty());
             if (!notice.isEmpty()) status.add(notice);
         }
         if (onlyIfStatusChanged && status.equals(renderedStatus)) return;
@@ -167,7 +169,6 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             navigation.addView(next, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
             entries.addView(navigation);
         }
-        var sourceAvailability = RadarHealth.headlineSources(snapshot, bulletin.checked(), now);
         for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published())
