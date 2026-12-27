@@ -263,11 +263,14 @@ function priceImportView(){
   if(PrivateHistory.backtestAllowed(d)){
    const button=document.createElement('button'),report=document.createElement('article');
    button.textContent='Simuler le backtest local';out.append(button,report);
-   button.onclick=()=>{try{const b=PrivateHistory.backtest(d),pct=x=>fmt(x*100)+' %';
+   button.onclick=()=>{try{const b=PrivateHistory.backtest(d),pct=PrivateHistory.formatPercent,risk=PrivateHistory.riskMetrics(b.equity);
+    const ratio=x=>x===null?'indisponible':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4,notation:Math.abs(x)>1e6||(Math.abs(x)>0&&Math.abs(x)<1e-4)?'scientific':'standard'}).format(x);
     report.replaceChildren();const values=['Capital fictif : 10 000 '+d.currency+' · risque brut 1 % · frais 0,1 % par opération',
      'Fenêtre simulée : '+d.bars[60].date+' → '+d.bars.at(-1).date+' ('+b.observations+' séances)',
      'Rendement net simulé : '+pct(b.return_fraction),'Référence achat-conservation (frais inclus) : '+pct(b.benchmark_fraction),
      'Drawdown maximal : '+pct(b.max_drawdown),'Transactions closes : '+b.trades.length,
+     risk?'Volatilité par observation : '+pct(risk.volatility)+' · Risque baissier : '+pct(risk.downside):'Indicateurs de risque indisponibles pour cette série.',
+     ...(risk?['Sharpe : '+ratio(risk.sharpe)+' · Sortino : '+ratio(risk.sortino)+' (par observation, sans annualisation, taux sans risque nul)']:[]),
      'Position simulée ouverte en fin : '+(b.open_position?'oui (valorisée nette de frais estimés)':'non'),
      'Signal à la clôture précédente, entrée à l’ouverture suivante ; stop prioritaire si deux seuils touchés. Hors spread, liquidité, fiscalité et glissement. Le risque brut exclut frais et gaps. Ajustements et exhaustivité non certifiés.'];
     for(const value of values){const p=document.createElement('p');p.textContent=value;report.append(p)}

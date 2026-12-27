@@ -160,7 +160,7 @@ function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const caches={
   open:async name=>{if(cacheBlocked)throw Error('cache blocked');return {match:async key=>{reads.push([name,key]);return stored.get(typeof key==='string'?new URL(key,scope).href:key.url)},addAll:async()=>{}}},
   match:async key=>stored.get(typeof key==='string'?new URL(key,scope).href:key.url),
-  keys:async()=>['orion-v1-29','orion-v1-31','orion-other-app','public-orion-radar-v1','other'],
+  keys:async()=>['orion-v1-29','orion-v1-32','orion-other-app','public-orion-radar-v1','other'],
   delete:async k=>removed.push(k)
  };
  const self={registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
@@ -196,11 +196,11 @@ test('Shell does not disguise HTTP client errors or blocked cache',async()=>{
 });
 test('Installed versioned scripts remain coherent; unknown versions go to network normally',async()=>{
  const io=shellSetup(),cached={status:200,body:'installed script'};
- io.stored.set(io.scope+'app.js?v=31',cached);
- assert.equal(await io.request('app.js?v=31'),cached);
+ io.stored.set(io.scope+'app.js?v=32',cached);
+ assert.equal(await io.request('app.js?v=32'),cached);
  assert.equal(io.fetched.length,0);
- assert.equal(io.reads[0][0],'orion-v1-31');
- assert.equal(io.request('app.js?v=32'),undefined);
+ assert.equal(io.reads[0][0],'orion-v1-32');
+ assert.equal(io.request('app.js?v=31'),undefined);
  assert.equal(io.request('app.js?v=29'),undefined);
  io.setReply({status:502});
  io.stored.set(io.scope+'style.css',cached);
