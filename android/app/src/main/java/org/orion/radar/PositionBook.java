@@ -284,23 +284,41 @@ final class PositionBook {
         boolean fitsLimit() { return localCount <= MAX_POSITIONS && backupOnly <= MAX_POSITIONS - localCount; }
     }
 
+    // Keep an immutable, private in-memory snapshot of the exact local records.
+    // Equal counts alone do not prove that the confirmed preview is still valid.
+    record BackupPreview(BackupCoverage coverage, Map<String, Position> local) {}
+
     BackupCoverage backupCoverage(List<Position> verified) throws JSONException {
+        return backupPreview(verified).coverage();
+    }
+
+    BackupPreview backupPreview(List<Position> verified) throws JSONException {
         Map<String, Position> byKey = new LinkedHashMap<>();
         for (Position row : verified) {
             if (byKey.put(row.asset().key(), row) != null)
                 throw new IllegalArgumentException("Position en double.");
         }
         List<String> localKeys = keys();
+        Map<String, Position> snapshot = new LinkedHashMap<>();
         int identical = 0, different = 0, absent = 0;
         for (String key : localKeys) {
             Position local = get(key);
             if (local == null) throw new JSONException("Position locale indisponible.");
+            snapshot.put(key, local);
             Position saved = byKey.remove(key);
             if (saved == null) absent++;
             else if (local.equals(saved)) identical++;
             else different++;
         }
-        return new BackupCoverage(localKeys.size(), identical, different, absent, byKey.size());
+        BackupCoverage coverage = new BackupCoverage(localKeys.size(), identical, different, absent, byKey.size());
+        return new BackupPreview(coverage, Collections.unmodifiableMap(snapshot));
+    }
+
+    // Called on the UI thread, like the other position writes. No change on mismatch.
+    int restoreMissingIfUnchanged(List<Position> verified, BackupPreview expected) throws JSONException {
+        BackupPreview current = backupPreview(verified);
+        if (!current.equals(expected) || !current.coverage().fitsLimit()) return -1;
+        return restoreMissing(verified);
     }
 
     int restoreMissing(List<Position> positions) throws JSONException {

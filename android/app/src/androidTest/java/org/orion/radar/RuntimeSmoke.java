@@ -2557,6 +2557,27 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Backup restore never overwrites an existing position");
             check(book.backupCoverage(decoded).backupOnly() == 0,
                     "Different existing position does not qualify as missing");
+            PositionBook.Asset extraAsset = new PositionBook.Asset("TEST:BACKUP2", "EUR");
+            PositionBook.Position extra = new PositionBook.Position(extraAsset, new BigDecimal("2"),
+                    new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), null);
+            try {
+                List<PositionBook.Position> both = java.util.Arrays.asList(original, extra);
+                PositionBook.BackupPreview preview = book.backupPreview(both);
+                check(preview.coverage().backupOnly() == 1, "Preview includes one missing position");
+                check(preview.equals(book.backupPreview(both)), "Unchanged local snapshot matches");
+                PositionBook.Position edited = new PositionBook.Position(asset, new BigDecimal("5"),
+                        new BigDecimal("100"), new BigDecimal("90"), new BigDecimal("120"), null);
+                check(book.save(edited), "Change local record without changing coverage counts");
+                check(preview.coverage().equals(book.backupCoverage(both)), "Coverage counts are unchanged");
+                check(!preview.equals(book.backupPreview(both)), "Exact snapshot detects edit despite equal counts");
+                check(book.restoreMissingIfUnchanged(both, preview) == -1, "Old confirmation cannot restore");
+                check(book.get(extraAsset.key()) == null && edited.equals(book.get(asset.key())),
+                        "Stale confirmation writes nothing");
+                PositionBook.BackupPreview fresh = book.backupPreview(both);
+                check(book.restoreMissingIfUnchanged(both, fresh) == 1, "Fresh confirmation restores missing position");
+                check(extra.equals(book.get(extraAsset.key())) && edited.equals(book.get(asset.key())),
+                        "Confirmed restore adds missing position without overwriting edit");
+            } finally { book.remove(extraAsset.key()); }
             check(context.getSharedPreferences("private_positions", Context.MODE_PRIVATE).edit()
                     .putString(asset.key(), "{").commit(), "Create synthetic unreadable local position");
             boolean comparisonRefused = false;
