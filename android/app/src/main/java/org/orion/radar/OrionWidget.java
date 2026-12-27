@@ -142,7 +142,9 @@ public class OrionWidget extends AppWidgetProvider {
         manager.updateAppWidget(id, views(c, id, value));
     }
 
-    static void renderAll(Context c) {
+    // Serialize background cache rendering with navigation. Otherwise a batch
+    // holding an old selection can overwrite the newer page after a real tap.
+    static synchronized void renderAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, OrionWidget.class));
         SharedPreferences p = c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
@@ -172,7 +174,10 @@ public class OrionWidget extends AppWidgetProvider {
     @Override public void onReceive(Context c, Intent i) {
         super.onReceive(c, i);
         if (!NEXT.equals(i.getAction())) return;
-        int id = i.getIntExtra("id", -1);
+        advance(c, i.getIntExtra("id", -1));
+    }
+
+    private static synchronized void advance(Context c, int id) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         boolean valid = false;
         for (int actual : m.getAppWidgetIds(new ComponentName(c, OrionWidget.class))) {
