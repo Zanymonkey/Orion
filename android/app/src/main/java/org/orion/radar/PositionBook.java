@@ -277,6 +277,29 @@ final class PositionBook {
         return Collections.unmodifiableList(new ArrayList<>(unique.values()));
     }
 
+    // Read-only comparison on the UI thread, like the ordinary position edits.
+    // Equality deliberately includes the entire decoded record, not just the asset key.
+    record BackupCoverage(int localCount, int identical, int different, int absent, int backupOnly) {}
+
+    BackupCoverage backupCoverage(List<Position> verified) throws JSONException {
+        Map<String, Position> byKey = new LinkedHashMap<>();
+        for (Position row : verified) {
+            if (byKey.put(row.asset().key(), row) != null)
+                throw new IllegalArgumentException("Position en double.");
+        }
+        List<String> localKeys = keys();
+        int identical = 0, different = 0, absent = 0;
+        for (String key : localKeys) {
+            Position local = get(key);
+            if (local == null) throw new JSONException("Position locale indisponible.");
+            Position saved = byKey.remove(key);
+            if (saved == null) absent++;
+            else if (local.equals(saved)) identical++;
+            else different++;
+        }
+        return new BackupCoverage(localKeys.size(), identical, different, absent, byKey.size());
+    }
+
     int restoreMissing(List<Position> positions) throws JSONException {
         Map<String, String> staged = new LinkedHashMap<>();
         for (Position position : positions) {

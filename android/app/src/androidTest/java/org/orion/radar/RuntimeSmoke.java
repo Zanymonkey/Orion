@@ -2523,6 +2523,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     new java.io.ByteArrayInputStream(encrypted), password, atNoonUtc(day));
             check(decoded.contains(original) && book.get(asset.key()) == null,
                     "Read-only verification authenticates without adding missing positions");
+            check(book.backupCoverage(decoded).equals(new PositionBook.BackupCoverage(0, 0, 0, 0, 1)),
+                    "Backup-only position is counted without claiming local coverage");
+            check(book.get(asset.key()) == null, "Coverage comparison does not restore a position");
             byte[] damaged = encrypted.clone();
             damaged[damaged.length - 1] ^= 1;
             boolean damagedRefused = false;
@@ -2534,7 +2537,15 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Tampered backup verification refuses without changing positions");
             check(book.restoreMissing(decoded) == 1 && original.equals(book.get(asset.key())),
                     "Encrypted backup restores quote, provenance and position");
+            check(book.backupCoverage(decoded).equals(new PositionBook.BackupCoverage(1, 1, 0, 0, 0)),
+                    "Restored position exactly matches verified backup");
+            check(book.backupCoverage(java.util.Collections.emptyList())
+                            .equals(new PositionBook.BackupCoverage(1, 0, 0, 1, 0)),
+                    "Empty backup cannot cover a local position");
             check(book.save(current), "Edit position before replay");
+            check(book.backupCoverage(decoded).equals(new PositionBook.BackupCoverage(1, 0, 1, 0, 0)),
+                    "Older backup does not match edited local position");
+            check(current.equals(book.get(asset.key())), "Coverage comparison never overwrites local edits");
             check(book.restoreMissing(decoded) == 0 && current.equals(book.get(asset.key())),
                     "Backup restore never overwrites an existing position");
         } finally {
