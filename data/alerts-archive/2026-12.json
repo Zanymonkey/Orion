@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-korea-mofe-2027-outlook",
+      "published_at": "2026-12-22T01:37:00Z",
+      "title": "Corée du Sud : prévision gouvernementale de croissance 2027 relevée à 3,9 %",
+      "summary": "Le ministère des Finances relève sa prévision de croissance 2027 de 2,2 % à 3,9 % et celle de 2026 de 3,0 % à 3,8 %, selon Reuters. Il prévoit des mesures pour l'emploi, le financement des ménages et PME et le logement. Le cycle des semi-conducteurs soutient les exportations tandis que la demande intérieure reste fragile; inflation 2027 anticipée à 2,4 % contre 2,2 % auparavant.",
+      "priority": "medium",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/South%2BKorea%2Bsees%2Bstronger%2Beconomic%2Bgrowth%2Bnext%2Byear,%2Baims%2Bto%2Btarget%2Binequality/27503454.html",
+        "https://english.mofe.go.kr/gn/selectTbGraphicNewsDtl.do?boardCd=G0001&seq=4380"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Prévisions non réalisées; concentration sur les puces IA, restrictions américaines, inflation, taux, change et demande intérieure. Vérifier publication ministérielle intégrale et exécution budgétaire."
+    },
+    {
       "id": "2026-12-22-sony-tamron-withdrawal-confirmed",
       "published_at": "2026-12-22T01:06:00Z",
       "title": "Sony / Tamron : confirmation de l'abandon du projet de rachat",
