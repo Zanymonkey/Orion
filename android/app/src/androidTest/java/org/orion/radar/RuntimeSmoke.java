@@ -2489,13 +2489,40 @@ public final class RuntimeSmoke extends Instrumentation {
                     .put("raw_history", false).put("twse_comparison", "UNKNOWN");
             check(PositionBook.decodeBackup(explicit, atNoonUtc(day)).contains(original),
                     "Explicit legacy false and unknown markers remain readable");
+            // Exercise the same byte boundary as the real restore activity.
+            for (String invalid : new String[]{
+                    validBackup.replace("\"quantity\":\"3\"", "\"quantity\":\"4\",\"quantity\":\"3\""),
+                    validBackup.replace("\"quantity\":\"3\"", "\"\\u0071uantity\":\"4\",\"quantity\":\"3\""),
+                    validBackup.replace("\"close\":\"101.25\"", "\"close\":\"99\",\"close\":\"101.25\""),
+                    validBackup + "{}",
+                    validBackup + " /* trailing */",
+                    validBackup.replace("\"format\"", "'format'"),
+                    validBackup.substring(0, validBackup.length() - 1) + ",\"extra\":" +
+                            "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"}) {
+                check(!invalid.equals(validBackup), "Malformed backup fixture differs from valid backup");
+                boolean refused = false;
+                try { PositionBook.decodeBackup(invalid.getBytes(StandardCharsets.UTF_8), atNoonUtc(day)); }
+                catch (java.io.IOException | JSONException | IllegalStateException expected) { refused = true; }
+                check(refused, "Ambiguous authenticated backup JSON refused");
+            }
+            byte[] malformed = validBackup.getBytes(StandardCharsets.UTF_8);
+            int marker = validBackup.indexOf("Synthetic backup fixture");
+            check(marker >= 0, "Synthetic UTF-8 fixture marker found");
+            malformed[marker] = (byte) 0xff;
+            boolean invalidUtf8 = false;
+            try { PositionBook.decodeBackup(malformed, atNoonUtc(day)); }
+            catch (java.io.IOException expected) { invalidUtf8 = true; }
+            check(invalidUtf8, "Invalid UTF-8 backup refused without replacement");
+            check(PositionBook.decodeBackup((" \t" + validBackup + "\r\n")
+                    .getBytes(StandardCharsets.UTF_8), atNoonUtc(day)).contains(original),
+                    "Ordinary whitespace in backup remains valid");
             check(original.equals(book.get(asset.key())), "Invalid backup validation cannot change existing position");
             byte[] encrypted = PositionBackupCrypto.encrypt(book.exportPositions().toString().getBytes(StandardCharsets.UTF_8), password);
             check(book.remove(asset.key()), "Simulate absent local position");
             byte[] clear = PositionBackupCrypto.decrypt(encrypted, password);
             List<PositionBook.Position> decoded;
             try {
-                decoded = PositionBook.decodeBackup(new JSONObject(new String(clear, StandardCharsets.UTF_8)), atNoonUtc(day));
+                decoded = PositionBook.decodeBackup(clear, atNoonUtc(day));
             } finally { java.util.Arrays.fill(clear, (byte) 0); }
             check(book.restoreMissing(decoded) == 1 && original.equals(book.get(asset.key())),
                     "Encrypted backup restores quote, provenance and position");
