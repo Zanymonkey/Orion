@@ -62,9 +62,13 @@ final class RadarHealth {
             latestSuccess = WidgetStatus.radarLastSuccess(latestSuccess,
                     source.getString("last"), success, checkedAt);
         }
-        if (current.getAsBoolean()) store.edit().putString("radar_date", checkedAt.toString())
-                .putString("radar_success", latestSuccess).putString("radar_sources", sourceSnapshot)
-                .putInt("radar_ok", ok).putInt("radar_total", rows.length()).remove("radar_error").apply();
+        if (current.getAsBoolean()) {
+            SharedPreferences.Editor editor = store.edit().putString("radar_date", checkedAt.toString())
+                    .putString("radar_success", latestSuccess).putString("radar_sources", sourceSnapshot)
+                    .putInt("radar_ok", ok).putInt("radar_total", rows.length()).remove("radar_error");
+            RadarTpexCoverage.update(editor, cached, data, checkedAt);
+            if (current.getAsBoolean()) editor.apply();
+        }
     }
     static String snapshot(JSONObject sources, Instant checkedAt) throws JSONException {
         return snapshot(sources, checkedAt, null, null);
