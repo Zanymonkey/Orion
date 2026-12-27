@@ -61,6 +61,14 @@ public final class PriceResearchNumericCheck {
         if (PriceResearch.analyze(boundaries).indicators().sma50() != 100
                 || PriceResearch.backtest(boundaries, 10000, .01, .001).performance() != 0)
             throw new AssertionError("Valid civil boundaries or gaps rejected");
-        System.out.println("18 numeric and civil date safety scenarios passed");
+        if (!Double.isFinite(PriceResearch.analyze(ratio).indicators().sma50()))
+            throw new AssertionError("Fixture must have a valid independent analysis");
+        if (PriceResearch.backtestForReport(ratio, 10000, .01, .001) != null)
+            throw new AssertionError("Unrepresentable simulation must not enter the report");
+        if (!result.equals(PriceResearch.backtestForReport(flat(62, 100), 10000, .01, .001)))
+            throw new AssertionError("Representable report changed");
+        rejected(() -> PriceResearch.backtestForReport(absentBar, 10000, .01, .001));
+        rejected(() -> PriceResearch.backtestForReport(flat(62, 100), 10000, .01, .1));
+        System.out.println("18 numeric and civil date safety scenarios plus 5 report isolation checks passed");
     }
 }

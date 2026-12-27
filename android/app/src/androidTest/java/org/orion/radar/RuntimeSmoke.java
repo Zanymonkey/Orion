@@ -514,6 +514,19 @@ public final class RuntimeSmoke extends Instrumentation {
                 && report.contains("Sharpe / Sortino par observation importée")
                 && report.contains("Non annualisés ; n = 2")
                 && report.contains("1 % de risque brut, hors frais et écarts de cours"), "OHLC risk report");
+        // A numerically unrepresentable benchmark must not erase a valid OHLC analysis.
+        var extreme = new java.util.ArrayList<PriceResearch.Bar>();
+        for (int i = 0; i < 62; i++) {
+            double price = i == 61 ? 1e200 : 1e-200;
+            extreme.add(new PriceResearch.Bar(start.plusDays(i), price, price, price, price));
+        }
+        var extremeHistory = new PriceHistory("XPAR:TEST", "EUR", "Synthetic overflow fixture",
+                true, extreme, history.sha256(), false);
+        String partialReport = ResearchActivity.summarize(extremeHistory, start.plusDays(61));
+        check(partialReport.contains("Synthetic overflow fixture") && partialReport.contains("MM20 / MM50 / MM200")
+                && partialReport.contains("Backtest indisponible : calcul hors plage numérique")
+                && !partialReport.contains("Capital final simulé") && !partialReport.contains("Rendement :"),
+                "Simulation overflow keeps independent analysis without fabricated performance");
         String future = ResearchActivity.summarize(history, start.plusDays(60));
         check(!future.contains("Backtest historique"), "Future prices excluded");
         LocalDate today = start.plusDays(61);
