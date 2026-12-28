@@ -63,6 +63,30 @@ public final class TwseQuoteActivity extends Activity {
     static synchronized boolean manualReadCurrent(long lease) { return lease == eraseRevision; }
     record Fetched(TwseDailyQuote quote, String hash, String text) {}
 
+    private TextView archiveSummaryView;
+
+    // Same local inventory in the widget and the full in-app view, without network.
+    static String archiveSummary(Context context, Instant now) {
+        try {
+            var archive = cachePrefs(context).getAll();
+            var today = TwseDailyQuote.marketDate(now);
+            return TwseArchiveRefresh.state(context, today).compact()
+                    + "\nTSMC : " + TwseQuoteCache.widgetHistory(archive.get(historyKey("2330")), "2330", today)
+                    + "\nHon Hai : " + TwseQuoteCache.widgetHistory(archive.get(historyKey("2317")), "2317", today)
+                    + "\nMediaTek (manuel) : " + TwseQuoteCache.widgetHistory(archive.get(historyKey("2454")), "2454", today)
+                    + "\nSeuil " + TwseQuoteCache.MIN_HISTORY + " · descriptif";
+        } catch (RuntimeException unavailable) { return "Archives locales indisponibles."; }
+    }
+
+    private void renderArchiveSummary() {
+        if (archiveSummaryView != null) archiveSummaryView.setText(archiveSummary(this, Instant.now()));
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        renderArchiveSummary();
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         ScrollView scroll = new ScrollView(this);
@@ -88,6 +112,27 @@ public final class TwseQuoteActivity extends Activity {
                     + ". Vérifiez le titre et la devise TWD. Aucune lecture avant votre action.");
         }
         root.addView(code);
+        label(root, "Sélection locale (aucune lecture réseau avant votre action).");
+        java.util.List<Button> shortcuts = new java.util.ArrayList<>();
+        String[] pilotCodes = {"2330", "2317", "2454"};
+        String[] pilotLabels = {"TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"};
+        for (int index = 0; index < pilotCodes.length; index++) {
+            String symbol = pilotCodes[index];
+            Button shortcut = new Button(this);
+            shortcut.setText(pilotLabels[index]);
+            shortcut.setOnClickListener(v -> {
+                if (code.isEnabled()) code.setText(symbol);
+            });
+            shortcuts.add(shortcut);
+            root.addView(shortcut);
+        }
+        label(root, "Archives privées · état à l’ouverture ou après une action locale");
+        archiveSummaryView = label(root, "");
+        Button settings = new Button(this);
+        settings.setText("Réglages de collecte et du widget");
+        settings.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
+        root.addView(settings);
         Button analysis = new Button(this);
         analysis.setText("Analyser un historique autorisé pour ce code");
         analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
@@ -133,6 +178,7 @@ public final class TwseQuoteActivity extends Activity {
             associate.setEnabled(false);
             associate.setOnClickListener(null);
             result.setText(clearCache(this) ? "Clôtures conservées effacées." : "Effacement non confirmé.");
+            renderArchiveSummary();
             OrionWidget.renderAll(this);
         });
         TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
@@ -154,6 +200,7 @@ public final class TwseQuoteActivity extends Activity {
             }
             load.setEnabled(false);
             code.setEnabled(false);
+            for (Button shortcut : shortcuts) shortcut.setEnabled(false);
             analysis.setEnabled(false);
             cached.setEnabled(false);
             forget.setEnabled(false);
@@ -171,6 +218,8 @@ public final class TwseQuoteActivity extends Activity {
                     result.setText(value.text());
                     load.setEnabled(true);
                     code.setEnabled(true);
+                    for (Button shortcut : shortcuts) shortcut.setEnabled(true);
+                    renderArchiveSummary();
                     analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
                     cached.setEnabled(true);
                     forget.setEnabled(true);

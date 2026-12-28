@@ -3488,6 +3488,36 @@ public final class RuntimeSmoke extends Instrumentation {
                                             && body.getText().toString().contains("MediaTek (manuel) : 15 · ancien · 2021-01-25"),
                                     "Archive widget renders the age of all three independent local histories");
                         });
+                        var beforeOpen = TwseQuoteActivity.cachePrefs(context).getAll();
+                        boolean collectBefore = TwseArchiveRefresh.enabled(context);
+                        Activity full = startActivitySync(OrionWidget.openIntent(context, WidgetStatus.TWSE_PAGE)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        try {
+                            runOnMainSync(() -> {
+                                View screen = full.getWindow().getDecorView();
+                                check(containsText(screen, "TSMC : 15 · ancien · 2021-01-25")
+                                                && containsText(screen, "Hon Hai : 15 · ancien · 2021-01-25")
+                                                && containsText(screen, "MediaTek (manuel) : 15 · ancien · 2021-01-25"),
+                                        "Full screen exposes all three retained archive counts from the widget route");
+                                var field = (android.widget.EditText) screen.findViewById(R.id.twse_quote_code);
+                                var analysis = findButton(screen, "Analyser un historique autorisé pour ce code");
+                                check(field != null && field.getText().length() == 0 && !analysis.isEnabled(),
+                                        "Widget does not preselect or fetch a quote");
+                                String[] labels = {"TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"};
+                                String[] codes = {"2330", "2317", "2454"};
+                                for (int index = 0; index < codes.length; index++) {
+                                    check(findButton(screen, labels[index]).performClick()
+                                                    && codes[index].contentEquals(field.getText()) && analysis.isEnabled()
+                                                    && !findButton(screen, "Associer cette clôture à une position locale").isEnabled(),
+                                            "Shortcut selects only the local listing without allowing position association");
+                                }
+                                check(findButton(screen, "Réglages de collecte et du widget") != null,
+                                        "Direct route preserves access to collection and widget settings");
+                            });
+                            check(beforeOpen.equals(TwseQuoteActivity.cachePrefs(context).getAll())
+                                            && collectBefore == TwseArchiveRefresh.enabled(context),
+                                    "Opening and selecting does not alter archives or collection consent");
+                        } finally { runOnMainSync(full::finish); waitForIdleSync(); }
                         var archive = TwseQuoteActivity.cachePrefs(context);
                         String thirdKey = TwseQuoteActivity.historyKey("2454");
                         String retained = archive.getString(thirdKey, "");
@@ -4376,6 +4406,7 @@ public final class RuntimeSmoke extends Instrumentation {
                             case 1 -> PositionsActivity.class;
                             case 2 -> ResearchActivity.class;
                             case 3 -> PublicAlertsActivity.class;
+                            case WidgetStatus.TWSE_PAGE -> TwseQuoteActivity.class;
                             default -> MainActivity.class;
                         };
                         Intent open = OrionWidget.openIntent(a, page);

@@ -68,15 +68,7 @@ public class OrionWidget extends AppWidgetProvider {
             case WidgetStatus.TWSE_PAGE:
                 if ((WidgetSettings.enabled(c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getAll(), PAGE_MASK)
                         & (1 << WidgetStatus.TWSE_PAGE)) == 0) return "Volet de collecte masqué.";
-                try {
-                    var archive = TwseQuoteActivity.cachePrefs(c).getAll();
-                    var today = TwseDailyQuote.marketDate(now);
-                    return TwseArchiveRefresh.state(c, today).compact()
-                            + "\nTSMC : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2330")), "2330", today)
-                            + "\nHon Hai : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2317")), "2317", today)
-                            + "\nMediaTek (manuel) : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2454")), "2454", today)
-                            + "\nSeuil " + TwseQuoteCache.MIN_HISTORY + " · descriptif";
-                } catch (RuntimeException unavailable) { return "Archives locales indisponibles."; }
+                return TwseQuoteActivity.archiveSummary(c, now);
             default: return "Assistant local non intégré.";
         }
     }
@@ -136,6 +128,7 @@ public class OrionWidget extends AppWidgetProvider {
             case 1 -> PositionsActivity.class;
             case 2 -> ResearchActivity.class;
             case 3 -> PublicAlertsActivity.class;
+            case WidgetStatus.TWSE_PAGE -> TwseQuoteActivity.class;
             default -> MainActivity.class;
         };
         return new Intent(c, activity);
