@@ -2,6 +2,63 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-24-liberty-gold-black-pine-financing",
+      "published_at": "2026-12-24T03:47:00Z",
+      "title": "Liberty Gold : accords de financement stratégique et dette proposée pour Black Pine",
+      "summary": "Le 23 décembre à 22 h 47 ET, Liberty Gold a annoncé des accords de souscription de 32 M USD et une lettre de mission avec Macquarie pour une dette senior garantie proposée de 300 M USD. Les fonds propres envisagés soutiennent l'ingénierie et les permis du projet aurifère Black Pine en Idaho. La dette reste non contraignante et n'est pas acquise.",
+      "priority": "medium",
+      "ticker": "TSX:LGD / OTCQX:LGDTF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/24/3427194/0/en/liberty-gold-announces-us-32-million-in-strategic-investments-and-appointment-of-macquarie-as-lead-debt-arranger-for-a-us-300-million-project-finance-facility.html",
+        "https://thedeepdive.ca/macquarie-backs-liberty-gold-with-equity-stake-and-proposed-us300-million-debt-package/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Clôture des fonds propres attendue en janvier 2027, dilution par titres et warrants, approbation crédit et documentation définitive attendues au T1 2027, permis, capex et prix de l'or."
+    },
+    {
+      "id": "2026-12-23-calidi-cld001-placement-license-effective",
+      "published_at": "2026-12-23T21:50:00Z",
+      "title": "Calidi Biotherapeutics : placement de 20 M USD clôturé et licence CLD-001 effective",
+      "summary": "Le 23 décembre, Calidi a confirmé la clôture du financement de 20 M USD bruts et l'entrée en vigueur de la licence mondiale exclusive de CLD-001, thérapie cellulaire expérimentale pour l'ischémie chronique menaçant un membre. Le financement permet de poursuivre le développement et de préparer une phase III, sans garantir le succès clinique ni couvrir nécessairement tous les besoins futurs.",
+      "priority": "medium",
+      "ticker": "NYSE American:CLDI",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/23/3427147/0/en/calidi-biotherapeutics-announces-closing-of-20-million-private-placement.html?utm_medium%E2%80%A6=undefinedpage%2F3%2F",
+        "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-ex99_1.htm"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Dilution par actions et warrants préfinancés, trésorerie disponible, initiation et résultats de phase III, autorisations réglementaires et financement additionnel."
+    },
+    {
+      "id": "2026-12-22-kongsberg-automotive-bond-call-condition-satisfied",
+      "published_at": "2026-12-22T09:17:00Z",
+      "title": "Kongsberg Automotive : condition de remboursement obligataire anticipé satisfaite",
+      "summary": "Euronext publie à 10 h 17 CET un avis de satisfaction de la condition d'exercice du call KOA01. Cette étape réduit le risque d'exécution du refinancement annoncé le 10 décembre : 175 M EUR de facilités bancaires à cinq ans, dont 100 M EUR de prêt et 75 M EUR de crédit renouvelable, destinées notamment au remboursement des 110 M EUR d'obligations restantes. L'équipementier estime les économies annuelles d'intérêts à 3,5 M EUR aux niveaux actuels d'endettement. Clôture prévue le 29 décembre, non encore réalisée.",
+      "priority": "medium",
+      "ticker": "OSE:KOA / ISIN NO0013260943",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
+        "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-signs-new-five-year-bank-financing-with-dnb-and-danske-bank-improving-credit-terms/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier l'avis intégral du 22 décembre, le remboursement effectif le 29 décembre, la prime de remboursement de 3,7 M EUR, le respect des covenants, les amortissements et le cycle automobile. Le titre de l'avis est vérifié sur Euronext, pas son texte intégral."
+    },
+    {
+      "id": "2026-12-22-nxera-quviviq-taiwan-commercial-launch",
+      "published_at": "2026-12-22T09:05:00Z",
+      "title": "Nxera Pharma : lancement commercial de QUVIVIQ à Taïwan",
+      "summary": "Le partenaire Holling a lancé le daridorexant contre l'insomnie chez l'adulte à Taïwan. Nxera fournit le produit et peut percevoir des paiements liés aux ventes, des redevances et des revenus de fourniture. Le lancement effectif, après l'autorisation déjà annoncée, soutient la diversification commerciale en Asie-Pacifique après le Japon.",
+      "priority": "medium",
+      "ticker": "TSE:4565",
+      "sources": [
+        "https://finance.yahoo.com/healthcare/articles/nxera-pharma-announces-launch-daridorexant-090500792.html",
+        "https://www.streetinsider.com/Globe%2BNewswire/Nxera%2BPharma%2BAnnounces%2BLaunch%2Bof%2B%2BDaridorexant%2Bin%2BTaiwan%2Bfor%2Bthe%2BTreatment%2Bof%2B%2BInsomnia/27503767.html",
+        "https://www.globenewswire.com/news-release/2026/10/30/3392032/0/en/nxera-pharma-operational-highlights-and-consolidated-results-for-the-third-quarter-2026.html"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Vérifier ventes effectives, remboursement, prix, concurrence et redevances. Impact financier additionnel non chiffré; lancement attendu auparavant, pas une nouvelle autorisation."
+    },
+    {
       "id": "2026-12-22-statkraft-ireland-renewables-portfolio-sale",
       "published_at": "2026-12-22T09:00:00Z",
       "title": "Statkraft : accord de cession de 343 MW d'actifs renouvelables irlandais",
