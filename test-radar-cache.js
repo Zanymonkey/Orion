@@ -54,7 +54,7 @@ test('Stale snapshot stays marked after network loss and live refresh',async()=>
   vm.runInNewContext(source.slice(source.indexOf('function showTpexCoverage'),source.indexOf('async function loadRadar('))
     +source.slice(source.indexOf('async function loadRadar(')).split('\n}\n')[0]+'\n}',context);
   await context.loadRadar(el);
-  const [,status,refresh,list]=el.children;
+  const [,status,refresh,,list]=el.children;
   assert.match(status.textContent,/Données périmées/);
   data=null;
   await refresh.onclick();
@@ -89,7 +89,7 @@ test('View preserves outage observation during offline fallback until recovery',
   vm.runInNewContext(source.slice(source.indexOf('function showTpexCoverage'),source.indexOf('async function loadRadar('))
     +source.slice(source.indexOf('async function loadRadar(')).split('\n}\n')[0]+'\n}',context);
   await context.loadRadar(el);
-  const [,status,refresh,list]=el.children;
+  const [,status,refresh,,list]=el.children;
   assert.match(status.textContent,/contrôle en échec total.*aucune copie locale valide/i);
   assert.equal(list.children.length,0);
   assert.equal(raw,undefined);
@@ -118,7 +118,7 @@ test('Outage after a live reading with blocked storage keeps newer in-memory art
   vm.runInNewContext(source.slice(source.indexOf('function showTpexCoverage'),source.indexOf('async function loadRadar('))
     +source.slice(source.indexOf('async function loadRadar(')).split('\n}\n')[0]+'\n}',context);
   await context.loadRadar(el);
-  const [,status,refresh,list]=el.children;
+  const [,status,refresh,,list]=el.children;
   cache.put=async()=>{throw Error('quota')};
   data=sample(now-2000);data.items[0].title='Newer synthetic article';
   await refresh.onclick();
@@ -228,7 +228,7 @@ test('Radar PWA filters every cached headline and paginates locally without extr
   vm.runInNewContext(source.slice(source.indexOf('function showTpexCoverage'),source.indexOf('async function loadRadar('))
     +source.slice(source.indexOf('async function loadRadar(')).split('\n}\n')[0]+'\n}',context);
   await context.loadRadar(el);
-  const [,status,refresh,list,controls]=el.children;
+  const [,status,refresh,controls,list]=el.children;
   const [search,previous,next,count]=controls.children;
   assert.equal(list.children.length,51);
   assert.match(count.textContent,/500 résultat\(s\).*Page 1 \/ 10/);

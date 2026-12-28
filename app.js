@@ -184,7 +184,7 @@ async function loadRadar(el){
   search.disabled=previous.disabled=nextPage.disabled=true;
   count.setAttribute('role','status');
   controls.append(search,previous,nextPage,count);
-  el.replaceChildren(h,status,refresh,list,controls);
+  el.replaceChildren(h,status,refresh,controls,list);
   let snapshot,at=0,failedAt=0,page=0;
   function renderItems(){
     if(!snapshot)return;
