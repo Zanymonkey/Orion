@@ -86,6 +86,17 @@ const radarURL='https://raw.githubusercontent.com/Zanymonkey/Orion/main/data/rad
 const radarCache='public-orion-radar-v1';
 // Synthetic cache key only; never requested over the network.
 const radarOutageKey=radarURL+'?orion-local-outage=1';
+function radarUtcMillis(value){
+  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)$/.test(value))return NaN;
+  const ms=Date.parse(value);
+  return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,19)===value.slice(0,19)?ms:NaN;
+}
+function radarItemsValid(items,checked){
+  return Array.isArray(items)&&items.length<=500&&items.every(x=>x&&
+    typeof x.title==='string'&&x.title.trim().length>0&&typeof x.source==='string'&&x.source.trim().length>0&&
+    typeof x.url==='string'&&(x.published==null||
+      (Number.isFinite(radarUtcMillis(x.published))&&radarUtcMillis(x.published)<=checked)));
+}
 async function radarSnapshot(res){
   if(!res?.ok||res.redirected)throw Error('Réponse indisponible');
   const reader=res.body.getReader(),bytes=new Uint8Array(524288);
@@ -97,12 +108,11 @@ async function radarSnapshot(res){
     bytes.set(value,length);length+=value.length;
   }
   const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)));
-  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)$/.test(d.checked_at)
-      ||!Number.isFinite(Date.parse(d.checked_at))||new Date(d.checked_at).toISOString().slice(0,19)!==d.checked_at.slice(0,19)||Date.parse(d.checked_at)>Date.now()
+  const checked=radarUtcMillis(d?.checked_at);
+  if(!Number.isFinite(checked)||checked>Date.now()
       ||!d.sources||typeof d.sources!=='object'||Array.isArray(d.sources)||!Object.keys(d.sources).length
       ||!Object.values(d.sources).every(s=>s&&typeof s.ok==='boolean'&&(!s.ok||(Number.isInteger(s.entries)&&s.entries>=0)))
-      ||!Array.isArray(d.items)||!d.items.every(x=>x&&typeof x.title==='string'&&typeof x.source==='string'
-         &&typeof x.url==='string'&&(!x.published||typeof x.published==='string')))throw Error('Flux invalide');
+      ||!radarItemsValid(d.items,checked))throw Error('Flux invalide');
   for(const x of d.items){
     const u=new URL(x.url);
     if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error('Lien invalide');
