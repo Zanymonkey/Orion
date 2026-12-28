@@ -2729,9 +2729,30 @@ public final class RuntimeSmoke extends Instrumentation {
             afterSyntheticPriority(context, published, published, "Duplicate fixture");
             SystemClock.sleep(250);
             check(notifications.getActiveNotifications().length == 0, "No repeat Android notification");
+            Instant failedPost = Instant.now();
+            var failedAlerts = java.util.List.of(new AlertPolicy.PriorityAlert(
+                    "synthetic-failed", failedPost, "Synthetic platform failure"));
+            var posts = new java.util.concurrent.atomic.AtomicInteger();
+            LocalAlertNotifications.afterFeed(context, failedPost, failedAlerts, () -> true,
+                    (manager, notice) -> {
+                        posts.incrementAndGet();
+                        throw new IllegalStateException("Synthetic platform unavailable");
+                    });
+            check(posts.get() == 1 && failedPost.toString().equals(preferences.getString("seen_publication", "")),
+                    "Platform failure leaves the publication consumed without retry");
+            check(LocalAlertNotifications.status(context).contains(LocalAlertNotifications.POST_FAILURE_LABEL),
+                    "Platform failure is visible independently of schedule health");
+            LocalAlertNotifications.afterFeed(context, failedPost, failedAlerts, () -> true,
+                    (manager, notice) -> posts.incrementAndGet());
+            check(posts.get() == 1 && LocalAlertNotifications.status(context).contains(LocalAlertNotifications.POST_FAILURE_LABEL),
+                    "No replay and no false recovery after a repeated bulletin");
+            check(awaitNotifications(notifications, 0), "Failed platform post produces no notification");
+            SystemClock.sleep(20);
             Instant second = Instant.now();
             afterSyntheticPriority(context, second, second, "Second priority fixture");
             check(awaitNotifications(notifications, 1), "Second priority notification delivered");
+            check(!LocalAlertNotifications.status(context).contains(LocalAlertNotifications.POST_FAILURE_LABEL),
+                    "Later successful platform submission clears failure diagnostic");
             LocalAlertNotifications.disable(context);
             check(!LocalAlertNotifications.restoreSchedule(context) && scheduler.getPendingJob(jobId) == null,
                     "Opt-out prevents automatic recovery");

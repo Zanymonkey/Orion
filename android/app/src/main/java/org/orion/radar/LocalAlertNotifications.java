@@ -23,6 +23,8 @@ final class LocalAlertNotifications {
     private static final String SETTINGS = "public_alert_notifications";
     private static final String SINCE = "enabled_since";
     private static final String SEEN = "seen_publication";
+    private static final String POST_FAILED = "last_platform_post_failed";
+    static final String POST_FAILURE_LABEL = "Dernière tentative d’envoi en échec ; pas de rejeu automatique.";
     private static final int NOTICE_ID = 1043;
     private static final int PERIODIC_JOB_ID = 1044;
     private static final long HOUR = 60 * 60 * 1000L;
@@ -61,7 +63,9 @@ final class LocalAlertNotifications {
         boolean channel = systemAllowed && channelAllowed(manager);
         JobScheduler scheduler = c.getSystemService(JobScheduler.class);
         boolean scheduled = scheduler != null && scheduler.getPendingJob(PERIODIC_JOB_ID) != null;
-        return AlertPolicy.deliveryStatus(optedIn, systemAllowed, channel, scheduled);
+        String status = AlertPolicy.deliveryStatus(optedIn, systemAllowed, channel, scheduled);
+        if (optedIn && settings(c).contains(POST_FAILED)) status += "\n" + POST_FAILURE_LABEL;
+        return status;
     }
 
     static synchronized boolean enable(Context c) {
@@ -103,7 +107,7 @@ final class LocalAlertNotifications {
     }
 
     static synchronized void disable(Context c) {
-        settings(c).edit().remove(SINCE).remove(SEEN).apply();
+        settings(c).edit().remove(SINCE).remove(SEEN).remove(POST_FAILED).apply();
         JobScheduler scheduler = c.getSystemService(JobScheduler.class);
         if (scheduler != null) scheduler.cancel(PERIODIC_JOB_ID);
         NotificationManager m = c.getSystemService(NotificationManager.class);
@@ -114,8 +118,15 @@ final class LocalAlertNotifications {
         afterFeed(c, date, alerts, () -> true);
     }
 
+    static void afterFeed(Context c, Instant date, List<AlertPolicy.PriorityAlert> alerts,
+                          BooleanSupplier current) {
+        afterFeed(c, date, alerts, current, (manager, notice) -> manager.notify(NOTICE_ID, notice));
+    }
+
+    // Replace only the final platform call in offline instrumented tests.
     static synchronized void afterFeed(Context c, Instant date, List<AlertPolicy.PriorityAlert> alerts,
-                                       BooleanSupplier current) {
+                                       BooleanSupplier current,
+                                       java.util.function.BiConsumer<NotificationManager, Notification> post) {
         // The caller may have waited for this monitor while its refresh was stopped.
         if (!current.getAsBoolean() || alerts.isEmpty() || !enabled(c)) return;
         SharedPreferences p = settings(c);
@@ -150,7 +161,17 @@ final class LocalAlertNotifications {
         Notification prepared = notice.build();
         // Building the notification and reading platform settings may take time.
         if (!current.getAsBoolean()) return;
-        try { m.notify(NOTICE_ID, prepared); }
-        catch (SecurityException ignored) { /* permission may have changed during refresh */ }
+        try {
+            post.accept(m, prepared);
+        } catch (RuntimeException unavailable) {
+            // No rollback or immediate retry: the publication is already consumed.
+            // Store only a fixed private diagnostic, never the alert or exception.
+            p.edit().putBoolean(POST_FAILED, true).apply();
+            android.util.Log.w("ORION", "Public notification platform post failed");
+            return;
+        }
+        // A successful submission is not proof of display or delivery to the user.
+        // No-op or blocked refreshes do not erase the last observed post failure.
+        if (p.contains(POST_FAILED)) p.edit().remove(POST_FAILED).apply();
     }
 }
