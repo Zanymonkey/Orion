@@ -15,6 +15,10 @@ close(H.backtest(data(g)).trades[0].pnl,-104.06,'gross risk excludes fees');
 for(const d of [data(flat,{adjusted:false}),data(flat.slice(0,61)),{...data(flat),twse:true},{...data(flat),bars:Array(2001).fill(flat[0])}]){
  check(!H.backtestAllowed(d),'blocked input');let failed=false;try{H.backtest(d)}catch{failed=true}check(failed,'engine rejects blocked input');
 }
+for(const price_basis of [null,false,0,[],{},'other']){
+ const unknown=data(flat,{price_basis});check(!H.backtestAllowed(unknown),'explicit unknown basis blocks simulation');
+ let failed=false;try{H.backtest(unknown)}catch{failed=true}check(failed,'engine rejects explicit unknown basis');
+}
 const flatRisk=H.riskMetrics(r.equity);
 check(flatRisk.volatility===0&&flatRisk.downside===0&&flatRisk.sharpe===null&&flatRisk.sortino===null,'flat risk ratios undefined');
 const mixed=H.riskMetrics([100,110,99]);
