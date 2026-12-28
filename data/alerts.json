@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:58:51Z",
+  "updated_at": "2026-12-28T02:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-28-sanyo-shokai-fy2027-operating-profit-cut",
+      "published_at": "2026-12-28T02:00:00Z",
+      "title": "Sanyo Shokai : prévision de bénéfice opérationnel réduite de 66,7 %",
+      "summary": "Le 28 décembre à 11 h JST, le groupe japonais de prêt-à-porter a abaissé ses prévisions pour l'exercice clos fin février 2027 : chiffre d'affaires de 60 à 57 milliards JPY et bénéfice opérationnel de 2,1 à 0,7 milliard JPY. Le bénéfice net prévu reste de 4,02 milliards JPY grâce à une plus-value de cession de titres estimée entre 3,9 et 4,1 milliards JPY, prévue en janvier-février 2027. La météo défavorable a retardé les ventes automne-hiver. Risque sur la rentabilité récurrente et les stocks, signal sectoriel à corroborer.",
+      "priority": "high",
+      "ticker": "TSE:8011",
+      "sources": [
+        "https://www.release.tdnet.info/inbs/140120261225503895.pdf",
+        "https://s.minkabu.jp/news/4693758"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Prévisions non réalisées, dépendance à la plus-value non récurrente, météo, promotions et stocks. Vérifier la marge opérationnelle, les flux de trésorerie, la réalisation de la cession et les objectifs 2027-2028. Aucun effet sectoriel quantifié."
+    },
     {
       "id": "2026-12-28-snt-energy-yongin-hrsg-condenser-contract",
       "published_at": "2026-12-28T00:00:00Z",
@@ -723,20 +737,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Informations anonymes, engagements non assimilables à des ventes, divergence sur le statut des commandes; licences d'exportation, capacité, prix, rendement, concurrence locale et marges. Vérifier contrats fermes, autorisations, calendrier de production et revenus reconnus. Le commentaire antérieur du dirigeant sur un client non identifié ne confirme pas ces nouveaux chiffres."
-    },
-    {
-      "id": "2026-12-22-alpet-financial-restructuring-agreements",
-      "published_at": "2026-12-22T06:30:00Z",
-      "title": "Pet Service Holding : accords de restructuration pour restaurer les fonds propres",
-      "summary": "Communiqué réglementaire du 22 décembre : accords portant sur un renforcement attendu des fonds propres de 1,25 M EUR, dont conversion de 650 000 EUR d'obligations, restructuration hypothécaire et cession-bail. Échéance de 425 000 EUR d'obligations reportée à fin 2028. Émission attendue de 315 081 actions (+10,35 % du nombre existant). Le chiffre d'affaires 2026 visé reste 13 M EUR. Réduction du risque de liquidité immédiat mais aucun accord définitif pour la levée de 3,5–4 M EUR envisagée.",
-      "priority": "medium",
-      "ticker": "EURONEXT GROWTH PARIS:ALPET",
-      "sources": [
-        "https://www.streetinsider.com/Business+Wire/Pet+Service+Holding+Strengthens+Its+Financial+Structure+and+Provides+a+Business+Update/27503614.html",
-        "https://www.businesswire.com/news/home/20261221217729/en/"
-      ],
-      "horizon": "6 mois à 3 ans",
-      "risks": "Transactions non toutes clôturées, traitement comptable final, dilution, loyer futur, financement complémentaire et rentabilité des magasins. Vérifier fonds propres effectivement restaurés, trésorerie, conditions des obligations et résultats 2026."
     }
   ]
 }

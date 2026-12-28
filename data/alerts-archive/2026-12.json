@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-alpet-financial-restructuring-agreements",
+      "published_at": "2026-12-22T06:30:00Z",
+      "title": "Pet Service Holding : accords de restructuration pour restaurer les fonds propres",
+      "summary": "Communiqué réglementaire du 22 décembre : accords portant sur un renforcement attendu des fonds propres de 1,25 M EUR, dont conversion de 650 000 EUR d'obligations, restructuration hypothécaire et cession-bail. Échéance de 425 000 EUR d'obligations reportée à fin 2028. Émission attendue de 315 081 actions (+10,35 % du nombre existant). Le chiffre d'affaires 2026 visé reste 13 M EUR. Réduction du risque de liquidité immédiat mais aucun accord définitif pour la levée de 3,5–4 M EUR envisagée.",
+      "priority": "medium",
+      "ticker": "EURONEXT GROWTH PARIS:ALPET",
+      "sources": [
+        "https://www.streetinsider.com/Business+Wire/Pet+Service+Holding+Strengthens+Its+Financial+Structure+and+Provides+a+Business+Update/27503614.html",
+        "https://www.businesswire.com/news/home/20261221217729/en/"
+      ],
+      "horizon": "6 mois à 3 ans",
+      "risks": "Transactions non toutes clôturées, traitement comptable final, dilution, loyer futur, financement complémentaire et rentabilité des magasins. Vérifier fonds propres effectivement restaurés, trésorerie, conditions des obligations et résultats 2026."
+    },
+    {
       "id": "2026-12-22-bw-offshore-opal-stake-increase",
       "published_at": "2026-12-22T06:30:00Z",
       "title": "BW Offshore : accord pour porter sa participation dans BW Opal à 75 %",
