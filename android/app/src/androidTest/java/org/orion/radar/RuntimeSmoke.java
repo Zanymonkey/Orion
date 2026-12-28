@@ -1039,6 +1039,42 @@ public final class RuntimeSmoke extends Instrumentation {
         } finally { runOnMainSync(screen::finish); }
     }
 
+    private void checkResearchToOfficialQuote() throws Exception {
+        Context context = getTargetContext();
+        for (String key : new String[]{"XTAI:2330", "XTAI:2317", "XTAI:2454", "XPAR:EF", "XTAI:9999"}) {
+            ResearchActivity research = (ResearchActivity) startActivitySync(
+                    ResearchActivity.forSelection(context, key).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            ActivityMonitor monitor = addMonitor(TwseQuoteActivity.class.getName(), null, false);
+            Activity quote = null;
+            try {
+                String code = TwseDailyQuote.codeForRegistryKey(key);
+                runOnMainSync(() -> {
+                    var route = findButton(research.getWindow().getDecorView(), ResearchActivity.TWSE_QUOTE_LABEL);
+                    check((route != null) == !code.isEmpty(), "Official quote requires an exact verified listing");
+                    if (route != null) check(route.performClick(), "Open the separate quote screen explicitly");
+                });
+                if (!code.isEmpty()) {
+                    quote = waitForMonitorWithTimeout(monitor, 10_000);
+                    check(quote != null, "Native quote screen opens from research");
+                    Activity opened = quote;
+                    runOnMainSync(() -> {
+                        View root = opened.getWindow().getDecorView();
+                        var field = (android.widget.EditText) root.findViewById(R.id.twse_quote_code);
+                        check(field != null && code.contentEquals(field.getText()), "Same exact listing on quote screen");
+                        check(containsText(root, "Aucune lecture avant votre action.")
+                                && !findButton(root, "Associer cette clôture à une position locale").isEnabled(),
+                                "Navigation alone never reads or authorizes a position");
+                    });
+                }
+            } finally {
+                removeMonitor(monitor);
+                if (quote != null) { Activity opened = quote; runOnMainSync(opened::finish); }
+                runOnMainSync(research::finish);
+                waitForIdleSync();
+            }
+        }
+    }
+
     private void checkSelectedHistoryFlow() throws Exception {
         Context context = getTargetContext();
         ResearchActivity activity = (ResearchActivity) startActivitySync(
@@ -3331,6 +3367,8 @@ public final class RuntimeSmoke extends Instrumentation {
                     runOnMainSync(() -> {
                         View root = visible.getWindow().getDecorView();
                         check(containsText(root, "Séances : 15") && containsText(root, "Plan indisponible")
+                                && containsText(root, "l’archive TWSE reste descriptive")
+                                && containsText(root, "relisez une clôture admissible")
                                 && !findButton(root, "Associer la clôture à une position").isEnabled()
                                 && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                                 "Automatic raw history is descriptive only");
@@ -4351,6 +4389,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkHonHaiHistoryExport();
             checkTwseLocalHistory();
             checkSelectedHistoryFlow();
+            checkResearchToOfficialQuote();
             checkAssetSearch();
             checkLocalRegistry();
             checkRegistryImportRecovery();

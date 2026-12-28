@@ -74,6 +74,7 @@ public final class ResearchActivity extends Activity {
     private ExportRun activeExport;
     static final String EXPORT_TWSE_LABEL = "Exporter les séances TWSE en JSON";
     static final String LOCAL_TWSE_LABEL = "Analyser les séances TWSE conservées";
+    static final String TWSE_QUOTE_LABEL = "Ouvrir la cotation officielle TWSE";
     record CsvMetadata(String symbol, String currency, String source, boolean adjusted, boolean declaredRaw) {}
     @FunctionalInterface interface HistoryInput { InputStream open() throws IOException; }
     private TextView result;
@@ -139,6 +140,13 @@ public final class ResearchActivity extends Activity {
         content.addView(selectCsv);
         localTwseCode = TwseDailyQuote.codeForRegistryKey(expectedSymbol);
         if (!localTwseCode.isEmpty()) {
+            // Exact selected listing only; opening the quote screen performs no fetch.
+            // That screen owns all freshness, price-basis and position association checks.
+            Button officialQuote = new Button(this);
+            officialQuote.setText(TWSE_QUOTE_LABEL);
+            officialQuote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(
+                    this, "XTAI:" + localTwseCode)));
+            content.addView(officialQuote);
             localTwseStatus = new TextView(this);
             content.addView(localTwseStatus);
             localTwse = new Button(this);
@@ -618,7 +626,12 @@ public final class ResearchActivity extends Activity {
         if (HistorySelection.positionSymbol(data.symbol()).isEmpty())
             report.append("\nPortefeuille : identifiant PLACE:SYMBOLE incompatible avec le format des positions. "
                     + "Cet historique reste consultable. Ne pas déduire un alias de marché.");
-        else if (!data.canAssociatePosition())
+        else if (PriceHistory.TWSE_ARCHIVE_SOURCE.equals(data.source())) {
+            report.append("\nPortefeuille : l’archive TWSE reste descriptive, sans association directe.");
+            if (TwseDailyQuote.isPositionPilot(TwseDailyQuote.codeForRegistryKey(data.symbol())))
+                report.append(" Pour une association manuelle éventuelle, utilisez l’écran de cotation officielle et relisez une clôture admissible.");
+            else report.append(" Ce titre est en consultation seule pour les clôtures officielles.");
+        } else if (!data.canAssociatePosition())
             report.append("\nPortefeuille : une clôture brute documentée est requise. Cet historique reste consultable.");
         if (plan != null) {
             report.append("\n\nCandidat technique expérimental à la clôture")
