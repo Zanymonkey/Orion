@@ -3743,6 +3743,23 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(containsText(screen, "lecture seule") && containsText(screen, hash)
                             && !findButton(screen, "Associer cette clôture à une position locale").isEnabled(),
                             "Cached quote is read-only on the native screen");
+                });
+                check(TwseQuoteActivity.clearCache(context), "Erase from another local operation while quote is visible");
+                waitForIdleSync();
+                runOnMainSync(() -> {
+                    View screen = routed.getWindow().getDecorView();
+                    check(!containsText(screen, hash) && containsText(screen, "Clôture masquée")
+                                    && !findButton(screen, "Associer cette clôture à une position locale").isEnabled(),
+                            "Erasure invalidates the displayed cached quote without a manual refresh");
+                });
+                check(TwseQuoteActivity.withLocalCache(context, "2330", online, today).quote() != null,
+                        "A new explicit synthetic read may refill the cache");
+                waitForIdleSync();
+                runOnMainSync(() -> {
+                    View screen = routed.getWindow().getDecorView();
+                    check(!containsText(screen, hash), "Refill does not silently redisplay the erased read");
+                    check(findButton(screen, "Voir la dernière clôture conservée").performClick()
+                                    && containsText(screen, hash), "An explicit local read displays the new cache");
                     var field = (android.widget.EditText) screen.findViewById(R.id.twse_quote_code);
                     field.setText("2317");
                     check(!containsText(screen, hash), "Editing the code removes the old result");

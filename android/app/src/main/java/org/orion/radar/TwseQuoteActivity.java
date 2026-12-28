@@ -64,6 +64,10 @@ public final class TwseQuoteActivity extends Activity {
     record Fetched(TwseDailyQuote quote, String hash, String text) {}
 
     private TextView archiveSummaryView;
+    private TextView displayedQuote;
+    private Button displayedAssociation;
+    // Main-thread state only: a displayed read belongs to the erase generation.
+    private long displayedRevision = -1;
     private boolean archiveViewActive;
     private final android.os.Handler archiveUi = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable archiveUpdate = () -> {
@@ -92,6 +96,15 @@ public final class TwseQuoteActivity extends Activity {
 
     private void renderArchiveSummary() {
         if (archiveSummaryView != null) archiveSummaryView.setText(archiveSummary(this, Instant.now()));
+        invalidateErasedDisplay();
+    }
+
+    private void invalidateErasedDisplay() {
+        if (displayedRevision < 0 || manualReadCurrent(displayedRevision)) return;
+        displayedRevision = -1;
+        displayedAssociation.setEnabled(false);
+        displayedAssociation.setOnClickListener(null);
+        displayedQuote.setText("Clôture masquée : les données locales ont été effacées ou leur effacement a été demandé. Relire le flux ou la copie locale.");
     }
 
     @Override protected void onResume() {
@@ -184,12 +197,15 @@ public final class TwseQuoteActivity extends Activity {
         associate.setText("Associer cette clôture à une position locale");
         associate.setEnabled(false);
         root.addView(associate);
+        displayedQuote = result;
+        displayedAssociation = associate;
         code.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 associate.setEnabled(false);
                 associate.setOnClickListener(null);
                 analysis.setEnabled(code.isEnabled() && !HistorySelection.historyKeyForCode(s.toString()).isEmpty());
+                displayedRevision = -1;
                 result.setText("");
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -198,10 +214,14 @@ public final class TwseQuoteActivity extends Activity {
             associate.setEnabled(false);
             associate.setOnClickListener(null);
             String symbol = code.getText().toString().trim().toUpperCase(Locale.ROOT);
+            displayedRevision = manualReadRevision();
             String text = cacheText(this, symbol, TwseDailyQuote.marketDate(Instant.now()));
             result.setText(text.isEmpty() ? "Aucune copie locale exploitable pour ce code." : text);
+            if (text.isEmpty()) displayedRevision = -1;
+            invalidateErasedDisplay();
         });
         forget.setOnClickListener(v -> {
+            displayedRevision = -1;
             associate.setEnabled(false);
             associate.setOnClickListener(null);
             result.setText(clearCache(this) ? "Clôtures conservées effacées." : "Effacement non confirmé.");
@@ -214,6 +234,7 @@ public final class TwseQuoteActivity extends Activity {
                 + "\nTransformation : extrait OHLC, date convertie, aucune correction des cours.");
         Linkify.addLinks(attribution, Linkify.WEB_URLS);
         load.setOnClickListener(v -> {
+            displayedRevision = -1;
             associate.setEnabled(false);
             associate.setOnClickListener(null);
             String symbol = code.getText().toString().trim().toUpperCase(Locale.ROOT);
@@ -254,6 +275,7 @@ public final class TwseQuoteActivity extends Activity {
                         result.setText(MANUAL_READ_CANCELLED);
                         return;
                     }
+                    displayedRevision = lease;
                     TwseDailyQuote q = value.quote();
                     if (q != null && q.session().isAfter(TwseDailyQuote.marketDate(Instant.now()))) {
                         result.setText("Date de séance future : vérifier l’horloge et relire le flux.");
