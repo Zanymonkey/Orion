@@ -157,6 +157,7 @@ public final class ResearchActivity extends Activity {
             localTwse.setEnabled(false);
             localTwse.setOnClickListener(v -> {
                 // Recheck because another activity may have erased the cache.
+                invalidateErasedLocalAnalysis();
                 long revision = TwseQuoteActivity.manualReadRevision();
                 if (refreshLocalTwse())
                     readHistory(() -> TwseQuoteActivity.historyInput(
@@ -186,6 +187,7 @@ public final class ResearchActivity extends Activity {
         assessPosition.setText("Associer la clôture à une position");
         assessPosition.setEnabled(false);
         assessPosition.setOnClickListener(v -> {
+            if (invalidateErasedLocalAnalysis()) return;
             if (importedHistory != null && importedHistory.canAssociatePosition()) startActivity(PositionsActivity.forHistory(this, importedHistory));
         });
         content.addView(assessPosition);
@@ -211,6 +213,7 @@ public final class ResearchActivity extends Activity {
         auditDetails = new TextView(this);
         auditDetails.setTextIsSelectable(true);
         auditToggle.setOnClickListener(v -> {
+            if (invalidateErasedLocalAnalysis()) return;
             boolean open = auditDetails.getVisibility() == android.view.View.VISIBLE;
             auditDetails.setVisibility(open ? android.view.View.GONE : android.view.View.VISIBLE);
             auditToggle.setText(open ? AUDIT_LABEL : AUDIT_CLOSE);
@@ -373,6 +376,7 @@ public final class ResearchActivity extends Activity {
 
     // The same confirmation is used by the UI and instrumented consent checks.
     AlertDialog showShareConfirmation() {
+        if (invalidateErasedLocalAnalysis()) return null;
         String snapshot = widgetSnapshot;
         long version = consentVersion;
         if (!refreshShareAvailability(LocalDate.now(ZoneOffset.UTC))) return null;
@@ -380,7 +384,8 @@ public final class ResearchActivity extends Activity {
                 .setMessage("La date de clôture et le statut du dernier calcul seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre, prix, fichier ni source ne sera affiché. Ce n’est pas un suivi automatique.")
                 .setNegativeButton("Annuler", null)
                 .setPositiveButton("Afficher", (dialog, which) -> {
-                    if (version != consentVersion || !snapshot.equals(widgetSnapshot) || !shareSummary.isEnabled() || isFinishing() || isDestroyed()) return;
+                    if (isFinishing() || isDestroyed() || invalidateErasedLocalAnalysis()) return;
+                    if (version != consentVersion || !snapshot.equals(widgetSnapshot) || !shareSummary.isEnabled()) return;
                     if (!refreshShareAvailability(LocalDate.now(ZoneOffset.UTC))) {
                         android.widget.Toast.makeText(this, "Analyse périmée ou date invalide. Réimportez un historique récent.", android.widget.Toast.LENGTH_SHORT).show();
                         return;
@@ -518,7 +523,8 @@ public final class ResearchActivity extends Activity {
         readHistory(source, metadata, timeoutMs, -1);
     }
 
-    private void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs, long localRevision) {
+    // Package-visible so the instrumentation can exercise a stalled cache read with the same lease.
+    void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs, long localRevision) {
         if (activeImport != null || historyPickerPending != 0 || csvMetadataDialog != null
                 || exportPickerPending || isFinishing() || isDestroyed()) return;
         localAnalysisRevision = localRevision;

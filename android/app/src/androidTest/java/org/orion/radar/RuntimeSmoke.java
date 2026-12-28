@@ -3650,6 +3650,10 @@ public final class RuntimeSmoke extends Instrumentation {
                     // button must not launch an import on the next tap.
                     if (code.equals("2454")) {
                         byte[] independent = exported.toByteArray();
+                        var retainedStore = TwseQuoteActivity.cachePrefs(context);
+                        String retainedKey = TwseQuoteActivity.historyKey(code);
+                        String retainedBeforeErase = retainedStore.getString(retainedKey, "");
+                        check(!retainedBeforeErase.isEmpty(), "Synthetic retained history before erasure");
                         runOnMainSync(() -> findButton(screen.getWindow().getDecorView(), ResearchActivity.AUDIT_LABEL).performClick());
                         check(TwseQuoteActivity.clearCache(context), "Erase retained data while screen is open");
                         waitForIdleSync();
@@ -3676,6 +3680,44 @@ public final class RuntimeSmoke extends Instrumentation {
                             check(containsText(root, "RSI 14 / ATR 14") && containsText(root, "Séances : 15"),
                                     "An independently imported document is not revoked by erasing the TWSE cache");
                         });
+
+                        // A stalled local read may ignore interruption and finish after an erase.
+                        // Restore only the synthetic archive to exercise that race, then erase it again.
+                        check(retainedStore.edit().putString(retainedKey, retainedBeforeErase).commit(),
+                                "Restore synthetic cache for in-flight erasure test");
+                        StalledHistory stalled = new StalledHistory(independent);
+                        try {
+                            long revision = TwseQuoteActivity.manualReadRevision();
+                            runOnMainSync(() -> screen.readHistory(() -> stalled, null, 15_000, revision));
+                            check(stalled.started.await(5, java.util.concurrent.TimeUnit.SECONDS),
+                                    "Local history read started before erase");
+                            check(TwseQuoteActivity.clearCache(context), "Erase while a local history read is blocked");
+                            waitForIdleSync();
+                            awaitHistoryImport(screen);
+                            runOnMainSync(() -> {
+                                View root = screen.getWindow().getDecorView();
+                                check(containsText(root, "Analyse locale masquée")
+                                                && !containsText(root, "RSI 14 / ATR 14")
+                                                && !findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled()
+                                                && screen.showShareConfirmation() == null,
+                                        "Erasure releases the UI without exposing the abandoned local result");
+                                screen.readHistory(() -> new ByteArrayInputStream(independent), null);
+                            });
+                            awaitHistoryImport(screen);
+                            stalled.release.countDown();
+                            check(stalled.closed.await(5, java.util.concurrent.TimeUnit.SECONDS),
+                                    "Abandoned local stream closed after release");
+                            SystemClock.sleep(150);
+                            waitForIdleSync();
+                            runOnMainSync(() -> {
+                                View root = screen.getWindow().getDecorView();
+                                check(containsText(root, "RSI 14 / ATR 14")
+                                                && containsText(root, "Séances : 15")
+                                                && !containsText(root, "Analyse locale masquée"),
+                                        "Late erased read cannot overwrite independent import");
+                            });
+                            check(retainedStore.getAll().isEmpty(), "Late local read cannot repopulate erased cache");
+                        } finally { stalled.release.countDown(); }
                     }
                 } finally { runOnMainSync(screen::finish); }
             }
