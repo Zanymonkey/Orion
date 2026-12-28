@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T08:58:53Z",
+  "updated_at": "2026-12-28T11:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-28-ecarx-nasdaq-minimum-bid-notice",
+      "published_at": "2026-12-28T11:00:00Z",
+      "title": "ECARX : notification Nasdaq de non-conformité au cours minimum",
+      "summary": "ECARX annonce le 28 décembre à 06 h ET avoir reçu le 22 décembre une notification Nasdaq pour un cours acheteur de clôture inférieur au seuil réglementaire de 1 USD durant 30 séances consécutives. Le délai de régularisation indiqué expire le 21 juin 2027; le titre doit atteindre au moins 1 USD durant au moins dix séances consécutives, sauf décision contraire du Nasdaq. La cotation se poursuit. Une non-régularisation pourrait réduire l'accès aux capitaux et la liquidité d'un équipementier automobile logiciel et électronique.",
+      "priority": "high",
+      "ticker": "NASDAQ:ECX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/ecarx-announces-receipt-of-nasdaq-minimum-bid-price-notification-and-reaffirms-its-ai-native-compute-strategy-302975193.html",
+        "https://www.sec.gov/Archives/edgar/data/1861974/000162828026081200/a4920-4519x0724_v352xecxxf.htm"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Pas de radiation immédiate; vérifier rétablissement de conformité, éventuel regroupement d'actions, prolongation éventuelle, trésorerie et financement. Aucun effet opérationnel immédiat annoncé."
+    },
+    {
+      "id": "2026-12-28-nvro-greens-creek-final-pilot-assays",
+      "published_at": "2026-12-28T11:00:00Z",
+      "title": "NVRO Metals : résultats finaux du pilote de retraitement de résidus miniers",
+      "summary": "Le 28 décembre à 06 h ET, NVRO publie les analyses finales de son pilote sur des résidus concentrés de la mine Greens Creek de Hecla, réalisé du 11 au 20 août 2026 pendant 202 heures. Selon NVRO, les analyses réalisées par ALS Metallurgy confirment 96 % de récupération de l'argent, aucune perte d'or en solution, extraction du zinc et du cuivre en solution annoncée à 100 %, et réduction de masse du résidu de 72 %. Le résultat réduit une partie du risque technique de valorisation des résidus; des débouchés indirects existent pour les mines et équipements de traitement si le procédé devient commercialement viable. Les rendements ne correspondent pas à des ventes de métaux ni à une validation économique d'une usine industrielle.",
+      "priority": "medium",
+      "ticker": "TSXV:NVRO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/28/3427622/0/en/%CE%BCnvro-continuous-production-demonstration-campaign-success-confirmed-by-independent-laboratory-final-report-issued.html",
+        "https://stockanalysis.com/news/pr/377860-nvro-continuous-production-demonstration-campaign-success-confirmed-by-independent-laboratory-final-report-issued/"
+      ],
+      "horizon": "18 à 60 mois",
+      "risks": "Rapport brut du laboratoire non consulté; vérifier reproductibilité, variabilité des minerais, récupération finale des métaux à partir des solutions, coûts des réactifs et de l'énergie, CAPEX, permis et financement. Risques de dilution, d'illiquidité et de passage à l'échelle; aucune rentabilité démontrée."
+    },
+    {
+      "id": "2026-12-28-daqo-final-litigation-judgment",
+      "published_at": "2026-12-28T10:00:00Z",
+      "title": "Daqo New Energy : jugement définitif limitant un risque contentieux",
+      "summary": "Daqo annonce le 28 décembre à 05 h ET que sa filiale Xinjiang Daqo a reçu un jugement définitif fixant à 25,7 millions CNY les indemnisations et frais d'avocats. Les demandeurs réclamaient 744,9 millions CNY en appel, hors frais additionnels; le précédent jugement de renvoi fixait 3,30 millions CNY. Le risque extrême lié à ce litige est réduit, mais la charge définitive dépasse la condamnation précédente. La société n'anticipe pas d'effet négatif matériel sur ses résultats ou opérations. Le jugement ne change pas directement la demande de polysilicium.",
+      "priority": "medium",
+      "ticker": "NYSE:DQ",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1477641/000110465926140751/tm2632790d1_ex99-1.htm",
+        "https://www.prnewswire.com/news-releases/daqo-new-energys-subsidiary-xinjiang-daqo-provides-update-on-final-judgement-of-its-litigation-event-302975234.html"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Vérifier provisions, paiement effectif, autres contentieux, prix du polysilicium, surcapacités et contraintes commerciales; absence de preuve d'un redressement sectoriel."
+    },
+    {
+      "id": "2026-12-28-tejas-ptpl-bharatnet-three-packages",
+      "published_at": "2026-12-28T09:26:00Z",
+      "title": "Tejas Networks : sélection pour plus de 20 000 routeurs BharatNet",
+      "summary": "Le 28 décembre, Tejas Networks annonce sa sélection par Pratap Technocrats pour fournir plus de 20 000 routeurs, des logiciels de gestion et dix ans de garantie et de maintenance pour trois lots du réseau rural BharatNet III en Inde. Le groupe déclare avoir remporté 11 des 18 lots annoncés. Une lettre d'intention pour trois États avait déjà été évoquée en octobre; les volumes, le partenaire et le périmètre de support sont les précisions nouvelles. Le projet peut soutenir l'activité des équipementiers et de la filière fibre locale, mais le montant propre à Tejas n'est pas publié.",
+      "priority": "medium",
+      "ticker": "NSE:TEJASNET",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/TEJAS2000_28122026150842_Tejas_Networks_and_Pratap_Technocrats__PTPL_.pdf",
+        "https://www.marketsmojo.com/first-bell/announcements/page/6",
+        "https://www.tribuneindia.com/news/business/tejas-networks-and-pratap-technocrats-ptpl-partner-to-deliver-three-bharatnet-phase-iii-router-packages/",
+        "https://secondary-tejas.tejasnetworks.com/wp-content/uploads/2026/10/Q2FY27-Earnings-Call-Presentation.pdf"
+      ],
+      "horizon": "12 à 36 mois; support sur dix ans",
+      "risks": "Vérifier commandes fermes, calendrier, marges, financement du fonds de roulement et encaissements. Ne pas assimiler le contrat global de PTPL à la part de Tejas. Dépendance aux projets publics, dette et pertes; possible recoupement avec la lettre d'intention d'octobre."
+    },
     {
       "id": "2026-12-28-us-cuba-strike-market-risk",
       "published_at": "2026-12-28T08:22:00Z",
@@ -692,61 +750,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Vérifier ventes effectives, remboursement, prix, concurrence et redevances. Impact financier additionnel non chiffré; lancement attendu auparavant, pas une nouvelle autorisation."
-    },
-    {
-      "id": "2026-12-22-statkraft-ireland-renewables-portfolio-sale",
-      "published_at": "2026-12-22T09:00:00Z",
-      "title": "Statkraft : accord de cession de 343 MW d'actifs renouvelables irlandais",
-      "summary": "Statkraft annonce un accord avec Bedrock Power and Infrastructure (fonds iCON) portant sur cinq projets éoliens, solaires et batteries en Irlande. La valeur de l'opération dépasse 3,6 Mds NOK, investissements futurs inclus; ce montant n'est donc pas le produit net de cession. Statkraft conserve des responsabilités de construction et des prestations d'exploitation. Recyclage de capital susceptible de soutenir la flexibilité financière de l'émetteur obligataire et de nouveaux projets.",
-      "priority": "medium",
-      "ticker": "Obligations Statkraft AS / ISIN XS2779792337, XS2631822868",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Statkraft%2Bagrees%2Bsale%2Bof%2B343MW%2Brenewable%2Benergy%2Bportfolio%2Bin%2BIreland/27503756.html",
-        "https://www.statkraft.com/IR/funding-and-credit-rating/"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Vérifier clôture, produit net, dette, coûts de construction, prix de l'électricité, obligations résiduelles et effet réel sur le crédit. Actions Statkraft non cotées; aucune amélioration de notation confirmée."
-    },
-    {
-      "id": "2026-12-22-ress-life-legacy-portfolio-settlement",
-      "published_at": "2026-12-22T08:45:00Z",
-      "title": "Ress Life Investments : accord transactionnel sur le portefeuille historique",
-      "summary": "Le fonds alternatif coté à Copenhague annonce le règlement définitif du litige avec l'acquéreur de son portefeuille historique. La vente se poursuit selon des termes révisés, le fonds conserve 25 % du portefeuille et le seuil de rendement de l'acquéreur passe de 13 % à 11,5 % avec effet au 23 janvier 2025. Le fonds estime l'effet positif sur son actif net à 9,3 M USD, soit environ 4 %. Le règlement réduit l'incertitude juridique, sans garantir une hausse équivalente du cours ni un encaissement immédiat.",
-      "priority": "medium",
-      "ticker": "XCSE:RLAINV / ISIN DK0060315604",
-      "sources": [
-        "https://www.streetinsider.com/Globe+Newswire/Corporate+Announcement+402026+-+Settlement+with+Purchaser+of+Insurance+Portfolio/27503724.html",
-        "https://www.resscapital.com/fund/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier la prochaine valeur liquidative, les flux effectifs du portefeuille, la solvabilité de la contrepartie, les hypothèses actuarielles, les primes et taux d'actualisation, la liquidité du titre. L'effet annoncé est une estimation de valorisation, pas un rendement garanti."
-    },
-    {
-      "id": "2026-12-22-multitude-bond-covenant-amendments-effective",
-      "published_at": "2026-12-22T07:50:00Z",
-      "title": "Multitude : assouplissement effectif des clauses de 100 M€ d'obligations",
-      "summary": "Les porteurs ont approuvé les modifications de l'obligation senior garantie non sécurisée de 100 M€ (ISIN NO0013259747). Le minimum de fonds propres au sens du covenant passe de 18 % à 15 % et un minimum de liquidité de 15 M€ au niveau holding est instauré. Les clauses sont effectives le 22 décembre; une commission de consentement de 1 % du nominal est prévue pour les porteurs éligibles. Flexibilité accrue pour le prêteur, mais protection en capital réduite.",
-      "priority": "medium",
-      "ticker": "XETRA:MULT / ISIN NO0013259747",
-      "sources": [
-        "https://www.streetinsider.com/Globe%2BNewswire/Multitude%2BAG%3A%2BMultitude%2BCapital%2BOyj%2Bannounces%2Bapproval%2Bof%2Bthe%2Bwritten%2Bprocedure%2Bin%2Brelation%2Bto%2Bits%2Boutstanding%2Bbonds%2Bwith%2BISIN%2BNO0013259747/27503681.html",
-        "https://www.globenewswire.com/fr/news-release/2026/12/07/3416528/0/en/multitude-capital-oyj-initiates-written-procedure-in-relation-to-its-outstanding-bonds-with-isin-no0013259747.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier ratios effectifs, liquidité de la holding, pertes de crédit, refinancement et liquidité obligataire. L'assouplissement ne démontre pas à lui seul un défaut imminent."
-    },
-    {
-      "id": "2026-12-22-sap-pigment-exclusive-negotiations",
-      "published_at": "2026-12-22T07:30:00Z",
-      "title": "SAP : négociations exclusives pour acquérir Pigment",
-      "summary": "SAP et Pigment annoncent des négociations exclusives visant l'acquisition de la plateforme de planification d'entreprise native IA. Intégration envisagée de la finance, de la supply chain et des autres fonctions aux outils SAP. Clôture possible au premier semestre 2027, sous conditions. Consolidation potentielle du marché des logiciels de planification; aucun prix communiqué.",
-      "priority": "medium",
-      "ticker": "XETRA:SAP / NYSE:SAP",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/Entering%2Binto%2BExclusive%2BNegotiations%2Bwith%2BPigment%2BShareholders%3A%2BSAP%2Bto%2BAcquire%2BPigment%2Bto%2BDeliver%2BAutonomous%2BEnterprise%2BPlanning/27503655.html"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Accord définitif, consultation sociale, autorisations, prix et rentabilité de la cible inconnus, intégration et rétention des clients."
     }
   ]
 }
