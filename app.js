@@ -295,7 +295,7 @@ function priceImportView(){
  input.onchange=async()=>{const ticket=++revision;out.textContent='Lecture locale…';try{
   const f=input.files[0];if(!f||f.size>PrivateHistory.MAX_BYTES)throw Error('Fichier invalide');
   const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(ticket!==revision||!input.isConnected)return;
-  const now=Date.now(),today=new Date(now).toISOString().slice(0,10),d=PrivateHistory.parse(raw,today),r=PrivateHistory.calculate(d.bars),format=x=>x===null?'indisponible':fmt(x);
+  const now=Date.now(),today=new Date(now).toISOString().slice(0,10),d=PrivateHistory.parse(raw,today),r=PrivateHistory.calculate(d.bars),format=PrivateHistory.formatNumber;
   const lines=[d.symbol+' · '+d.currency,'Source déclarée : '+d.source,d.bars.length+' séances · Dernière séance : '+d.bars.at(-1).date,'Cours : '+format(r.close),'RSI : '+format(r.rsi),'ATR : '+format(r.atr),'MM20 / MM50 : '+format(r.sma20)+' / '+format(r.sma50),'Support / résistance (séances disponibles, hors dernière) : '+format(r.support)+' / '+format(r.resistance)];
   if(PrivateHistory.planAllowed(d,r,now))lines.push('Candidat expérimental : entrée '+format(r.close)+' · SL '+format(r.stop)+' · TP1 '+format(r.tp1)+' · TP2 '+format(r.tp2));else lines.push('Aucun plan affiché : critères techniques, fraîcheur ou ajustement non satisfaits.');
   if(d.twse)lines.push('Archive TWSE brute : consultation descriptive seulement. Séances manquantes possibles ; aucune comparabilité certifiée.');
@@ -306,7 +306,7 @@ function priceImportView(){
    const button=document.createElement('button'),report=document.createElement('article');
    button.textContent='Simuler le backtest local';out.append(button,report);
    button.onclick=()=>{try{const b=PrivateHistory.backtest(d),pct=PrivateHistory.formatPercent,risk=PrivateHistory.riskMetrics(b.equity),summary=PrivateHistory.tradeSummary(b.trades);
-    const ratio=x=>x===null?'indisponible':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4,notation:Math.abs(x)>1e6||(Math.abs(x)>0&&Math.abs(x)<1e-4)?'scientific':'standard'}).format(x);
+    const ratio=PrivateHistory.formatNumber;
     report.replaceChildren();const values=['Capital fictif : 10 000 '+d.currency+' · risque brut 1 % · frais 0,1 % par opération',
      'Fenêtre simulée : '+d.bars[60].date+' → '+d.bars.at(-1).date+' ('+b.observations+' séances)',
      'Rendement net simulé : '+pct(b.return_fraction),'Référence achat-conservation (frais inclus) : '+pct(b.benchmark_fraction),

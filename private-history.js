@@ -111,11 +111,16 @@ const PrivateHistory = (function historyFactory(){
    winRate:trades.length?wins/trades.length:null,
    profitFactor:grossLoss>0&&Number.isFinite(grossProfit/grossLoss)?grossProfit/grossLoss:null};
  }
+ function formatNumber(value){
+  if(!Number.isFinite(value))return "indisponible";
+  const a=Math.abs(value);
+  return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:4,notation:a>1e6||(a>0&&a<1e-4)?"scientific":"standard"}).format(value);
+ }
  function formatPercent(value){
   if(!Number.isFinite(value))return "indisponible";
   const a=Math.abs(value);
   return new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:4,notation:a>1e6||(a>0&&a<1e-6)?"scientific":"standard"}).format(value);
  }
- return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,formatPercent};
+ return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,formatNumber,formatPercent};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;
