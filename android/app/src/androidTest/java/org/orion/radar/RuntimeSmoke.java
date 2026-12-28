@@ -3521,13 +3521,15 @@ public final class RuntimeSmoke extends Instrumentation {
                             try {
                                 check(localStore.edit().remove(localKey).commit(), "Simulate an independent local removal");
                                 var afterRemoval = localStore.getAll();
+                                waitForIdleSync();
                                 runOnMainSync(() -> {
                                     View screen = full.getWindow().getDecorView();
-                                    check(findButton(screen, "Relire les archives locales (hors connexion)").performClick()
-                                                    && containsText(screen, "MediaTek (manuel) : 0")
+                                    check(containsText(screen, "MediaTek (manuel) : 0")
                                                     && containsText(screen, "TSMC : 15 · ancien")
                                                     && containsText(screen, "Hon Hai : 15 · ancien"),
-                                            "Explicit local refresh reflects a removed archive without hiding the others");
+                                            "Foreground archive view reacts to removal without hiding the others");
+                                    check(findButton(screen, "Relire les archives locales (hors connexion)").performClick(),
+                                            "Explicit local refresh remains available");
                                 });
                                 check(afterRemoval.equals(localStore.getAll())
                                                 && collectBefore == TwseArchiveRefresh.enabled(context),
@@ -3539,11 +3541,11 @@ public final class RuntimeSmoke extends Instrumentation {
                             ActivityMonitor researchMonitor = addMonitor(ResearchActivity.class.getName(), null, false);
                             Activity openedResearch = null;
                             try {
+                                waitForIdleSync();
                                 runOnMainSync(() -> {
                                     View screen = full.getWindow().getDecorView();
-                                    check(findButton(screen, "Relire les archives locales (hors connexion)").performClick()
-                                                    && containsText(screen, "MediaTek (manuel) : 15 · ancien"),
-                                            "Local refresh displays the restored archive");
+                                    check(containsText(screen, "MediaTek (manuel) : 15 · ancien"),
+                                            "Foreground view displays the restored archive without a manual refresh");
                                     check(findButton(screen, "Analyser un historique autorisé pour ce code").performClick(),
                                             "Open research for the last selected listing");
                                 });
@@ -3556,6 +3558,20 @@ public final class RuntimeSmoke extends Instrumentation {
                                                     && containsText(screen, "15 / 250")
                                                     && findButton(screen, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled(),
                                             "Native research receives the exact MediaTek listing and usable local history");
+                                    check(findButton(screen, ResearchActivity.LOCAL_TWSE_LABEL).performClick(),
+                                            "Calculate directly from the selected local archive");
+                                });
+                                awaitHistoryImport((ResearchActivity) selectedResearch);
+                                runOnMainSync(() -> {
+                                    View screen = selectedResearch.getWindow().getDecorView();
+                                    check(containsText(screen, "XTAI:2454 · TWD")
+                                                    && containsText(screen, "Séances : 15")
+                                                    && containsText(screen, "RSI 14 / ATR 14")
+                                                    && containsText(screen, "Plan indisponible")
+                                                    && !containsText(screen, "Backtest historique")
+                                                    && !findButton(screen, "Associer la clôture à une position").isEnabled()
+                                                    && !findButton(screen, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                                            "Widget route computes descriptive MediaTek analysis without enabling trading features");
                                 });
                             } finally {
                                 removeMonitor(researchMonitor);
