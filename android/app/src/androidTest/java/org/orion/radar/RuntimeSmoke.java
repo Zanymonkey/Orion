@@ -3649,7 +3649,10 @@ public final class RuntimeSmoke extends Instrumentation {
                     // Simulate another screen deleting local data: the stale enabled
                     // button must not launch an import on the next tap.
                     if (code.equals("2454")) {
+                        byte[] independent = exported.toByteArray();
+                        runOnMainSync(() -> findButton(screen.getWindow().getDecorView(), ResearchActivity.AUDIT_LABEL).performClick());
                         check(TwseQuoteActivity.clearCache(context), "Erase retained data while screen is open");
+                        waitForIdleSync();
                         runOnMainSync(() -> {
                             View root = screen.getWindow().getDecorView();
                             var button = findButton(root, ResearchActivity.LOCAL_TWSE_LABEL);
@@ -3657,6 +3660,21 @@ public final class RuntimeSmoke extends Instrumentation {
                             check(!button.isEnabled() && containsText(root, "0 / 250")
                                             && !findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
                                     "Refresh readiness on tap after another screen clears the cache");
+                            check(!containsText(root, "RSI 14 / ATR 14")
+                                            && !containsText(root, "Séances : 15")
+                                            && containsText(root, "Analyse locale masquée")
+                                            && !findButton(root, "Associer la clôture à une position").isEnabled()
+                                            && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                                    "Erasure also invalidates the displayed analysis and audit");
+                            screen.readHistory(() -> new java.io.ByteArrayInputStream(independent), null);
+                        });
+                        awaitHistoryImport(screen);
+                        check(TwseQuoteActivity.clearCache(context), "Erase cache again after a separate synthetic file import");
+                        waitForIdleSync();
+                        runOnMainSync(() -> {
+                            View root = screen.getWindow().getDecorView();
+                            check(containsText(root, "RSI 14 / ATR 14") && containsText(root, "Séances : 15"),
+                                    "An independently imported document is not revoked by erasing the TWSE cache");
                         });
                     }
                 } finally { runOnMainSync(screen::finish); }

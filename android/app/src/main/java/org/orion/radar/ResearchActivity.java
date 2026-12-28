@@ -61,8 +61,11 @@ public final class ResearchActivity extends Activity {
     private Button localTwse;
     private TextView localTwseStatus;
     private String localTwseCode;
+    // Only analysis read directly from the retained cache belongs to its erase generation.
+    private long localAnalysisRevision = -1;
     private final SharedPreferences.OnSharedPreferenceChangeListener historyChanges = (store, key) -> {
         if (key == null || TwseQuoteActivity.historyKey(localTwseCode).equals(key)) refreshLocalTwse();
+        invalidateErasedLocalAnalysis();
     };
     private Button exportTwse;
     private TextView exportStatus;
@@ -154,9 +157,11 @@ public final class ResearchActivity extends Activity {
             localTwse.setEnabled(false);
             localTwse.setOnClickListener(v -> {
                 // Recheck because another activity may have erased the cache.
+                long revision = TwseQuoteActivity.manualReadRevision();
                 if (refreshLocalTwse())
                     readHistory(() -> TwseQuoteActivity.historyInput(
-                            this, localTwseCode, TwseDailyQuote.marketDate(java.time.Instant.now())), null);
+                            this, localTwseCode, TwseDailyQuote.marketDate(java.time.Instant.now())), null,
+                            IMPORT_TIMEOUT_MS, revision);
             });
             content.addView(localTwse);
             TextView historyHelp = new TextView(this);
@@ -237,12 +242,28 @@ public final class ResearchActivity extends Activity {
         super.onResume();
         if (localTwse != null) TwseQuoteActivity.cachePrefs(this).registerOnSharedPreferenceChangeListener(historyChanges);
         refreshLocalTwse();
+        invalidateErasedLocalAnalysis();
         refreshShareAvailability(LocalDate.now(ZoneOffset.UTC));
     }
 
     @Override protected void onPause() {
         if (localTwse != null) TwseQuoteActivity.cachePrefs(this).unregisterOnSharedPreferenceChangeListener(historyChanges);
         super.onPause();
+    }
+
+    private boolean invalidateErasedLocalAnalysis() {
+        if (localAnalysisRevision < 0 || TwseQuoteActivity.manualReadCurrent(localAnalysisRevision)) return false;
+        localAnalysisRevision = -1;
+        String message = "Analyse locale masquée : les archives TWSE ont été effacées ou leur effacement a été demandé. Relire explicitement les archives.";
+        if (activeImport != null) cancelImport(message);
+        consentVersion++;
+        importedHistory = null;
+        widgetSnapshot = "";
+        shareSummary.setEnabled(false);
+        assessPosition.setEnabled(false);
+        setAudit(null);
+        result.setText(message);
+        return true;
     }
 
     private boolean refreshLocalTwse() {
@@ -494,8 +515,14 @@ public final class ResearchActivity extends Activity {
     }
 
     void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs) {
+        readHistory(source, metadata, timeoutMs, -1);
+    }
+
+    private void readHistory(HistoryInput source, CsvMetadata metadata, long timeoutMs, long localRevision) {
         if (activeImport != null || historyPickerPending != 0 || csvMetadataDialog != null
                 || exportPickerPending || isFinishing() || isDestroyed()) return;
+        localAnalysisRevision = localRevision;
+        if (invalidateErasedLocalAnalysis()) return;
         ImportRun run = new ImportRun();
         activeImport = run;
         consentVersion++;
@@ -551,6 +578,7 @@ public final class ResearchActivity extends Activity {
             ui.post(() -> {
                 if (activeImport != run || isDestroyed() || isFinishing()) return;
                 finishImport(run);
+                if (invalidateErasedLocalAnalysis()) return;
                 result.setText(message);
                 setAudit(audit);
                 importedHistory = history;
@@ -579,6 +607,7 @@ public final class ResearchActivity extends Activity {
     private void cancelImport(String message) {
         ImportRun run = activeImport;
         if (run == null) return;
+        localAnalysisRevision = -1;
         finishImport(run);
         run.task.cancel(true);
         result.setText(message);
