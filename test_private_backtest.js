@@ -19,6 +19,10 @@ for(const price_basis of [null,false,0,[],{},'other']){
  const unknown=data(flat,{price_basis});check(!H.backtestAllowed(unknown),'explicit unknown basis blocks simulation');
  let failed=false;try{H.backtest(unknown)}catch{failed=true}check(failed,'engine rejects explicit unknown basis');
 }
+const tiny=data(g.map(b=>({...b,open:b.open*1e-20,high:b.high*1e-20,low:b.low*1e-20,close:b.close*1e-20})));
+check(H.calculate(tiny.bars.slice(0,60)).candidate,'tiny fixture candidate');
+let quantityRejected=false;try{H.backtest(tiny)}catch(e){quantityRejected=e.message.includes('Quantité hors plage numérique')}
+check(quantityRejected,'inexact simulated whole-unit quantity refused');
 const flatRisk=H.riskMetrics(r.equity);
 check(flatRisk.volatility===0&&flatRisk.downside===0&&flatRisk.sharpe===null&&flatRisk.sortino===null,'flat risk ratios undefined');
 const mixed=H.riskMetrics([100,110,99]);

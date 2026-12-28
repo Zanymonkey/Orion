@@ -20,6 +20,8 @@ def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
                 target=plan["targets"][0]
                 if stop<entry<target and (target-entry)/(entry-stop)>=2:
                     units=min(int(finite(cash*risk_fraction/(entry-stop))),int(finite(cash/(entry*(1+fee)))))
+                    if not 0 <= units <= 9_007_199_254_740_991:
+                        raise ValueError("Simulated quantity outside exact whole-unit range")
                     if units:
                         cost=finite(units*entry*(1+fee))
                         cash-=cost
