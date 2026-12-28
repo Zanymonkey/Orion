@@ -2879,6 +2879,24 @@ public final class RuntimeSmoke extends Instrumentation {
                 SystemClock.sleep(250);
                 check(manager.getActiveNotifications().length == 0, "Cancelled notification path never posts");
             }
+            // A cancellation observed after cursor persistence or just before the
+            // platform post leaves the publication consumed, without replay.
+            for (int allowedChecks : new int[]{2, 3}) {
+                Instant candidate = now.minusSeconds(7 - allowedChecks);
+                var cancelled = java.util.List.of(new AlertPolicy.PriorityAlert(
+                        "fixture-cancelled-" + allowedChecks, candidate, "Synthetic stopped delivery"));
+                checks.set(0);
+                LocalAlertNotifications.afterFeed(context, now, cancelled,
+                        () -> checks.incrementAndGet() <= allowedChecks);
+                check(checks.get() == allowedChecks + 1, "Reached late cancellation guard");
+                check(candidate.toString().equals(notifyPrefs.getString("seen_publication", "")),
+                        "Committed cursor remains monotonic after cancellation");
+                SystemClock.sleep(250);
+                check(manager.getActiveNotifications().length == 0, "Late cancellation does not post");
+                LocalAlertNotifications.afterFeed(context, now, cancelled);
+                SystemClock.sleep(250);
+                check(manager.getActiveNotifications().length == 0, "Cancelled committed publication never replays");
+            }
             PublicAlertInbox.accept(context, data, now);
             check(awaitNotifications(manager, 1), "Eligible high alerts give one Android notification");
             var notice = manager.getActiveNotifications()[0].getNotification();

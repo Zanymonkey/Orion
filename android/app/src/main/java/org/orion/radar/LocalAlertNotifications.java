@@ -122,10 +122,10 @@ final class LocalAlertNotifications {
         Instant now = Instant.now();
         AlertPolicy.Batch batch = AlertPolicy.batch(cursor(p, now), date, alerts, now);
         if (batch == null) return;
-        // Do not consume a publication if cancellation is observed before the commit.
-        if (!current.getAsBoolean()) return;
-        // Persist the newest eligible publication once, before posting the batch.
-        if (!p.edit().putString(SEEN, batch.newest().toString()).commit() || !allowed(c)) return;
+        // Persist before delivery; a stopped run cannot post after a completed
+        // commit, and a committed cursor is never rolled back to replay the batch.
+        if (!AlertPolicy.persistForDelivery(current,
+                () -> p.edit().putString(SEEN, batch.newest().toString()).commit()) || !allowed(c)) return;
         NotificationManager m = c.getSystemService(NotificationManager.class);
         // Keep the existing no-replay policy if the system or channel blocks delivery.
         if (!channelAllowed(m)) return;
@@ -147,7 +147,10 @@ final class LocalAlertNotifications {
             for (String line : batch.titles()) digest.addLine(line);
             notice.setContentTitle("ORION · " + batch.count() + " alertes prioritaires").setStyle(digest);
         }
-        try { m.notify(NOTICE_ID, notice.build()); }
+        Notification prepared = notice.build();
+        // Building the notification and reading platform settings may take time.
+        if (!current.getAsBoolean()) return;
+        try { m.notify(NOTICE_ID, prepared); }
         catch (SecurityException ignored) { /* permission may have changed during refresh */ }
     }
 }

@@ -73,6 +73,12 @@ final class AlertPolicy {
                 Collections.unmodifiableList(new ArrayList<>(titles)));
     }
 
+    // Once persisted, a cursor is never rolled back, even if delivery is cancelled.
+    static boolean persistForDelivery(java.util.function.BooleanSupplier current,
+                                      java.util.function.BooleanSupplier persist) {
+        return current.getAsBoolean() && persist.getAsBoolean() && current.getAsBoolean();
+    }
+
     // Invalid local consent state must not cause replay or invalidate a good bulletin.
     static Cursor cursor(Object sinceValue, Object seenValue, Instant now) {
         if (!(sinceValue instanceof String sinceText) || !(seenValue instanceof String seenText) || now == null) return null;
