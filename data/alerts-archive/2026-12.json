@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-intel-china-crescent-island-commitments",
+      "published_at": "2026-12-22T06:32:00Z",
+      "title": "Intel : engagements d'achat potentiels de puces IA en Chine, selon Reuters",
+      "summary": "Reuters rapporte le 22 décembre, citant trois sources informées, que de grands groupes chinois s'intéressent à Crescent Island (GPU D-Series). Une source évoque plus de 2 millions de puces pour ByteDance, Alibaba et Tencent, soit 16–22 Mds USD d'engagements estimés selon les prix rapportés; la fermeté des commandes n'est pas établie. La production de masse serait visée au T2 2027. Possible diversification de l'offre de puces d'inférence face à Nvidia et aux restrictions américaines. Intel n'a pas confirmé les clients ni les volumes.",
+      "priority": "high",
+      "ticker": "NASDAQ:INTC / NASDAQ:NVDA",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Exclusive-Intel%2Bwins%2Bmajor%2BChina%2BAI%2Bchip%2Bcommitments%2Bas%2BNvidia%2Bfalters/27503615.html",
+        "https://www.calcalistech.com/ctechnews/article/5ktcs698b"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Informations anonymes, engagements non assimilables à des ventes, divergence sur le statut des commandes; licences d'exportation, capacité, prix, rendement, concurrence locale et marges. Vérifier contrats fermes, autorisations, calendrier de production et revenus reconnus. Le commentaire antérieur du dirigeant sur un client non identifié ne confirme pas ces nouveaux chiffres."
+    },
+    {
       "id": "2026-12-22-alpet-financial-restructuring-agreements",
       "published_at": "2026-12-22T06:30:00Z",
       "title": "Pet Service Holding : accords de restructuration pour restaurer les fonds propres",
