@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-civinity-pinoy385-acquisition",
+      "published_at": "2026-12-22T06:55:00Z",
+      "title": "Civinity : acquisition de 51 % de Pinoy 385, exposition obligataire",
+      "summary": "Communiqué du 22 décembre : acquisition de 51 % de Pinoy 385 pour 10,7 M EUR, signée et clôturée le 21 décembre. La cible de recrutement international en Croatie et Slovénie a réalisé 13,49 M EUR de chiffre d'affaires et 3,3 M EUR d'EBITDA en 2025, selon Civinity. Le groupe annonce une base pro forma 2026 d'environ 180 M EUR de revenus et 18 M EUR d'EBITDA incluant aussi Stell. Accès à la main-d'œuvre qualifiée et diversification des revenus, mais effet sur le crédit dépendant du financement et de la conversion en trésorerie.",
+      "priority": "medium",
+      "ticker": "NASDAQ VILNIUS:CIVB100029A / ISIN LT0000134413",
+      "sources": [
+        "https://www.streetinsider.com/Globe+Newswire/Civinity+acquires+51%25+stake+in+major+Croatian+recruitment+company+Pinoy+385/27503625.html",
+        "https://view.news.eu.nasdaq.com/view?id=bc38a7e7a56a80e6159da9dfeba90fe99&lang=en&src=notices",
+        "https://view.news.eu.nasdaq.com/view?id=b95144b45826ea1eb9b018dae2c8b2df1&lang=en&src=listed"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Financement exact, endettement consolidé, couverture du service de la dette, intégration, droit du travail et immigration. Pro forma non assimilable à des résultats audités; vérifier les prochains comptes et la liquidité de l'obligation."
+    },
+    {
       "id": "2026-12-22-nib-cyber-incidents",
       "published_at": "2026-12-22T06:41:00Z",
       "title": "nib Group : deux incidents cyber distincts",

@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:58:50Z",
+  "updated_at": "2026-12-28T06:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-28-integroup-192a-fy2027-guidance-raise",
+      "published_at": "2026-12-28T06:30:00Z",
+      "title": "Integroup : bénéfice opérationnel annuel prévu presque doublé, dividende prévisionnel doublé",
+      "summary": "Le 28 décembre 2026 à 15 h 30 JST (06 h 30 UTC, selon la liste des publications), le spécialiste japonais des fusions-acquisitions de PME a relevé ses prévisions pour l'exercice clos en mai 2027 : CA de 2 093 à 2 481 millions JPY (+18,5 %), bénéfice opérationnel de 306 à 607 millions (+98,3 % selon le communiqué), bénéfice net de 218 à 432 millions (+98,1 %), dividende de 50 à 100 JPY par action. Au premier semestre, le CA progresse de 134,7 % à 1 460 millions JPY. La part accrue des transactions de taille moyenne et importante améliore le levier opérationnel. Signal favorable pour l'intermédiation en transmission de PME japonaises, sans preuve de reprise générale du secteur.",
+      "priority": "high",
+      "ticker": "TSE:192A",
+      "sources": [
+        "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261228/20261225504015.pdf",
+        "https://tdnet-pdf.kabutan.jp/20261228/140120261225503924.pdf",
+        "https://rehearsal.neostage.co.jp/MarketsBoard/FB00100.action%3Bjsessionid%3D0B15B99FAC6F4531B1A681F0121C451B"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Commissions irrégulières et dépendance aux grosses transactions, faible liquidité potentielle de la microcapitalisation, concurrence, taux de conclusion des dossiers et valorisation. Vérifier la récurrence des marges, le carnet de mandats, les encaissements et la réalisation du dividende. Le communiqué est daté et recoupé avec les résultats semestriels; l'heure provient d'une liste tierce et les métadonnées d'indexation sont incohérentes."
+    },
     {
       "id": "2026-12-28-vm-sk-hynix-equipment-contract-45350m-krw",
       "published_at": "2026-12-28T05:19:00Z",
@@ -727,21 +742,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Inflation énergétique, trajectoire de taux de la BoE, révisions statistiques, recettes et émissions de dette. La révision du PIB est modeste; la réaction des marchés n'est pas certaine."
-    },
-    {
-      "id": "2026-12-22-civinity-pinoy385-acquisition",
-      "published_at": "2026-12-22T06:55:00Z",
-      "title": "Civinity : acquisition de 51 % de Pinoy 385, exposition obligataire",
-      "summary": "Communiqué du 22 décembre : acquisition de 51 % de Pinoy 385 pour 10,7 M EUR, signée et clôturée le 21 décembre. La cible de recrutement international en Croatie et Slovénie a réalisé 13,49 M EUR de chiffre d'affaires et 3,3 M EUR d'EBITDA en 2025, selon Civinity. Le groupe annonce une base pro forma 2026 d'environ 180 M EUR de revenus et 18 M EUR d'EBITDA incluant aussi Stell. Accès à la main-d'œuvre qualifiée et diversification des revenus, mais effet sur le crédit dépendant du financement et de la conversion en trésorerie.",
-      "priority": "medium",
-      "ticker": "NASDAQ VILNIUS:CIVB100029A / ISIN LT0000134413",
-      "sources": [
-        "https://www.streetinsider.com/Globe+Newswire/Civinity+acquires+51%25+stake+in+major+Croatian+recruitment+company+Pinoy+385/27503625.html",
-        "https://view.news.eu.nasdaq.com/view?id=bc38a7e7a56a80e6159da9dfeba90fe99&lang=en&src=notices",
-        "https://view.news.eu.nasdaq.com/view?id=b95144b45826ea1eb9b018dae2c8b2df1&lang=en&src=listed"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Financement exact, endettement consolidé, couverture du service de la dette, intégration, droit du travail et immigration. Pro forma non assimilable à des résultats audités; vérifier les prochains comptes et la liquidité de l'obligation."
     }
   ]
 }
