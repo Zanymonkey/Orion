@@ -105,8 +105,18 @@ final class PublicAlertInbox {
         accept(context, data, now, () -> true);
     }
 
-    static synchronized void accept(Context context, JSONObject data, Instant now, BooleanSupplier current)
+    static void accept(Context context, JSONObject data, Instant now, BooleanSupplier current)
             throws JSONException {
+        accept(context, data, now, current, LocalAlertNotifications::afterFeed);
+    }
+
+    @FunctionalInterface interface Delivery {
+        void post(Context context, Instant date, List<AlertPolicy.PriorityAlert> alerts, BooleanSupplier current);
+    }
+
+    // Package-private delivery seam for deterministic offline failure tests.
+    static synchronized void accept(Context context, JSONObject data, Instant now, BooleanSupplier current,
+                                    Delivery delivery) throws JSONException {
         if (!current.getAsBoolean()) return;
         SharedPreferences store = prefs(context);
         Bulletin bulletin = parse(data, now, WIRE_LIMIT);
@@ -137,7 +147,11 @@ final class PublicAlertInbox {
         }
         // A commit already in progress may finish after cancellation. Keep that valid
         // cache, but leave the notification cursor untouched if cancellation is observed.
-        if (current.getAsBoolean()) LocalAlertNotifications.afterFeed(context, bulletin.date(), priority, current);
+        // The bulletin has committed. A platform delivery exception is not a
+        // network/cache failure, and must not relabel this valid copy as failed.
+        // Never roll back the notification cursor or retry a platform post here.
+        PublicFeedCycle.run(current, stage -> android.util.Log.w("ORION", "Public alert delivery failed"),
+                () -> delivery.post(context, bulletin.date(), priority, current));
     }
 
     static void refreshFailed(Context context) {
