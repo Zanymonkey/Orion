@@ -126,8 +126,12 @@ public final class TwseQuoteActivity extends Activity {
             shortcuts.add(shortcut);
             root.addView(shortcut);
         }
-        label(root, "Archives privées · état à l’ouverture ou après une action locale");
+        label(root, "Archives privées · état à l’ouverture ou après actualisation locale");
         archiveSummaryView = label(root, "");
+        Button refreshArchives = new Button(this);
+        refreshArchives.setText("Relire les archives locales (hors connexion)");
+        refreshArchives.setOnClickListener(v -> renderArchiveSummary());
+        root.addView(refreshArchives);
         Button settings = new Button(this);
         settings.setText("Réglages de collecte et du widget");
         settings.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)

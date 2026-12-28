@@ -3514,9 +3514,60 @@ public final class RuntimeSmoke extends Instrumentation {
                                 check(findButton(screen, "Réglages de collecte et du widget") != null,
                                         "Direct route preserves access to collection and widget settings");
                             });
+                            var localStore = TwseQuoteActivity.cachePrefs(context);
+                            String localKey = TwseQuoteActivity.historyKey("2454");
+                            String savedLocal = localStore.getString(localKey, "");
+                            check(!savedLocal.isEmpty(), "Synthetic third archive present before local refresh");
+                            try {
+                                check(localStore.edit().remove(localKey).commit(), "Simulate an independent local removal");
+                                var afterRemoval = localStore.getAll();
+                                runOnMainSync(() -> {
+                                    View screen = full.getWindow().getDecorView();
+                                    check(findButton(screen, "Relire les archives locales (hors connexion)").performClick()
+                                                    && containsText(screen, "MediaTek (manuel) : 0")
+                                                    && containsText(screen, "TSMC : 15 · ancien")
+                                                    && containsText(screen, "Hon Hai : 15 · ancien"),
+                                            "Explicit local refresh reflects a removed archive without hiding the others");
+                                });
+                                check(afterRemoval.equals(localStore.getAll())
+                                                && collectBefore == TwseArchiveRefresh.enabled(context),
+                                        "Local refresh does not write archives or enable collection");
+                            } finally {
+                                check(localStore.edit().putString(localKey, savedLocal).commit(),
+                                        "Restore synthetic third archive");
+                            }
+                            ActivityMonitor researchMonitor = addMonitor(ResearchActivity.class.getName(), null, false);
+                            Activity openedResearch = null;
+                            try {
+                                runOnMainSync(() -> {
+                                    View screen = full.getWindow().getDecorView();
+                                    check(findButton(screen, "Relire les archives locales (hors connexion)").performClick()
+                                                    && containsText(screen, "MediaTek (manuel) : 15 · ancien"),
+                                            "Local refresh displays the restored archive");
+                                    check(findButton(screen, "Analyser un historique autorisé pour ce code").performClick(),
+                                            "Open research for the last selected listing");
+                                });
+                                openedResearch = waitForMonitorWithTimeout(researchMonitor, 10_000);
+                                check(openedResearch instanceof ResearchActivity, "Widget route reaches native research");
+                                Activity selectedResearch = openedResearch;
+                                runOnMainSync(() -> {
+                                    View screen = selectedResearch.getWindow().getDecorView();
+                                    check(containsText(screen, "Identité déclarée sélectionnée : XTAI:2454")
+                                                    && containsText(screen, "15 / 250")
+                                                    && findButton(screen, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled(),
+                                            "Native research receives the exact MediaTek listing and usable local history");
+                                });
+                            } finally {
+                                removeMonitor(researchMonitor);
+                                if (openedResearch != null) {
+                                    Activity opened = openedResearch;
+                                    runOnMainSync(opened::finish);
+                                    waitForIdleSync();
+                                }
+                            }
                             check(beforeOpen.equals(TwseQuoteActivity.cachePrefs(context).getAll())
                                             && collectBefore == TwseArchiveRefresh.enabled(context),
-                                    "Opening and selecting does not alter archives or collection consent");
+                                    "Opening, selecting and refreshing do not alter archives or collection consent");
                         } finally { runOnMainSync(full::finish); waitForIdleSync(); }
                         var archive = TwseQuoteActivity.cachePrefs(context);
                         String thirdKey = TwseQuoteActivity.historyKey("2454");
