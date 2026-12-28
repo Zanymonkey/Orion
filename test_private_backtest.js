@@ -34,6 +34,15 @@ const maximum=H.riskMetrics([1,Number.MAX_VALUE,1]);close(maximum.volatility/Num
 for(const bad of [null,[],[1,2],[1,0,2],[1,NaN,2],[1,Infinity,2],[Number.MIN_VALUE,Number.MAX_VALUE,1],Array(2001).fill(1)])
  check(H.riskMetrics(bad)===null,'invalid equity refused');
 check(H.riskMetrics(stop.equity)!==null,'risk of actual synthetic stop simulation');
+check(H.formatNumber(0)==='0','zero number');
+check(H.formatNumber(12.34567)==='12,3457','ordinary number rounding');
+check(H.formatNumber(0.0001)==='0,0001','number threshold');
+check(H.formatNumber(1e-20)!==H.formatNumber(0),'tiny positive price not displayed as zero');
+check(H.formatNumber(-1e-20).startsWith('-')&&H.formatNumber(-1e-20)!=='-0','tiny negative sign');
+check(H.formatNumber(Number.MIN_VALUE)!=='0','subnormal number');
+check(!/∞|Infinity/.test(H.formatNumber(Number.MAX_VALUE)),'largest finite number');
+check([null,undefined,NaN,Infinity,-Infinity,'0.1'].every(v=>H.formatNumber(v)==='indisponible'),'invalid number unavailable');
+check(H.formatNumber(H.calculate(tiny.bars.slice(0,60)).close)!==H.formatNumber(0),'real technical calculation display');
 check(H.formatPercent(Infinity)==='indisponible','nonfinite percent');
 check(!/[∞]|Infinity/.test(H.formatPercent(Number.MAX_VALUE)),'largest finite percentage');
 check(H.formatPercent(1e-10)!==H.formatPercent(0),'tiny nonzero percentage not rounded to zero');
