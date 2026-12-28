@@ -54,6 +54,13 @@ public final class TwseQuoteActivity extends Activity {
     private static final int MAX_BYTES = 1_000_000;
     private static final String ERROR = "Impossible de lire l’export officiel TWSE. Réessaie plus tard.";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    // Shared across screens, guarded by the same monitor as cache writes and erase.
+    private static long eraseRevision;
+    private static final String MANUAL_READ_CANCELLED =
+            "Lecture annulée : les clôtures ont été effacées ou la lecture a été interrompue. Relire le flux.";
+
+    static synchronized long manualReadRevision() { return eraseRevision; }
+    static synchronized boolean manualReadCurrent(long lease) { return lease == eraseRevision; }
     record Fetched(TwseDailyQuote quote, String hash, String text) {}
 
     @Override public void onCreate(Bundle state) {
@@ -151,9 +158,13 @@ public final class TwseQuoteActivity extends Activity {
             cached.setEnabled(false);
             forget.setEnabled(false);
             result.setText("Lecture de la dernière séance disponible…");
+            final long lease = manualReadRevision();
             worker.execute(() -> {
-                Fetched online = lookup(symbol, TwseQuoteActivity::fetch, Clock.systemUTC());
-                Fetched value = withLocalCache(this, symbol, online, TwseDailyQuote.marketDate(Instant.now()));
+                Fetched online = manualReadCurrent(lease)
+                        ? lookup(symbol, TwseQuoteActivity::fetch, Clock.systemUTC())
+                        : failure(MANUAL_READ_CANCELLED);
+                Fetched value = withLocalCache(this, symbol, online,
+                        TwseDailyQuote.marketDate(Instant.now()), lease);
                 OrionWidget.renderAll(this);
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
@@ -163,6 +174,10 @@ public final class TwseQuoteActivity extends Activity {
                     analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
                     cached.setEnabled(true);
                     forget.setEnabled(true);
+                    if (!manualReadCurrent(lease)) {
+                        result.setText(MANUAL_READ_CANCELLED);
+                        return;
+                    }
                     TwseDailyQuote q = value.quote();
                     if (q != null && q.session().isAfter(TwseDailyQuote.marketDate(Instant.now()))) {
                         result.setText("Date de séance future : vérifier l’horloge et relire le flux.");
@@ -171,7 +186,8 @@ public final class TwseQuoteActivity extends Activity {
                     if (q == null || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) return;
                     associate.setEnabled(true);
                     associate.setOnClickListener(button -> {
-                        if (!symbol.equals(code.getText().toString().trim().toUpperCase(Locale.ROOT))
+                        if (!manualReadCurrent(lease)
+                                || !symbol.equals(code.getText().toString().trim().toUpperCase(Locale.ROOT))
                                 || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) {
                             associate.setEnabled(false);
                             result.setText("Relire la séance pour ce code avant association.");
@@ -182,6 +198,13 @@ public final class TwseQuoteActivity extends Activity {
                                         + " TWD non ajustés. Vérifier que les prix d’entrée, stop et objectif sont sur la même base. "
                                         + "Aucune mise à jour avant enregistrement explicite de la position.")
                                 .setNegativeButton("Annuler", null).setPositiveButton("Continuer", (dialog, which) -> {
+                                    if (!manualReadCurrent(lease)
+                                            || !symbol.equals(code.getText().toString().trim().toUpperCase(Locale.ROOT))
+                                            || !q.canAssociate(TwseDailyQuote.marketDate(Instant.now()))) {
+                                        associate.setEnabled(false);
+                                        result.setText("Relire la séance pour ce code avant association.");
+                                        return;
+                                    }
                                     try { startActivity(PositionsActivity.forTwse(this, q, value.hash())); }
                                     catch (IllegalArgumentException ex) { result.setText(ex.getMessage()); associate.setEnabled(false); }
                                 }).show();
@@ -199,6 +222,9 @@ public final class TwseQuoteActivity extends Activity {
     }
 
     static synchronized boolean clearCache(Context context) {
+        // Even a failed erase invalidates earlier requests; only a new explicit
+        // read may write again. The automatic archive has its own consent lease.
+        eraseRevision++;
         try {
             // Revoke collection before erasing so a pending background read cannot restore it.
             if (!TwseArchiveRefresh.setEnabled(context, false)) return false;
@@ -283,6 +309,13 @@ public final class TwseQuoteActivity extends Activity {
 
     // Only a primary response may enter the cache. Reading the cache never
     // returns a quote object to the association handler or the positions book.
+    static synchronized Fetched withLocalCache(Context context, String symbol, Fetched value,
+                                               LocalDate today, long lease) {
+        if (!manualReadCurrent(lease) || Thread.currentThread().isInterrupted())
+            return failure(MANUAL_READ_CANCELLED);
+        return withLocalCache(context, symbol, value, today);
+    }
+
     static synchronized Fetched withLocalCache(Context context, String symbol, Fetched value, LocalDate today) {
         if (value.quote() == null) return readOnlyWithCache(context, symbol, value.text(), today);
         TwseDailyQuote quote = value.quote();
