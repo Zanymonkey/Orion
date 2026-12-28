@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-asml-duv-capacity-maintained-match-act",
+      "published_at": "2026-12-22T07:21:00Z",
+      "title": "ASML : maintien du plan d'augmentation de capacité DUV malgré le MATCH Act",
+      "summary": "Reuters rapporte une nouvelle déclaration d'ASML : le groupe maintient son intention d'augmenter de 30 % ses capacités de production de systèmes DUV à immersion en 2027 malgré le vote du Congrès américain. Le groupe étudie les conséquences du texte, qui pourrait limiter ses ventes chinoises. Signal de confiance industrielle relatif, distinct de la précédente alerte sur les fabricants chinois; aucune modification immédiate des opérations selon ASML.",
+      "priority": "high",
+      "ticker": "NASDAQ:ASML / AMS:ASML",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/ASML%2Bto%2Bcontinue%2Bexpansion%2Bplans%2Bdespite%2BUS%2B%27Match%2BAct%27/27503650.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Modalités finales des restrictions, exposition chinoise, licences, utilisation des capacités et commandes hors Chine. Le maintien de capacité ne garantit pas les ventes."
+    },
+    {
       "id": "2026-12-22-sse-cip-berwick-bank-b-stake",
       "published_at": "2026-12-22T07:19:00Z",
       "title": "SSE : accord avec CIP sur 50 % du projet éolien offshore Berwick Bank B",

@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T07:58:52Z",
+  "updated_at": "2026-12-28T08:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-28-us-cuba-strike-market-risk",
+      "published_at": "2026-12-28T08:22:00Z",
+      "title": "États-Unis–Cuba : escalade militaire confirmée et premières répercussions financières",
+      "summary": "Le 28 décembre 2026, Reuters et AP rapportent que Washington a annoncé une frappe militaire contre Cuba. L'annonce initiale précède la dernière vérification; de nouvelles confirmations américaines et les premières réactions des marchés européens sont publiées entre 09 h 06 et 09 h 23 CET. AP rapporte une interdiction temporaire de certains vols américains dans l'espace aérien cubain. Les contrats à terme américains reculent et le pétrole se redresse selon XTB, tandis que le CAC 40 est proche de l'équilibre selon Dow Jones. Un conflit durable pourrait accroître les coûts d'assurance, de transport et de carburant dans les Caraïbes, peser sur le tourisme et renforcer la demande de couverture du risque géopolitique. Les tensions au Moyen-Orient constituent un facteur de risque énergétique concomitant, sans causalité démontrée entre les deux crises.",
+      "priority": "high",
+      "sources": [
+        "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1",
+        "https://www.marketscreener.com/news/trump-says-us-hit-military-targets-in-cuba-ce7959dbdf8aff26",
+        "https://www.zonebourse.com/actualite-bourse/cac-40-la-bourse-de-paris-proche-de-l-equilibre-apres-une-frappe-americaine-sur-cuba-ce7959dbdf8ff421",
+        "https://www.xtb.com/fr/analyses-marches/trump-cuba-frappe-la-havane",
+        "https://www.lequotidien.lu/monde/en-direct-les-etats-unis-lancent-une-frappe-de-precision-contre-cuba/1693745"
+      ],
+      "horizon": "6 à 24 mois, conditionnel à la durée du conflit",
+      "risks": "Vérifier la réponse officielle cubaine, la durée des restrictions aériennes, les annulations et déroutements, les avis aux navires, les primes d'assurance et les flux pétroliers. L'ampleur des dommages et les conséquences à long terme ne sont pas établies. La baisse des actions peut aussi refléter les restrictions sur les semi-conducteurs chinois et la faible liquidité de fin d'année. Aucune interruption majeure du commerce régional confirmée."
+    },
     {
       "id": "2026-12-28-ntg-mosshydro-aquaculture-filtration-orders",
       "published_at": "2026-12-28T07:00:11Z",
@@ -731,19 +747,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Accord définitif, consultation sociale, autorisations, prix et rentabilité de la cible inconnus, intégration et rétention des clients."
-    },
-    {
-      "id": "2026-12-22-asml-duv-capacity-maintained-match-act",
-      "published_at": "2026-12-22T07:21:00Z",
-      "title": "ASML : maintien du plan d'augmentation de capacité DUV malgré le MATCH Act",
-      "summary": "Reuters rapporte une nouvelle déclaration d'ASML : le groupe maintient son intention d'augmenter de 30 % ses capacités de production de systèmes DUV à immersion en 2027 malgré le vote du Congrès américain. Le groupe étudie les conséquences du texte, qui pourrait limiter ses ventes chinoises. Signal de confiance industrielle relatif, distinct de la précédente alerte sur les fabricants chinois; aucune modification immédiate des opérations selon ASML.",
-      "priority": "high",
-      "ticker": "NASDAQ:ASML / AMS:ASML",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/ASML%2Bto%2Bcontinue%2Bexpansion%2Bplans%2Bdespite%2BUS%2B%27Match%2BAct%27/27503650.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Modalités finales des restrictions, exposition chinoise, licences, utilisation des capacités et commandes hors Chine. Le maintien de capacité ne garantit pas les ventes."
     }
   ]
 }
