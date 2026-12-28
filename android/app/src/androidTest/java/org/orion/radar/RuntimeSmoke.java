@@ -3455,8 +3455,8 @@ public final class RuntimeSmoke extends Instrumentation {
                                 "Export and on-device analysis use identical bytes");
                     }
                 }
-                if ("2317".equals(code)) {
-                    // Both pilot histories are now populated with old synthetic sessions.
+                if ("2454".equals(code)) {
+                    // All three local histories are now populated with old synthetic sessions.
                     var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
                     var previousSettings = settings.getAll();
                     boolean hadMask = previousSettings.containsKey(OrionWidget.PAGE_MASK);
@@ -3484,9 +3484,27 @@ public final class RuntimeSmoke extends Instrumentation {
                                     .apply(context, new FrameLayout(context));
                             TextView body = widget.findViewById(R.id.body);
                             check(body != null && body.getText().toString().contains("TSMC : 15 · ancien · 2021-01-25")
-                                            && body.getText().toString().contains("Hon Hai : 15 · ancien · 2021-01-25"),
-                                    "Archive widget renders the age of both independent local histories");
+                                            && body.getText().toString().contains("Hon Hai : 15 · ancien · 2021-01-25")
+                                            && body.getText().toString().contains("MediaTek (manuel) : 15 · ancien · 2021-01-25"),
+                                    "Archive widget renders the age of all three independent local histories");
                         });
+                        var archive = TwseQuoteActivity.cachePrefs(context);
+                        String thirdKey = TwseQuoteActivity.historyKey("2454");
+                        String retained = archive.getString(thirdKey, "");
+                        check(!retained.isEmpty(), "Synthetic MediaTek archive exists");
+                        try {
+                            check(archive.edit().putString(thirdKey, "invalid").commit(), "Corrupt only third archive");
+                            String damaged = OrionWidget.body(context, WidgetStatus.TWSE_PAGE);
+                            check(damaged.contains("MediaTek (manuel) : indisponible")
+                                            && damaged.contains("TSMC : 15 · ancien")
+                                            && damaged.contains("Hon Hai : 15 · ancien"),
+                                    "One invalid local history must not hide the other two");
+                            check(archive.edit().remove(thirdKey).commit(), "Remove only third archive");
+                            check(OrionWidget.body(context, WidgetStatus.TWSE_PAGE).contains("MediaTek (manuel) : 0"),
+                                    "No retained MediaTek data is reported as zero sessions, not a quote");
+                        } finally {
+                            check(archive.edit().putString(thirdKey, retained).commit(), "Restore third synthetic archive");
+                        }
                     } finally {
                         var restore = settings.edit();
                         if (hadMask) restore.putInt(OrionWidget.PAGE_MASK, (Integer) previousMask);
@@ -4381,7 +4399,8 @@ public final class RuntimeSmoke extends Instrumentation {
                     archivePage.performClick();
                     String archiveBody = OrionWidget.body(a, WidgetStatus.TWSE_PAGE);
                     check(archiveBody.startsWith("Auto :") && archiveBody.contains("TSMC :")
-                            && archiveBody.contains("Hon Hai :"), "Selected archive page renders status first and local counts");
+                            && archiveBody.contains("Hon Hai :") && archiveBody.contains("MediaTek (manuel) :"),
+                            "Selected archive page renders automatic status first and all three local counts");
                     for (float scale : new float[]{1.0f, 1.5f}) {
                         android.content.res.Configuration config =
                                 new android.content.res.Configuration(a.getResources().getConfiguration());

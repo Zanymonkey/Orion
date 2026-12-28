@@ -74,6 +74,7 @@ public class OrionWidget extends AppWidgetProvider {
                     return TwseArchiveRefresh.state(c, today).compact()
                             + "\nTSMC : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2330")), "2330", today)
                             + "\nHon Hai : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2317")), "2317", today)
+                            + "\nMediaTek (manuel) : " + TwseQuoteCache.widgetHistory(archive.get(TwseQuoteActivity.historyKey("2454")), "2454", today)
                             + "\nSeuil " + TwseQuoteCache.MIN_HISTORY + " · descriptif";
                 } catch (RuntimeException unavailable) { return "Archives locales indisponibles."; }
             default: return "Assistant local non intégré.";

@@ -150,7 +150,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             });
             root.addView(option);
         }
-        label(root, "Le volet Collecte TWSE est désactivé par défaut. L’activer affiche les nombres et dernières dates de séances conservées sur l’écran d’accueil, sans prix ni positions.");
+        label(root, "Le volet Collecte TWSE est désactivé par défaut. L’activer affiche les nombres et dernières dates de séances conservées sur l’écran d’accueil (TSMC, Hon Hai, MediaTek en lecture manuelle), sans prix ni positions.");
         CheckBox portfolio = new CheckBox(this);
         portfolio.setText("Afficher le résumé du portefeuille dans le widget");
         portfolio.setTextColor(Color.WHITE);
