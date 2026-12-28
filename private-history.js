@@ -17,7 +17,9 @@ const PrivateHistory = (function historyFactory(){
   const twse=source===TWSE_SOURCE;
   if(twse&&(!twseCodes.includes(symbol)||currency!=="TWD"||d.adjusted!==false||Object.prototype.hasOwnProperty.call(d,"price_basis")))throw Error("Métadonnées de l’archive TWSE incompatibles");
   if(d.price_basis==="raw"&&d.adjusted!==false)throw Error("Base de prix contradictoire ou incomplète");
-  const adjusted=d.price_basis==null&&d.adjusted===true;
+  // Only absence of an explicit basis permits the legacy adjusted declaration.
+  // JSON null is an explicit unknown, matching Android's JSONObject.NULL.
+  const adjusted=!Object.prototype.hasOwnProperty.call(d,"price_basis")&&d.adjusted===true;
   if(!Array.isArray(d.bars)||d.bars.length<15||d.bars.length>MAX_BARS)throw Error("Entre 15 et 20 000 séances requises");
   let prev="";
   const bars=d.bars.map(x=>{
