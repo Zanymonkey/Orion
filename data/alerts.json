@@ -1,7 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T21:58:51Z",
+  "updated_at": "2026-12-28T22:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-28-ppta-stibnite-equipment-agreement",
+      "published_at": "2026-12-28T22:27:00Z",
+      "title": "Perpetua Resources : accord d'équipements de 165,6 M$ pour Stibnite",
+      "summary": "Le 28 décembre 2026 à 17 h 27 EST, un 8-K révèle un accord signé le 18 décembre avec Western States Equipment, distributeur Caterpillar. Le programme initial prévoit 79 équipements pour environ 165,6 M USD, livrables de mars 2027 à mars 2029, sans obligation d'achat minimale. Ce jalon prépare la construction du projet or-antimoine de l'Idaho et pourrait soutenir les fournisseurs de machines minières, notamment Caterpillar (CAT). Le financement EXIM de 2,9 Mds USD restait à finaliser selon le dernier 10-Q.",
+      "priority": "high",
+      "ticker": "NASDAQ:PPTA",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1526243/000110465926141046/tm2632787d1_8k.htm",
+        "https://www.stocktitan.net/sec-filings/PPTA/8-k-perpetua-resources-corp-reports-material-event-390efc635e2a.html",
+        "https://www.sec.gov/Archives/edgar/data/1526243/000110465926127248/ppta-20260930x10q.htm"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Absence de minimum contractuel, annulations possibles avec frais, financement EXIM non finalisé au dernier rapport, permis, dépassements de coûts et prix des métaux. Vérifier commandes fermes, décision finale d'investissement et clôture financière."
+    },
+    {
+      "id": "2026-12-28-zoar-secured-convertible-facility",
+      "published_at": "2026-12-28T22:15:00Z",
+      "title": "Zoar : dette convertible garantie et risque de dilution",
+      "summary": "Le 28 décembre 2026 à 17 h 15 EST, un 6-K détaille les accords du 23 décembre : facilité convertible jusqu'à 30 M USD et ligne d'émission d'actions jusqu'à 50 M USD, conditionnelles. Le premier prêt de 7,5 M USD a procuré environ 3,55 M USD de trésorerie nette après frais et retenue affectée notamment aux remboursements. Le titre de dette initial porte un principal de 8,33 M USD à 10 %, avec environ 8,77 M USD de paiements programmés jusqu'en décembre 2027. Le financement soutient le fonds de roulement mais accroît le risque de crédit et de dilution.",
+      "priority": "high",
+      "ticker": "NYSE American:ZOAR",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/2078148/000149315226058507/form6-k.htm",
+        "https://www.stocktitan.net/sec-filings/ZOAR/6-k-zoar-ltd-current-report-foreign-issuer-a5e1bfc6ae86.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Tranches additionnelles non garanties, conversion et paiement en actions, compensation de baisse de cours en cash ou actions, sûretés sur filiales, défaut croisé. Vérifier liquidité, échéances dès le 30 décembre, enregistrement des actions et dette existante."
+    },
+    {
+      "id": "2026-12-28-dau-warrant-incentive-closed",
+      "published_at": "2026-12-28T22:00:00Z",
+      "title": "Desert Gold : 1,706 M CAD levés pour Barani East",
+      "summary": "Le 28 décembre 2026 à 17 h EST, Desert Gold confirme avoir reçu 1 706 250 CAD via l'exercice de 14 218 750 bons, avec autant de nouveaux bons incitatifs à 0,13 CAD. Le produit est destiné notamment à l'achèvement et à la montée en cadence de l'usine gravimétrique de Barani East au Mali (200 t/j). Le montant ne représente qu'environ 32 % du maximum annoncé le 14 décembre (5,386 M CAD), ce qui peut limiter la marge de financement. L'émetteur visait une première récupération d'or au T1 2027 dans son communiqué du 18 décembre.",
+      "priority": "medium",
+      "ticker": "TSXV:DAU",
+      "sources": [
+        "https://www.newsfilecorp.com/release/330442/Desert-Gold-Receives-CAD-1706250-in-Proceeds-from-Warrant-Incentive-Program",
+        "https://newsfilecorp.com/news/mining-metals",
+        "https://www.tmxnewsfile.com/release/328723/Desert-Gold-Announces-Update-to-Early-Warrant-Exercise-Incentive-Program",
+        "https://www.newsfilecorp.com/release/329223"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Dilution, financement complémentaire possible, risque réglementaire et opérationnel au Mali, absence de réserves établies et d'étude de faisabilité de l'usine autonome. Le communiqué de clôture présente une incohérence sur le prix d'exercice des anciens bons; montant reçu confirmé par l'émetteur. Approbation finale TSXV en attente. Vérifier trésorerie et mise en service."
+    },
     {
       "id": "2026-12-28-ambx-werewolf-merger-financing-closed",
       "published_at": "2026-12-28T21:05:00Z",
@@ -711,52 +756,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Retards de construction et de qualification, dépassement du budget, coûts énergétiques, CO2, concurrence, fret et risque régional. Vérifier financement, mise en service réelle, montée en cadence, volumes et contribution économique attribuable à Shalimar compte tenu de la participation indirecte; le coût total du projet n'est pas son engagement propre."
-    },
-    {
-      "id": "2026-12-26-tanfac-downstream-fluorochemicals-phase1-commercial-start",
-      "published_at": "2026-12-26T15:26:07Z",
-      "title": "TANFAC Industries : démarrage commercial de la première phase de la nouvelle usine de chimie fluorée",
-      "summary": "Le 26 décembre 2026, TANFAC annonce la mise en exploitation commerciale de la première phase de son extension à Cuddalore (Inde). La capacité nominale du projet complet est de 20 000 tonnes par an; le solde doit être mis en service progressivement. L'investissement initial annoncé en janvier était de 4,95 milliards INR. La transformation aval de composés fluorés peut accroître les volumes vendus et la valeur ajoutée, notamment pour la chaîne du froid et la climatisation; l'effet sur les marges et sur les fournisseurs dépendra du mix de produits, du taux de charge et des contrats. Le démarrage commercial est confirmé, mais ni la capacité de cette seule phase ni ses volumes vendus ne sont publiés.",
-      "priority": "medium",
-      "ticker": "NSE:TANFACIND",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/TANFAC_26122026210007_Intimation.pdf",
-        "https://bsenexus.in/announcements",
-        "https://economictimes.indiatimes.com/industry/indl-goods/svs/chem-/-fertilisers/tanfac-industries-to-invest-rs-495-cr-on-new-plant-plans-to-raise-up-to-rs-500-cr-equity-funds/articleshow/126433201.cms",
-        "https://financialfilings.com/filings/tanfac-industries-ltd/annual-report/2026/59423135/"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Montée en cadence, coûts des matières premières et de l'énergie, sécurité industrielle, réglementation des fluides fluorés, concurrence et rentabilité du capital. Vérifier la capacité réellement opérationnelle, les ventes, les marges, le calendrier des phases restantes et le coût final."
-    },
-    {
-      "id": "2026-12-26-saudi-riyadh-confirmed-civilian-damage-escalation",
-      "published_at": "2026-12-26T15:05:00Z",
-      "title": "Arabie saoudite : nouvelles conséquences civiles confirmées à Riyad et risque régional",
-      "summary": "Le 26 décembre, la Défense civile saoudienne confirme des victimes civiles et des dégâts matériels limités après une interception à Riyad. Reuters a diffusé le bilan à 14 h 57 UTC; Sabq l'a publié à 15 h 05 UTC puis Saudi Gazette à 15 h 10 UTC. Ce nouvel épisode non signalé auparavant par ORION s'inscrit dans une intensification des hostilités saoudo-yéménites. Les revendications relatives aux installations électriques ne constituent pas une confirmation de dommages industriels. Risque conditionnel de hausse des coûts d'assurance, de protection et de financement, et de retards d'investissement. Expositions indirectes : Brent, Saudi Aramco et secteur électrique saoudien.",
-      "priority": "medium",
-      "sources": [
-        "https://www.spa.gov.sa/fr/N2765325",
-        "https://sabq.org/en/article/civil-defense-two-killed-24-injured-by-debris-from-intercepted-houthi-missile",
-        "https://saudigazette.com.sa/article/667238/saudi-arabia/houthi-missile-debris-kills-2-women-injures-24-in-riyadh",
-        "https://www.internazionale.it/ultime-notizie-reuters/2026/12/26/two-women-killed-by-shrapnel-from-intercepted-houthi-missile-in-riyadh-region-saudi-authorities-say",
-        "https://apnews.com/article/dc0c56ad2f4e5d4f32a0f20ad4e88818"
-      ],
-      "horizon": "3–24 mois",
-      "risks": "Aucun arrêt confirmé de production pétrolière ou électrique. Vérifier les déclarations des opérateurs, les flux pétroliers, les primes d'assurance et les reports de projets; impacts financiers non chiffrés."
-    },
-    {
-      "id": "2026-12-26-iraq-nationwide-maximum-security-alert",
-      "published_at": "2026-12-26T14:05:00Z",
-      "title": "Irak : relèvement de l'alerte sécuritaire au niveau maximal dans tout le pays",
-      "summary": "Reuters confirme à 14 h 05 UTC, le 26 décembre, un ordre national de mise en alerte maximale des forces de sécurité et de renforcement du renseignement, annoncé auparavant dans les médias locaux. Il s'agit d'une réponse institutionnelle distincte des menaces de Kataib Hezbollah déjà signalées par ORION. Le risque pays et les coûts de protection des installations, de l'assurance et du financement des projets peuvent augmenter si les tensions persistent. Expositions indirectes : Brent, dette souveraine irakienne, TotalEnergies et BP. Aucune interruption pétrolière nouvelle ni attaque contre une installation n'est établie par ces sources.",
-      "priority": "medium",
-      "sources": [
-        "https://malaysia.news.yahoo.com/iraq-puts-security-forces-highest-140514858.html",
-        "https://www.aa.com.tr/en/middle-east/iraq-orders-highest-alert-for-military-security-forces-after-kataib-hezbollah-threats/4171874",
-        "https://www.shafaq.com/en/Security/Iraq-raises-military-alert-to-highest-level"
-      ],
-      "horizon": "3–24 mois",
-      "risks": "Mesure préventive, pas preuve d'un conflit ouvert ni de rupture de production. Vérifier les exportations de pétrole, les avis de sécurité des opérateurs, les primes d'assurance et les réactions du gouvernement. Les répercussions financières restent conditionnelles."
     }
   ]
 }
