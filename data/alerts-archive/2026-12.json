@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-sse-cip-berwick-bank-b-stake",
+      "published_at": "2026-12-22T07:19:00Z",
+      "title": "SSE : accord avec CIP sur 50 % du projet éolien offshore Berwick Bank B",
+      "summary": "CIP annonce un accord portant sur 50 % du projet écossais de 1,4 GW, bénéficiant d'un contrat pour différence indexé sur 20 ans. SSE conserverait 50 %; remboursement de la moitié des dépenses de développement et prime selon MarketScreener, clôture attendue au T1 2027. Partage du risque financier et signal pour les fournisseurs de câbles, structures et services offshore. Décision finale d'investissement visée au S2 2027, installation des turbines envisagée en 2030.",
+      "priority": "medium",
+      "ticker": "LSE:SSE",
+      "sources": [
+        "https://www.streetinsider.com/PRNewswire/Copenhagen%2BInfrastructure%2BPartners%2Bacquires%2B50%25%2Bstake%2Bin%2B1.4%2BGW%2BScottish%2Boffshore%2Bwind%2Bproject%2Bfrom%2BSSE/27503648.html",
+        "https://www.marketscreener.com/news/sse-agrees-to-sell-50-stake-in-berwick-bank-b-project-to-cip-ce7850d3df8cf72d",
+        "https://origin-203f71657c2dc5fa22dd0762fea06293.windtech-international.com/projects-and-contracts/cadeler-signs-vessel-reservation-agreement-for-berwick-bank-b"
+      ],
+      "horizon": "2–7 ans",
+      "risks": "Clôture et décision finale d'investissement non acquises, coûts de construction, taux, raccordement, conditions du CfD et contrats fournisseurs."
+    },
+    {
+      "id": "2026-12-22-uk-gdp-q3-fiscal-november",
+      "published_at": "2026-12-22T07:00:00Z",
+      "title": "Royaume-Uni : croissance révisée et pression sur les finances publiques",
+      "summary": "L'ONS révise la croissance trimestrielle du T3 de 0,7 % à 0,6 %; le revenu disponible réel par habitant stagne. Le déficit de novembre est de 8,7 Md GBP, mais inclut une réduction comptable de 5,9 Md GBP liée aux prêts étudiants sans encaissement immédiat. Les intérêts de la dette centrale atteignent 8,1 Md GBP, en hausse de 5 Md sur un an. Le besoin de financement en trésorerie de l'État atteint 23,4 Md GBP. Risque de pression sur les gilts et la consommation, malgré des emprunts cumulés inférieurs aux prévisions officielles.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/julytoseptember2026",
+        "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/november2026/pdf",
+        "https://www.streetinsider.com/Reuters/UK%2Beconomic%2Bgrowth%2Brevised%2Bdown%2Bin%2BQ3%2Bas%2Bslowdown%2Bsigns%2Bmount/27503642.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Inflation énergétique, trajectoire de taux de la BoE, révisions statistiques, recettes et émissions de dette. La révision du PIB est modeste; la réaction des marchés n'est pas certaine."
+    },
+    {
       "id": "2026-12-22-civinity-pinoy385-acquisition",
       "published_at": "2026-12-22T06:55:00Z",
       "title": "Civinity : acquisition de 51 % de Pinoy 385, exposition obligataire",

@@ -1,7 +1,38 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T06:58:54Z",
+  "updated_at": "2026-12-28T07:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-28-ntg-mosshydro-aquaculture-filtration-orders",
+      "published_at": "2026-12-28T07:00:11Z",
+      "title": "Nordic Technology Group : deux commandes de filtration aquacole de 4,7 millions NOK",
+      "summary": "Le 28 décembre 2026 à 08 h CET, MossHydro, présentée comme filiale de Nordic Technology Group, annonce deux contrats commerciaux de 4,7 millions NOK au total pour moderniser la filtration membranaire d'une ferme aquacole terrestre du Vestland. Montant équivalant à environ 19,5 % du CA consolidé de NTG au premier semestre 2026 (24,09 millions NOK), sans préjuger du calendrier de comptabilisation. Signal de demande industrielle et de valeur commerciale de MossHydro, dont la cession était envisagée. Le rapport semestriel faisait état d'une perte nette de 74,4 millions NOK et d'une incertitude sur la continuité d'exploitation.",
+      "priority": "medium",
+      "ticker": "EURONEXT GROWTH OSLO:NTG",
+      "sources": [
+        "https://www.mfn.se/ob/a/nordic-technology-group/ntg-mosshydro-as-secures-two-orders-total-nok-4-7-mill-from-land-based-aquaculture-customer-2c5df43e",
+        "https://live.euronext.com/en/listview/company-press-releases/1061/all?page=0",
+        "https://financialfilings.com/filings/nordic-technology-group-as/interim-quarterly-report/2026/57974953/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Marges, délais et encaissements non divulgués. Risques importants de liquidité, dilution, pertes et financement. Vérifier le périmètre de consolidation, le statut du projet de cession de MossHydro et la trésorerie actuelle; les données semestrielles ne reflètent pas nécessairement la situation de décembre. Aucune preuve de redressement financier."
+    },
+    {
+      "id": "2026-12-28-cadeler-europe-offshore-foundation-contract",
+      "published_at": "2026-12-28T07:00:00Z",
+      "title": "Cadeler : contrat éolien offshore de 200 à 300 millions EUR",
+      "summary": "Le 28 décembre 2026 à 08 h CET, Cadeler annonce un contrat de transport et d'installation de fondations monopieux et de pièces de transition pour un client européen non identifié, d'une valeur attendue de 200 à 300 millions EUR. Il concrétise un accord de fournisseur privilégié de janvier 2026. Deux navires sont prévus, dont un A-class neuf, pour un démarrage au premier semestre 2028 sous réserve de décision finale d'investissement (FID). Le montant représente environ 20 à 33 % de la prévision de CA 2026 (910 à 1 000 millions EUR), sans constituer un revenu annuel. Signal de demande pour les navires spécialisés et les sous-traitants de fondations offshore.",
+      "priority": "high",
+      "ticker": "NYSE:CDLR / OSE:CDLR",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases/1061/all?page=0",
+        "https://www.inderes.se/en/releases/cdlr-cadeler-secures-significant-foundation-transport-and-installation-contract-with-undisclosed-client",
+        "https://www.businesswire.com/news/home/20261227170319/en/",
+        "https://ir.cadeler.com/press-releases/detail/121/q3-2026-earnings-release-cadeler-delivers-robust-revenue-growth-alongside-continued-strong-execution-and-investments-in-its-full-scope-foundation-installation-capabilities"
+      ],
+      "horizon": "18 à 48 mois",
+      "risks": "FID non acquise, client non identifié, calendrier des navires neufs, coûts et marges, financement, éventuels reports ou annulations. Vérifier la FID, les modalités contractuelles et l'intégration au carnet de commandes. Montant attendu, non garanti."
+    },
     {
       "id": "2026-12-28-integroup-192a-fy2027-guidance-raise",
       "published_at": "2026-12-28T06:30:00Z",
@@ -713,35 +744,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Modalités finales des restrictions, exposition chinoise, licences, utilisation des capacités et commandes hors Chine. Le maintien de capacité ne garantit pas les ventes."
-    },
-    {
-      "id": "2026-12-22-sse-cip-berwick-bank-b-stake",
-      "published_at": "2026-12-22T07:19:00Z",
-      "title": "SSE : accord avec CIP sur 50 % du projet éolien offshore Berwick Bank B",
-      "summary": "CIP annonce un accord portant sur 50 % du projet écossais de 1,4 GW, bénéficiant d'un contrat pour différence indexé sur 20 ans. SSE conserverait 50 %; remboursement de la moitié des dépenses de développement et prime selon MarketScreener, clôture attendue au T1 2027. Partage du risque financier et signal pour les fournisseurs de câbles, structures et services offshore. Décision finale d'investissement visée au S2 2027, installation des turbines envisagée en 2030.",
-      "priority": "medium",
-      "ticker": "LSE:SSE",
-      "sources": [
-        "https://www.streetinsider.com/PRNewswire/Copenhagen%2BInfrastructure%2BPartners%2Bacquires%2B50%25%2Bstake%2Bin%2B1.4%2BGW%2BScottish%2Boffshore%2Bwind%2Bproject%2Bfrom%2BSSE/27503648.html",
-        "https://www.marketscreener.com/news/sse-agrees-to-sell-50-stake-in-berwick-bank-b-project-to-cip-ce7850d3df8cf72d",
-        "https://origin-203f71657c2dc5fa22dd0762fea06293.windtech-international.com/projects-and-contracts/cadeler-signs-vessel-reservation-agreement-for-berwick-bank-b"
-      ],
-      "horizon": "2–7 ans",
-      "risks": "Clôture et décision finale d'investissement non acquises, coûts de construction, taux, raccordement, conditions du CfD et contrats fournisseurs."
-    },
-    {
-      "id": "2026-12-22-uk-gdp-q3-fiscal-november",
-      "published_at": "2026-12-22T07:00:00Z",
-      "title": "Royaume-Uni : croissance révisée et pression sur les finances publiques",
-      "summary": "L'ONS révise la croissance trimestrielle du T3 de 0,7 % à 0,6 %; le revenu disponible réel par habitant stagne. Le déficit de novembre est de 8,7 Md GBP, mais inclut une réduction comptable de 5,9 Md GBP liée aux prêts étudiants sans encaissement immédiat. Les intérêts de la dette centrale atteignent 8,1 Md GBP, en hausse de 5 Md sur un an. Le besoin de financement en trésorerie de l'État atteint 23,4 Md GBP. Risque de pression sur les gilts et la consommation, malgré des emprunts cumulés inférieurs aux prévisions officielles.",
-      "priority": "medium",
-      "sources": [
-        "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/julytoseptember2026",
-        "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/november2026/pdf",
-        "https://www.streetinsider.com/Reuters/UK%2Beconomic%2Bgrowth%2Brevised%2Bdown%2Bin%2BQ3%2Bas%2Bslowdown%2Bsigns%2Bmount/27503642.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Inflation énergétique, trajectoire de taux de la BoE, révisions statistiques, recettes et émissions de dette. La révision du PIB est modeste; la réaction des marchés n'est pas certaine."
     }
   ]
 }
