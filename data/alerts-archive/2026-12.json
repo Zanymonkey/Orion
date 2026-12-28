@@ -2,6 +2,51 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-26-rrp-semiconductor-capital-reduction-business-pivot",
+      "published_at": "2026-12-26T13:03:37Z",
+      "title": "RRP Semiconductor : projet de réduction du capital et abandon de l'orientation semi-conducteurs",
+      "summary": "Dans le compte rendu du conseil du 26 décembre diffusé sur BSE à 18 h 33 IST, la société indique ne pas pouvoir poursuivre son projet dans les semi-conducteurs. Le conseil approuve une proposition de suppression de 13 524 000 actions issues de placements de 2024, un changement d'objet social et un changement de nom envisagé en G D International. Un dépôt de 120 millions INR lié à un litige fait l'objet d'une provision envisagée sous conditions. Ces éléments remettent en cause la thèse sectorielle et la capacité de financement de la société.",
+      "priority": "high",
+      "ticker": "BSE:504346",
+      "sources": [
+        "https://eqdoc.com/pdf/ann/7641713.pdf",
+        "https://eqdoc.com/filing/504346-board-meeting-outcome-dated-26-12-2026-enclosed-herewith-c0ad3737a166",
+        "https://www.bsenexus.in/announcements"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Risque de liquidité, absence d'activité opérationnelle déclarée, incertitude sur le recouvrement, contentieux et autorisations. Réduction de capital conditionnelle; vérifier le recouvrement du chèque daté du 31 décembre 2026, l'assemblée du 16 février 2027, le tribunal NCLT et le nouveau modèle économique."
+    },
+    {
+      "id": "2026-12-26-idfcfirstb-egm-preferential-capital-approval",
+      "published_at": "2026-12-26T13:02:00Z",
+      "title": "IDFC FIRST Bank : les actionnaires approuvent une levée de capitaux pouvant atteindre 75 milliards INR",
+      "summary": "Les résultats de l'assemblée extraordinaire du 26 décembre, diffusés à 18 h 32 IST sur NSE, confirment l'approbation de l'émission réservée d'actions et de bons de souscription. La convocation du 4 décembre fixe un maximum de 75 milliards INR, dont 36 milliards en actions et 39 milliards en bons. Seuls 25 % du montant des bons sont exigibles à leur attribution, le solde lors de leur exercice sous 18 mois. Le renforcement potentiel des fonds propres peut soutenir le crédit et la capacité d'absorption des pertes; il ne constitue pas un encaissement confirmé.",
+      "priority": "medium",
+      "ticker": "NSE:IDFCFIRSTB",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/IDFCFIRSTB_26122026183131_IDFCFIRSTBank_Proceedings_of_2ndEGM_.pdf",
+        "https://nsearchives.nseindia.com/corporate/IDFCFIRSTB_04122026225315_IDFCFIRSTBEGMNotice_final.pdf",
+        "https://www.bsenexus.in/announcement/ef0e3230-4638-429c-a82d-ef0ee3caf54a"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution, autorisations réglementaires, exercice non garanti des bons, qualité des crédits et rentabilité des capitaux. Vérifier attribution effective, encaissements, ratios de solvabilité et évolution des marges."
+    },
+    {
+      "id": "2026-12-26-iraq-kataib-hezbollah-business-banking-threats",
+      "published_at": "2026-12-26T12:06:00Z",
+      "title": "Irak : nouvelles menaces contre les intérêts économiques liés au Premier ministre",
+      "summary": "Le 26 décembre, Reuters rapporte que Kataib Hezbollah, groupe armé soutenu par l'Iran, menace des partenaires économiques du Premier ministre irakien et appelle à des retraits dans une banque qu'il lui attribue. Le signal accroît le risque de tensions de liquidité locales, d'incertitude pour les investisseurs et, indirectement, de surcoûts de sécurité pour les opérateurs pétroliers et logistiques. Le contexte comprend une attaque revendiquée au Koweït le 24 décembre. Aucune interruption nouvelle des exportations ni retrait bancaire effectif n'est établi.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/Iraq%27s%2BKataib%2BHezbollah%2Bwarns%2Bresidents%2Bnear%2BUS%2Bembassy%2Bto%2Bmove%2Baway/27514828.html",
+        "https://www.jpost.com/middle-east/article-919397",
+        "https://www.rudaw.net/english/categories/iraq/1080784/kata-ib-hezbollah-threatens-us-embassy-zaidi-s-business-interests-and-uae",
+        "https://new.streetinsider.com/Reuters/Iran-backed%2BIraq%2Bmilitia%2Bsays%2Bit%2Battacked%2BUS%2Bbase%2Bin%2BKuwait/27514790.html"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Menaces non équivalentes à des actes réalisés ; vérifier la réalité des liens capitalistiques évoqués, les déclarations de la banque centrale, les retraits effectifs, les mesures des autorités, les exportations de pétrole irakiennes et les primes d'assurance maritime. Aucun impact financier chiffré ni arrêt de production confirmé."
+    },
+    {
       "id": "2026-12-26-pgel-sri-city-supa-trial-production",
       "published_at": "2026-12-26T11:07:41Z",
       "title": "PG Electroplast : démarrage des essais de production de réfrigérateurs et compresseurs",

@@ -1,7 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T20:58:52Z",
+  "updated_at": "2026-12-28T21:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-28-ambx-werewolf-merger-financing-closed",
+      "published_at": "2026-12-28T21:05:00Z",
+      "title": "Ambros Therapeutics : fusion finalisée et placement privé de 150 M$",
+      "summary": "Le 28 décembre 2026 à 16 h 05 EST, Ambros annonce la clôture de sa fusion avec Werewolf Therapeutics et du placement privé de 150 M$ précédemment annoncé. Les ressources financières annoncées d'environ 250 M$ devraient selon la direction couvrir les opérations jusqu'au second semestre 2029, y compris les résultats de phase 3 CRPS-RISE du neridronate et une éventuelle demande d'autorisation. Cotation AMBX prévue le 29 décembre, après regroupement 1 pour 16 de HOWL. La clôture réduit le risque de financement immédiat, mais pas le risque clinique.",
+      "priority": "high",
+      "ticker": "NASDAQ:AMBX",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/28/3427864/0/en/ambros-therapeutics-announces-closing-of-merger-with-werewolf-therapeutics-and-previously-announced-oversubscribed-private-placement-of-150-million.html",
+        "https://nasdaqtrader.com/TraderNews.aspx?id=ECA2026-994"
+      ],
+      "horizon": "2–4 ans",
+      "risks": "Échec clinique, refus réglementaire, consommation de trésorerie, dilution et risque lié aux droits de valeur conditionnels (CVR) des anciens actionnaires HOWL. Vérifier bilan de clôture, résultats intermédiaires, calendrier et conditions des CVR. Horizon de financement annoncé, non garanti."
+    },
+    {
+      "id": "2026-12-28-eigq-spac-combination-closed",
+      "published_at": "2026-12-28T21:05:00Z",
+      "title": "EigenQ : fusion SPAC clôturée, cotation prévue dans la cybersécurité post-quantique",
+      "summary": "Le 28 décembre 2026 à 16 h 05 EST, EigenQ annonce la clôture de son rapprochement avec Silicon Valley Acquisition Corp. La cotation des actions EIGQ et des warrants EIGQW est prévue le 29 décembre; une déclaration SEC 8-A confirme la procédure d'inscription. L'entreprise développe des solutions matérielles de cybersécurité post-quantique pour les infrastructures numériques. La cotation peut faciliter l'accès au capital et aux partenaires industriels. Les premiers déploiements commerciaux restent à concrétiser et la recherche IA/quantique de long terme ne devrait pas générer de revenus matériels à court terme.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EIGQ",
+      "sources": [
+        "https://www.stocktitan.net/news/EIGQ/eigen-q-completes-business-combination-with-silicon-valley-4i90xb81vxzw.html",
+        "https://www.sec.gov/Archives/edgar/data/2085659/000121390026132893/ea0316614-8a12b_eigenq.htm",
+        "https://www.sec.gov/Archives/edgar/data/2064142/000121390026133100/ea0316710-425_eigenq.htm"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Risque de commercialisation, financement, dilution par warrants, concurrence et validation technique. Vérifier trésorerie nette après fusion, rachats SPAC, commandes fermes, certifications et début effectif des échanges. Une annonce prématurée du matin avait été rectifiée auprès de la SEC; la confirmation de clôture provient du communiqué ultérieur, le dépôt de clôture n'a pas été consulté."
+    },
+    {
+      "id": "2026-12-28-bhr-capital-hilton-refinancing-fixed-swap",
+      "published_at": "2026-12-28T21:04:00Z",
+      "title": "Braemar Hotels : refinancement de 100 M$ et passage partiel à taux fixe",
+      "summary": "Le 28 décembre 2026 à 16 h 04 EST, le dépôt SEC de Braemar Hotels annonce le refinancement du Capital Hilton : prêt de 100 M$ contre 110,6 M$ auparavant, remboursement de 10,6 M$, marge SOFR réduite de 3,75 à 2,85 %. Un swap fixe le taux total à 7,55 % sur trois ans. La maturité finale peut atteindre décembre 2031 sous conditions. La société indique que sa prochaine échéance finale est désormais octobre 2031. Le refinancement réduit le risque de taux et d'échéance, sans éliminer le risque de crédit de la foncière.",
+      "priority": "medium",
+      "ticker": "NYSE:BHR",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1574085/000157408526000202/ex991capitalhiltonpr.htm",
+        "https://www.stocktitan.net/sec-filings/BHR/8-k-braemar-hotels-resorts-inc-reports-material-event-12830541a900.html",
+        "https://www.stocktitan.net/sec-filings/BHR/8-k-braemar-hotels-resorts-inc-reports-material-event-2f7b0e1de53d.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Options de prolongation conditionnelles, coût fixe potentiellement défavorable si les taux baissent, trésorerie consommée par remboursement, dette restante et dividendes prioritaires. Vérifier clauses, couverture du service de dette, liquidité et charges de restructuration."
+    },
     {
       "id": "2026-12-28-afish-200m-eur-bank-facility",
       "published_at": "2026-12-28T20:32:00Z",
@@ -713,51 +757,6 @@
       ],
       "horizon": "3–24 mois",
       "risks": "Mesure préventive, pas preuve d'un conflit ouvert ni de rupture de production. Vérifier les exportations de pétrole, les avis de sécurité des opérateurs, les primes d'assurance et les réactions du gouvernement. Les répercussions financières restent conditionnelles."
-    },
-    {
-      "id": "2026-12-26-rrp-semiconductor-capital-reduction-business-pivot",
-      "published_at": "2026-12-26T13:03:37Z",
-      "title": "RRP Semiconductor : projet de réduction du capital et abandon de l'orientation semi-conducteurs",
-      "summary": "Dans le compte rendu du conseil du 26 décembre diffusé sur BSE à 18 h 33 IST, la société indique ne pas pouvoir poursuivre son projet dans les semi-conducteurs. Le conseil approuve une proposition de suppression de 13 524 000 actions issues de placements de 2024, un changement d'objet social et un changement de nom envisagé en G D International. Un dépôt de 120 millions INR lié à un litige fait l'objet d'une provision envisagée sous conditions. Ces éléments remettent en cause la thèse sectorielle et la capacité de financement de la société.",
-      "priority": "high",
-      "ticker": "BSE:504346",
-      "sources": [
-        "https://eqdoc.com/pdf/ann/7641713.pdf",
-        "https://eqdoc.com/filing/504346-board-meeting-outcome-dated-26-12-2026-enclosed-herewith-c0ad3737a166",
-        "https://www.bsenexus.in/announcements"
-      ],
-      "horizon": "3–24 mois",
-      "risks": "Risque de liquidité, absence d'activité opérationnelle déclarée, incertitude sur le recouvrement, contentieux et autorisations. Réduction de capital conditionnelle; vérifier le recouvrement du chèque daté du 31 décembre 2026, l'assemblée du 16 février 2027, le tribunal NCLT et le nouveau modèle économique."
-    },
-    {
-      "id": "2026-12-26-idfcfirstb-egm-preferential-capital-approval",
-      "published_at": "2026-12-26T13:02:00Z",
-      "title": "IDFC FIRST Bank : les actionnaires approuvent une levée de capitaux pouvant atteindre 75 milliards INR",
-      "summary": "Les résultats de l'assemblée extraordinaire du 26 décembre, diffusés à 18 h 32 IST sur NSE, confirment l'approbation de l'émission réservée d'actions et de bons de souscription. La convocation du 4 décembre fixe un maximum de 75 milliards INR, dont 36 milliards en actions et 39 milliards en bons. Seuls 25 % du montant des bons sont exigibles à leur attribution, le solde lors de leur exercice sous 18 mois. Le renforcement potentiel des fonds propres peut soutenir le crédit et la capacité d'absorption des pertes; il ne constitue pas un encaissement confirmé.",
-      "priority": "medium",
-      "ticker": "NSE:IDFCFIRSTB",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/IDFCFIRSTB_26122026183131_IDFCFIRSTBank_Proceedings_of_2ndEGM_.pdf",
-        "https://nsearchives.nseindia.com/corporate/IDFCFIRSTB_04122026225315_IDFCFIRSTBEGMNotice_final.pdf",
-        "https://www.bsenexus.in/announcement/ef0e3230-4638-429c-a82d-ef0ee3caf54a"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dilution, autorisations réglementaires, exercice non garanti des bons, qualité des crédits et rentabilité des capitaux. Vérifier attribution effective, encaissements, ratios de solvabilité et évolution des marges."
-    },
-    {
-      "id": "2026-12-26-iraq-kataib-hezbollah-business-banking-threats",
-      "published_at": "2026-12-26T12:06:00Z",
-      "title": "Irak : nouvelles menaces contre les intérêts économiques liés au Premier ministre",
-      "summary": "Le 26 décembre, Reuters rapporte que Kataib Hezbollah, groupe armé soutenu par l'Iran, menace des partenaires économiques du Premier ministre irakien et appelle à des retraits dans une banque qu'il lui attribue. Le signal accroît le risque de tensions de liquidité locales, d'incertitude pour les investisseurs et, indirectement, de surcoûts de sécurité pour les opérateurs pétroliers et logistiques. Le contexte comprend une attaque revendiquée au Koweït le 24 décembre. Aucune interruption nouvelle des exportations ni retrait bancaire effectif n'est établi.",
-      "priority": "medium",
-      "sources": [
-        "https://new.streetinsider.com/Reuters/Iraq%27s%2BKataib%2BHezbollah%2Bwarns%2Bresidents%2Bnear%2BUS%2Bembassy%2Bto%2Bmove%2Baway/27514828.html",
-        "https://www.jpost.com/middle-east/article-919397",
-        "https://www.rudaw.net/english/categories/iraq/1080784/kata-ib-hezbollah-threatens-us-embassy-zaidi-s-business-interests-and-uae",
-        "https://new.streetinsider.com/Reuters/Iran-backed%2BIraq%2Bmilitia%2Bsays%2Bit%2Battacked%2BUS%2Bbase%2Bin%2BKuwait/27514790.html"
-      ],
-      "horizon": "3–24 mois",
-      "risks": "Menaces non équivalentes à des actes réalisés ; vérifier la réalité des liens capitalistiques évoqués, les déclarations de la banque centrale, les retraits effectifs, les mesures des autorités, les exportations de pétrole irakiennes et les primes d'assurance maritime. Aucun impact financier chiffré ni arrêt de production confirmé."
     }
   ]
 }
