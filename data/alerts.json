@@ -1,7 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:58:52Z",
+  "updated_at": "2026-12-28T14:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-28-cuba-us-diplomatic-relations-severed",
+      "published_at": "2026-12-28T14:11:00Z",
+      "title": "Cuba–États-Unis : rupture des relations diplomatiques annoncée",
+      "summary": "Le 28 décembre, une dépêche AP actualisée à 09h11 ET rapporte que le ministre cubain des Affaires étrangères ordonne le départ des diplomates américains après la frappe du matin. La rupture diplomatique, confirmée par le Guardian à 09h24 ET, constitue une nouvelle escalade distincte de la frappe déjà signalée. Elle peut prolonger les perturbations du tourisme, des transports régionaux et augmenter les coûts de conformité et d'assurance si les restrictions persistent.",
+      "priority": "high",
+      "sources": [
+        "https://toronto.citynews.ca/2026/12/28/u-s-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months/",
+        "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+        "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+      ],
+      "horizon": "6–24 mois, conditionnel",
+      "risks": "Surveiller les restrictions aériennes, les sanctions, les itinéraires de croisière et les canaux de négociation. Pas de preuve d'une perturbation durable du commerce régional ni de l'approvisionnement pétrolier mondial. Le premier horaire retenu correspond à une mise à jour AP, pas à l'heure exacte de la décision."
+    },
+    {
+      "id": "2026-12-28-frvo-cape-station-geoblocks-2-3-cod",
+      "published_at": "2026-12-28T14:00:00Z",
+      "title": "Fervo Energy : deux nouvelles unités géothermiques entrent en exploitation commerciale",
+      "summary": "Le 28 décembre à 09h00 ET, Fervo confirme que les GeoBlocks 2 et 3 de Cape Station (Utah) ont atteint l'exploitation commerciale le 23 décembre, neuf jours avant l'échéance contractuelle. Les recettes sous contrat d'achat d'électricité démarrent le 1er janvier 2027. Huit autres unités en chantier doivent ajouter 400 MW en 2028. Le groupe annonce 11,9 Md USD de recettes contractuelles cumulées sur son portefeuille de PPA, et non de chiffre d'affaires déjà réalisé. La mise en service réduit le risque d'exécution et soutient la validation industrielle de la géothermie stimulée.",
+      "priority": "high",
+      "ticker": "NASDAQ:FRVO",
+      "sources": [
+        "https://fervoenergy.com/fervo-energy-hits-another-landmark-milestone-at-cape-station-declares-commercial-operation-of-geoblocks-2-and-3-ahead-of-schedule/",
+        "https://www.stocktitan.net/news/FRVO/fervo-energy-hits-another-landmark-milestone-at-cape-station-pytjc5we23sa.html",
+        "https://fervoenergy.com/category/press-releases/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Coûts de forage et d'exploitation, performance à long terme des réservoirs, financement des extensions, raccordement et sismicité induite. Vérifier les recettes et marges effectives, les 400 MW futurs et la réalisation du financement fédéral conditionnel annoncé le 16 décembre. Les rapports de vérification indépendants n'ont pas été consultés."
+    },
+    {
+      "id": "2026-12-28-sxtc-glory-intelligent-cash-acquisition",
+      "published_at": "2026-12-28T14:00:00Z",
+      "title": "China SXT Pharmaceuticals : acquisition de 25 M USD en numéraire",
+      "summary": "Le 28 décembre à 09h00 ET, un formulaire 6-K révèle un accord pour acheter 100 % de Glory Intelligent, spécialisée dans les logiciels de santé et les applications d'IA pour la médecine traditionnelle chinoise. Prix de 25 M USD, dont 10 M à la signature et 15 M à la clôture prévue dans les trois jours ouvrés sous conditions. Le montant représente environ 62 % des 40,35 M USD de trésorerie déclarée au 30 septembre (comparaison historique, pas la trésorerie actuelle). Risque significatif d'allocation de capital, alors que le chiffre d'affaires semestriel était de 0,38 M USD.",
+      "priority": "high",
+      "ticker": "NASDAQ:SXTC",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1723980/000121390026132837/ea0316660-6k_china.htm",
+        "https://www.sec.gov/Archives/edgar/data/1723980/000121390026132569/ea031643401ex99-2.htm",
+        "https://www.quantisnow.com/insight/sec-form-6-k-filed-by-china-sxt-pharmaceuticals-inc-6840960"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier la clôture, le paiement effectif, la trésorerie actualisée, les comptes de la cible, la valorisation indépendante, les synergies et la dilution future. La cible n'a pas de données financières détaillées dans le 6-K consulté. Le groupe a également réalisé des financements après le 30 septembre."
+    },
     {
       "id": "2026-12-28-apyx-one-console-eu-ce-mark",
       "published_at": "2026-12-28T13:00:00Z",
@@ -711,47 +755,6 @@
       ],
       "horizon": "2–10 ans",
       "risks": "Programme connu antérieurement; la nouveauté est l'avancement des démarches budgétaires et de conception. Vérifier les crédits effectivement votés, le calendrier des appels d'offres, la sélection des industriels, l'accord d'approvisionnement américain et les risques de retards et de surcoûts. Aucun revenu nouveau acquis."
-    },
-    {
-      "id": "2026-12-26-cuba-us-naval-presence-reuters-verification",
-      "published_at": "2026-12-26T01:14:00Z",
-      "title": "Cuba : présence navale américaine vérifiée, risque régional à surveiller",
-      "summary": "Reuters a publié le 26 décembre à 01 h 14 UTC une vérification d'images du 24 décembre établissant la présence d'un bâtiment de la marine américaine au large de Cuba. Cette confirmation intervient après les exercices militaires régionaux et l'opposition officielle exprimée par Pékin le 25 décembre aux menaces de recours à la force. En cas d'escalade, les croisiéristes, transporteurs et assureurs exposés aux Caraïbes pourraient subir des modifications d'itinéraires, des surcoûts ou une baisse de la demande; les sanctions et approvisionnements énergétiques régionaux constituent d'autres canaux possibles. Aucune intervention ou interruption commerciale nouvelle n'est confirmée.",
-      "priority": "medium",
-      "sources": [
-        "https://new.streetinsider.com/Reuters/US%2Bwarship%2Bspotted%2Boff%2BCuba%2Bas%2Bfears%2Bof%2Bmilitary%2Bstrike%2Bmount/27514801.html",
-        "https://www.boursorama.com/actualite-economique/actualites/un-navire-de-guerre-americain-repere-au-large-de-cuba-1d027241dae9e6283263e70611081537",
-        "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/lxjzh/202612/t20261225_12086533.html"
-      ],
-      "horizon": "3–18 mois",
-      "risks": "La présence navale peut correspondre à un exercice ordinaire et ne prouve ni une décision d'intervenir ni une modification des sanctions. Vérifier les décisions officielles de Washington, les avis de navigation, les changements d'itinéraires des croisiéristes et les coûts d'assurance. Exposition indirecte possible de Carnival (CCL), Royal Caribbean (RCL) et Norwegian Cruise Line (NCLH), sans impact financier établi."
-    },
-    {
-      "id": "2026-12-25-ukraine-kyiv-strikes-after-christmas-truce",
-      "published_at": "2026-12-25T23:41:00Z",
-      "title": "Ukraine : reprise des frappes après la trêve de Noël, infrastructure touchée à Kyiv",
-      "summary": "Dans la nuit du 25 au 26 décembre, la reprise des frappes russes à Kyiv après l'expiration de la trêve de Noël a été confirmée par le maire, qui a aussi signalé un impact sur une infrastructure. Reuters a publié la confirmation le 25 décembre à 23 h 41 UTC. Ce développement distinct du bilan positif de la trêve réduit la visibilité sur une désescalade durable. Risque de maintien de la prime géopolitique sur le gaz européen, les actifs ukrainiens et les coûts industriels; besoins potentiels de réparation des réseaux et de défense, sans commandes nouvelles confirmées.",
-      "priority": "medium",
-      "sources": [
-        "https://www.marketscreener.com/news/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-ce7959dbdd88f727",
-        "https://interfax.com.ua/news/general/1258128.html",
-        "https://www.afp.com/fr/node/3859564"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Étendue des dommages et des coupures non confirmée indépendamment; vérifier les communications des opérateurs de réseau, les prochaines trêves et négociations, les flux énergétiques européens. La reprise après expiration ne prouve pas une violation de la trêve ni l'échec définitif des négociations."
-    },
-    {
-      "id": "2026-12-25-ukraine-holiday-truce-us-monitoring",
-      "published_at": "2026-12-25T17:31:00Z",
-      "title": "Ukraine : première trêve de Noël largement respectée selon le commandement américain",
-      "summary": "Le 25 décembre, le commandement européen américain a indiqué qu'aucune frappe majeure à longue portée n'avait été signalée depuis le début de la trêve, malgré des violations alléguées. Les dirigeants européens ont demandé le 24 décembre une pause continue jusqu'au 8 janvier. Une désescalade durable pourrait réduire la prime de risque sur l'énergie et soutenir la reconstruction, mais les pauses temporaires ne constituent pas un accord de paix.",
-      "priority": "medium",
-      "sources": [
-        "https://theprint.in/world/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire/3136691/",
-        "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier la prolongation effective, le mécanisme de surveillance, les prochaines pauses, les frappes contre les infrastructures et les conditions d'un accord durable. Aucune levée de sanctions acquise."
     }
   ]
 }
