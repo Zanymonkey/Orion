@@ -19,9 +19,13 @@ final class PublicFeedRead extends FilterInputStream {
         this.deadline = deadline;
     }
 
-    private void check() throws IOException {
+    static void checkDeadline(BooleanSupplier active, LongSupplier clock, long deadline) throws IOException {
         if (!active.getAsBoolean() || Thread.currentThread().isInterrupted()
                 || clock.getAsLong() >= deadline) throw new IOException("Public feed interrupted or late");
+    }
+
+    private void check() throws IOException {
+        checkDeadline(active, clock, deadline);
     }
 
     @Override public int read() throws IOException {
