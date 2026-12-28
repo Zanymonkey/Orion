@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-sivers-wt-inp-laser-order",
+      "published_at": "2026-12-22T06:35:00Z",
+      "title": "Sivers Semiconductors : commande initiale de lasers InP de 5,8 M USD",
+      "summary": "Sivers annonce le 22 décembre une commande initiale de WT Microelectronics de 5,8 M USD (montant dans le titre du communiqué) pour des lasers destinés aux modules optiques 800G et 1,6T des centres de données IA. Le partenariat de distribution annoncé le 11 novembre se concrétise. Au T3 2026, chiffre d'affaires de 30,8 M SEK et EBITDA ajusté de -49,5 M SEK. Le passage aux commandes de produits peut soutenir le changement de modèle commercial.",
+      "priority": "medium",
+      "ticker": "STO:SIVE / TWSE:3036",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/sivers-semiconductors-announces-5-8m-initial-inp-laser-purchase-order-from-wt-microelectronics-302973413.html",
+        "https://www.sivers-semiconductors.com/press/sivers-semiconductors-reports-q3-2026-results-and-reaffirms-q4-2026-revenue-inflection/",
+        "https://www.sivers-semiconductors.com/2026/11/30/vickram-vathulyas-letter-to-shareholders-interim-report-q3-2026/"
+      ],
+      "horizon": "1–4 ans",
+      "risks": "Qualification des clients finaux, commandes de suivi, rendement industriel, capacité des sous-traitants, pertes et dépenses d'usine. Extension de Glasgow visée à partir de 2028; vérifier livraisons, reconnaissance du chiffre d'affaires et marges. Cotation retenue Stockholm, confirmée par les résultats officiels antérieurs; une cotation américaine n'est pas confirmée."
+    },
+    {
       "id": "2026-12-22-intel-china-crescent-island-commitments",
       "published_at": "2026-12-22T06:32:00Z",
       "title": "Intel : engagements d'achat potentiels de puces IA en Chine, selon Reuters",

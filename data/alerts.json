@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:58:51Z",
+  "updated_at": "2026-12-28T04:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-28-eat-holdings-kyushu-plant-completion",
+      "published_at": "2026-12-28T04:00:00Z",
+      "title": "Eat & Holdings : achèvement de l'usine de Kyushu, capacité de production attendue en hausse de 25 %",
+      "summary": "Le 28 décembre 2026 à 13 h JST (04 h UTC), Eat & Holdings a annoncé l'achèvement en décembre de la nouvelle usine de sa filiale à Miyakonojo, dans la préfecture de Miyazaki. Une fois pleinement opérationnelle, elle devrait accroître de 25 % la capacité de production du groupe. Le projet était déjà annoncé ; la confirmation de son achèvement réduit le risque de construction. Le renforcement de la production dans l'ouest du Japon peut améliorer la disponibilité des produits et l'efficacité logistique. La société ne prévoit pas d'impact sur les résultats de l'exercice clos en février 2027.",
+      "priority": "medium",
+      "ticker": "TSE:2882",
+      "sources": [
+        "https://komori.app/en/company/2882/disclosure/20261228504424",
+        "https://s.minkabu.jp/news/4693853",
+        "https://ufocatch.com/document/TD2026122800043",
+        "https://financedetour.stockweather.co.jp/contents/stockdetail.aspx?cntcode=JP&contents=7&detail=1&disclosure=20261228504434&exctype=000&skubun=1&stkcode=2882"
+      ],
+      "horizon": "12 à 36 mois",
+      "risks": "La hausse de capacité ne garantit ni ventes ni bénéfices. Vérifier la mise en service effective, le taux d'utilisation, les volumes, les charges d'amortissement, les coûts énergétiques et matières premières, le besoin en fonds de roulement et la rentabilité. L'annonce a été recoupée via des relais de déclarations réglementaires ; le document original n'a pas été consulté directement."
+    },
     {
       "id": "2026-12-28-smfg-yes-bank-additional-stake-confirmation",
       "published_at": "2026-12-28T03:00:00Z",
@@ -724,21 +740,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Coûts, litiges, sanctions et rétention clients non quantifiés; vérifier les annonces de l'assureur, les autorités de protection des données et la couverture assurantielle. Aucun impact financier chiffré ni lien avec les autres attaques établi."
-    },
-    {
-      "id": "2026-12-22-sivers-wt-inp-laser-order",
-      "published_at": "2026-12-22T06:35:00Z",
-      "title": "Sivers Semiconductors : commande initiale de lasers InP de 5,8 M USD",
-      "summary": "Sivers annonce le 22 décembre une commande initiale de WT Microelectronics de 5,8 M USD (montant dans le titre du communiqué) pour des lasers destinés aux modules optiques 800G et 1,6T des centres de données IA. Le partenariat de distribution annoncé le 11 novembre se concrétise. Au T3 2026, chiffre d'affaires de 30,8 M SEK et EBITDA ajusté de -49,5 M SEK. Le passage aux commandes de produits peut soutenir le changement de modèle commercial.",
-      "priority": "medium",
-      "ticker": "STO:SIVE / TWSE:3036",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/sivers-semiconductors-announces-5-8m-initial-inp-laser-purchase-order-from-wt-microelectronics-302973413.html",
-        "https://www.sivers-semiconductors.com/press/sivers-semiconductors-reports-q3-2026-results-and-reaffirms-q4-2026-revenue-inflection/",
-        "https://www.sivers-semiconductors.com/2026/11/30/vickram-vathulyas-letter-to-shareholders-interim-report-q3-2026/"
-      ],
-      "horizon": "1–4 ans",
-      "risks": "Qualification des clients finaux, commandes de suivi, rendement industriel, capacité des sous-traitants, pertes et dépenses d'usine. Extension de Glasgow visée à partir de 2028; vérifier livraisons, reconnaissance du chiffre d'affaires et marges. Cotation retenue Stockholm, confirmée par les résultats officiels antérieurs; une cotation américaine n'est pas confirmée."
     }
   ]
 }
