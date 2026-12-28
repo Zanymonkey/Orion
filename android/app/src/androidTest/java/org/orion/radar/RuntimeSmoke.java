@@ -4635,6 +4635,29 @@ public final class RuntimeSmoke extends Instrumentation {
                                 .remove("last_platform_post_failed").apply();
                     }
                     check(!notify.isChecked(), "Foreground home reflects restored opt-out");
+                    check(findButton(content, MainActivity.NOTIFICATION_SETTINGS_LABEL) != null,
+                            "Home offers a direct route to Android notification settings");
+                    var beforeSettings = notificationPrefs.getAll();
+                    var routes = new java.util.ArrayList<Intent>();
+                    check(home.openNotificationSettings(routes::add) && routes.size() == 1
+                                    && android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS.equals(routes.get(0).getAction())
+                                    && a.getPackageName().equals(routes.get(0).getStringExtra(android.provider.Settings.EXTRA_APP_PACKAGE)),
+                            "Notification settings route targets only ORION");
+                    routes.clear();
+                    check(home.openNotificationSettings(intent -> {
+                        routes.add(intent);
+                        if (routes.size() == 1) throw new android.content.ActivityNotFoundException();
+                    }) && routes.size() == 2
+                                    && android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS.equals(routes.get(1).getAction())
+                                    && ("package:" + a.getPackageName()).equals(routes.get(1).getDataString()),
+                            "Missing notification settings falls back to ORION app details");
+                    routes.clear();
+                    check(!home.openNotificationSettings(intent -> {
+                        routes.add(intent);
+                        throw new SecurityException();
+                    }) && routes.size() == 2, "Unavailable settings stop after two attempts");
+                    check(beforeSettings.equals(notificationPrefs.getAll()) && !notify.isChecked(),
+                            "Settings navigation does not change consent or notification cursor");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
                     check(containsText(content, TwseQuoteActivity.LABEL), "TWSE quote entry point");
