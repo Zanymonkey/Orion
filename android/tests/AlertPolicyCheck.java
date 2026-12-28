@@ -87,6 +87,19 @@ public final class AlertPolicyCheck {
             catch (IllegalArgumentException expected) { rejected = true; }
             check(rejected, "Ambiguous publication rejected even outside the retained window");
         }
-        System.out.println("47 existing public-alert checks and 7 publication identity scenarios passed");
+        var active = new java.util.concurrent.atomic.AtomicBoolean(false);
+        var writes = new java.util.concurrent.atomic.AtomicInteger();
+        check(!AlertPolicy.persistForDelivery(active::get, () -> { writes.incrementAndGet(); return true; })
+                && writes.get() == 0, "Cancel before persistence");
+        active.set(true);
+        check(!AlertPolicy.persistForDelivery(active::get, () -> { writes.incrementAndGet(); return false; })
+                && writes.get() == 1, "Failed persistence");
+        check(!AlertPolicy.persistForDelivery(active::get, () -> {
+            writes.incrementAndGet(); active.set(false); return true;
+        }) && writes.get() == 2, "Cancel during persistence");
+        active.set(true);
+        check(AlertPolicy.persistForDelivery(active::get, () -> { writes.incrementAndGet(); return true; })
+                && writes.get() == 3, "Successful persistence");
+        System.out.println("47 existing public-alert checks, 7 publication identity scenarios and 4 delivery checks passed");
     }
 }
