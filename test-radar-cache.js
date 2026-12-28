@@ -153,6 +153,13 @@ test('Outage without any usable snapshot survives loss of network; corrupted mar
 });
 
 /* Service worker shell: deterministic failure, scope and version isolation tests. */
+const shellHtml=fs.readFileSync(__dirname+'/index.html','utf8');
+const installedScripts=[...shellHtml.matchAll(/<script\s+src="([^"\s]+\.js\?v=(\d+))"/g)];
+const shellVersion=Number(installedScripts[0]?.[2]);
+assert.ok(Number.isSafeInteger(shellVersion)&&shellVersion>2,'versioned HTML scripts');
+assert.deepEqual(installedScripts.map(m=>m[1]),['private-registry.js','private-history.js','private-portfolio.js','app.js'].map(name=>name+'?v='+shellVersion));
+const shellCache='orion-v1-'+shellVersion;
+const obsoleteCaches=[shellVersion-2,shellVersion-1].map(v=>'orion-v1-'+v);
 function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const scope='https://example.org/Orion/', handlers={}, removed=[], reads=[], fetched=[];
  const stored=new Map(), reply={status:200,body:'live'}, error={status:0,body:'error'};
@@ -160,7 +167,7 @@ function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const caches={
   open:async name=>{if(cacheBlocked)throw Error('cache blocked');return {match:async key=>{reads.push([name,key]);return stored.get(typeof key==='string'?new URL(key,scope).href:key.url)},addAll:async()=>{}}},
   match:async key=>stored.get(typeof key==='string'?new URL(key,scope).href:key.url),
-  keys:async()=>['orion-v1-29','orion-v1-34','orion-other-app','public-orion-radar-v1','other'],
+  keys:async()=>[...obsoleteCaches,shellCache,'orion-other-app','public-orion-radar-v1','other'],
   delete:async k=>removed.push(k)
  };
  const self={registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
@@ -196,19 +203,22 @@ test('Shell does not disguise HTTP client errors or blocked cache',async()=>{
 });
 test('Installed versioned scripts remain coherent; unknown versions go to network normally',async()=>{
  const io=shellSetup(),cached={status:200,body:'installed script'};
- io.stored.set(io.scope+'app.js?v=34',cached);
- assert.equal(await io.request('app.js?v=34'),cached);
+ for(const [,script] of installedScripts){
+  io.stored.set(io.scope+script,cached);
+  assert.equal(await io.request(script),cached);
+ }
  assert.equal(io.fetched.length,0);
- assert.equal(io.reads[0][0],'orion-v1-34');
- assert.equal(io.request('app.js?v=31'),undefined);
- assert.equal(io.request('app.js?v=29'),undefined);
+ assert.equal(io.reads.length,installedScripts.length);
+ for(const [name] of io.reads)assert.equal(name,shellCache);
+ assert.equal(io.request('app.js?v='+(shellVersion-1)),undefined);
+ assert.equal(io.request('app.js?v='+(shellVersion+1)),undefined);
  io.setReply({status:502});
  io.stored.set(io.scope+'style.css',cached);
  assert.equal(await io.request('style.css'),cached);
 });
 test('Activation removes only obsolete numeric ORION shell caches',async()=>{
  const io=shellSetup();await io.activate();
- assert.equal(JSON.stringify(io.removed),JSON.stringify(['orion-v1-29']));
+ assert.equal(JSON.stringify(io.removed),JSON.stringify(obsoleteCaches));
 });
 
 test('Radar PWA filters every cached headline and paginates locally without extra fetches',async()=>{

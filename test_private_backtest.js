@@ -30,6 +30,19 @@ check(H.formatPercent(Infinity)==='indisponible','nonfinite percent');
 check(!/[∞]|Infinity/.test(H.formatPercent(Number.MAX_VALUE)),'largest finite percentage');
 check(H.formatPercent(1e-10)!==H.formatPercent(0),'tiny nonzero percentage not rounded to zero');
 check(H.formatPercent(-1e-10).startsWith('-'),'negative tiny percentage sign');
+const emptySummary=H.tradeSummary([]);
+check(emptySummary.wins===0&&emptySummary.losses===0&&emptySummary.neutral===0&&emptySummary.net===0&&emptySummary.winRate===null&&emptySummary.profitFactor===null,'empty trade summary');
+const summary=H.tradeSummary([{pnl:12},{pnl:-4},{pnl:0},{pnl:8}]);
+check(summary.wins===2&&summary.losses===1&&summary.neutral===1,'mixed trade counts');
+close(summary.net,16,'mixed net');close(summary.winRate,.5,'win rate includes neutral');close(summary.profitFactor,5,'profit factor');
+const onlyWin=H.tradeSummary([{pnl:10}]);check(onlyWin.profitFactor===null&&onlyWin.winRate===1,'no losses undefined factor');
+const onlyLoss=H.tradeSummary([{pnl:-5}]);check(onlyLoss.profitFactor===0&&onlyLoss.winRate===0,'no wins zero factor');
+const neutral=H.tradeSummary([{pnl:0}]);check(neutral.profitFactor===null&&neutral.winRate===0,'neutral');
+close(H.tradeSummary(stop.trades).net,stop.trades[0].pnl,'actual stop trade summary');
+check(H.tradeSummary([{pnl:Number.MAX_VALUE},{pnl:-Number.MIN_VALUE}]).profitFactor===null,'overflow ratio unavailable');
+for(const invalid of [null,[null],[{pnl:NaN}],[{pnl:'1'}],[{pnl:Number.MAX_VALUE},{pnl:Number.MAX_VALUE}]]){
+ let rejected=false;try{H.tradeSummary(invalid)}catch{rejected=true}check(rejected,'invalid summary rejected');
+}
 if(process.argv[2]){
  const cases=JSON.parse(require('node:fs').readFileSync(process.argv[2],'utf8'));
  for(const {name,bars,expected} of cases){
@@ -39,6 +52,12 @@ if(process.argv[2]){
   check(got.trades.length===expected.trades.length,name+' trade count');check(got.equity.length===expected.equity.length,name+' equity length');
   got.equity.forEach((v,i)=>close(v,expected.equity[i],name+' equity '+i));
   got.trades.forEach((t,i)=>{check(t.opened===expected.trades[i].opened&&t.closed===expected.trades[i].closed,name+' trade dates');close(t.pnl,expected.trades[i].pnl,name+' trade pnl');});
+  const summary=H.tradeSummary(got.trades),pnls=expected.trades.map(t=>t.pnl);
+  check(summary.wins===pnls.filter(v=>v>0).length&&summary.losses===pnls.filter(v=>v<0).length&&summary.neutral===pnls.filter(v=>v===0).length,name+' summary counts');
+  close(summary.net,pnls.reduce((a,b)=>a+b,0),name+' summary net');
+  const profit=pnls.filter(v=>v>0).reduce((a,b)=>a+b,0),loss=-pnls.filter(v=>v<0).reduce((a,b)=>a+b,0);
+  if(pnls.length)close(summary.winRate,pnls.filter(v=>v>0).length/pnls.length,name+' win rate');else check(summary.winRate===null,name+' undefined win rate');
+  if(loss)close(summary.profitFactor,profit/loss,name+' profit factor');else check(summary.profitFactor===null,name+' undefined factor');
  }
 }
 console.log('Private backtest: '+count+' checks passed');

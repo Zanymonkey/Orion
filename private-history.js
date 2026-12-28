@@ -95,11 +95,25 @@ const PrivateHistory = (function historyFactory(){
   const ratio=d=>d!==0&&Number.isFinite(mean/d)?mean/d:null;
   return {volatility,downside,sharpe:ratio(volatility),sortino:ratio(downside)};
  }
+ // Closed trades only; the final open position remains in equity, not this summary.
+ function tradeSummary(trades){
+  if(!Array.isArray(trades)||trades.length>MAX_BACKTEST_BARS)throw Error("Journal simulé invalide");
+  let wins=0,losses=0,neutral=0,grossProfit=0,grossLoss=0;
+  for(const t of trades){
+   if(!t||!Number.isFinite(t.pnl))throw Error("Résultat simulé invalide");
+   if(t.pnl>0){wins++;grossProfit=finite(grossProfit+t.pnl);}
+   else if(t.pnl<0){losses++;grossLoss=finite(grossLoss-t.pnl);}
+   else neutral++;
+  }
+  return {wins,losses,neutral,net:finite(grossProfit-grossLoss),
+   winRate:trades.length?wins/trades.length:null,
+   profitFactor:grossLoss>0&&Number.isFinite(grossProfit/grossLoss)?grossProfit/grossLoss:null};
+ }
  function formatPercent(value){
   if(!Number.isFinite(value))return "indisponible";
   const a=Math.abs(value);
   return new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:4,notation:a>1e6||(a>0&&a<1e-6)?"scientific":"standard"}).format(value);
  }
- return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,formatPercent};
+ return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,formatPercent};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;
