@@ -4644,16 +4644,16 @@ public final class RuntimeSmoke extends Instrumentation {
                                     && a.getPackageName().equals(routes.get(0).getStringExtra(android.provider.Settings.EXTRA_APP_PACKAGE)),
                             "Notification settings route targets only ORION");
                     routes.clear();
-                    check(home.openNotificationSettings(intent -> {
-                        routes.add(intent);
+                    check(home.openNotificationSettings(settingsIntent -> {
+                        routes.add(settingsIntent);
                         if (routes.size() == 1) throw new android.content.ActivityNotFoundException();
                     }) && routes.size() == 2
                                     && android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS.equals(routes.get(1).getAction())
                                     && ("package:" + a.getPackageName()).equals(routes.get(1).getDataString()),
                             "Missing notification settings falls back to ORION app details");
                     routes.clear();
-                    check(!home.openNotificationSettings(intent -> {
-                        routes.add(intent);
+                    check(!home.openNotificationSettings(settingsIntent -> {
+                        routes.add(settingsIntent);
                         throw new SecurityException();
                     }) && routes.size() == 2, "Unavailable settings stop after two attempts");
                     check(beforeSettings.equals(notificationPrefs.getAll()) && !notify.isChecked(),
