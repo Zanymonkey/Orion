@@ -160,7 +160,7 @@ function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const caches={
   open:async name=>{if(cacheBlocked)throw Error('cache blocked');return {match:async key=>{reads.push([name,key]);return stored.get(typeof key==='string'?new URL(key,scope).href:key.url)},addAll:async()=>{}}},
   match:async key=>stored.get(typeof key==='string'?new URL(key,scope).href:key.url),
-  keys:async()=>['orion-v1-29','orion-v1-33','orion-other-app','public-orion-radar-v1','other'],
+  keys:async()=>['orion-v1-29','orion-v1-34','orion-other-app','public-orion-radar-v1','other'],
   delete:async k=>removed.push(k)
  };
  const self={registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
@@ -196,10 +196,10 @@ test('Shell does not disguise HTTP client errors or blocked cache',async()=>{
 });
 test('Installed versioned scripts remain coherent; unknown versions go to network normally',async()=>{
  const io=shellSetup(),cached={status:200,body:'installed script'};
- io.stored.set(io.scope+'app.js?v=33',cached);
- assert.equal(await io.request('app.js?v=33'),cached);
+ io.stored.set(io.scope+'app.js?v=34',cached);
+ assert.equal(await io.request('app.js?v=34'),cached);
  assert.equal(io.fetched.length,0);
- assert.equal(io.reads[0][0],'orion-v1-33');
+ assert.equal(io.reads[0][0],'orion-v1-34');
  assert.equal(io.request('app.js?v=31'),undefined);
  assert.equal(io.request('app.js?v=29'),undefined);
  io.setReply({status:502});
@@ -254,4 +254,25 @@ test('Radar PWA filters every cached headline and paginates locally without extr
   assert.equal(list.children.length,3);
   assert.equal(next.disabled,true);
   assert.equal(calls,3);
+});
+
+test('Radar rejects oversized item counts and invalid publication fields without poisoning the local copy',async()=>{
+  const io=setup(),good=sample(now-100000);
+  good.items=Array.from({length:500},(_,i)=>({title:'Synthetic '+i,source:'test',url:'https://example.org/'+i,published:null}));
+  assert.equal((await io.read(good)).data.items.length,500);
+  const recent=sample(now);
+  for(const items of [
+    [...good.items,good.items[0]],
+    ...[false,0,'','2026-02-30T09:00:00Z',new Date(now+10000).toISOString(),'2026-12-28T09:00:00'].map(published=>[{...recent.items[0],published}]),
+    [{...recent.items[0],title:' '}],
+    [{...recent.items[0],source:' '}]
+  ]){
+    const view=await io.read({...recent,items});
+    assert.match(view.label,/Copie locale/);
+    assert.equal(view.data.items.length,500);
+    assert.equal(JSON.parse(io.stored()).checked_at,good.checked_at);
+  }
+  const recovered={...recent,items:[{...recent.items[0],published:recent.checked_at}]};
+  assert.equal((await io.read(recovered)).label,'Flux public');
+  assert.equal((await io.read()).data.items[0].published,recent.checked_at);
 });
