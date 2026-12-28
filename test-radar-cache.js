@@ -160,7 +160,7 @@ function shellSetup(text=fs.readFileSync(__dirname+'/sw.js','utf8')){
  const caches={
   open:async name=>{if(cacheBlocked)throw Error('cache blocked');return {match:async key=>{reads.push([name,key]);return stored.get(typeof key==='string'?new URL(key,scope).href:key.url)},addAll:async()=>{}}},
   match:async key=>stored.get(typeof key==='string'?new URL(key,scope).href:key.url),
-  keys:async()=>['orion-v1-29','orion-v1-32','orion-other-app','public-orion-radar-v1','other'],
+  keys:async()=>['orion-v1-29','orion-v1-33','orion-other-app','public-orion-radar-v1','other'],
   delete:async k=>removed.push(k)
  };
  const self={registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
@@ -196,10 +196,10 @@ test('Shell does not disguise HTTP client errors or blocked cache',async()=>{
 });
 test('Installed versioned scripts remain coherent; unknown versions go to network normally',async()=>{
  const io=shellSetup(),cached={status:200,body:'installed script'};
- io.stored.set(io.scope+'app.js?v=32',cached);
- assert.equal(await io.request('app.js?v=32'),cached);
+ io.stored.set(io.scope+'app.js?v=33',cached);
+ assert.equal(await io.request('app.js?v=33'),cached);
  assert.equal(io.fetched.length,0);
- assert.equal(io.reads[0][0],'orion-v1-32');
+ assert.equal(io.reads[0][0],'orion-v1-33');
  assert.equal(io.request('app.js?v=31'),undefined);
  assert.equal(io.request('app.js?v=29'),undefined);
  io.setReply({status:502});
@@ -209,4 +209,49 @@ test('Installed versioned scripts remain coherent; unknown versions go to networ
 test('Activation removes only obsolete numeric ORION shell caches',async()=>{
  const io=shellSetup();await io.activate();
  assert.equal(JSON.stringify(io.removed),JSON.stringify(['orion-v1-29']));
+});
+
+test('Radar PWA filters every cached headline and paginates locally without extra fetches',async()=>{
+  function element(){return {children:[],value:'',append(...items){this.children.push(...items)},
+    replaceChildren(...items){this.children=items},setAttribute(){}}}
+  let raw,marker,calls=0;
+  const data=sample(now-100000);
+  data.items=Array.from({length:500},(_,i)=>({title:i===499?'Énergie spéciale':'Title '+i,
+    source:i===499?'BCE':'SEC',url:'https://example.org/news/'+i}));
+  let reply=data;
+  const cache={match:async url=>{const value=url.includes('?orion-local-outage=1')?marker:raw;return value&&new Response(value)},
+    put:async(url,res)=>{if(url.includes('?orion-local-outage=1'))marker=await res.text();else raw=await res.text()}};
+  const context={AbortSignal,URL,Response,TextDecoder,caches:{open:async()=>cache},
+    fetch:async()=>{calls++;if(!reply)throw Error('offline');return new Response(JSON.stringify(reply))},
+    setInterval:()=>0,document:{createElement:element,createTextNode:text=>({textContent:text})}};
+  const el=element();
+  vm.runInNewContext(source.slice(source.indexOf('function showTpexCoverage'),source.indexOf('async function loadRadar('))
+    +source.slice(source.indexOf('async function loadRadar(')).split('\n}\n')[0]+'\n}',context);
+  await context.loadRadar(el);
+  const [,status,refresh,list,controls]=el.children;
+  const [search,previous,next,count]=controls.children;
+  assert.equal(list.children.length,51);
+  assert.match(count.textContent,/500 résultat\(s\).*Page 1 \/ 10/);
+  assert.equal(previous.disabled,true);
+  for(let i=0;i<9;i++)next.onclick();
+  assert.equal(list.children.at(-1).children[0].textContent,'Énergie spéciale');
+  assert.equal(next.disabled,true);
+  assert.equal(calls,1);
+  search.value='ENERGIE bce';search.oninput();
+  assert.match(count.textContent,/1 résultat\(s\) sur 500.*Page 1 \/ 1/);
+  assert.equal(list.children[1].children[0].textContent,'Énergie spéciale');
+  reply=null;await refresh.onclick();
+  assert.match(status.textContent,/Copie locale/);
+  assert.equal(list.children[1].children[0].textContent,'Énergie spéciale');
+  search.value='absent';search.oninput();
+  assert.equal(list.children.length,1);
+  assert.match(count.textContent,/0 résultat\(s\)/);
+  search.value='';search.oninput();
+  for(let i=0;i<9;i++)next.onclick();
+  reply={...data,checked_at:new Date(now).toISOString(),items:data.items.slice(0,52)};
+  await refresh.onclick();
+  assert.match(count.textContent,/52 résultat\(s\).*Page 2 \/ 2/);
+  assert.equal(list.children.length,3);
+  assert.equal(next.disabled,true);
+  assert.equal(calls,3);
 });

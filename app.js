@@ -159,13 +159,57 @@ async function readRadarOnce(){
     return {data:old,label:'Copie locale · actualisation impossible ou refusée',failedCheckAt:observation(old)};
   }
 }
+function radarPage(items,term,page){
+  const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const words=fold(String(term??'').slice(0,120)).trim().split(/\s+/).filter(Boolean);
+  const matches=words.length?items.filter(x=>{
+    const text=fold(x.title+' '+x.source);
+    return words.every(w=>text.includes(w));
+  }):items;
+  const pages=Math.max(1,Math.ceil(matches.length/50));
+  const current=Math.max(0,Math.min(pages-1,Number.isInteger(page)?page:0));
+  return {total:matches.length,pages,page:current,items:matches.slice(current*50,current*50+50)};
+}
 async function loadRadar(el){
   const h=document.createElement('h3'),status=document.createElement('p'),refresh=document.createElement('button'),list=document.createElement('div');
   h.textContent='Collecte automatique — informations à vérifier';
   refresh.textContent='Actualiser le radar';
   status.setAttribute('role','status');
-  el.replaceChildren(h,status,refresh,list);
-  let snapshot,at=0,failedAt=0;
+  const controls=document.createElement('section'),search=document.createElement('input'),
+    previous=document.createElement('button'),nextPage=document.createElement('button'),count=document.createElement('p');
+  search.type='search';search.maxLength=120;search.autocomplete='off';
+  search.setAttribute('aria-label','Filtrer les titres et sources de la copie locale');
+  search.placeholder='Filtrer titre ou source (local)';
+  previous.textContent='Précédent';nextPage.textContent='Suivant';
+  search.disabled=previous.disabled=nextPage.disabled=true;
+  count.setAttribute('role','status');
+  controls.append(search,previous,nextPage,count);
+  el.replaceChildren(h,status,refresh,list,controls);
+  let snapshot,at=0,failedAt=0,page=0;
+  function renderItems(){
+    if(!snapshot)return;
+    const d=snapshot.data,view=radarPage(d.items,search.value,page);
+    page=view.page;search.disabled=false;
+    previous.disabled=page===0;nextPage.disabled=page+1>=view.pages;
+    count.textContent=view.total+' résultat(s) sur '+d.items.length+' titre(s) dans cette copie · Page '+(page+1)+' / '+view.pages+
+      '. Aucun résultat ne prouve l’absence d’actualité mondiale.';
+    list.replaceChildren();
+    for(const [name,v] of Object.entries(d.sources)){
+      const p=document.createElement('p');
+      p.textContent=name+' au moment de la collecte · '+(v.ok?v.entries+' entrée(s)':'indisponible');
+      list.append(p);
+    }
+    showTpexCoverage(list,d.tpex_coverage);
+    for(const x of view.items){
+      const a=document.createElement('article'),link=document.createElement('a');
+      link.textContent=x.title;link.href=new URL(x.url).href;link.target='_blank';link.rel='noopener noreferrer';
+      a.append(link,document.createElement('br'),document.createTextNode(x.source+' · '+(x.published||'Date inconnue')));
+      list.append(a);
+    }
+  }
+  search.oninput=()=>{page=0;renderItems()};
+  previous.onclick=()=>{if(!previous.disabled){page--;renderItems()}};
+  nextPage.onclick=()=>{if(!nextPage.disabled){page++;renderItems()}};
   function showAge(){
     const failure=failedAt?'Dernier contrôle en échec total du '+new Date(failedAt).toLocaleString('fr-FR'):'';
     if(!snapshot){
@@ -187,19 +231,7 @@ async function loadRadar(el){
       if(snapshot&&Date.parse(d.checked_at)<at)throw Error('Collecte antérieure');
       snapshot=next;at=Date.parse(d.checked_at);
       if(!next.failedCheckAt&&at>failedAt)failedAt=0;
-      list.replaceChildren();
-      for(const [name,v] of Object.entries(d.sources)){
-        const p=document.createElement('p');
-        p.textContent=name+' au moment de la collecte · '+(v.ok?v.entries+' entrée(s)':'indisponible');
-        list.append(p);
-      }
-      showTpexCoverage(list,d.tpex_coverage);
-      for(const x of d.items.slice(0,50)){
-        const a=document.createElement('article'),link=document.createElement('a');
-        link.textContent=x.title;link.href=new URL(x.url).href;link.target='_blank';link.rel='noopener noreferrer';
-        a.append(link,document.createElement('br'),document.createTextNode(x.source+' · '+(x.published||'Date inconnue')));
-        list.append(a);
-      }
+      renderItems();
     }catch(e){
       if(e?.failedCheckAt&&Date.parse(e.failedCheckAt)>=at)failedAt=Math.max(failedAt,Date.parse(e.failedCheckAt));
       if(snapshot)snapshot.label='Affichage antérieur · actualisation impossible';
