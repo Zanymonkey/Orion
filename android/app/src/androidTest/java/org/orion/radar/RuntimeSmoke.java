@@ -3718,6 +3718,31 @@ public final class RuntimeSmoke extends Instrumentation {
                             });
                             check(retainedStore.getAll().isEmpty(), "Late local read cannot repopulate erased cache");
                         } finally { stalled.release.countDown(); }
+
+                        // An old picker consent must not export even a newly restored archive.
+                        long revoked = TwseQuoteActivity.manualReadRevision();
+                        check(TwseQuoteActivity.clearCache(context), "Revoke export lease");
+                        check(retainedStore.edit().putString(retainedKey, retainedBeforeErase).commit(),
+                                "Restore synthetic history after export revocation");
+                        boolean staleRefused = false;
+                        try {
+                            TwseQuoteActivity.writeHistory(context, code, today, () -> {
+                                throw new AssertionError("Revoked export must not open destination");
+                            }, revoked);
+                        } catch (java.io.IOException expected) { staleRefused = true; }
+                        check(staleRefused, "Revoked export refused despite restored archive");
+
+                        // A file provider may block in open until after an erase.
+                        var erasedOutput = new java.io.ByteArrayOutputStream();
+                        boolean duringOpenRefused = false;
+                        try {
+                            TwseQuoteActivity.writeHistory(context, code, today, () -> {
+                                check(TwseQuoteActivity.clearCache(context), "Erase during destination open");
+                                return erasedOutput;
+                            }, TwseQuoteActivity.manualReadRevision());
+                        } catch (java.io.IOException expected) { duringOpenRefused = true; }
+                        check(duringOpenRefused && erasedOutput.size() == 0,
+                                "Erasure while opening destination prevents writing captured bytes");
                     }
                 } finally { runOnMainSync(screen::finish); }
             }
