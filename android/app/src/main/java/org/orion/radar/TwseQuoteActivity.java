@@ -64,6 +64,18 @@ public final class TwseQuoteActivity extends Activity {
     record Fetched(TwseDailyQuote quote, String hash, String text) {}
 
     private TextView archiveSummaryView;
+    private boolean archiveViewActive;
+    private final android.os.Handler archiveUi = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable archiveUpdate = () -> {
+        if (archiveViewActive) renderArchiveSummary();
+    };
+    private final SharedPreferences.OnSharedPreferenceChangeListener archiveChanges = (store, key) -> {
+        if (!archiveViewActive) return;
+        // A collection may update both histories and its status in one burst.
+        // Re-read local state on the main queue, without starting a network job.
+        archiveUi.removeCallbacks(archiveUpdate);
+        archiveUi.post(archiveUpdate);
+    };
 
     // Same local inventory in the widget and the full in-app view, without network.
     static String archiveSummary(Context context, Instant now) {
@@ -84,7 +96,18 @@ public final class TwseQuoteActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        archiveViewActive = true;
+        cachePrefs(this).registerOnSharedPreferenceChangeListener(archiveChanges);
+        TwseArchiveRefresh.prefs(this).registerOnSharedPreferenceChangeListener(archiveChanges);
         renderArchiveSummary();
+    }
+
+    @Override protected void onPause() {
+        archiveViewActive = false;
+        cachePrefs(this).unregisterOnSharedPreferenceChangeListener(archiveChanges);
+        TwseArchiveRefresh.prefs(this).unregisterOnSharedPreferenceChangeListener(archiveChanges);
+        archiveUi.removeCallbacks(archiveUpdate);
+        super.onPause();
     }
 
     @Override public void onCreate(Bundle state) {
@@ -126,7 +149,7 @@ public final class TwseQuoteActivity extends Activity {
             shortcuts.add(shortcut);
             root.addView(shortcut);
         }
-        label(root, "Archives privées · état à l’ouverture ou après actualisation locale");
+        label(root, "Archives privées · actualisées à l’ouverture et lors des modifications locales");
         archiveSummaryView = label(root, "");
         Button refreshArchives = new Button(this);
         refreshArchives.setText("Relire les archives locales (hors connexion)");
