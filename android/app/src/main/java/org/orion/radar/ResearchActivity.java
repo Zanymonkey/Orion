@@ -70,6 +70,7 @@ public final class ResearchActivity extends Activity {
     private Button exportTwse;
     private TextView exportStatus;
     private boolean exportPickerPending;
+    private long exportPickerRevision = -1;
     private static final class ExportRun {
         FutureTask<Void> task;
         Runnable timeout;
@@ -284,6 +285,7 @@ public final class ResearchActivity extends Activity {
     private void chooseTwseExport() {
         refreshLocalTwse();
         if (exportTwse == null || !exportTwse.isEnabled()) return;
+        exportPickerRevision = TwseQuoteActivity.manualReadRevision();
         exportPickerPending = true;
         refreshImportPickers();
         refreshLocalTwse();
@@ -295,6 +297,7 @@ public final class ResearchActivity extends Activity {
                     .putExtra(Intent.EXTRA_TITLE, "ORION-XTAI-" + localTwseCode + ".json"), EXPORT_TWSE);
         } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
             exportPickerPending = false;
+            exportPickerRevision = -1;
             refreshImportPickers();
             exportStatus.setText("Sélecteur de fichiers indisponible.");
             refreshLocalTwse();
@@ -305,6 +308,8 @@ public final class ResearchActivity extends Activity {
         // If Android recreated the activity while the picker was open, no
         // pending user action is retained; never write in that case.
         if (exportTwse == null || !exportPickerPending) return;
+        long revision = exportPickerRevision;
+        exportPickerRevision = -1;
         exportPickerPending = false;
         refreshImportPickers();
         Uri uri = data == null ? null : data.getData();
@@ -314,8 +319,8 @@ public final class ResearchActivity extends Activity {
             return;
         }
         refreshLocalTwse();
-        if (!exportTwse.isEnabled()) {
-            exportStatus.setText("Historique indisponible. Aucun contenu écrit ; le fichier choisi peut être vide.");
+        if (!TwseQuoteActivity.manualReadCurrent(revision) || !exportTwse.isEnabled()) {
+            exportStatus.setText("Historique indisponible ou effacé. Aucun contenu écrit ; le fichier choisi peut être vide.");
             return;
         }
         ExportRun run = new ExportRun();
@@ -333,14 +338,16 @@ public final class ResearchActivity extends Activity {
             try {
                 TwseQuoteActivity.writeHistory(this, localTwseCode,
                         TwseDailyQuote.marketDate(java.time.Instant.now()),
-                        () -> getContentResolver().openOutputStream(uri, "wt"));
+                        () -> getContentResolver().openOutputStream(uri, "wt"), revision);
                 message = "Historique JSON enregistré. Vous pouvez l’importer dans ORION sur un autre appareil.";
             } catch (IOException | RuntimeException failure) {
                 message = "Écriture non confirmée. Le fichier peut être vide ou incomplet ; choisissez un nouveau nom.";
             }
             String completed = message;
             ui.post(() -> {
-                if (!isDestroyed() && !isFinishing()) finishTwseExport(run, completed);
+                if (!isDestroyed() && !isFinishing()) finishTwseExport(run,
+                        TwseQuoteActivity.manualReadCurrent(revision) ? completed
+                                : "Archives effacées pendant l’export. Résultat non confirmé ; le fichier choisi peut contenir des données.");
             });
             return null;
         });

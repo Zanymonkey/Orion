@@ -394,15 +394,30 @@ public final class TwseQuoteActivity extends Activity {
     // file on failure. No access to positions or other preferences.
     static void writeHistory(Context context, String symbol, LocalDate today, HistoryOutput destination)
             throws IOException {
+        writeHistory(context, symbol, today, destination, manualReadRevision());
+    }
+
+    static void writeHistory(Context context, String symbol, LocalDate today, HistoryOutput destination,
+                             long revision) throws IOException {
+        requireExportRevision(revision);
         byte[] payload = historyBytes(context, symbol, today, true);
-        if (Thread.currentThread().isInterrupted()) throw new IOException("Export interrompu.");
+        requireExportRevision(revision);
         try (OutputStream output = destination.open()) {
-            if (output == null || Thread.currentThread().isInterrupted())
-                throw new IOException("Destination indisponible.");
+            if (output == null) throw new IOException("Destination indisponible.");
+            requireExportRevision(revision);
             output.write(payload);
+            requireExportRevision(revision);
             output.flush();
-            if (Thread.currentThread().isInterrupted()) throw new IOException("Export interrompu.");
+            requireExportRevision(revision);
         }
+        // A provider may block in close or have already persisted bytes.
+        // Never claim a successful export after revocation; no rollback is promised.
+        requireExportRevision(revision);
+    }
+
+    private static void requireExportRevision(long revision) throws IOException {
+        if (!manualReadCurrent(revision) || Thread.currentThread().isInterrupted())
+            throw new IOException("Export interrompu ou archives effacées.");
     }
 
     // Only a primary response may enter the cache. Reading the cache never
