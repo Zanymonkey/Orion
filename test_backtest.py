@@ -61,6 +61,16 @@ class BacktestTests(unittest.TestCase):
             self.assertEqual(len(trades),1)
             self.assertAlmostEqual(trades[0]["pnl"],expected)
 
+    def test_rejects_inexact_whole_unit_quantity(self):
+        bars = self.gross_risk_fixture()
+        for b in bars:
+            for field in ("open", "high", "low", "close"):
+                b[field] *= 1e-20
+        from strategy import candidate
+        self.assertEqual(candidate(bars[:60], 10000, .01)["status"], "technical_candidate")
+        with self.assertRaisesRegex(ValueError, "exact whole-unit range"):
+            backtest(bars)
+
     def test_target_and_fees(self):
         b=self.scenario()
         b[60].update(open=105.9,high=125,low=105,close=120)

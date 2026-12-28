@@ -167,6 +167,8 @@ final class PriceResearch {
                         && (plan.target() - bar.open()) / (bar.open() - plan.stop()) >= 2) {
                     double units = Math.min(Math.floor(finite(cash * risk / (bar.open() - plan.stop()))),
                             Math.floor(finite(cash / (bar.open() * (1 + fee)))));
+                    // All three engines use binary64 prices; do not simulate an inexact whole-unit count.
+                    if (units < 0 || units > 9_007_199_254_740_991d) throw new NumericRangeException();
                     if (units > 0) {
                         double cost = finite(units * bar.open() * (1 + fee));
                         position = new Position(units, plan.stop(), plan.target(), cost, bar.date());

@@ -69,6 +69,27 @@ public final class PriceResearchNumericCheck {
             throw new AssertionError("Representable report changed");
         rejected(() -> PriceResearch.backtestForReport(absentBar, 10000, .01, .001));
         rejected(() -> PriceResearch.backtestForReport(flat(62, 100), 10000, .01, .1));
-        System.out.println("18 numeric and civil date safety scenarios plus 5 report isolation checks passed");
+        // A valid technical candidate with prices so small that binary64 cannot
+        // distinguish consecutive whole-unit quantities must not simulate a trade.
+        var tiny = flat(62, 100);
+        for (int i = 0; i < 60; i++) {
+            double c = 100 + i * .1;
+            var day = tiny.get(i).date();
+            tiny.set(i, new PriceResearch.Bar(day, c, i == 0 ? 150 : c + 1, c - 1, c));
+        }
+        tiny.set(60, new PriceResearch.Bar(tiny.get(60).date(), 104, 105, 98, 100));
+        tiny.set(61, new PriceResearch.Bar(tiny.get(61).date(), 200, 201, 199, 200));
+        double scale = 1e-20;
+        for (int i = 0; i < tiny.size(); i++) {
+            var b = tiny.get(i);
+            tiny.set(i, new PriceResearch.Bar(b.date(), b.open() * scale, b.high() * scale,
+                    b.low() * scale, b.close() * scale));
+        }
+        if (PriceResearch.analyze(tiny.subList(0, 60)).candidate() == null)
+            throw new AssertionError("Tiny fixture must have a technical candidate");
+        rejected(() -> PriceResearch.backtest(tiny, 10000, .01, .001));
+        if (PriceResearch.backtestForReport(tiny, 10000, .01, .001) != null)
+            throw new AssertionError("Inexact quantity must not enter a report");
+        System.out.println("Numeric and civil date safety, report isolation and whole-unit precision checks passed");
     }
 }
