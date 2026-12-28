@@ -2897,6 +2897,25 @@ public final class RuntimeSmoke extends Instrumentation {
                 SystemClock.sleep(250);
                 check(manager.getActiveNotifications().length == 0, "Cancelled committed publication never replays");
             }
+            // A platform delivery failure after the bulletin commits is isolated
+            // from transport/cache health. A subsequent refresh can still deliver
+            // a publication whose cursor was not consumed by the failed attempt.
+            String beforeDeliveryFailure = notifyPrefs.getString("seen_publication", "");
+            check(cache.edit().putString(PublicAlertInbox.ERROR, "fetch").commit(),
+                    "Seed refresh error before synthetic delivery failure");
+            java.util.concurrent.atomic.AtomicInteger deliveryCalls = new java.util.concurrent.atomic.AtomicInteger();
+            PublicAlertInbox.accept(context, data, now, () -> true, (ctx, date, priority, active) -> {
+                deliveryCalls.incrementAndGet();
+                check(date.equals(now) && priority.size() == 4 && active.getAsBoolean(),
+                        "Delivery receives validated priority entries");
+                throw new IllegalStateException("Synthetic platform unavailable");
+            });
+            check(deliveryCalls.get() == 1 && PublicAlertInbox.cached(context, now) != null
+                            && !cache.contains(PublicAlertInbox.ERROR),
+                    "Delivery failure leaves committed bulletin healthy without immediate retry");
+            check(beforeDeliveryFailure.equals(notifyPrefs.getString("seen_publication", "")),
+                    "Failure before cursor consumption does not change it");
+            check(manager.getActiveNotifications().length == 0, "Synthetic failure never posts");
             PublicAlertInbox.accept(context, data, now);
             check(awaitNotifications(manager, 1), "Eligible high alerts give one Android notification");
             var notice = manager.getActiveNotifications()[0].getNotification();
