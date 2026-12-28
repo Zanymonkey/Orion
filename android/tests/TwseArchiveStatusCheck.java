@@ -53,6 +53,12 @@ final class TwseArchiveStatusCheck {
             check(TwseArchiveStatus.read(Map.of("enabled", true), invalid).invalid());
             check(!TwseArchiveStatus.canAttempt(Map.of("enabled", true), invalid));
         }
+        var clockFixture = Map.of("enabled", true, "attempt", "2026-12-18", "result", "2");
+        check(TwseArchiveStatus.read(clockFixture, today).detail().contains("Deux historiques confirmés"));
+        check(TwseArchiveStatus.read(clockFixture, today.minusDays(1)).invalid());
+        check(TwseArchiveStatus.read(clockFixture, today.minusDays(1)).detail().contains("État de collecte illisible"));
+        check(TwseArchiveStatus.read(clockFixture, today).compact().equals("Auto : 2/2 · 2026-12-18"));
+        check(Boolean.TRUE.equals(clockFixture.get("enabled")));
         System.out.println("TWSE archive status checks passed");
     }
 }

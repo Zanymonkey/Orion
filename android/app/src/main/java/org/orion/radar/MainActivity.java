@@ -40,6 +40,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         @Override public void run() {
             render();
             renderNotificationState();
+            renderTwseArchive();
             foreground.postDelayed(this, 60_000);
         }
     };
@@ -222,8 +223,17 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     }
 
     private void renderTwseArchive() {
-        twseArchive.setChecked(TwseArchiveRefresh.enabled(this));
-        twseArchiveState.setText(TwseArchiveRefresh.status(this));
+        Map<String, ?> snapshot;
+        try { snapshot = TwseArchiveRefresh.prefs(this).getAll(); }
+        catch (RuntimeException unavailable) { snapshot = null; }
+        renderTwseArchiveAt(Instant.now(), snapshot);
+    }
+
+    // One snapshot and Taipei civil date; a clock change must not alter consent.
+    // Called by the existing foreground tick, with no network or new job.
+    void renderTwseArchiveAt(Instant now, Map<String, ?> snapshot) {
+        twseArchive.setChecked(snapshot != null && Boolean.TRUE.equals(snapshot.get(TwseArchiveStatus.ENABLED)));
+        setChanged(twseArchiveState, TwseArchiveStatus.read(snapshot, TwseDailyQuote.marketDate(now)).detail());
     }
 
     private void renderNotificationState() {
@@ -238,6 +248,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         pinWidget.setVisibility(manager != null && manager.isRequestPinAppWidgetSupported()
                 ? android.view.View.VISIBLE : android.view.View.GONE);
         renderNotificationState();
+        renderTwseArchive();
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
