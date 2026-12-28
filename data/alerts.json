@@ -1,7 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T18:58:51Z",
+  "updated_at": "2026-12-28T20:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-28-afish-200m-eur-bank-facility",
+      "published_at": "2026-12-28T20:32:00Z",
+      "title": "Arctic Fish : accord bancaire de 200 M€ après recapitalisation",
+      "summary": "Le 28 décembre 2026 à 21 h 32 CET, Euronext publie l'annonce de signature d'une facilité bancaire de 200 M€ par Arctic Fish. La dette financière nette hors IFRS 16 atteignait 155 M€ fin septembre et la perte opérationnelle du T3 4,2 M€. Une recapitalisation de 16,67 M€, dont 10 M€ par conversion de dette fournisseur de Mowi, avait été annoncée le 27 novembre pour respecter les clauses financières. Le nouvel accord pourrait réduire le risque de refinancement et soutenir la continuité des activités aquacoles islandaises. Une facilité n'est pas un encaissement de 200 M€.",
+      "priority": "high",
+      "ticker": "EURONEXT:AFISH",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
+        "https://www.mfn.se/ob/a/arctic-fish-holding/afish-q3-2026-trading-update-14423a31",
+        "https://www.salmonbusiness.com/mowi-backed-producer-seeks-e16-7-million-equity-injection-to-meet-debt-covenants/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Annonce confirmée par le registre Euronext, mais texte intégral du nouvel accord non consulté. Vérifier échéances, taux, sûretés, clauses financières, montant disponible et tiré, flux de trésorerie, prix du saumon, risques biologiques et exposition de Mowi. Le financement ne garantit pas la rentabilité."
+    },
+    {
+      "id": "2026-12-28-mtrk-reserved-equity-eib-facility",
+      "published_at": "2026-12-28T20:00:00Z",
+      "title": "MotorK : augmentation de capital de 4,625 M€ avec décote de 53,3 %",
+      "summary": "Le 28 décembre 2026 à 21 h CET, MotorK annonce une augmentation de capital réservée de 4,625 M€, soit 4 625 000 actions à 1 € par action, avec une décote de 53,3 % par rapport à la clôture du 23 décembre. Le montant dépasse le seuil de 3 M€ exigé pour l'une des conditions de tirage de la première tranche de 10 M€ du financement BEI pouvant atteindre 40 M€. Sur neuf mois, le CA baisse de 13,4 % à 26,4 M€, tandis que l'EBITDA ajusté progresse de 28,6 % à 3,6 M€. L'opération soutient la transition vers les logiciels et agents IA pour la distribution automobile, mais dilue les actionnaires.",
+      "priority": "high",
+      "ticker": "EURONEXT:MTRK",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
+        "https://uk.advfn.com/stock-market/share-news/MotorK-Announces-625-Million-Reserved-Capital-I/99971606",
+        "https://investor.motork.io/regulated-information/motork-signs-eib-40m-financing/",
+        "https://investor.motork.io/regulated-information/motork-q3-2026-results/",
+        "https://www.eib.org/fr/press/all/2026-491-eib-provides-eur40-million-to-motork-to-accelerate-artificial-intelligence-and-digitalisation-in-the-european-automotive-sector"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Décote distincte du taux de dilution; vérifier le nombre d'actions post-opération, la réalisation de l'émission, les autres conditions du tirage BEI, l'endettement, la trésorerie, la monétisation des agents IA et les conflits d'intérêts potentiels (54 % de la levée souscrits par un administrateur et des personnes liées à son employeur). Les 40 M€ ne sont pas intégralement disponibles ni encaissés. Communiqué reproduit par ADVFN; source Business Wire directe inaccessible."
+    },
     {
       "id": "2026-12-28-altai-bond-tranche-conversion-cash-runway",
       "published_at": "2026-12-28T17:26:00Z",
@@ -726,34 +758,6 @@
       ],
       "horizon": "3–24 mois",
       "risks": "Menaces non équivalentes à des actes réalisés ; vérifier la réalité des liens capitalistiques évoqués, les déclarations de la banque centrale, les retraits effectifs, les mesures des autorités, les exportations de pétrole irakiennes et les primes d'assurance maritime. Aucun impact financier chiffré ni arrêt de production confirmé."
-    },
-    {
-      "id": "2026-12-26-pgel-sri-city-supa-trial-production",
-      "published_at": "2026-12-26T11:07:41Z",
-      "title": "PG Electroplast : démarrage des essais de production de réfrigérateurs et compresseurs",
-      "summary": "Le 26 décembre, PG Electroplast annonce le démarrage des deux sites de Sri City (réfrigérateurs) et Supa (compresseurs de climatiseurs). L'annexe réglementaire précise qu'il s'agit de production d'essai, pas d'une montée en cadence commerciale confirmée. Capacités nominales : 1,2 million de réfrigérateurs et 2 millions de compresseurs par an. Investissements estimés : 13,05 milliards INR sur 5 à 6 ans à Sri City et 4 milliards INR sur 2 à 3 ans à Supa. L'intégration amont peut réduire la dépendance aux importations et accroître l'offre locale, sous réserve de qualification et de volumes.",
-      "priority": "medium",
-      "ticker": "NSE:PGEL / BSE:533581",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/PGEL_26122026163724_DisclosureReg30PGTLNGM26122026.pdf",
-        "https://www.bsenexus.in/announcement/9ec27102-769e-4795-95cb-d86b05ac3668"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Montée en cadence, qualification clients, utilisation réelle, concurrence, coûts des composants, financement du capex et besoin en fonds de roulement. Vérifier la date de production commerciale en série, les commandes, les marges et la génération de trésorerie."
-    },
-    {
-      "id": "2026-12-26-olectra-bmtc-700-electric-buses-loa",
-      "published_at": "2026-12-26T10:58:24Z",
-      "title": "Olectra Greentech : attribution de 700 bus électriques pour Bengaluru via Evey Trans",
-      "summary": "Le 26 décembre, Olectra déclare que Evey Trans a reçu une lettre d'attribution de BMTC pour 700 autobus électriques. Evey doit les acheter à Olectra, pour une fourniture estimée à 8 milliards INR sur 20 mois. Olectra assurera également la maintenance durant le contrat de 12 ans ; sa rémunération de maintenance n'est pas chiffrée. L'attribution soutient la visibilité industrielle et peut bénéficier aux fournisseurs de batteries et composants électriques, sans commande indirecte confirmée.",
-      "priority": "medium",
-      "ticker": "NSE:OLECTRA / BSE:532439",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/OLECTRA_26122026162748_Disclosure26122026.pdf",
-        "https://downstox.com/announcements"
-      ],
-      "horizon": "1–3 ans pour les livraisons ; 12 ans pour la maintenance",
-      "risks": "Lettre d'attribution, calendrier de livraison, financement et encaissements, capacité de production, coûts des batteries, marge et obligations de maintenance. Transactions entre Olectra et Evey déclarées parties liées ; vérifier les modalités définitives, paiements et exécution."
     }
   ]
 }
