@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-22-nib-cyber-incidents",
+      "published_at": "2026-12-22T06:41:00Z",
+      "title": "nib Group : deux incidents cyber distincts",
+      "summary": "Reuters rapporte le 22 décembre que l'assureur australien enquête sur deux incidents, dont un accès non autorisé à des données historiques d'environ 60 000 assurés et un incident chez un prestataire touchant moins de 50 assurés GU Health. Selon nib les incidents sont circonscrits, sans signe de problème systémique plus large à ce stade. Nouveau signal de coûts de remédiation, de responsabilité et de risque opérationnel dans le secteur australien.",
+      "priority": "medium",
+      "ticker": "ASX:NHF",
+      "sources": [
+        "https://www.streetinsider.com/Reuters/Australian%2Binsurer%2Bnib%2Bprobes%2Bunauthorised%2Baccess%2Bto%2Bmember%2Bdata/27503621.html",
+        "https://www.theaustralian.com.au/business/suspected-cyber-attack-forces-bank-property-software-provider-dye-durham-offline/news-story/acfd2db79d437458590d45d765408afd"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Coûts, litiges, sanctions et rétention clients non quantifiés; vérifier les annonces de l'assureur, les autorités de protection des données et la couverture assurantielle. Aucun impact financier chiffré ni lien avec les autres attaques établi."
+    },
+    {
       "id": "2026-12-22-sivers-wt-inp-laser-order",
       "published_at": "2026-12-22T06:35:00Z",
       "title": "Sivers Semiconductors : commande initiale de lasers InP de 5,8 M USD",
