@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:58:52Z",
+  "updated_at": "2026-12-28T18:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-28-altai-bond-tranche-conversion-cash-runway",
+      "published_at": "2026-12-28T17:26:00Z",
+      "title": "LightOn : encaissement obligataire de 0,9 M€ et risque de dilution",
+      "summary": "Le 28 décembre 2026 à 18 h 26 CET, LightOn annonce le versement de 0,9 M€ au titre du financement obligataire convenu en septembre. Le groupe estime ses activités financées jusqu'en septembre 2027 sur la base de 3,7 M€ de souscriptions totales prévues. Le remboursement de 100 000 obligations simples par des convertibles porte le nominal des OC0928 restant en circulation à 1 664 700 €. L'encaissement réduit le risque de liquidité immédiat, mais la conversion peut peser sur les actionnaires et le groupe recherche encore des financements.",
+      "priority": "medium",
+      "ticker": "EURONEXT:ALTAI",
+      "sources": [
+        "https://www.eqs-news.com/de/news/fr-regulatory/lighton-confirms-the-installment-of-the-first-half-of-its-simple-bonds/5a23c599-101f-4c87-a3ab-e06fad447f35_en",
+        "https://www.abcbourse.com/marches/lighton-confirme-la-liberation-de-0-9-million-d-euros-d-obligations-simples_708165",
+        "https://www.boursorama.com/bourse/actualites/lighton-confirme-le-versement-de-la-premiere-moitie-de-ses-obligations-simples-29a41937d7ecefd07eff2291c2fcf001"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Horizon de trésorerie conditionnel aux encaissements, revenus et coûts prévus. Les scénarios de l'émetteur impliquent une augmentation de 15,61 à 19,04 % du nombre d'actions existantes du fait des conversions restantes, sans prévision certaine. Vérifier la libération du solde, les conversions, la consommation de trésorerie, les contrats commerciaux et la rentabilité."
+    },
     {
       "id": "2026-12-28-dallas-fed-manufacturing-december-cost-pressure",
       "published_at": "2026-12-28T15:30:00Z",
@@ -739,21 +754,6 @@
       ],
       "horizon": "1–3 ans pour les livraisons ; 12 ans pour la maintenance",
       "risks": "Lettre d'attribution, calendrier de livraison, financement et encaissements, capacité de production, coûts des batteries, marge et obligations de maintenance. Transactions entre Olectra et Evey déclarées parties liées ; vérifier les modalités définitives, paiements et exécution."
-    },
-    {
-      "id": "2026-12-26-cholafin-qip-securities-allotted",
-      "published_at": "2026-12-26T06:53:00Z",
-      "title": "Cholamandalam Investment and Finance : attribution effective de 50 milliards INR de titres",
-      "summary": "Le 26 décembre, le prêteur indien a approuvé l'attribution de 30 milliards INR en actions et de 20 milliards INR en obligations obligatoirement convertibles portant un coupon de 8,30 %. Le placement institutionnel était clôturé depuis le 24 décembre ; l'attribution est la nouvelle étape confirmée. L'opération renforce les ressources disponibles pour financer la croissance du crédit, notamment automobile et aux entreprises, sans garantir une amélioration de la rentabilité.",
-      "priority": "medium",
-      "ticker": "NSE:CHOLAFIN / BSE:511243",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/lakshmits_26122026122116_Stock_Exchange_intimation_-_Allotment.pdf",
-        "https://bazaarwatch.com/announcement/407348/cholamandalam-investment-and-finance-company-limited-allotment-of-securities",
-        "https://bazaarwatch.com/announcement/405299/cholamandalam-investment-and-finance-company-ltd-intimation-on-qualified-institutions-placement-issu"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dilution immédiate puis à la conversion, coût du coupon, hausse des impayés, coût de refinancement et compression des marges. Vérifier les conditions de conversion, le ratio de capital réglementaire, la qualité des créances, l'allocation des fonds et le rendement des capitaux."
     }
   ]
 }

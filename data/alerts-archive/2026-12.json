@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-26-cholafin-qip-securities-allotted",
+      "published_at": "2026-12-26T06:53:00Z",
+      "title": "Cholamandalam Investment and Finance : attribution effective de 50 milliards INR de titres",
+      "summary": "Le 26 décembre, le prêteur indien a approuvé l'attribution de 30 milliards INR en actions et de 20 milliards INR en obligations obligatoirement convertibles portant un coupon de 8,30 %. Le placement institutionnel était clôturé depuis le 24 décembre ; l'attribution est la nouvelle étape confirmée. L'opération renforce les ressources disponibles pour financer la croissance du crédit, notamment automobile et aux entreprises, sans garantir une amélioration de la rentabilité.",
+      "priority": "medium",
+      "ticker": "NSE:CHOLAFIN / BSE:511243",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/lakshmits_26122026122116_Stock_Exchange_intimation_-_Allotment.pdf",
+        "https://bazaarwatch.com/announcement/407348/cholamandalam-investment-and-finance-company-limited-allotment-of-securities",
+        "https://bazaarwatch.com/announcement/405299/cholamandalam-investment-and-finance-company-ltd-intimation-on-qualified-institutions-placement-issu"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dilution immédiate puis à la conversion, coût du coupon, hausse des impayés, coût de refinancement et compression des marges. Vérifier les conditions de conversion, le ratio de capital réglementaire, la qualité des créances, l'allocation des fonds et le rendement des capitaux."
+    },
+    {
       "id": "2026-12-26-south-korea-nuclear-submarine-design-budget",
       "published_at": "2026-12-26T04:13:00Z",
       "title": "Corée du Sud : étape budgétaire et études détaillées du sous-marin à propulsion nucléaire",
