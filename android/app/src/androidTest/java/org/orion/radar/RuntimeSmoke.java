@@ -4618,7 +4618,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     // Local synthetic preferences only: no permission request, schedule or platform post.
-                    SharedPreferences notificationPrefs = LocalAlertNotifications.settings(a);
+                    android.content.SharedPreferences notificationPrefs = LocalAlertNotifications.settings(a);
                     check(!notificationPrefs.contains("enabled_since"), "No consent before home status fixture");
                     String baseline = Instant.now().minusSeconds(1).toString();
                     try {
