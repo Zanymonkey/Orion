@@ -70,6 +70,19 @@ public final class PublicFeedReadCheck {
             check(valid.read(buffer, 2, 2) == 2 && buffer[2] == 2 && buffer[3] == 3);
             check(valid.read(buffer) == -1);
         }
-        System.out.println("PublicFeedRead: 21 checks passed");
+        // The same acceptance clock applies before/after HTTP status and decoding.
+        clock.set(9);
+        PublicFeedRead.checkDeadline(active::get, clock::get, 10);
+        clock.set(10);
+        reject(() -> PublicFeedRead.checkDeadline(active::get, clock::get, 10));
+        clock.set(0);
+        active.set(false);
+        reject(() -> PublicFeedRead.checkDeadline(active::get, clock::get, 10));
+        active.set(true);
+        Thread.currentThread().interrupt();
+        try { reject(() -> PublicFeedRead.checkDeadline(active::get, clock::get, 10)); }
+        finally { Thread.interrupted(); }
+        PublicFeedRead.checkDeadline(active::get, clock::get, 10);
+        System.out.println("PublicFeedRead: 21 read checks and 5 acceptance checkpoints passed");
     }
 }

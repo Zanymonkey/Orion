@@ -68,9 +68,13 @@ public class PublicFeedJob extends JobService {
         c.setReadTimeout(5000);
         c.setUseCaches(false);
         c.setRequestProperty("Accept", "application/json");
+        // One acceptance budget for the request, body and decoding; not a hard
+        // wall-clock cancellation guarantee for a blocked platform network call.
+        final long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
         try {
+            PublicFeedRead.checkDeadline(() -> active(run), android.os.SystemClock::elapsedRealtime, deadline);
             if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
-            long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
+            PublicFeedRead.checkDeadline(() -> active(run), android.os.SystemClock::elapsedRealtime, deadline);
             try (InputStream in = new PublicFeedRead(c.getInputStream(), () -> active(run),
                     android.os.SystemClock::elapsedRealtime, deadline);
                  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -82,7 +86,9 @@ public class PublicFeedJob extends JobService {
                 }
                 String json = StandardCharsets.UTF_8.newDecoder()
                     .decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString();
-                return PublicFeedJson.parse(json);
+                JSONObject data = PublicFeedJson.parse(json);
+                PublicFeedRead.checkDeadline(() -> active(run), android.os.SystemClock::elapsedRealtime, deadline);
+                return data;
             }
         } finally { c.disconnect(); }
     }
@@ -96,8 +102,10 @@ public class PublicFeedJob extends JobService {
             c.setConnectTimeout(5000);
             c.setReadTimeout(5000);
             c.setRequestProperty("Accept", "application/xml, text/xml");
-            if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
             final long deadline = android.os.SystemClock.elapsedRealtime() + 15000;
+            PublicFeedRead.checkDeadline(() -> active(run), android.os.SystemClock::elapsedRealtime, deadline);
+            if (c.getResponseCode() != 200) throw new IllegalStateException("HTTP");
+            PublicFeedRead.checkDeadline(() -> active(run), android.os.SystemClock::elapsedRealtime, deadline);
             try (InputStream bounded = new PublicFeedRead(c.getInputStream(), () -> active(run),
                     android.os.SystemClock::elapsedRealtime, deadline)) {
                 LocalDate today = LocalDate.now(ZoneId.of("Europe/Paris"));
@@ -105,6 +113,7 @@ public class PublicFeedJob extends JobService {
                 Object old = prefs().getAll().get("fx_date");
                 if (!EcbRates.acceptsFixing(rates.date, old, today))
                     throw new IllegalArgumentException("Older or unsuitable fixing");
+                PublicFeedRead.checkDeadline(() -> active(run), android.os.SystemClock::elapsedRealtime, deadline);
                 if (active(run)) prefs().edit().putString("fx_date", rates.date.toString())
                     .putString("fx_summary", rates.summary()).remove("fx_error").apply();
             }
