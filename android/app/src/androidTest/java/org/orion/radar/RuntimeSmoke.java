@@ -3562,6 +3562,37 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void checkManualTwseEraseLease() {
+        Context context = getTargetContext();
+        LocalDate today = TwseDailyQuote.marketDate(Instant.now());
+        var quote = new TwseDailyQuote("2330", today, new BigDecimal("10"),
+                new BigDecimal("12"), new BigDecimal("9"), new BigDecimal("11"));
+        String hash = hexFixture('a');
+        var online = new TwseQuoteActivity.Fetched(quote, hash, quote.display(today, hash));
+        try {
+            check(TwseQuoteActivity.clearCache(context), "Reset manual erase test");
+            long oldLease = TwseQuoteActivity.manualReadRevision();
+            check(TwseQuoteActivity.manualReadCurrent(oldLease), "Manual read begins with current lease");
+            check(TwseQuoteActivity.clearCache(context), "Erase while manual response is pending");
+            check(!TwseQuoteActivity.manualReadCurrent(oldLease), "Erase revokes manual read lease");
+            var late = TwseQuoteActivity.withLocalCache(context, "2330", online, today, oldLease);
+            check(late.quote() == null && late.text().contains("Lecture annulée")
+                    && TwseQuoteActivity.cachePrefs(context).getAll().isEmpty(),
+                    "Late manual response neither restores data nor allows association");
+
+            long freshLease = TwseQuoteActivity.manualReadRevision();
+            check(TwseQuoteActivity.withLocalCache(context, "2330", online, today, freshLease).quote() != null
+                    && TwseQuoteActivity.cacheText(context, "2330", today).contains(hash),
+                    "A new explicit read may retain a valid primary response");
+            var before = TwseQuoteActivity.cachePrefs(context).getAll();
+            var unavailable = new TwseQuoteActivity.Fetched(null, "", "Source indisponible");
+            var staleFailure = TwseQuoteActivity.withLocalCache(context, "2330", unavailable, today, oldLease);
+            check(staleFailure.quote() == null && !staleFailure.text().contains(hash)
+                    && TwseQuoteActivity.cachePrefs(context).getAll().equals(before),
+                    "Revoked request cannot expose or change a newer cache");
+        } finally { check(TwseQuoteActivity.clearCache(context), "Clean manual erase fixture"); }
+    }
+
     private void checkTwseQuoteCache() {
         Context context = getTargetContext();
         var store = TwseQuoteActivity.cachePrefs(context);
@@ -4403,6 +4434,7 @@ public final class RuntimeSmoke extends Instrumentation {
             checkTaipeiMidnight(getTargetContext());
             checkTwseCloseOnlyFallback();
             checkTwseQuoteCache();
+            checkManualTwseEraseLease();
             checkTwsePositionAssociation(getTargetContext());
             checkTwseRefresh(getTargetContext());
             checkTwseBasis(getTargetContext());
