@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import java.time.Instant;
 import java.util.Map;
 import android.content.pm.PackageManager;
@@ -24,6 +25,7 @@ import android.widget.TextView;
 public class MainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
     private static final int REQUEST_NOTIFICATIONS = 51;
     static final String PIN_WIDGET_LABEL = "Ajouter le widget à l’écran d’accueil";
+    static final String NOTIFICATION_SETTINGS_LABEL = "Ouvrir les réglages Android des notifications";
     private static final String WIDGET_FALLBACK = "Depuis l’écran d’accueil, ouvre le sélecteur de widgets puis choisis ORION.";
     private TextView widgetHelp;
     private Button pinWidget;
@@ -37,6 +39,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private final Runnable freshnessTick = new Runnable() {
         @Override public void run() {
             render();
+            renderNotificationState();
             foreground.postDelayed(this, 60_000);
         }
     };
@@ -83,6 +86,14 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         });
         root.addView(notifications);
         notificationState = label(root, LocalAlertNotifications.status(this));
+        Button notificationSettings = new Button(this);
+        notificationSettings.setText(NOTIFICATION_SETTINGS_LABEL);
+        notificationSettings.setOnClickListener(v -> {
+            if (!openNotificationSettings(this::startActivity))
+                android.widget.Toast.makeText(this, "Réglages indisponibles : ouvrir les paramètres Android manuellement.",
+                        android.widget.Toast.LENGTH_LONG).show();
+        });
+        root.addView(notificationSettings);
         label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel.");
         Button inbox = new Button(this);
         inbox.setText(PublicAlertsActivity.LABEL);
@@ -178,6 +189,24 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             // The launcher or foreground state may have changed since the button was shown.
         }
         widgetHelp.setText(WIDGET_FALLBACK);
+    }
+
+    // Only a deliberate user action opens settings. No permission or consent changes.
+    boolean openNotificationSettings(java.util.function.Consumer<Intent> launch) {
+        try {
+            launch.accept(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+            return true;
+        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            // Some Android distributions lack the dedicated settings screen.
+        }
+        try {
+            launch.accept(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", getPackageName(), null)));
+            return true;
+        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            return false;
+        }
     }
 
     private void enableNotifications() {
