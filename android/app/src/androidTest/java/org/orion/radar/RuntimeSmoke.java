@@ -4617,6 +4617,24 @@ public final class RuntimeSmoke extends Instrumentation {
                     home.renderAt(Instant.now(), radarCache.getAll());
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
+                    // Local synthetic preferences only: no permission request, schedule or platform post.
+                    android.content.SharedPreferences notificationPrefs = LocalAlertNotifications.settings(a);
+                    check(!notificationPrefs.contains("enabled_since"), "No consent before home status fixture");
+                    String baseline = Instant.now().minusSeconds(1).toString();
+                    try {
+                        notificationPrefs.edit().putString("enabled_since", baseline)
+                                .putString("seen_publication", baseline)
+                                .putBoolean("last_platform_post_failed", true).apply();
+                        check(notify.isChecked() && containsText(content, LocalAlertNotifications.POST_FAILURE_LABEL),
+                                "Foreground home reflects notification diagnostic without reopening");
+                        notificationPrefs.edit().remove("last_platform_post_failed").apply();
+                        check(notify.isChecked() && !containsText(content, LocalAlertNotifications.POST_FAILURE_LABEL),
+                                "Foreground home reflects cleared diagnostic");
+                    } finally {
+                        notificationPrefs.edit().remove("enabled_since").remove("seen_publication")
+                                .remove("last_platform_post_failed").apply();
+                    }
+                    check(!notify.isChecked(), "Foreground home reflects restored opt-out");
                     check(containsText(content, "Analyser un historique de cours"), "Research entry point");
                     check(containsText(content, "Rechercher un actif par nom"), "Asset search entry point");
                     check(containsText(content, TwseQuoteActivity.LABEL), "TWSE quote entry point");

@@ -30,7 +30,7 @@ final class LocalAlertNotifications {
     private static final long HOUR = 60 * 60 * 1000L;
     private LocalAlertNotifications() {}
 
-    private static SharedPreferences settings(Context c) {
+    static SharedPreferences settings(Context c) {
         return c.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE);
     }
 

@@ -30,7 +30,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private TextView radar, radarDetails, alerts, fx;
     private CheckBox notifications;
     private TextView notificationState;
-    private SharedPreferences cache;
+    private SharedPreferences cache, notificationPrefs;
     private CheckBox twseArchive;
     private TextView twseArchiveState;
     private final Handler foreground = new Handler(Looper.getMainLooper());
@@ -164,6 +164,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         label(root, "Assistant local : indisponible.");
         setContentView(scroll);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
+        notificationPrefs = LocalAlertNotifications.settings(this);
     }
     private void requestWidgetPin() {
         AppWidgetManager manager = getSystemService(AppWidgetManager.class);
@@ -198,7 +199,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
 
     private void renderNotificationState() {
         notifications.setChecked(LocalAlertNotifications.enabled(this));
-        notificationState.setText(LocalAlertNotifications.status(this));
+        setChanged(notificationState, LocalAlertNotifications.status(this));
     }
 
     @Override protected void onResume() {
@@ -246,6 +247,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     @Override protected void onStart() {
         super.onStart();
         cache.registerOnSharedPreferenceChangeListener(this);
+        notificationPrefs.registerOnSharedPreferenceChangeListener(this);
+        renderNotificationState();
         TwseArchiveRefresh.prefs(this).registerOnSharedPreferenceChangeListener(this);
         renderTwseArchive();
         render();
@@ -256,11 +259,13 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     @Override protected void onStop() {
         foreground.removeCallbacks(freshnessTick);
         cache.unregisterOnSharedPreferenceChangeListener(this);
+        notificationPrefs.unregisterOnSharedPreferenceChangeListener(this);
         TwseArchiveRefresh.prefs(this).unregisterOnSharedPreferenceChangeListener(this);
         super.onStop();
     }
     @Override public void onSharedPreferenceChanged(SharedPreferences p, String key) {
-        if (p == TwseArchiveRefresh.prefs(this)) renderTwseArchive();
+        if (p == notificationPrefs) renderNotificationState();
+        else if (p == TwseArchiveRefresh.prefs(this)) renderTwseArchive();
         else render();
     }
 }
