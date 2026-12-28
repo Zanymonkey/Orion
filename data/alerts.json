@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T23:58:52Z",
+  "updated_at": "2026-12-28T00:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-28-snt-energy-yongin-hrsg-condenser-contract",
+      "published_at": "2026-12-28T00:00:00Z",
+      "title": "SNT Energy : contrat de 117,32 milliards KRW pour la centrale de Yongin",
+      "summary": "Contrat signé le 24 décembre et déclaré le 28 décembre 2026 à 08h54 KST par SNT Energy, puis confirmation de la déclaration de SNT Holdings rapportée à 09h00 KST (00h00 UTC), après la dernière vérification. Hyundai Engineering commande des chaudières de récupération de chaleur et des condenseurs pour la centrale de cogénération de Yongin en Corée du Sud. Montant hors taxes de 117,32 milliards KRW, soit 19,36 % du chiffre d'affaires consolidé 2025 de SNT Energy, échéance au 30 septembre 2030. Acompte prévu et paiements liés à l'avancement. Ce contrat renforce la visibilité du carnet de commandes et peut soutenir la demande de composants et prestations industrielles; aucun bénéfice ni chiffre d'affaires annuel additionnel garanti.",
+      "priority": "high",
+      "ticker": "KRX:100840",
+      "sources": [
+        "https://samara.kr/disclosure/20261228800037",
+        "https://www.gongsifactory.com/disclosures/22715/",
+        "https://m.fntoday.co.kr/news/articleView.html?idxno=411821",
+        "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=725565"
+      ],
+      "horizon": "12–48 mois",
+      "risks": "Montant et durée révisables selon l'avancement; vérifier marges, calendrier de livraison et de reconnaissance du chiffre d'affaires, encaissements, coûts des matières et capacité de production. Le montant total est pluriannuel et ne correspond pas à une hausse immédiate de 19,36 % des ventes. Les reproductions des déclarations concordent; accès direct aux originaux DART indisponible lors du contrôle."
+    },
     {
       "id": "2026-12-28-boj-december-opinions-ai-risk-rate-path",
       "published_at": "2026-12-27T23:50:00Z",
@@ -707,19 +723,6 @@
       ],
       "horizon": "1–4 ans",
       "risks": "Informations anonymes, engagements non assimilables à des ventes, divergence sur le statut des commandes; licences d'exportation, capacité, prix, rendement, concurrence locale et marges. Vérifier contrats fermes, autorisations, calendrier de production et revenus reconnus. Le commentaire antérieur du dirigeant sur un client non identifié ne confirme pas ces nouveaux chiffres."
-    },
-    {
-      "id": "2026-12-22-bw-offshore-opal-stake-increase",
-      "published_at": "2026-12-22T06:30:00Z",
-      "title": "BW Offshore : accord pour porter sa participation dans BW Opal à 75 %",
-      "summary": "BW Offshore annonce le 22 décembre l'acquisition conditionnelle de 24 % supplémentaires de la société détenant le FPSO BW Opal pour 86,75 M USD, sous réserve d'ajustements. Participation de 51 à 75 %, ajout annoncé d'environ 520 M USD de flux opérationnels contractuels restant à percevoir, et environ 140 M USD de dividendes nominaux supplémentaires jusqu'en 2042 sous hypothèse de refinancement. Le contrat de disponibilité de 15 ans avec Santos alimente le GNL australien destiné à l'Asie. Le chiffre d'affaires et l'EBITDA de l'affrètement sont déjà intégralement consolidés.",
-      "priority": "medium",
-      "ticker": "OSLO:BWO",
-      "sources": [
-        "https://www.streetinsider.com/Globe+Newswire/BW+Offshore:+Increases+ownership+in+BW+Opal+to+75%25/27503613.html"
-      ],
-      "horizon": "2–10 ans",
-      "risks": "Autorisation FIRB et accords de prêteurs/actionnaires, clôture visée T1 2027, réception technique visée T2 2027, refinancement non garanti, disponibilité de l'installation et ajustements du prix. Les flux contractuels ne sont pas un bénéfice net."
     },
     {
       "id": "2026-12-22-alpet-financial-restructuring-agreements",
