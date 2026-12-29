@@ -130,7 +130,32 @@ if [[ -n "${ORION_CI_RELEASE_FIXTURE:-}" ]]; then
     printf '%s\n' "$launch"
     grep -Fx 'Status: ok' <<< "$launch"
     sleep 1
-    timeout 10 adb -s "$serial" shell pidof "$package" | tr -d '\r' | grep -Ex '[0-9]+( [0-9]+)*'
+    # Keep the original one-second liveness requirement. Preserve the ADB exit
+    # status separately from the PID format check so API 26 failures are diagnosable.
+    if pid_result="$(timeout 10 adb -s "$serial" shell pidof "$package" 2>&1)"; then
+        pid_rc=0
+    else
+        pid_rc=$?
+    fi
+    pid_result="$(tr -d '\r' <<< "$pid_result")"
+    if [[ "$pid_rc" != 0 ]] || [[ ! "$pid_result" =~ ^[0-9]+(\ [0-9]+)*$ ]]; then
+        printf 'Release process probe failed: api=%s adb_exit=%s output=%q\n' \
+            "$expected_sdk" "$pid_rc" "$pid_result" >&2
+        echo 'Release package process snapshot:' >&2
+        timeout 10 adb -s "$serial" shell ps -A | tr -d '\r' | \
+            awk -v package="$package" '$NF == package || index($NF, package ":") == 1' \
+            || echo 'Process snapshot unavailable' >&2
+        echo 'Release package activity snapshot:' >&2
+        timeout 10 adb -s "$serial" shell dumpsys activity activities | tr -d '\r' | \
+            awk -v package="$package" 'index($0, package "/") > 0' | tail -n 20 \
+            || echo 'Activity snapshot unavailable' >&2
+        echo 'Release package process starts:' >&2
+        timeout 10 adb -s "$serial" logcat -b events -d -t 100 -s am_proc_start:I | \
+            awk -v package="$package" 'index($0, "," package ",") > 0' \
+            || echo 'Process start events unavailable' >&2
+        exit 1
+    fi
+    printf '%s\n' "$pid_result"
     # Remove the disposable release before existing debug/instrumentation checks.
     timeout 30 adb -s "$serial" uninstall "$package" | tr -d '\r' | grep -Fx Success
     installed="$(timeout 10 adb -s "$serial" shell pm list packages "$package" | tr -d '\r')"

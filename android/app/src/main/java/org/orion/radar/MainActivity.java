@@ -212,10 +212,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
 
     private void enableNotifications() {
         boolean enabled = LocalAlertNotifications.enable(this);
-        notifications.setChecked(enabled);
         if (enabled) OrionWidget.requestRefresh(this);
         else {
-            LocalAlertNotifications.disable(this);
             android.widget.Toast.makeText(this, "Notifications indisponibles : vérifier les réglages Android",
                     android.widget.Toast.LENGTH_LONG).show();
         }
