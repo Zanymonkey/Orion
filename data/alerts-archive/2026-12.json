@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-jnj-ollin-acquisition-completed",
+      "published_at": "2026-12-28T13:00:00Z",
+      "title": "Johnson & Johnson : clôture de l'acquisition d'Ollin Biosciences",
+      "summary": "Le 28 décembre à 08h00 ET, J&J annonce la finalisation de l'acquisition d'Ollin pour 2,2 Md USD initiaux, avec compléments conditionnels. L'accord annoncé le 16 novembre prévoyait jusqu'à environ 1,125 Md USD supplémentaires et un financement du développement de phase 3 par Blackstone de 750 M USD sur plusieurs années, conditionné à la clôture. OLN324, traitement expérimental rétinien, renforce le portefeuille ophtalmologique et pourrait intensifier la concurrence avec les traitements existants. La clôture, et non le montant initialement annoncé, constitue la nouveauté.",
+      "priority": "medium",
+      "ticker": "NYSE:JNJ",
+      "sources": [
+        "https://www.jnj.com/media-center/press-releases/johnson-johnson-completes-acquisition-of-ollin-biosciences-strengthening-ophthalmology-pipeline",
+        "https://wvva.marketminute.com/article/bizwire-2026-12-28-johnson-and-johnson-completes-acquisition-of-ollin-biosciences-strengthening-ophthalmology-pipeline",
+        "https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-ollin-biosciences-and-late-stage-bispecific-antibody-with-best-in-class-potential-in-ophthalmology"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Échec clinique ou réglementaire, concurrence, intégration et paiements conditionnels. Vérifier les résultats de phase 3, la mise en œuvre du financement Blackstone, les autorisations et les modalités commerciales. OLN324 reste expérimental."
+    },
+    {
       "id": "2026-12-28-nspr-original-cguard-fda-cas-approval",
       "published_at": "2026-12-28T13:00:00Z",
       "title": "InspireMD : autorisation FDA du stent carotidien CGuard original",

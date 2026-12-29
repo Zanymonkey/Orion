@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:58:51Z",
+  "updated_at": "2026-12-29T20:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-29-senegal-eurobond-creditor-debt-perimeter",
+      "published_at": "2026-12-29T20:38:00Z",
+      "title": "Sénégal : les détenteurs d'euro-obligations demandent un périmètre de restructuration équitable",
+      "summary": "Le 29 décembre à 15 h 38 ET, le comité de créanciers représentant environ 3,2 Md USD de valeur nominale d'euro-obligations sénégalaises a accueilli favorablement le programme FMI de 2 Md USD approuvé le 21 décembre, mais avertit du risque de négociations prolongées. Il demande notamment de clarifier le traitement des total return swaps et des créances des institutions régionales de financement du développement, ainsi qu'un partage simultané de l'information et des négociations coordonnées. Selon Reuters, le FMI évalue à environ 6,55 Md USD les allégements de financement nécessaires sur 2026-2029 et à 5,2 Md USD les euro-obligations en circulation. Les modalités de répartition de l'effort entre créanciers pourraient influer sur les recouvrements obligataires, le coût de financement régional et les investissements publics.",
+      "priority": "high",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/statement-of-senegals-steering-committee-of-bondholders-302976069.html",
+        "https://www.elibrary.imf.org/view/journals/002/2026/331/002.2026.issue-331-en.xml",
+        "https://www.investing.com/news/economy-news/imf-approves-2-billion-senegal-programme-waives-deliberate-misreporting-5099378"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Risque de restructuration prolongée, décote du principal, réduction des coupons ou report des échéances ; répartition des pertes et traitement des swaps encore incertains. Vérifier le périmètre final, les propositions officielles, la coordination des créanciers, l'échéance obligataire de mars 2027 et les répercussions sur les banques de l'UEMOA. La déclaration émane des créanciers, ne constitue ni un accord final ni une nouvelle annonce de défaut."
+    },
     {
       "id": "2026-12-29-rime-convertible-debt-refinancing",
       "published_at": "2026-12-29T19:00:00Z",
@@ -724,21 +738,6 @@
       ],
       "horizon": "12–36 mois",
       "risks": "Adoption, concurrence, prix, cannibalisation des anciens générateurs, coûts de lancement et rentabilité. Le certificat original n'a pas été consulté; vérifier la distribution effective, les commandes et les ventes européennes. Aucun objectif de ventes incrémentales communiqué."
-    },
-    {
-      "id": "2026-12-28-jnj-ollin-acquisition-completed",
-      "published_at": "2026-12-28T13:00:00Z",
-      "title": "Johnson & Johnson : clôture de l'acquisition d'Ollin Biosciences",
-      "summary": "Le 28 décembre à 08h00 ET, J&J annonce la finalisation de l'acquisition d'Ollin pour 2,2 Md USD initiaux, avec compléments conditionnels. L'accord annoncé le 16 novembre prévoyait jusqu'à environ 1,125 Md USD supplémentaires et un financement du développement de phase 3 par Blackstone de 750 M USD sur plusieurs années, conditionné à la clôture. OLN324, traitement expérimental rétinien, renforce le portefeuille ophtalmologique et pourrait intensifier la concurrence avec les traitements existants. La clôture, et non le montant initialement annoncé, constitue la nouveauté.",
-      "priority": "medium",
-      "ticker": "NYSE:JNJ",
-      "sources": [
-        "https://www.jnj.com/media-center/press-releases/johnson-johnson-completes-acquisition-of-ollin-biosciences-strengthening-ophthalmology-pipeline",
-        "https://wvva.marketminute.com/article/bizwire-2026-12-28-johnson-and-johnson-completes-acquisition-of-ollin-biosciences-strengthening-ophthalmology-pipeline",
-        "https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-ollin-biosciences-and-late-stage-bispecific-antibody-with-best-in-class-potential-in-ophthalmology"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Échec clinique ou réglementaire, concurrence, intégration et paiements conditionnels. Vérifier les résultats de phase 3, la mise en œuvre du financement Blackstone, les autorisations et les modalités commerciales. OLN324 reste expérimental."
     }
   ]
 }
