@@ -4615,6 +4615,27 @@ public final class RuntimeSmoke extends Instrumentation {
                     home.renderAt(observed, fixture);
                     check(containsText(content, "Flux : Daté du"), "Home recovers valid local bulletin");
                     home.renderAt(Instant.now(), radarCache.getAll());
+                    // Pure synthetic display snapshots, no automatic collection opt-in or reservation.
+                    var archiveBefore = TwseArchiveRefresh.prefs(a).getAll();
+                    Instant taipeiMidnight = Instant.parse("2026-01-05T16:00:00Z");
+                    var archiveFixture = java.util.Map.<String, Object>of(
+                            TwseArchiveStatus.ENABLED, true, TwseArchiveStatus.ATTEMPT, "2026-01-06",
+                            TwseArchiveStatus.RESULT, "2");
+                    CheckBox archiveOption = findOption(content, TwseArchiveRefresh.LABEL);
+                    check(archiveOption != null, "Automatic descriptive collection option is visible");
+                    home.renderTwseArchiveAt(taipeiMidnight, archiveFixture);
+                    check(archiveOption.isChecked() && containsText(content, "Deux historiques confirmés"),
+                            "Home confirms the attempt only on a compatible Taipei date");
+                    home.renderTwseArchiveAt(taipeiMidnight.minusSeconds(1), archiveFixture);
+                    check(archiveOption.isChecked() && containsText(content, "État de collecte illisible")
+                                    && !containsText(content, "Deux historiques confirmés"),
+                            "Clock rollback invalidates the displayed attempt without revoking consent");
+                    home.renderTwseArchiveAt(taipeiMidnight, archiveFixture);
+                    check(archiveOption.isChecked() && containsText(content, "Deux historiques confirmés"),
+                            "Corrected clock restores the dated local result");
+                    home.renderTwseArchiveAt(Instant.now(), archiveBefore);
+                    check(archiveBefore.equals(TwseArchiveRefresh.prefs(a).getAll()),
+                            "Clock-only rendering does not write collection preferences");
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
                     // Local synthetic preferences only: no permission request, schedule or platform post.
