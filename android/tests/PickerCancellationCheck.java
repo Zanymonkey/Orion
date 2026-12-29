@@ -63,6 +63,20 @@ public final class PickerCancellationCheck {
         Scenario rejected = new Scenario(); rejected.backFails = true;
         check(failure(rejected).getMessage().equals("Back rejected"));
         check(rejected.backs == 1 && rejected.waits == 0 && rejected.reports == 0);
+        var trace = new PickerCancellation.ForegroundTrace();
+        trace.record("");
+        trace.record("com.android.documentsui");
+        trace.record("com.android.documentsui");
+        trace.record("android");
+        check(trace.describe().equals("[<none>, com.android.documentsui, android]"));
+        trace.record("not a package / private filename");
+        check(trace.describe().contains("<invalid>") && !trace.describe().contains("private"));
+        check(PickerCancellation.diagnosticIdentifier("android.widget.FrameLayout")
+                .equals("android.widget.FrameLayout"));
+        check(PickerCancellation.diagnosticIdentifier("x".repeat(161)).equals("<invalid>"));
+        for (int i = 0; i < 20; i++) trace.record("test.pkg" + i);
+        check(trace.describe().contains("test.pkg3") && !trace.describe().contains("test.pkg4")
+                && trace.describe().contains("additional transitions omitted"));
         System.out.println("Picker cancellation: " + checks + " checks passed");
     }
 }
