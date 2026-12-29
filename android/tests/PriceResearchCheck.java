@@ -42,6 +42,10 @@ public final class PriceResearchCheck {
             if (closed == null) throw new AssertionError("Missing closed trade metrics");
             System.out.println(closed.wins() + "," + closed.losses() + "," + closed.flat() + ","
                     + closed.netPnl() + "," + closed.winRate() + "," + closed.profitFactor());
+            PriceResearch.OpenTrade mark = test.finalTrade();
+            System.out.println(mark == null ? "-" : mark.opened() + "," + mark.marked()
+                    + "," + mark.units() + "," + mark.entry() + "," + mark.stop()
+                    + "," + mark.target() + "," + mark.lastClose() + "," + mark.netValue() + "," + mark.netPnl());
             for (PriceResearch.Trade trade : test.trades()) {
                 System.out.println(trade.opened() + "," + trade.closed() + "," + trade.pnl()
                         + "," + trade.units() + "," + trade.entry() + "," + trade.exit() + "," + trade.reason());

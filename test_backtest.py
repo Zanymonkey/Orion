@@ -10,6 +10,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(r["return_fraction"],0)
         self.assertEqual(r["max_drawdown"],0)
         self.assertEqual(r["trades"],[])
+        self.assertIsNone(r["final_trade"])
         self.assertLess(r["benchmark_fraction"],0)
     def test_rejects_sorted_non_session_date(self):
         bars = self.bars()
@@ -105,6 +106,25 @@ class BacktestTests(unittest.TestCase):
             for fee in (0, .001):
                 with self.subTest(reason=reason, fee=fee):
                     result = backtest(bars, fee=fee)
+                    mark = result["final_trade"]
+                    self.assertEqual(mark is not None, result["open_position"])
+                    if reason in (None, "STOP"):
+                        self.assertIsNotNone(mark)
+                        reentered = reason == "STOP"
+                        self.assertEqual(mark["units"], 9 if reentered else 14)
+                        self.assertEqual(mark["opened"], bars[61 if reentered else 60]["date"])
+                        self.assertEqual(mark["marked"], bars[-1]["date"])
+                        self.assertEqual(mark["entry"], last[0] if reentered else first[0])
+                        self.assertEqual(mark["last_close"], last[3])
+                        self.assertEqual(mark["stop"], 99 if reentered else plan["stop"])
+                        self.assertEqual(mark["target"], 132 if reentered else plan["targets"][0])
+                        value = mark["units"] * last[3] * (1 - fee)
+                        self.assertEqual(mark["net_value"], value)
+                        self.assertEqual(mark["net_pnl"], value - mark["units"] * mark["entry"] * (1 + fee))
+                        self.assertAlmostEqual(result["equity"][-1], 10000 + sum(t["pnl"] for t in result["trades"])
+                                               + mark["net_pnl"], places=10)
+                    else:
+                        self.assertIsNone(mark)
                     if reason is None:
                         self.assertTrue(result["open_position"])
                         self.assertEqual(result["trades"], [])

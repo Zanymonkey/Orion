@@ -45,9 +45,17 @@ def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
     for v in equity:
         peak=max(peak,v)
         drawdown=max(drawdown,1-v/peak)
+    final_trade=None
+    if position is not None:
+        units,entry,stop,target,cost,opened=position
+        last=bars[-1]
+        net_value=finite(units*last["close"]*(1-fee))
+        final_trade=dict(opened=opened,marked=last["date"],units=units,entry=entry,
+                         stop=stop,target=target,last_close=last["close"],
+                         net_value=net_value,net_pnl=finite(net_value-cost))
     return dict(return_fraction=finite(equity[-1]/capital-1),max_drawdown=finite(drawdown),trades=trades,
                 benchmark_fraction=finite(bars[-1]["close"]/bars[60]["open"]*(1-fee)/(1+fee)-1),
-                open_position=position is not None,observations=len(bars)-60, equity=equity,
+                open_position=position is not None,final_trade=final_trade,observations=len(bars)-60, equity=equity,
                 limitations="Single asset, fixed fees, no spread or liquidity model, conservative stop-first intraday ordering")
 
 def metrics(equity, periods_per_year=252, annual_risk_free=0):

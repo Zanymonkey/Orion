@@ -7,7 +7,7 @@ const day=i=>new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10);
 const flat=Array.from({length:100},(_,i)=>({date:day(i),open:100,high:101,low:99,close:100}));
 function scenario(){const b=flat.slice(0,62).map(x=>({...x}));for(let i=0;i<60;i++){const c=100+i*.1;Object.assign(b[i],{open:c,high:c+1,low:c-1,close:c});}b[0].high=150;return b;}
 function data(b,extra={}){return H.parse(JSON.stringify({symbol:'XTEST:DEMO',currency:'EUR',source:'Synthetic',adjusted:true,bars:b,...extra}),'2026-12-18');}
-const r=H.backtest(data(flat));check(r.trades.length===0,'flat trades');close(r.return_fraction,0,'flat return');close(r.max_drawdown,0,'flat drawdown');check(r.benchmark_fraction<0,'benchmark fees');
+const r=H.backtest(data(flat));check(r.final_trade===null&&H.describeFinalTrade(r.final_trade,'EUR')==='','no phantom mark');check(r.trades.length===0,'flat trades');close(r.return_fraction,0,'flat return');close(r.max_drawdown,0,'flat drawdown');check(r.benchmark_fraction<0,'benchmark fees');
 const s=scenario();Object.assign(s[60],{open:105.9,high:125,low:98,close:110});Object.assign(s[61],{open:110,high:111,low:109,close:110});
 const stop=H.backtest(data(s));check(stop.trades.length===1&&stop.trades[0].pnl<0&&stop.max_drawdown>0,'stop first');check(stop.trades[0].opened===day(60)&&stop.trades[0].closed===day(60),'next-day entry');
 for(const [first,last,reason,label] of [
@@ -20,6 +20,19 @@ for(const [first,last,reason,label] of [
  const bars=scenario();
  for(const [i,v] of [[60,first],[61,last]])Object.assign(bars[i],{open:v[0],high:v[1],low:v[2],close:v[3]});
  const result=H.backtest(data(bars));
+ const mark=result.final_trade;
+ check((mark!==null)===result.open_position,'open mark agrees with simulation');
+ if(reason===null||reason==='STOP'){
+  const reentered=reason==='STOP';
+  check(mark!==null&&mark.units===(reentered?9:14)&&mark.opened===day(reentered?61:60)&&mark.marked===day(61),'mark dates and units');
+  const plan=H.calculate(bars.slice(0,60));
+  check(mark.entry===(reentered?last[0]:first[0])&&mark.last_close===last[3]&&mark.stop===(reentered?99:plan.stop)&&mark.target===(reentered?132:plan.tp1),'mark historical execution');
+  close(mark.net_value,mark.units*last[3]*(1-.001),'mark value');
+  close(mark.net_pnl,mark.net_value-mark.units*mark.entry*(1+.001),'mark latent PnL');
+  close(result.equity.at(-1),10000+result.trades.reduce((a,t)=>a+t.pnl,0)+mark.net_pnl,'equity reconciliation');
+  const description=H.describeFinalTrade(mark,'EUR');
+  check(description.includes('Non réalisé')&&description.includes('aucune cotation actuelle')&&description.includes(day(61)),'mark non-realized and dated');
+ }else check(mark===null,'closed-only fixture');
  if(reason===null){check(result.open_position&&result.trades.length===0,'open position not in closed ledger');continue;}
  check(result.trades.length===1,'one closed execution '+reason);
  const t=result.trades[0],plan=H.calculate(bars.slice(0,60));
@@ -88,6 +101,12 @@ if(process.argv[2]){
   check(got.trades.length===expected.trades.length,name+' trade count');check(got.equity.length===expected.equity.length,name+' equity length');
   got.equity.forEach((v,i)=>close(v,expected.equity[i],name+' equity '+i));
   got.trades.forEach((t,i)=>{check(t.opened===expected.trades[i].opened&&t.closed===expected.trades[i].closed,name+' trade dates');close(t.pnl,expected.trades[i].pnl,name+' trade pnl');check(t.units===expected.trades[i].units&&t.reason===expected.trades[i].reason,name+' exact units and reason');close(t.entry,expected.trades[i].entry,name+' entry');close(t.exit,expected.trades[i].exit,name+' exit');});
+  const m=got.final_trade,e=expected.final_trade;
+  check((m===null)===(e===null),name+' final mark presence');
+  if(e!==null){
+   check(m.opened===e.opened&&m.marked===e.marked&&m.units===e.units,name+' final mark dates and units');
+   for(const key of ['entry','stop','target','last_close','net_value','net_pnl'])close(m[key],e[key],name+' final mark '+key);
+  }
   const summary=H.tradeSummary(got.trades),pnls=expected.trades.map(t=>t.pnl);
   check(summary.wins===pnls.filter(v=>v>0).length&&summary.losses===pnls.filter(v=>v<0).length&&summary.neutral===pnls.filter(v=>v===0).length,name+' summary counts');
   close(summary.net,pnls.reduce((a,b)=>a+b,0),name+' summary net');

@@ -73,9 +73,15 @@ const PrivateHistory = (function historyFactory(){
    if(value<0)throw Error("Valeur du portefeuille simulé négative");
    equity.push(value);peak=Math.max(peak,value);drawdown=Math.max(drawdown,1-value/peak);
   }
+  let final_trade=null;
+  if(position){
+   const p=position,last=bars.at(-1),net_value=finite(p.units*last.close*(1-fee));
+   final_trade={opened:p.opened,marked:last.date,units:p.units,entry:p.entry,stop:p.stop,target:p.target,
+    last_close:last.close,net_value,net_pnl:finite(net_value-p.cost)};
+  }
   return {return_fraction:finite(equity.at(-1)/capital-1),max_drawdown:finite(drawdown),trades,
    benchmark_fraction:finite(bars.at(-1).close/bars[60].open*(1-fee)/(1+fee)-1),
-   open_position:position!==null,observations:bars.length-60,equity};
+   open_position:position!==null,final_trade,observations:bars.length-60,equity};
  }
  // Match Android BacktestRisk: sample deviation and downside RMS per observation,
  // zero risk-free rate, no assumption about the number of sessions per year.
@@ -118,6 +124,17 @@ const PrivateHistory = (function historyFactory(){
   const labels={STOP_GAP:"Stop franchi à l’ouverture (cours d’ouverture)",TARGET_GAP:"Objectif franchi à l’ouverture (prix limité à l’objectif)",STOP:"Stop touché en séance",TARGET:"Objectif touché en séance"};
   return trade.opened+' → '+trade.closed+' : '+exact(trade.pnl)+' '+currency+' (frais inclus) · Quantité : '+exact(trade.units)+' · Entrée : '+exact(trade.entry)+' '+currency+' · Sortie : '+exact(trade.exit)+' '+currency+' · '+labels[trade.reason];
  }
+ // Historical mark only, separate from the closed ledger and real positions.
+ function describeFinalTrade(trade,currency){
+  if(trade===null)return '';
+  const exact=v=>Number.isFinite(v)?String(v===0?0:v).replace('.',','):'indisponible';
+  return 'Position simulée encore ouverte · entrée le '+trade.opened+' · valorisation au '+trade.marked
+   +' · Quantité : '+exact(trade.units)+' · Entrée : '+exact(trade.entry)+' '+currency
+   +' · Dernière clôture importée : '+exact(trade.last_close)+' '+currency
+   +' · Stop historique : '+exact(trade.stop)+' '+currency+' · Objectif historique : '+exact(trade.target)+' '+currency
+   +' · Valeur estimée nette de frais : '+exact(trade.net_value)+' '+currency+' · Résultat latent simulé : '+exact(trade.net_pnl)+' '+currency
+   +' · Non réalisé, exclu des trades clôturés ; aucune cotation actuelle ni instruction d’ordre.';
+ }
  function formatNumber(value){
   if(!Number.isFinite(value))return "indisponible";
   const a=Math.abs(value);
@@ -128,6 +145,6 @@ const PrivateHistory = (function historyFactory(){
   const a=Math.abs(value);
   return new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:4,notation:a>1e6||(a>0&&a<1e-6)?"scientific":"standard"}).format(value);
  }
- return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,describeTrade,formatNumber,formatPercent};
+ return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,describeTrade,describeFinalTrade,formatNumber,formatPercent};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;
