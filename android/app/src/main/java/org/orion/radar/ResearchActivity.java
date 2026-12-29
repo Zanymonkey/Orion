@@ -19,6 +19,7 @@ import org.json.JSONException;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
@@ -49,6 +50,15 @@ public final class ResearchActivity extends Activity {
                 return thread;
             });
     private final Handler ui = new Handler(Looper.getMainLooper());
+    private boolean researchVisible;
+    private LocalDate researchUtcDay, researchTaipeiDay;
+    private final Runnable researchClockTick = new Runnable() {
+        @Override public void run() {
+            if (!researchVisible) return;
+            refreshResearchClock(Instant.now());
+            ui.postDelayed(this, 60_000);
+        }
+    };
     private static final class ImportRun {
         FutureTask<Void> task;
         Runnable timeout;
@@ -245,14 +255,34 @@ public final class ResearchActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (localTwse != null) TwseQuoteActivity.cachePrefs(this).registerOnSharedPreferenceChangeListener(historyChanges);
-        refreshLocalTwse();
+        researchVisible = true;
+        researchUtcDay = null;
+        researchTaipeiDay = null;
+        refreshResearchClock(Instant.now());
         invalidateErasedLocalAnalysis();
-        refreshShareAvailability(LocalDate.now(ZoneOffset.UTC));
+        ui.removeCallbacks(researchClockTick);
+        ui.postDelayed(researchClockTick, 60_000);
     }
 
     @Override protected void onPause() {
+        researchVisible = false;
+        ui.removeCallbacks(researchClockTick);
         if (localTwse != null) TwseQuoteActivity.cachePrefs(this).unregisterOnSharedPreferenceChangeListener(historyChanges);
         super.onPause();
+    }
+
+    // Only re-evaluate the local action availability; the dated analysis report stays an instant snapshot.
+    void refreshResearchClock(Instant now) {
+        LocalDate utc = now.atZone(ZoneOffset.UTC).toLocalDate();
+        LocalDate taipei = TwseDailyQuote.marketDate(now);
+        if (!taipei.equals(researchTaipeiDay)) {
+            researchTaipeiDay = taipei;
+            refreshLocalTwseAt(taipei);
+        }
+        if (!utc.equals(researchUtcDay)) {
+            researchUtcDay = utc;
+            refreshShareAvailability(utc);
+        }
     }
 
     private boolean invalidateErasedLocalAnalysis() {
@@ -271,9 +301,12 @@ public final class ResearchActivity extends Activity {
     }
 
     private boolean refreshLocalTwse() {
+        return refreshLocalTwseAt(TwseDailyQuote.marketDate(Instant.now()));
+    }
+
+    private boolean refreshLocalTwseAt(LocalDate today) {
         if (localTwse == null) return false;
-        var status = TwseQuoteActivity.historyStatus(this, localTwseCode,
-                TwseDailyQuote.marketDate(java.time.Instant.now()));
+        var status = TwseQuoteActivity.historyStatus(this, localTwseCode, today);
         localTwseStatus.setText(status.text());
         boolean available = activeImport == null && historyPickerPending == 0
                 && csvMetadataDialog == null && !exportPickerPending && status.ready();
