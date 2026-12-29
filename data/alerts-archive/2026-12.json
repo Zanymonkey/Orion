@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-afri-al-nasr-acquisition-close",
+      "published_at": "2026-12-28T12:01:00Z",
+      "title": "Forafric : acquisition finalisée d'AL NASR au Maroc",
+      "summary": "Forafric annonce la clôture de l'acquisition d'AL NASR, plateforme industrielle de défense au Maroc, entièrement rémunérée en actions nouvelles. Le passage effectif d'un projet annoncé en octobre à une acquisition réalisée transforme le profil industriel du groupe. Effets indirects possibles sur les fournisseurs industriels locaux et les partenariats internationaux.",
+      "priority": "high",
+      "ticker": "NASDAQ:AFRI",
+      "sources": [
+        "https://finviz.com/news/436489/forafric-global-completes-acquisition-of-al-nasr-putting-defense-at-the-center-of-its-growth-strategy",
+        "https://www.sec.gov/Archives/edgar/data/1903870/000149315226055010/ex99-1.htm",
+        "https://www.investing.com/news/company-news/forafric-global-completes-al-nasr-acquisition-in-morocco-93CH-5104463"
+      ],
+      "horizon": "2 à 5 ans",
+      "risks": "Transaction entre parties liées selon le dépôt antérieur; dilution, valorisation, financement industriel, autorisations, gouvernance et exécution. Plusieurs coentreprises restent conditionnelles. Vérifier le 6-K de clôture et le nombre d'actions émises."
+    },
+    {
+      "id": "2026-12-28-rfl-remibetadex-fda-priority-review",
+      "published_at": "2026-12-28T12:00:00Z",
+      "title": "Rafael Holdings : examen prioritaire FDA du remibetadex, risque clinique majeur",
+      "summary": "Rafael annonce que la FDA a accepté le dossier du remibetadex contre la maladie de Niemann-Pick C et accordé un examen prioritaire, avec date cible au 28 juin 2027. Une autorisation pourrait ouvrir la commercialisation et l'éligibilité à un bon d'examen prioritaire. L'essai de phase 3 n'a toutefois pas atteint son critère principal statistiquement.",
+      "priority": "high",
+      "ticker": "NYSE:RFL",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/28/3427660/0/en/rafael-holdings-announces-fda-acceptance-for-filing-and-granted-priority-review-of-new-drug-application-for-remibetadex-for-the-treatment-of-niemann-pick-disease-type-c.html",
+        "https://www.nasdaq.com/press-release/rafael-holdings-announces-fda-acceptance-filing-and-granted-priority-review-new-drug"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Pas d'autorisation acquise; critère principal non significatif (p=0,19), événements indésirables graves plus fréquents, risque de refus, financement et continuité d'exploitation, conformité NYSE. Vérifier la prochaine communication FDA et la décision cible."
+    },
+    {
       "id": "2026-12-28-tnxp-tonmya-pbm-coverage-16m",
       "published_at": "2026-12-28T12:00:00Z",
       "title": "Tonix : extension de la couverture de TONMYA à 222 millions d'assurés",

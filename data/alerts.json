@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:58:51Z",
+  "updated_at": "2026-12-29T18:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-us-treasury-7y-auction-weak-demand",
+      "published_at": "2026-12-29T18:01:00Z",
+      "title": "États-Unis : troisième adjudication obligataire consécutive à la demande faible",
+      "summary": "Le 29 décembre, le Trésor américain a adjugé 44 Md USD de titres à sept ans à 4,985 %, contre 4,708 % le 25 novembre. Le ratio de couverture tombe à 2,30 contre 2,43 et une moyenne de 2,49 sur les dix précédentes adjudications. Les acheteurs indirects représentent 50,5 % des adjudications compétitives contre 58,2 % en novembre ; les spécialistes en valeurs du Trésor en absorbent 15,5 % contre 8,6 %. Après les émissions à deux et cinq ans du 28 décembre également faiblement demandées, ce signal pourrait annoncer une prime de financement durablement élevée, peser sur les obligations longues, les valorisations et le refinancement des entreprises.",
+      "priority": "medium",
+      "sources": [
+        "https://squawknews.com/news/1173591-u-s-7-year-notes-high-yield-4-985",
+        "https://www.rttnews.com/3725924/seven-year-note-auction-attracts-below-average-demand.aspx?type=useco",
+        "https://500metrics.com/treasury/auctions/7-year-note/2026-12-29",
+        "https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-mixed-cautious-tech-rally-bond-yiields-jump/card/treasury-yields-rise-after-the-latest-auction-then-quickly-give-up-those-gains-Xk6GCb9ZfAZADFKeVaql"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Liquidité de fin d'année, réaction des taux rapidement atténuée ; les acheteurs indirects ne sont pas exclusivement étrangers. Publication primaire du Trésor inaccessible directement lors de la vérification, résultats recoupés par plusieurs sources. Vérifier adjudications de janvier, inflation, minutes de la Fed et demande secondaire ; aucune crise de financement établie."
+    },
+    {
+      "id": "2026-12-29-qnme-data-center-access-loi-execution-risk",
+      "published_at": "2026-12-29T18:00:00Z",
+      "title": "Quanome : projet d'accès à deux centres de données et risque d'exécution financière",
+      "summary": "Le 29 décembre, Quanome annonce une lettre d'intention avec un opérateur et des démarches pour accéder à deux centres de données américains, avec déploiement envisagé de 64 serveurs GPU à partir de fin janvier 2027. La commande antérieure représente 100,9 M USD de redevances contractuelles potentielles sur 60 mois à compter de la mise en service ; une seconde lettre d'intention de 201,8 M USD reste non contraignante. Le nouvel élément est la préparation de l'infrastructure, non un nouveau contrat client. Le 10-Q au 30 septembre signale un doute substantiel sur la continuité d'exploitation ; une avance client de 13,5 M USD a été reçue après la clôture du trimestre. La mise en service pourrait ouvrir des recettes récurrentes et des débouchés pour les fournisseurs de centres de données, sous réserve de financement.",
+      "priority": "medium",
+      "ticker": "NASDAQ:QNME",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1996192/000121390026133423/ea031682901ex99-1htm.htm",
+        "https://www.globenewswire.com/news-release/2026/12/29/3428173/0/en/quanome-advances-plans-for-scalable-multi-site-data-center-access-in-florida-and-massachusetts-to-support-over-300-million-in-contracted-and-proposed-ai-computing-demand.html",
+        "https://www.sec.gov/Archives/edgar/data/1996192/000121390026120630/ea0311028-10q_quanome.htm"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Accès aux sites et démarrage non garantis, financement des serveurs, livraison, disponibilité électrique, risque de contrepartie, dilution et continuité d'exploitation. Vérifier contrats d'hébergement définitifs, encaissements, mise en service et marges. Ne pas assimiler les 302,7 M USD potentiels à un carnet ferme."
+    },
     {
       "id": "2026-12-29-nvda-googl-tpu-2027-competition-reuters",
       "published_at": "2026-12-29T17:03:00Z",
@@ -708,35 +738,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Adoption clinique, remboursement, ventes et marges, rappel antérieur du CGuard Prime 135, consommation de trésorerie et dilution. Le marché estimé n'est pas une prévision de ventes. Vérifier la décision FDA originale, la relance commerciale et les liquidités après le financement de novembre."
-    },
-    {
-      "id": "2026-12-28-afri-al-nasr-acquisition-close",
-      "published_at": "2026-12-28T12:01:00Z",
-      "title": "Forafric : acquisition finalisée d'AL NASR au Maroc",
-      "summary": "Forafric annonce la clôture de l'acquisition d'AL NASR, plateforme industrielle de défense au Maroc, entièrement rémunérée en actions nouvelles. Le passage effectif d'un projet annoncé en octobre à une acquisition réalisée transforme le profil industriel du groupe. Effets indirects possibles sur les fournisseurs industriels locaux et les partenariats internationaux.",
-      "priority": "high",
-      "ticker": "NASDAQ:AFRI",
-      "sources": [
-        "https://finviz.com/news/436489/forafric-global-completes-acquisition-of-al-nasr-putting-defense-at-the-center-of-its-growth-strategy",
-        "https://www.sec.gov/Archives/edgar/data/1903870/000149315226055010/ex99-1.htm",
-        "https://www.investing.com/news/company-news/forafric-global-completes-al-nasr-acquisition-in-morocco-93CH-5104463"
-      ],
-      "horizon": "2 à 5 ans",
-      "risks": "Transaction entre parties liées selon le dépôt antérieur; dilution, valorisation, financement industriel, autorisations, gouvernance et exécution. Plusieurs coentreprises restent conditionnelles. Vérifier le 6-K de clôture et le nombre d'actions émises."
-    },
-    {
-      "id": "2026-12-28-rfl-remibetadex-fda-priority-review",
-      "published_at": "2026-12-28T12:00:00Z",
-      "title": "Rafael Holdings : examen prioritaire FDA du remibetadex, risque clinique majeur",
-      "summary": "Rafael annonce que la FDA a accepté le dossier du remibetadex contre la maladie de Niemann-Pick C et accordé un examen prioritaire, avec date cible au 28 juin 2027. Une autorisation pourrait ouvrir la commercialisation et l'éligibilité à un bon d'examen prioritaire. L'essai de phase 3 n'a toutefois pas atteint son critère principal statistiquement.",
-      "priority": "high",
-      "ticker": "NYSE:RFL",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/28/3427660/0/en/rafael-holdings-announces-fda-acceptance-for-filing-and-granted-priority-review-of-new-drug-application-for-remibetadex-for-the-treatment-of-niemann-pick-disease-type-c.html",
-        "https://www.nasdaq.com/press-release/rafael-holdings-announces-fda-acceptance-filing-and-granted-priority-review-new-drug"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Pas d'autorisation acquise; critère principal non significatif (p=0,19), événements indésirables graves plus fréquents, risque de refus, financement et continuité d'exploitation, conformité NYSE. Vérifier la prochaine communication FDA et la décision cible."
     }
   ]
 }
