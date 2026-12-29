@@ -2051,16 +2051,32 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static String foregroundRootClass(android.app.UiAutomation ui) {
+        android.view.accessibility.AccessibilityNodeInfo root = ui.getRootInActiveWindow();
+        if (root == null) return "<none>";
+        try {
+            CharSequence name = root.getClassName();
+            return PickerCancellation.diagnosticIdentifier(name == null ? null : name.toString());
+        } finally {
+            root.recycle();
+        }
+    }
+
     private static void waitForForeground(android.app.UiAutomation ui,
             java.util.function.Predicate<String> expected, String description) {
         long deadline = SystemClock.elapsedRealtime() + 8_000;
+        PickerCancellation.ForegroundTrace trace = new PickerCancellation.ForegroundTrace();
         String observed;
         do {
             observed = foregroundPackage(ui);
             if (expected.test(observed)) return;
+            trace.record(observed);
             SystemClock.sleep(100);
         } while (SystemClock.elapsedRealtime() < deadline);
-        throw new AssertionError(description + ": foreground package " + observed);
+        throw new AssertionError(description + ": foreground package "
+                + PickerCancellation.diagnosticIdentifier(observed)
+                + "; root class " + foregroundRootClass(ui)
+                + "; package transitions " + trace.describe());
     }
 
     private static boolean documentPicker(String pkg) {
