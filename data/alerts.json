@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T16:58:51Z",
+  "updated_at": "2026-12-29T17:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-nvda-googl-tpu-2027-competition-reuters",
+      "published_at": "2026-12-29T17:03:00Z",
+      "title": "Nvidia / Alphabet : nouvelle enquête Reuters sur la concurrence des TPU en 2027",
+      "summary": "Le 29 décembre, Reuters rapporte, d'après deux sources au fait des projets, que Google prévoit des volumes de production de puces chez ses sous-traitants comparables à ceux de Nvidia en 2027. Une autre source évoque la réservation par Meta de la majeure partie de la capacité TPU 2027 de Crux AI. Ces informations ne sont pas confirmées par les entreprises. Lors de ses résultats T3, Alphabet avait confirmé une clientèle TPU proche de 100 et des partenariats avec Crux AI et Oracle. Une concurrence accrue pourrait peser sur le pouvoir de fixation des prix de Nvidia et diversifier les débouchés de la filière semi-conducteurs (Broadcom, TSMC, mémoire HBM), sans impliquer une baisse nécessaire de la demande globale.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NVDA / NASDAQ:GOOGL / NASDAQ:META",
+      "sources": [
+        "https://www.investing.com/news/stock-market-news/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist-5106307",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Enquête de presse fondée sur des sources anonymes, sans confirmation des volumes ni de l'accord Meta ; volumes de puces non équivalents à des ventes ou performances comparables. Vérifier annonces officielles, capacités de fonderie, mémoire et packaging, taux d'utilisation, marges et adoption logicielle."
+    },
     {
       "id": "2026-12-29-onfo-convertible-note-first-tranche-dilution",
       "published_at": "2026-12-29T16:00:00Z",
@@ -723,21 +737,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Pas d'autorisation acquise; critère principal non significatif (p=0,19), événements indésirables graves plus fréquents, risque de refus, financement et continuité d'exploitation, conformité NYSE. Vérifier la prochaine communication FDA et la décision cible."
-    },
-    {
-      "id": "2026-12-28-tnxp-tonmya-pbm-coverage-16m",
-      "published_at": "2026-12-28T12:00:00Z",
-      "title": "Tonix : extension de la couverture de TONMYA à 222 millions d'assurés",
-      "summary": "Tonix annonce un nouvel accord de remboursement effectif immédiatement, ajoutant environ 16 millions de personnes couvertes et portant le total à 222 millions, soit environ 71% des assurés américains. Le nouvel accord s'ajoute à celui du 23 décembre (206 millions), élargissant le marché accessible et le potentiel de ventes.",
-      "priority": "medium",
-      "ticker": "NASDAQ:TNXP",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1430306/000149315226058301/ex99-1.htm",
-        "https://ir.tonixpharma.com/news-events/press-releases/detail/1655/tonix-pharmaceuticals-announces-another-major-payer",
-        "https://www.stocktitan.net/news/TNXP/tonix-pharmaceuticals-announces-another-major-payer-coverage-f7hsbtkm6w4g.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Couverture ne signifie pas prescriptions ou ventes. Vérifier restrictions de remboursement, remises, prix net, volumes, coûts commerciaux, trésorerie et concurrence."
     }
   ]
 }

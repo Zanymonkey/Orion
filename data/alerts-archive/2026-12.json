@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-tnxp-tonmya-pbm-coverage-16m",
+      "published_at": "2026-12-28T12:00:00Z",
+      "title": "Tonix : extension de la couverture de TONMYA à 222 millions d'assurés",
+      "summary": "Tonix annonce un nouvel accord de remboursement effectif immédiatement, ajoutant environ 16 millions de personnes couvertes et portant le total à 222 millions, soit environ 71% des assurés américains. Le nouvel accord s'ajoute à celui du 23 décembre (206 millions), élargissant le marché accessible et le potentiel de ventes.",
+      "priority": "medium",
+      "ticker": "NASDAQ:TNXP",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1430306/000149315226058301/ex99-1.htm",
+        "https://ir.tonixpharma.com/news-events/press-releases/detail/1655/tonix-pharmaceuticals-announces-another-major-payer",
+        "https://www.stocktitan.net/news/TNXP/tonix-pharmaceuticals-announces-another-major-payer-coverage-f7hsbtkm6w4g.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Couverture ne signifie pas prescriptions ou ventes. Vérifier restrictions de remboursement, remises, prix net, volumes, coûts commerciaux, trésorerie et concurrence."
+    },
+    {
       "id": "2026-12-28-vrxa-high-trail-final-repayment",
       "published_at": "2026-12-28T12:00:00Z",
       "title": "VERAXA Biotech : remboursement final de 9,25 millions USD de dette garantie",
