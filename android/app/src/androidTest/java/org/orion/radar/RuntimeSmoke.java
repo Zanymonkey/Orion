@@ -1249,12 +1249,17 @@ public final class RuntimeSmoke extends Instrumentation {
                 View researchRoot = activity.getWindow().getDecorView();
                 check(containsText(researchRoot, "Analyse calculée le " + today + " (UTC)"),
                         "Report identifies its calculation date");
-                check(!activity.refreshShareAvailability(today.plusDays(8))
-                        && !findButton(researchRoot, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
-                        "Expired snapshot disables sharing without changing previous consent");
+                activity.refreshResearchClock(atNoonUtc(today.plusDays(8)));
+                check(!findButton(researchRoot, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Expired snapshot disables sharing on the open research screen");
+                activity.refreshResearchClock(atNoonUtc(today.minusDays(1)));
+                check(!findButton(researchRoot, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Future snapshot cannot be shared after a clock rollback");
                 check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
                         "Freshness check leaves previous consent unchanged");
-                check(activity.refreshShareAvailability(today), "Recent snapshot remains eligible");
+                activity.refreshResearchClock(atNoonUtc(today));
+                check(findButton(researchRoot, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
+                        "Corrected UTC date restores the recent snapshot's share action");
                 android.app.AlertDialog cancel = activity.showShareConfirmation();
                 check(cancel != null && cancel.isShowing(), "Eligible import opens consent dialog");
                 check(java.util.Objects.equals(before, prefs.getString(StrategyWidgetSummary.KEY, null)),
@@ -3445,7 +3450,28 @@ public final class RuntimeSmoke extends Instrumentation {
                     check(!TwseQuoteActivity.historyStatus(context, "2317", day).ready(),
                             "Missing listing remains below threshold");
                     final ResearchActivity visible = screen;
+                    LocalDate fixtureDay = day;
                     waitForIdleSync();
+                    var archiveBeforeResearchClock = TwseQuoteActivity.cachePrefs(context).getAll();
+                    var collectionBeforeResearchClock = prefs.getAll();
+                    runOnMainSync(() -> {
+                        View root = visible.getWindow().getDecorView();
+                        Instant taipeiMidnight = fixtureDay.atStartOfDay(java.time.ZoneId.of("Asia/Taipei")).toInstant();
+                        visible.refreshResearchClock(taipeiMidnight);
+                        check(containsText(root, "15 / 250") && !containsText(root, "Dernière séance ancienne"),
+                                "Research archive freshness follows Taipei civil day");
+                        visible.refreshResearchClock(taipeiMidnight.minusSeconds(1));
+                        check(containsText(root, "Historique local indisponible")
+                                        && !findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled()
+                                        && !findButton(root, ResearchActivity.EXPORT_TWSE_LABEL).isEnabled(),
+                                "Future archive disables analysis and export on the open research screen");
+                        visible.refreshResearchClock(Instant.now());
+                        check(containsText(root, "Dernière séance ancienne"),
+                                "Corrected clock restores historical descriptive access");
+                    });
+                    check(archiveBeforeResearchClock.equals(TwseQuoteActivity.cachePrefs(context).getAll())
+                                    && collectionBeforeResearchClock.equals(prefs.getAll()),
+                            "Research clock refresh writes neither archive nor collection preferences");
                     runOnMainSync(() -> {
                         View root = visible.getWindow().getDecorView();
                         check(containsText(root, "15 / 250") && findButton(root, ResearchActivity.LOCAL_TWSE_LABEL).isEnabled()
