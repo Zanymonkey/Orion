@@ -4830,6 +4830,8 @@ public final class RuntimeSmoke extends Instrumentation {
                             "Clock-only rendering does not write collection preferences");
                     CheckBox notify = findOption(content, LocalAlertNotifications.LABEL);
                     check(notify != null && !notify.isChecked(), "Notification switch is visible and off");
+                    var retry = findButton(content, MainActivity.NOTIFICATION_RETRY_LABEL);
+                    check(retry != null && !retry.isEnabled(), "Schedule retry cannot opt in");
                     // Local synthetic preferences only: no permission request, schedule or platform post.
                     android.content.SharedPreferences notificationPrefs = LocalAlertNotifications.settings(a);
                     check(!notificationPrefs.contains("enabled_since"), "No consent before home status fixture");
@@ -4843,11 +4845,18 @@ public final class RuntimeSmoke extends Instrumentation {
                         notificationPrefs.edit().remove("last_platform_post_failed").apply();
                         check(notify.isChecked() && !containsText(content, LocalAlertNotifications.POST_FAILURE_LABEL),
                                 "Foreground home reflects cleared diagnostic");
+                        check(retry.isEnabled(), "Existing consent exposes schedule retry");
+                        notificationPrefs.edit().putString("seen_publication", "invalid").apply();
+                        var invalidCursor = notificationPrefs.getAll();
+                        retry.performClick();
+                        check(invalidCursor.equals(notificationPrefs.getAll()) && notify.isChecked()
+                                        && retry.isEnabled() && containsText(content, "État local invalide"),
+                                "Retry with invalid cursor neither revokes consent nor repairs or replays it");
                     } finally {
                         notificationPrefs.edit().remove("enabled_since").remove("seen_publication")
                                 .remove("last_platform_post_failed").apply();
                     }
-                    check(!notify.isChecked(), "Foreground home reflects restored opt-out");
+                    check(!notify.isChecked() && !retry.isEnabled(), "Foreground home reflects restored opt-out");
                     check(findButton(content, MainActivity.NOTIFICATION_SETTINGS_LABEL) != null,
                             "Home offers a direct route to Android notification settings");
                     var beforeSettings = notificationPrefs.getAll();
