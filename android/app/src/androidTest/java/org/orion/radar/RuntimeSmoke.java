@@ -437,7 +437,7 @@ public final class RuntimeSmoke extends Instrumentation {
             View alertView = OrionWidget.views(context, 100008, 3).apply(context, new FrameLayout(context));
             String retained = ((TextView) alertView.findViewById(R.id.body)).getText().toString();
             check(retained.contains("Synthetic retained alert") && retained.contains(stamp)
-                    && retained.contains("état illisible") && retained.contains("1 alertes dans le flux"),
+                    && retained.contains("état illisible") && retained.contains("1 alerte en cache"),
                     "Alert failure isolated without hiding the validated cached bulletin");
             check(cache.edit().putInt(PublicAlertInbox.KEY, 42).commit(), "Corrupt alert bulletin");
             String invalid = OrionWidget.body(context, 3);
@@ -2885,6 +2885,10 @@ public final class RuntimeSmoke extends Instrumentation {
         check(saved.entries().size() == 50 && saved.entries().get(0).id().equals("fixture-large-new")
                 && saved.entries().stream().noneMatch(entry -> entry.id().equals("fixture-large-0")),
                 "51 valid records accept and keep exactly the newest 50");
+        String widget = OrionWidget.body(context, 3);
+        check(widget.contains("50 alertes en cache") && widget.contains("plafond atteint")
+                        && widget.contains("Priority fixture last on wire"),
+                "Widget identifies retained alerts and the cache limit, not the full wire count");
         check(awaitNotifications(manager, 1)
                 && "Priority fixture last on wire".contentEquals(manager.getActiveNotifications()[0]
                     .getNotification().extras.getCharSequence(android.app.Notification.EXTRA_TEXT)),
@@ -3094,7 +3098,7 @@ public final class RuntimeSmoke extends Instrumentation {
             }
             check(manager.getActiveNotifications().length == 0, "Malformed bulletin cannot post a notification");
             check(OrionWidget.body(context, 3).contains("Priorité fictive A")
-                            && OrionWidget.body(context, 3).contains("5 alertes dans le flux"),
+                            && OrionWidget.body(context, 3).contains("5 alertes en cache"),
                     "Widget reads the same deduplicated bulletin as the inbox");
             check(WidgetStatus.freshness(saved.date().toString(), now.plusSeconds(49 * 3600), 48).startsWith("Périmé"),
                     "Dated cache becomes stale");
@@ -3122,7 +3126,7 @@ public final class RuntimeSmoke extends Instrumentation {
             check(cache.edit().putString("alert_title", "Métadonnée fictive divergente")
                             .putInt("alerts_count", 99).commit(), "Seed inconsistent widget metadata");
             check(OrionWidget.body(context, 3).contains("Priorité fictive A")
-                            && OrionWidget.body(context, 3).contains("5 alertes dans le flux")
+                            && OrionWidget.body(context, 3).contains("5 alertes en cache")
                             && !OrionWidget.body(context, 3).contains("divergente"),
                     "Valid canonical bulletin is independent of corrupt display metadata");
             PublicAlertInbox.accept(context, data, now);

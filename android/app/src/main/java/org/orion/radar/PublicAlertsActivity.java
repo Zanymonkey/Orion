@@ -130,9 +130,9 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
             return;
         }
         freshnessLabel = label(entries, freshnessText(bulletin, now));
-        if (bulletin.entries().isEmpty()) label(entries, "Aucune alerte dans ce bulletin.");
+        if (bulletin.entries().isEmpty()) label(entries, "Aucune alerte dans la copie locale.");
         else if (bulletin.entries().size() == PublicAlertInbox.CACHE_LIMIT) {
-            label(entries, "Les 50 alertes les plus récentes du bulletin sont affichées.");
+            label(entries, "50 alertes conservées : plafond du cache atteint. Le bulletin peut en contenir davantage. Les notifications ne concernent que les entrées retenues.");
         }
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
         var results = filter.select(bulletin.entries(), PublicAlertInbox.Entry::title,

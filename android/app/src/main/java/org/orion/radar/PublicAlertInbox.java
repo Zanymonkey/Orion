@@ -19,7 +19,7 @@ import org.json.JSONObject;
 final class PublicAlertInbox {
     static final String KEY = "alerts_inbox_v1";
     static final String ERROR = "alerts_error";
-    static final int CACHE_LIMIT = 50;
+    static final int CACHE_LIMIT = WidgetStatus.ALERT_CACHE_LIMIT;
     // The existing transport byte ceiling still applies before JSON parsing.
     private static final int WIRE_LIMIT = 256;
 

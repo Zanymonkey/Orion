@@ -5,6 +5,7 @@ import java.time.Instant;
 
 final class WidgetStatus {
     private WidgetStatus() {}
+    static final int ALERT_CACHE_LIMIT = 50;
     static final int PAGE_COUNT = 7;
     static final int TWSE_PAGE = 6;
     static final int DEFAULT_PAGES = (1 << TWSE_PAGE) - 1;
@@ -163,13 +164,14 @@ final class WidgetStatus {
     // Only the validated bulletin supplies the count, headline and dates.
     static String alertSummary(Instant bulletin, int count, String title, Instant published,
                                Instant now, String suffix) {
-        if (bulletin == null || bulletin.isAfter(now) || count < 0
+        if (bulletin == null || bulletin.isAfter(now) || count < 0 || count > ALERT_CACHE_LIMIT
                 || (count > 0 && (title == null || clean(title, 72).isEmpty()
                         || published == null || published.isAfter(bulletin))))
             return "Bulletin local illisible ou date invalide" + suffix;
         return "Flux : " + freshness(bulletin.toString(), now, 48)
                 + (count == 0 ? "" : "\n" + clean(title, 72)) + suffix
-                + "\n" + count + " alertes dans le flux"
+                + "\n" + count + (count == 1 ? " alerte en cache" : " alertes en cache")
+                + (count == ALERT_CACHE_LIMIT ? " · plafond atteint" : "")
                 + (count == 0 ? "" : "\nPublié : " + freshness(published.toString(), now, 48));
     }
 
