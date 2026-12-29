@@ -486,8 +486,10 @@ public final class RuntimeSmoke extends Instrumentation {
                 metadata.toString().getBytes(StandardCharsets.UTF_8)));
         check(!namedMarket.canAssociatePosition() && namedMarket.bars().size() == 62,
                 "Raw JSON with a literal market remains descriptive but cannot route to a position");
-        check(ResearchActivity.summarize(namedMarket, start.plusDays(61))
-                .contains("identifiant PLACE:SYMBOLE incompatible"), "Explain incompatible position key");
+        String rawReport = ResearchActivity.summarize(namedMarket, start.plusDays(61));
+        check(rawReport.contains("identifiant PLACE:SYMBOLE incompatible")
+                && rawReport.contains("Base de prix déclarée : brute · déclaration non authentifiée.")
+                && !rawReport.contains("Backtest historique"), "Explain raw basis independently of position key eligibility");
         metadata.put("symbol", "XPAR:TEST");
         metadata.remove("price_basis");
         check(!PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)))
@@ -496,10 +498,13 @@ public final class RuntimeSmoke extends Instrumentation {
         metadata.put("price_basis", "unrecognized");
         PriceHistory unknown = PriceHistory.read(new ByteArrayInputStream(metadata.toString().getBytes(StandardCharsets.UTF_8)));
         check(!unknown.adjusted() && !unknown.canAssociatePosition()
-                && !ResearchActivity.summarize(unknown, start.plusDays(61)).contains("Backtest historique"),
+                && !ResearchActivity.summarize(unknown, start.plusDays(61)).contains("Backtest historique")
+                && ResearchActivity.summarize(unknown, start.plusDays(61))
+                    .contains("Base de prix déclarée : non confirmée · déclaration non authentifiée."),
                 "Unrecognized basis remains readable but cannot enable analysis requiring adjustment");
         String report = ResearchActivity.summarize(history, start.plusDays(61));
-        check(report.contains("Test fixture") && report.contains("Trades clôturés : 0"), "OHLC report");
+        check(report.contains("Test fixture") && report.contains("Trades clôturés : 0")
+                && report.contains("Base de prix déclarée : ajustée · déclaration non authentifiée."), "OHLC report");
         check(report.contains("Période simulée : du " + start.plusDays(60) + " au " + start.plusDays(61))
                 && report.contains("Capital final simulé : 10000 EUR")
                 && report.contains("position ouverte valorisée, frais de sortie simulés inclus"),
@@ -597,8 +602,16 @@ public final class RuntimeSmoke extends Instrumentation {
         PriceHistory unadjusted = PriceHistory.readCsv(new ByteArrayInputStream(raw), "TEST:CSV", "EUR", "Fixture CSV", false, today);
         check(adjusted.sha256().equals(unadjusted.sha256()) && adjusted.bars().size() == 62,
                 "CSV provenance hashes original bytes");
-        check(ResearchActivity.summarize(adjusted, today).contains("Backtest historique"), "Adjusted CSV backtest");
-        check(!ResearchActivity.summarize(unadjusted, today).contains("Backtest historique"), "Unadjusted CSV excludes backtest");
+        String adjustedReport = ResearchActivity.summarize(adjusted, today);
+        String unadjustedReport = ResearchActivity.summarize(unadjusted, today);
+        check(adjustedReport.contains("Backtest historique")
+                && adjustedReport.contains("Base de prix déclarée : ajustée"), "Adjusted CSV backtest");
+        check(!unadjustedReport.contains("Backtest historique")
+                && unadjustedReport.contains("Base de prix déclarée : non confirmée"), "Unadjusted CSV excludes backtest");
+        check(adjustedReport.contains(adjusted.sha256()) && unadjustedReport.contains(adjusted.sha256())
+                && adjustedReport.contains("les métadonnées saisies séparément ne sont pas couvertes")
+                && unadjustedReport.contains("les métadonnées saisies séparément ne sont pas couvertes"),
+                "Identical CSV hashes do not authenticate separately declared price basis");
     }
 
 
