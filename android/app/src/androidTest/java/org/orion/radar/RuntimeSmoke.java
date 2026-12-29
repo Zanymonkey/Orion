@@ -886,14 +886,23 @@ public final class RuntimeSmoke extends Instrumentation {
                         && screen.showShareConfirmation() == null,
                         "A selected synthetic exchange archive is read but stays descriptive");
                 var audit = findButton(root, ResearchActivity.AUDIT_LABEL);
-                check(audit != null && audit.isShown() && !containsShownText(root, "description seulement"),
-                        "Local audit is collapsed by default");
-                check(audit.performClick() && containsShownText(root, "description seulement")
-                                && containsShownText(root, "pas une preuve d’exactitude")
+                // The report now shares the rejection reason; only the audit has this full provenance caveat.
+                String auditOnly = "pas une preuve d’exactitude";
+                String reportReason = "Plan indisponible. Série non déclarée ajustée";
+                check(audit != null && audit.isShown()
+                                && containsShownText(root, reportReason)
+                                && containsText(root, auditOnly) && !containsShownText(root, auditOnly),
+                        "Local audit is collapsed by default while the report explains rejection");
+                check(audit.performClick() && containsShownText(root, auditOnly)
+                                && containsShownText(root, reportReason)
                                 && !containsShownText(root, "Stop ="),
                         "Expand audit for raw history without exposing a plan");
-                check(findButton(root, ResearchActivity.AUDIT_CLOSE).performClick()
-                                && !containsShownText(root, "description seulement"), "Collapse explanation again");
+                var closeAudit = findButton(root, ResearchActivity.AUDIT_CLOSE);
+                check(closeAudit != null && closeAudit.isShown() && closeAudit.performClick()
+                                && containsText(root, auditOnly) && !containsShownText(root, auditOnly)
+                                && containsShownText(root, reportReason)
+                                && findButton(root, ResearchActivity.AUDIT_LABEL).isShown(),
+                        "Collapse audit again without hiding the report rejection");
             });
             if (verifySelectedUri) {
                 Bundle evidence = new Bundle();
