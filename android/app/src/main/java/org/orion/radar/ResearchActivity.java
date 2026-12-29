@@ -687,7 +687,11 @@ public final class ResearchActivity extends Activity {
         StringBuilder report = new StringBuilder(data.symbol()).append(" · ").append(data.currency())
                 .append("\nAnalyse calculée le ").append(today).append(" (UTC) · instantané, pas de suivi automatique.")
                 .append("\nSource déclarée : ").append(data.source())
+                .append("\nBase de prix déclarée : ").append(data.adjusted() ? "ajustée"
+                        : data.declaredRaw() ? "brute" : "non confirmée")
+                .append(" · déclaration non authentifiée.")
                 .append("\nSHA-256 : ").append(data.sha256())
+                .append(" (octets du fichier ; les métadonnées saisies séparément ne sont pas couvertes)")
                 .append("\nSéances : ").append(bars.size()).append(" · du ").append(bars.get(0).date())
                 .append(" au ").append(last.date())
                 .append("\nClôture : ").append(price(last.close()))
