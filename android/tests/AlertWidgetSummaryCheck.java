@@ -11,7 +11,7 @@ public class AlertWidgetSummaryCheck {
         String stale = WidgetStatus.alertSummary(old, 1, "Titre fictif", old, now, failure);
         check(stale.startsWith("Flux : Périmé"));
         check(stale.contains("Titre fictif") && stale.contains(failure));
-        check(stale.contains("1 alertes dans le flux"));
+        check(stale.contains("1 alerte en cache"));
         check(stale.contains("Publié : Périmé"));
         check(WidgetStatus.alertSummary(now.minusSeconds(48 * 3600), 0, "", null, now, "")
                 .startsWith("Flux : Daté du"));
@@ -28,6 +28,11 @@ public class AlertWidgetSummaryCheck {
         check(WidgetStatus.alertSummary(now, 1, "a\nb", now, now, "").contains("\na b\n"));
         check(WidgetStatus.alertSummary(now, 1, "x".repeat(80), now, now, "")
                 .contains("\n" + "x".repeat(72) + "…\n"));
-        System.out.println("AlertWidgetSummary: 14 checks passed");
+        String full = WidgetStatus.alertSummary(now, WidgetStatus.ALERT_CACHE_LIMIT, "Titre", now, now, "");
+        check(full.contains("50 alertes en cache") && full.contains("plafond atteint"));
+        check(!WidgetStatus.alertSummary(now, 49, "Titre", now, now, "").contains("plafond atteint"));
+        check(WidgetStatus.alertSummary(now, 51, "Titre", now, now, "").contains("invalide"));
+        check(empty.contains("0 alertes en cache") && !empty.contains("plafond atteint"));
+        System.out.println("AlertWidgetSummary: 18 checks passed");
     }
 }
