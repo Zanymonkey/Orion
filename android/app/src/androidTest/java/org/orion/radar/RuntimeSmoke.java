@@ -4339,7 +4339,11 @@ public final class RuntimeSmoke extends Instrumentation {
                 android.widget.Button previousPage = findButton(content, "Page précédente");
                 check(nextPage != null && nextPage.isEnabled() && previousPage != null
                         && !previousPage.isEnabled(), "First radar page navigation");
-                nextPage.performClick();
+                android.widget.Button nextBottom = findButton(content, "Page suivante (bas de page)");
+                android.widget.Button previousBottom = findButton(content, "Page précédente (bas de page)");
+                check(nextBottom != null && nextBottom.isEnabled() && previousBottom != null
+                        && !previousBottom.isEnabled(), "First radar page has bounded bottom navigation");
+                nextBottom.performClick();
                 check(containsText(content, "Titres 51 à 100 sur 500")
                         && containsText(content, "Synthetic radar title 99")
                         && !containsText(content, "Synthetic radar title 0")
@@ -4362,17 +4366,21 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(!containsText(content, "Copie locale du bulletin : Périmé")
                         && containsText(content, "Titres 51 à 100 sur 500"),
                         "A clock correction recomputes freshness in place");
-                findButton(content, "Page précédente").performClick();
+                check(findButton(content, "Page précédente (bas de page)").isEnabled(),
+                        "Bottom previous action is available on page two");
+                findButton(content, "Page précédente (bas de page)").performClick();
                 check(containsText(content, "Titres 1 à 50 sur 500")
                         && containsText(content, "Synthetic radar title 0"), "Previous page restores first titles");
                 for (int i = 0; i < 9; i++) findButton(content, "Page suivante").performClick();
                 check(containsText(content, "Titres 451 à 500 sur 500")
                         && containsText(content, "Synthetic radar title 499")
-                        && !findButton(content, "Page suivante").isEnabled(), "Last page is bounded");
+                        && !findButton(content, "Page suivante").isEnabled()
+                        && !findButton(content, "Page suivante (bas de page)").isEnabled(), "Last page is bounded at both ends");
                 field.setText("fixture title 499");
                 check(containsText(content, "1 résultat(s) sur 500")
                         && containsText(content, "Synthetic radar title 499")
-                        && findButton(content, "Page suivante") == null, "Narrowed search resets navigation");
+                        && findButton(content, "Page suivante") == null
+                        && findButton(content, "Page suivante (bas de page)") == null, "Narrowed search resets both navigation rows");
                 field.setText("fixture");
                 check(containsText(content, "Titres 1 à 50 sur 500"), "New broad search starts at first page");
                 field.setText("absent-fixture");
