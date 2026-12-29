@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T04:58:52Z",
+  "updated_at": "2026-12-29T05:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-dcmshriram-industrial-salt-acquisition-second-extension",
+      "published_at": "2026-12-29T05:49:00Z",
+      "title": "DCM Shriram : deuxième report de l’acquisition de quatre producteurs de sel industriel",
+      "summary": "Le 29 décembre, une communication boursière relayée à 11 h 19 IST annonce le report de la clôture de l’acquisition au 30 juin 2027, certaines autorisations et conditions restant en suspens. Le projet initial d’octobre 2025 représentait environ 1,75 milliard INR, 210 000 tonnes de capacité annuelle et environ 13 % des besoins en sel du groupe. Le report de six mois retarde l’intégration amont de la chimie chlore-soude, les économies logistiques potentielles et la sécurisation de l’approvisionnement. Aucun abandon n’est annoncé.",
+      "priority": "medium",
+      "ticker": "NSE:DCMSHRIRAM",
+      "sources": [
+        "https://businessupturn.com/business/corporates/dcm-shriram-extends-deadline-to-complete-acquisition-of-four-industrial-salt-companies-to-30-june-2027-as-approvals-remain-pending/",
+        "https://nsearchives.nseindia.com/corporate/DCMSHRIRAM_29102025111117_DCMPRESSRELEASE29OCT2025SIGNED.pdf",
+        "https://www.chinimandi.com/dcm-shriram-to-acquire-four-industrial-salt-companies-for-rs-175-crore/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dépôt du jour non consulté directement ; nature des autorisations, prix actualisé et conditions non précisés. Vérifier clôture, conditions réglementaires, coûts du sel et des transports, marges de la chimie. Risques de nouveau retard ou d’abandon."
+    },
+    {
+      "id": "2026-12-29-lordsmark-eu-mdr-surgical-products",
+      "published_at": "2026-12-29T05:00:00Z",
+      "title": "Lord’s Mark Industries : accès annoncé au marché européen des dispositifs médicaux",
+      "summary": "Le 29 décembre à 10 h 30 IST, Lord’s Mark Industries a déposé une communication boursière annonçant la conformité CE-MDR de produits chirurgicaux et de soins des plaies. La presse spécialisée rapporte un extrait EUDAMED de 50 dispositifs de classe I sur 66 entrées. L’accès annoncé à l’UE et à l’EEE peut élargir les débouchés et la diversification géographique, mais aucun contrat ni montant de ventes n’est établi. Pour la classe I ordinaire, la conformité repose généralement sur la déclaration du fabricant ; l’intervention d’un organisme notifié est requise pour certaines sous-classes. L’enregistrement ne prouve donc pas à lui seul une certification tierce ni un avantage concurrentiel durable.",
+      "priority": "medium",
+      "ticker": "BSE:501261",
+      "sources": [
+        "https://eqdoc.com/filing/501261-intimation-under-regulation-30-of-the-sebi-listing-f6e510c53752",
+        "https://businessupturn.com/business/corporates/lords-mark-industries-secures-ce-mdr-certification-for-surgical-and-wound-care-products-opening-eu-and-eea-sales-targets-20-share-of-its-european-export-market-in-six-years/",
+        "https://webgate.ec.europa.eu/udi-helpdesk/en/other-relevant-information/medical-device-classification.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Dépôt intégral et certificats non consultés directement ; vérifier déclaration UE de conformité, sous-classes exactes, certificats le cas échéant, distributeurs, premières commandes, marges et capacité. Risques de concurrence et d’exécution commerciale."
+    },
     {
       "id": "2026-12-29-sfreit-disposal-completed-liquidation",
       "published_at": "2026-12-29T04:22:00Z",
@@ -722,38 +752,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Conclusions non publiées; aucune mesure de rétorsion nouvelle confirmée. Vérifier texte final, produits visés, calendrier, éventuelles restrictions sur les intrants critiques, exemptions, réponse américaine et maintien effectif de la trêve. Risques de surcoûts, retards, diversification forcée et volatilité; impact financier non quantifiable à ce stade."
-    },
-    {
-      "id": "2026-12-27-iran-1406-budget-oil-revenue-pressure",
-      "published_at": "2026-12-27T06:09:00Z",
-      "title": "Iran : présentation du budget 1406 sous forte contrainte pétrolière et hausse des dépenses salariales",
-      "summary": "Le 27 décembre 2026 à 09 h 39 en Iran (06 h 09 UTC), Tasnim rapporte les annonces budgétaires du président iranien devant le Parlement : hausse moyenne nominale de 60 % des rémunérations des actifs et retraités, doublement du minimum et part proposée de 12,9 % du budget général pour le renforcement de la défense. À 10 h 08 locales, un compte rendu attribué à ISNA rapporte également la reconnaissance de cinq mois d'interruption des exportations pétrolières et l'objectif de ne pas dépenser de dollars pour acheter essence et gazole lors du prochain exercice. Le texte avait déjà été transmis le 22 décembre; la présentation publique et ces précisions sont nouvelles. Le FMI estimait dès le 10 décembre que les exportations maritimes de brut étaient pratiquement arrêtées : aucun nouveau retrait de barils n'est démontré. La pression sur les devises et le financement budgétaire peut prolonger les tensions sur l'économie iranienne, les échanges régionaux et la prime de risque énergétique.",
-      "priority": "medium",
-      "sources": [
-        "https://www.tasnimnews.ir/fa/news/1405/10/06/3781884/",
-        "https://www.beytoote.com/news/politics-social/newshj119985.html",
-        "https://www.aa.com.tr/fa/%D8%A7%DB%8C%D8%B1%D8%A7%D9%86/%D8%B1%D8%A6%DB%8C%D8%B3-%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%84%D8%A7%DB%8C%D8%AD%D9%87-%D8%A8%D9%88%D8%AF%D8%AC%D9%87-%DB%B1%DB%B4%DB%B0%DB%B6-%D8%B1%D8%A7-%D8%AA%D9%82%D8%AF%DB%8C%D9%85-%D9%85%D8%AC%D9%84%D8%B3-%DA%A9%D8%B1%D8%AF/4172202",
-        "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Projet non voté, inflation et financement monétaire possibles, pénuries de carburants, hypothèses de recettes pétrolières et flux réels incertains. Vérifier texte final, recettes en devises, données de suivi des cargaisons, approvisionnement en produits raffinés et évolution des sanctions. Aucun nouveau choc physique d'offre confirmé."
-    },
-    {
-      "id": "2026-12-27-cnnp-xuwei-unit-2-first-concrete",
-      "published_at": "2026-12-27T04:25:00Z",
-      "title": "China National Nuclear Power : démarrage du chantier du réacteur 2 de Xuwei, couplé à la pétrochimie",
-      "summary": "Le 27 décembre 2026, China National Nuclear Power (filiale de CNNC) annonce le premier béton de l’îlot nucléaire du réacteur 2 Hualong One à Xuwei (Jiangsu), relayé à 12 h 25 heure de Pékin par Securities Times. Les deux réacteurs à eau pressurisée et le réacteur à haute température de la phase 1 sont désormais tous en construction. Selon le groupe, la phase 1 vise une fourniture annuelle de 32,5 millions de tonnes de vapeur industrielle et une production électrique maximale supérieure à 11,5 TWh. Le calendrier du régulateur publié en janvier prévoyait initialement le démarrage du réacteur 2 en 2027. Ce jalon renforce la crédibilité de la chaleur nucléaire pour la pétrochimie et les débouchés potentiels en équipements sous pression, métallurgie, soudage, contrôle qualité et réseaux de vapeur. Aucun contrat fournisseur supplémentaire ni revenu nouveau n’est confirmé.",
-      "priority": "medium",
-      "ticker": "SSE:601985",
-      "sources": [
-        "https://www.stcn.com/article/detail/4397297.html",
-        "https://www.yicai.com/news/103508363.html",
-        "https://www.caiwennews.cn/article/1766165.shtml",
-        "https://ecro.mee.gov.cn/syhdzzs/202601/t20260119_1141018.html",
-        "https://nnsa.mee.gov.cn/ywdt/gzdt/202611/t20261112_1186462.html"
-      ],
-      "horizon": "2–10 ans",
-      "risks": "Vérifier annonce directe de l’émetteur, jalons de sûreté, marchés effectivement attribués, coûts et financement, calendrier de mise en service, contrats de fourniture de vapeur et rentabilité du couplage industriel. Les volumes annoncés sont des objectifs de la phase 1, non des résultats. Risques de retards, surcoûts, intégration de deux technologies et concurrence; pas de commande ou bénéfice garanti."
     }
   ]
 }

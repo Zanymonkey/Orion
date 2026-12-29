@@ -2,6 +2,38 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-27-iran-1406-budget-oil-revenue-pressure",
+      "published_at": "2026-12-27T06:09:00Z",
+      "title": "Iran : présentation du budget 1406 sous forte contrainte pétrolière et hausse des dépenses salariales",
+      "summary": "Le 27 décembre 2026 à 09 h 39 en Iran (06 h 09 UTC), Tasnim rapporte les annonces budgétaires du président iranien devant le Parlement : hausse moyenne nominale de 60 % des rémunérations des actifs et retraités, doublement du minimum et part proposée de 12,9 % du budget général pour le renforcement de la défense. À 10 h 08 locales, un compte rendu attribué à ISNA rapporte également la reconnaissance de cinq mois d'interruption des exportations pétrolières et l'objectif de ne pas dépenser de dollars pour acheter essence et gazole lors du prochain exercice. Le texte avait déjà été transmis le 22 décembre; la présentation publique et ces précisions sont nouvelles. Le FMI estimait dès le 10 décembre que les exportations maritimes de brut étaient pratiquement arrêtées : aucun nouveau retrait de barils n'est démontré. La pression sur les devises et le financement budgétaire peut prolonger les tensions sur l'économie iranienne, les échanges régionaux et la prime de risque énergétique.",
+      "priority": "medium",
+      "sources": [
+        "https://www.tasnimnews.ir/fa/news/1405/10/06/3781884/",
+        "https://www.beytoote.com/news/politics-social/newshj119985.html",
+        "https://www.aa.com.tr/fa/%D8%A7%DB%8C%D8%B1%D8%A7%D9%86/%D8%B1%D8%A6%DB%8C%D8%B3-%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%84%D8%A7%DB%8C%D8%AD%D9%87-%D8%A8%D9%88%D8%AF%D8%AC%D9%87-%DB%B1%DB%B4%DB%B0%DB%B6-%D8%B1%D8%A7-%D8%AA%D9%82%D8%AF%DB%8C%D9%85-%D9%85%D8%AC%D9%84%D8%B3-%DA%A9%D8%B1%D8%AF/4172202",
+        "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Projet non voté, inflation et financement monétaire possibles, pénuries de carburants, hypothèses de recettes pétrolières et flux réels incertains. Vérifier texte final, recettes en devises, données de suivi des cargaisons, approvisionnement en produits raffinés et évolution des sanctions. Aucun nouveau choc physique d'offre confirmé."
+    },
+    {
+      "id": "2026-12-27-cnnp-xuwei-unit-2-first-concrete",
+      "published_at": "2026-12-27T04:25:00Z",
+      "title": "China National Nuclear Power : démarrage du chantier du réacteur 2 de Xuwei, couplé à la pétrochimie",
+      "summary": "Le 27 décembre 2026, China National Nuclear Power (filiale de CNNC) annonce le premier béton de l’îlot nucléaire du réacteur 2 Hualong One à Xuwei (Jiangsu), relayé à 12 h 25 heure de Pékin par Securities Times. Les deux réacteurs à eau pressurisée et le réacteur à haute température de la phase 1 sont désormais tous en construction. Selon le groupe, la phase 1 vise une fourniture annuelle de 32,5 millions de tonnes de vapeur industrielle et une production électrique maximale supérieure à 11,5 TWh. Le calendrier du régulateur publié en janvier prévoyait initialement le démarrage du réacteur 2 en 2027. Ce jalon renforce la crédibilité de la chaleur nucléaire pour la pétrochimie et les débouchés potentiels en équipements sous pression, métallurgie, soudage, contrôle qualité et réseaux de vapeur. Aucun contrat fournisseur supplémentaire ni revenu nouveau n’est confirmé.",
+      "priority": "medium",
+      "ticker": "SSE:601985",
+      "sources": [
+        "https://www.stcn.com/article/detail/4397297.html",
+        "https://www.yicai.com/news/103508363.html",
+        "https://www.caiwennews.cn/article/1766165.shtml",
+        "https://ecro.mee.gov.cn/syhdzzs/202601/t20260119_1141018.html",
+        "https://nnsa.mee.gov.cn/ywdt/gzdt/202611/t20261112_1186462.html"
+      ],
+      "horizon": "2–10 ans",
+      "risks": "Vérifier annonce directe de l’émetteur, jalons de sûreté, marchés effectivement attribués, coûts et financement, calendrier de mise en service, contrats de fourniture de vapeur et rentabilité du couplage industriel. Les volumes annoncés sont des objectifs de la phase 1, non des résultats. Risques de retards, surcoûts, intégration de deux technologies et concurrence; pas de commande ou bénéfice garanti."
+    },
+    {
       "id": "2026-12-27-gcl-system-integration-wuhu-modular-data-centers-jv",
       "published_at": "2026-12-27T04:04:00Z",
       "title": "GCL System Integration : accords pour une coentreprise de centres de données modulaires",
