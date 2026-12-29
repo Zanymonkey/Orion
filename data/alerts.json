@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:58:54Z",
+  "updated_at": "2026-12-29T13:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-agig-cedar-port-feedstock-first-star",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Abundia : approvisionnement prévu de Cedar Port sécurisé selon la société",
+      "summary": "Le 29 décembre à 08 h EST, Abundia annonce un accord avec First Star Recycling pour 15 000 tonnes annuelles de déchets plastiques sur dix ans. Avec les accords antérieurs, la société annonce un total de 80 000 tonnes par an, couvrant les besoins de son projet de transformation en carburants et produits chimiques. Les conditions commerciales sont contraignantes, mais des accords détaillés restent attendus au T1 2027 et la décision finale d'investissement est visée en 2027. Réduction potentielle du risque d'approvisionnement et débouchés pour le tri des déchets.",
+      "priority": "medium",
+      "ticker": "NYSE American:AGIG",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3427994/0/en/abundia-global-impact-group-finalizes-feedstock-supply-for-cedar-port-waste-to-fuels-facility.html",
+        "https://investors.abundiaimpact.com/pressreleases/detail/63876b1b-c5a6-4ffb-b3e5-1a78c3bcd27b"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Pas de mise en service ni de décision finale d'investissement confirmée. Vérifier financement, permis, contrats détaillés, qualité et prix des intrants, contrats de vente, rendement industriel et bilan carbone; risques de dilution et dépassement des coûts."
+    },
+    {
+      "id": "2026-12-29-carl-customers-hercules-credit-facilities",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Carlsmed : capacité de financement par dette jusqu'à 125 M USD",
+      "summary": "Le 29 décembre à 08 h EST, Carlsmed annonce une ligne renouvelable de 50 M USD auprès de Customers Bank et des prêts à terme pouvant atteindre 75 M USD auprès de Hercules Capital, dont 15 M USD tirés à la signature. Les tranches supplémentaires sont conditionnelles jusqu'en décembre 2028. Le plafond de financement est significatif par rapport aux prévisions annuelles de chiffre d'affaires 2026 de 78–80 M USD. Il pourrait soutenir la croissance des implants personnalisés et les besoins en fonds de roulement sans émission immédiate d'actions.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CARL / NYSE:HTGC",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3428000/0/en/carlsmed-announces-up-to-125-million-non-dilutive-financing-with-customers-bank-and-hercules-capital.html",
+        "https://www.globenewswire.com/news-release/2026/11/10/3400186/0/en/carlsmed-reports-third-quarter-2026-financial-results-and-raises-full-year-guidance.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Plafond de crédit différent de trésorerie nouvelle; la ligne bancaire restructure un financement existant. Vérifier taux, sûretés, clauses financières, conditions de tirage, dette nette et capacité de remboursement dans le 8-K. Croissance du chiffre d'affaires ne garantit pas rentabilité."
+    },
+    {
+      "id": "2026-12-29-derm-maruho-china-license",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Journey Medical : licence chinoise, 7,5 M USD de paiement initial",
+      "summary": "Journey Medical annonce le 29 décembre à 08 h EST l'extension à la Chine de la licence exclusive de Maruho pour Qbrexza/Rapifort. Paiement initial de 7,5 M USD et redevances à deux chiffres au-delà de seuils de ventes annuelles; Maruho assume les coûts de développement et de commercialisation locaux. Le paiement représente environ 34 % des 22,3 M USD de trésorerie déclarés fin septembre 2026. Potentiel de financement sans émission d'actions et de diversification géographique.",
+      "priority": "high",
+      "ticker": "NASDAQ:DERM",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3427998/0/en/journey-medical-corporation-expands-exclusive-license-agreement-with-maruho-co-ltd-for-qbrexza-rapifort-to-include-china.html",
+        "https://www.globenewswire.com/news-release/2026/11/12/3402143/0/en/journey-medical-corporation-reports-third-quarter-2026-financial-results-and-recent-corporate-highlights.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Encaissement à confirmer; autorisation chinoise, prix, remboursement, concurrence, seuils et ventes effectives inconnus. Le communiqué mentionne un doute substantiel sur la continuité d'exploitation; l'apport ponctuel ne garantit pas la solvabilité durable. Vérifier trésorerie, dette et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-29-rgti-cdac-108-qubit-customer-acceptance",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Rigetti : réception du système quantique 108 qubits par le C-DAC indien",
+      "summary": "Rigetti confirme le 29 décembre à 08 h EST l'installation et l'acceptation client du système de Bengaluru. La commande annoncée en janvier valait 8,4 M USD, soit 42 % de l'objectif annuel de chiffre d'affaires 2026 de 20 M USD, maintenu. La société prévoit la reconnaissance du revenu associé au T4. Le jalon réduit le risque d'exécution de cette commande et valide la livraison chez un client institutionnel; le programme israélien QUARC-IL annoncé le même jour constitue un signal distinct de demande institutionnelle pour les infrastructures quantiques.",
+      "priority": "high",
+      "ticker": "NASDAQ:RGTI",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3428004/0/en/rigetti-deploys-india-s-largest-operational-quantum-computer-108-qubit-system-accepted-by-c-dac.html",
+        "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_8k.htm",
+        "https://investors.rigetti.com/news-releases/news-release-details/rigetti-announces-order-108-qubit-quantum-computer-indias-centre",
+        "https://www.globenewswire.com/news-release/2026/12/29/3427996/0/en/qarakal-quantum-selected-for-co-development-of-israel-s-national-quantum-computing-center.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Commande déjà annoncée, pas de relèvement des prévisions. Vérifier revenu effectivement reconnu, encaissement, fidélité des portes, taux d'erreur, nouvelles commandes, consommation de trésorerie et valorisation. Nombre de qubits physiques ne prouve pas l'avantage quantique ni la rentabilité."
+    },
     {
       "id": "2026-12-29-lifezone-lygend-kabanga-nickel-proposed-sale",
       "published_at": "2026-12-29T12:07:00Z",
@@ -682,68 +740,6 @@
       ],
       "horizon": "6 à 24 mois, conditionnel à la durée du conflit",
       "risks": "Vérifier la réponse officielle cubaine, la durée des restrictions aériennes, les annulations et déroutements, les avis aux navires, les primes d'assurance et les flux pétroliers. L'ampleur des dommages et les conséquences à long terme ne sont pas établies. La baisse des actions peut aussi refléter les restrictions sur les semi-conducteurs chinois et la faible liquidité de fin d'année. Aucune interruption majeure du commerce régional confirmée."
-    },
-    {
-      "id": "2026-12-28-ntg-mosshydro-aquaculture-filtration-orders",
-      "published_at": "2026-12-28T07:00:11Z",
-      "title": "Nordic Technology Group : deux commandes de filtration aquacole de 4,7 millions NOK",
-      "summary": "Le 28 décembre 2026 à 08 h CET, MossHydro, présentée comme filiale de Nordic Technology Group, annonce deux contrats commerciaux de 4,7 millions NOK au total pour moderniser la filtration membranaire d'une ferme aquacole terrestre du Vestland. Montant équivalant à environ 19,5 % du CA consolidé de NTG au premier semestre 2026 (24,09 millions NOK), sans préjuger du calendrier de comptabilisation. Signal de demande industrielle et de valeur commerciale de MossHydro, dont la cession était envisagée. Le rapport semestriel faisait état d'une perte nette de 74,4 millions NOK et d'une incertitude sur la continuité d'exploitation.",
-      "priority": "medium",
-      "ticker": "EURONEXT GROWTH OSLO:NTG",
-      "sources": [
-        "https://www.mfn.se/ob/a/nordic-technology-group/ntg-mosshydro-as-secures-two-orders-total-nok-4-7-mill-from-land-based-aquaculture-customer-2c5df43e",
-        "https://live.euronext.com/en/listview/company-press-releases/1061/all?page=0",
-        "https://financialfilings.com/filings/nordic-technology-group-as/interim-quarterly-report/2026/57974953/"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Marges, délais et encaissements non divulgués. Risques importants de liquidité, dilution, pertes et financement. Vérifier le périmètre de consolidation, le statut du projet de cession de MossHydro et la trésorerie actuelle; les données semestrielles ne reflètent pas nécessairement la situation de décembre. Aucune preuve de redressement financier."
-    },
-    {
-      "id": "2026-12-28-cadeler-europe-offshore-foundation-contract",
-      "published_at": "2026-12-28T07:00:00Z",
-      "title": "Cadeler : contrat éolien offshore de 200 à 300 millions EUR",
-      "summary": "Le 28 décembre 2026 à 08 h CET, Cadeler annonce un contrat de transport et d'installation de fondations monopieux et de pièces de transition pour un client européen non identifié, d'une valeur attendue de 200 à 300 millions EUR. Il concrétise un accord de fournisseur privilégié de janvier 2026. Deux navires sont prévus, dont un A-class neuf, pour un démarrage au premier semestre 2028 sous réserve de décision finale d'investissement (FID). Le montant représente environ 20 à 33 % de la prévision de CA 2026 (910 à 1 000 millions EUR), sans constituer un revenu annuel. Signal de demande pour les navires spécialisés et les sous-traitants de fondations offshore.",
-      "priority": "high",
-      "ticker": "NYSE:CDLR / OSE:CDLR",
-      "sources": [
-        "https://live.euronext.com/en/listview/company-press-releases/1061/all?page=0",
-        "https://www.inderes.se/en/releases/cdlr-cadeler-secures-significant-foundation-transport-and-installation-contract-with-undisclosed-client",
-        "https://www.businesswire.com/news/home/20261227170319/en/",
-        "https://ir.cadeler.com/press-releases/detail/121/q3-2026-earnings-release-cadeler-delivers-robust-revenue-growth-alongside-continued-strong-execution-and-investments-in-its-full-scope-foundation-installation-capabilities"
-      ],
-      "horizon": "18 à 48 mois",
-      "risks": "FID non acquise, client non identifié, calendrier des navires neufs, coûts et marges, financement, éventuels reports ou annulations. Vérifier la FID, les modalités contractuelles et l'intégration au carnet de commandes. Montant attendu, non garanti."
-    },
-    {
-      "id": "2026-12-28-integroup-192a-fy2027-guidance-raise",
-      "published_at": "2026-12-28T06:30:00Z",
-      "title": "Integroup : bénéfice opérationnel annuel prévu presque doublé, dividende prévisionnel doublé",
-      "summary": "Le 28 décembre 2026 à 15 h 30 JST (06 h 30 UTC, selon la liste des publications), le spécialiste japonais des fusions-acquisitions de PME a relevé ses prévisions pour l'exercice clos en mai 2027 : CA de 2 093 à 2 481 millions JPY (+18,5 %), bénéfice opérationnel de 306 à 607 millions (+98,3 % selon le communiqué), bénéfice net de 218 à 432 millions (+98,1 %), dividende de 50 à 100 JPY par action. Au premier semestre, le CA progresse de 134,7 % à 1 460 millions JPY. La part accrue des transactions de taille moyenne et importante améliore le levier opérationnel. Signal favorable pour l'intermédiation en transmission de PME japonaises, sans preuve de reprise générale du secteur.",
-      "priority": "high",
-      "ticker": "TSE:192A",
-      "sources": [
-        "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261228/20261225504015.pdf",
-        "https://tdnet-pdf.kabutan.jp/20261228/140120261225503924.pdf",
-        "https://rehearsal.neostage.co.jp/MarketsBoard/FB00100.action%3Bjsessionid%3D0B15B99FAC6F4531B1A681F0121C451B"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Commissions irrégulières et dépendance aux grosses transactions, faible liquidité potentielle de la microcapitalisation, concurrence, taux de conclusion des dossiers et valorisation. Vérifier la récurrence des marges, le carnet de mandats, les encaissements et la réalisation du dividende. Le communiqué est daté et recoupé avec les résultats semestriels; l'heure provient d'une liste tierce et les métadonnées d'indexation sont incohérentes."
-    },
-    {
-      "id": "2026-12-28-vm-sk-hynix-equipment-contract-45350m-krw",
-      "published_at": "2026-12-28T05:19:00Z",
-      "title": "VM : contrat d’équipements de semi-conducteurs avec SK hynix, équivalent à 31,4 % du CA 2025",
-      "summary": "Le 28 décembre 2026 à 14 h 19 KST (05 h 19 UTC), VM a déclaré un contrat ferme de 45,35 milliards de KRW hors taxes avec SK hynix pour des équipements de fabrication de semi-conducteurs en Corée du Sud, jusqu’au 3 juin 2027. Le montant représente 31,40 % du CA consolidé 2025 de VM. Paiement : 90 % à la livraison, 10 % après installation, sans acompte. Signal favorable au carnet de commandes de VM et compatible avec la poursuite des investissements industriels de SK hynix, malgré les craintes de ralentissement du cycle IA. Il ne prouve pas une accélération de la demande finale ni une hausse équivalente du bénéfice.",
-      "priority": "high",
-      "ticker": "KOSDAQ:089970",
-      "sources": [
-        "https://www.specialtimes.co.kr/news/articleView.html?idxno=503111",
-        "https://www.fntoday.co.kr/news/articleView.html?idxno=411948",
-        "https://biz.heraldcorp.com/article/10981766",
-        "https://www.datatooza.com/article/20261228141945296752ef31d982_80"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Concentration sur SK hynix, absence d’acompte et besoin en fonds de roulement, coûts et marges inconnus, délais de réception et d’installation, cyclicité des investissements dans les mémoires et restrictions commerciales. Vérifier la reconnaissance du chiffre d’affaires, les encaissements et les commandes suivantes. Le document DART n°20261228900282 est reproduit par plusieurs médias concordants ; accès direct non obtenu."
     }
   ]
 }

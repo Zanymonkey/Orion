@@ -2,6 +2,68 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-ntg-mosshydro-aquaculture-filtration-orders",
+      "published_at": "2026-12-28T07:00:11Z",
+      "title": "Nordic Technology Group : deux commandes de filtration aquacole de 4,7 millions NOK",
+      "summary": "Le 28 décembre 2026 à 08 h CET, MossHydro, présentée comme filiale de Nordic Technology Group, annonce deux contrats commerciaux de 4,7 millions NOK au total pour moderniser la filtration membranaire d'une ferme aquacole terrestre du Vestland. Montant équivalant à environ 19,5 % du CA consolidé de NTG au premier semestre 2026 (24,09 millions NOK), sans préjuger du calendrier de comptabilisation. Signal de demande industrielle et de valeur commerciale de MossHydro, dont la cession était envisagée. Le rapport semestriel faisait état d'une perte nette de 74,4 millions NOK et d'une incertitude sur la continuité d'exploitation.",
+      "priority": "medium",
+      "ticker": "EURONEXT GROWTH OSLO:NTG",
+      "sources": [
+        "https://www.mfn.se/ob/a/nordic-technology-group/ntg-mosshydro-as-secures-two-orders-total-nok-4-7-mill-from-land-based-aquaculture-customer-2c5df43e",
+        "https://live.euronext.com/en/listview/company-press-releases/1061/all?page=0",
+        "https://financialfilings.com/filings/nordic-technology-group-as/interim-quarterly-report/2026/57974953/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Marges, délais et encaissements non divulgués. Risques importants de liquidité, dilution, pertes et financement. Vérifier le périmètre de consolidation, le statut du projet de cession de MossHydro et la trésorerie actuelle; les données semestrielles ne reflètent pas nécessairement la situation de décembre. Aucune preuve de redressement financier."
+    },
+    {
+      "id": "2026-12-28-cadeler-europe-offshore-foundation-contract",
+      "published_at": "2026-12-28T07:00:00Z",
+      "title": "Cadeler : contrat éolien offshore de 200 à 300 millions EUR",
+      "summary": "Le 28 décembre 2026 à 08 h CET, Cadeler annonce un contrat de transport et d'installation de fondations monopieux et de pièces de transition pour un client européen non identifié, d'une valeur attendue de 200 à 300 millions EUR. Il concrétise un accord de fournisseur privilégié de janvier 2026. Deux navires sont prévus, dont un A-class neuf, pour un démarrage au premier semestre 2028 sous réserve de décision finale d'investissement (FID). Le montant représente environ 20 à 33 % de la prévision de CA 2026 (910 à 1 000 millions EUR), sans constituer un revenu annuel. Signal de demande pour les navires spécialisés et les sous-traitants de fondations offshore.",
+      "priority": "high",
+      "ticker": "NYSE:CDLR / OSE:CDLR",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases/1061/all?page=0",
+        "https://www.inderes.se/en/releases/cdlr-cadeler-secures-significant-foundation-transport-and-installation-contract-with-undisclosed-client",
+        "https://www.businesswire.com/news/home/20261227170319/en/",
+        "https://ir.cadeler.com/press-releases/detail/121/q3-2026-earnings-release-cadeler-delivers-robust-revenue-growth-alongside-continued-strong-execution-and-investments-in-its-full-scope-foundation-installation-capabilities"
+      ],
+      "horizon": "18 à 48 mois",
+      "risks": "FID non acquise, client non identifié, calendrier des navires neufs, coûts et marges, financement, éventuels reports ou annulations. Vérifier la FID, les modalités contractuelles et l'intégration au carnet de commandes. Montant attendu, non garanti."
+    },
+    {
+      "id": "2026-12-28-integroup-192a-fy2027-guidance-raise",
+      "published_at": "2026-12-28T06:30:00Z",
+      "title": "Integroup : bénéfice opérationnel annuel prévu presque doublé, dividende prévisionnel doublé",
+      "summary": "Le 28 décembre 2026 à 15 h 30 JST (06 h 30 UTC, selon la liste des publications), le spécialiste japonais des fusions-acquisitions de PME a relevé ses prévisions pour l'exercice clos en mai 2027 : CA de 2 093 à 2 481 millions JPY (+18,5 %), bénéfice opérationnel de 306 à 607 millions (+98,3 % selon le communiqué), bénéfice net de 218 à 432 millions (+98,1 %), dividende de 50 à 100 JPY par action. Au premier semestre, le CA progresse de 134,7 % à 1 460 millions JPY. La part accrue des transactions de taille moyenne et importante améliore le levier opérationnel. Signal favorable pour l'intermédiation en transmission de PME japonaises, sans preuve de reprise générale du secteur.",
+      "priority": "high",
+      "ticker": "TSE:192A",
+      "sources": [
+        "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261228/20261225504015.pdf",
+        "https://tdnet-pdf.kabutan.jp/20261228/140120261225503924.pdf",
+        "https://rehearsal.neostage.co.jp/MarketsBoard/FB00100.action%3Bjsessionid%3D0B15B99FAC6F4531B1A681F0121C451B"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Commissions irrégulières et dépendance aux grosses transactions, faible liquidité potentielle de la microcapitalisation, concurrence, taux de conclusion des dossiers et valorisation. Vérifier la récurrence des marges, le carnet de mandats, les encaissements et la réalisation du dividende. Le communiqué est daté et recoupé avec les résultats semestriels; l'heure provient d'une liste tierce et les métadonnées d'indexation sont incohérentes."
+    },
+    {
+      "id": "2026-12-28-vm-sk-hynix-equipment-contract-45350m-krw",
+      "published_at": "2026-12-28T05:19:00Z",
+      "title": "VM : contrat d’équipements de semi-conducteurs avec SK hynix, équivalent à 31,4 % du CA 2025",
+      "summary": "Le 28 décembre 2026 à 14 h 19 KST (05 h 19 UTC), VM a déclaré un contrat ferme de 45,35 milliards de KRW hors taxes avec SK hynix pour des équipements de fabrication de semi-conducteurs en Corée du Sud, jusqu’au 3 juin 2027. Le montant représente 31,40 % du CA consolidé 2025 de VM. Paiement : 90 % à la livraison, 10 % après installation, sans acompte. Signal favorable au carnet de commandes de VM et compatible avec la poursuite des investissements industriels de SK hynix, malgré les craintes de ralentissement du cycle IA. Il ne prouve pas une accélération de la demande finale ni une hausse équivalente du bénéfice.",
+      "priority": "high",
+      "ticker": "KOSDAQ:089970",
+      "sources": [
+        "https://www.specialtimes.co.kr/news/articleView.html?idxno=503111",
+        "https://www.fntoday.co.kr/news/articleView.html?idxno=411948",
+        "https://biz.heraldcorp.com/article/10981766",
+        "https://www.datatooza.com/article/20261228141945296752ef31d982_80"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Concentration sur SK hynix, absence d’acompte et besoin en fonds de roulement, coûts et marges inconnus, délais de réception et d’installation, cyclicité des investissements dans les mémoires et restrictions commerciales. Vérifier la reconnaissance du chiffre d’affaires, les encaissements et les commandes suivantes. Le document DART n°20261228900282 est reproduit par plusieurs médias concordants ; accès direct non obtenu."
+    },
+    {
       "id": "2026-12-28-eat-holdings-kyushu-plant-completion",
       "published_at": "2026-12-28T04:00:00Z",
       "title": "Eat & Holdings : achèvement de l'usine de Kyushu, capacité de production attendue en hausse de 25 %",
