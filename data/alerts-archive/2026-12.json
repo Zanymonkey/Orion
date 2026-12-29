@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-27-china-us-trade-barrier-probes-final-conclusions",
+      "published_at": "2026-12-27T08:59:00Z",
+      "title": "Chine–États-Unis : Pékin achève deux enquêtes sur les obstacles commerciaux américains",
+      "summary": "Le 27 décembre 2026 à 16 h 59 à Pékin (08 h 59 UTC), le ministère chinois du Commerce confirme avoir achevé les deux enquêtes ouvertes le 27 mars sur les pratiques américaines affectant les chaînes industrielles mondiales et le commerce des produits verts. Les conclusions définitives ont été établies mais leur contenu et leur date de publication ne sont pas annoncés. Ce jalon est distinct de la prolongation de la trêve commerciale jusqu'au 10 juillet 2027, annoncée le 23 décembre. Il accroît la vigilance sur les risques de nouvelles restrictions ou mesures de rétorsion, notamment pour les semi-conducteurs, les équipements industriels, les technologies propres et les intrants critiques. Une diversification des approvisionnements pourrait bénéficier à des producteurs alternatifs, sous réserve de mesures effectives. Aucun nouveau tarif, embargo ou restriction n'est confirmé par cette annonce.",
+      "priority": "medium",
+      "sources": [
+        "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_71915829fd744129b16e8ee9f9dd8a51.html",
+        "https://www.thepaper.cn/newsDetail_forward_34797541",
+        "https://www.investing.com/news/world-news/us-and-china-agree-on-6month-extension-of-busan-trade-pact-5102970"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Conclusions non publiées; aucune mesure de rétorsion nouvelle confirmée. Vérifier texte final, produits visés, calendrier, éventuelles restrictions sur les intrants critiques, exemptions, réponse américaine et maintien effectif de la trêve. Risques de surcoûts, retards, diversification forcée et volatilité; impact financier non quantifiable à ce stade."
+    },
+    {
       "id": "2026-12-27-iran-1406-budget-oil-revenue-pressure",
       "published_at": "2026-12-27T06:09:00Z",
       "title": "Iran : présentation du budget 1406 sous forte contrainte pétrolière et hausse des dépenses salariales",
