@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-26-lebanon-beirut-airport-flight-suspension",
+      "published_at": "2026-12-26T22:00:00Z",
+      "title": "Liban : suspension générale des vols à Beyrouth le 27 décembre",
+      "summary": "Le 26 décembre, les autorités de l'aviation civile et de l'aéroport de Beyrouth ont annoncé l'interruption des vols du 27 décembre de 04:00 à 10:00 UTC, après des blocages routiers par des partisans du Hezbollah empêchant le personnel de rejoindre son lieu de travail. Le NOTAM A0334/26 a été émis à 20:51 UTC; la confirmation médiatique de TF1/AFP est publiée à 22:00 UTC. Middle East Airlines a annoncé 36 annulations selon MTV Lebanon. Le passage de perturbations ponctuelles à une suspension générale constitue un signal de risque opérationnel et institutionnel pour le tourisme, le fret aérien, les assurances et les obligations souveraines libanaises déjà en défaut. L'effet durable dépend de la répétition des interruptions.",
+      "priority": "medium",
+      "sources": [
+        "https://www.tf1info.fr/international/liban-bloque-par-le-hezbollah-l-aeroport-de-beyrouth-annonce-la-suspension-des-vols-dimanche-matin-2484999.html",
+        "https://www.wam.ae/en/article/17lgtbn-beirut-airport-suspends-flights-for-six-hours-due",
+        "https://notac.aero/notams/16420d3e-c1d0-4440-a50a-15f28cba83b7/",
+        "https://www.mtv.com.lb/en/news/1771840"
+      ],
+      "horizon": "3–24 mois si les perturbations persistent",
+      "risks": "Vérifier la réouverture effective, les nouvelles annulations, les alternatives aéroportuaires, les coûts d'assurance et de fret, les recettes touristiques et la situation politique. Suspension prévue de six heures seulement; aucune perte financière chiffrée ni interruption durable confirmée. Middle East Airlines n'est pas une action cotée."
+    },
+    {
+      "id": "2026-12-26-shalpaints-fujairah-clinker-commissioning-plan",
+      "published_at": "2026-12-26T17:54:58Z",
+      "title": "Shalimar Paints : calendrier de mise en service de la cimenterie de clinker de Fujairah",
+      "summary": "Déclaration boursière du 26 décembre 2026 : Pure Cement construit aux Émirats arabes unis une unité de clinker de 2,1 millions de tonnes par an, coût total estimé de 135,97 M USD. Montage attendu en février 2027, exploitation commerciale visée en avril 2027. Une filiale indirecte de Shalimar détient 40 % de RSC Holding, propriétaire de Pure Cement, avec droit de monter à 50 %. L'intégration de l'approvisionnement en clinker pourrait réduire la dépendance aux fournisseurs externes et servir les marchés émirati, bangladais et africains. Il s'agit d'une mise à jour de calendrier, non d'une mise en production effective ni d'un investissement nouvellement engagé.",
+      "priority": "medium",
+      "ticker": "NSE:SHALPAINTS / BSE:509874",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SHALPAINTS_26122026231736_BSENSEReg30ClinkerPlant.pdf",
+        "https://www.bsenexus.in/announcement/db60e857-3f23-40b7-b8f3-9b6583159422",
+        "https://bazaarwatch.com/announcement/407500/shalimar-paints-limited-commencement-of-commercial-production-operations"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Retards de construction et de qualification, dépassement du budget, coûts énergétiques, CO2, concurrence, fret et risque régional. Vérifier financement, mise en service réelle, montée en cadence, volumes et contribution économique attribuable à Shalimar compte tenu de la participation indirecte; le coût total du projet n'est pas son engagement propre."
+    },
+    {
       "id": "2026-12-26-tanfac-downstream-fluorochemicals-phase1-commercial-start",
       "published_at": "2026-12-26T15:26:07Z",
       "title": "TANFAC Industries : démarrage commercial de la première phase de la nouvelle usine de chimie fluorée",

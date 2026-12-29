@@ -1,7 +1,38 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T22:58:51Z",
+  "updated_at": "2026-12-29T00:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-29-sbc-sakura-vision-acquisition-closed",
+      "published_at": "2026-12-29T00:00:00Z",
+      "title": "SBC Medical : acquisition de Sakura Vision pour 2,08 milliards de yens",
+      "summary": "Annoncée le 29 décembre à 09 h JST, l'acquisition de 100 % de Sakura Vision a été conclue le 28 décembre. Le groupe de services de gestion médicale ajoute quatre cliniques ophtalmologiques accompagnées à Tokyo, portant son réseau à 300 établissements. Prix de 2,08 milliards JPY (environ 12,8 M USD selon l'émetteur), paiement sur fonds propres prévu en janvier 2027, contribution aux résultats attendue en 2027. La diversification vers les soins non esthétiques répond notamment au vieillissement démographique japonais. Trésorerie au 30 septembre : 198,4 M USD.",
+      "priority": "medium",
+      "ticker": "NASDAQ:SBC",
+      "sources": [
+        "https://prtimes.com/main/html/rd/p/000000442.000097803.html",
+        "https://finviz.com/news/436661/sbc-medical-completes-acquisition-of-sakura-vision-management-support-provider-to-sakura-eye-clinic",
+        "https://www.stocktitan.net/sec-filings/SBC/10-q-sbc-medical-group-holdings-inc-quarterly-earnings-report-37b7847090e3.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Rentabilité et revenus de la cible non communiqués ; risque d'intégration, de remboursement des soins et de change. Vérifier la contribution effective aux résultats 2027, les marges et la trésorerie après paiement."
+    },
+    {
+      "id": "2026-12-29-cvb-weiying-nmpa-milestone-received",
+      "published_at": "2026-12-28T23:54:00Z",
+      "title": "CurveBeam AI : réception de 1 M AUD de son partenaire chinois",
+      "summary": "Annonce ASX du 29 décembre à 10 h 54 AEDT : réception du deuxième investissement contractuel de 1 M AUD à 0,405 AUD par action de Shandong WeiYing, déclenché par l'autorisation chinoise HiRise obtenue en octobre. Première commande de quatre scanners annoncée en novembre. Ce paiement apporte des liquidités et confirme une étape de l'accord de distribution chinois ; il ne constitue pas un revenu commercial. Le rapport annuel FY2026 indique une perte avant impôt de 18,83 M AUD et une incertitude significative de continuité d'exploitation.",
+      "priority": "medium",
+      "ticker": "ASX:CVB",
+      "sources": [
+        "https://boldinvestors.com.au/asx/cvb/announcements/3709881/cvb-receives-second-milestone-of-a-1m-for-nmpa-approval?date=2026-12-29",
+        "https://kalkine.com.au/news/announcements/curvebeam-ai-receives-a1m-second-milestone-payment-at-a0405-per-share-for-nmpa-approval",
+        "https://www.listcorp.com/asx/cvb/curvebeam-ai-limited/news/receives-first-po-for-4-hirise-systems-post-nmpa-clearance-3439155.html",
+        "https://www.listcorp.com/asx/cvb/curvebeam-ai-limited/news/annual-report-to-shareholders-fy2026-3398507.html"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Consommation de trésorerie, pertes, dilution et risque de continuité d'exploitation ; ventes chinoises et paiements futurs conditionnels. Vérifier les livraisons, encaissements commerciaux, trésorerie et prochains jalons. Le texte intégral de l'annonce de réception n'a pas été accessible."
+    },
     {
       "id": "2026-12-28-ppta-stibnite-equipment-agreement",
       "published_at": "2026-12-28T22:27:00Z",
@@ -726,36 +757,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Vérifier qualifications clients, calendrier de livraisons, volumes, rendements de fabrication, prix et marges HBM, concurrence Samsung/Micron, restrictions d'exportation et investissements des centres de données. Le démarrage de production ne vaut pas confirmation de commandes fermes; performances déclarées par le fabricant."
-    },
-    {
-      "id": "2026-12-26-lebanon-beirut-airport-flight-suspension",
-      "published_at": "2026-12-26T22:00:00Z",
-      "title": "Liban : suspension générale des vols à Beyrouth le 27 décembre",
-      "summary": "Le 26 décembre, les autorités de l'aviation civile et de l'aéroport de Beyrouth ont annoncé l'interruption des vols du 27 décembre de 04:00 à 10:00 UTC, après des blocages routiers par des partisans du Hezbollah empêchant le personnel de rejoindre son lieu de travail. Le NOTAM A0334/26 a été émis à 20:51 UTC; la confirmation médiatique de TF1/AFP est publiée à 22:00 UTC. Middle East Airlines a annoncé 36 annulations selon MTV Lebanon. Le passage de perturbations ponctuelles à une suspension générale constitue un signal de risque opérationnel et institutionnel pour le tourisme, le fret aérien, les assurances et les obligations souveraines libanaises déjà en défaut. L'effet durable dépend de la répétition des interruptions.",
-      "priority": "medium",
-      "sources": [
-        "https://www.tf1info.fr/international/liban-bloque-par-le-hezbollah-l-aeroport-de-beyrouth-annonce-la-suspension-des-vols-dimanche-matin-2484999.html",
-        "https://www.wam.ae/en/article/17lgtbn-beirut-airport-suspends-flights-for-six-hours-due",
-        "https://notac.aero/notams/16420d3e-c1d0-4440-a50a-15f28cba83b7/",
-        "https://www.mtv.com.lb/en/news/1771840"
-      ],
-      "horizon": "3–24 mois si les perturbations persistent",
-      "risks": "Vérifier la réouverture effective, les nouvelles annulations, les alternatives aéroportuaires, les coûts d'assurance et de fret, les recettes touristiques et la situation politique. Suspension prévue de six heures seulement; aucune perte financière chiffrée ni interruption durable confirmée. Middle East Airlines n'est pas une action cotée."
-    },
-    {
-      "id": "2026-12-26-shalpaints-fujairah-clinker-commissioning-plan",
-      "published_at": "2026-12-26T17:54:58Z",
-      "title": "Shalimar Paints : calendrier de mise en service de la cimenterie de clinker de Fujairah",
-      "summary": "Déclaration boursière du 26 décembre 2026 : Pure Cement construit aux Émirats arabes unis une unité de clinker de 2,1 millions de tonnes par an, coût total estimé de 135,97 M USD. Montage attendu en février 2027, exploitation commerciale visée en avril 2027. Une filiale indirecte de Shalimar détient 40 % de RSC Holding, propriétaire de Pure Cement, avec droit de monter à 50 %. L'intégration de l'approvisionnement en clinker pourrait réduire la dépendance aux fournisseurs externes et servir les marchés émirati, bangladais et africains. Il s'agit d'une mise à jour de calendrier, non d'une mise en production effective ni d'un investissement nouvellement engagé.",
-      "priority": "medium",
-      "ticker": "NSE:SHALPAINTS / BSE:509874",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/SHALPAINTS_26122026231736_BSENSEReg30ClinkerPlant.pdf",
-        "https://www.bsenexus.in/announcement/db60e857-3f23-40b7-b8f3-9b6583159422",
-        "https://bazaarwatch.com/announcement/407500/shalimar-paints-limited-commencement-of-commercial-production-operations"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Retards de construction et de qualification, dépassement du budget, coûts énergétiques, CO2, concurrence, fret et risque régional. Vérifier financement, mise en service réelle, montée en cadence, volumes et contribution économique attribuable à Shalimar compte tenu de la participation indirecte; le coût total du projet n'est pas son engagement propre."
     }
   ]
 }
