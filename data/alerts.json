@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T13:58:51Z",
+  "updated_at": "2026-12-29T14:59:03Z",
   "alerts": [
+    {
+      "id": "2026-12-29-pets-sale-leaseback-8k-accounting",
+      "published_at": "2026-12-29T14:02:00Z",
+      "title": "PetMed Express : liquidités renforcées mais traitement comptable incertain",
+      "summary": "Le formulaire 8-K accepté à 09 h 02 EST détaille la cession-location immobilière conclue le 22 décembre pour 30,75 M USD, apportant 21,3 M USD de trésorerie immédiatement disponible. Le communiqué de 08 h 30 annonce des réductions annualisées de coûts d'environ 20 M USD d'ici FY2028 par rapport à FY2026, dont 12 M USD déjà réalisées. Le dépôt précise un bail de dix ans et l'incertitude sur la qualification comptable de la cession, qui pourrait être traitée comme un financement. L'apport de liquidités soutient la restructuration, sans assurer le retour à la rentabilité.",
+      "priority": "medium",
+      "ticker": "NASDAQ:PETS",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000089/pets-202612298xkxex992.htm",
+        "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000089/pets-xpressreleasesalexlea.htm",
+        "https://www.stocktitan.net/sec-filings/PETS/8-k-pet-med-express-inc-reports-material-event-a851f65c2af4.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Bail de dix ans et loyers futurs, rentabilité non acquise, économies supplémentaires conditionnelles, traitement comptable et contentieux évoqué au 8-K (allégations contestées). Vérifier prochains comptes, flux de trésorerie, évolution des ventes, résultat du traitement comptable et situation juridique."
+    },
+    {
+      "id": "2026-12-29-us-fhfa-case-shiller-october-housing",
+      "published_at": "2026-12-29T14:00:00Z",
+      "title": "États-Unis : baisse mensuelle des prix immobiliers et ralentissement annuel",
+      "summary": "Les indices d'octobre publiés le 29 décembre à 09 h EST montrent une baisse mensuelle désaisonnalisée de 0,6 % selon la FHFA, après +0,1 % en septembre révisé, et une hausse annuelle de 1,5 %. Le Case-Shiller national augmente de 1,9 % sur un an contre 2,1 % en septembre, selon le WSJ. Le recul en termes réels et les rendements obligataires élevés peuvent peser sur l'accessibilité du logement, les transactions, la construction résidentielle, les fournisseurs de matériaux et les prêteurs hypothécaires. Une modération des prix pourrait à terme améliorer l'accessibilité si les taux se stabilisent.",
+      "priority": "medium",
+      "sources": [
+        "https://www.fhfa.gov/reports/house-price-index/2026/12",
+        "https://www.wsj.com/economy/housing/u-s-home-price-growth-moderated-slightly-in-october-d5d88135",
+        "https://fred.stlouisfed.org/releases/calendar?rid=199&ve=2027-01-25&view=week&vs=2026-12-20"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Données retardées et révisables; méthodologies distinctes; forte dispersion régionale. Vérifier taux hypothécaires, volumes de ventes, stocks, défauts de paiement et prochaines publications; aucune crise systémique établie."
+    },
     {
       "id": "2026-12-29-agig-cedar-port-feedstock-first-star",
       "published_at": "2026-12-29T13:00:00Z",
@@ -708,38 +737,6 @@
       ],
       "horizon": "6 à 18 mois",
       "risks": "Vérifier provisions, paiement effectif, autres contentieux, prix du polysilicium, surcapacités et contraintes commerciales; absence de preuve d'un redressement sectoriel."
-    },
-    {
-      "id": "2026-12-28-tejas-ptpl-bharatnet-three-packages",
-      "published_at": "2026-12-28T09:26:00Z",
-      "title": "Tejas Networks : sélection pour plus de 20 000 routeurs BharatNet",
-      "summary": "Le 28 décembre, Tejas Networks annonce sa sélection par Pratap Technocrats pour fournir plus de 20 000 routeurs, des logiciels de gestion et dix ans de garantie et de maintenance pour trois lots du réseau rural BharatNet III en Inde. Le groupe déclare avoir remporté 11 des 18 lots annoncés. Une lettre d'intention pour trois États avait déjà été évoquée en octobre; les volumes, le partenaire et le périmètre de support sont les précisions nouvelles. Le projet peut soutenir l'activité des équipementiers et de la filière fibre locale, mais le montant propre à Tejas n'est pas publié.",
-      "priority": "medium",
-      "ticker": "NSE:TEJASNET",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/TEJAS2000_28122026150842_Tejas_Networks_and_Pratap_Technocrats__PTPL_.pdf",
-        "https://www.marketsmojo.com/first-bell/announcements/page/6",
-        "https://www.tribuneindia.com/news/business/tejas-networks-and-pratap-technocrats-ptpl-partner-to-deliver-three-bharatnet-phase-iii-router-packages/",
-        "https://secondary-tejas.tejasnetworks.com/wp-content/uploads/2026/10/Q2FY27-Earnings-Call-Presentation.pdf"
-      ],
-      "horizon": "12 à 36 mois; support sur dix ans",
-      "risks": "Vérifier commandes fermes, calendrier, marges, financement du fonds de roulement et encaissements. Ne pas assimiler le contrat global de PTPL à la part de Tejas. Dépendance aux projets publics, dette et pertes; possible recoupement avec la lettre d'intention d'octobre."
-    },
-    {
-      "id": "2026-12-28-us-cuba-strike-market-risk",
-      "published_at": "2026-12-28T08:22:00Z",
-      "title": "États-Unis–Cuba : escalade militaire confirmée et premières répercussions financières",
-      "summary": "Le 28 décembre 2026, Reuters et AP rapportent que Washington a annoncé une frappe militaire contre Cuba. L'annonce initiale précède la dernière vérification; de nouvelles confirmations américaines et les premières réactions des marchés européens sont publiées entre 09 h 06 et 09 h 23 CET. AP rapporte une interdiction temporaire de certains vols américains dans l'espace aérien cubain. Les contrats à terme américains reculent et le pétrole se redresse selon XTB, tandis que le CAC 40 est proche de l'équilibre selon Dow Jones. Un conflit durable pourrait accroître les coûts d'assurance, de transport et de carburant dans les Caraïbes, peser sur le tourisme et renforcer la demande de couverture du risque géopolitique. Les tensions au Moyen-Orient constituent un facteur de risque énergétique concomitant, sans causalité démontrée entre les deux crises.",
-      "priority": "high",
-      "sources": [
-        "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1",
-        "https://www.marketscreener.com/news/trump-says-us-hit-military-targets-in-cuba-ce7959dbdf8aff26",
-        "https://www.zonebourse.com/actualite-bourse/cac-40-la-bourse-de-paris-proche-de-l-equilibre-apres-une-frappe-americaine-sur-cuba-ce7959dbdf8ff421",
-        "https://www.xtb.com/fr/analyses-marches/trump-cuba-frappe-la-havane",
-        "https://www.lequotidien.lu/monde/en-direct-les-etats-unis-lancent-une-frappe-de-precision-contre-cuba/1693745"
-      ],
-      "horizon": "6 à 24 mois, conditionnel à la durée du conflit",
-      "risks": "Vérifier la réponse officielle cubaine, la durée des restrictions aériennes, les annulations et déroutements, les avis aux navires, les primes d'assurance et les flux pétroliers. L'ampleur des dommages et les conséquences à long terme ne sont pas établies. La baisse des actions peut aussi refléter les restrictions sur les semi-conducteurs chinois et la faible liquidité de fin d'année. Aucune interruption majeure du commerce régional confirmée."
     }
   ]
 }

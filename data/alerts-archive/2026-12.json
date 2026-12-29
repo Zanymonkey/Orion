@@ -2,6 +2,38 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-tejas-ptpl-bharatnet-three-packages",
+      "published_at": "2026-12-28T09:26:00Z",
+      "title": "Tejas Networks : sélection pour plus de 20 000 routeurs BharatNet",
+      "summary": "Le 28 décembre, Tejas Networks annonce sa sélection par Pratap Technocrats pour fournir plus de 20 000 routeurs, des logiciels de gestion et dix ans de garantie et de maintenance pour trois lots du réseau rural BharatNet III en Inde. Le groupe déclare avoir remporté 11 des 18 lots annoncés. Une lettre d'intention pour trois États avait déjà été évoquée en octobre; les volumes, le partenaire et le périmètre de support sont les précisions nouvelles. Le projet peut soutenir l'activité des équipementiers et de la filière fibre locale, mais le montant propre à Tejas n'est pas publié.",
+      "priority": "medium",
+      "ticker": "NSE:TEJASNET",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/TEJAS2000_28122026150842_Tejas_Networks_and_Pratap_Technocrats__PTPL_.pdf",
+        "https://www.marketsmojo.com/first-bell/announcements/page/6",
+        "https://www.tribuneindia.com/news/business/tejas-networks-and-pratap-technocrats-ptpl-partner-to-deliver-three-bharatnet-phase-iii-router-packages/",
+        "https://secondary-tejas.tejasnetworks.com/wp-content/uploads/2026/10/Q2FY27-Earnings-Call-Presentation.pdf"
+      ],
+      "horizon": "12 à 36 mois; support sur dix ans",
+      "risks": "Vérifier commandes fermes, calendrier, marges, financement du fonds de roulement et encaissements. Ne pas assimiler le contrat global de PTPL à la part de Tejas. Dépendance aux projets publics, dette et pertes; possible recoupement avec la lettre d'intention d'octobre."
+    },
+    {
+      "id": "2026-12-28-us-cuba-strike-market-risk",
+      "published_at": "2026-12-28T08:22:00Z",
+      "title": "États-Unis–Cuba : escalade militaire confirmée et premières répercussions financières",
+      "summary": "Le 28 décembre 2026, Reuters et AP rapportent que Washington a annoncé une frappe militaire contre Cuba. L'annonce initiale précède la dernière vérification; de nouvelles confirmations américaines et les premières réactions des marchés européens sont publiées entre 09 h 06 et 09 h 23 CET. AP rapporte une interdiction temporaire de certains vols américains dans l'espace aérien cubain. Les contrats à terme américains reculent et le pétrole se redresse selon XTB, tandis que le CAC 40 est proche de l'équilibre selon Dow Jones. Un conflit durable pourrait accroître les coûts d'assurance, de transport et de carburant dans les Caraïbes, peser sur le tourisme et renforcer la demande de couverture du risque géopolitique. Les tensions au Moyen-Orient constituent un facteur de risque énergétique concomitant, sans causalité démontrée entre les deux crises.",
+      "priority": "high",
+      "sources": [
+        "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1",
+        "https://www.marketscreener.com/news/trump-says-us-hit-military-targets-in-cuba-ce7959dbdf8aff26",
+        "https://www.zonebourse.com/actualite-bourse/cac-40-la-bourse-de-paris-proche-de-l-equilibre-apres-une-frappe-americaine-sur-cuba-ce7959dbdf8ff421",
+        "https://www.xtb.com/fr/analyses-marches/trump-cuba-frappe-la-havane",
+        "https://www.lequotidien.lu/monde/en-direct-les-etats-unis-lancent-une-frappe-de-precision-contre-cuba/1693745"
+      ],
+      "horizon": "6 à 24 mois, conditionnel à la durée du conflit",
+      "risks": "Vérifier la réponse officielle cubaine, la durée des restrictions aériennes, les annulations et déroutements, les avis aux navires, les primes d'assurance et les flux pétroliers. L'ampleur des dommages et les conséquences à long terme ne sont pas établies. La baisse des actions peut aussi refléter les restrictions sur les semi-conducteurs chinois et la faible liquidité de fin d'année. Aucune interruption majeure du commerce régional confirmée."
+    },
+    {
       "id": "2026-12-28-ntg-mosshydro-aquaculture-filtration-orders",
       "published_at": "2026-12-28T07:00:11Z",
       "title": "Nordic Technology Group : deux commandes de filtration aquacole de 4,7 millions NOK",
