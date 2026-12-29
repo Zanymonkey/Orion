@@ -33,6 +33,9 @@ public final class PriceResearchAuditCheck {
         for (double fee : new double[]{0, .001}) {
             var result = PriceResearch.backtest(bars, 10_000, .01, fee);
             check(result.trades().size() == 1, "Exactly one simulated closed trade");
+            check(!result.openPosition() && result.finalTrade() == null
+                    && PriceResearchAudit.describeFinalTrade(result.finalTrade(), "EUR").isEmpty(),
+                    "Closed execution cannot be reported as an open mark");
             var trade = result.trades().get(0);
             double exit = switch (expected) {
                 case STOP_GAP -> last[0];
@@ -49,6 +52,44 @@ public final class PriceResearchAuditCheck {
                     && ledger.contains("Sortie : " + PriceResearchAudit.price(exit) + " EUR"),
                     "Report shows exact execution details and reason");
         }
+    }
+
+    private static void finalOpenTrade() {
+        var bars = new ArrayList<PriceResearch.Bar>();
+        LocalDate start = LocalDate.of(2025, 1, 1);
+        for (int i = 0; i < 60; i++) {
+            double mid = 100 + i * .1;
+            bars.add(new PriceResearch.Bar(start.plusDays(i), mid, i == 0 ? 150 : mid + 1, mid - 1, mid));
+        }
+        var plan = PriceResearch.analyze(bars).candidate();
+        check(plan != null, "Open position fixture has a genuine candidate");
+        bars.add(new PriceResearch.Bar(start.plusDays(60), 105.9, 107, 104, 106));
+        bars.add(new PriceResearch.Bar(start.plusDays(61), 106, 107, 104, 106.5));
+        for (double fee : new double[]{0, .001}) {
+            var result = PriceResearch.backtest(bars, 10_000, .01, fee);
+            var mark = result.finalTrade();
+            check(result.openPosition() && mark != null && result.trades().isEmpty(),
+                    "Open trade stays separate from closed ledger");
+            check(mark.opened().equals(start.plusDays(60)) && mark.marked().equals(start.plusDays(61))
+                    && mark.units() == 14 && mark.entry() == 105.9 && mark.lastClose() == 106.5
+                    && mark.stop() == plan.stop() && mark.target() == plan.target(),
+                    "Historical mark retains execution, dates and original thresholds");
+            double cost = mark.units() * mark.entry() * (1 + fee);
+            double value = mark.units() * mark.lastClose() * (1 - fee);
+            check(mark.netValue() == value && mark.netPnl() == value - cost
+                    && Math.abs(result.equityPath().get(result.equityPath().size() - 1)
+                        - (10_000 - cost + value)) < 1e-10,
+                    "Open mark reconciles with existing simulated equity and both fees");
+            String report = PriceResearchAudit.describeFinalTrade(mark, "EUR");
+            check(report.contains("2025-03-02") && report.contains("2025-03-03")
+                    && report.contains("Quantité : 14")
+                    && report.contains("Dernière clôture importée : 106,5 EUR")
+                    && report.contains("Résultat latent simulé : " + PriceResearchAudit.price(mark.netPnl()) + " EUR")
+                    && report.contains("Non réalisé") && report.contains("aucune cotation actuelle"),
+                    "Open mark is explicit, dated, and not an order");
+        }
+        var flat = PriceResearch.backtest(history(62, 0, false), 10_000, .01, .001);
+        check(!flat.openPosition() && flat.finalTrade() == null, "No phantom open mark without trades");
     }
 
     public static void main(String[] args) {
@@ -127,6 +168,7 @@ public final class PriceResearchAuditCheck {
                 PriceResearch.ExitReason.STOP_GAP, "Stop franchi à l’ouverture");
         execution(new double[]{105.9, 107, 104, 106}, new double[]{130, 131, 129, 130},
                 PriceResearch.ExitReason.TARGET_GAP, "Objectif franchi à l’ouverture");
+        finalOpenTrade();
         System.out.println("ORION_LOCAL_AUDIT_OK");
     }
 }

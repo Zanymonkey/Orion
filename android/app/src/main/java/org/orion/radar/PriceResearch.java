@@ -16,8 +16,11 @@ final class PriceResearch {
     record Trade(LocalDate opened, LocalDate closed, double pnl, double units, double entry,
                  double exit, ExitReason reason) {}
     private record Exit(double price, ExitReason reason) {}
+    // Historical mark, not a closed trade or a current investment signal.
+    record OpenTrade(LocalDate opened, LocalDate marked, double units, double entry,
+                     double stop, double target, double lastClose, double netValue, double netPnl) {}
     record Backtest(double performance, double benchmark, double drawdown, List<Trade> trades,
-                    boolean openPosition, int observations, List<Double> equityPath) {}
+                    boolean openPosition, int observations, List<Double> equityPath, OpenTrade finalTrade) {}
     private record Position(double units, double entry, double stop, double target, double cost, LocalDate opened) {}
 
     static void validate(List<Bar> bars) {
@@ -197,8 +200,16 @@ final class PriceResearch {
         }
         double benchmark = finite(bars.get(bars.size() - 1).close() / bars.get(60).open()
                 * (1 - fee) / (1 + fee) - 1);
+        OpenTrade finalTrade = null;
+        if (position != null) {
+            Bar last = bars.get(bars.size() - 1);
+            // Use the very same liquidation estimate as the existing equity path.
+            double netValue = position.units() * last.close() * (1 - fee);
+            finalTrade = new OpenTrade(position.opened(), last.date(), position.units(), position.entry(),
+                    position.stop(), position.target(), last.close(), netValue, netValue - position.cost());
+        }
         return new Backtest(finite(equity / capital - 1), benchmark, finite(drawdown), Collections.unmodifiableList(trades),
-                position != null, bars.size() - 60, Collections.unmodifiableList(equityPath));
+                position != null, bars.size() - 60, Collections.unmodifiableList(equityPath), finalTrade);
     }
 
     private static Exit exit(Position position, Bar bar) {
