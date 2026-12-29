@@ -2,6 +2,65 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-cuba-us-diplomatic-relations-severed",
+      "published_at": "2026-12-28T14:11:00Z",
+      "title": "Cuba–États-Unis : rupture des relations diplomatiques annoncée",
+      "summary": "Le 28 décembre, une dépêche AP actualisée à 09h11 ET rapporte que le ministre cubain des Affaires étrangères ordonne le départ des diplomates américains après la frappe du matin. La rupture diplomatique, confirmée par le Guardian à 09h24 ET, constitue une nouvelle escalade distincte de la frappe déjà signalée. Elle peut prolonger les perturbations du tourisme, des transports régionaux et augmenter les coûts de conformité et d'assurance si les restrictions persistent.",
+      "priority": "high",
+      "sources": [
+        "https://toronto.citynews.ca/2026/12/28/u-s-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months/",
+        "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+        "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+      ],
+      "horizon": "6–24 mois, conditionnel",
+      "risks": "Surveiller les restrictions aériennes, les sanctions, les itinéraires de croisière et les canaux de négociation. Pas de preuve d'une perturbation durable du commerce régional ni de l'approvisionnement pétrolier mondial. Le premier horaire retenu correspond à une mise à jour AP, pas à l'heure exacte de la décision."
+    },
+    {
+      "id": "2026-12-28-frvo-cape-station-geoblocks-2-3-cod",
+      "published_at": "2026-12-28T14:00:00Z",
+      "title": "Fervo Energy : deux nouvelles unités géothermiques entrent en exploitation commerciale",
+      "summary": "Le 28 décembre à 09h00 ET, Fervo confirme que les GeoBlocks 2 et 3 de Cape Station (Utah) ont atteint l'exploitation commerciale le 23 décembre, neuf jours avant l'échéance contractuelle. Les recettes sous contrat d'achat d'électricité démarrent le 1er janvier 2027. Huit autres unités en chantier doivent ajouter 400 MW en 2028. Le groupe annonce 11,9 Md USD de recettes contractuelles cumulées sur son portefeuille de PPA, et non de chiffre d'affaires déjà réalisé. La mise en service réduit le risque d'exécution et soutient la validation industrielle de la géothermie stimulée.",
+      "priority": "high",
+      "ticker": "NASDAQ:FRVO",
+      "sources": [
+        "https://fervoenergy.com/fervo-energy-hits-another-landmark-milestone-at-cape-station-declares-commercial-operation-of-geoblocks-2-and-3-ahead-of-schedule/",
+        "https://www.stocktitan.net/news/FRVO/fervo-energy-hits-another-landmark-milestone-at-cape-station-pytjc5we23sa.html",
+        "https://fervoenergy.com/category/press-releases/"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Coûts de forage et d'exploitation, performance à long terme des réservoirs, financement des extensions, raccordement et sismicité induite. Vérifier les recettes et marges effectives, les 400 MW futurs et la réalisation du financement fédéral conditionnel annoncé le 16 décembre. Les rapports de vérification indépendants n'ont pas été consultés."
+    },
+    {
+      "id": "2026-12-28-sxtc-glory-intelligent-cash-acquisition",
+      "published_at": "2026-12-28T14:00:00Z",
+      "title": "China SXT Pharmaceuticals : acquisition de 25 M USD en numéraire",
+      "summary": "Le 28 décembre à 09h00 ET, un formulaire 6-K révèle un accord pour acheter 100 % de Glory Intelligent, spécialisée dans les logiciels de santé et les applications d'IA pour la médecine traditionnelle chinoise. Prix de 25 M USD, dont 10 M à la signature et 15 M à la clôture prévue dans les trois jours ouvrés sous conditions. Le montant représente environ 62 % des 40,35 M USD de trésorerie déclarée au 30 septembre (comparaison historique, pas la trésorerie actuelle). Risque significatif d'allocation de capital, alors que le chiffre d'affaires semestriel était de 0,38 M USD.",
+      "priority": "high",
+      "ticker": "NASDAQ:SXTC",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1723980/000121390026132837/ea0316660-6k_china.htm",
+        "https://www.sec.gov/Archives/edgar/data/1723980/000121390026132569/ea031643401ex99-2.htm",
+        "https://www.quantisnow.com/insight/sec-form-6-k-filed-by-china-sxt-pharmaceuticals-inc-6840960"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier la clôture, le paiement effectif, la trésorerie actualisée, les comptes de la cible, la valorisation indépendante, les synergies et la dilution future. La cible n'a pas de données financières détaillées dans le 6-K consulté. Le groupe a également réalisé des financements après le 30 septembre."
+    },
+    {
+      "id": "2026-12-28-apyx-one-console-eu-ce-mark",
+      "published_at": "2026-12-28T13:00:00Z",
+      "title": "Apyx Medical : certification CE de la console Apyx One",
+      "summary": "Le 28 décembre à 08h00 ET, Apyx annonce le marquage CE sous le règlement européen MDR de sa console chirurgicale multifonction, après le lancement européen d'AYON. La commercialisation via le réseau de distribution existant est attendue dans les prochaines semaines. L'élargissement de la gamme peut soutenir les ventes de générateurs et de consommables. Au T3 2026, le chiffre d'affaires du groupe était de 14 M USD, dont 13 M USD en esthétique chirurgicale (+17 % sur un an).",
+      "priority": "medium",
+      "ticker": "NASDAQ:APYX",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/719135/000143774926040754/ex_1060437.htm",
+        "https://www.globenewswire.com/news-release/2026/12/28/3427688/0/en/apyx-medical-strengthens-european-product-portfolio-with-ce-marking-of-the-apyx-one-console.html",
+        "https://apyxmedical.com/apyx-medical-corporation-reports-third-quarter-2026-financial-results/"
+      ],
+      "horizon": "12–36 mois",
+      "risks": "Adoption, concurrence, prix, cannibalisation des anciens générateurs, coûts de lancement et rentabilité. Le certificat original n'a pas été consulté; vérifier la distribution effective, les commandes et les ventes européennes. Aucun objectif de ventes incrémentales communiqué."
+    },
+    {
       "id": "2026-12-28-jnj-ollin-acquisition-completed",
       "published_at": "2026-12-28T13:00:00Z",
       "title": "Johnson & Johnson : clôture de l'acquisition d'Ollin Biosciences",
