@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T00:58:50Z",
+  "updated_at": "2026-12-29T01:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-mkr-asx-nzx-quotation-suspension",
+      "published_at": "2026-12-29T01:07:00Z",
+      "title": "Manuka Resources : suspension de cotation en Australie et en Nouvelle-Zélande",
+      "summary": "Le 29 décembre, l'ASX a annoncé la suspension de cotation de Manuka Resources à 12 h 07 AEDT, après l'arrêt des échanges du 23 décembre dans l'attente d'une communication sur son crédit Nebari. NZ RegCo a confirmé la suspension à 14 h 32 NZDT, jusqu'à nouvel avis. Au 30 septembre, le groupe déclarait 0,581 M AUD de trésorerie et 60,1 M AUD d'emprunts ; une levée de 5,9 M AUD a été annoncée le 11 décembre. Le blocage accroît le risque de liquidité et de refinancement et pourrait retarder la mise en service du circuit argent de Wonawinta, ainsi que les paiements aux fournisseurs. Aucun défaut de paiement ni arrêt des opérations minières n'est établi.",
+      "priority": "high",
+      "ticker": "ASX:MKR / NZX:MKR",
+      "sources": [
+        "https://announcements.nzx.com/announcement/486298",
+        "https://www.marketindex.com.au/asx/announcements",
+        "https://www.listcorp.com/asx/mkr/manuka-resources-limited/news/trading-halt-3455741.html",
+        "https://manukaresources.com.au/announcements/qndApB-september-2026-quarter-activities-and-cashflow-reports",
+        "https://manukaresources.com.au/announcements/5Rn9XQ-a5-90-million-capital-raising-undertaken"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Liquidité du titre bloquée, restructuration éventuelle de dette, dilution, tension de trésorerie et retards industriels. Vérifier le statut du crédit Nebari, la trésorerie actualisée, les échéances et garanties, les conditions de reprise de cotation et le calendrier du circuit argent. Le texte intégral de la nouvelle décision ASX n'a pas été consulté ; la décision NZX est accessible."
+    },
     {
       "id": "2026-12-29-sbc-sakura-vision-acquisition-closed",
       "published_at": "2026-12-29T00:00:00Z",
@@ -741,22 +758,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Vérifier PMI de décembre, commandes à l'export, prix à la production, investissements IA et évolution des marges hors électronique. Risques de restrictions commerciales, surcapacités, effets de base et faiblesse de la demande intérieure. Statistiques couvrant les entreprises industrielles d'au moins 20 M CNY de chiffre d'affaires annuel; aucun signal direct sur les microentreprises ni prévision de rendement."
-    },
-    {
-      "id": "2026-12-27-skhynix-hbm4e-early-mass-production",
-      "published_at": "2026-12-26T23:31:00Z",
-      "title": "SK hynix : lancement anticipé de la production en série de mémoire HBM4E",
-      "summary": "SK hynix annonce le 27 décembre en Corée le démarrage anticipé de la fabrication de HBM4E à huit couches (32 Go), pour les accélérateurs d'IA. Le communiqué horodaté du 26 décembre à 18:31 EST indique un débit supérieur à 16 Gbit/s par broche et une efficacité énergétique améliorée de plus de 20 % par rapport à HBM4, selon le fabricant. La production vise notamment à fournir des unités pour qualification aux clients. Cette étape industrielle pourrait conforter sa position dans la mémoire IA et stimuler la demande d'équipements de fabrication, de packaging avancé et de test; elle accroît aussi la pression concurrentielle sur Samsung et Micron. Les clients, volumes commerciaux et calendrier de livraisons à grande échelle ne sont pas annoncés.",
-      "priority": "high",
-      "ticker": "KRX:000660",
-      "sources": [
-        "https://news.skhynix.com/en/mass-production-hbm4e/",
-        "https://www.prnewswire.com/news-releases/sk-hynix-completes-development-and-begins-mass-production-of-hbm4e-302975041.html",
-        "https://www.channelnewsasia.com/business/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-6737946",
-        "https://www.yna.co.kr/view/AKR20261227012100003"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Vérifier qualifications clients, calendrier de livraisons, volumes, rendements de fabrication, prix et marges HBM, concurrence Samsung/Micron, restrictions d'exportation et investissements des centres de données. Le démarrage de production ne vaut pas confirmation de commandes fermes; performances déclarées par le fabricant."
     }
   ]
 }

@@ -2,6 +2,22 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-27-skhynix-hbm4e-early-mass-production",
+      "published_at": "2026-12-26T23:31:00Z",
+      "title": "SK hynix : lancement anticipé de la production en série de mémoire HBM4E",
+      "summary": "SK hynix annonce le 27 décembre en Corée le démarrage anticipé de la fabrication de HBM4E à huit couches (32 Go), pour les accélérateurs d'IA. Le communiqué horodaté du 26 décembre à 18:31 EST indique un débit supérieur à 16 Gbit/s par broche et une efficacité énergétique améliorée de plus de 20 % par rapport à HBM4, selon le fabricant. La production vise notamment à fournir des unités pour qualification aux clients. Cette étape industrielle pourrait conforter sa position dans la mémoire IA et stimuler la demande d'équipements de fabrication, de packaging avancé et de test; elle accroît aussi la pression concurrentielle sur Samsung et Micron. Les clients, volumes commerciaux et calendrier de livraisons à grande échelle ne sont pas annoncés.",
+      "priority": "high",
+      "ticker": "KRX:000660",
+      "sources": [
+        "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "https://www.prnewswire.com/news-releases/sk-hynix-completes-development-and-begins-mass-production-of-hbm4e-302975041.html",
+        "https://www.channelnewsasia.com/business/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-6737946",
+        "https://www.yna.co.kr/view/AKR20261227012100003"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Vérifier qualifications clients, calendrier de livraisons, volumes, rendements de fabrication, prix et marges HBM, concurrence Samsung/Micron, restrictions d'exportation et investissements des centres de données. Le démarrage de production ne vaut pas confirmation de commandes fermes; performances déclarées par le fabricant."
+    },
+    {
       "id": "2026-12-26-lebanon-beirut-airport-flight-suspension",
       "published_at": "2026-12-26T22:00:00Z",
       "title": "Liban : suspension générale des vols à Beyrouth le 27 décembre",
