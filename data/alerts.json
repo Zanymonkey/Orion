@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T14:59:03Z",
+  "updated_at": "2026-12-29T15:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-tops-nav-revaluation-dilution-charter-risk",
+      "published_at": "2026-12-29T15:35:00Z",
+      "title": "TOP Ships : revalorisation estimée des actifs mais dilution et affrètements déterminants",
+      "summary": "Le 29 décembre à 15 h 35 UTC, TOP Ships annonce une estimation de valeur nette d'actifs de 479,8 M USD (+33,6 % par rapport à juillet), fondée sur des évaluations de navires au 30 septembre et des hypothèses de cessions. La direction indique 185,23 USD par action ordinaire actuelle contre 14,97 USD après dilution intégrale aux prix planchers, sur base hors affrètements. Les contrats existants à des taux inférieurs au marché réduisent sensiblement cette estimation lorsqu'ils sont pris en compte. Signal de valorisation du tonnage pétrolier, mais pas de preuve de valeur réalisable pour les actionnaires.",
+      "priority": "medium",
+      "ticker": "NYSE American:TOPS",
+      "sources": [
+        "https://stockanalysis.com/news/pr/378615-top-ships-inc-announces-increase-of-net-asset-value-to-479-8-million-a-33-6-increase-from-the-previously-reported-nav/",
+        "https://finance.yahoo.com/markets/stocks/articles/top-ships-inc-announces-increase-153500323.html"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Estimation de direction non auditée ; dilution via titres convertibles et warrants, dette, investissements dans douze nouveaux navires, cessions et transactions liées, taux de fret cycliques, faible liquidité. Vérifier NAV ajustée des contrats, structure du capital et flux de trésorerie."
+    },
+    {
+      "id": "2026-12-29-eols-evolysse-sculpt-fda-approval",
+      "published_at": "2026-12-29T15:00:00Z",
+      "title": "Evolus : approbation FDA d'Evolysse Sculpt, nouvelle gamme de comblement",
+      "summary": "Evolus annonce le 29 décembre à 10 h EST l'approbation américaine de son gel d'acide hyaluronique pour les joues chez les adultes de 22 ans et plus. Le lancement américain est prévu début 2027, avec premières recettes attendues au T1. La troisième autorisation de cette gamme élargit l'offre et permet de mobiliser le réseau commercial existant de plus de 19 000 comptes. L'étude comparative a atteint son critère de non-infériorité à six mois. Concurrence indirecte pour les autres fournisseurs de produits esthétiques, dont Galderma.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EOLS",
+      "sources": [
+        "https://finance.yahoo.com/healthcare/articles/evolus-announces-fda-approval-evolysse-150000917.html",
+        "https://www.marketscreener.com/news/evolus-receives-fda-approval-for-evolysse-sculpt-for-cheek-augmentation-ce7959d8da8ff22c"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Approbation annoncée par la société ; décision FDA intégrale non consultée. Vérifier lancement, adoption, prix, marges, dépenses commerciales et sécurité post-commercialisation ; aucune recette future garantie."
+    },
+    {
+      "id": "2026-12-29-pder-utility-easement-settlement",
+      "published_at": "2026-12-29T14:59:00Z",
+      "title": "Pardee Resources : accord transactionnel de 16 M USD pour deux litiges",
+      "summary": "Pardee Resources annonce le 29 décembre à 9 h 59 EST que sa filiale Big Huff Minerals et son preneur minier ont réglé deux litiges avec un électricien concernant des servitudes de lignes électriques en Virginie-Occidentale. La part revenant à Pardee atteint 16 M USD. Le règlement réduit l'incertitude juridique et pourrait renforcer les liquidités disponibles pour les actifs de ressources naturelles et d'énergie. Il s'agit d'un événement ponctuel, pas d'une hausse récurrente des recettes.",
+      "priority": "medium",
+      "ticker": "OTC:PDER",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/pardee-resources-company-settles-utility-easement-legal-actions-302975873.html",
+        "https://www.pardee.com/pardee-resources-company-2025-annual-report/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Vérifier encaissement, calendrier, fiscalité, frais, traitement comptable, affectation du capital et liquidité OTC ; aucune distribution annoncée. Identité de l'électricien non divulguée."
+    },
     {
       "id": "2026-12-29-pets-sale-leaseback-8k-accounting",
       "published_at": "2026-12-29T14:02:00Z",
@@ -695,48 +737,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Vérifier liquidités après remboursement, consommation de trésorerie, financement des essais, dilution potentielle liée aux 4 782 610 bons de souscription de remplacement et à la facilité de financement en actions. Aucun redressement opérationnel démontré."
-    },
-    {
-      "id": "2026-12-28-ecarx-nasdaq-minimum-bid-notice",
-      "published_at": "2026-12-28T11:00:00Z",
-      "title": "ECARX : notification Nasdaq de non-conformité au cours minimum",
-      "summary": "ECARX annonce le 28 décembre à 06 h ET avoir reçu le 22 décembre une notification Nasdaq pour un cours acheteur de clôture inférieur au seuil réglementaire de 1 USD durant 30 séances consécutives. Le délai de régularisation indiqué expire le 21 juin 2027; le titre doit atteindre au moins 1 USD durant au moins dix séances consécutives, sauf décision contraire du Nasdaq. La cotation se poursuit. Une non-régularisation pourrait réduire l'accès aux capitaux et la liquidité d'un équipementier automobile logiciel et électronique.",
-      "priority": "high",
-      "ticker": "NASDAQ:ECX",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/ecarx-announces-receipt-of-nasdaq-minimum-bid-price-notification-and-reaffirms-its-ai-native-compute-strategy-302975193.html",
-        "https://www.sec.gov/Archives/edgar/data/1861974/000162828026081200/a4920-4519x0724_v352xecxxf.htm"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Pas de radiation immédiate; vérifier rétablissement de conformité, éventuel regroupement d'actions, prolongation éventuelle, trésorerie et financement. Aucun effet opérationnel immédiat annoncé."
-    },
-    {
-      "id": "2026-12-28-nvro-greens-creek-final-pilot-assays",
-      "published_at": "2026-12-28T11:00:00Z",
-      "title": "NVRO Metals : résultats finaux du pilote de retraitement de résidus miniers",
-      "summary": "Le 28 décembre à 06 h ET, NVRO publie les analyses finales de son pilote sur des résidus concentrés de la mine Greens Creek de Hecla, réalisé du 11 au 20 août 2026 pendant 202 heures. Selon NVRO, les analyses réalisées par ALS Metallurgy confirment 96 % de récupération de l'argent, aucune perte d'or en solution, extraction du zinc et du cuivre en solution annoncée à 100 %, et réduction de masse du résidu de 72 %. Le résultat réduit une partie du risque technique de valorisation des résidus; des débouchés indirects existent pour les mines et équipements de traitement si le procédé devient commercialement viable. Les rendements ne correspondent pas à des ventes de métaux ni à une validation économique d'une usine industrielle.",
-      "priority": "medium",
-      "ticker": "TSXV:NVRO",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/28/3427622/0/en/%CE%BCnvro-continuous-production-demonstration-campaign-success-confirmed-by-independent-laboratory-final-report-issued.html",
-        "https://stockanalysis.com/news/pr/377860-nvro-continuous-production-demonstration-campaign-success-confirmed-by-independent-laboratory-final-report-issued/"
-      ],
-      "horizon": "18 à 60 mois",
-      "risks": "Rapport brut du laboratoire non consulté; vérifier reproductibilité, variabilité des minerais, récupération finale des métaux à partir des solutions, coûts des réactifs et de l'énergie, CAPEX, permis et financement. Risques de dilution, d'illiquidité et de passage à l'échelle; aucune rentabilité démontrée."
-    },
-    {
-      "id": "2026-12-28-daqo-final-litigation-judgment",
-      "published_at": "2026-12-28T10:00:00Z",
-      "title": "Daqo New Energy : jugement définitif limitant un risque contentieux",
-      "summary": "Daqo annonce le 28 décembre à 05 h ET que sa filiale Xinjiang Daqo a reçu un jugement définitif fixant à 25,7 millions CNY les indemnisations et frais d'avocats. Les demandeurs réclamaient 744,9 millions CNY en appel, hors frais additionnels; le précédent jugement de renvoi fixait 3,30 millions CNY. Le risque extrême lié à ce litige est réduit, mais la charge définitive dépasse la condamnation précédente. La société n'anticipe pas d'effet négatif matériel sur ses résultats ou opérations. Le jugement ne change pas directement la demande de polysilicium.",
-      "priority": "medium",
-      "ticker": "NYSE:DQ",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1477641/000110465926140751/tm2632790d1_ex99-1.htm",
-        "https://www.prnewswire.com/news-releases/daqo-new-energys-subsidiary-xinjiang-daqo-provides-update-on-final-judgement-of-its-litigation-event-302975234.html"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Vérifier provisions, paiement effectif, autres contentieux, prix du polysilicium, surcapacités et contraintes commerciales; absence de preuve d'un redressement sectoriel."
     }
   ]
 }

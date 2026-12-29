@@ -2,6 +2,48 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-ecarx-nasdaq-minimum-bid-notice",
+      "published_at": "2026-12-28T11:00:00Z",
+      "title": "ECARX : notification Nasdaq de non-conformité au cours minimum",
+      "summary": "ECARX annonce le 28 décembre à 06 h ET avoir reçu le 22 décembre une notification Nasdaq pour un cours acheteur de clôture inférieur au seuil réglementaire de 1 USD durant 30 séances consécutives. Le délai de régularisation indiqué expire le 21 juin 2027; le titre doit atteindre au moins 1 USD durant au moins dix séances consécutives, sauf décision contraire du Nasdaq. La cotation se poursuit. Une non-régularisation pourrait réduire l'accès aux capitaux et la liquidité d'un équipementier automobile logiciel et électronique.",
+      "priority": "high",
+      "ticker": "NASDAQ:ECX",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/ecarx-announces-receipt-of-nasdaq-minimum-bid-price-notification-and-reaffirms-its-ai-native-compute-strategy-302975193.html",
+        "https://www.sec.gov/Archives/edgar/data/1861974/000162828026081200/a4920-4519x0724_v352xecxxf.htm"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Pas de radiation immédiate; vérifier rétablissement de conformité, éventuel regroupement d'actions, prolongation éventuelle, trésorerie et financement. Aucun effet opérationnel immédiat annoncé."
+    },
+    {
+      "id": "2026-12-28-nvro-greens-creek-final-pilot-assays",
+      "published_at": "2026-12-28T11:00:00Z",
+      "title": "NVRO Metals : résultats finaux du pilote de retraitement de résidus miniers",
+      "summary": "Le 28 décembre à 06 h ET, NVRO publie les analyses finales de son pilote sur des résidus concentrés de la mine Greens Creek de Hecla, réalisé du 11 au 20 août 2026 pendant 202 heures. Selon NVRO, les analyses réalisées par ALS Metallurgy confirment 96 % de récupération de l'argent, aucune perte d'or en solution, extraction du zinc et du cuivre en solution annoncée à 100 %, et réduction de masse du résidu de 72 %. Le résultat réduit une partie du risque technique de valorisation des résidus; des débouchés indirects existent pour les mines et équipements de traitement si le procédé devient commercialement viable. Les rendements ne correspondent pas à des ventes de métaux ni à une validation économique d'une usine industrielle.",
+      "priority": "medium",
+      "ticker": "TSXV:NVRO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/28/3427622/0/en/%CE%BCnvro-continuous-production-demonstration-campaign-success-confirmed-by-independent-laboratory-final-report-issued.html",
+        "https://stockanalysis.com/news/pr/377860-nvro-continuous-production-demonstration-campaign-success-confirmed-by-independent-laboratory-final-report-issued/"
+      ],
+      "horizon": "18 à 60 mois",
+      "risks": "Rapport brut du laboratoire non consulté; vérifier reproductibilité, variabilité des minerais, récupération finale des métaux à partir des solutions, coûts des réactifs et de l'énergie, CAPEX, permis et financement. Risques de dilution, d'illiquidité et de passage à l'échelle; aucune rentabilité démontrée."
+    },
+    {
+      "id": "2026-12-28-daqo-final-litigation-judgment",
+      "published_at": "2026-12-28T10:00:00Z",
+      "title": "Daqo New Energy : jugement définitif limitant un risque contentieux",
+      "summary": "Daqo annonce le 28 décembre à 05 h ET que sa filiale Xinjiang Daqo a reçu un jugement définitif fixant à 25,7 millions CNY les indemnisations et frais d'avocats. Les demandeurs réclamaient 744,9 millions CNY en appel, hors frais additionnels; le précédent jugement de renvoi fixait 3,30 millions CNY. Le risque extrême lié à ce litige est réduit, mais la charge définitive dépasse la condamnation précédente. La société n'anticipe pas d'effet négatif matériel sur ses résultats ou opérations. Le jugement ne change pas directement la demande de polysilicium.",
+      "priority": "medium",
+      "ticker": "NYSE:DQ",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1477641/000110465926140751/tm2632790d1_ex99-1.htm",
+        "https://www.prnewswire.com/news-releases/daqo-new-energys-subsidiary-xinjiang-daqo-provides-update-on-final-judgement-of-its-litigation-event-302975234.html"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Vérifier provisions, paiement effectif, autres contentieux, prix du polysilicium, surcapacités et contraintes commerciales; absence de preuve d'un redressement sectoriel."
+    },
+    {
       "id": "2026-12-28-tejas-ptpl-bharatnet-three-packages",
       "published_at": "2026-12-28T09:26:00Z",
       "title": "Tejas Networks : sélection pour plus de 20 000 routeurs BharatNet",
