@@ -26,12 +26,14 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private static final int REQUEST_NOTIFICATIONS = 51;
     static final String PIN_WIDGET_LABEL = "Ajouter le widget à l’écran d’accueil";
     static final String NOTIFICATION_SETTINGS_LABEL = "Ouvrir les réglages Android des notifications";
+    static final String NOTIFICATION_RETRY_LABEL = "Réessayer la planification des notifications";
     private static final String WIDGET_FALLBACK = "Depuis l’écran d’accueil, ouvre le sélecteur de widgets puis choisis ORION.";
     private TextView widgetHelp;
     private Button pinWidget;
     private TextView radar, radarDetails, alerts, fx;
     private CheckBox notifications;
     private TextView notificationState;
+    private Button notificationRetry;
     private SharedPreferences cache, notificationPrefs;
     private CheckBox twseArchive;
     private TextView twseArchiveState;
@@ -95,7 +97,18 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                         android.widget.Toast.LENGTH_LONG).show();
         });
         root.addView(notificationSettings);
-        label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel.");
+        notificationRetry = new Button(this);
+        notificationRetry.setText(NOTIFICATION_RETRY_LABEL);
+        notificationRetry.setEnabled(LocalAlertNotifications.enabled(this));
+        notificationRetry.setOnClickListener(v -> {
+            boolean restored = LocalAlertNotifications.restoreSchedule(this);
+            renderNotificationState();
+            if (!restored) android.widget.Toast.makeText(this,
+                    "Planification non confirmée : vérifier l’état et les réglages Android.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        });
+        root.addView(notificationRetry);
+        label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel. Réessayer conserve le consentement et ne rejoue pas les anciennes alertes.");
         Button inbox = new Button(this);
         inbox.setText(PublicAlertsActivity.LABEL);
         inbox.setOnClickListener(v -> startActivity(new Intent(this, PublicAlertsActivity.class)));
@@ -235,7 +248,9 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     }
 
     private void renderNotificationState() {
-        notifications.setChecked(LocalAlertNotifications.enabled(this));
+        boolean consent = LocalAlertNotifications.enabled(this);
+        notifications.setChecked(consent);
+        notificationRetry.setEnabled(consent);
         setChanged(notificationState, LocalAlertNotifications.status(this));
     }
 
