@@ -68,18 +68,26 @@ final class LocalAlertNotifications {
         return status;
     }
 
-    static synchronized boolean enable(Context c) {
+    static boolean enable(Context c) {
+        return enable(c, () -> ensureSchedule(c));
+    }
+
+    // Inject only scheduling in the offline platform test.
+    static synchronized boolean enable(Context c, BooleanSupplier schedule) {
         if (!allowed(c)) return false;
-        if (enabled(c) && cursor(settings(c), Instant.now()) == null) return false;
+        boolean existingConsent = enabled(c);
+        if (existingConsent && cursor(settings(c), Instant.now()) == null) return false;
         NotificationManager m = c.getSystemService(NotificationManager.class);
         m.createNotificationChannel(new NotificationChannel(CHANNEL, LABEL, NotificationManager.IMPORTANCE_DEFAULT));
         if (!channelAllowed(m)) return false;
-        if (!enabled(c)) {
+        if (!existingConsent) {
             String baseline = Instant.now().toString();
             if (!settings(c).edit().putString(SINCE, baseline).putString(SEEN, baseline).commit()) return false;
         }
-        if (ensureSchedule(c)) return true;
-        disable(c);
+        if (schedule.getAsBoolean()) return true;
+        // A failed first opt-in is rolled back; a failed retry must not erase
+        // earlier consent, its publication cursor or its diagnostic.
+        if (!existingConsent) disable(c);
         return false;
     }
 

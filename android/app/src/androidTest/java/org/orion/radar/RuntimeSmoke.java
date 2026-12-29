@@ -2773,6 +2773,8 @@ public final class RuntimeSmoke extends Instrumentation {
             getUiAutomation().grantRuntimePermission(context.getPackageName(), android.Manifest.permission.POST_NOTIFICATIONS);
         }
         try {
+            check(!LocalAlertNotifications.enable(context, () -> false), "Failed first schedule is not reported as enabled");
+            check(!LocalAlertNotifications.enabled(context), "Failed first opt-in rolls back new consent");
             check(LocalAlertNotifications.enable(context), "Enable public notifications");
             check(scheduler.getAllPendingJobs().stream()
                     .anyMatch(job -> job.isPeriodic() && job.isPersisted()
@@ -2785,6 +2787,11 @@ public final class RuntimeSmoke extends Instrumentation {
             scheduler.cancel(jobId);
             check(LocalAlertNotifications.status(context).startsWith("Actualisation non"), "Missing schedule is visible");
             var savedConsent = context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE).getAll();
+            check(!LocalAlertNotifications.enable(context, () -> false), "Failed explicit retry reports failure");
+            check(savedConsent.equals(context.getSharedPreferences("public_alert_notifications", Context.MODE_PRIVATE).getAll()),
+                    "Failed explicit retry preserves prior consent and cursor");
+            check(LocalAlertNotifications.status(context).startsWith("Actualisation non"),
+                    "Failed retry remains visible as missing schedule");
             check(LocalAlertNotifications.restoreSchedule(context), "Recover missing periodic job from valid consent");
             check(LocalAlertNotifications.restoreSchedule(context), "Recovery is idempotent");
             check(scheduler.getAllPendingJobs().stream()
