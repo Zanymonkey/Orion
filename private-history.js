@@ -56,16 +56,17 @@ const PrivateHistory = (function historyFactory(){
      if(!Number.isSafeInteger(units)||units<0)throw Error("Quantité hors plage numérique");
      if(units){
       const cost=finite(units*b.open*(1+fee));cash=finite(cash-cost);
-      position={units,stop:p.stop,target:p.tp1,cost,opened:b.date};
+      position={units,entry:b.open,stop:p.stop,target:p.tp1,cost,opened:b.date};
      }
     }
    }
    if(position){
     const p=position;
-    const price=b.open<=p.stop?b.open:b.open>=p.target?p.target:b.low<=p.stop?p.stop:b.high>=p.target?p.target:null;
+    const reason=b.open<=p.stop?'STOP_GAP':b.open>=p.target?'TARGET_GAP':b.low<=p.stop?'STOP':b.high>=p.target?'TARGET':null;
+    const price=reason==='STOP_GAP'?b.open:reason==='STOP'?p.stop:reason!==null?p.target:null;
     if(price!==null){
      const proceeds=finite(p.units*price*(1-fee));cash=finite(cash+proceeds);
-     trades.push({opened:p.opened,closed:b.date,pnl:finite(proceeds-p.cost)});position=null;
+     trades.push({opened:p.opened,closed:b.date,pnl:finite(proceeds-p.cost),units:p.units,entry:p.entry,exit:price,reason});position=null;
     }
    }
    const value=finite(cash+(position?position.units*b.close*(1-fee):0));
@@ -111,6 +112,12 @@ const PrivateHistory = (function historyFactory(){
    winRate:trades.length?wins/trades.length:null,
    profitFactor:grossLoss>0&&Number.isFinite(grossProfit/grossLoss)?grossProfit/grossLoss:null};
  }
+ // Display the actual simulated fills, not rounded thresholds or live orders.
+ function describeTrade(trade,currency){
+  const exact=v=>Number.isFinite(v)?String(v===0?0:v).replace('.',','):'indisponible';
+  const labels={STOP_GAP:"Stop franchi à l’ouverture (cours d’ouverture)",TARGET_GAP:"Objectif franchi à l’ouverture (prix limité à l’objectif)",STOP:"Stop touché en séance",TARGET:"Objectif touché en séance"};
+  return trade.opened+' → '+trade.closed+' : '+exact(trade.pnl)+' '+currency+' (frais inclus) · Quantité : '+exact(trade.units)+' · Entrée : '+exact(trade.entry)+' '+currency+' · Sortie : '+exact(trade.exit)+' '+currency+' · '+labels[trade.reason];
+ }
  function formatNumber(value){
   if(!Number.isFinite(value))return "indisponible";
   const a=Math.abs(value);
@@ -121,6 +128,6 @@ const PrivateHistory = (function historyFactory(){
   const a=Math.abs(value);
   return new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:4,notation:a>1e6||(a>0&&a<1e-6)?"scientific":"standard"}).format(value);
  }
- return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,formatNumber,formatPercent};
+ return {MAX_BYTES,TWSE_SOURCE,parse,calculate,planAllowed,backtestAllowed,backtest,riskMetrics,tradeSummary,describeTrade,formatNumber,formatPercent};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=PrivateHistory;

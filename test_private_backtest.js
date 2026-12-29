@@ -10,6 +10,25 @@ function data(b,extra={}){return H.parse(JSON.stringify({symbol:'XTEST:DEMO',cur
 const r=H.backtest(data(flat));check(r.trades.length===0,'flat trades');close(r.return_fraction,0,'flat return');close(r.max_drawdown,0,'flat drawdown');check(r.benchmark_fraction<0,'benchmark fees');
 const s=scenario();Object.assign(s[60],{open:105.9,high:125,low:98,close:110});Object.assign(s[61],{open:110,high:111,low:109,close:110});
 const stop=H.backtest(data(s));check(stop.trades.length===1&&stop.trades[0].pnl<0&&stop.max_drawdown>0,'stop first');check(stop.trades[0].opened===day(60)&&stop.trades[0].closed===day(60),'next-day entry');
+for(const [first,last,reason,label] of [
+ [[105.9,125,98,110],[110,111,109,110],'STOP','Stop touché en séance'],
+ [[105.9,125,105,120],[120,121,119,120],'TARGET','Objectif touché en séance'],
+ [[105.9,107,104,106],[90,92,89,91],'STOP_GAP','Stop franchi à l’ouverture'],
+ [[105.9,107,104,106],[130,131,129,130],'TARGET_GAP','Objectif franchi à l’ouverture'],
+ [[105.9,107,104,106],[106,107,105,106],null,null]
+]){
+ const bars=scenario();
+ for(const [i,v] of [[60,first],[61,last]])Object.assign(bars[i],{open:v[0],high:v[1],low:v[2],close:v[3]});
+ const result=H.backtest(data(bars));
+ if(reason===null){check(result.open_position&&result.trades.length===0,'open position not in closed ledger');continue;}
+ check(result.trades.length===1,'one closed execution '+reason);
+ const t=result.trades[0],plan=H.calculate(bars.slice(0,60));
+ const exit=reason==='STOP_GAP'?last[0]:reason==='STOP'?plan.stop:plan.tp1;
+ check(t.reason===reason&&t.units===14&&t.entry===first[0]&&t.exit===exit,'actual execution '+reason);
+ close(t.pnl,14*exit*(1-.001)-14*first[0]*(1+.001),'net execution '+reason);
+ const ledger=H.describeTrade(t,'EUR');
+ check(ledger.includes(label)&&ledger.includes('Quantité : 14')&&ledger.includes('Entrée : 105,9 EUR')&&ledger.includes('Sortie : '+String(exit).replace('.',',')+' EUR')&&ledger.includes('frais inclus'),'ledger '+reason);
+}
 const g=scenario();Object.assign(g[60],{open:104,high:105,low:98,close:100});Object.assign(g[61],{open:200,high:201,low:199,close:200});
 close(H.backtest(data(g)).trades[0].pnl,-104.06,'gross risk excludes fees');
 for(const d of [data(flat,{adjusted:false}),data(flat.slice(0,61)),{...data(flat),twse:true},{...data(flat),bars:Array(2001).fill(flat[0])}]){
@@ -68,7 +87,7 @@ if(process.argv[2]){
   for(const key of ['open_position','observations'])check(got[key]===expected[key],name+' '+key);
   check(got.trades.length===expected.trades.length,name+' trade count');check(got.equity.length===expected.equity.length,name+' equity length');
   got.equity.forEach((v,i)=>close(v,expected.equity[i],name+' equity '+i));
-  got.trades.forEach((t,i)=>{check(t.opened===expected.trades[i].opened&&t.closed===expected.trades[i].closed,name+' trade dates');close(t.pnl,expected.trades[i].pnl,name+' trade pnl');});
+  got.trades.forEach((t,i)=>{check(t.opened===expected.trades[i].opened&&t.closed===expected.trades[i].closed,name+' trade dates');close(t.pnl,expected.trades[i].pnl,name+' trade pnl');check(t.units===expected.trades[i].units&&t.reason===expected.trades[i].reason,name+' exact units and reason');close(t.entry,expected.trades[i].entry,name+' entry');close(t.exit,expected.trades[i].exit,name+' exit');});
   const summary=H.tradeSummary(got.trades),pnls=expected.trades.map(t=>t.pnl);
   check(summary.wins===pnls.filter(v=>v>0).length&&summary.losses===pnls.filter(v=>v<0).length&&summary.neutral===pnls.filter(v=>v===0).length,name+' summary counts');
   close(summary.net,pnls.reduce((a,b)=>a+b,0),name+' summary net');
