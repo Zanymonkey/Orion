@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-27-saudi-electricity-infrastructure-houthi-confirmation",
+      "published_at": "2026-12-27T19:24:00Z",
+      "title": "Arabie saoudite : nouvelle confirmation d’une attaque contre le réseau électrique",
+      "summary": "Le 27 décembre 2026, la coalition dirigée par l’Arabie saoudite a confirmé une attaque contre une infrastructure électrique (communiqué SPA à 13 h 55 UTC). Reuters a relayé à 19 h 24 UTC une revendication houthie concordante et des revendications supplémentaires non confirmées. Ce nouvel épisode est distinct de celui du 26 décembre déjà signalé. La répétition des incidents peut accroître les coûts de protection, d’assurance et de financement, ainsi que le risque de perturbation des activités industrielles et logistiques. Expositions indirectes : Brent, électricité saoudienne, transport maritime et dette régionale. Aucun arrêt de production pétrolière ni interruption électrique significative n’est établi.",
+      "priority": "medium",
+      "sources": [
+        "https://y94.com/2026/12/27/houthis-claim-responsibility-for-attack-on-saudi-power-station/",
+        "https://www.spa.gov.sa/en/N2765962",
+        "https://www.spa.gov.sa/fr/N2765968",
+        "https://apnews.com/article/dc0c56ad2f4e5d4f32a0f20ad4e88818"
+      ],
+      "horizon": "3–24 mois",
+      "risks": "Vérifier l’ampleur des dégâts, la continuité électrique, les déclarations des opérateurs, les flux pétroliers et les primes d’assurance. Les revendications supplémentaires ne sont pas corroborées et aucune perte financière n’est chiffrée. Une désescalade réduirait la prime de risque."
+    },
+    {
       "id": "2026-12-27-us-somalia-remittance-ban-proposal",
       "published_at": "2026-12-27T17:11:00Z",
       "title": "Somalie : projet américain d'interdiction des transferts d'argent des particuliers",

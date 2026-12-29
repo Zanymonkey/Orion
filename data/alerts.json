@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:59:00Z",
+  "updated_at": "2026-12-29T08:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-29-nissan-us-recall-sentra-kicks-camera-software",
+      "published_at": "2026-12-29T08:12:00Z",
+      "title": "Nissan : rappel de 196 617 véhicules aux États-Unis pour un défaut logiciel",
+      "summary": "Selon Reuters citant la NHTSA le 29 décembre, Nissan rappelle 196 617 Sentra et Kicks millésime 2026 aux États-Unis en raison d'un défaut intermittent d'affichage de la caméra de recul. La correction est une mise à jour logicielle gratuite en concession; aucun accident ni blessure signalé selon le régulateur. Le risque porte sur les coûts de garantie et la qualité en période de redressement: la marge opérationnelle semestrielle publiée le 11 novembre était de 1,3 %, avec une perte nette de 39,7 milliards JPY. Aucun impact financier chiffré ni révision des objectifs n'est établi.",
+      "priority": "medium",
+      "ticker": "TSE:7201",
+      "sources": [
+        "https://ca.marketscreener.com/news/nissan-to-recall-over-196-000-us-vehicles-over-rear-view-camera-glitch-ce7959d8d88cf627",
+        "https://www.boursorama.com/bourse/actualites/nissan-va-rappeler-plus-de-196-000-vehicules-aux-etats-unis-en-raison-d-un-dysfonctionnement-de-la-camera-de-recul-selon-la-nhtsa-4c75c53a84e8cc6a8e28f08fd156467f",
+        "https://usa.nissannews.com/en-US/releases/nissan-reports-first-half-progress-reaffirms-full-year-financial-outlook"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Coût des interventions et de la garantie inconnu; charge de travail des concessionnaires, réputation et éventuelles extensions du rappel. Vérifier la notification NHTSA originale, la cadence des corrections, les provisions et les objectifs de marge; aucun fournisseur responsable identifié. La réparation logicielle peut limiter les coûts."
+    },
     {
       "id": "2026-12-29-block-energy-project-iii-farmout-signed",
       "published_at": "2026-12-29T07:00:00Z",
@@ -734,21 +749,6 @@
       ],
       "horizon": "3 à 24 mois",
       "risks": "Source iranienne anonyme; absence de confirmation officielle américaine et de réponse iranienne; désaccords nucléaires et sécuritaires; vérifier calendrier de discussions, sanctions, trafic maritime à Ormuz et volumes exportés. Aucun changement de flux confirmé."
-    },
-    {
-      "id": "2026-12-27-saudi-electricity-infrastructure-houthi-confirmation",
-      "published_at": "2026-12-27T19:24:00Z",
-      "title": "Arabie saoudite : nouvelle confirmation d’une attaque contre le réseau électrique",
-      "summary": "Le 27 décembre 2026, la coalition dirigée par l’Arabie saoudite a confirmé une attaque contre une infrastructure électrique (communiqué SPA à 13 h 55 UTC). Reuters a relayé à 19 h 24 UTC une revendication houthie concordante et des revendications supplémentaires non confirmées. Ce nouvel épisode est distinct de celui du 26 décembre déjà signalé. La répétition des incidents peut accroître les coûts de protection, d’assurance et de financement, ainsi que le risque de perturbation des activités industrielles et logistiques. Expositions indirectes : Brent, électricité saoudienne, transport maritime et dette régionale. Aucun arrêt de production pétrolière ni interruption électrique significative n’est établi.",
-      "priority": "medium",
-      "sources": [
-        "https://y94.com/2026/12/27/houthis-claim-responsibility-for-attack-on-saudi-power-station/",
-        "https://www.spa.gov.sa/en/N2765962",
-        "https://www.spa.gov.sa/fr/N2765968",
-        "https://apnews.com/article/dc0c56ad2f4e5d4f32a0f20ad4e88818"
-      ],
-      "horizon": "3–24 mois",
-      "risks": "Vérifier l’ampleur des dégâts, la continuité électrique, les déclarations des opérateurs, les flux pétroliers et les primes d’assurance. Les revendications supplémentaires ne sont pas corroborées et aucune perte financière n’est chiffrée. Une désescalade réduirait la prime de risque."
     }
   ]
 }
