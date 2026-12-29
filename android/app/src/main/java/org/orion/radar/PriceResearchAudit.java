@@ -79,6 +79,21 @@ final class PriceResearchAudit {
         return report.toString();
     }
 
+    /** The last open simulated trade is marked, never treated as realized PnL. */
+    static String describeFinalTrade(PriceResearch.OpenTrade trade, String currency) {
+        if (trade == null) return "";
+        return "\nPosition simulée encore ouverte · entrée le " + trade.opened()
+                + " · valorisation au " + trade.marked()
+                + "\n  Quantité : " + price(trade.units())
+                + " · Entrée : " + price(trade.entry()) + " " + currency
+                + " · Dernière clôture importée : " + price(trade.lastClose()) + " " + currency
+                + "\n  Stop historique : " + price(trade.stop()) + " " + currency
+                + " · Objectif historique : " + price(trade.target()) + " " + currency
+                + "\n  Valeur estimée nette de frais : " + price(trade.netValue()) + " " + currency
+                + " · Résultat latent simulé : " + price(trade.netPnl()) + " " + currency
+                + "\n  Non réalisé, exclu des trades clôturés ; aucune cotation actuelle ni instruction d’ordre.";
+    }
+
     static String percent(double fraction) {
         if (!Double.isFinite(fraction)) return "—";
         if (fraction == 0) return "0,00 %";
