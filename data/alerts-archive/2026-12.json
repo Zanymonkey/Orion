@@ -2,6 +2,40 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-27-gcl-system-integration-wuhu-modular-data-centers-jv",
+      "published_at": "2026-12-27T04:04:00Z",
+      "title": "GCL System Integration : accords pour une coentreprise de centres de données modulaires",
+      "summary": "Le 25 décembre 2026, GCL System Integration (002506.SZ) a signé des accords d’investissement et de coentreprise à Wuhu (Anhui), confirmés par la presse financière chinoise le 27 décembre à 12:04 heure de Pékin. Le projet prévoit la fabrication en usine de centres de données modulaires, de modules électriques et de refroidissement, ainsi que l’intégration, l’installation et la maintenance. Selon Securities Star, GCL SI doit contrôler et consolider la coentreprise. Cette diversification du photovoltaïque vers les infrastructures IA pourrait générer des débouchés industriels et réduire les délais de chantier; elle prolonge l’accord stratégique du 22 octobre. Aucun montant d’investissement, volume de commandes ni date de mise en service n’a été confirmé dans les sources consultées. Signal convergent avec les investissements dans les mémoires IA, mais risque de gouvernance important : enquête de la CSRC annoncée le 15 décembre pour soupçons de manquements à l’information financière, sans conclusion établie.",
+      "priority": "medium",
+      "ticker": "SZSE:002506",
+      "sources": [
+        "https://www.stcn.com/article/detail/4397288.html",
+        "https://m.10jqka.com.cn/20261227/c683306038.shtml",
+        "https://m.10jqka.com.cn/20261227/c683306117.shtml",
+        "https://www.stcn.com/article/detail/4382538.html",
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900015881&stockCode=002506"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Vérifier déclaration réglementaire de la coentreprise, participation exacte, capex, financement, commandes, marges, calendrier et conclusion de l’enquête CSRC. Risques de concurrence, surcapacité IA, besoins en fonds de roulement et exécution industrielle. Accord signé, non preuve de rentabilité ou de capacité opérationnelle."
+    },
+    {
+      "id": "2026-12-27-south-korea-q1-2027-manufacturing-bsi-divergence",
+      "published_at": "2026-12-27T03:00:00Z",
+      "title": "Corée du Sud : perspectives manufacturières en baisse, record de confiance dans les semi-conducteurs",
+      "summary": "La chambre de commerce et d'industrie sud-coréenne (KCCI), selon Yonhap le 27 décembre à midi KST, publie une enquête auprès de 2 393 industriels : BSI du T1 2027 à 79 contre 86 au trimestre précédent (seuil neutre 100); semi-conducteurs 151 (+12 points, record depuis leur suivi séparé en 2024), acier 69, automobile 73, raffinage/pétrochimie 72. 72,3 % envisagent une gestion défensive ou de crise. En parallèle, la KITA publie un indicateur d'exportation à 101,7 contre 111,3, avec 9 catégories sur 15 en détérioration anticipée. L'investissement IA soutient les mémoires, équipements et composants électroniques, mais le ralentissement des autres industries pourrait peser sur les commandes, les marges et le crédit des sous-traitants, notamment PME. Signal convergent avec les bénéfices industriels chinois et le lancement HBM4E de SK hynix.",
+      "priority": "medium",
+      "ticker": "KRX:000660 / KRX:005930 / KRX:005490 / KRX:005380",
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261227024900003?section=industry%2Fall",
+        "https://www.etnews.com/20261227000034",
+        "https://www.etoday.co.kr/news/view/2665447",
+        "https://www.etnews.com/20261227000001",
+        "https://www.kita.net/?logGb=A9400_20201028"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquêtes d'opinion, pas de commandes fermes ni de bénéfices réalisés; saisonnalité hivernale, coûts des intrants, demande intérieure, tarifs douaniers, concentration IA et cyclicité mémoire. Vérifier commandes, résultats T1 2027, investissements réels, exportations et défauts des sous-traitants."
+    },
+    {
       "id": "2026-12-27-china-november-industrial-profits-slowdown",
       "published_at": "2026-12-27T01:30:00Z",
       "title": "Chine : net ralentissement des bénéfices industriels en novembre malgré la vigueur de l'électronique",
