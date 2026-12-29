@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T15:58:51Z",
+  "updated_at": "2026-12-29T16:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-onfo-convertible-note-first-tranche-dilution",
+      "published_at": "2026-12-29T16:00:00Z",
+      "title": "Onfolio : première tranche de dette convertible et risque de dilution",
+      "summary": "Onfolio annonce le 29 décembre à 16 h UTC une première tranche financée le 21 décembre : 555 000 USD bruts, environ 495 000 USD nets annoncés. Le plafond de 50 M USD de principal n'est pas un engagement intégral du prêteur ; la deuxième tranche de 1 M USD est conditionnelle et les suivantes nécessitent un accord mutuel. La conversion à 92 % du plus bas cours des six séances précédentes, sous réserve d'un plancher ajustable, peut accroître la dilution et la pression sur le titre. L'assemblée du 30 décembre doit se prononcer sur l'autorisation d'émissions dépassant le seuil de 20 %. Une procédure de radiation Nasdaq liée au cours minimum reste en appel selon le S-1/A du 23 décembre.",
+      "priority": "high",
+      "ticker": "NASDAQ:ONFO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3428127/0/en/onfolio-closes-first-tranche-of-convertible-note-for-up-to-50-million-in-principal.html",
+        "https://www.sec.gov/Archives/edgar/data/1825452/000121390026133397/ea0316809-8k_onfolio.htm",
+        "https://www.sec.gov/Archives/edgar/data/1825452/000121390026132479/ea0315517-s1a1_onfolio.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Dilution, refinancement, radiation, défaut pouvant rendre exigible 150 % du principal restant plus intérêts. Chaque tranche échoit à 12 mois. Vérifier vote, décision Nasdaq, enregistrement des titres, trésorerie et tranches réellement financées ; aucun redressement durable garanti."
+    },
     {
       "id": "2026-12-29-tops-nav-revaluation-dilution-charter-risk",
       "published_at": "2026-12-29T15:35:00Z",
@@ -723,20 +738,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Couverture ne signifie pas prescriptions ou ventes. Vérifier restrictions de remboursement, remises, prix net, volumes, coûts commerciaux, trésorerie et concurrence."
-    },
-    {
-      "id": "2026-12-28-vrxa-high-trail-final-repayment",
-      "published_at": "2026-12-28T12:00:00Z",
-      "title": "VERAXA Biotech : remboursement final de 9,25 millions USD de dette garantie",
-      "summary": "VERAXA annonce le remboursement en numéraire du solde de 9,25 millions USD de la dette High Trail, initialement de 27,5 millions USD, et la levée des sûretés associées. La réalisation effective du remboursement prévu avant fin décembre réduit le risque lié à cette dette, mais consomme de la trésorerie.",
-      "priority": "medium",
-      "ticker": "NASDAQ:VRXA",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/28/3427666/0/en/veraxa-biotech-completes-full-repayment-of-high-trail-senior-secured-note.html",
-        "https://www.sec.gov/Archives/edgar/data/2079109/000182912626013490/veraxabiotechag_ex99-1.htm"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Vérifier liquidités après remboursement, consommation de trésorerie, financement des essais, dilution potentielle liée aux 4 782 610 bons de souscription de remplacement et à la facilité de financement en actions. Aucun redressement opérationnel démontré."
     }
   ]
 }
