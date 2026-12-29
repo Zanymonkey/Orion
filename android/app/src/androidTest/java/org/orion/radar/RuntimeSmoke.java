@@ -489,6 +489,7 @@ public final class RuntimeSmoke extends Instrumentation {
         String rawReport = ResearchActivity.summarize(namedMarket, start.plusDays(61));
         check(rawReport.contains("identifiant PLACE:SYMBOLE incompatible")
                 && rawReport.contains("Base de prix déclarée : brute · déclaration non authentifiée.")
+                && rawReport.contains("Plan indisponible. Série non déclarée ajustée")
                 && !rawReport.contains("Backtest historique"), "Explain raw basis independently of position key eligibility");
         metadata.put("symbol", "XPAR:TEST");
         metadata.remove("price_basis");
@@ -505,6 +506,14 @@ public final class RuntimeSmoke extends Instrumentation {
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0")
                 && report.contains("Base de prix déclarée : ajustée · déclaration non authentifiée."), "OHLC report");
+        check(report.contains("Plan indisponible. La moyenne mobile des 20 séances ne dépasse pas celle des 50 séances."),
+                "Report explains the actual rejected technical criterion");
+        String boundary = ResearchActivity.summarize(history, start.plusDays(68));
+        check(boundary.contains("Plan indisponible. La moyenne mobile des 20 séances")
+                && boundary.contains("Backtest historique"), "Seven-day boundary retains technical explanation");
+        String stale = ResearchActivity.summarize(history, start.plusDays(69));
+        check(stale.contains("Plan indisponible. Dernière clôture vieille de 8 jours (maximum 7)")
+                && stale.contains("Backtest historique"), "Stale plan explains age while retaining historical backtest");
         check(report.contains("Période simulée : du " + start.plusDays(60) + " au " + start.plusDays(61))
                 && report.contains("Capital final simulé : 10000 EUR")
                 && report.contains("position ouverte valorisée, frais de sortie simulés inclus"),
@@ -547,7 +556,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 && largeReport.contains("Capital final simulé"),
                 "Representable simulation keeps a finite percentage presentation");
         String future = ResearchActivity.summarize(history, start.plusDays(60));
-        check(!future.contains("Backtest historique"), "Future prices excluded");
+        check(!future.contains("Backtest historique")
+                && future.contains("Plan indisponible. Dernière clôture datée dans le futur"), "Future prices excluded and explained");
         LocalDate today = start.plusDays(61);
         check(PriceHistory.read(new ByteArrayInputStream(bytes), today).bars().size() == 62,
                 "JSON accepts the declared current UTC date");
@@ -876,14 +886,23 @@ public final class RuntimeSmoke extends Instrumentation {
                         && screen.showShareConfirmation() == null,
                         "A selected synthetic exchange archive is read but stays descriptive");
                 var audit = findButton(root, ResearchActivity.AUDIT_LABEL);
-                check(audit != null && audit.isShown() && !containsShownText(root, "description seulement"),
-                        "Local audit is collapsed by default");
-                check(audit.performClick() && containsShownText(root, "description seulement")
-                                && containsShownText(root, "pas une preuve d’exactitude")
+                // The report now shares the rejection reason; only the audit has this full provenance caveat.
+                String auditOnly = "pas une preuve d’exactitude";
+                String reportReason = "Plan indisponible. Série non déclarée ajustée";
+                check(audit != null && audit.isShown()
+                                && containsShownText(root, reportReason)
+                                && containsText(root, auditOnly) && !containsShownText(root, auditOnly),
+                        "Local audit is collapsed by default while the report explains rejection");
+                check(audit.performClick() && containsShownText(root, auditOnly)
+                                && containsShownText(root, reportReason)
                                 && !containsShownText(root, "Stop ="),
                         "Expand audit for raw history without exposing a plan");
-                check(findButton(root, ResearchActivity.AUDIT_CLOSE).performClick()
-                                && !containsShownText(root, "description seulement"), "Collapse explanation again");
+                var closeAudit = findButton(root, ResearchActivity.AUDIT_CLOSE);
+                check(closeAudit != null && closeAudit.isShown() && closeAudit.performClick()
+                                && containsText(root, auditOnly) && !containsShownText(root, auditOnly)
+                                && containsShownText(root, reportReason)
+                                && findButton(root, ResearchActivity.AUDIT_LABEL).isShown(),
+                        "Collapse audit again without hiding the report rejection");
             });
             if (verifySelectedUri) {
                 Bundle evidence = new Bundle();

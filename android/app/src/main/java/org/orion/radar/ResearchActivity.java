@@ -719,7 +719,8 @@ public final class ResearchActivity extends Activity {
                     .append("\nRésistance observée : ").append(price(plan.resistance()))
                     .append("\n").append(PriceResearchAudit.describeRisk(plan));
         } else {
-            report.append("\n\nPlan indisponible. Il requiert une série ajustée déclarée, une clôture datant de 0 à 7 jours et un signal technique.");
+            report.append("\n\nPlan indisponible. ")
+                    .append(PriceResearchAudit.describeDecision(data.adjusted(), age, analysis));
         }
         if (age >= 0 && data.adjusted() && bars.size() >= 62) {
             PriceResearch.Backtest test = PriceResearch.backtestForReport(bars, 10_000, .01, .001);
