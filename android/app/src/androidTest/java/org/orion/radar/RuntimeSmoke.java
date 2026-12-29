@@ -3572,6 +3572,29 @@ public final class RuntimeSmoke extends Instrumentation {
                                 check(findButton(screen, "Réglages de collecte et du widget") != null,
                                         "Direct route preserves access to collection and widget settings");
                             });
+                            var archiveStatusBeforeClock = TwseArchiveRefresh.prefs(context).getAll();
+                            runOnMainSync(() -> {
+                                TwseQuoteActivity archiveActivity = (TwseQuoteActivity) full;
+                                View screen = full.getWindow().getDecorView();
+                                Instant fixtureMidnight = Instant.parse("2021-01-24T16:00:00Z");
+                                archiveActivity.refreshArchiveClock(fixtureMidnight);
+                                check(containsText(screen, "TSMC : 15 · 2021-01-25")
+                                                && containsText(screen, "Hon Hai : 15 · 2021-01-25")
+                                                && containsText(screen, "MediaTek (manuel) : 15 · 2021-01-25"),
+                                        "Open archive screen revalidates all three histories on the fixture date");
+                                archiveActivity.refreshArchiveClock(fixtureMidnight.minusSeconds(1));
+                                check(containsText(screen, "TSMC : indisponible")
+                                                && containsText(screen, "Hon Hai : indisponible")
+                                                && containsText(screen, "MediaTek (manuel) : indisponible"),
+                                        "Clock rollback masks histories with future sessions");
+                                archiveActivity.refreshArchiveClock(Instant.now());
+                                check(containsText(screen, "TSMC : 15 · ancien · 2021-01-25")
+                                                && containsText(screen, "MediaTek (manuel) : 15 · ancien · 2021-01-25"),
+                                        "Corrected clock restores retained history without fetching");
+                            });
+                            check(beforeOpen.equals(TwseQuoteActivity.cachePrefs(context).getAll())
+                                            && archiveStatusBeforeClock.equals(TwseArchiveRefresh.prefs(context).getAll()),
+                                    "Clock-only archive rendering does not write history or collection preferences");
                             var localStore = TwseQuoteActivity.cachePrefs(context);
                             String localKey = TwseQuoteActivity.historyKey("2454");
                             String savedLocal = localStore.getString(localKey, "");

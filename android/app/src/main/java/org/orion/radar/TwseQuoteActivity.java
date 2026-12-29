@@ -69,9 +69,19 @@ public final class TwseQuoteActivity extends Activity {
     // Main-thread state only: a displayed read belongs to the erase generation.
     private long displayedRevision = -1;
     private boolean archiveViewActive;
+    private java.time.LocalDate archiveRenderedDay;
     private final android.os.Handler archiveUi = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable archiveUpdate = () -> {
         if (archiveViewActive) renderArchiveSummary();
+    };
+    // Only reparse retained archives when the Taipei civil date actually changes.
+    // The local UI tick never schedules a network job or writes preferences.
+    private final Runnable archiveClockTick = new Runnable() {
+        @Override public void run() {
+            if (!archiveViewActive) return;
+            refreshArchiveClock(Instant.now());
+            archiveUi.postDelayed(this, 60_000);
+        }
     };
     private final SharedPreferences.OnSharedPreferenceChangeListener archiveChanges = (store, key) -> {
         if (!archiveViewActive) return;
@@ -95,8 +105,17 @@ public final class TwseQuoteActivity extends Activity {
     }
 
     private void renderArchiveSummary() {
-        if (archiveSummaryView != null) archiveSummaryView.setText(archiveSummary(this, Instant.now()));
+        renderArchiveSummaryAt(Instant.now());
+    }
+
+    private void renderArchiveSummaryAt(Instant now) {
+        archiveRenderedDay = TwseDailyQuote.marketDate(now);
+        if (archiveSummaryView != null) archiveSummaryView.setText(archiveSummary(this, now));
         invalidateErasedDisplay();
+    }
+
+    void refreshArchiveClock(Instant now) {
+        if (!TwseDailyQuote.marketDate(now).equals(archiveRenderedDay)) renderArchiveSummaryAt(now);
     }
 
     private void invalidateErasedDisplay() {
@@ -113,6 +132,8 @@ public final class TwseQuoteActivity extends Activity {
         cachePrefs(this).registerOnSharedPreferenceChangeListener(archiveChanges);
         TwseArchiveRefresh.prefs(this).registerOnSharedPreferenceChangeListener(archiveChanges);
         renderArchiveSummary();
+        archiveUi.removeCallbacks(archiveClockTick);
+        archiveUi.postDelayed(archiveClockTick, 60_000);
     }
 
     @Override protected void onPause() {
@@ -120,6 +141,7 @@ public final class TwseQuoteActivity extends Activity {
         cachePrefs(this).unregisterOnSharedPreferenceChangeListener(archiveChanges);
         TwseArchiveRefresh.prefs(this).unregisterOnSharedPreferenceChangeListener(archiveChanges);
         archiveUi.removeCallbacks(archiveUpdate);
+        archiveUi.removeCallbacks(archiveClockTick);
         super.onPause();
     }
 
@@ -162,7 +184,7 @@ public final class TwseQuoteActivity extends Activity {
             shortcuts.add(shortcut);
             root.addView(shortcut);
         }
-        label(root, "Archives privées · actualisées à l’ouverture et lors des modifications locales");
+        label(root, "Archives privées · actualisées à l’ouverture, lors des modifications locales et au changement de date de Taïwan");
         archiveSummaryView = label(root, "");
         Button refreshArchives = new Button(this);
         refreshArchives.setText("Relire les archives locales (hors connexion)");
