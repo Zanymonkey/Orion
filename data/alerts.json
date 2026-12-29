@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:58:51Z",
+  "updated_at": "2026-12-29T19:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-rime-convertible-debt-refinancing",
+      "published_at": "2026-12-29T19:00:00Z",
+      "title": "Algorhythm Holdings : refinancement de dette convertible, risque financier persistant",
+      "summary": "Algorhythm (NASDAQ:RIME) annonce le refinancement de 1,2 M USD de dette convertible avec suppression du droit de conversion en actions pour cette créance ; moins de 0,5 M USD de dette convertible subsiste au titre du financement d'août 2025. La nouvelle dette arrive à échéance dans douze mois. Le risque de dilution lié à cette créance diminue, mais le prospectus SEC du 28 décembre indique environ 60 000 USD de trésorerie au 23 décembre, un doute substantiel sur la continuité d'exploitation et un programme d'émission d'actions pouvant atteindre 3,1 M USD. Le contrat d'ingénierie annoncé le 28 décembre, estimé à 48 M USD avec extension et réalisé via une coentreprise, pourrait soutenir les flux futurs sans constituer un encaissement garanti. Effets indirects : demande potentielle de prestations d'ingénierie et de contrôle qualité pour les usines de semi-conducteurs.",
+      "priority": "high",
+      "ticker": "NASDAQ:RIME",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3428188/0/en/algorhythm-refinances-1-2-million-in-convertible-debt-further-reducing-dilution-risk.html",
+        "https://www.sec.gov/Archives/edgar/data/923601/000149315226058350/form424b5.htm",
+        "https://www.sec.gov/Archives/edgar/data/923601/000149315226058201/form8-k.htm",
+        "https://www.globenewswire.com/news-release/2026/12/28/3427698/0/en/algorhythm-wins-48-million-contract-to-provide-engineering-and-consulting-services-for-a-50-billion-multi-year-project-in-western-us.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Risque de liquidité, de défaut, de radiation Nasdaq et de dilution via autres titres ou émissions ; regroupement d'actions possible. Vérifier conditions et taux du nouveau prêt, décision Nasdaq, facturation et encaissements de la coentreprise, part économique revenant au groupe et évolution de la trésorerie. Le refinancement ne constitue ni une extinction de dette ni un apport net de liquidités démontré ; termes contractuels détaillés non consultés."
+    },
     {
       "id": "2026-12-29-us-treasury-7y-auction-weak-demand",
       "published_at": "2026-12-29T18:01:00Z",
@@ -723,21 +739,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Échec clinique ou réglementaire, concurrence, intégration et paiements conditionnels. Vérifier les résultats de phase 3, la mise en œuvre du financement Blackstone, les autorisations et les modalités commerciales. OLN324 reste expérimental."
-    },
-    {
-      "id": "2026-12-28-nspr-original-cguard-fda-cas-approval",
-      "published_at": "2026-12-28T13:00:00Z",
-      "title": "InspireMD : autorisation FDA du stent carotidien CGuard original",
-      "summary": "InspireMD annonce le 28 décembre à 08h00 ET l'autorisation FDA du CGuard original pour le stenting carotidien transfémoral (CAS), confirmée par le 8-K. Avec l'autorisation TCAR de novembre, le groupe estime pouvoir couvrir les deux segments d'un marché américain d'environ 75 000 interventions annuelles. Ce retour commercial peut soutenir les ventes, mais le chiffre d'affaires du T3 2026 n'était que de 2,242 M USD et le groupe a signalé un doute substantiel sur sa continuité d'exploitation dans son 10-Q.",
-      "priority": "high",
-      "ticker": "NASDAQ:NSPR",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1433607/000149315226058330/form8-k.htm",
-        "https://www.globenewswire.com/news-release/2026/12/28/3427677/0/en/inspiremd-announces-fda-approval-of-original-cguard-carotid-stent-system-for-carotid-artery-stenting-cas-procedures.html",
-        "https://www.stocktitan.net/sec-filings/NSPR/10-q-inspire-md-inc-quarterly-earnings-report-7e5581472643.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Adoption clinique, remboursement, ventes et marges, rappel antérieur du CGuard Prime 135, consommation de trésorerie et dilution. Le marché estimé n'est pas une prévision de ventes. Vérifier la décision FDA originale, la relance commerciale et les liquidités après le financement de novembre."
     }
   ]
 }

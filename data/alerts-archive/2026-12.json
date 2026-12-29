@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-nspr-original-cguard-fda-cas-approval",
+      "published_at": "2026-12-28T13:00:00Z",
+      "title": "InspireMD : autorisation FDA du stent carotidien CGuard original",
+      "summary": "InspireMD annonce le 28 décembre à 08h00 ET l'autorisation FDA du CGuard original pour le stenting carotidien transfémoral (CAS), confirmée par le 8-K. Avec l'autorisation TCAR de novembre, le groupe estime pouvoir couvrir les deux segments d'un marché américain d'environ 75 000 interventions annuelles. Ce retour commercial peut soutenir les ventes, mais le chiffre d'affaires du T3 2026 n'était que de 2,242 M USD et le groupe a signalé un doute substantiel sur sa continuité d'exploitation dans son 10-Q.",
+      "priority": "high",
+      "ticker": "NASDAQ:NSPR",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1433607/000149315226058330/form8-k.htm",
+        "https://www.globenewswire.com/news-release/2026/12/28/3427677/0/en/inspiremd-announces-fda-approval-of-original-cguard-carotid-stent-system-for-carotid-artery-stenting-cas-procedures.html",
+        "https://www.stocktitan.net/sec-filings/NSPR/10-q-inspire-md-inc-quarterly-earnings-report-7e5581472643.html"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Adoption clinique, remboursement, ventes et marges, rappel antérieur du CGuard Prime 135, consommation de trésorerie et dilution. Le marché estimé n'est pas une prévision de ventes. Vérifier la décision FDA originale, la relance commerciale et les liquidités après le financement de novembre."
+    },
+    {
       "id": "2026-12-28-afri-al-nasr-acquisition-close",
       "published_at": "2026-12-28T12:01:00Z",
       "title": "Forafric : acquisition finalisée d'AL NASR au Maroc",
