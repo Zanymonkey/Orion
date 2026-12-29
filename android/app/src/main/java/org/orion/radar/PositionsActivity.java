@@ -33,6 +33,16 @@ public final class PositionsActivity extends Activity {
     private final java.util.concurrent.ExecutorService quoteWorker =
             java.util.concurrent.Executors.newSingleThreadExecutor();
     private boolean refreshing;
+    private boolean positionsVisible;
+    private LocalDate renderedUtcDay, renderedTaipeiDay;
+    private final android.os.Handler positionUi = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable positionClockTick = new Runnable() {
+        @Override public void run() {
+            if (!positionsVisible) return;
+            refreshPositionClock(Instant.now());
+            positionUi.postDelayed(this, 60_000);
+        }
+    };
     static final String TWSE_REFRESH_LABEL = "Actualiser cette clôture officielle TWSE";
 
     private static final String PILOT_SELECTION = "orion_position_pilot_selection";
@@ -144,7 +154,22 @@ public final class PositionsActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        positionsVisible = true;
         renderPositions();
+        positionUi.removeCallbacks(positionClockTick);
+        positionUi.postDelayed(positionClockTick, 60_000);
+    }
+
+    @Override protected void onPause() {
+        positionsVisible = false;
+        positionUi.removeCallbacks(positionClockTick);
+        super.onPause();
+    }
+
+    // Position validity uses either UTC or Taipei civil days; no network or writes here.
+    void refreshPositionClock(Instant now) {
+        if (!now.atZone(java.time.ZoneOffset.UTC).toLocalDate().equals(renderedUtcDay)
+                || !TwseDailyQuote.marketDate(now).equals(renderedTaipeiDay)) renderPositionsAt(now);
     }
 
     private EditText field(LinearLayout content, String hint, boolean numeric, int limit) {
@@ -269,13 +294,19 @@ public final class PositionsActivity extends Activity {
     }
 
     private void renderPositions() {
+        renderPositionsAt(Instant.now());
+    }
+
+    private void renderPositionsAt(Instant now) {
+        renderedUtcDay = now.atZone(java.time.ZoneOffset.UTC).toLocalDate();
+        renderedTaipeiDay = TwseDailyQuote.marketDate(now);
         saved.removeAllViews();
         for (String key : book.keys()) {
             try {
                 PositionBook.Position position = book.get(key);
                 if (position == null) continue;
                 TextView text = new TextView(this);
-                text.setText(snapshot(position));
+                text.setText(snapshot(position, now));
                 text.setTextIsSelectable(true);
                 saved.addView(text);
                 if (PositionBook.eligibleTwseRefresh(position)) {
@@ -289,7 +320,7 @@ public final class PositionsActivity extends Activity {
                             .setPositiveButton("Actualiser", (dialog, which) -> refreshTwse(position))
                             .show());
                     saved.addView(refresh);
-                    if (position.canConfirmTwseBasis(Instant.now())) {
+                    if (position.canConfirmTwseBasis(now)) {
                         Button basis = new Button(this);
                         basis.setText("Confirmer la base des seuils TWSE");
                         basis.setOnClickListener(v -> showTwseBasisConfirmation(position));
@@ -383,8 +414,7 @@ public final class PositionsActivity extends Activity {
         super.onDestroy();
     }
 
-    private static String snapshot(PositionBook.Position position) {
-        Instant now = Instant.now();
+    private static String snapshot(PositionBook.Position position, Instant now) {
         String text = position.asset().key() + " · " + position.quantity().toPlainString() + " unités"
                 + "\nEntrée " + position.entry().toPlainString() + " · Stop " + position.stop().toPlainString()
                 + " · Objectif " + position.target().toPlainString() + "\n" + position.status(now);

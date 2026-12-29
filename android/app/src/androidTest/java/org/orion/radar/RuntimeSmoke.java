@@ -1918,6 +1918,21 @@ public final class RuntimeSmoke extends Instrumentation {
             check(stored.quantity().equals(old.quantity()) && stored.stop().equals(old.stop()), "Existing position preserved");
             check(stored.twseBasisSession() == null && stored.unrealized(atNoonUtc(stored.quote().date())) == null,
                     "Association alone does not confirm the close");
+            var privatePrefs = context.getSharedPreferences("private_positions", Context.MODE_PRIVATE);
+            var beforePositionClock = privatePrefs.getAll();
+            checkUi(() -> {
+                PositionsActivity positions = (PositionsActivity) a;
+                View content = a.getWindow().getDecorView();
+                positions.refreshPositionClock(atNoonUtc(day.plusDays(5)));
+                check(containsText(content, "hors fenêtre de 4 jours")
+                                && findButton(content, "Confirmer la base des seuils TWSE") == null,
+                        "Open positions screen hides confirmation once the session expires");
+                positions.refreshPositionClock(atNoonUtc(day));
+                check(findButton(content, "Confirmer la base des seuils TWSE") != null,
+                        "Corrected date restores the explicit confirmation option");
+                positions.refreshPositionClock(Instant.now());
+            });
+            check(beforePositionClock.equals(privatePrefs.getAll()), "Clock-only refresh does not write positions");
             checkUi(() -> {
                 var dialog = ((PositionsActivity) a).showTwseBasisConfirmation(stored);
                 check(dialog.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).performClick(), "Cancel basis confirmation");
@@ -1938,6 +1953,23 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Confirmed numeric session displays P/L and a manual stop observation");
                 check(OrionWidget.body(context, 1).contains("1 stop"), "Consenting widget counts the confirmed observation");
             });
+            var confirmedBeforeClock = privatePrefs.getAll();
+            checkUi(() -> {
+                PositionsActivity positions = (PositionsActivity) a;
+                View content = a.getWindow().getDecorView();
+                positions.refreshPositionClock(atNoonUtc(day.plusDays(5)));
+                check(containsText(content, "hors fenêtre de 4 jours") && !containsText(content, "sous le stop")
+                                && containsText(content, "P/L à cette clôture"),
+                        "Stale saved close retains historical P/L but not a current threshold observation");
+                positions.refreshPositionClock(atNoonUtc(day.minusDays(1)));
+                check(containsText(content, "Date de clôture future ou invalide")
+                                && containsText(content, "P/L non affiché.") && !containsText(content, "sous le stop"),
+                        "Clock rollback suppresses P/L and threshold observation on the open screen");
+                positions.refreshPositionClock(Instant.now());
+                check(containsText(content, "sous le stop") && containsText(content, "P/L à cette clôture"),
+                        "Corrected date restores the confirmed historical observation");
+            });
+            check(confirmedBeforeClock.equals(privatePrefs.getAll()), "Clock-only refresh preserves confirmed position");
             check(book.get(asset.key()).status(atNoonUtc(day.plusDays(5))).contains("hors fenêtre de 4 jours"), "TWSE freshness expires");
             check(book.widgetSummary(atNoonUtc(day.plusDays(5))).contains("1 sans clôture récente"), "Widget suppresses stale TWSE observation");
         } finally {
