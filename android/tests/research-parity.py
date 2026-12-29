@@ -92,9 +92,11 @@ class ResearchParity(unittest.TestCase):
                 self.assert_numbers([actual], [reference_value])
         self.assertEqual(len(trades), len(expected["trades"]))
         for actual, trade in zip(trades, expected["trades"]):
-            opened, closed, pnl = actual.split(",")
+            opened, closed, pnl, units, entry, exit_price, reason = actual.split(",")
             self.assertEqual((opened, closed), (trade["opened"], trade["closed"]))
-            self.assert_numbers([pnl], [trade["pnl"]])
+            self.assertEqual(reason, trade["reason"])
+            self.assertEqual(float(units), trade["units"])
+            self.assert_numbers([pnl, entry, exit_price], [trade["pnl"], trade["entry"], trade["exit"]])
 
     def test_short_flat_and_candidate(self):
         fixture = test_backtest.BacktestTests()
@@ -107,6 +109,7 @@ class ResearchParity(unittest.TestCase):
             ((105.9, 125, 98, 110), (110, 111, 109, 110)),
             ((105.9, 125, 105, 120), (120, 121, 119, 120)),
             ((105.9, 107, 104, 106), (90, 92, 89, 91)),
+            ((105.9, 107, 104, 106), (130, 131, 129, 130)),
             ((105.9, 107, 104, 106), (106, 107, 105, 106)),
         ):
             with self.subTest(first=first, last=last):
