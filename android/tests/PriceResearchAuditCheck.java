@@ -33,10 +33,32 @@ public final class PriceResearchAuditCheck {
         for (double fee : new double[]{0, .001}) {
             var result = PriceResearch.backtest(bars, 10_000, .01, fee);
             check(result.trades().size() == 1, "Exactly one simulated closed trade");
-            check(!result.openPosition() && result.finalTrade() == null
-                    && PriceResearchAudit.describeFinalTrade(result.finalTrade(), "EUR").isEmpty(),
-                    "Closed execution cannot be reported as an open mark");
             var trade = result.trades().get(0);
+            var mark = result.finalTrade();
+            // The same-day stop fixture legitimately re-enters on the next bar.
+            // A closed trade and a DIFFERENT final open trade may coexist.
+            if (expected == PriceResearch.ExitReason.STOP) {
+                check(result.openPosition() && mark != null
+                        && trade.closed().equals(start.plusDays(60))
+                        && mark.opened().isAfter(trade.closed())
+                        && mark.opened().equals(start.plusDays(61))
+                        && mark.marked().equals(start.plusDays(61))
+                        && mark.units() == 9 && mark.entry() == 110 && mark.lastClose() == 110
+                        && mark.stop() == 99 && mark.target() == 132,
+                        "Same-day stop followed by a distinct next-session open trade");
+                double newCost = mark.units() * mark.entry() * (1 + fee);
+                double newValue = mark.units() * mark.lastClose() * (1 - fee);
+                check(mark.netValue() == newValue && mark.netPnl() == newValue - newCost
+                        && Math.abs(result.equityPath().get(result.equityPath().size() - 1)
+                            - (10_000 + trade.pnl() - newCost + newValue)) < 1e-10,
+                        "Final open mark reconciles with the earlier realized PnL and both fees");
+                check(PriceResearchAudit.describeFinalTrade(mark, "EUR").contains("Non réalisé"),
+                        "Re-entry is displayed as unrealized, not as the closed trade");
+            } else {
+                check(!result.openPosition() && mark == null
+                        && PriceResearchAudit.describeFinalTrade(mark, "EUR").isEmpty(),
+                        "Closed-only fixture has no phantom final open mark");
+            }
             double exit = switch (expected) {
                 case STOP_GAP -> last[0];
                 case TARGET_GAP, TARGET -> plan.target();
