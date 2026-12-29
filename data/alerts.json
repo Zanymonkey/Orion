@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:58:51Z",
+  "updated_at": "2026-12-29T11:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-29-broadcom-frore-liquidjet-xpu-cooling",
+      "published_at": "2026-12-29T10:51:00Z",
+      "title": "Broadcom et Frore Systems : refroidissement liquide personnalisé pour accélérateurs IA de plus de 3 kW",
+      "summary": "Communiqué de Frore Systems diffusé le 29 décembre : collaboration avec Broadcom pour adapter des plaques froides LiquidJet à la cartographie thermique de ses accélérateurs IA 3.5D XDSiP de plus de 3 000 W. Le refroidissement directement sur puce devient un facteur de conception, de fiabilité et de rendement énergétique. Signal industriel pour les échangeurs thermiques, pompes, circuits de refroidissement et fabricants de centres de données; concurrence entre architectures.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AVGO",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus-302975480.html",
+        "https://ces.vporoom.com/2026-12-29-Frore-Systems-Collaborates-with-Broadcom-to-Deliver-LiquidJet-to-Cool-Next-Generation-3-5D-AI-XPUs"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Aucun volume, montant, calendrier de déploiement ni exclusivité divulgués. Vérifier qualifications industrielles, performances en exploitation, rendements de fabrication et fiabilité. Le gain générique annoncé par Frore en tokens par watt n’est pas une mesure démontrée pour cet accélérateur."
+    },
+    {
+      "id": "2026-12-29-ihuman-q3-2026-revenue-users-operating-loss",
+      "published_at": "2026-12-29T10:19:00Z",
+      "title": "iHuman : recul des utilisateurs et passage en perte au troisième trimestre",
+      "summary": "Résultats non audités du trimestre clos le 30 septembre publiés le 29 décembre : CA de 192,3 M CNY contre 218,4 M (-12 % environ), utilisateurs actifs mensuels agrégés de 21,59 M contre 26,38 M (-18 % environ), perte opérationnelle de 21,8 M contre un bénéfice de 14,7 M CNY. La marge brute recule de 67 % à 61,8 %. La direction attribue le recul à la démographie chinoise et à une consommation plus prudente, tandis que les dépenses de développement augmentent. Signal de risque pour les produits éducatifs destinés aux enfants en Chine.",
+      "priority": "medium",
+      "ticker": "NYSE:IH",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/ihuman-inc-announces-third-quarter-2026-unaudited-financial-results-302975771.html",
+        "https://www.manilatimes.net/2026/12/29/tmt-newswire/pr-newswire/ihuman-inc-announces-third-quarter-2026-unaudited-financial-results/2498578"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Vérifier conversion des utilisateurs payants, rentabilité des nouveaux produits, flux de trésorerie et diversification internationale. Trésorerie et placements courts de 971,2 M CNY au 30 septembre; pas de preuve d’insolvabilité immédiate. Comparatifs 2025 retraités pour acquisition sous contrôle commun; indicateur d’utilisateurs non dédupliqué entre applications."
+    },
+    {
+      "id": "2026-12-29-restile-ceramics-bgcl-share-swap-allotment",
+      "published_at": "2026-12-29T10:08:00Z",
+      "title": "Restile Ceramics : attribution de 211,23 millions d’actions pour un échange de titres",
+      "summary": "Restile Ceramics confirme le 29 décembre l’attribution de 211 231 800 actions ordinaires à six bénéficiaires en échange de titres Bell Granito Ceramica (BGCL), conformément aux décisions de septembre et octobre. Les six bénéficiaires détiendront ensemble 68,25 % du capital après opération. Aucun apport de trésorerie correspondant à cette émission. L’exécution transforme la structure du capital et les droits économiques des actionnaires historiques; les actifs reçus pourraient modifier le périmètre industriel.",
+      "priority": "high",
+      "ticker": "BSE:515085",
+      "sources": [
+        "https://eqdoc.com/filing/515085-allotment-we-hereby-inform-you-that-pursuant-to-the-82414f2f6d3e",
+        "https://eqdoc.com/pdf/ann/7650332.pdf"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Vérifier la valorisation et les comptes de BGCL, les droits des minoritaires, le périmètre consolidé, les transactions liées et la liquidité. Dilution de la participation relative, sans présumer une destruction de valeur économique. Opération annoncée antérieurement; la nouveauté est l’attribution effective."
+    },
     {
       "id": "2026-12-29-aimtron-edge-ai-energy-industrial-orders-68-crore",
       "published_at": "2026-12-29T09:12:00Z",
@@ -704,50 +746,6 @@
       ],
       "horizon": "6 à 36 mois",
       "risks": "Aucun accord annoncé. Vérifier le conseil du 30 décembre, les modalités et le prix d'une éventuelle émission ou offre, les autorisations indiennes, les ratios de capital et le contentieux des obligations AT1. Risques de dilution, de non-réalisation et d'intégration."
-    },
-    {
-      "id": "2026-12-28-sanyo-shokai-fy2027-operating-profit-cut",
-      "published_at": "2026-12-28T02:00:00Z",
-      "title": "Sanyo Shokai : prévision de bénéfice opérationnel réduite de 66,7 %",
-      "summary": "Le 28 décembre à 11 h JST, le groupe japonais de prêt-à-porter a abaissé ses prévisions pour l'exercice clos fin février 2027 : chiffre d'affaires de 60 à 57 milliards JPY et bénéfice opérationnel de 2,1 à 0,7 milliard JPY. Le bénéfice net prévu reste de 4,02 milliards JPY grâce à une plus-value de cession de titres estimée entre 3,9 et 4,1 milliards JPY, prévue en janvier-février 2027. La météo défavorable a retardé les ventes automne-hiver. Risque sur la rentabilité récurrente et les stocks, signal sectoriel à corroborer.",
-      "priority": "high",
-      "ticker": "TSE:8011",
-      "sources": [
-        "https://www.release.tdnet.info/inbs/140120261225503895.pdf",
-        "https://s.minkabu.jp/news/4693758"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Prévisions non réalisées, dépendance à la plus-value non récurrente, météo, promotions et stocks. Vérifier la marge opérationnelle, les flux de trésorerie, la réalisation de la cession et les objectifs 2027-2028. Aucun effet sectoriel quantifié."
-    },
-    {
-      "id": "2026-12-28-snt-energy-yongin-hrsg-condenser-contract",
-      "published_at": "2026-12-28T00:00:00Z",
-      "title": "SNT Energy : contrat de 117,32 milliards KRW pour la centrale de Yongin",
-      "summary": "Contrat signé le 24 décembre et déclaré le 28 décembre 2026 à 08h54 KST par SNT Energy, puis confirmation de la déclaration de SNT Holdings rapportée à 09h00 KST (00h00 UTC), après la dernière vérification. Hyundai Engineering commande des chaudières de récupération de chaleur et des condenseurs pour la centrale de cogénération de Yongin en Corée du Sud. Montant hors taxes de 117,32 milliards KRW, soit 19,36 % du chiffre d'affaires consolidé 2025 de SNT Energy, échéance au 30 septembre 2030. Acompte prévu et paiements liés à l'avancement. Ce contrat renforce la visibilité du carnet de commandes et peut soutenir la demande de composants et prestations industrielles; aucun bénéfice ni chiffre d'affaires annuel additionnel garanti.",
-      "priority": "high",
-      "ticker": "KRX:100840",
-      "sources": [
-        "https://samara.kr/disclosure/20261228800037",
-        "https://www.gongsifactory.com/disclosures/22715/",
-        "https://m.fntoday.co.kr/news/articleView.html?idxno=411821",
-        "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=725565"
-      ],
-      "horizon": "12–48 mois",
-      "risks": "Montant et durée révisables selon l'avancement; vérifier marges, calendrier de livraison et de reconnaissance du chiffre d'affaires, encaissements, coûts des matières et capacité de production. Le montant total est pluriannuel et ne correspond pas à une hausse immédiate de 19,36 % des ventes. Les reproductions des déclarations concordent; accès direct aux originaux DART indisponible lors du contrôle."
-    },
-    {
-      "id": "2026-12-28-boj-december-opinions-ai-risk-rate-path",
-      "published_at": "2026-12-27T23:50:00Z",
-      "title": "Banque du Japon : nouveaux détails sur les divergences concernant les taux et le risque de ralentissement de l'IA",
-      "summary": "Le 28 décembre à 8 h 50 au Japon, la BoJ publie la synthèse des opinions de la réunion des 17–18 décembre. Plusieurs opinions soutiennent la poursuite du resserrement, mais d'autres mettent en avant la faiblesse de la consommation et le risque de stagnation des investissements américains en infrastructures IA. Une opinion envisage une baisse des taux si la reprise change de dynamique. Le taux de 1,50 % décidé le 18 décembre n'est pas modifié. Les coûts de financement en yens, les obligations japonaises, les banques, l'immobilier et les fournisseurs industriels liés à l'IA pourraient être affectés.",
-      "priority": "medium",
-      "sources": [
-        "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
-        "https://www.boj.or.jp/en/about/calendar/",
-        "https://www.investing.com/news/economy-news/bank-of-japan-to-raise-rates-to-31year-high-signal-more-hikes-5093498"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Opinions anonymisées, aucun engagement de nouvelle hausse ni de baisse. Vérifier les salaires, la consommation, le yen, les rendements obligataires japonais, les commandes IA et la réunion du 21–22 janvier 2027. Une hausse rapide des taux pourrait entraîner un débouclage de positions financées en yens; un ralentissement de l'IA pourrait au contraire freiner le resserrement."
     }
   ]
 }
