@@ -64,7 +64,16 @@ final class PriceResearchAudit {
         for (int i = trades.size() - 1; i >= trades.size() - shown; i--) {
             PriceResearch.Trade trade = trades.get(i);
             report.append("\n").append(trade.opened()).append(" → ").append(trade.closed())
-                    .append(" : ").append(price(trade.pnl())).append(" ").append(currency);
+                    .append(" : ").append(price(trade.pnl())).append(" ").append(currency)
+                    .append("\n  Quantité : ").append(price(trade.units()))
+                    .append(" · Entrée : ").append(price(trade.entry())).append(" ").append(currency)
+                    .append(" · Sortie : ").append(price(trade.exit())).append(" ").append(currency)
+                    .append(" · ").append(switch (trade.reason()) {
+                        case STOP_GAP -> "Stop franchi à l’ouverture (cours d’ouverture)";
+                        case TARGET_GAP -> "Objectif franchi à l’ouverture (prix limité à l’objectif)";
+                        case STOP -> "Stop touché en séance";
+                        case TARGET -> "Objectif touché en séance";
+                    });
         }
         if (shown < trades.size()) report.append("\nTrades plus anciens non affichés : ").append(trades.size() - shown);
         return report.toString();

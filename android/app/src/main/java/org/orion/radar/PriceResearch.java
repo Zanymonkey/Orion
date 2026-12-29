@@ -12,10 +12,13 @@ final class PriceResearch {
     record Bar(LocalDate date, double open, double high, double low, double close) {}
     record Indicators(double atr, double rsi, double sma20, double sma50, double sma200) {}
     record Plan(double entry, double stop, double target, double resistance) {}
-    record Trade(LocalDate opened, LocalDate closed, double pnl) {}
+    enum ExitReason { STOP_GAP, TARGET_GAP, STOP, TARGET }
+    record Trade(LocalDate opened, LocalDate closed, double pnl, double units, double entry,
+                 double exit, ExitReason reason) {}
+    private record Exit(double price, ExitReason reason) {}
     record Backtest(double performance, double benchmark, double drawdown, List<Trade> trades,
                     boolean openPosition, int observations, List<Double> equityPath) {}
-    private record Position(double units, double stop, double target, double cost, LocalDate opened) {}
+    private record Position(double units, double entry, double stop, double target, double cost, LocalDate opened) {}
 
     static void validate(List<Bar> bars) {
         if (bars == null) throw new IllegalArgumentException("Historique absent.");
@@ -171,17 +174,18 @@ final class PriceResearch {
                     if (units < 0 || units > 9_007_199_254_740_991d) throw new NumericRangeException();
                     if (units > 0) {
                         double cost = finite(units * bar.open() * (1 + fee));
-                        position = new Position(units, plan.stop(), plan.target(), cost, bar.date());
+                        position = new Position(units, bar.open(), plan.stop(), plan.target(), cost, bar.date());
                         cash -= cost;
                     }
                 }
             }
             if (position != null) {
-                double price = exitPrice(position, bar);
-                if (price > 0) {
-                    double proceeds = finite(position.units() * price * (1 - fee));
+                Exit exit = exit(position, bar);
+                if (exit != null) {
+                    double proceeds = finite(position.units() * exit.price() * (1 - fee));
                     cash = finite(cash + proceeds);
-                    trades.add(new Trade(position.opened(), bar.date(), proceeds - position.cost()));
+                    trades.add(new Trade(position.opened(), bar.date(), proceeds - position.cost(),
+                            position.units(), position.entry(), exit.price(), exit.reason()));
                     position = null;
                 }
             }
@@ -197,11 +201,11 @@ final class PriceResearch {
                 position != null, bars.size() - 60, Collections.unmodifiableList(equityPath));
     }
 
-    private static double exitPrice(Position position, Bar bar) {
-        if (bar.open() <= position.stop()) return bar.open();
-        if (bar.open() >= position.target()) return position.target();
-        if (bar.low() <= position.stop()) return position.stop();
-        if (bar.high() >= position.target()) return position.target();
-        return 0;
+    private static Exit exit(Position position, Bar bar) {
+        if (bar.open() <= position.stop()) return new Exit(bar.open(), ExitReason.STOP_GAP);
+        if (bar.open() >= position.target()) return new Exit(position.target(), ExitReason.TARGET_GAP);
+        if (bar.low() <= position.stop()) return new Exit(position.stop(), ExitReason.STOP);
+        if (bar.high() >= position.target()) return new Exit(position.target(), ExitReason.TARGET);
+        return null;
     }
 }

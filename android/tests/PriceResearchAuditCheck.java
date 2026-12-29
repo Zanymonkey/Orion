@@ -18,6 +18,39 @@ public final class PriceResearchAuditCheck {
         return bars;
     }
 
+    private static void execution(double[] first, double[] last, PriceResearch.ExitReason expected,
+                                  String reasonLabel) {
+        var bars = new ArrayList<PriceResearch.Bar>();
+        LocalDate start = LocalDate.of(2025, 1, 1);
+        for (int i = 0; i < 60; i++) {
+            double mid = 100 + i * .1;
+            bars.add(new PriceResearch.Bar(start.plusDays(i), mid, i == 0 ? 150 : mid + 1, mid - 1, mid));
+        }
+        var plan = PriceResearch.analyze(bars).candidate();
+        check(plan != null, "Execution fixture has a genuine candidate");
+        bars.add(new PriceResearch.Bar(start.plusDays(60), first[0], first[1], first[2], first[3]));
+        bars.add(new PriceResearch.Bar(start.plusDays(61), last[0], last[1], last[2], last[3]));
+        for (double fee : new double[]{0, .001}) {
+            var result = PriceResearch.backtest(bars, 10_000, .01, fee);
+            check(result.trades().size() == 1, "Exactly one simulated closed trade");
+            var trade = result.trades().get(0);
+            double exit = switch (expected) {
+                case STOP_GAP -> last[0];
+                case TARGET_GAP, TARGET -> plan.target();
+                case STOP -> plan.stop();
+            };
+            check(trade.reason() == expected && trade.entry() == first[0] && trade.exit() == exit
+                    && trade.units() == 14, "Execution reflects actual fill and whole-unit quantity");
+            double net = trade.units() * exit * (1 - fee) - trade.units() * first[0] * (1 + fee);
+            check(Math.abs(trade.pnl() - net) < 1e-10, "Net PnL still includes both fees");
+            String ledger = PriceResearchAudit.describeClosedTrades(result.trades(), "EUR");
+            check(ledger.contains(reasonLabel) && ledger.contains("Quantité : 14")
+                    && ledger.contains("Entrée : " + PriceResearchAudit.price(first[0]) + " EUR")
+                    && ledger.contains("Sortie : " + PriceResearchAudit.price(exit) + " EUR"),
+                    "Report shows exact execution details and reason");
+        }
+    }
+
     public static void main(String[] args) {
         var valid = PriceResearch.analyze(history(65, 1, true));
         check(valid.reason() == PriceResearch.CandidateReason.CANDIDATE && valid.candidate() != null,
@@ -74,18 +107,26 @@ public final class PriceResearchAuditCheck {
                 "No current risk distance from stale or raw series");
         LocalDate day = LocalDate.of(2025, 1, 1);
         check(PriceResearchAudit.describeClosedTrades(List.of(), "EUR").contains("aucun trade clôturé"), "Empty ledger");
-        var single = List.of(new PriceResearch.Trade(day, day, -1.25));
+        var single = List.of(new PriceResearch.Trade(day, day, -1.25, 1, 100, 98.75, PriceResearch.ExitReason.STOP));
         String one = PriceResearchAudit.describeClosedTrades(single, "TWD");
         check(one.contains("1 / 1") && one.contains("2025-01-01 → 2025-01-01 : -1,25 TWD")
                 && !one.contains("non affichés"), "Single closed trade, exact PnL and currency");
         var trades = new ArrayList<PriceResearch.Trade>();
-        for (int i = 0; i < 12; i++) trades.add(new PriceResearch.Trade(day.plusDays(i), day.plusDays(i), i - 2.0));
+        for (int i = 0; i < 12; i++) trades.add(new PriceResearch.Trade(day.plusDays(i), day.plusDays(i), i - 2.0, 1, 100, 98 + i, PriceResearch.ExitReason.TARGET));
         String ledger = PriceResearchAudit.describeClosedTrades(trades, "EUR");
         check(ledger.contains("10 / 12") && ledger.contains("Trades plus anciens non affichés : 2"), "Bounded ledger");
         check(ledger.contains("2025-01-03 → 2025-01-03 : 0 EUR") && !ledger.contains("2025-01-02")
                 && !ledger.contains("2025-01-01"), "Only latest ten, including flat trade");
         check(ledger.indexOf("2025-01-12") < ledger.indexOf("2025-01-03") && ledger.contains("frais inclus"), "Newest first, net PnL");
         check(trades.size() == 12 && trades.get(0).opened().equals(day), "No mutation of engine results");
+        execution(new double[]{105.9, 125, 98, 110}, new double[]{110, 111, 109, 110},
+                PriceResearch.ExitReason.STOP, "Stop touché en séance");
+        execution(new double[]{105.9, 125, 105, 120}, new double[]{120, 121, 119, 120},
+                PriceResearch.ExitReason.TARGET, "Objectif touché en séance");
+        execution(new double[]{105.9, 107, 104, 106}, new double[]{90, 92, 89, 91},
+                PriceResearch.ExitReason.STOP_GAP, "Stop franchi à l’ouverture");
+        execution(new double[]{105.9, 107, 104, 106}, new double[]{130, 131, 129, 130},
+                PriceResearch.ExitReason.TARGET_GAP, "Objectif franchi à l’ouverture");
         System.out.println("ORION_LOCAL_AUDIT_OK");
     }
 }
