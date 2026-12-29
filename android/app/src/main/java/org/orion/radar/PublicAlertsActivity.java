@@ -10,7 +10,12 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -23,6 +28,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     static final String SOURCES_PREFIX = "Sources de l’alerte : ";
     static final String HIDE_SOURCES = "Masquer les sources";
     private LinearLayout entries;
+    private EditText search;
     private SharedPreferences cache;
     private PublicAlertInbox.Bulletin renderedBulletin;
     private boolean renderedFailed;
@@ -49,11 +55,30 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         refresh.setText("Actualiser le bulletin");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
         root.addView(refresh);
+        search = new EditText(this);
+        search.setHint("Filtrer titres, résumés et codes");
+        search.setTextColor(Color.WHITE);
+        search.setHintTextColor(0xffaebdcc);
+        search.setSingleLine(true);
+        search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(RadarHeadlineSearch.MAX_QUERY)});
+        // Local search terms may be private: do not save or request personalized learning.
+        search.setImeOptions(search.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        search.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        search.setSaveEnabled(false);
+        root.setFocusableInTouchMode(true);
+        root.requestFocus();
+        root.addView(search);
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = PublicAlertInbox.prefs(this);
         setContentView(scroll);
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { render(); }
+            @Override public void afterTextChanged(Editable s) {}
+        });
     }
 
     @Override protected void onStart() {
@@ -109,7 +134,14 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         else if (bulletin.entries().size() == PublicAlertInbox.CACHE_LIMIT) {
             label(entries, "Les 50 alertes les plus récentes du bulletin sont affichées.");
         }
-        for (PublicAlertInbox.Entry e : bulletin.entries()) {
+        RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
+        var results = filter.select(bulletin.entries(), PublicAlertInbox.Entry::title,
+                e -> e.summary() + " " + String.join(" ", e.hints()));
+        if (filter.active()) {
+            label(entries, results.total() + " résultat(s) sur " + bulletin.entries().size() + " alertes en cache local.");
+            if (results.total() == 0) label(entries, "Aucune alerte correspondant à ce filtre dans la copie locale.");
+        }
+        for (PublicAlertInbox.Entry e : results.visible()) {
             String priority;
             switch (e.priority()) {
                 case "high": priority = "Priorité élevée"; break;
