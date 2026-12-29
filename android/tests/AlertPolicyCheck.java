@@ -30,6 +30,9 @@ public final class AlertPolicyCheck {
             String prefix = !optIn ? "Désactivées" : !system ? "Bloquées" : !channel ? "Canal" : !scheduled ? "Actualisation non" : "Activées";
             check(result.startsWith(prefix), "Delivery state " + mask);
         }
+        check(AlertPolicy.deliveryStatus(true, true, true, false).equals(
+                "Actualisation non planifiée : réessayer la planification des notifications"),
+                "A missing schedule directs existing consent to retry, not opt out");
         var cursor = AlertPolicy.cursor(since.toString(), published.toString(), now);
         check(cursor != null && cursor.since().equals(since) && cursor.seen().equals(published), "Preserve valid cursor");
         check(AlertPolicy.cursor(now.toString(), now.toString(), now) != null, "Initial cursor equality");

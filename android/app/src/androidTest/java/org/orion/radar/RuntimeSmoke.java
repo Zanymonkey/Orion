@@ -3171,7 +3171,36 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(root, "Priorité fictive A") && containsText(root, "Priorité fictive B")
                                 && containsText(root, "Niveau moyen fictif") && containsText(root, "Première alerte fictive"),
                         "The native bulletin retains priority and non-priority entries");
-                check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
+                check(containsText(root, "Dernière actualisation : état illisible")
+                                && !containsText(root, "Dernière actualisation en échec")
+                                && !containsText(root, "Planification de l’actualisation en échec"),
+                        "Initial corrupt marker appears as unreadable, not as a fetch or scheduling failure");
+            });
+            checkUi(() -> {
+                View root = screen.getWindow().getDecorView();
+                var savedCursor = notifyPrefs.getAll();
+                var savedBulletin = cache.getAll().get(PublicAlertInbox.KEY);
+                try {
+                    cache.edit().putString(PublicAlertInbox.ERROR, "schedule").apply();
+                    check(containsText(root, "Planification de l’actualisation en échec")
+                                    && !containsText(root, "Dernière actualisation en échec")
+                                    && containsText(root, "Priorité fictive A"),
+                            "Scheduling failure is distinguished from a failed fetch with cache retained");
+                    cache.edit().putInt(PublicAlertInbox.ERROR, 42).apply();
+                    check(containsText(root, "Dernière actualisation : état illisible")
+                                    && !containsText(root, "Dernière actualisation en échec")
+                                    && !containsText(root, "Planification de l’actualisation en échec")
+                                    && containsText(root, "Priorité fictive A"),
+                            "Unreadable diagnostic is distinct and does not hide the cached bulletin");
+                } finally {
+                    cache.edit().putString(PublicAlertInbox.ERROR, "fetch").apply();
+                }
+                check(savedBulletin.equals(cache.getAll().get(PublicAlertInbox.KEY))
+                                && savedCursor.equals(notifyPrefs.getAll())
+                                && containsText(root, "Dernière actualisation en échec")
+                                && !containsText(root, "Dernière actualisation : état illisible")
+                                && !containsText(root, "Planification de l’actualisation en échec"),
+                        "Diagnostic transitions preserve bulletin and consent");
             });
             var beforeFilter = cache.getAll();
             var beforeFilterNotifications = notifyPrefs.getAll();

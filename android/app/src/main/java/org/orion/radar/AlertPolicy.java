@@ -108,7 +108,7 @@ final class AlertPolicy {
         if (!optedIn) return "Désactivées dans ORION";
         if (!systemAllowed) return "Bloquées par les réglages Android";
         if (!channelAllowed) return "Canal de notification désactivé ou absent";
-        if (!scheduled) return "Actualisation non planifiée : désactiver puis réactiver l’option";
+        if (!scheduled) return "Actualisation non planifiée : réessayer la planification des notifications";
         return "Activées · actualisation planifiée par Android (délai variable)";
     }
 
