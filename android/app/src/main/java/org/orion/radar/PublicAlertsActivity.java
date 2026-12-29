@@ -31,7 +31,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     private EditText search;
     private SharedPreferences cache;
     private PublicAlertInbox.Bulletin renderedBulletin;
-    private boolean renderedFailed;
+    private String renderedFailure = "";
     private TextView freshnessLabel;
     private final Handler foreground = new Handler(Looper.getMainLooper());
     private final Runnable freshnessTick = new Runnable() {
@@ -111,8 +111,8 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     private void renderAt(Instant now, boolean freshnessOnly) {
         var snapshot = cache.getAll();
         PublicAlertInbox.Bulletin bulletin = PublicAlertInbox.cachedSnapshot(snapshot, now);
-        boolean failed = AlertPolicy.hasRefreshError(snapshot.get(PublicAlertInbox.ERROR));
-        if (freshnessOnly && failed == renderedFailed && Objects.equals(renderedBulletin, bulletin)) {
+        String failure = WidgetStatus.refreshFailureSuffix(snapshot.get(PublicAlertInbox.ERROR)).trim();
+        if (freshnessOnly && failure.equals(renderedFailure) && Objects.equals(renderedBulletin, bulletin)) {
             if (bulletin != null && freshnessLabel != null) {
                 String status = freshnessText(bulletin, now);
                 if (!status.contentEquals(freshnessLabel.getText())) freshnessLabel.setText(status);
@@ -121,10 +121,10 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         }
         // A clock correction can invalidate a previously visible future-dated bulletin.
         renderedBulletin = bulletin;
-        renderedFailed = failed;
+        renderedFailure = failure;
         freshnessLabel = null;
         entries.removeAllViews();
-        if (failed) label(entries, "Dernière actualisation en échec.");
+        if (!failure.isEmpty()) label(entries, failure + ".");
         if (bulletin == null) {
             label(entries, "Aucun bulletin disponible sur cet appareil.");
             return;

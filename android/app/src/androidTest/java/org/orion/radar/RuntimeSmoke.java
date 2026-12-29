@@ -3173,6 +3173,28 @@ public final class RuntimeSmoke extends Instrumentation {
                         "The native bulletin retains priority and non-priority entries");
                 check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
             });
+            checkUi(() -> {
+                View root = screen.getWindow().getDecorView();
+                var savedCursor = notifyPrefs.getAll();
+                var savedBulletin = cache.getAll().get(PublicAlertInbox.KEY);
+                try {
+                    cache.edit().putString(PublicAlertInbox.ERROR, "schedule").apply();
+                    check(containsText(root, "Planification de l’actualisation en échec")
+                                    && !containsText(root, "Dernière actualisation en échec")
+                                    && containsText(root, "Priorité fictive A"),
+                            "Scheduling failure is distinguished from a failed fetch with cache retained");
+                    cache.edit().putInt(PublicAlertInbox.ERROR, 42).apply();
+                    check(containsText(root, "Dernière actualisation : état illisible")
+                                    && containsText(root, "Priorité fictive A"),
+                            "Unreadable diagnostic is distinct and does not hide the cached bulletin");
+                } finally {
+                    cache.edit().putString(PublicAlertInbox.ERROR, "fetch").apply();
+                }
+                check(savedBulletin.equals(cache.getAll().get(PublicAlertInbox.KEY))
+                                && savedCursor.equals(notifyPrefs.getAll())
+                                && containsText(root, "Dernière actualisation en échec"),
+                        "Diagnostic transitions preserve bulletin and consent");
+            });
             var beforeFilter = cache.getAll();
             var beforeFilterNotifications = notifyPrefs.getAll();
             checkUi(() -> {
