@@ -387,6 +387,31 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static void checkWidgetClockRedraw(Context context) {
+        var count = new java.util.concurrent.atomic.AtomicInteger();
+        check(OrionWidget.handleClockChange(Intent.ACTION_TIME_CHANGED, count::incrementAndGet)
+                && count.get() == 1, "Clock correction redraws exactly once");
+        check(!OrionWidget.handleClockChange(null, count::incrementAndGet)
+                && !OrionWidget.handleClockChange(Intent.ACTION_TIMEZONE_CHANGED, count::incrementAndGet)
+                && !OrionWidget.handleClockChange(AppWidgetManager.ACTION_APPWIDGET_UPDATE, count::incrementAndGet)
+                && !OrionWidget.handleClockChange("org.orion.radar.NEXT", count::incrementAndGet)
+                && count.get() == 1, "Other widget actions do not enter clock-only routing");
+        var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
+        var cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
+        var beforeSettings = settings.getAll();
+        var beforeCache = cache.getAll();
+        JobScheduler scheduler = context.getSystemService(JobScheduler.class);
+        check(scheduler != null, "Job scheduler available");
+        var beforeJobs = new java.util.HashSet<Integer>();
+        for (var job : scheduler.getAllPendingJobs()) beforeJobs.add(job.getId());
+        // Direct receiver invocation; does not change the emulator clock or spoof a system broadcast.
+        new OrionWidget().onReceive(context, new Intent(Intent.ACTION_TIME_CHANGED));
+        var afterJobs = new java.util.HashSet<Integer>();
+        for (var job : scheduler.getAllPendingJobs()) afterJobs.add(job.getId());
+        check(beforeSettings.equals(settings.getAll()) && beforeCache.equals(cache.getAll())
+                && beforeJobs.equals(afterJobs), "Clock-only redraw preserves cache, consent and pending jobs");
+    }
+
     private static void checkWidgetSettingsIsolation(Context context) {
         var settings = context.getSharedPreferences(OrionWidget.SETTINGS, Context.MODE_PRIVATE);
         var cache = context.getSharedPreferences(OrionWidget.CACHE, Context.MODE_PRIVATE);
@@ -4696,6 +4721,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 checkCompactWidgetLayout(getTargetContext());
                 checkFxWidgetCache(getTargetContext());
                 checkWidgetSettingsIsolation(getTargetContext());
+                checkWidgetClockRedraw(getTargetContext());
             });
             // The public JobService uses the real clock and the same opt-in/attempt
             // preferences. A running job could reserve today's session while the

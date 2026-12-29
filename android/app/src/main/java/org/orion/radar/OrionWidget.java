@@ -167,7 +167,21 @@ public class OrionWidget extends AppWidgetProvider {
         e.apply();
     }
 
+    // A changed device clock can invalidate a previously fresh cached candidate.
+    // Re-render only: do not schedule network work, update consent or replay alerts.
+    static boolean handleClockChange(String action, Runnable redraw) {
+        if (!Intent.ACTION_TIME_CHANGED.equals(action)) return false;
+        redraw.run();
+        return true;
+    }
+
     @Override public void onReceive(Context c, Intent i) {
+        if (handleClockChange(i.getAction(), () -> {
+            try { renderAll(c); }
+            catch (RuntimeException unavailable) {
+                android.util.Log.w("ORION", "Widget clock redraw failed");
+            }
+        })) return;
         super.onReceive(c, i);
         if (!NEXT.equals(i.getAction())) return;
         advance(c, i.getIntExtra("id", -1));
