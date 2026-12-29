@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:58:51Z",
+  "updated_at": "2026-12-29T03:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-29-spmlinfra-powergrid-kalyanpur-gis-order",
+      "published_at": "2026-12-29T02:35:55Z",
+      "title": "SPML Infra : commande de 5,32 milliards INR pour un poste électrique haute tension",
+      "summary": "Le 29 décembre, une annonce BSE à 08 h 05 IST (03 h 35 en France), suivie d'un dépôt NSE, confirme une commande de POWERGRID de 532 crore INR, taxes comprises, pour un poste 400/220 kV à isolation gazeuse au Gujarat. Le projet doit contribuer au raccordement de 6,5 GW de renouvelables. Le montant représente environ 61 % du chiffre d'affaires opérationnel consolidé de l'exercice clos en mars 2026 (868,46 crore INR), comparaison indicative car la commande inclut les taxes et sera exécutée sur plusieurs périodes. Une autre commande POWERGRID de 186,41 crore INR avait été signalée en novembre. Signal favorable au carnet de commandes et à la demande de transformateurs, appareillage haute tension, ingénierie et contrôle qualité ; fournisseurs non identifiés.",
+      "priority": "high",
+      "ticker": "NSE:SPMLINFRA / BSE:500402",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SPMLINFRA_29122026081038_Press_Release.pdf",
+        "https://www.bsenexus.in/announcement/94e1974f-9eb7-4c2a-96bc-4da5a88e3110",
+        "https://www.icicidirect.com/research/equity/rapid-results/spml-infra-ltd",
+        "https://assets.spml.co.in/spml/media/press-releases/SPML_Infra_Strengthens_Financial_Performance_in_Q2_FY27_Revenue_Up_20.pdf"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Calendrier d'exécution, marge et modalités de paiement non communiqués dans le dépôt. Risques de retards, coûts des équipements, besoins en fonds de roulement et concentration des clients. Vérifier carnet de commandes actualisé, avances, sous-traitants, marges et flux de trésorerie. La commande ne constitue pas un chiffre d'affaires immédiatement acquis."
+    },
     {
       "id": "2026-12-29-mkr-asx-nzx-quotation-suspension",
       "published_at": "2026-12-29T01:07:00Z",
@@ -744,20 +760,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Enquêtes d'opinion, pas de commandes fermes ni de bénéfices réalisés; saisonnalité hivernale, coûts des intrants, demande intérieure, tarifs douaniers, concentration IA et cyclicité mémoire. Vérifier commandes, résultats T1 2027, investissements réels, exportations et défauts des sous-traitants."
-    },
-    {
-      "id": "2026-12-27-china-november-industrial-profits-slowdown",
-      "published_at": "2026-12-27T01:30:00Z",
-      "title": "Chine : net ralentissement des bénéfices industriels en novembre malgré la vigueur de l'électronique",
-      "summary": "Le Bureau national des statistiques chinois publie le 27 décembre à 09:30 heure de Pékin : bénéfices industriels de novembre +4,9 % sur un an, contre +20,1 % en octobre; cumul janvier-novembre +14,8 % contre +16,0 % à fin octobre. Sur onze mois, les bénéfices de l'électronique doublent et contribuent à hauteur de 10 points à la croissance totale; ceux de la fabrication de haute technologie progressent de 51,3 %, tandis que les services industriels d'électricité, chaleur, gaz et eau reculent de 17,6 %. La concentration des gains dans les chaînes technologiques renforce le signal IA observé avec SK hynix mais le ralentissement global signale une fragilité cyclique pour les exportateurs d'équipements, les métaux et les actifs chinois diversifiés. Les bénéfices ne mesurent pas directement les volumes de demande.",
-      "priority": "medium",
-      "sources": [
-        "https://www.stats.gov.cn/sj/sjjd/202612/t20261227_1966159.html",
-        "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261127_1965950.html",
-        "https://www.streetinsider.com/Reuters/China%27s%2Bindustrial%2Bprofits%2Brise%2B14.8%25%2Bin%2BJanuary-November/27514878.html"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Vérifier PMI de décembre, commandes à l'export, prix à la production, investissements IA et évolution des marges hors électronique. Risques de restrictions commerciales, surcapacités, effets de base et faiblesse de la demande intérieure. Statistiques couvrant les entreprises industrielles d'au moins 20 M CNY de chiffre d'affaires annuel; aucun signal direct sur les microentreprises ni prévision de rendement."
     }
   ]
 }
