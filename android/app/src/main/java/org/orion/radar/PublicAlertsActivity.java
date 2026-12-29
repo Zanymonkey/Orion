@@ -29,7 +29,8 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     static final String HIDE_SOURCES = "Masquer les sources";
     private LinearLayout entries;
     private EditText search;
-    private SharedPreferences cache;
+    private SharedPreferences cache, notificationPrefs;
+    private TextView notificationStatus;
     private PublicAlertInbox.Bulletin renderedBulletin;
     private String renderedFailure = "";
     private TextView freshnessLabel;
@@ -55,6 +56,13 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         refresh.setText("Actualiser le bulletin");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
         root.addView(refresh);
+        label(root, "Actualisation ponctuelle du bulletin ; ne modifie pas les notifications automatiques.");
+        notificationStatus = label(root, "");
+        Button home = new Button(this);
+        home.setText("Accueil ORION · réglages des notifications");
+        home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
+        root.addView(home);
         search = new EditText(this);
         search.setHint("Filtrer titres, résumés et codes");
         search.setTextColor(Color.WHITE);
@@ -73,6 +81,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = PublicAlertInbox.prefs(this);
+        notificationPrefs = LocalAlertNotifications.settings(this);
         setContentView(scroll);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -84,6 +93,8 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     @Override protected void onStart() {
         super.onStart();
         cache.registerOnSharedPreferenceChangeListener(this);
+        notificationPrefs.registerOnSharedPreferenceChangeListener(this);
+        renderNotificationStatus();
         render();
         foreground.removeCallbacks(freshnessTick);
         foreground.postDelayed(freshnessTick, 60_000);
@@ -92,20 +103,34 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
     @Override protected void onStop() {
         foreground.removeCallbacks(freshnessTick);
         cache.unregisterOnSharedPreferenceChangeListener(this);
+        notificationPrefs.unregisterOnSharedPreferenceChangeListener(this);
         super.onStop();
     }
 
     @Override public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        if (key == null || PublicAlertInbox.KEY.equals(key) || PublicAlertInbox.ERROR.equals(key)) render();
+        if (prefs == notificationPrefs) {
+            renderNotificationStatus();
+        } else if (key == null || PublicAlertInbox.KEY.equals(key) || PublicAlertInbox.ERROR.equals(key)) {
+            render();
+        }
     }
 
     private void render() {
         renderAt(Instant.now(), false);
     }
 
-    // Local display only: the timer neither fetches a bulletin nor evaluates notifications.
+    // Local display only: no fetch, scheduling, consent change or delivery.
     void refreshFreshness(Instant now) {
+        renderNotificationStatus();
         renderAt(now, true);
+    }
+
+    private void renderNotificationStatus() {
+        String status;
+        try { status = LocalAlertNotifications.status(this); }
+        catch (RuntimeException unavailable) { status = "État Android indisponible"; }
+        String text = "Notifications automatiques : " + status;
+        if (!text.contentEquals(notificationStatus.getText())) notificationStatus.setText(text);
     }
 
     private void renderAt(Instant now, boolean freshnessOnly) {

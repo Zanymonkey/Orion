@@ -3175,6 +3175,10 @@ public final class RuntimeSmoke extends Instrumentation {
                                 && !containsText(root, "Dernière actualisation en échec")
                                 && !containsText(root, "Planification de l’actualisation en échec"),
                         "Initial corrupt marker appears as unreadable, not as a fetch or scheduling failure");
+                check(containsText(root, "Notifications automatiques : ")
+                                && containsText(root, "Actualisation ponctuelle du bulletin")
+                                && findButton(root, "Accueil ORION · réglages des notifications") != null,
+                        "The widget destination exposes notification status and an explicit recovery route");
             });
             checkUi(() -> {
                 View root = screen.getWindow().getDecorView();
@@ -3204,6 +3208,23 @@ public final class RuntimeSmoke extends Instrumentation {
             });
             var beforeFilter = cache.getAll();
             var beforeFilterNotifications = notifyPrefs.getAll();
+            checkUi(() -> {
+                View root = screen.getWindow().getDecorView();
+                String savedSeen = notifyPrefs.getString("seen_publication", "");
+                check(!savedSeen.isEmpty(), "Existing notification cursor for the status fixture");
+                try {
+                    notifyPrefs.edit().putString("seen_publication", "invalid-fixture").apply();
+                    check(containsText(root, "Notifications automatiques : État local invalide")
+                                    && containsText(root, "Priorité fictive A"),
+                            "An invalid notification cursor is visible without hiding the bulletin");
+                } finally {
+                    notifyPrefs.edit().putString("seen_publication", savedSeen).apply();
+                }
+                check(!containsText(root, "Notifications automatiques : État local invalide")
+                                && beforeFilterNotifications.equals(notifyPrefs.getAll())
+                                && beforeFilter.equals(cache.getAll()),
+                        "Restored status reads consent without writing it or changing the bulletin");
+            });
             checkUi(() -> {
                 View root = screen.getWindow().getDecorView();
                 android.widget.EditText field = radarSearchField(root);
