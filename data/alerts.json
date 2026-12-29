@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:58:52Z",
+  "updated_at": "2026-12-29T09:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-aimtron-edge-ai-energy-industrial-orders-68-crore",
+      "published_at": "2026-12-29T09:12:00Z",
+      "title": "Aimtron Electronics : 680 millions INR de commandes dans l’IA embarquée et l’énergie",
+      "summary": "Le 29 décembre, Aimtron Electronics annonce plusieurs commandes clés en main auprès de clients indiens et internationaux pour l’IA en périphérie de réseau, l’énergie intelligente et les systèmes industriels, à exécuter sous douze mois. Le montant représente environ 9,3 % du carnet non exécuté au 30 septembre (7,333 milliards INR) et 30,3 % du chiffre d’affaires du dernier semestre (2,247 milliards INR). Ce semestre, le chiffre d’affaires avait augmenté de 83,3 % mais la marge EBITDA avait reculé de 24,6 % à 21,6 %. Signal de croissance pour l’électronique industrielle et la fabrication intégrée, sans garantie de maintien des marges.",
+      "priority": "medium",
+      "ticker": "NSE:AIMTRON",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/AIMTRON_29122026144207_Intimation_Bagging_of_Orders_29-12-2026.pdf",
+        "https://www.arfs.co.in/news?imp=1&src=nse",
+        "https://nsearchives.nseindia.com/corporate/AIMTRON_04112026215301_Intimation_Press_Release_04-11-2026.pdf"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Clients et ventilation des commandes non publiés; marges contractuelles, coûts des composants, capacité industrielle, délais et besoin en fonds de roulement à vérifier. Liquidité boursière du segment PME et risque de valorisation. Vérifier les encaissements et la conversion en chiffre d’affaires."
+    },
+    {
+      "id": "2026-12-29-solarinds-defence-export-orders-3400-crore",
+      "published_at": "2026-12-29T09:03:00Z",
+      "title": "Solar Industries India : 34 milliards INR de commandes à l’export dans la défense",
+      "summary": "Le 29 décembre, Solar Industries India et sa filiale annoncent des commandes internationales de produits de défense de 34 milliards INR, livrables sur cinq ans. Le carnet de commandes annoncé le 3 novembre atteignait 201,78 milliards INR : le nouveau montant équivaut à environ 16,8 % de cette référence historique, sans présumer du carnet actuel. Le chiffre d’affaires semestriel avait progressé de 70 % sur un an. Ces commandes renforcent la visibilité commerciale et signalent une demande internationale soutenue pour les industriels indiens de défense. Effets indirects possibles sur la sous-traitance industrielle et les besoins en capacités de production.",
+      "priority": "high",
+      "ticker": "NSE:SOLARINDS",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SOLARINDS_29122026143843_order3400crsd.pdf",
+        "https://earningscanvas.in/announcements?category=orders",
+        "https://nsearchives.nseindia.in/corporate/SOLARINDS_03112026142931_Press_Release_sdcs.pdf"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Identité des clients, nature précise des produits, marges et échéancier de facturation non communiqués. Vérifier les autorisations d’exportation, les investissements, le besoin en fonds de roulement et la conversion des commandes en trésorerie. La valeur totale n’est pas un chiffre d’affaires annuel garanti."
+    },
     {
       "id": "2026-12-29-nissan-us-recall-sentra-kicks-camera-software",
       "published_at": "2026-12-29T08:12:00Z",
@@ -718,37 +748,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Opinions anonymisées, aucun engagement de nouvelle hausse ni de baisse. Vérifier les salaires, la consommation, le yen, les rendements obligataires japonais, les commandes IA et la réunion du 21–22 janvier 2027. Une hausse rapide des taux pourrait entraîner un débouclage de positions financées en yens; un ralentissement de l'IA pourrait au contraire freiner le resserrement."
-    },
-    {
-      "id": "2026-12-27-us-chip-export-bill-no-signature-no-veto-intent",
-      "published_at": "2026-12-27T21:39:00Z",
-      "title": "États-Unis–Chine : Trump annonce qu'il laissera avancer la loi sur les exportations de puces sans la signer",
-      "summary": "Le 27 décembre à 21 h 39 UTC, Reuters rapporte que Donald Trump ne compte plus signer le texte S.6088, mais annonce qu'il le laissera avancer sans signature. Bloomberg corrobore à 21 h 40 UTC. Le texte adopté par le Congrès prévoit un encadrement plus strict des exportations de puces avancées, de certains accès cloud et des équipements de fabrication. Le changement de position publique, après la promesse de signature du 24 décembre, ne constitue ni un veto ni une nouvelle restriction déjà applicable. Si le texte entre en vigueur, Nvidia et AMD pourraient subir des contraintes commerciales supplémentaires; ASML, Applied Materials, Lam Research et leurs sous-traitants pourraient être affectés par l'harmonisation des restrictions. Des représailles chinoises sur les matières stratégiques restent possibles. La substitution industrielle et la conformité export pourraient créer des débouchés conditionnels.",
-      "priority": "high",
-      "ticker": "NVDA / AMD / ASML / AMAT / LRCX",
-      "sources": [
-        "https://www.investing.com/news/politics-news/trump-says-he-will-let-exportcontrol-bill-become-law-without-his-signature-5104212",
-        "https://news.bloomberglaw.com/ip-law/trump-signals-hell-allow-china-chip-restrictions-to-take-effect",
-        "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
-        "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill",
-        "https://www.axios.com/2026/12/25/china-us-chips-rare-earths"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Entrée en vigueur non confirmée; intention présidentielle susceptible de changer; vérifier statut législatif, calendrier des règles BIS, périmètre des licences, réponses chinoises et des pays alliés, exposition des ventes et commandes des équipementiers. Aucun effet financier chiffré ni réaction de marché confirmé. Le 24 décembre, l'issue législative était déjà anticipée; la nouveauté est le revirement politique sans veto annoncé."
-    },
-    {
-      "id": "2026-12-27-us-iran-direct-talks-iranian-source",
-      "published_at": "2026-12-27T20:25:00Z",
-      "title": "États-Unis–Iran : proposition de négociations directes corroborée, sans réponse de Téhéran",
-      "summary": "Le 27 décembre à 20:25 UTC, Reuters publie une dépêche détaillée citant un haut responsable iranien : Washington a proposé des discussions directes début décembre, sans réponse de Téhéran à ce stade. Axios avait obtenu une copie du message daté du 5 décembre, qui exclut un allègement immédiat des sanctions et du blocus. La corroboration renforce la crédibilité de l'ouverture diplomatique, sans établir de négociations effectives. Une désescalade pourrait réduire les primes de risque sur le Brent, le WTI, le GNL, le fret et les assurances maritimes et les coûts des industries importatrices; un échec maintiendrait les tensions sur l'offre et les risques inflationnistes.",
-      "priority": "medium",
-      "sources": [
-        "https://new.streetinsider.com/Reuters/US%2Basked%2BIran%2Bfor%2Bdirect%2Btalks%2C%2Bsays%2Bsenior%2BIranian%2Bofficial/27514936.html",
-        "https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks",
-        "https://www.investing.com/news/world-news/iran-says-no-serious-negotiation-process-with-us-underway-5093420"
-      ],
-      "horizon": "3 à 24 mois",
-      "risks": "Source iranienne anonyme; absence de confirmation officielle américaine et de réponse iranienne; désaccords nucléaires et sécuritaires; vérifier calendrier de discussions, sanctions, trafic maritime à Ormuz et volumes exportés. Aucun changement de flux confirmé."
     }
   ]
 }

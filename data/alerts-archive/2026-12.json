@@ -2,6 +2,37 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-27-us-chip-export-bill-no-signature-no-veto-intent",
+      "published_at": "2026-12-27T21:39:00Z",
+      "title": "États-Unis–Chine : Trump annonce qu'il laissera avancer la loi sur les exportations de puces sans la signer",
+      "summary": "Le 27 décembre à 21 h 39 UTC, Reuters rapporte que Donald Trump ne compte plus signer le texte S.6088, mais annonce qu'il le laissera avancer sans signature. Bloomberg corrobore à 21 h 40 UTC. Le texte adopté par le Congrès prévoit un encadrement plus strict des exportations de puces avancées, de certains accès cloud et des équipements de fabrication. Le changement de position publique, après la promesse de signature du 24 décembre, ne constitue ni un veto ni une nouvelle restriction déjà applicable. Si le texte entre en vigueur, Nvidia et AMD pourraient subir des contraintes commerciales supplémentaires; ASML, Applied Materials, Lam Research et leurs sous-traitants pourraient être affectés par l'harmonisation des restrictions. Des représailles chinoises sur les matières stratégiques restent possibles. La substitution industrielle et la conformité export pourraient créer des débouchés conditionnels.",
+      "priority": "high",
+      "ticker": "NVDA / AMD / ASML / AMAT / LRCX",
+      "sources": [
+        "https://www.investing.com/news/politics-news/trump-says-he-will-let-exportcontrol-bill-become-law-without-his-signature-5104212",
+        "https://news.bloomberglaw.com/ip-law/trump-signals-hell-allow-china-chip-restrictions-to-take-effect",
+        "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+        "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill",
+        "https://www.axios.com/2026/12/25/china-us-chips-rare-earths"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Entrée en vigueur non confirmée; intention présidentielle susceptible de changer; vérifier statut législatif, calendrier des règles BIS, périmètre des licences, réponses chinoises et des pays alliés, exposition des ventes et commandes des équipementiers. Aucun effet financier chiffré ni réaction de marché confirmé. Le 24 décembre, l'issue législative était déjà anticipée; la nouveauté est le revirement politique sans veto annoncé."
+    },
+    {
+      "id": "2026-12-27-us-iran-direct-talks-iranian-source",
+      "published_at": "2026-12-27T20:25:00Z",
+      "title": "États-Unis–Iran : proposition de négociations directes corroborée, sans réponse de Téhéran",
+      "summary": "Le 27 décembre à 20:25 UTC, Reuters publie une dépêche détaillée citant un haut responsable iranien : Washington a proposé des discussions directes début décembre, sans réponse de Téhéran à ce stade. Axios avait obtenu une copie du message daté du 5 décembre, qui exclut un allègement immédiat des sanctions et du blocus. La corroboration renforce la crédibilité de l'ouverture diplomatique, sans établir de négociations effectives. Une désescalade pourrait réduire les primes de risque sur le Brent, le WTI, le GNL, le fret et les assurances maritimes et les coûts des industries importatrices; un échec maintiendrait les tensions sur l'offre et les risques inflationnistes.",
+      "priority": "medium",
+      "sources": [
+        "https://new.streetinsider.com/Reuters/US%2Basked%2BIran%2Bfor%2Bdirect%2Btalks%2C%2Bsays%2Bsenior%2BIranian%2Bofficial/27514936.html",
+        "https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks",
+        "https://www.investing.com/news/world-news/iran-says-no-serious-negotiation-process-with-us-underway-5093420"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Source iranienne anonyme; absence de confirmation officielle américaine et de réponse iranienne; désaccords nucléaires et sécuritaires; vérifier calendrier de discussions, sanctions, trafic maritime à Ormuz et volumes exportés. Aucun changement de flux confirmé."
+    },
+    {
       "id": "2026-12-27-saudi-electricity-infrastructure-houthi-confirmation",
       "published_at": "2026-12-27T19:24:00Z",
       "title": "Arabie saoudite : nouvelle confirmation d’une attaque contre le réseau électrique",
