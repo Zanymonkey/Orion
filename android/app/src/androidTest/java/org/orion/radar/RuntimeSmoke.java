@@ -3105,6 +3105,40 @@ public final class RuntimeSmoke extends Instrumentation {
                         "The native bulletin retains priority and non-priority entries");
                 check(containsText(root, "Dernière actualisation en échec"), "Offline error appears on screen");
             });
+            var beforeFilter = cache.getAll();
+            var beforeFilterNotifications = notifyPrefs.getAll();
+            checkUi(() -> {
+                View root = screen.getWindow().getDecorView();
+                android.widget.EditText field = radarSearchField(root);
+                check(field != null && !field.isSaveEnabled()
+                                && field.getImportantForAutofill() == View.IMPORTANT_FOR_AUTOFILL_NO
+                                && (field.getImeOptions() & android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0,
+                        "Local alert filter uses private input settings");
+                field.setText("PRIORITE FICTIVE A xbru:ef");
+                check(containsText(root, "1 résultat(s) sur 5 alertes en cache local")
+                                && containsText(root, "Priorité fictive A")
+                                && !containsText(root, "Priorité fictive B")
+                                && containsText(root, "Dernière actualisation en échec")
+                                && findButton(root, PublicAlertsActivity.VERIFY_PREFIX + "XBRU:EF") != null,
+                        "Local filter combines title and code while preserving status and explicit verification");
+                ((PublicAlertsActivity) screen).refreshFreshness(now.plusSeconds(49 * 3600));
+                check(containsText(root, "Dernier bulletin enregistré : Périmé")
+                                && containsText(root, "1 résultat(s) sur 5 alertes en cache local")
+                                && !containsText(root, "Priorité fictive B"),
+                        "Freshness change does not reset local filter");
+                ((PublicAlertsActivity) screen).refreshFreshness(now);
+                field.setText("absent-alert-fixture");
+                check(containsText(root, "0 résultat(s) sur 5 alertes en cache local")
+                                && containsText(root, "Aucune alerte correspondant à ce filtre")
+                                && !containsText(root, "Aucun bulletin disponible sur cet appareil"),
+                        "No match is distinct from an absent bulletin");
+                field.setText("");
+                check(containsText(root, "Priorité fictive A") && containsText(root, "Priorité fictive B"),
+                        "Clearing filter restores the local bulletin");
+            });
+            check(beforeFilter.equals(cache.getAll()) && beforeFilterNotifications.equals(notifyPrefs.getAll())
+                            && manager.getActiveNotifications().length == 0,
+                    "Local alert filtering does not write cache, consume cursor or post notifications");
             checkAlertSources(screen, now);
             LocalAssetRegistry lookupRegistry = localRegistryFixture();
             ActivityMonitor lookup = addMonitor(AssetSearchActivity.class.getName(), null, false);
