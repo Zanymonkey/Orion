@@ -28,6 +28,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private SharedPreferences cache;
     private LinearLayout entries;
     private EditText search;
+    private ScrollView scroll;
     private int page;
     private List<String> renderedStatus = List.of();
     private final Handler foreground = new Handler(Looper.getMainLooper());
@@ -40,7 +41,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        ScrollView scroll = new ScrollView(this);
+        scroll = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
@@ -155,19 +156,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             int start = page * RadarHeadlineSearch.MAX_VISIBLE;
             int end = start + results.visible().size();
             label(entries, "Titres " + (start + 1) + " à " + end + " sur " + results.total());
-            LinearLayout navigation = new LinearLayout(this);
-            navigation.setOrientation(LinearLayout.HORIZONTAL);
-            Button previous = new Button(this);
-            previous.setText("Page précédente");
-            previous.setEnabled(page > 0);
-            previous.setOnClickListener(v -> { page--; render(); });
-            navigation.addView(previous, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            Button next = new Button(this);
-            next.setText("Page suivante");
-            next.setEnabled(end < results.total());
-            next.setOnClickListener(v -> { page++; render(); });
-            navigation.addView(next, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            entries.addView(navigation);
+            addPageControls(end, results.total(), false);
         }
         for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
@@ -182,6 +171,31 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
                 entries.addView(link);
             }
         }
+        if (results.total() > RadarHeadlineSearch.MAX_VISIBLE)
+            addPageControls(page * RadarHeadlineSearch.MAX_VISIBLE + results.visible().size(), results.total(), true);
+    }
+
+    private void addPageControls(int end, int total, boolean bottom) {
+        String suffix = bottom ? " (bas de page)" : "";
+        LinearLayout navigation = new LinearLayout(this);
+        navigation.setOrientation(LinearLayout.HORIZONTAL);
+        Button previous = new Button(this);
+        previous.setText("Page précédente" + suffix);
+        previous.setEnabled(page > 0);
+        previous.setOnClickListener(v -> movePage(-1));
+        navigation.addView(previous, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        Button next = new Button(this);
+        next.setText("Page suivante" + suffix);
+        next.setEnabled(end < total);
+        next.setOnClickListener(v -> movePage(1));
+        navigation.addView(next, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        entries.addView(navigation);
+    }
+
+    private void movePage(int delta) {
+        page = Math.max(0, page + delta);
+        render();
+        scroll.scrollTo(0, 0);
     }
 
     private void open(AlertSourceLink source) {
