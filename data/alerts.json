@@ -1,7 +1,63 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:58:51Z",
+  "updated_at": "2026-12-29T07:59:00Z",
   "alerts": [
+    {
+      "id": "2026-12-29-block-energy-project-iii-farmout-signed",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Block Energy : accord signé pour financer le projet gazier III en Géorgie",
+      "summary": "Block Energy signe un accord avec Beijing Pansoul prévoyant jusqu'à 75 M USD de dépenses de projet, dont 13 M USD d'engagement ferme à garantir par une banque, et 62 M USD conditionnels ou optionnels. À la clôture, Block conserve au moins 49 % et le rôle d'opérateur. Les travaux de forage sont visés à mi-2027. Le financement par partenaire réduit le besoin de capitaux propres et pourrait diversifier l'approvisionnement gazier géorgien; les ressources contingentes ne constituent pas des réserves prouvées.",
+      "priority": "high",
+      "ticker": "AIM:BLOE",
+      "sources": [
+        "https://www.lse.co.uk/rns/BLOE/block-energy-farmout-of-project-iii-rwhp513mwtocnde.html",
+        "https://mfn.se/a/block-energy/farmout-of-project-iii"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Clôture soumise aux autorisations géorgiennes et chinoises et à la remise de la garantie bancaire; 62 M USD non fermes. Vérifier clôture, garantie, résultats des forages, coûts, débouchés et calendrier de production."
+    },
+    {
+      "id": "2026-12-29-getech-globe-renewal-fy26-revenue-ahead",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Getech : contrat récurrent renforcé et chiffre d'affaires supérieur aux attentes",
+      "summary": "Getech annonce le renouvellement sur cinq ans de son abonnement Globe auprès d'un producteur asiatique de pétrole et gaz à participation publique, pour environ 2,4 M GBP. Le revenu annualisé du contrat progresse de 53 %, à comptabiliser dès FY2027. Le chiffre d'affaires FY2026 est attendu à 5,6 M GBP contre 5,3 M GBP d'attentes de marché citées par la société. Ce contrat améliore la visibilité du fournisseur de données géoscientifiques et constitue un signal de demande pour les outils d'exploration.",
+      "priority": "medium",
+      "ticker": "AIM:GTC",
+      "sources": [
+        "https://www.lse.co.uk/rns/GTC/major-globe-renewal-and-fy26-trading-ahead-4fvdml2s10vey0l.html",
+        "https://www.investegate.co.uk/index.php/announcement/rns/getech-group--gtc/major-globe-renewal-and-fy26-trading-ahead/9944926"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Chiffre d'affaires prévisionnel non audité, concentration clients, budgets d'exploration, trésorerie et marges inconnues à date. Vérifier résultats annuels, conversion en liquidités, rentabilité et revenu récurrent."
+    },
+    {
+      "id": "2026-12-29-griffin-mining-caijiaying-zone-ii-safety-approval",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Griffin Mining : autorisation minière majeure à Caijiaying",
+      "summary": "Le 29 décembre, Griffin annonce l'autorisation de sécurité de la zone II délivrée le 24 décembre par le régulateur du Hebei. Les zones II et III sont réunies sous une autorisation de production de 1,5 Mt/an. La cadence actuelle reste de 0,5 Mt/an en raison des contraintes de stockage des résidus. La réouverture de TSF4, attendue début 2027 mais non acquise, pourrait permettre de tripler cette cadence, améliorant l'utilisation des actifs et l'offre de zinc, plomb et argent.",
+      "priority": "high",
+      "ticker": "AIM:GFM",
+      "sources": [
+        "https://www.lse.co.uk/rns/GFM/zone-ii-safety-facility-approval-granted-v3g97es7yezrn0l.html",
+        "https://www.investegate.co.uk/announcement/rns/griffin-mining-ltd---gfm/zone-ii-safety-facility-approval-granted/9944858"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Autorisation TSF4 encore nécessaire, risques environnementaux et de sécurité, montée en cadence, teneurs et cours des métaux. Vérifier décision réglementaire, volumes réels, coûts et résultats annuels."
+    },
+    {
+      "id": "2026-12-29-patria-private-equity-trust-portfolio-disposal-180m",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Patria Private Equity Trust : cession de participations de 180 M GBP",
+      "summary": "Le fonds coté annonce la vente partielle de 21 intérêts dans des fonds matures pour environ 180 M GBP, représentant 16 % de la valeur du portefeuille à fin juin. Environ 78 % du prix doit être payé à la clôture, avec décote estimée de 15 % sur la valeur actualisée des actifs cédés. Environ 50 M GBP d'engagements non appelés seraient libérés. La transaction pourrait réduire l'endettement et faciliter les rachats d'actions et nouveaux investissements, tout en matérialisant une décote sur les actifs privés.",
+      "priority": "medium",
+      "ticker": "LSE:PPET",
+      "sources": [
+        "https://www.lse.co.uk/rns/163180m-portfolio-disposal-a06e2jkqrpjh3ve.html",
+        "https://www.investegate.co.uk/index.php/announcement/rns/patria-private-equity-trust--ppet/-180m-portfolio-disposal/9944859"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Clôture attendue au 31 décembre sous conditions; solde différé, valorisations non cotées incertaines, décote boursière potentiellement durable. Vérifier encaissement, dette nette, valeur liquidative et allocation effective du capital."
+    },
     {
       "id": "2026-12-29-russia-manufacturing-pmi-december-rebound",
       "published_at": "2026-12-29T06:03:00Z",
@@ -693,66 +749,6 @@
       ],
       "horizon": "3–24 mois",
       "risks": "Vérifier l’ampleur des dégâts, la continuité électrique, les déclarations des opérateurs, les flux pétroliers et les primes d’assurance. Les revendications supplémentaires ne sont pas corroborées et aucune perte financière n’est chiffrée. Une désescalade réduirait la prime de risque."
-    },
-    {
-      "id": "2026-12-27-us-somalia-remittance-ban-proposal",
-      "published_at": "2026-12-27T17:11:00Z",
-      "title": "Somalie : projet américain d'interdiction des transferts d'argent des particuliers",
-      "summary": "Le 27 décembre 2026, le président américain annonce un futur décret visant les transferts d'argent des États-Unis vers la Somalie (Bloomberg à 17 h 11 UTC, Reuters à 17 h 26 UTC). Aucun décret publié ni date d'application confirmés à ce stade. Selon le rapport annuel 2025 de la Banque centrale de Somalie, les transferts individuels de toutes origines atteignaient 3,134 milliards USD, soit 24 % du PIB. Une restriction effective pourrait réduire les revenus des ménages, la consommation, les volumes des opérateurs de transfert et la liquidité en devises, avec des effets indirects sur les importateurs et les PME. La part américaine n'est pas établie; aucun impact financier sur une société cotée n'est quantifiable.",
-      "priority": "medium",
-      "sources": [
-        "https://news.bloomberglaw.com/banking-law/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia",
-        "https://www.investing.com/news/world-news/trump-seeks-to-ban-somalis-from-sending-money-from-us-to-somalia-5104205",
-        "https://www.aa.com.tr/en/americas/trump-vows-to-halt-remittances-from-us-to-somalia/4172672",
-        "https://centralbank.gov.so/wp-content/uploads/2026/11/CBS-Annual-Report-2025-1.pdf"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Projet annoncé, non mesure en vigueur. Vérifier décret signé, périmètre exact, exemptions humanitaires et commerciales, date d'application, contestations judiciaires, part des transferts provenant des États-Unis et exposition réelle des opérateurs. Risques de contraction de la consommation, de tensions de liquidité et de fragilisation des ménages. Les allégations générales de détournement avancées par le président ne sont pas étayées dans la dépêche Reuters."
-    },
-    {
-      "id": "2026-12-27-ukraine-domestic-missile-industrial-autonomy",
-      "published_at": "2026-12-27T15:05:00Z",
-      "title": "Ukraine : jalon annoncé dans l’autonomie industrielle de défense",
-      "summary": "Le 27 décembre 2026, Reuters publie à 15 h 05 UTC une déclaration du président ukrainien selon laquelle l’Ukraine a pour la première fois mené avec succès une opération en Russie en utilisant exclusivement ses capacités nationales de missiles. Des médias ukrainiens avaient relayé cette déclaration plus tôt dans la journée. Il s’agit d’un signal de maturité industrielle annoncé, et non d’une validation indépendante des résultats opérationnels. À moyen terme, la montée en capacité locale pourrait réduire certaines dépendances aux importations de systèmes complets et réorienter les dépenses vers les composants électroniques, la production, la maintenance et les partenariats industriels européens. Aucune commande, capacité de production ou incidence financière sur un émetteur coté n’est confirmée.",
-      "priority": "medium",
-      "sources": [
-        "https://www.streetinsider.com/Reuters/Ukraine%2Bstrikes%2BRussia%2Busing%2Bonly%2Bdomestic%2Bmissiles%2Bfor%2Bfirst%2Btime%2C%2BZelenskiy%2Bsays/27514915.html",
-        "https://www.pravda.com.ua/eng/news/2026/12/27/8069607/",
-        "https://www.ukrinform.net/rubric-ato/4199355-ukraines-own-ballistic-missiles-strike-russian-military-facility-for-first-time-zelensky.html"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Déclaration d’une partie au conflit, résultats opérationnels non vérifiés indépendamment; volumes, coûts, cadence industrielle, financement, contrats et dépendances aux composants étrangers inconnus. Surveiller les budgets, contrats publics, capacités de production confirmées et partenariats européens, ainsi que l’évolution du conflit. Le timestamp correspond à la dépêche Reuters nouvellement publiée et non à la première diffusion locale."
-    },
-    {
-      "id": "2026-12-27-bank-of-israel-yaron-early-departure",
-      "published_at": "2026-12-27T13:05:00Z",
-      "title": "Israël : départ anticipé du gouverneur de la banque centrale Amir Yaron",
-      "summary": "Le 27 décembre 2026, la Banque d’Israël confirme la décision du gouverneur Amir Yaron de quitter son poste près de deux ans avant la fin prévue de son second mandat, en décembre 2028. Il restera si nécessaire jusqu’à fin mars 2027 pour assurer la transition. Reuters confirme la publication de sa lettre à 14 h 05 CET; des médias locaux ont relayé la nouvelle plus tôt. Yaron rappelle les pressions politiques subies pendant la guerre et la nécessité de préserver l’indépendance monétaire. Le changement de gouvernance pourrait modifier les anticipations de taux et les primes de risque sur les obligations souveraines et le shekel, avec effets indirects sur les banques, le crédit immobilier et le coût de financement des entreprises. Une perte de crédibilité pourrait accentuer la volatilité; une succession crédible limiterait ce risque. Aucun changement de taux ni de politique monétaire n’est annoncé.",
-      "priority": "medium",
-      "sources": [
-        "https://www.boi.org.il/publications/pressreleases/27-12-2026b/",
-        "https://www.streetinsider.com/Reuters/Israel%27s%2Bbank%2Bgovernor%2BAmir%2BYaron%2Bresigns%2B-%2Bstatement/27514910.html",
-        "https://www.jpost.com/israel-news/article-919494",
-        "https://www.calcalist.co.il/local_news/article/hk6g00y0zme"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Motif précis du départ et identité du successeur non établis; pas de décision de taux ni de réaction de marché vérifiée. Surveiller la procédure de nomination, l’indépendance de la banque centrale, les décisions monétaires, le budget 2027, la dette souveraine, les rendements obligataires et le shekel. Les heures de première diffusion locale divergent; l’horodatage retenu correspond à la confirmation Reuters."
-    },
-    {
-      "id": "2026-12-27-rieter-heinsberg-restructuring-confirmed",
-      "published_at": "2026-12-27T10:38:00Z",
-      "title": "Rieter : transfert partiel de production vers la Chine et suppression d'environ 100 postes en Allemagne",
-      "summary": "Le 27 décembre 2026 à 11 h 38 CET, Reuters rapporte que Rieter confirme la réorganisation de son usine de Heinsberg : environ 100 postes sur 240 devraient disparaître d'ici au premier semestre 2028. Les machines standard destinées au marché asiatique seront transférées à Changzhou; les machines spécialisées, les tambours de série, la R&D et la gestion mondiale des produits resteront en Allemagne. Cette confirmation nuance la déclaration antérieure de l'actionnaire principal évoquant une fermeture complète. Le plan de redressement annoncé le 23 décembre prévoit une perte nette 2026 d'environ 280 millions CHF, dont environ 115 millions CHF de dépréciation non monétaire du goodwill, et une dérogation bancaire. Le transfert pourrait améliorer la compétitivité à terme mais expose aux coûts de restructuration et à une demande textile durablement faible. Risque indirect pour les sous-traitants allemands; possibilité de gains de volumes pour des fournisseurs asiatiques, sans commande confirmée.",
-      "priority": "medium",
-      "ticker": "SIX:RIEN",
-      "sources": [
-        "https://www.zonebourse.com/actualite-bourse/le-suisse-rieter-va-supprimer-100-emplois-dans-son-usine-de-heinsberg-en-allemagne-ce7959dbdc8bf62d",
-        "https://www.blick.ch/fr/monde/rieter-une-centaine-demplois-supprimes-a-heinsberg/czb732x",
-        "https://www.rieter.com/media/media-releases/newsdetail/rieter-prepares-broad-based-turnaround",
-        "https://www.rieter.com/investor-relations/share-information/basic-data-of-the-rieter-share"
-      ],
-      "horizon": "12–36 mois",
-      "risks": "Économies et coûts de transfert non chiffrés; fermeture complète non confirmée. Vérifier commandes, liquidité, covenants bancaires, calendrier social, coûts de restructuration et maintien des compétences; risque de dilution ou de refinancement si les pertes persistent."
     }
   ]
 }
