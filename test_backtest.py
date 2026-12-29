@@ -86,3 +86,36 @@ class BacktestTests(unittest.TestCase):
         r=backtest(b,fee=0)
         self.assertEqual(len(r["trades"]),1)
         self.assertAlmostEqual(r["trades"][0]["pnl"],14*(90-105.9))
+
+    def test_execution_audit(self):
+        from strategy import candidate
+        cases = (
+            ((105.9, 125, 98, 110), (110, 111, 109, 110), "STOP"),
+            ((105.9, 125, 105, 120), (120, 121, 119, 120), "TARGET"),
+            ((105.9, 107, 104, 106), (90, 92, 89, 91), "STOP_GAP"),
+            ((105.9, 107, 104, 106), (130, 131, 129, 130), "TARGET_GAP"),
+            ((105.9, 107, 104, 106), (106, 107, 105, 106), None),
+        )
+        for first, last, reason in cases:
+            bars = self.scenario()
+            plan = candidate(bars[:60], 10000, .01)
+            self.assertEqual(plan["status"], "technical_candidate")
+            for bar, values in zip(bars[-2:], (first, last)):
+                bar.update(zip(("open", "high", "low", "close"), values))
+            for fee in (0, .001):
+                with self.subTest(reason=reason, fee=fee):
+                    result = backtest(bars, fee=fee)
+                    if reason is None:
+                        self.assertTrue(result["open_position"])
+                        self.assertEqual(result["trades"], [])
+                        continue
+                    self.assertEqual(len(result["trades"]), 1)
+                    trade = result["trades"][0]
+                    exit_price = (last[0] if reason == "STOP_GAP" else
+                                  plan["stop"] if reason == "STOP" else plan["targets"][0])
+                    self.assertEqual(trade["reason"], reason)
+                    self.assertEqual(trade["units"], 14)
+                    self.assertEqual(trade["entry"], first[0])
+                    self.assertEqual(trade["exit"], exit_price)
+                    self.assertAlmostEqual(trade["pnl"], 14 * exit_price * (1 - fee)
+                                           - 14 * first[0] * (1 + fee), places=10)

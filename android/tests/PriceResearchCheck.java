@@ -43,7 +43,8 @@ public final class PriceResearchCheck {
             System.out.println(closed.wins() + "," + closed.losses() + "," + closed.flat() + ","
                     + closed.netPnl() + "," + closed.winRate() + "," + closed.profitFactor());
             for (PriceResearch.Trade trade : test.trades()) {
-                System.out.println(trade.opened() + "," + trade.closed() + "," + trade.pnl());
+                System.out.println(trade.opened() + "," + trade.closed() + "," + trade.pnl()
+                        + "," + trade.units() + "," + trade.entry() + "," + trade.exit() + "," + trade.reason());
             }
         }
     }

@@ -29,14 +29,15 @@ def backtest(bars, capital=10000, risk_fraction=.01, fee=.001):
         if position:
             units,entry,stop,target,cost,opened=position
             price=None
-            if b["open"]<=stop: price=b["open"]
-            elif b["open"]>=target: price=target
-            elif b["low"]<=stop: price=stop
-            elif b["high"]>=target: price=target
+            if b["open"]<=stop: price,reason=b["open"],"STOP_GAP"
+            elif b["open"]>=target: price,reason=target,"TARGET_GAP"
+            elif b["low"]<=stop: price,reason=stop,"STOP"
+            elif b["high"]>=target: price,reason=target,"TARGET"
             if price is not None:
                 proceeds=finite(units*price*(1-fee))
                 cash=finite(cash+proceeds)
-                trades.append(dict(opened=opened,closed=b["date"],pnl=proceeds-cost))
+                trades.append(dict(opened=opened,closed=b["date"],pnl=proceeds-cost,
+                                   units=units,entry=entry,exit=price,reason=reason))
                 position=None
         equity.append(finite(cash+(position[0]*b["close"]*(1-fee) if position else 0)))
     peak=capital
