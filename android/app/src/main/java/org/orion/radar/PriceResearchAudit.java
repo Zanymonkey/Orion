@@ -10,6 +10,11 @@ final class PriceResearchAudit {
     }
 
     static String describe(boolean adjusted, long age, PriceResearch.Analysis analysis) {
+        return describeDecision(adjusted, age, analysis) + PROVENANCE;
+    }
+
+    /** Same decision explanation for the report and the dedicated audit view. */
+    static String describeDecision(boolean adjusted, long age, PriceResearch.Analysis analysis) {
         String body;
         if (!adjusted) {
             body = "Série non déclarée ajustée : description seulement, sans candidat technique.";
@@ -38,7 +43,7 @@ final class PriceResearchAudit {
                 }
             };
         }
-        return body + PROVENANCE;
+        return body;
     }
 
     // Describe the plan already calculated, not a position size or a maximum loss.

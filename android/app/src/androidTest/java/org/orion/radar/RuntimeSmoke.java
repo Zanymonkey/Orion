@@ -489,6 +489,7 @@ public final class RuntimeSmoke extends Instrumentation {
         String rawReport = ResearchActivity.summarize(namedMarket, start.plusDays(61));
         check(rawReport.contains("identifiant PLACE:SYMBOLE incompatible")
                 && rawReport.contains("Base de prix déclarée : brute · déclaration non authentifiée.")
+                && rawReport.contains("Plan indisponible. Série non déclarée ajustée")
                 && !rawReport.contains("Backtest historique"), "Explain raw basis independently of position key eligibility");
         metadata.put("symbol", "XPAR:TEST");
         metadata.remove("price_basis");
@@ -505,6 +506,14 @@ public final class RuntimeSmoke extends Instrumentation {
         String report = ResearchActivity.summarize(history, start.plusDays(61));
         check(report.contains("Test fixture") && report.contains("Trades clôturés : 0")
                 && report.contains("Base de prix déclarée : ajustée · déclaration non authentifiée."), "OHLC report");
+        check(report.contains("Plan indisponible. La moyenne mobile des 20 séances ne dépasse pas celle des 50 séances."),
+                "Report explains the actual rejected technical criterion");
+        String boundary = ResearchActivity.summarize(history, start.plusDays(68));
+        check(boundary.contains("Plan indisponible. La moyenne mobile des 20 séances")
+                && boundary.contains("Backtest historique"), "Seven-day boundary retains technical explanation");
+        String stale = ResearchActivity.summarize(history, start.plusDays(69));
+        check(stale.contains("Plan indisponible. Dernière clôture vieille de 8 jours (maximum 7)")
+                && stale.contains("Backtest historique"), "Stale plan explains age while retaining historical backtest");
         check(report.contains("Période simulée : du " + start.plusDays(60) + " au " + start.plusDays(61))
                 && report.contains("Capital final simulé : 10000 EUR")
                 && report.contains("position ouverte valorisée, frais de sortie simulés inclus"),
@@ -547,7 +556,8 @@ public final class RuntimeSmoke extends Instrumentation {
                 && largeReport.contains("Capital final simulé"),
                 "Representable simulation keeps a finite percentage presentation");
         String future = ResearchActivity.summarize(history, start.plusDays(60));
-        check(!future.contains("Backtest historique"), "Future prices excluded");
+        check(!future.contains("Backtest historique")
+                && future.contains("Plan indisponible. Dernière clôture datée dans le futur"), "Future prices excluded and explained");
         LocalDate today = start.plusDays(61);
         check(PriceHistory.read(new ByteArrayInputStream(bytes), today).bars().size() == 62,
                 "JSON accepts the declared current UTC date");
