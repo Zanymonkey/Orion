@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-getech-globe-renewal-fy26-revenue-ahead",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Getech : contrat récurrent renforcé et chiffre d'affaires supérieur aux attentes",
+      "summary": "Getech annonce le renouvellement sur cinq ans de son abonnement Globe auprès d'un producteur asiatique de pétrole et gaz à participation publique, pour environ 2,4 M GBP. Le revenu annualisé du contrat progresse de 53 %, à comptabiliser dès FY2027. Le chiffre d'affaires FY2026 est attendu à 5,6 M GBP contre 5,3 M GBP d'attentes de marché citées par la société. Ce contrat améliore la visibilité du fournisseur de données géoscientifiques et constitue un signal de demande pour les outils d'exploration.",
+      "priority": "medium",
+      "ticker": "AIM:GTC",
+      "sources": [
+        "https://www.lse.co.uk/rns/GTC/major-globe-renewal-and-fy26-trading-ahead-4fvdml2s10vey0l.html",
+        "https://www.investegate.co.uk/index.php/announcement/rns/getech-group--gtc/major-globe-renewal-and-fy26-trading-ahead/9944926"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Chiffre d'affaires prévisionnel non audité, concentration clients, budgets d'exploration, trésorerie et marges inconnues à date. Vérifier résultats annuels, conversion en liquidités, rentabilité et revenu récurrent."
+    },
+    {
+      "id": "2026-12-29-griffin-mining-caijiaying-zone-ii-safety-approval",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Griffin Mining : autorisation minière majeure à Caijiaying",
+      "summary": "Le 29 décembre, Griffin annonce l'autorisation de sécurité de la zone II délivrée le 24 décembre par le régulateur du Hebei. Les zones II et III sont réunies sous une autorisation de production de 1,5 Mt/an. La cadence actuelle reste de 0,5 Mt/an en raison des contraintes de stockage des résidus. La réouverture de TSF4, attendue début 2027 mais non acquise, pourrait permettre de tripler cette cadence, améliorant l'utilisation des actifs et l'offre de zinc, plomb et argent.",
+      "priority": "high",
+      "ticker": "AIM:GFM",
+      "sources": [
+        "https://www.lse.co.uk/rns/GFM/zone-ii-safety-facility-approval-granted-v3g97es7yezrn0l.html",
+        "https://www.investegate.co.uk/announcement/rns/griffin-mining-ltd---gfm/zone-ii-safety-facility-approval-granted/9944858"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Autorisation TSF4 encore nécessaire, risques environnementaux et de sécurité, montée en cadence, teneurs et cours des métaux. Vérifier décision réglementaire, volumes réels, coûts et résultats annuels."
+    },
+    {
       "id": "2026-12-29-patria-private-equity-trust-portfolio-disposal-180m",
       "published_at": "2026-12-29T07:00:00Z",
       "title": "Patria Private Equity Trust : cession de participations de 180 M GBP",
