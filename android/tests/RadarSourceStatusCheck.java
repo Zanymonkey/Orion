@@ -33,7 +33,16 @@ final class RadarSourceStatusCheck {
         String prior = priorCheck.minusSeconds(60).toString();
         check(RadarSourceStatus.lastSuccess(false, "", checked, prior, priorCheck).equals(prior));
         check(RadarSourceStatus.lastSuccess(false, old, checked, prior, priorCheck).equals(prior));
-        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, prior, priorCheck).equals(checked.toString()));
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, prior, priorCheck).equals(prior));
+        // A failing source cannot advertise a success at the same check instant.
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, null, null).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, "2026-12-14T20:59:00+01:00", checked, null, null).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, checked.toString(), checked).equals(checked.toString()));
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, checked.toString(), priorCheck).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, checked.toString(), checked.plusSeconds(1)).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, checked.toString(), checked, "invalid", checked).isEmpty());
+        check(RadarSourceStatus.lastSuccess(false, "", checked, checked.toString(), checked).equals(checked.toString()));
+        check(RadarSourceStatus.lastSuccess(false, prior, checked, null, null).equals(prior));
         check(RadarSourceStatus.lastSuccess(true, old, checked, prior, priorCheck).equals(checked.toString()));
         check(RadarSourceStatus.lastSuccess(false, "invalid", checked, prior, priorCheck).equals(prior));
         check(RadarSourceStatus.lastSuccess(false, "", checked, "invalid", priorCheck).isEmpty());
@@ -85,6 +94,6 @@ final class RadarSourceStatusCheck {
             check(RadarSourceStatus.lastSuccess(false, invalid, control).isEmpty());
         }
         check(RadarSourceStatus.retryAfter(false, "2026-12-22T00:00:00+02:00", control).isEmpty());
-        System.out.println("Radar source health: 115 checks passed");
+        System.out.println("Radar source health checks passed (including failed-control clock cases)");
     }
 }

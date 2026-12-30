@@ -279,6 +279,12 @@ public final class RuntimeSmoke extends Instrumentation {
         Instant recovered = outage.plusSeconds(60);
         try {
             store.edit().clear().commit();
+            RadarHealth.accept(store, healthBulletin(initial, "{}").put("sources", new JSONObject()
+                    .put("A", new JSONObject().put("ok", false).put("last_ok_at", initial.toString()))),
+                    initial, () -> true);
+            check("".equals(store.getAll().get("radar_success"))
+                    && WidgetStatus.radarCachedSummary(store.getAll(), initial).contains("inconnue"),
+                    "First failed control cannot invent a fresh widget success");
             RadarHealth.accept(store, healthBulletin(initial, """
                     {"A":{"ok":true,"entries":7},"B":{"ok":true}}
                     """), initial, () -> true);
@@ -287,7 +293,7 @@ public final class RuntimeSmoke extends Instrumentation {
             store.edit().putInt("radar_success", 42).putString("radar_error", "fetch").commit();
             RadarHealth.accept(store, healthBulletin(outage, """
                     {"A":{"ok":false},"B":{"ok":false,"last_ok_at":"2026-12-14T15:00:00Z"},
-                     "C":{"ok":false}}
+                     "C":{"ok":false,"last_ok_at":"2026-12-14T20:00:00Z"}}
                     """), outage, () -> true);
             var cached = store.getAll();
             String summary = WidgetStatus.radarCachedSummary(cached, outage);
@@ -297,7 +303,7 @@ public final class RuntimeSmoke extends Instrumentation {
             check(details.contains("A — en échec au contrôle ; dernière réussite : " + initial)
                     && details.contains("B — en échec au contrôle ; dernière réussite : " + initial)
                     && details.contains("C — en échec au contrôle ; dernière réussite inconnue"),
-                    "Per-source missing and regressed dates preserved without inventing success");
+                    "Per-source missing and regressed dates preserved; failing C cannot establish a new success");
             check(!cached.containsKey("radar_error"), "Valid outage bulletin clears device fetch error");
             check(!details.contains("entrées renvoyées") && !details.contains("non renseigné"),
                     "Outage never presents earlier counts as current or as zero");
@@ -328,6 +334,12 @@ public final class RuntimeSmoke extends Instrumentation {
                     && recovered.toString().equals(after.get("radar_success")), "Partial recovery updates widget summary");
             check(finalDetails.contains("A — accessible") && !finalDetails.contains("B —")
                     && finalDetails.contains("C — en échec"), "Recovered and removed source states stay distinct");
+            RadarHealth.accept(store, healthBulletin(recovered, "{}").put("sources", new JSONObject()
+                    .put("A", new JSONObject().put("ok", false).put("last_ok_at", recovered.toString()))),
+                    recovered, () -> true);
+            check(store.getInt("radar_ok", -1) == 0
+                    && recovered.toString().equals(store.getAll().get("radar_success")),
+                    "Same-instant failed replay preserves locally observed success, not availability");
         } finally { store.edit().clear().commit(); }
     }
 
