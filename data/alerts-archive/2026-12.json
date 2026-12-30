@@ -2,6 +2,49 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-pets-sale-leaseback-8k-accounting",
+      "published_at": "2026-12-29T14:02:00Z",
+      "title": "PetMed Express : liquidités renforcées mais traitement comptable incertain",
+      "summary": "Le formulaire 8-K accepté à 09 h 02 EST détaille la cession-location immobilière conclue le 22 décembre pour 30,75 M USD, apportant 21,3 M USD de trésorerie immédiatement disponible. Le communiqué de 08 h 30 annonce des réductions annualisées de coûts d'environ 20 M USD d'ici FY2028 par rapport à FY2026, dont 12 M USD déjà réalisées. Le dépôt précise un bail de dix ans et l'incertitude sur la qualification comptable de la cession, qui pourrait être traitée comme un financement. L'apport de liquidités soutient la restructuration, sans assurer le retour à la rentabilité.",
+      "priority": "medium",
+      "ticker": "NASDAQ:PETS",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000089/pets-202612298xkxex992.htm",
+        "https://www.sec.gov/Archives/edgar/data/1040130/000104013026000089/pets-xpressreleasesalexlea.htm",
+        "https://www.stocktitan.net/sec-filings/PETS/8-k-pet-med-express-inc-reports-material-event-a851f65c2af4.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Bail de dix ans et loyers futurs, rentabilité non acquise, économies supplémentaires conditionnelles, traitement comptable et contentieux évoqué au 8-K (allégations contestées). Vérifier prochains comptes, flux de trésorerie, évolution des ventes, résultat du traitement comptable et situation juridique."
+    },
+    {
+      "id": "2026-12-29-us-fhfa-case-shiller-october-housing",
+      "published_at": "2026-12-29T14:00:00Z",
+      "title": "États-Unis : baisse mensuelle des prix immobiliers et ralentissement annuel",
+      "summary": "Les indices d'octobre publiés le 29 décembre à 09 h EST montrent une baisse mensuelle désaisonnalisée de 0,6 % selon la FHFA, après +0,1 % en septembre révisé, et une hausse annuelle de 1,5 %. Le Case-Shiller national augmente de 1,9 % sur un an contre 2,1 % en septembre, selon le WSJ. Le recul en termes réels et les rendements obligataires élevés peuvent peser sur l'accessibilité du logement, les transactions, la construction résidentielle, les fournisseurs de matériaux et les prêteurs hypothécaires. Une modération des prix pourrait à terme améliorer l'accessibilité si les taux se stabilisent.",
+      "priority": "medium",
+      "sources": [
+        "https://www.fhfa.gov/reports/house-price-index/2026/12",
+        "https://www.wsj.com/economy/housing/u-s-home-price-growth-moderated-slightly-in-october-d5d88135",
+        "https://fred.stlouisfed.org/releases/calendar?rid=199&ve=2027-01-25&view=week&vs=2026-12-20"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Données retardées et révisables; méthodologies distinctes; forte dispersion régionale. Vérifier taux hypothécaires, volumes de ventes, stocks, défauts de paiement et prochaines publications; aucune crise systémique établie."
+    },
+    {
+      "id": "2026-12-29-agig-cedar-port-feedstock-first-star",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Abundia : approvisionnement prévu de Cedar Port sécurisé selon la société",
+      "summary": "Le 29 décembre à 08 h EST, Abundia annonce un accord avec First Star Recycling pour 15 000 tonnes annuelles de déchets plastiques sur dix ans. Avec les accords antérieurs, la société annonce un total de 80 000 tonnes par an, couvrant les besoins de son projet de transformation en carburants et produits chimiques. Les conditions commerciales sont contraignantes, mais des accords détaillés restent attendus au T1 2027 et la décision finale d'investissement est visée en 2027. Réduction potentielle du risque d'approvisionnement et débouchés pour le tri des déchets.",
+      "priority": "medium",
+      "ticker": "NYSE American:AGIG",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3427994/0/en/abundia-global-impact-group-finalizes-feedstock-supply-for-cedar-port-waste-to-fuels-facility.html",
+        "https://investors.abundiaimpact.com/pressreleases/detail/63876b1b-c5a6-4ffb-b3e5-1a78c3bcd27b"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Pas de mise en service ni de décision finale d'investissement confirmée. Vérifier financement, permis, contrats détaillés, qualité et prix des intrants, contrats de vente, rendement industriel et bilan carbone; risques de dilution et dépassement des coûts."
+    },
+    {
       "id": "2026-12-29-carl-customers-hercules-credit-facilities",
       "published_at": "2026-12-29T13:00:00Z",
       "title": "Carlsmed : capacité de financement par dette jusqu'à 125 M USD",
