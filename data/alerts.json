@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:58:52Z",
+  "updated_at": "2026-12-30T11:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-30-yiren-digital-q3-credit-losses",
+      "published_at": "2026-12-30T11:00:00Z",
+      "title": "Yiren Digital : lourdes pertes sur créances et arrêt des nouveaux prêts",
+      "summary": "Les résultats non audités du T3 2026 publiés le 30 décembre à 06h00 EST révèlent une perte nette de 4,095 milliards CNY, des dépréciations de créances et autres actifs de 4,005 milliards CNY dont 2,909 milliards liés à des parties apparentées, et un CA net en baisse de 56,2 % sur un an à 681,1 millions CNY. Les nouveaux prêts sont suspendus ; les prêts facilités diminuent de 99,7 % sur un an. Le flux opérationnel positif de 33,3 millions CNY provient surtout des recouvrements. Risque de contraction durable de l'activité et signal de tension pour les plateformes de crédit chinoises, sans preuve de contagion systémique.",
+      "priority": "high",
+      "ticker": "NYSE:YRD",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/yiren-digital-reports-third-quarter-2026-unaudited-financial-results-302975107.html",
+        "https://www.stocktitan.net/news/YRD/yiren-digital-reports-third-quarter-2026-unaudited-financial-s1fphn4zzms2.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Recouvrement incertain des créances, liquidité, gouvernance et investigation concernant des affiliés de l'actionnaire de contrôle. Avertissement de cotation NYSE déjà communiqué le 13 novembre. Vérifier trésorerie actuelle, comptes audités, évolution réglementaire et capacité de transition vers les services à commissions. Les dépréciations ne représentent pas nécessairement des sorties de trésorerie immédiates."
+    },
+    {
+      "id": "2026-12-30-lopal-catl-2027-2028-framework",
+      "published_at": "2026-12-30T10:15:00Z",
+      "title": "Lopal Tech : nouvel accord-cadre CATL pour 2027-2028",
+      "summary": "Déclaration réglementaire publiée à 18h15 HKT le 30 décembre : Lopal et CATL signent un accord-cadre domestique de fourniture, notamment de matériaux de cathode LFP, du 1er janvier 2027 au 31 décembre 2028. Plafond de transactions de 15 milliards CNY par an contre 9 milliards en 2026 après révision de novembre (+66,7 %). Achats historiques de CATL auprès de Lopal en Chine : 3,051 milliards CNY en 2025 et 7,407 milliards jusqu'au 30 décembre 2026. Potentiel d'utilisation accrue des capacités LFP et débouchés indirects pour lithium, chimie et équipements de production.",
+      "priority": "high",
+      "ticker": "HKEX:2465",
+      "sources": [
+        "https://iis.aastocks.com/20261230/12470643-0.PDF",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600061.pdf",
+        "https://www.aastocks.com/EN/lci/ListConews.aspx/market/market/Forms/listconews.aspx"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Les plafonds ne sont ni commandes fermes ni chiffre d'affaires garanti ; aucun volume minimal n'est établi dans le communiqué. Transactions avec parties liées, dépendance à CATL (HKEX:3750, SZSE:300750), volatilité du carbonate de lithium, pression sur les marges et exécution des extensions de capacité. Vérifier commandes effectives, volumes, marges et trésorerie."
+    },
     {
       "id": "2026-12-30-smfg-yes-bank-definitive-control-agreement",
       "published_at": "2026-12-30T10:01:00Z",
@@ -695,35 +724,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Autorisation TSF4 encore nécessaire, risques environnementaux et de sécurité, montée en cadence, teneurs et cours des métaux. Vérifier décision réglementaire, volumes réels, coûts et résultats annuels."
-    },
-    {
-      "id": "2026-12-29-patria-private-equity-trust-portfolio-disposal-180m",
-      "published_at": "2026-12-29T07:00:00Z",
-      "title": "Patria Private Equity Trust : cession de participations de 180 M GBP",
-      "summary": "Le fonds coté annonce la vente partielle de 21 intérêts dans des fonds matures pour environ 180 M GBP, représentant 16 % de la valeur du portefeuille à fin juin. Environ 78 % du prix doit être payé à la clôture, avec décote estimée de 15 % sur la valeur actualisée des actifs cédés. Environ 50 M GBP d'engagements non appelés seraient libérés. La transaction pourrait réduire l'endettement et faciliter les rachats d'actions et nouveaux investissements, tout en matérialisant une décote sur les actifs privés.",
-      "priority": "medium",
-      "ticker": "LSE:PPET",
-      "sources": [
-        "https://www.lse.co.uk/rns/163180m-portfolio-disposal-a06e2jkqrpjh3ve.html",
-        "https://www.investegate.co.uk/index.php/announcement/rns/patria-private-equity-trust--ppet/-180m-portfolio-disposal/9944859"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Clôture attendue au 31 décembre sous conditions; solde différé, valorisations non cotées incertaines, décote boursière potentiellement durable. Vérifier encaissement, dette nette, valeur liquidative et allocation effective du capital."
-    },
-    {
-      "id": "2026-12-29-russia-manufacturing-pmi-december-rebound",
-      "published_at": "2026-12-29T06:03:00Z",
-      "title": "Russie : retour de la croissance manufacturière en décembre",
-      "summary": "Le 29 décembre, le PMI manufacturier S&P Global ressort à 51,9 contre 48,9 en novembre, première expansion en cinq mois. La production et les commandes progressent à leur rythme le plus élevé depuis janvier 2025, les effectifs augmentent légèrement après douze mois sans hausse et l’inflation des intrants ralentit. Les commandes à l’exportation restent en baisse. Ce signal de résilience de la demande intérieure peut modifier les anticipations concernant l’activité industrielle, les importations d’intrants et la politique monétaire russe, sans établir de retournement durable ni d’effet chiffrable sur les matières premières mondiales.",
-      "priority": "medium",
-      "sources": [
-        "https://m.cls.cn/detail/2575520",
-        "https://ae.marketscreener.com/news/russia-s-manufacturing-grows-in-december-for-first-time-in-five-months-pmi-ce7959d8d889f521",
-        "https://www.aol.com/articles/russias-manufacturing-grows-december-first-060513000.html",
-        "https://interfax.com/newsroom/top-stories/120493/"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Enquête mensuelle et non production mesurée ; communiqué S&P Global intégral non retrouvé. Vérifier PMI suivants, production officielle, commandes export, inflation, taux et effets des sanctions. Accès aux actifs russes restreint selon la juridiction ; aucune suggestion de transaction. Rebond possiblement temporaire."
     }
   ]
 }

@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-patria-private-equity-trust-portfolio-disposal-180m",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Patria Private Equity Trust : cession de participations de 180 M GBP",
+      "summary": "Le fonds coté annonce la vente partielle de 21 intérêts dans des fonds matures pour environ 180 M GBP, représentant 16 % de la valeur du portefeuille à fin juin. Environ 78 % du prix doit être payé à la clôture, avec décote estimée de 15 % sur la valeur actualisée des actifs cédés. Environ 50 M GBP d'engagements non appelés seraient libérés. La transaction pourrait réduire l'endettement et faciliter les rachats d'actions et nouveaux investissements, tout en matérialisant une décote sur les actifs privés.",
+      "priority": "medium",
+      "ticker": "LSE:PPET",
+      "sources": [
+        "https://www.lse.co.uk/rns/163180m-portfolio-disposal-a06e2jkqrpjh3ve.html",
+        "https://www.investegate.co.uk/index.php/announcement/rns/patria-private-equity-trust--ppet/-180m-portfolio-disposal/9944859"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Clôture attendue au 31 décembre sous conditions; solde différé, valorisations non cotées incertaines, décote boursière potentiellement durable. Vérifier encaissement, dette nette, valeur liquidative et allocation effective du capital."
+    },
+    {
+      "id": "2026-12-29-russia-manufacturing-pmi-december-rebound",
+      "published_at": "2026-12-29T06:03:00Z",
+      "title": "Russie : retour de la croissance manufacturière en décembre",
+      "summary": "Le 29 décembre, le PMI manufacturier S&P Global ressort à 51,9 contre 48,9 en novembre, première expansion en cinq mois. La production et les commandes progressent à leur rythme le plus élevé depuis janvier 2025, les effectifs augmentent légèrement après douze mois sans hausse et l’inflation des intrants ralentit. Les commandes à l’exportation restent en baisse. Ce signal de résilience de la demande intérieure peut modifier les anticipations concernant l’activité industrielle, les importations d’intrants et la politique monétaire russe, sans établir de retournement durable ni d’effet chiffrable sur les matières premières mondiales.",
+      "priority": "medium",
+      "sources": [
+        "https://m.cls.cn/detail/2575520",
+        "https://ae.marketscreener.com/news/russia-s-manufacturing-grows-in-december-for-first-time-in-five-months-pmi-ce7959d8d889f521",
+        "https://www.aol.com/articles/russias-manufacturing-grows-december-first-060513000.html",
+        "https://interfax.com/newsroom/top-stories/120493/"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Enquête mensuelle et non production mesurée ; communiqué S&P Global intégral non retrouvé. Vérifier PMI suivants, production officielle, commandes export, inflation, taux et effets des sanctions. Accès aux actifs russes restreint selon la juridiction ; aucune suggestion de transaction. Rebond possiblement temporaire."
+    },
+    {
       "id": "2026-12-29-dcmshriram-industrial-salt-acquisition-second-extension",
       "published_at": "2026-12-29T05:49:00Z",
       "title": "DCM Shriram : deuxième report de l’acquisition de quatre producteurs de sel industriel",
