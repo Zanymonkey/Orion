@@ -2,6 +2,49 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-lordsmark-eu-mdr-surgical-products",
+      "published_at": "2026-12-29T05:00:00Z",
+      "title": "Lord’s Mark Industries : accès annoncé au marché européen des dispositifs médicaux",
+      "summary": "Le 29 décembre à 10 h 30 IST, Lord’s Mark Industries a déposé une communication boursière annonçant la conformité CE-MDR de produits chirurgicaux et de soins des plaies. La presse spécialisée rapporte un extrait EUDAMED de 50 dispositifs de classe I sur 66 entrées. L’accès annoncé à l’UE et à l’EEE peut élargir les débouchés et la diversification géographique, mais aucun contrat ni montant de ventes n’est établi. Pour la classe I ordinaire, la conformité repose généralement sur la déclaration du fabricant ; l’intervention d’un organisme notifié est requise pour certaines sous-classes. L’enregistrement ne prouve donc pas à lui seul une certification tierce ni un avantage concurrentiel durable.",
+      "priority": "medium",
+      "ticker": "BSE:501261",
+      "sources": [
+        "https://eqdoc.com/filing/501261-intimation-under-regulation-30-of-the-sebi-listing-f6e510c53752",
+        "https://businessupturn.com/business/corporates/lords-mark-industries-secures-ce-mdr-certification-for-surgical-and-wound-care-products-opening-eu-and-eea-sales-targets-20-share-of-its-european-export-market-in-six-years/",
+        "https://webgate.ec.europa.eu/udi-helpdesk/en/other-relevant-information/medical-device-classification.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Dépôt intégral et certificats non consultés directement ; vérifier déclaration UE de conformité, sous-classes exactes, certificats le cas échéant, distributeurs, premières commandes, marges et capacité. Risques de concurrence et d’exécution commerciale."
+    },
+    {
+      "id": "2026-12-29-sfreit-disposal-completed-liquidation",
+      "published_at": "2026-12-29T04:22:00Z",
+      "title": "SF REIT : cession majeure finalisée avant liquidation",
+      "summary": "SF REIT (HKEX:2191) confirme la réalisation de sa cession le 29 décembre, avec 1,65902 milliard HKD payé en numéraire après compensation. Distribution totale annoncée de 3,28 HKD par part éligible le 8 janvier 2027. Fin du fonds attendue au plus tard le 11 janvier sous conditions, puis liquidation dans les douze mois. Dernière séance le 24 décembre : il ne s'agit pas d'une opportunité d'achat en Bourse. La finalisation est nouvelle, contrairement au projet annoncé en octobre. Publication à 12h22 HKT.",
+      "priority": "medium",
+      "ticker": "2191.HK",
+      "sources": [
+        "https://iis.aastocks.com/20261229/12468193-0.PDF",
+        "https://www.hkex.com.hk/eng/market/sec_tradinfo/tradarng/tradarng_news/currentmonth/e2191a_261222.htm"
+      ],
+      "horizon": "Janvier 2027 à début 2028",
+      "risks": "Montant résiduel de liquidation inconnu, créanciers et frais prioritaires, délais et autorisations de radiation; vérifier l'inscription au registre au 31 décembre et le paiement du 8 janvier. Distribution exceptionnelle, non récurrente."
+    },
+    {
+      "id": "2026-12-29-yadea-fy2026-profit-warning-ccc",
+      "published_at": "2026-12-29T04:22:00Z",
+      "title": "Yadea : avertissement sur les bénéfices 2026 et difficultés de certification",
+      "summary": "Yadea (HKEX:1585) prévoit un bénéfice net annuel de 1,4 à 1,6 milliard CNY contre 2,9116 milliards en 2025, soit une baisse calculée de 45 à 52 %. Les nouvelles exigences de certification CCC des vélos électriques perturbent la production et les ventes au T4; le recul des volumes et les coûts fixes unitaires pèsent sur les marges. Effets indirects possibles sur les fournisseurs de composants et les prestataires de mise en conformité et d'essais. Publication du 29 décembre à 12h22 HKT.",
+      "priority": "high",
+      "ticker": "1585.HK",
+      "sources": [
+        "https://iis.aastocks.com/20261229/12468191-0.PDF",
+        "https://www.aastocks.com/EN/lci/ListConews.aspx/market/Forms/Forms/market/market/Forms/Forms/listconews.aspx"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Chiffres préliminaires non audités; vérifier le rythme des certifications, le rétablissement des volumes, les marges et les résultats annuels attendus en mars 2027. La direction affirme disposer de liquidités suffisantes."
+    },
+    {
       "id": "2026-12-29-spmlinfra-powergrid-kalyanpur-gis-order",
       "published_at": "2026-12-29T02:35:55Z",
       "title": "SPML Infra : commande de 5,32 milliards INR pour un poste électrique haute tension",

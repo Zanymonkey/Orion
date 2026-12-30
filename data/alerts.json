@@ -1,7 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T08:58:58Z",
+  "updated_at": "2026-12-30T09:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-30-innomet-aweil-materials-order",
+      "published_at": "2026-12-30T09:13:00Z",
+      "title": "Innomet Advanced Materials : importante commande publique indienne de matériaux avancés",
+      "summary": "Innomet (NSE SME:INNOMET) annonce le 30 décembre à 14h43 IST une commande de l'entreprise publique AWEIL de 288,37 millions INR, droits et taxes compris, soit environ 53,5 % du chiffre d'affaires opérationnel de l'exercice clos en mars 2026 (538,6 millions INR). Cette commande renforce le carnet et l'exposition à la demande industrielle de défense indienne. La marge EBITDA FY26 était de 10,41 % contre 15,56 % précédemment, notamment sous la pression des matières premières. Effets indirects possibles sur la filière métallurgique et le tungstène.",
+      "priority": "high",
+      "ticker": "NSE:INNOMET",
+      "sources": [
+        "https://earningscanvas.in/announcements?category=orders",
+        "https://nsearchives.nseindia.com/corporate/INNOMET_29052026191708_Intimation_SE.pdf"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Montant TTC comparé à un CA hors taxes : indicateur de taille, pas prévision de recettes. Original de la nouvelle déclaration NSE non directement accessible ; reproduction réglementaire consultée. Vérifier calendrier, marge contractuelle, coûts du tungstène, besoin en fonds de roulement et liquidité du titre SME."
+    },
+    {
+      "id": "2026-12-30-ea-november-m3-slowdown",
+      "published_at": "2026-12-30T09:00:00Z",
+      "title": "Zone euro : ralentissement monétaire M3 malgré la progression du crédit aux entreprises",
+      "summary": "La BCE publie les données de novembre : croissance annuelle M3 de 2,9 % contre 3,6 % en octobre, M1 de 2,1 % contre 2,4 %, crédit aux ménages de 3,0 % contre 3,1 %, et crédit aux sociétés non financières de 4,8 % contre 4,5 %. Le ralentissement monétaire peut peser sur la demande et les anticipations d'inflation, mais le crédit aux entreprises reste dynamique. Expositions : banques, dette souveraine et privée, immobilier et consommation.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.en.html",
+        "https://www.ecb.europa.eu/press/calendars/statscal/mfm/html/stprmp.ga.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Un mois de données ne constitue pas un retournement confirmé. Les prêts au secteur privé restent en croissance ; aucun changement de taux n'est garanti. Vérifier l'inflation, les nouveaux prêts, les conditions bancaires et les publications suivantes."
+    },
+    {
+      "id": "2026-12-30-it-december-consumer-confidence-low",
+      "published_at": "2026-12-30T09:00:00Z",
+      "title": "Italie : confiance des ménages au plus bas depuis 2022, divergence avec les entreprises",
+      "summary": "L'Istat publie les indices de décembre : confiance des consommateurs à 89,8 contre 91,3 en novembre, au plus bas depuis 2022 selon ANSA ; confiance globale des entreprises à 95,0 contre 93,9, mais recul de la manufacture à 90,4 contre 90,9. Risque de faiblesse de la consommation et des commandes industrielles, malgré une amélioration des services et de la construction. Conséquences potentielles pour la distribution, les sous-traitants et le crédit aux ménages.",
+      "priority": "medium",
+      "sources": [
+        "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
+        "https://www.ansa.it/sito/notizie/economia/2026/12/30/listat-per-i-consumatori-fiducia-ai-minimi-dal-2022_f8c10188-667a-47e7-8866-b3e088d81306.html",
+        "https://finanza.repubblica.it/News/2026/12/30/istat_a_dicembre_cala_la_fiducia_consumatori_ma_sale_quella_delle_imprese-51/"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Enquête de sentiment, pas une mesure de la consommation réalisée. Confiance des entreprises en hausse, donc signal mixte. Vérifier ventes, production, commandes, emploi et prochaine publication Istat du 29 janvier 2027."
+    },
     {
       "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
       "published_at": "2026-12-30T08:00:00Z",
@@ -683,49 +724,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Dépôt du jour non consulté directement ; nature des autorisations, prix actualisé et conditions non précisés. Vérifier clôture, conditions réglementaires, coûts du sel et des transports, marges de la chimie. Risques de nouveau retard ou d’abandon."
-    },
-    {
-      "id": "2026-12-29-lordsmark-eu-mdr-surgical-products",
-      "published_at": "2026-12-29T05:00:00Z",
-      "title": "Lord’s Mark Industries : accès annoncé au marché européen des dispositifs médicaux",
-      "summary": "Le 29 décembre à 10 h 30 IST, Lord’s Mark Industries a déposé une communication boursière annonçant la conformité CE-MDR de produits chirurgicaux et de soins des plaies. La presse spécialisée rapporte un extrait EUDAMED de 50 dispositifs de classe I sur 66 entrées. L’accès annoncé à l’UE et à l’EEE peut élargir les débouchés et la diversification géographique, mais aucun contrat ni montant de ventes n’est établi. Pour la classe I ordinaire, la conformité repose généralement sur la déclaration du fabricant ; l’intervention d’un organisme notifié est requise pour certaines sous-classes. L’enregistrement ne prouve donc pas à lui seul une certification tierce ni un avantage concurrentiel durable.",
-      "priority": "medium",
-      "ticker": "BSE:501261",
-      "sources": [
-        "https://eqdoc.com/filing/501261-intimation-under-regulation-30-of-the-sebi-listing-f6e510c53752",
-        "https://businessupturn.com/business/corporates/lords-mark-industries-secures-ce-mdr-certification-for-surgical-and-wound-care-products-opening-eu-and-eea-sales-targets-20-share-of-its-european-export-market-in-six-years/",
-        "https://webgate.ec.europa.eu/udi-helpdesk/en/other-relevant-information/medical-device-classification.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Dépôt intégral et certificats non consultés directement ; vérifier déclaration UE de conformité, sous-classes exactes, certificats le cas échéant, distributeurs, premières commandes, marges et capacité. Risques de concurrence et d’exécution commerciale."
-    },
-    {
-      "id": "2026-12-29-sfreit-disposal-completed-liquidation",
-      "published_at": "2026-12-29T04:22:00Z",
-      "title": "SF REIT : cession majeure finalisée avant liquidation",
-      "summary": "SF REIT (HKEX:2191) confirme la réalisation de sa cession le 29 décembre, avec 1,65902 milliard HKD payé en numéraire après compensation. Distribution totale annoncée de 3,28 HKD par part éligible le 8 janvier 2027. Fin du fonds attendue au plus tard le 11 janvier sous conditions, puis liquidation dans les douze mois. Dernière séance le 24 décembre : il ne s'agit pas d'une opportunité d'achat en Bourse. La finalisation est nouvelle, contrairement au projet annoncé en octobre. Publication à 12h22 HKT.",
-      "priority": "medium",
-      "ticker": "2191.HK",
-      "sources": [
-        "https://iis.aastocks.com/20261229/12468193-0.PDF",
-        "https://www.hkex.com.hk/eng/market/sec_tradinfo/tradarng/tradarng_news/currentmonth/e2191a_261222.htm"
-      ],
-      "horizon": "Janvier 2027 à début 2028",
-      "risks": "Montant résiduel de liquidation inconnu, créanciers et frais prioritaires, délais et autorisations de radiation; vérifier l'inscription au registre au 31 décembre et le paiement du 8 janvier. Distribution exceptionnelle, non récurrente."
-    },
-    {
-      "id": "2026-12-29-yadea-fy2026-profit-warning-ccc",
-      "published_at": "2026-12-29T04:22:00Z",
-      "title": "Yadea : avertissement sur les bénéfices 2026 et difficultés de certification",
-      "summary": "Yadea (HKEX:1585) prévoit un bénéfice net annuel de 1,4 à 1,6 milliard CNY contre 2,9116 milliards en 2025, soit une baisse calculée de 45 à 52 %. Les nouvelles exigences de certification CCC des vélos électriques perturbent la production et les ventes au T4; le recul des volumes et les coûts fixes unitaires pèsent sur les marges. Effets indirects possibles sur les fournisseurs de composants et les prestataires de mise en conformité et d'essais. Publication du 29 décembre à 12h22 HKT.",
-      "priority": "high",
-      "ticker": "1585.HK",
-      "sources": [
-        "https://iis.aastocks.com/20261229/12468191-0.PDF",
-        "https://www.aastocks.com/EN/lci/ListConews.aspx/market/Forms/Forms/market/market/Forms/Forms/listconews.aspx"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Chiffres préliminaires non audités; vérifier le rythme des certifications, le rétablissement des volumes, les marges et les résultats annuels attendus en mars 2027. La direction affirme disposer de liquidités suffisantes."
     }
   ]
 }
