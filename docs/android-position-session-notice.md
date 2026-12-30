@@ -1,0 +1,13 @@
+# Vérification locale des nouvelles séances (Android)
+
+Périmètre : TSMC XTAI:2330, TWD, clôture officielle déjà associée à une position privée. La collecte descriptive TWSE (jeu 11549) reste optionnelle, une tentative au plus par jour ouvré de Taipei après 15 h 37, sans changement de cadence ni requête. Une deuxième option explicite dans Positions permet une notification générique pour une séance du jour nouvellement confirmée, strictement après la séance du consentement et après celle associée à la position. La collecte seule ne l'active pas. Le curseur est enregistré localement avant remise à Android ; aucun rejeu après interruption, refus de permission ou échec de remise. Le widget et Positions restent consultables indépendamment. Sans actualisation existante (widget ou autre déclencheur), aucune vérification planifiée n'est garantie.
+
+Aucun prix, titre, montant, seuil ou identifiant privé dans la notification ; visibilité SECRET, aucune donnée de position transmise. Pas d'ordre, pas d'association automatique, pas de signal de stop/objectif. Le code 7 qualifié reste figé ; changement destiné à une future mise à jour distincte.
+
+## Couverture des opérations sur titres : insuffisante
+
+- [TWT49U officiel](https://www.twse.com.tw/en/announcement/ex-right/twt49u.html) : calcul des références ex-droits/dividendes, disponible depuis 2003. Le [rapport officiel](https://www.twse.com.tw/exchangeReport/TWT49U?response=html&strDate=) exclut explicitement les dividendes traités conjointement avec certaines réductions de capital. Le fichier commercial TWT49U est [payant et à usage restreint](https://eshop.twse.com.tw/en/product/detail/000000006f6a5e340170324235ff006c) ; aucune souscription.
+- [TWTAUU](https://wwwc.twse.com.tw/en/announcement/reduction/twtauu.html) : références de réduction de capital à la reprise de cotation depuis 2011. Consultation publique ne prouve ni droit d'automatisation ni couverture exhaustive (suspension, changement d'identité, fractionnement, opérations combinées).
+- [Jeu gouvernemental 89748](https://data.gov.tw/dataset/89748) : annonce préalable de droits/dividendes, gratuit sous licence gouvernementale v1, mise à jour irrégulière. Ne prouve pas une couverture réalisée ni l'absence d'événement sur un intervalle.
+
+Relevé 30 décembre 2026. Aucune de ces pistes n'est intégrée au réseau ni republiée. L'absence d'événement n'étant pas vérifiée, une nouvelle séance reste une invitation à contrôler manuellement la clôture et la base de prix. Tests synthétiques du vrai parcours de collecte : consentements indépendants, panne sans rejeu, reprise, doublon, position inchangée, widget sans seuil, révocation. CI Android complète requise avant fusion ; notification physique non testée.

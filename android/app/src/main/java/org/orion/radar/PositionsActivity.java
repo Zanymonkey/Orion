@@ -94,6 +94,27 @@ public final class PositionsActivity extends Activity {
                 + "Les champs demandent au clavier et au remplissage automatique de ne pas mémoriser vos données ; "
                 + "ORION ne peut pas garantir le comportement des services tiers.");
         content.addView(details);
+        android.widget.CheckBox reviewNotice = new android.widget.CheckBox(this);
+        reviewNotice.setText(PositionSessionNotice.LABEL);
+        reviewNotice.setChecked(PositionSessionNotice.enabled(this));
+        content.addView(reviewNotice);
+        TextView reviewState = new TextView(this);
+        reviewState.setText(PositionSessionNotice.status(this));
+        content.addView(reviewState);
+        TextView reviewHelp = new TextView(this);
+        reviewHelp.setText("Option distincte, désactivée par défaut. Pour TSMC avec clôture officielle associée, "
+                + "la collecte TWSE déjà autorisée peut indiquer une nouvelle séance à contrôler, à partir du lendemain. "
+                + "Active aussi la collecte descriptive dans les réglages ; aucune nouvelle fréquence, aucun prix ou seuil "
+                + "dans la notification, aucune donnée privée transmise. Android peut différer la collecte. "
+                + "Si les notifications sont bloquées, utilise les réglages Android et consulte Positions.");
+        content.addView(reviewHelp);
+        reviewNotice.setOnClickListener(v -> {
+            boolean ok = reviewNotice.isChecked() ? PositionSessionNotice.enable(this, Instant.now())
+                    : PositionSessionNotice.disable(this);
+            reviewNotice.setChecked(PositionSessionNotice.enabled(this));
+            reviewState.setText(PositionSessionNotice.status(this));
+            if (!ok) android.widget.Toast.makeText(this, "Réglage non confirmé.", android.widget.Toast.LENGTH_LONG).show();
+        });
         symbol = field(content, "Place et symbole, ex. XPAR:AI", false, 49);
         currency = field(content, "Devise, ex. EUR", false, 3);
         quantity = field(content, "Quantité", true, 26);

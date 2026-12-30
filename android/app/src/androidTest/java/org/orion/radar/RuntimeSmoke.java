@@ -3778,6 +3778,61 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void checkPositionSessionNotice() throws Exception {
+        Context context = getTargetContext();
+        PositionBook book = new PositionBook(context);
+        var asset = new PositionBook.Asset("XTAI:2330", "TWD");
+        var archive = TwseArchiveRefresh.prefs(context);
+        java.time.Clock fixed = java.time.Clock.fixed(Instant.parse("2026-12-14T08:00:00Z"),
+                java.time.ZoneOffset.UTC);
+        LocalDate day = TwseDailyQuote.marketDate(fixed.instant());
+        var position = new PositionBook.Position(asset, BigDecimal.ONE, new BigDecimal("100"),
+                new BigDecimal("90"), new BigDecimal("120"),
+                new PositionBook.Quote(new BigDecimal("100"), day.minusDays(2),
+                        TwseDailyQuote.POSITION_SOURCE, hexFixture('a')));
+        String header = "日期,證券代號,證券名稱,成交股數,成交金額,開盤價,最高價,最低價,收盤價,漲跌價差,成交筆數\n";
+        String row = ",2330,Fictif,10,90,9,10,8,9.5,0,9\n";
+        int[] posts = {0};
+        TwseArchiveRefresh.SessionObserver observer = (c, quote, instant, active) ->
+                PositionSessionNotice.afterArchive(c, quote, instant, active, () -> posts[0]++);
+        try {
+            check(book.get(asset.key()) == null, "Position notice fixture initially absent");
+            check(TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit()
+                    && PositionSessionNotice.disable(context) && book.save(position), "Reset private review fixture");
+            check(TwseArchiveRefresh.setEnabled(context, true), "Consent to existing archive");
+            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151214" + row, hexFixture('a')), fixed, () -> true, observer);
+            check(posts[0] == 0, "Collection alone never grants review notification consent");
+            check(PositionSessionNotice.enable(context, fixed.instant()), "Independent review consent");
+            var next = java.time.Clock.offset(fixed, java.time.Duration.ofDays(1));
+            TwseArchiveRefresh.refresh(context, (url, primary) -> { throw new java.io.IOException("offline"); },
+                    next, () -> true, observer);
+            check(posts[0] == 0, "Failed source does not replay cached session");
+            var later = java.time.Clock.offset(next, java.time.Duration.ofDays(1));
+            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151216" + row, hexFixture('b')), later, () -> true, observer);
+            check(posts[0] == 1, "Recovery requests review without price signal");
+            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151216" + row, hexFixture('b')), later, () -> true, observer);
+            var retained = TwseQuoteCache.history(TwseQuoteActivity.cachePrefs(context).getAll().get("history:2330"),
+                    "2330", day.plusDays(2));
+            PositionSessionNotice.afterArchive(context, retained.get(retained.size()-1).quote(), later.instant(),
+                    () -> true, () -> posts[0]++);
+            check(posts[0] == 1 && position.equals(new PositionBook(context).get(asset.key())),
+                    "Persisted deduplication and no change to position");
+            check(book.sessionReview(position, later.instant()) != null && book.widgetSummary(later.instant()).contains("0 stop"),
+                    "New session blocks stale threshold in widget");
+            check(PositionSessionNotice.disable(context), "Revoke local notice");
+            var last = java.time.Clock.offset(later, java.time.Duration.ofDays(1));
+            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151217" + row, hexFixture('c')), last, () -> true, observer);
+            check(posts[0] == 1 && position.equals(book.get(asset.key())), "Revocation does not change archive or position");
+        } finally {
+            check(PositionSessionNotice.disable(context) && book.remove(asset.key())
+                    && TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit(), "Clean private review fixture");
+        }
+    }
+
     private void checkTwseAutomaticAnalysis() throws Exception {
         Context context = getTargetContext();
         var prefs = TwseArchiveRefresh.prefs(context);
@@ -5029,6 +5084,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     "No scheduled public refresh before synthetic archive checks");
             checkRadarHeadlines();
             checkTwseArchiveRefresh();
+            checkPositionSessionNotice();
             checkTwseAutomaticAnalysis();
             check(archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
                     "Synthetic archive checks do not schedule a public refresh");
