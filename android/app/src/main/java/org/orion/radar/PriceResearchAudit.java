@@ -55,10 +55,23 @@ final class PriceResearchAudit {
                 + " % de l’entrée). Risque brut théorique, hors frais et écarts d’exécution.";
         double reward = plan.target() - plan.entry();
         double ratio = reward / risk;
+        String resistance = "\n" + describeResistance(plan);
         if (!Double.isFinite(reward) || reward <= 0 || !Double.isFinite(ratio) || ratio <= 0)
-            return description + "\nRapport gain/risque brut indisponible.";
+            return description + "\nRapport gain/risque brut indisponible." + resistance;
         return description + "\nDistance à l’objectif : " + price(reward) + " par unité. Rapport gain/risque brut : "
-                + price(ratio) + " (objectif − entrée) / (entrée − stop), hors frais et écarts d’exécution.";
+                + price(ratio) + " (objectif − entrée) / (entrée − stop), hors frais et écarts d’exécution." + resistance;
+    }
+
+    // Explain the existing entry filter, not an additional price objective.
+    static String describeResistance(PriceResearch.Plan plan) {
+        double risk = plan.entry() - plan.stop();
+        double distance = plan.resistance() - plan.entry();
+        double ratio = distance / risk;
+        if (!Double.isFinite(risk) || risk <= 0 || !Double.isFinite(plan.entry()) || plan.stop() <= 0
+                || !Double.isFinite(distance) || distance <= 0 || !Double.isFinite(ratio) || ratio <= 0)
+            return "Marge jusqu’à la résistance indisponible.";
+        return "Marge jusqu’à la résistance : " + price(distance) + " par unité (" + price(ratio)
+                + " fois le risque brut). Seuil du filtre : 2 ; résistance observée, distincte de l’objectif théorique.";
     }
 
     /** Bounded local audit view; closed trades are already ordered by execution. */

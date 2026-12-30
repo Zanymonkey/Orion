@@ -738,12 +738,16 @@ public final class RuntimeSmoke extends Instrumentation {
         String candidateReport = ResearchActivity.summarize(candidate, latest);
         check(candidateReport.contains("Candidat technique expérimental")
                 && candidateReport.contains(PriceResearchAudit.describeRisk(plan))
-                && candidateReport.contains("Rapport gain/risque brut : "), "CSV to report exposes theoretical ratio");
+                && candidateReport.contains("Rapport gain/risque brut : ")
+                && candidateReport.contains(PriceResearchAudit.describeResistance(plan))
+                && candidateReport.contains("Seuil du filtre : 2"), "CSV to report distinguishes target and resistance ratios");
         PriceHistory rawCandidate = PriceHistory.readCsv(new ByteArrayInputStream(trendingBytes),
                 "TEST:CSV", "EUR", "Fixture CSV", false, latest);
         check(!ResearchActivity.summarize(candidate, latest.plusDays(8)).contains("Rapport gain/risque")
-                && !ResearchActivity.summarize(rawCandidate, latest).contains("Rapport gain/risque"),
-                "CSV report does not expose a current ratio on stale or unadjusted data");
+                && !ResearchActivity.summarize(rawCandidate, latest).contains("Rapport gain/risque")
+                && !ResearchActivity.summarize(candidate, latest.plusDays(8)).contains("Marge jusqu’à la résistance")
+                && !ResearchActivity.summarize(rawCandidate, latest).contains("Marge jusqu’à la résistance"),
+                "CSV report does not expose current ratios on stale or unadjusted data");
     }
 
 
