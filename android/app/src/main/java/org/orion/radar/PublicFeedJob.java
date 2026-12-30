@@ -28,6 +28,7 @@ public class PublicFeedJob extends JobService {
                 PublicFeedCycle.run(() -> active(run),
                         stage -> android.util.Log.w("ORION", "Public refresh stage failed: " + stage),
                         () -> fetchRadar(run),
+                        () -> RadarWatch.afterRefresh(this, prefs(), Instant.now(), () -> active(run)),
                         () -> fetchAlerts(run),
                         () -> fetchRates(run),
                         () -> TwseArchiveRefresh.refresh(this, TwseQuoteActivity::fetch, java.time.Clock.systemUTC(),
