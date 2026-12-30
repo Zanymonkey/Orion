@@ -2,6 +2,50 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-solarinds-defence-export-orders-3400-crore",
+      "published_at": "2026-12-29T09:03:00Z",
+      "title": "Solar Industries India : 34 milliards INR de commandes à l’export dans la défense",
+      "summary": "Le 29 décembre, Solar Industries India et sa filiale annoncent des commandes internationales de produits de défense de 34 milliards INR, livrables sur cinq ans. Le carnet de commandes annoncé le 3 novembre atteignait 201,78 milliards INR : le nouveau montant équivaut à environ 16,8 % de cette référence historique, sans présumer du carnet actuel. Le chiffre d’affaires semestriel avait progressé de 70 % sur un an. Ces commandes renforcent la visibilité commerciale et signalent une demande internationale soutenue pour les industriels indiens de défense. Effets indirects possibles sur la sous-traitance industrielle et les besoins en capacités de production.",
+      "priority": "high",
+      "ticker": "NSE:SOLARINDS",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SOLARINDS_29122026143843_order3400crsd.pdf",
+        "https://earningscanvas.in/announcements?category=orders",
+        "https://nsearchives.nseindia.in/corporate/SOLARINDS_03112026142931_Press_Release_sdcs.pdf"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Identité des clients, nature précise des produits, marges et échéancier de facturation non communiqués. Vérifier les autorisations d’exportation, les investissements, le besoin en fonds de roulement et la conversion des commandes en trésorerie. La valeur totale n’est pas un chiffre d’affaires annuel garanti."
+    },
+    {
+      "id": "2026-12-29-nissan-us-recall-sentra-kicks-camera-software",
+      "published_at": "2026-12-29T08:12:00Z",
+      "title": "Nissan : rappel de 196 617 véhicules aux États-Unis pour un défaut logiciel",
+      "summary": "Selon Reuters citant la NHTSA le 29 décembre, Nissan rappelle 196 617 Sentra et Kicks millésime 2026 aux États-Unis en raison d'un défaut intermittent d'affichage de la caméra de recul. La correction est une mise à jour logicielle gratuite en concession; aucun accident ni blessure signalé selon le régulateur. Le risque porte sur les coûts de garantie et la qualité en période de redressement: la marge opérationnelle semestrielle publiée le 11 novembre était de 1,3 %, avec une perte nette de 39,7 milliards JPY. Aucun impact financier chiffré ni révision des objectifs n'est établi.",
+      "priority": "medium",
+      "ticker": "TSE:7201",
+      "sources": [
+        "https://ca.marketscreener.com/news/nissan-to-recall-over-196-000-us-vehicles-over-rear-view-camera-glitch-ce7959d8d88cf627",
+        "https://www.boursorama.com/bourse/actualites/nissan-va-rappeler-plus-de-196-000-vehicules-aux-etats-unis-en-raison-d-un-dysfonctionnement-de-la-camera-de-recul-selon-la-nhtsa-4c75c53a84e8cc6a8e28f08fd156467f",
+        "https://usa.nissannews.com/en-US/releases/nissan-reports-first-half-progress-reaffirms-full-year-financial-outlook"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Coût des interventions et de la garantie inconnu; charge de travail des concessionnaires, réputation et éventuelles extensions du rappel. Vérifier la notification NHTSA originale, la cadence des corrections, les provisions et les objectifs de marge; aucun fournisseur responsable identifié. La réparation logicielle peut limiter les coûts."
+    },
+    {
+      "id": "2026-12-29-block-energy-project-iii-farmout-signed",
+      "published_at": "2026-12-29T07:00:00Z",
+      "title": "Block Energy : accord signé pour financer le projet gazier III en Géorgie",
+      "summary": "Block Energy signe un accord avec Beijing Pansoul prévoyant jusqu'à 75 M USD de dépenses de projet, dont 13 M USD d'engagement ferme à garantir par une banque, et 62 M USD conditionnels ou optionnels. À la clôture, Block conserve au moins 49 % et le rôle d'opérateur. Les travaux de forage sont visés à mi-2027. Le financement par partenaire réduit le besoin de capitaux propres et pourrait diversifier l'approvisionnement gazier géorgien; les ressources contingentes ne constituent pas des réserves prouvées.",
+      "priority": "high",
+      "ticker": "AIM:BLOE",
+      "sources": [
+        "https://www.lse.co.uk/rns/BLOE/block-energy-farmout-of-project-iii-rwhp513mwtocnde.html",
+        "https://mfn.se/a/block-energy/farmout-of-project-iii"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Clôture soumise aux autorisations géorgiennes et chinoises et à la remise de la garantie bancaire; 62 M USD non fermes. Vérifier clôture, garantie, résultats des forages, coûts, débouchés et calendrier de production."
+    },
+    {
       "id": "2026-12-29-getech-globe-renewal-fy26-revenue-ahead",
       "published_at": "2026-12-29T07:00:00Z",
       "title": "Getech : contrat récurrent renforcé et chiffre d'affaires supérieur aux attentes",

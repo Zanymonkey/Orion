@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:58:54Z",
+  "updated_at": "2026-12-30T13:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-30-obai-preferred-placement-reverse-split",
+      "published_at": "2026-12-30T13:30:00Z",
+      "title": "Our Bond : financement conditionnel et nouveau regroupement d'actions",
+      "summary": "Our Bond annonce un placement privé d'actions préférentielles pouvant atteindre 2,75 M USD et un regroupement de 14 actions pour une prévu le 4 janvier 2027 pour répondre aux exigences Nasdaq. Le dernier 10-Q indiquait 2,218 M USD de trésorerie au 30 septembre et 11,49 M USD de consommation de trésorerie opérationnelle sur neuf mois. Le financement peut prolonger la liquidité mais ne démontre ni équilibre financier ni maintien de la cotation.",
+      "priority": "high",
+      "ticker": "NASDAQ:OBAI",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428520/0/en/bond-announces-up-to-2-75-million-private-placement-with-long-term-fundamental-investors-initiating-a-new-funding-strategy-through-cash-flow-breakeven.html",
+        "https://www.sec.gov/Archives/edgar/data/1756064/000149315226051714/form10-q.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Montant maximal non encaissé confirmé, dilution et droits des actions préférentielles, consommation de trésorerie, radiation Nasdaq et continuité d'exploitation. Vérifier clôture, conditions de conversion, liquidité actualisée et conformité après regroupement."
+    },
+    {
+      "id": "2026-12-30-amtx-first-rng-station-keyes",
+      "published_at": "2026-12-30T13:00:00Z",
+      "title": "Aemetis : première station de gaz renouvelable en exploitation",
+      "summary": "Aemetis annonce la mise en service de sa première station de gaz naturel renouvelable à Keyes en Californie. Elle ouvre un débouché direct auprès des flottes routières, en complément de l'injection réseau. Le réseau compte 14 digesteurs en service alimentés par 17 exploitations laitières et des accords couvrent 50 exploitations. La rentabilité dépend des volumes, des prix et des dispositifs de crédits environnementaux. Le bilan au 30 septembre reste très fragile.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMTX",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428493/0/en/aemetis-begins-operation-of-first-rng-fueling-station.html",
+        "https://www.sec.gov/Archives/edgar/data/738214/000143774926035092/ex_1037901.htm"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Endettement, trésorerie, dépendance aux crédits 45Z, RIN et LCFS, volumes non communiqués. Vérifier ventes effectives, marge nette, refinancement et montée en charge. La cible de prix annoncée n'est pas un prix effectivement réalisé."
+    },
+    {
+      "id": "2026-12-30-riot-rockdale-bridge-extension",
+      "published_at": "2026-12-30T13:00:00Z",
+      "title": "Riot Platforms : prolongation du crédit relais Rockdale de 573 M USD",
+      "summary": "Riot annonce le report du 31 décembre 2026 au 28 février 2027 de l'échéance du financement relais de 573 M USD auprès de Morgan Stanley pour son centre de données Rockdale de 191 MW IT, loué pour 20 ans. Investissement total estimé à 2,1–2,3 Mds USD. Le report réduit le risque d'échéance immédiate mais le financement définitif reste à obtenir au T1 2027. Les besoins en équipements électriques et refroidissement demeurent conditionnés à l'exécution du projet.",
+      "priority": "high",
+      "ticker": "NASDAQ:RIOT",
+      "sources": [
+        "https://www.riotplatforms.com/riot-extends-573-million-rockdale-interim-financing-facility/",
+        "https://www.globenewswire.com/news-release/2026/12/30/3428492/0/en/riot-extends-573-million-rockdale-interim-financing-facility.html"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Refinancement non garanti, coût de dette, dépassements de budget, concentration du locataire et retards. Vérifier financement avant le 28 février, livraison de 96 MW IT en décembre 2027 puis 191 MW en juin 2028."
+    },
     {
       "id": "2026-12-30-ahip-trustee-funded-debenture-maturity",
       "published_at": "2026-12-30T12:00:00Z",
@@ -682,50 +724,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Clients et ventilation des commandes non publiés; marges contractuelles, coûts des composants, capacité industrielle, délais et besoin en fonds de roulement à vérifier. Liquidité boursière du segment PME et risque de valorisation. Vérifier les encaissements et la conversion en chiffre d’affaires."
-    },
-    {
-      "id": "2026-12-29-solarinds-defence-export-orders-3400-crore",
-      "published_at": "2026-12-29T09:03:00Z",
-      "title": "Solar Industries India : 34 milliards INR de commandes à l’export dans la défense",
-      "summary": "Le 29 décembre, Solar Industries India et sa filiale annoncent des commandes internationales de produits de défense de 34 milliards INR, livrables sur cinq ans. Le carnet de commandes annoncé le 3 novembre atteignait 201,78 milliards INR : le nouveau montant équivaut à environ 16,8 % de cette référence historique, sans présumer du carnet actuel. Le chiffre d’affaires semestriel avait progressé de 70 % sur un an. Ces commandes renforcent la visibilité commerciale et signalent une demande internationale soutenue pour les industriels indiens de défense. Effets indirects possibles sur la sous-traitance industrielle et les besoins en capacités de production.",
-      "priority": "high",
-      "ticker": "NSE:SOLARINDS",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/SOLARINDS_29122026143843_order3400crsd.pdf",
-        "https://earningscanvas.in/announcements?category=orders",
-        "https://nsearchives.nseindia.in/corporate/SOLARINDS_03112026142931_Press_Release_sdcs.pdf"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Identité des clients, nature précise des produits, marges et échéancier de facturation non communiqués. Vérifier les autorisations d’exportation, les investissements, le besoin en fonds de roulement et la conversion des commandes en trésorerie. La valeur totale n’est pas un chiffre d’affaires annuel garanti."
-    },
-    {
-      "id": "2026-12-29-nissan-us-recall-sentra-kicks-camera-software",
-      "published_at": "2026-12-29T08:12:00Z",
-      "title": "Nissan : rappel de 196 617 véhicules aux États-Unis pour un défaut logiciel",
-      "summary": "Selon Reuters citant la NHTSA le 29 décembre, Nissan rappelle 196 617 Sentra et Kicks millésime 2026 aux États-Unis en raison d'un défaut intermittent d'affichage de la caméra de recul. La correction est une mise à jour logicielle gratuite en concession; aucun accident ni blessure signalé selon le régulateur. Le risque porte sur les coûts de garantie et la qualité en période de redressement: la marge opérationnelle semestrielle publiée le 11 novembre était de 1,3 %, avec une perte nette de 39,7 milliards JPY. Aucun impact financier chiffré ni révision des objectifs n'est établi.",
-      "priority": "medium",
-      "ticker": "TSE:7201",
-      "sources": [
-        "https://ca.marketscreener.com/news/nissan-to-recall-over-196-000-us-vehicles-over-rear-view-camera-glitch-ce7959d8d88cf627",
-        "https://www.boursorama.com/bourse/actualites/nissan-va-rappeler-plus-de-196-000-vehicules-aux-etats-unis-en-raison-d-un-dysfonctionnement-de-la-camera-de-recul-selon-la-nhtsa-4c75c53a84e8cc6a8e28f08fd156467f",
-        "https://usa.nissannews.com/en-US/releases/nissan-reports-first-half-progress-reaffirms-full-year-financial-outlook"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Coût des interventions et de la garantie inconnu; charge de travail des concessionnaires, réputation et éventuelles extensions du rappel. Vérifier la notification NHTSA originale, la cadence des corrections, les provisions et les objectifs de marge; aucun fournisseur responsable identifié. La réparation logicielle peut limiter les coûts."
-    },
-    {
-      "id": "2026-12-29-block-energy-project-iii-farmout-signed",
-      "published_at": "2026-12-29T07:00:00Z",
-      "title": "Block Energy : accord signé pour financer le projet gazier III en Géorgie",
-      "summary": "Block Energy signe un accord avec Beijing Pansoul prévoyant jusqu'à 75 M USD de dépenses de projet, dont 13 M USD d'engagement ferme à garantir par une banque, et 62 M USD conditionnels ou optionnels. À la clôture, Block conserve au moins 49 % et le rôle d'opérateur. Les travaux de forage sont visés à mi-2027. Le financement par partenaire réduit le besoin de capitaux propres et pourrait diversifier l'approvisionnement gazier géorgien; les ressources contingentes ne constituent pas des réserves prouvées.",
-      "priority": "high",
-      "ticker": "AIM:BLOE",
-      "sources": [
-        "https://www.lse.co.uk/rns/BLOE/block-energy-farmout-of-project-iii-rwhp513mwtocnde.html",
-        "https://mfn.se/a/block-energy/farmout-of-project-iii"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Clôture soumise aux autorisations géorgiennes et chinoises et à la remise de la garantie bancaire; 62 M USD non fermes. Vérifier clôture, garantie, résultats des forages, coûts, débouchés et calendrier de production."
     }
   ]
 }
