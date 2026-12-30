@@ -26,11 +26,17 @@ final class PriceResearchAudit {
         } else {
             body = switch (analysis.reason()) {
                 case NOT_ENOUGH_BARS -> "Il faut au moins 60 séances pour chercher un candidat technique.";
-                case NO_RANGE -> "L’amplitude moyenne (ATR 14) n’est pas positive.";
-                case TREND -> "La moyenne mobile des 20 séances ne dépasse pas celle des 50 séances.";
-                case PRICE_OUTSIDE_RANGE -> "La clôture n’est pas strictement entre le support et la résistance.";
-                case INVALID_STOP -> "Le stop calculé n’est pas strictement positif.";
-                case LOW_REWARD_TO_RISK -> "La distance jusqu’à la résistance est inférieure à deux fois le risque calculé.";
+                case NO_RANGE -> "L’amplitude moyenne (ATR 14) n’est pas positive. ATR 14 : "
+                        + price(analysis.indicators().atr()) + ".";
+                case TREND -> "La moyenne mobile des 20 séances ne dépasse pas celle des 50 séances."
+                        + "\nMM20 : " + price(analysis.indicators().sma20())
+                        + " · MM50 : " + price(analysis.indicators().sma50()) + ".";
+                case PRICE_OUTSIDE_RANGE -> "La clôture n’est pas strictement entre le support et la résistance."
+                        + describeRejectedRange(analysis);
+                case INVALID_STOP -> "Le stop calculé n’est pas strictement positif."
+                        + describeRejectedRange(analysis);
+                case LOW_REWARD_TO_RISK -> "La distance jusqu’à la résistance est inférieure à deux fois le risque calculé."
+                        + describeRejectedRange(analysis);
                 case CANDIDATE -> {
                     var plan = analysis.candidate();
                     double atr = analysis.indicators().atr();
@@ -44,6 +50,21 @@ final class PriceResearchAudit {
             };
         }
         return body;
+    }
+
+    // Only the fresh adjusted-series decision path calls this diagnostic.
+    private static String describeRejectedRange(PriceResearch.Analysis analysis) {
+        var levels = analysis.rejected();
+        if (levels == null) return "";
+        String details = "\nCalcul rejeté, aucune entrée ni seuil proposé."
+                + "\nClôture observée : " + price(levels.entry())
+                + " · Support : " + price(levels.support())
+                + " · Résistance : " + price(levels.resistance());
+        if (analysis.reason() == PriceResearch.CandidateReason.INVALID_STOP)
+            return details + "\nValeur du stop rejeté : " + price(levels.stop()) + ".";
+        if (analysis.reason() == PriceResearch.CandidateReason.LOW_REWARD_TO_RISK)
+            return details + "\nRatio du filtre rejeté : " + price(levels.ratio()) + " (minimum 2).";
+        return details;
     }
 
     // Describe the plan already calculated, not a position size or a maximum loss.

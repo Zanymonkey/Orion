@@ -748,6 +748,28 @@ public final class RuntimeSmoke extends Instrumentation {
                 && !ResearchActivity.summarize(candidate, latest.plusDays(8)).contains("Marge jusqu’à la résistance")
                 && !ResearchActivity.summarize(rawCandidate, latest).contains("Marge jusqu’à la résistance"),
                 "CSV report does not expose current ratios on stale or unadjusted data");
+
+        StringBuilder rejectedCsv = new StringBuilder("date,open,high,low,close\n");
+        for (int i = 0; i < 65; i++) {
+            double mid = 100 + i / 5.0;
+            rejectedCsv.append(start.plusDays(i)).append(',').append(mid).append(',')
+                    .append(mid + 1).append(',').append(mid - 1).append(',').append(mid).append('\n');
+        }
+        byte[] rejectedBytes = rejectedCsv.toString().getBytes(StandardCharsets.UTF_8);
+        PriceHistory rejectedHistory = PriceHistory.readCsv(new ByteArrayInputStream(rejectedBytes),
+                "TEST:CSV", "EUR", "Fixture CSV", true, latest);
+        var decision = PriceResearch.analyze(rejectedHistory.bars());
+        String rejectedReport = ResearchActivity.summarize(rejectedHistory, latest);
+        check(decision.reason() == PriceResearch.CandidateReason.LOW_REWARD_TO_RISK
+                && decision.candidate() == null && rejectedReport.contains("Plan indisponible")
+                && rejectedReport.contains("Ratio du filtre rejeté")
+                && !rejectedReport.contains("Candidat technique expérimental"),
+                "Fresh adjusted CSV explains the numerical rejection without offering a plan");
+        PriceHistory rawRejected = PriceHistory.readCsv(new ByteArrayInputStream(rejectedBytes),
+                "TEST:CSV", "EUR", "Fixture CSV", false, latest);
+        check(!ResearchActivity.summarize(rejectedHistory, latest.plusDays(8)).contains("Ratio du filtre rejeté")
+                && !ResearchActivity.summarize(rawRejected, latest).contains("Ratio du filtre rejeté"),
+                "Rejected filter levels are not presented as current for stale or raw data");
     }
 
 

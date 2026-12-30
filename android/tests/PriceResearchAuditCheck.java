@@ -140,6 +140,43 @@ public final class PriceResearchAuditCheck {
         check(flat.reason() == PriceResearch.CandidateReason.TREND
                         && PriceResearchAudit.describe(true, 0, flat).contains("moyenne mobile"),
                 "Fresh adjusted history without a pattern is not stale or unadjusted");
+        check(PriceResearchAudit.describe(true, 0, flat).contains("MM20 : 100 · MM50 : 100"),
+                "Trend rejection exposes the observed moving averages");
+        var low = PriceResearch.analyze(history(65, 1, false));
+        check(low.reason() == PriceResearch.CandidateReason.LOW_REWARD_TO_RISK
+                && low.candidate() == null && low.rejected() != null, "Low-ratio fixture is genuinely rejected");
+        var rejected = low.rejected();
+        check(rejected.ratio() == (rejected.resistance() - rejected.entry()) / (rejected.entry() - rejected.stop())
+                && rejected.ratio() < 2, "Trace contains the exact rejected comparison");
+        String rejectedText = PriceResearchAudit.describe(true, 0, low);
+        check(rejectedText.contains("Ratio du filtre rejeté : " + PriceResearchAudit.price(rejected.ratio()))
+                && rejectedText.contains("minimum 2") && rejectedText.contains("aucune entrée ni seuil proposé")
+                && !rejectedText.contains("Objectif ="), "Diagnostic is explicit and not a candidate");
+        var outsideBars = history(65, 1, false);
+        var last = outsideBars.get(64);
+        outsideBars.set(64, new PriceResearch.Bar(last.date(), 180, 181, 179, 180));
+        var outside = PriceResearch.analyze(outsideBars);
+        check(outside.reason() == PriceResearch.CandidateReason.PRICE_OUTSIDE_RANGE && outside.candidate() == null
+                && PriceResearchAudit.describe(true, 0, outside).contains("Clôture observée : 180")
+                && !PriceResearchAudit.describe(true, 0, outside).contains("Ratio du filtre rejeté"),
+                "Outside-range rejection does not pretend the later ratio gate was evaluated");
+        var invalidBars = history(65, 1, false);
+        var prior = invalidBars.get(63);
+        invalidBars.set(63, new PriceResearch.Bar(prior.date(), prior.open(), 10000, prior.low(), prior.close()));
+        var invalid = PriceResearch.analyze(invalidBars);
+        check(invalid.reason() == PriceResearch.CandidateReason.INVALID_STOP && invalid.candidate() == null
+                && invalid.rejected().stop() <= 0
+                && PriceResearchAudit.describe(true, 0, invalid).contains("Valeur du stop rejeté : ")
+                && !PriceResearchAudit.describe(true, 0, invalid).contains("Ratio du filtre rejeté"),
+                "Invalid stop is diagnostic only");
+        for (var refusal : List.of(low, outside, invalid)) {
+            check(PriceResearchAudit.currentCandidate(true, 0, refusal) == null, "No handoff for a rejected filter");
+            check(!PriceResearchAudit.describe(false, 0, refusal).contains("Calcul rejeté")
+                    && !PriceResearchAudit.describe(true, 8, refusal).contains("Calcul rejeté")
+                    && !PriceResearchAudit.describe(true, -1, refusal).contains("Calcul rejeté"),
+                    "Raw, stale and future histories suppress current diagnostic levels");
+        }
+        check(valid.rejected() == null, "Accepted plan has no rejection trace");
         String explanation = PriceResearchAudit.describe(true, 0, valid);
         for (double value : new double[]{plan.entry(), plan.stop(), plan.target(), plan.resistance(), valid.support(),
                 valid.indicators().atr()}) {
