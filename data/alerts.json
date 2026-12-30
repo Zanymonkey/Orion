@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:58:50Z",
+  "updated_at": "2026-12-30T19:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-30-fed-fomc-december-minutes-larger-hikes-risk",
+      "published_at": "2026-12-30T19:00:00Z",
+      "title": "Fed : les minutes de décembre révèlent un risque de hausses de taux plus fortes",
+      "summary": "Compte rendu des 8-9 décembre publié le 30 décembre à 20 h CET. Presque tous les participants envisagent d'autres relèvements dans leur scénario central ; deux ont envisagé 50 points de base en décembre et deux jugent des hausses supérieures à 25 points de base possibles si la désinflation ne reprend pas. Le taux directeur de 4,00-4,25 % résulte de la décision déjà annoncée le 9 décembre. Plusieurs ont relevé leur estimation du taux neutre ; les investissements dans les centres de données contribuent aux tensions sur les intrants. Risque de coût du capital durablement élevé pour obligations longues, entreprises endettées, immobilier et projets IA ; possible soutien relatif au dollar si les différentiels de taux se creusent.",
+      "priority": "high",
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+        "https://www.stocktitan.net/articles/fed-minutes-december-2026-january-rate-decision"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Aucune hausse future actée ; compte rendu de discussions antérieures de trois semaines, scénario dépendant des données. Repli de l'énergie ou des investissements IA, ralentissement de l'emploi et volatilité pourraient modifier la trajectoire. Vérifier PCE, emploi, rendements souverains et FOMC des 26-27 janvier 2027."
+    },
     {
       "id": "2026-12-30-abld-vdga-private-placement-completed",
       "published_at": "2026-12-30T17:00:00Z",
@@ -709,20 +723,6 @@
       ],
       "horizon": "1–3 ans",
       "risks": "Plafond de crédit différent de trésorerie nouvelle; la ligne bancaire restructure un financement existant. Vérifier taux, sûretés, clauses financières, conditions de tirage, dette nette et capacité de remboursement dans le 8-K. Croissance du chiffre d'affaires ne garantit pas rentabilité."
-    },
-    {
-      "id": "2026-12-29-derm-maruho-china-license",
-      "published_at": "2026-12-29T13:00:00Z",
-      "title": "Journey Medical : licence chinoise, 7,5 M USD de paiement initial",
-      "summary": "Journey Medical annonce le 29 décembre à 08 h EST l'extension à la Chine de la licence exclusive de Maruho pour Qbrexza/Rapifort. Paiement initial de 7,5 M USD et redevances à deux chiffres au-delà de seuils de ventes annuelles; Maruho assume les coûts de développement et de commercialisation locaux. Le paiement représente environ 34 % des 22,3 M USD de trésorerie déclarés fin septembre 2026. Potentiel de financement sans émission d'actions et de diversification géographique.",
-      "priority": "high",
-      "ticker": "NASDAQ:DERM",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/29/3427998/0/en/journey-medical-corporation-expands-exclusive-license-agreement-with-maruho-co-ltd-for-qbrexza-rapifort-to-include-china.html",
-        "https://www.globenewswire.com/news-release/2026/11/12/3402143/0/en/journey-medical-corporation-reports-third-quarter-2026-financial-results-and-recent-corporate-highlights.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Encaissement à confirmer; autorisation chinoise, prix, remboursement, concurrence, seuils et ventes effectives inconnus. Le communiqué mentionne un doute substantiel sur la continuité d'exploitation; l'apport ponctuel ne garantit pas la solvabilité durable. Vérifier trésorerie, dette et flux de trésorerie."
     }
   ]
 }

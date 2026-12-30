@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-derm-maruho-china-license",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Journey Medical : licence chinoise, 7,5 M USD de paiement initial",
+      "summary": "Journey Medical annonce le 29 décembre à 08 h EST l'extension à la Chine de la licence exclusive de Maruho pour Qbrexza/Rapifort. Paiement initial de 7,5 M USD et redevances à deux chiffres au-delà de seuils de ventes annuelles; Maruho assume les coûts de développement et de commercialisation locaux. Le paiement représente environ 34 % des 22,3 M USD de trésorerie déclarés fin septembre 2026. Potentiel de financement sans émission d'actions et de diversification géographique.",
+      "priority": "high",
+      "ticker": "NASDAQ:DERM",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3427998/0/en/journey-medical-corporation-expands-exclusive-license-agreement-with-maruho-co-ltd-for-qbrexza-rapifort-to-include-china.html",
+        "https://www.globenewswire.com/news-release/2026/11/12/3402143/0/en/journey-medical-corporation-reports-third-quarter-2026-financial-results-and-recent-corporate-highlights.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Encaissement à confirmer; autorisation chinoise, prix, remboursement, concurrence, seuils et ventes effectives inconnus. Le communiqué mentionne un doute substantiel sur la continuité d'exploitation; l'apport ponctuel ne garantit pas la solvabilité durable. Vérifier trésorerie, dette et flux de trésorerie."
+    },
+    {
       "id": "2026-12-29-rgti-cdac-108-qubit-customer-acceptance",
       "published_at": "2026-12-29T13:00:00Z",
       "title": "Rigetti : réception du système quantique 108 qubits par le C-DAC indien",
