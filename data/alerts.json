@@ -1,7 +1,64 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:58:54Z",
+  "updated_at": "2026-12-30T07:58:55Z",
   "alerts": [
+    {
+      "id": "2026-12-30-hoc-monte-do-carmo-fid-delay",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Hochschild Mining : décision d'investissement Monte do Carmo reportée",
+      "summary": "L'annonce RNS du 30 décembre repousse la décision finale d'investissement de fin 2026 au S2 2027. Le projet aurifère brésilien vise 70 000 à 90 000 onces par an pendant plus de 15 ans, pour un investissement initial estimé à 400 M USD (+/-10 %). L'ingénierie détaillée se poursuit; dépenses 2027 limitées. Le report préserve la flexibilité financière mais décale le calendrier potentiel de production et de commandes industrielles.",
+      "priority": "medium",
+      "ticker": "LSE:HOC",
+      "sources": [
+        "https://www.lse.co.uk/rns/HOC/monte-do-carmo-project-update-ot2r6vojowa9o1t.html",
+        "https://kalkinemedia.com/uk/news/announcements/hochschild-mining-postpones-final-investment-decision-for-monte-do-carmo-to-h2-2027"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Coûts définitifs, cours de l'or, renouvellement du permis d'installation et arbitrage avec Royropata. Vérifier les devis fournisseurs et la décision finale au S2 2027. Aucune construction définitive approuvée."
+    },
+    {
+      "id": "2026-12-30-omi-anza-pepas-permitting-limonero",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Orosur Mining : dépôt du plan minier Pepas et nouveaux forages à Limonero",
+      "summary": "Le 30 décembre, Orosur annonce le dépôt du plan de travaux Pepas auprès de l'autorité minière colombienne, sur un scénario de 500 t/jour et 20 000 à 25 000 onces d'or annuelles pendant dix ans. À Limonero, LIM002 recoupe 74,45 m à 1,03 g/t Au, sur longueur forée. L'étude environnementale démarre et une évaluation économique préliminaire est visée avant fin T2 2027. Le passage vers les autorisations et de nouveaux indices minéralisés accroît les perspectives de développement, sans établir de rentabilité.",
+      "priority": "medium",
+      "ticker": "AIM:OMI / TSXV:OMI",
+      "sources": [
+        "https://www.newsfile-prod.tmx.cloud/release/330518/Orosur-Minings-Anza-Limonero-Drilling-Showing-Promise",
+        "https://www.stockwatch.com/News/Item/Z-C%21OMI-3896969/C/OMI",
+        "https://www.investegate.co.uk/announcement/rns/orosur-mining-inc--omi/anz-limonero-drilling-showing-promise-/9947444"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Seulement deux forages Limonero, épaisseurs vraies inconnues, financement et dilution, permis environnementaux, acceptabilité locale, traitement du minerai et continuité d'exploitation dépendante du financement. Vérifier l'évaluation économique et les résultats des forages."
+    },
+    {
+      "id": "2026-12-30-rkt-mead-johnson-nec-settlement",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Reckitt : accord de règlement du contentieux NEC jusqu'à 425 M USD",
+      "summary": "Reckitt annonce le 30 décembre un accord couvrant plus de 15 000 réclamations américaines contre Mead Johnson, dont plus de 80 % des réclamations déjà déposées. Paiement maximal de 425 M USD sur trésorerie en 2027-2028, selon la participation des plaignants. Suspension des 350 M GBP restants du programme de rachats. Réduction possible de l'incertitude juridique et financière, contre un décaissement significatif; environ 2 600 réclamations restent en cours après réalisation.",
+      "priority": "high",
+      "ticker": "LSE:RKT",
+      "sources": [
+        "https://www.reckitt.com/news/reckitt-resolves-more-than-80-percent-of-filed-claims-against-mead-mohnson-in-us-nec-litigation/",
+        "https://www.lse.co.uk/rns/RKT/reckitt-resolves-more-than-80-of-filed-nec-claims-z8q2u69pbopodfz.html"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Participation des plaignants, calendrier des paiements, contentieux résiduel, impact sur trésorerie et allocation du capital; absence d'admission de responsabilité. Vérifier provisions, clôture de l'accord et poursuites concernant d'autres fabricants."
+    },
+    {
+      "id": "2026-12-30-rmr-bisie-north-additional-equity",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Rome Resources : consolidation supplémentaire des projets d'étain Bisie North",
+      "summary": "Nouvel accord contraignant annoncé le 30 décembre, portant les participations visées dans Kalayi à 90 % et Mont Agoma à 91 %, sous réserve de réalisation. Contrepartie de 726 087 GBP en actions et redevance de 0,5 % sur chaque projet. Après l'accord du 22 décembre, consolidation de l'exposition à l'étain et possibilité de faciliter un financement stratégique. Dilution estimée à 5,5 % pour le nouvel accord, 17,8 % en cumul selon les conditions annoncées.",
+      "priority": "medium",
+      "ticker": "AIM:RMR",
+      "sources": [
+        "https://kalkinemedia.com/uk/news/announcements/rome-resources-increases-bisie-north-ownership-to-nearly-90-through-726087-all-share-transaction-for-kalayi-and-mont-agoma-projects",
+        "https://www.investegate.co.uk/announcement/rns/rome-resources--rmr/further-increase-in-equity-ownership-bisie-north/9947439"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Approbations en RDC, permis minier, sécurité régionale, dilution, redevances, financement et absence de production commerciale établie. Vérifier admission des titres au T1 2027 et permis de Kalayi; communiqué intégral de ce jour non accessible directement, détails concordants dans la presse spécialisée."
+    },
     {
       "id": "2026-12-30-kr-xcell-second-late-disclosure-20261230900540",
       "published_at": "2026-12-30T06:11:00Z",
@@ -676,66 +733,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Liquidité du titre bloquée, restructuration éventuelle de dette, dilution, tension de trésorerie et retards industriels. Vérifier le statut du crédit Nebari, la trésorerie actualisée, les échéances et garanties, les conditions de reprise de cotation et le calendrier du circuit argent. Le texte intégral de la nouvelle décision ASX n'a pas été consulté ; la décision NZX est accessible."
-    },
-    {
-      "id": "2026-12-29-sbc-sakura-vision-acquisition-closed",
-      "published_at": "2026-12-29T00:00:00Z",
-      "title": "SBC Medical : acquisition de Sakura Vision pour 2,08 milliards de yens",
-      "summary": "Annoncée le 29 décembre à 09 h JST, l'acquisition de 100 % de Sakura Vision a été conclue le 28 décembre. Le groupe de services de gestion médicale ajoute quatre cliniques ophtalmologiques accompagnées à Tokyo, portant son réseau à 300 établissements. Prix de 2,08 milliards JPY (environ 12,8 M USD selon l'émetteur), paiement sur fonds propres prévu en janvier 2027, contribution aux résultats attendue en 2027. La diversification vers les soins non esthétiques répond notamment au vieillissement démographique japonais. Trésorerie au 30 septembre : 198,4 M USD.",
-      "priority": "medium",
-      "ticker": "NASDAQ:SBC",
-      "sources": [
-        "https://prtimes.com/main/html/rd/p/000000442.000097803.html",
-        "https://finviz.com/news/436661/sbc-medical-completes-acquisition-of-sakura-vision-management-support-provider-to-sakura-eye-clinic",
-        "https://www.stocktitan.net/sec-filings/SBC/10-q-sbc-medical-group-holdings-inc-quarterly-earnings-report-37b7847090e3.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Rentabilité et revenus de la cible non communiqués ; risque d'intégration, de remboursement des soins et de change. Vérifier la contribution effective aux résultats 2027, les marges et la trésorerie après paiement."
-    },
-    {
-      "id": "2026-12-29-cvb-weiying-nmpa-milestone-received",
-      "published_at": "2026-12-28T23:54:00Z",
-      "title": "CurveBeam AI : réception de 1 M AUD de son partenaire chinois",
-      "summary": "Annonce ASX du 29 décembre à 10 h 54 AEDT : réception du deuxième investissement contractuel de 1 M AUD à 0,405 AUD par action de Shandong WeiYing, déclenché par l'autorisation chinoise HiRise obtenue en octobre. Première commande de quatre scanners annoncée en novembre. Ce paiement apporte des liquidités et confirme une étape de l'accord de distribution chinois ; il ne constitue pas un revenu commercial. Le rapport annuel FY2026 indique une perte avant impôt de 18,83 M AUD et une incertitude significative de continuité d'exploitation.",
-      "priority": "medium",
-      "ticker": "ASX:CVB",
-      "sources": [
-        "https://boldinvestors.com.au/asx/cvb/announcements/3709881/cvb-receives-second-milestone-of-a-1m-for-nmpa-approval?date=2026-12-29",
-        "https://kalkine.com.au/news/announcements/curvebeam-ai-receives-a1m-second-milestone-payment-at-a0405-per-share-for-nmpa-approval",
-        "https://www.listcorp.com/asx/cvb/curvebeam-ai-limited/news/receives-first-po-for-4-hirise-systems-post-nmpa-clearance-3439155.html",
-        "https://www.listcorp.com/asx/cvb/curvebeam-ai-limited/news/annual-report-to-shareholders-fy2026-3398507.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Consommation de trésorerie, pertes, dilution et risque de continuité d'exploitation ; ventes chinoises et paiements futurs conditionnels. Vérifier les livraisons, encaissements commerciaux, trésorerie et prochains jalons. Le texte intégral de l'annonce de réception n'a pas été accessible."
-    },
-    {
-      "id": "2026-12-28-ppta-stibnite-equipment-agreement",
-      "published_at": "2026-12-28T22:27:00Z",
-      "title": "Perpetua Resources : accord d'équipements de 165,6 M$ pour Stibnite",
-      "summary": "Le 28 décembre 2026 à 17 h 27 EST, un 8-K révèle un accord signé le 18 décembre avec Western States Equipment, distributeur Caterpillar. Le programme initial prévoit 79 équipements pour environ 165,6 M USD, livrables de mars 2027 à mars 2029, sans obligation d'achat minimale. Ce jalon prépare la construction du projet or-antimoine de l'Idaho et pourrait soutenir les fournisseurs de machines minières, notamment Caterpillar (CAT). Le financement EXIM de 2,9 Mds USD restait à finaliser selon le dernier 10-Q.",
-      "priority": "high",
-      "ticker": "NASDAQ:PPTA",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1526243/000110465926141046/tm2632787d1_8k.htm",
-        "https://www.stocktitan.net/sec-filings/PPTA/8-k-perpetua-resources-corp-reports-material-event-390efc635e2a.html",
-        "https://www.sec.gov/Archives/edgar/data/1526243/000110465926127248/ppta-20260930x10q.htm"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Absence de minimum contractuel, annulations possibles avec frais, financement EXIM non finalisé au dernier rapport, permis, dépassements de coûts et prix des métaux. Vérifier commandes fermes, décision finale d'investissement et clôture financière."
-    },
-    {
-      "id": "2026-12-28-zoar-secured-convertible-facility",
-      "published_at": "2026-12-28T22:15:00Z",
-      "title": "Zoar : dette convertible garantie et risque de dilution",
-      "summary": "Le 28 décembre 2026 à 17 h 15 EST, un 6-K détaille les accords du 23 décembre : facilité convertible jusqu'à 30 M USD et ligne d'émission d'actions jusqu'à 50 M USD, conditionnelles. Le premier prêt de 7,5 M USD a procuré environ 3,55 M USD de trésorerie nette après frais et retenue affectée notamment aux remboursements. Le titre de dette initial porte un principal de 8,33 M USD à 10 %, avec environ 8,77 M USD de paiements programmés jusqu'en décembre 2027. Le financement soutient le fonds de roulement mais accroît le risque de crédit et de dilution.",
-      "priority": "high",
-      "ticker": "NYSE American:ZOAR",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/2078148/000149315226058507/form6-k.htm",
-        "https://www.stocktitan.net/sec-filings/ZOAR/6-k-zoar-ltd-current-report-foreign-issuer-a5e1bfc6ae86.html"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Tranches additionnelles non garanties, conversion et paiement en actions, compensation de baisse de cours en cash ou actions, sûretés sur filiales, défaut croisé. Vérifier liquidité, échéances dès le 30 décembre, enregistrement des actions et dette existante."
     }
   ]
 }
