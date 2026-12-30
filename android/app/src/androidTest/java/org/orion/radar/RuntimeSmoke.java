@@ -721,6 +721,29 @@ public final class RuntimeSmoke extends Instrumentation {
                 && adjustedReport.contains("les métadonnées saisies séparément ne sont pas couvertes")
                 && unadjustedReport.contains("les métadonnées saisies séparément ne sont pas couvertes"),
                 "Identical CSV hashes do not authenticate separately declared price basis");
+
+        StringBuilder trending = new StringBuilder("date,open,high,low,close\n");
+        for (int i = 0; i < 65; i++) {
+            double mid = 100 + i / 5.0;
+            trending.append(start.plusDays(i)).append(',').append(mid).append(',')
+                    .append(i == 5 ? 250 : mid + 1).append(',').append(mid - 1).append(',')
+                    .append(mid).append('\n');
+        }
+        byte[] trendingBytes = trending.toString().getBytes(StandardCharsets.UTF_8);
+        LocalDate latest = start.plusDays(64);
+        PriceHistory candidate = PriceHistory.readCsv(new ByteArrayInputStream(trendingBytes),
+                "TEST:CSV", "EUR", "Fixture CSV", true, latest);
+        var plan = PriceResearch.analyze(candidate.bars()).candidate();
+        check(plan != null, "Trending fixture has a genuine technical candidate");
+        String candidateReport = ResearchActivity.summarize(candidate, latest);
+        check(candidateReport.contains("Candidat technique expérimental")
+                && candidateReport.contains(PriceResearchAudit.describeRisk(plan))
+                && candidateReport.contains("Rapport gain/risque brut : "), "CSV to report exposes theoretical ratio");
+        PriceHistory rawCandidate = PriceHistory.readCsv(new ByteArrayInputStream(trendingBytes),
+                "TEST:CSV", "EUR", "Fixture CSV", false, latest);
+        check(!ResearchActivity.summarize(candidate, latest.plusDays(8)).contains("Rapport gain/risque")
+                && !ResearchActivity.summarize(rawCandidate, latest).contains("Rapport gain/risque"),
+                "CSV report does not expose a current ratio on stale or unadjusted data");
     }
 
 
