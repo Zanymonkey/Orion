@@ -1,5 +1,8 @@
 package org.orion.radar;
 
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import java.io.StringReader;
@@ -20,6 +23,8 @@ final class TwseArchiveRefresh {
     private static final LocalTime AFTER = LocalTime.of(15, 37);
     // Guarded by TwseQuoteActivity.class, also used by manual archive writes and erase.
     private static long revision;
+    static final int JOB = 1056;
+    private static final long HOUR = 60 * 60 * 1000L;
 
     private TwseArchiveRefresh() {}
 
@@ -35,9 +40,45 @@ final class TwseArchiveRefresh {
     static boolean setEnabled(Context context, boolean enabled) {
         synchronized (TwseQuoteActivity.class) {
             revision++;
-            try { return prefs(context).edit().putBoolean(ENABLED, enabled).commit(); }
-            catch (RuntimeException unavailable) { return false; }
+            try {
+                if (!prefs(context).edit().putBoolean(ENABLED, enabled).commit()) return false;
+                if (!enabled) cancelSchedule(context);
+                return true;
+            } catch (RuntimeException unavailable) { return false; }
         }
+    }
+
+    // Independent of the widget, editorial notifications and radar-watch consent.
+    // The existing dated reservation still caps actual TWSE requests at one per day.
+    static boolean restoreSchedule(Context context) {
+        synchronized (TwseQuoteActivity.class) {
+            try {
+                if (!enabled(context)) return false;
+                JobScheduler scheduler = context.getSystemService(JobScheduler.class);
+                if (scheduler == null) return false;
+                if (scheduled(context)) return true;
+                return scheduler.schedule(new JobInfo.Builder(JOB, new ComponentName(context, TwseArchiveJob.class))
+                        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                        .setPeriodic(HOUR).setPersisted(true).build()) == JobScheduler.RESULT_SUCCESS;
+            } catch (RuntimeException unavailable) { return false; }
+        }
+    }
+
+    static boolean scheduled(Context context) {
+        try {
+            JobScheduler scheduler = context.getSystemService(JobScheduler.class);
+            JobInfo job = scheduler == null ? null : scheduler.getPendingJob(JOB);
+            return job != null && job.isPeriodic() && job.isPersisted()
+                    && job.getIntervalMillis() == HOUR && job.getNetworkType() == JobInfo.NETWORK_TYPE_ANY
+                    && job.getService().equals(new ComponentName(context, TwseArchiveJob.class));
+        } catch (RuntimeException unavailable) { return false; }
+    }
+
+    private static void cancelSchedule(Context context) {
+        try {
+            JobScheduler scheduler = context.getSystemService(JobScheduler.class);
+            if (scheduler != null) scheduler.cancel(JOB);
+        } catch (RuntimeException unavailable) { /* revoked consent still prevents reads */ }
     }
 
     static TwseArchiveStatus.State state(Context context, LocalDate today) {
@@ -46,7 +87,14 @@ final class TwseArchiveRefresh {
     }
 
     static String status(Context context) {
-        return state(context, TwseDailyQuote.marketDate(java.time.Instant.now())).detail();
+        return detail(context, state(context, TwseDailyQuote.marketDate(java.time.Instant.now())));
+    }
+
+    static String detail(Context context, TwseArchiveStatus.State state) {
+        return state.detail() + (state.enabled() && !state.invalid()
+                ? (scheduled(context) ? "\nPlanification Android autonome demandée (horaire, non garantie)."
+                : "\nPlanification Android non confirmée ; rouvrir ORION pour réessayer.")
+                : "");
     }
 
     static void refresh(Context context, TwseQuoteActivity.QuoteReader reader, Clock clock,
