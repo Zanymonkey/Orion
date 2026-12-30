@@ -289,6 +289,33 @@ public final class RuntimeSmoke extends Instrumentation {
                     {"A":{"ok":true,"entries":7},"B":{"ok":true}}
                     """), initial, () -> true);
             check(store.getInt("radar_ok", -1) == 2, "Initial radar success cached");
+            String validSourceCache = store.getString("radar_sources", "");
+            JSONObject failedSources = new JSONObject("{\"A\":{\"ok\":false},\"B\":{\"ok\":false}}");
+            for (Object bad : new Object[]{null, JSONObject.NULL, 42, "", "invalid",
+                    initial.minusSeconds(1).toString(), initial.plusSeconds(1).toString()}) {
+                JSONArray broken = new JSONArray(validSourceCache);
+                for (int i = 0; i < broken.length(); i++) {
+                    JSONObject row = broken.getJSONObject(i);
+                    if ("A".equals(row.getString("name"))) row.put("last", bad);
+                }
+                String repaired = RadarHealth.snapshot(failedSources, outage, broken.toString(), initial.toString());
+                String repairedDetails = RadarHealth.details(repaired, outage.toString(), outage);
+                check(repairedDetails.contains("A — en échec au contrôle ; dernière réussite inconnue")
+                        && repairedDetails.contains("B — en échec au contrôle ; dernière réussite : " + initial),
+                        "Recovery rejects corrupt date without erasing independently valid source");
+            }
+            JSONObject failedWithHistory = new JSONObject("{\"A\":{\"ok\":false},\"B\":{\"ok\":false}}");
+            failedWithHistory.getJSONObject("A").put("last_ok_at", initial.minusSeconds(2).toString());
+            JSONArray broken = new JSONArray(validSourceCache);
+            for (int i = 0; i < broken.length(); i++) {
+                JSONObject row = broken.getJSONObject(i);
+                if ("A".equals(row.getString("name"))) row.put("last", initial.minusSeconds(1).toString());
+            }
+            String repaired = RadarHealth.snapshot(failedWithHistory, outage, broken.toString(), initial.toString());
+            String repairedDetails = RadarHealth.details(repaired, outage.toString(), outage);
+            check(repairedDetails.contains("A — en échec au contrôle ; dernière réussite : " + initial.minusSeconds(2))
+                    && repairedDetails.contains("B — en échec au contrôle ; dernière réussite : " + initial),
+                    "Valid declared history remains usable instead of corrupt cached success");
             // Simulate a damaged aggregate while separately cached source dates remain valid.
             store.edit().putInt("radar_success", 42).putString("radar_error", "fetch").commit();
             RadarHealth.accept(store, healthBulletin(outage, """

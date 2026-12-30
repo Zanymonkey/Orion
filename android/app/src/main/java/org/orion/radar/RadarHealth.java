@@ -89,10 +89,16 @@ final class RadarHealth {
                 Set<String> identities = new HashSet<>();
                 for (int i = 0; i < list.length(); i++) {
                     JSONObject row = list.getJSONObject(i);
-                    if (!(row.get("name") instanceof String name) || !(row.get("last") instanceof String last)
-                            || !(row.get("ok") instanceof Boolean) || parsed.put(name, last) != null)
+                    if (!(row.get("name") instanceof String name))
                         throw new IllegalArgumentException("Invalid cached source");
                     uniqueSourceKey(name, identities);
+                    boolean ok = sourceOk(row);
+                    Object last = row.opt("last");
+                    // A corrupt success date cannot be promoted into a valid
+                    // historical observation on the next failed collection.
+                    // Keep independently valid dates from the other sources.
+                    if (RadarSourceStatus.validCachedLast(ok, last, candidate))
+                        parsed.put(name, (String) last);
                 }
                 previous = parsed;
                 previousCheck = candidate;
