@@ -2,6 +2,39 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-spmlinfra-powergrid-kalyanpur-gis-order",
+      "published_at": "2026-12-29T02:35:55Z",
+      "title": "SPML Infra : commande de 5,32 milliards INR pour un poste électrique haute tension",
+      "summary": "Le 29 décembre, une annonce BSE à 08 h 05 IST (03 h 35 en France), suivie d'un dépôt NSE, confirme une commande de POWERGRID de 532 crore INR, taxes comprises, pour un poste 400/220 kV à isolation gazeuse au Gujarat. Le projet doit contribuer au raccordement de 6,5 GW de renouvelables. Le montant représente environ 61 % du chiffre d'affaires opérationnel consolidé de l'exercice clos en mars 2026 (868,46 crore INR), comparaison indicative car la commande inclut les taxes et sera exécutée sur plusieurs périodes. Une autre commande POWERGRID de 186,41 crore INR avait été signalée en novembre. Signal favorable au carnet de commandes et à la demande de transformateurs, appareillage haute tension, ingénierie et contrôle qualité ; fournisseurs non identifiés.",
+      "priority": "high",
+      "ticker": "NSE:SPMLINFRA / BSE:500402",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SPMLINFRA_29122026081038_Press_Release.pdf",
+        "https://www.bsenexus.in/announcement/94e1974f-9eb7-4c2a-96bc-4da5a88e3110",
+        "https://www.icicidirect.com/research/equity/rapid-results/spml-infra-ltd",
+        "https://assets.spml.co.in/spml/media/press-releases/SPML_Infra_Strengthens_Financial_Performance_in_Q2_FY27_Revenue_Up_20.pdf"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Calendrier d'exécution, marge et modalités de paiement non communiqués dans le dépôt. Risques de retards, coûts des équipements, besoins en fonds de roulement et concentration des clients. Vérifier carnet de commandes actualisé, avances, sous-traitants, marges et flux de trésorerie. La commande ne constitue pas un chiffre d'affaires immédiatement acquis."
+    },
+    {
+      "id": "2026-12-29-mkr-asx-nzx-quotation-suspension",
+      "published_at": "2026-12-29T01:07:00Z",
+      "title": "Manuka Resources : suspension de cotation en Australie et en Nouvelle-Zélande",
+      "summary": "Le 29 décembre, l'ASX a annoncé la suspension de cotation de Manuka Resources à 12 h 07 AEDT, après l'arrêt des échanges du 23 décembre dans l'attente d'une communication sur son crédit Nebari. NZ RegCo a confirmé la suspension à 14 h 32 NZDT, jusqu'à nouvel avis. Au 30 septembre, le groupe déclarait 0,581 M AUD de trésorerie et 60,1 M AUD d'emprunts ; une levée de 5,9 M AUD a été annoncée le 11 décembre. Le blocage accroît le risque de liquidité et de refinancement et pourrait retarder la mise en service du circuit argent de Wonawinta, ainsi que les paiements aux fournisseurs. Aucun défaut de paiement ni arrêt des opérations minières n'est établi.",
+      "priority": "high",
+      "ticker": "ASX:MKR / NZX:MKR",
+      "sources": [
+        "https://announcements.nzx.com/announcement/486298",
+        "https://www.marketindex.com.au/asx/announcements",
+        "https://www.listcorp.com/asx/mkr/manuka-resources-limited/news/trading-halt-3455741.html",
+        "https://manukaresources.com.au/announcements/qndApB-september-2026-quarter-activities-and-cashflow-reports",
+        "https://manukaresources.com.au/announcements/5Rn9XQ-a5-90-million-capital-raising-undertaken"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Liquidité du titre bloquée, restructuration éventuelle de dette, dilution, tension de trésorerie et retards industriels. Vérifier le statut du crédit Nebari, la trésorerie actualisée, les échéances et garanties, les conditions de reprise de cotation et le calendrier du circuit argent. Le texte intégral de la nouvelle décision ASX n'a pas été consulté ; la décision NZX est accessible."
+    },
+    {
       "id": "2026-12-29-sbc-sakura-vision-acquisition-closed",
       "published_at": "2026-12-29T00:00:00Z",
       "title": "SBC Medical : acquisition de Sakura Vision pour 2,08 milliards de yens",

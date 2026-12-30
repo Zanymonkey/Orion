@@ -1,7 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:58:55Z",
+  "updated_at": "2026-12-30T08:58:58Z",
   "alerts": [
+    {
+      "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
+      "published_at": "2026-12-30T08:00:00Z",
+      "title": "Suisse : troisième recul du baromètre KOF, faiblesse des débouchés industriels",
+      "summary": "Le baromètre avancé KOF ressort à 103,9 en décembre contre 105,4 en novembre révisé et 105,6 attendu selon ActionForex. La demande étrangère, les carnets de commandes et les industries électriques et métalliques se dégradent, tandis que certaines branches dont les machines et la pharmacie progressent. Risque de ralentissement des exportations et des investissements industriels, notamment chez les sous-traitants, mais l'indicateur reste supérieur à sa moyenne de moyen terme.",
+      "priority": "medium",
+      "sources": [
+        "https://www.actionforex.com/live-comments/665393-swiss-kof-barometer-falls-for-third-straight-month-as-foreign-demand-weakens/",
+        "https://api.fxblue.com/calendar/item/KOF_Leading_Indicator_CH"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
+    },
+    {
+      "id": "2026-12-30-es-december-flash-cpi-disinflation",
+      "published_at": "2026-12-30T08:00:00Z",
+      "title": "Espagne : net ralentissement de l'inflation, mais stabilité de l'inflation sous-jacente",
+      "summary": "L'INE publie son estimation avancée de décembre : IPC annuel 3,5 % contre 4,0 % en novembre ; IPCH 3,4 % contre 4,1 % ; inflation sous-jacente nationale inchangée à 2,6 %. Les carburants expliquent une grande partie de la baisse. Signal de détente des pressions énergétiques susceptible d'alléger les coûts de transport et de soutenir la consommation ; effet possible sur les anticipations de taux et les obligations en euros, sans préjuger d'une décision BCE.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm",
+        "https://www.europapress.es/economia/macroeconomia-00338/noticia-ipc-modera-cinco-decimas-diciembre-cierra-ano-35-bajada-carburantes-20261230090126.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Estimation provisoire à confirmer en janvier 2027 ; inflation sous-jacente persistante ; rebond possible de l'énergie. Vérifier les chiffres harmonisés des autres pays et de la zone euro, les salaires et les décisions BCE."
+    },
     {
       "id": "2026-12-30-hoc-monte-do-carmo-fid-delay",
       "published_at": "2026-12-30T07:00:00Z",
@@ -700,39 +726,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Chiffres préliminaires non audités; vérifier le rythme des certifications, le rétablissement des volumes, les marges et les résultats annuels attendus en mars 2027. La direction affirme disposer de liquidités suffisantes."
-    },
-    {
-      "id": "2026-12-29-spmlinfra-powergrid-kalyanpur-gis-order",
-      "published_at": "2026-12-29T02:35:55Z",
-      "title": "SPML Infra : commande de 5,32 milliards INR pour un poste électrique haute tension",
-      "summary": "Le 29 décembre, une annonce BSE à 08 h 05 IST (03 h 35 en France), suivie d'un dépôt NSE, confirme une commande de POWERGRID de 532 crore INR, taxes comprises, pour un poste 400/220 kV à isolation gazeuse au Gujarat. Le projet doit contribuer au raccordement de 6,5 GW de renouvelables. Le montant représente environ 61 % du chiffre d'affaires opérationnel consolidé de l'exercice clos en mars 2026 (868,46 crore INR), comparaison indicative car la commande inclut les taxes et sera exécutée sur plusieurs périodes. Une autre commande POWERGRID de 186,41 crore INR avait été signalée en novembre. Signal favorable au carnet de commandes et à la demande de transformateurs, appareillage haute tension, ingénierie et contrôle qualité ; fournisseurs non identifiés.",
-      "priority": "high",
-      "ticker": "NSE:SPMLINFRA / BSE:500402",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/SPMLINFRA_29122026081038_Press_Release.pdf",
-        "https://www.bsenexus.in/announcement/94e1974f-9eb7-4c2a-96bc-4da5a88e3110",
-        "https://www.icicidirect.com/research/equity/rapid-results/spml-infra-ltd",
-        "https://assets.spml.co.in/spml/media/press-releases/SPML_Infra_Strengthens_Financial_Performance_in_Q2_FY27_Revenue_Up_20.pdf"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Calendrier d'exécution, marge et modalités de paiement non communiqués dans le dépôt. Risques de retards, coûts des équipements, besoins en fonds de roulement et concentration des clients. Vérifier carnet de commandes actualisé, avances, sous-traitants, marges et flux de trésorerie. La commande ne constitue pas un chiffre d'affaires immédiatement acquis."
-    },
-    {
-      "id": "2026-12-29-mkr-asx-nzx-quotation-suspension",
-      "published_at": "2026-12-29T01:07:00Z",
-      "title": "Manuka Resources : suspension de cotation en Australie et en Nouvelle-Zélande",
-      "summary": "Le 29 décembre, l'ASX a annoncé la suspension de cotation de Manuka Resources à 12 h 07 AEDT, après l'arrêt des échanges du 23 décembre dans l'attente d'une communication sur son crédit Nebari. NZ RegCo a confirmé la suspension à 14 h 32 NZDT, jusqu'à nouvel avis. Au 30 septembre, le groupe déclarait 0,581 M AUD de trésorerie et 60,1 M AUD d'emprunts ; une levée de 5,9 M AUD a été annoncée le 11 décembre. Le blocage accroît le risque de liquidité et de refinancement et pourrait retarder la mise en service du circuit argent de Wonawinta, ainsi que les paiements aux fournisseurs. Aucun défaut de paiement ni arrêt des opérations minières n'est établi.",
-      "priority": "high",
-      "ticker": "ASX:MKR / NZX:MKR",
-      "sources": [
-        "https://announcements.nzx.com/announcement/486298",
-        "https://www.marketindex.com.au/asx/announcements",
-        "https://www.listcorp.com/asx/mkr/manuka-resources-limited/news/trading-halt-3455741.html",
-        "https://manukaresources.com.au/announcements/qndApB-september-2026-quarter-activities-and-cashflow-reports",
-        "https://manukaresources.com.au/announcements/5Rn9XQ-a5-90-million-capital-raising-undertaken"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Liquidité du titre bloquée, restructuration éventuelle de dette, dilution, tension de trésorerie et retards industriels. Vérifier le statut du crédit Nebari, la trésorerie actualisée, les échéances et garanties, les conditions de reprise de cotation et le calendrier du circuit argent. Le texte intégral de la nouvelle décision ASX n'a pas été consulté ; la décision NZX est accessible."
     }
   ]
 }
