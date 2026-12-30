@@ -304,6 +304,41 @@ public final class RuntimeSmoke extends Instrumentation {
                         && repairedDetails.contains("B — en échec au contrôle ; dernière réussite : " + initial),
                         "Recovery rejects corrupt date without erasing independently valid source");
             }
+            for (Object bad : new Object[]{null, JSONObject.NULL, 1, "true", "false"}) {
+                JSONArray badStatus = new JSONArray(validSourceCache);
+                for (int i = 0; i < badStatus.length(); i++) {
+                    JSONObject row = badStatus.getJSONObject(i);
+                    if ("A".equals(row.getString("name"))) row.put("ok", bad);
+                }
+                // Exercise actual preferences reconciliation, not just formatting.
+                store.edit().putString("radar_sources", badStatus.toString())
+                        .putString("radar_date", initial.toString())
+                        .remove("radar_success").putInt("radar_ok", 0).commit();
+                RadarHealth.accept(store, healthBulletin(outage,
+                        "{\"A\":{\"ok\":false},\"B\":{\"ok\":false}}"), outage, () -> true);
+                var repairedCache = store.getAll();
+                String statusDetails = RadarHealth.details(repairedCache.get("radar_sources"),
+                        repairedCache.get("radar_date"), outage);
+                check(statusDetails.contains("A — en échec au contrôle ; dernière réussite inconnue")
+                        && statusDetails.contains("B — en échec au contrôle ; dernière réussite : " + initial)
+                        && initial.toString().equals(repairedCache.get("radar_success"))
+                        && WidgetStatus.radarCachedSummary(repairedCache, outage).contains("Périmé"),
+                        "Invalid cached status cannot erase other sources or freshen the widget");
+            }
+            // Restore the original snapshot for the existing outage tests.
+            store.edit().putString("radar_sources", validSourceCache)
+                    .putString("radar_date", initial.toString())
+                    .putString("radar_success", initial.toString())
+                    .putInt("radar_ok", 2).putInt("radar_total", 2).commit();
+            JSONArray ambiguous = new JSONArray(validSourceCache);
+            ambiguous.put(new JSONObject().put("name", " A ").put("ok", "true")
+                    .put("last", initial.toString()));
+            String ambiguousResult = RadarHealth.snapshot(failedSources, outage,
+                    ambiguous.toString(), initial.toString());
+            String ambiguousDetails = RadarHealth.details(ambiguousResult, outage.toString(), outage);
+            check(ambiguousDetails.contains("A — en échec au contrôle ; dernière réussite inconnue")
+                    && ambiguousDetails.contains("B — en échec au contrôle ; dernière réussite inconnue"),
+                    "Ambiguous identity still invalidates the historical snapshot");
             JSONObject failedWithHistory = new JSONObject("{\"A\":{\"ok\":false},\"B\":{\"ok\":false}}");
             failedWithHistory.getJSONObject("A").put("last_ok_at", initial.minusSeconds(2).toString());
             JSONArray broken = new JSONArray(validSourceCache);

@@ -92,7 +92,10 @@ final class RadarHealth {
                     if (!(row.get("name") instanceof String name))
                         throw new IllegalArgumentException("Invalid cached source");
                     uniqueSourceKey(name, identities);
-                    boolean ok = sourceOk(row);
+                    // The identity is known and unique, but an invalid status
+                    // cannot establish a historical success for this source.
+                    // Do not discard other independently valid source histories.
+                    if (!(row.opt("ok") instanceof Boolean ok)) continue;
                     Object last = row.opt("last");
                     // A corrupt success date cannot be promoted into a valid
                     // historical observation on the next failed collection.
