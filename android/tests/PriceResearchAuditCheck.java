@@ -163,13 +163,13 @@ public final class PriceResearchAuditCheck {
         var invalidBars = history(65, 1, false);
         var prior = invalidBars.get(63);
         invalidBars.set(63, new PriceResearch.Bar(prior.date(), prior.open(), 10000, prior.low(), prior.close()));
-        var invalid = PriceResearch.analyze(invalidBars);
-        check(invalid.reason() == PriceResearch.CandidateReason.INVALID_STOP && invalid.candidate() == null
-                && invalid.rejected().stop() <= 0
-                && PriceResearchAudit.describe(true, 0, invalid).contains("Valeur du stop rejeté : ")
-                && !PriceResearchAudit.describe(true, 0, invalid).contains("Ratio du filtre rejeté"),
+        var invalidStop = PriceResearch.analyze(invalidBars);
+        check(invalidStop.reason() == PriceResearch.CandidateReason.INVALID_STOP && invalidStop.candidate() == null
+                && invalidStop.rejected().stop() <= 0
+                && PriceResearchAudit.describe(true, 0, invalidStop).contains("Valeur du stop rejeté : ")
+                && !PriceResearchAudit.describe(true, 0, invalidStop).contains("Ratio du filtre rejeté"),
                 "Invalid stop is diagnostic only");
-        for (var refusal : List.of(low, outside, invalid)) {
+        for (var refusal : List.of(low, outside, invalidStop)) {
             check(PriceResearchAudit.currentCandidate(true, 0, refusal) == null, "No handoff for a rejected filter");
             check(!PriceResearchAudit.describe(false, 0, refusal).contains("Calcul rejeté")
                     && !PriceResearchAudit.describe(true, 8, refusal).contains("Calcul rejeté")
