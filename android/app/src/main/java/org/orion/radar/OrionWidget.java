@@ -43,6 +43,7 @@ public class OrionWidget extends AppWidgetProvider {
             case 0:
                 String tpex = RadarTpexCoverage.compact(snapshot, now);
                 return WidgetStatus.radarCachedSummary(snapshot, now) + suffix
+                        + "\n" + WidgetStatus.radarReception(snapshot, now)
                         + "\n" + RadarHeadlines.widgetSummary(snapshot, now)
                         + (tpex.isEmpty() ? "" : "\n" + tpex);
             case 1:

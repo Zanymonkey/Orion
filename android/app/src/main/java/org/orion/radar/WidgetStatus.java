@@ -113,6 +113,28 @@ final class WidgetStatus {
         return prefix + radarSummary(ok, total, last, now);
     }
 
+    // The local receipt time is not a new provider control. Re-downloading the
+    // same old bulletin can prove local reception, never renew provider freshness.
+    // Missing legacy metadata is not inferred from the hosted timestamp.
+    static String radarReception(java.util.Map<String, ?> cache, Instant now) {
+        Object receipt = cache.get("radar_received_at");
+        if (!(receipt instanceof String stamp)
+                || !(cache.get("radar_date") instanceof String controlStamp) || now == null)
+            return "Réception locale : inconnue";
+        try {
+            Instant received = Instant.parse(stamp);
+            Instant control = Instant.parse(controlStamp);
+            if (received.isAfter(now) || control.isAfter(received.plusSeconds(300)))
+                return "Réception locale : inconnue";
+            String result = "Reçu sur cet appareil : " + freshness(received.toString(), now, 3);
+            if (radarControlFresh(received, now) && !radarControlFresh(control, now))
+                result += " · bulletin périmé malgré réception";
+            return result;
+        } catch (RuntimeException invalid) {
+            return "Réception locale : inconnue";
+        }
+    }
+
     // A dated control can describe past coverage without confirming current availability.
     static boolean radarControlFresh(Instant control, Instant now) {
         return control != null && now != null && !control.isAfter(now.plusSeconds(300))
