@@ -49,6 +49,18 @@ final class RadarSourceStatusCheck {
         check(RadarSourceStatus.lastSuccess(false, old, checked, checked.toString(), priorCheck).equals(old));
         check(RadarSourceStatus.lastSuccess(false, old, checked, prior, checked.plusSeconds(1)).equals(old));
         check(RadarSourceStatus.lastSuccess(false, old, checked, prior, null).equals(old));
+        check(RadarSourceStatus.validCachedLast(true, checked.toString(), checked));
+        check(RadarSourceStatus.validCachedLast(true, "2026-12-14T20:59:00+01:00", checked));
+        check(RadarSourceStatus.validCachedLast(false, "", checked));
+        check(RadarSourceStatus.validCachedLast(false, checked.toString(), checked));
+        check(RadarSourceStatus.validCachedLast(false, checked.minusSeconds(1).toString(), checked));
+        check(!RadarSourceStatus.validCachedLast(true, checked.minusSeconds(1).toString(), checked));
+        for (Object bad : new Object[]{null, 42, true, "invalid", checked.plusSeconds(1).toString()}) {
+            check(!RadarSourceStatus.validCachedLast(true, bad, checked));
+            check(!RadarSourceStatus.validCachedLast(false, bad, checked));
+        }
+        check(!RadarSourceStatus.validCachedLast(true, "", checked));
+        check(!RadarSourceStatus.validCachedLast(false, "", null));
         check(RadarSourceStatus.entryCount(true, 0) == 0);
         check(RadarSourceStatus.entryCount(true, 40L) == 40);
         check(RadarSourceStatus.entryCount(true, -1) == null);

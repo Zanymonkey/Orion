@@ -150,6 +150,8 @@ final class RadarHealth {
                 if (!(row.get("name") instanceof String name)) return Collections.emptyMap();
                 String key = uniqueSourceKey(name, identities);
                 boolean ok = sourceOk(row);
+                if (!RadarSourceStatus.validCachedLast(ok, row.opt("last"), checked))
+                    return Collections.emptyMap();
                 sources.put(key, ok);
                 if (ok) okCount++;
             }
@@ -186,6 +188,8 @@ final class RadarHealth {
                     throw new IllegalArgumentException("Invalid radar source name");
                 uniqueSourceKey(name, identities);
                 boolean ok = sourceOk(source);
+                if (!RadarSourceStatus.validCachedLast(ok, source.opt("last"), date))
+                    throw new IllegalArgumentException("Invalid cached radar success date");
                 result.append("\n").append(RadarSourceStatus.line(name,
                         ok, source.getString("last"), date, now))
                         .append(RadarSourceStatus.entryCountSuffix(ok, source.opt("entries")))
