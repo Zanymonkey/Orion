@@ -182,6 +182,27 @@ public final class PriceResearchAuditCheck {
         check(!PriceResearchAudit.describe(true, 8, valid).contains("Rapport gain/risque")
                         && !PriceResearchAudit.describe(false, 0, valid).contains("Rapport gain/risque"),
                 "No current reward ratio for stale or raw histories");
+        check(reward.contains("Marge jusqu’à la résistance : 20 par unité (4 fois")
+                && reward.contains("Seuil du filtre : 2"), "Observed resistance headroom differs from theoretical target");
+        check(PriceResearchAudit.describeResistance(new PriceResearch.Plan(100, 95, 110, 110))
+                .contains("10 par unité (2 fois"), "Filter boundary");
+        check(PriceResearchAudit.describeResistance(new PriceResearch.Plan(100, 95, 110, 107))
+                .contains("7 par unité (1,4 fois"), "Helper does not invent a passing ratio");
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(100, 95, Double.NaN, 120))
+                .contains("4 fois"), "Independent resistance remains available when target is invalid");
+        for (double resistance : new double[]{90, 100, Double.NaN, Double.POSITIVE_INFINITY}) {
+            check(PriceResearchAudit.describeResistance(new PriceResearch.Plan(100, 95, 110, resistance))
+                    .contains("indisponible"), "Invalid resistance unavailable");
+        }
+        check(PriceResearchAudit.describeResistance(new PriceResearch.Plan(100, 100, 110, 120))
+                .contains("indisponible"), "Zero risk unavailable");
+        check(PriceResearchAudit.describeResistance(new PriceResearch.Plan(100, 0, 110, 120))
+                .contains("indisponible"), "Nonpositive stop unavailable");
+        check(PriceResearchAudit.describeResistance(new PriceResearch.Plan(Double.MIN_VALUE * 2,
+                Double.MIN_VALUE, 1, Double.MAX_VALUE)).contains("indisponible"), "Overflow unavailable");
+        check(!PriceResearchAudit.describe(true, 8, valid).contains("Marge jusqu’à la résistance")
+                && !PriceResearchAudit.describe(false, 0, valid).contains("Marge jusqu’à la résistance"),
+                "No current resistance margin for stale or raw histories");
         LocalDate day = LocalDate.of(2025, 1, 1);
         check(PriceResearchAudit.describeClosedTrades(List.of(), "EUR").contains("aucun trade clôturé"), "Empty ledger");
         var single = List.of(new PriceResearch.Trade(day, day, -1.25, 1, 100, 98.75, PriceResearch.ExitReason.STOP));
