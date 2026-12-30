@@ -2947,7 +2947,9 @@ public final class RuntimeSmoke extends Instrumentation {
         var isolated = context.getSharedPreferences("runtime_smoke_private_watch", Context.MODE_PRIVATE);
         try {
             isolated.edit().clear().commit();
-            check(RadarWatch.query(context).isEmpty() && !RadarWatch.enable(context, "  "), "Watch defaults off");
+            check(RadarWatch.query(context).isEmpty() && !RadarWatch.enable(context, "  ")
+                    && !RadarWatch.restore(context) && jobs.getPendingJob(RadarWatch.JOB) == null,
+                    "Watch defaults off and cannot be restored without consent");
             check(RadarWatch.enable(context, "WatchFixture") && !LocalAlertNotifications.enabled(context),
                     "Local watch works without subscribing to the editorial channel");
             check(jobs.getPendingJob(RadarWatch.JOB) != null && jobs.getPendingJob(RadarWatch.JOB).isPersisted(),
@@ -2967,16 +2969,29 @@ public final class RuntimeSmoke extends Instrumentation {
                     .toString().contains("WatchFixture"), "Notification never discloses the filter");
             manager.cancel(delivered.getId());
             check(awaitNotifications(manager, 0), "Local notification dismissed");
+            // A lost platform job or process restart must not lose local consent
+            // or reset the replay guard. This is the same restoration as on app resume.
+            var watchPrefs = context.getSharedPreferences("private_radar_watch", Context.MODE_PRIVATE);
+            var before = watchPrefs.getAll();
+            jobs.cancel(RadarWatch.JOB);
+            check(jobs.getPendingJob(RadarWatch.JOB) == null && RadarWatch.restore(context)
+                    && RadarWatch.restore(context), "Restore cancelled watch without editorial consent");
+            var restored = jobs.getPendingJob(RadarWatch.JOB);
+            check(restored != null && restored.isPeriodic() && restored.isPersisted()
+                    && restored.getIntervalMillis() == 3600000L
+                    && restored.getNetworkType() == JobInfo.NETWORK_TYPE_ANY
+                    && before.equals(watchPrefs.getAll()), "Restore existing cadence and preserve private cursor");
             RadarWatch.afterRefresh(context, isolated, sample.plusSeconds(5), () -> true);
-            check(manager.getActiveNotifications().length == 0, "Same article cannot be replayed");
+            check(manager.getActiveNotifications().length == 0, "Same article cannot be replayed after recovery");
         } catch (Exception failure) {
             throw new AssertionError("Private radar watch failed", failure);
         } finally {
             RadarWatch.disable(context);
             isolated.edit().clear().commit();
         }
-        check(jobs.getPendingJob(RadarWatch.JOB) == null && RadarWatch.query(context).isEmpty(),
-                "Opt-out revokes the private schedule and filter");
+        check(jobs.getPendingJob(RadarWatch.JOB) == null && RadarWatch.query(context).isEmpty()
+                        && !RadarWatch.restore(context),
+                "Opt-out revokes the private schedule and filter and prevents restoration");
     }
 
     private void checkPublicNotifications(Context context) {
