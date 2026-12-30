@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-bhr-capital-hilton-refinancing-fixed-swap",
+      "published_at": "2026-12-28T21:04:00Z",
+      "title": "Braemar Hotels : refinancement de 100 M$ et passage partiel à taux fixe",
+      "summary": "Le 28 décembre 2026 à 16 h 04 EST, le dépôt SEC de Braemar Hotels annonce le refinancement du Capital Hilton : prêt de 100 M$ contre 110,6 M$ auparavant, remboursement de 10,6 M$, marge SOFR réduite de 3,75 à 2,85 %. Un swap fixe le taux total à 7,55 % sur trois ans. La maturité finale peut atteindre décembre 2031 sous conditions. La société indique que sa prochaine échéance finale est désormais octobre 2031. Le refinancement réduit le risque de taux et d'échéance, sans éliminer le risque de crédit de la foncière.",
+      "priority": "medium",
+      "ticker": "NYSE:BHR",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1574085/000157408526000202/ex991capitalhiltonpr.htm",
+        "https://www.stocktitan.net/sec-filings/BHR/8-k-braemar-hotels-resorts-inc-reports-material-event-12830541a900.html",
+        "https://www.stocktitan.net/sec-filings/BHR/8-k-braemar-hotels-resorts-inc-reports-material-event-2f7b0e1de53d.html"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Options de prolongation conditionnelles, coût fixe potentiellement défavorable si les taux baissent, trésorerie consommée par remboursement, dette restante et dividendes prioritaires. Vérifier clauses, couverture du service de dette, liquidité et charges de restructuration."
+    },
+    {
       "id": "2026-12-28-afish-200m-eur-bank-facility",
       "published_at": "2026-12-28T20:32:00Z",
       "title": "Arctic Fish : accord bancaire de 200 M€ après recapitalisation",

@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:58:51Z",
+  "updated_at": "2026-12-30T04:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-30-xcell-373110-late-cytometer-contract-disclosure",
+      "published_at": "2026-12-30T04:35:00Z",
+      "title": "Xcell Therapeutics : publication tardive d'un contrat significatif, risque de gouvernance",
+      "summary": "Le 30 décembre 2026 à 13 h 35 en Corée, Xcell Therapeutics publie tardivement un contrat de fourniture de cytomètre conclu le 4 février 2026, d'un montant de 425 454 545 KRW hors TVA, soit 21,99 % du chiffre d'affaires consolidé 2024. Le matériel revendu a été réceptionné le 9 avril et intégralement payé le 6 mai. La société explique ne pas avoir identifié son obligation de publication. Il ne s'agit donc ni d'une nouvelle commande ni d'un nouvel encaissement. Cette défaillance déclarative est matérielle dans un contexte de fragilité financière : la presse spécialisée rapporte une dépréciation du capital de 85,3 % à fin septembre et le report au 10 mars 2027 du versement prévu d'une augmentation de capital de 4 milliards KRW.",
+      "priority": "medium",
+      "ticker": "KOSDAQ:373110",
+      "sources": [
+        "https://www.bosoop.com/disclosures/20261230900327/",
+        "https://www.hitnews.co.kr/news/articleView.html?idxno=82035"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Fiabilité des publications, liquidité, dilution, dépendance aux levées de fonds. Vérifier les versements effectifs, la réaction de la bourse au retard, les prochains comptes et les ventes récurrentes. Aucun nouveau financement ni sanction n'est établi par ce dépôt. Le document DART original n'a pas été directement accessible ; le texte du dépôt a été consulté via une reproduction."
+    },
     {
       "id": "2026-12-30-kr-fss-moneylenders-h1-credit-delinquency",
       "published_at": "2026-12-30T03:00:00Z",
@@ -721,21 +735,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Risque de commercialisation, financement, dilution par warrants, concurrence et validation technique. Vérifier trésorerie nette après fusion, rachats SPAC, commandes fermes, certifications et début effectif des échanges. Une annonce prématurée du matin avait été rectifiée auprès de la SEC; la confirmation de clôture provient du communiqué ultérieur, le dépôt de clôture n'a pas été consulté."
-    },
-    {
-      "id": "2026-12-28-bhr-capital-hilton-refinancing-fixed-swap",
-      "published_at": "2026-12-28T21:04:00Z",
-      "title": "Braemar Hotels : refinancement de 100 M$ et passage partiel à taux fixe",
-      "summary": "Le 28 décembre 2026 à 16 h 04 EST, le dépôt SEC de Braemar Hotels annonce le refinancement du Capital Hilton : prêt de 100 M$ contre 110,6 M$ auparavant, remboursement de 10,6 M$, marge SOFR réduite de 3,75 à 2,85 %. Un swap fixe le taux total à 7,55 % sur trois ans. La maturité finale peut atteindre décembre 2031 sous conditions. La société indique que sa prochaine échéance finale est désormais octobre 2031. Le refinancement réduit le risque de taux et d'échéance, sans éliminer le risque de crédit de la foncière.",
-      "priority": "medium",
-      "ticker": "NYSE:BHR",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1574085/000157408526000202/ex991capitalhiltonpr.htm",
-        "https://www.stocktitan.net/sec-filings/BHR/8-k-braemar-hotels-resorts-inc-reports-material-event-12830541a900.html",
-        "https://www.stocktitan.net/sec-filings/BHR/8-k-braemar-hotels-resorts-inc-reports-material-event-2f7b0e1de53d.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Options de prolongation conditionnelles, coût fixe potentiellement défavorable si les taux baissent, trésorerie consommée par remboursement, dette restante et dividendes prioritaires. Vérifier clauses, couverture du service de dette, liquidité et charges de restructuration."
     }
   ]
 }
