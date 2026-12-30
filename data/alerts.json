@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:58:51Z",
+  "updated_at": "2026-12-30T16:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-30-mercer-chapter11-emergence",
+      "published_at": "2026-12-30T16:01:00Z",
+      "title": "Mercer : sortie effective du Chapter 11 et réduction de dette nette de 1 Md USD",
+      "summary": "Le 30 décembre à 11 h 01 EST, Mercer annonce l'entrée en vigueur de sa restructuration confirmée le 16 décembre. Dette nette ramenée d'environ 1,6 à 0,6 Md USD, 600 M USD de nouveaux financements engagés (400 M de notes garanties et 200 M de facilité de crédit). Intérêts cash attendus d'environ 20 M USD par an en 2027 et 2028, soit une réduction de 100 M par an, grâce notamment au paiement en nature possible. Échéance des notes reportée à décembre 2031. Réduction du risque de liquidité pour les usines de pâte à papier et leurs fournisseurs, sans garantie de rentabilité. Anciennes actions annulées; anciens actionnaires reçoivent au prorata 8,5 % des nouvelles actions ordinaires et 3,5 % des préférentielles convertibles.",
+      "priority": "high",
+      "ticker": "OTC:MERCQ (ancien titre annulé); MERC (nouvelle cotation demandée, non confirmée)",
+      "sources": [
+        "https://markets.businessinsider.com/news-release/2026/12/30/3428580/10647/en/mercer-completes-recapitalization-and-emerges-from-chapter-11-reducing-net-debt-by-approximately-1-billion-hzm6sk",
+        "https://www.sec.gov/Archives/edgar/data/1333274/000119312526501356/d188173d8k.htm"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Cotation Nasdaq des nouveaux titres non confirmée; dilution, intérêts capitalisés, cycle de la pâte à papier, coût du bois et de l'énergie. Vérifier 8-K de clôture, liquidité réelle, marges et conditions des nouveaux titres. Ne pas assimiler l'ancien titre au nouveau."
+    },
+    {
+      "id": "2026-12-30-eia-crude-distillates-inventory-build",
+      "published_at": "2026-12-30T15:30:00Z",
+      "title": "Pétrole : accumulation des stocks américains et faiblesse de la demande de distillats",
+      "summary": "Rapport EIA du 30 décembre à 10 h 30 EST, semaine close le 25 décembre : stocks commerciaux de brut +5,0 millions de barils à 428,3 millions (1 % au-dessus de la moyenne quinquennale); distillats +4,4 millions, huitième hausse hebdomadaire consécutive, à 119,4 millions (1 % sous la moyenne quinquennale). Le volume de distillats fourni sur quatre semaines baisse de 7 % sur un an, essence -1,4 %, produits totaux +0,8 %. Signal de détente potentielle sur les marges des producteurs et les coûts des consommateurs industriels, à confronter à l'offre mondiale et aux tensions logistiques.",
+      "priority": "medium",
+      "sources": [
+        "https://www.eia.gov/petroleum/supply/weekly/",
+        "https://ca.marketscreener.com/news/u-s-crude-oil-stockpiles-post-large-weekly-increase-ce7959d8d089f72c",
+        "https://www.investing.com/news/economy-news/eia-us-crude-stocks-rise-gasoline-inventories-fall-5107576"
+      ],
+      "horizon": "3 à 12 mois",
+      "risks": "Saisonnalité des fêtes, flux d'import-export, stocks stratégiques distincts, risques géopolitiques sur le transport et décisions OPEP+. Une semaine ne prouve pas une surabondance durable; vérifier les prochaines données EIA et les bilans mondiaux."
+    },
     {
       "id": "2026-12-30-clro-vani-cortigent-merger-deadline-extension",
       "published_at": "2026-12-30T14:00:00Z",
@@ -696,35 +724,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Accord définitif non signé; exclusivité de 60 jours, audits complémentaires, avis d'équité et autorisations en Tanzanie, Chine et Hong Kong. Vérifier fiscalité, dette à rembourser, financement de l'acquéreur, montant net revenant aux actionnaires, décision d'investissement et calendrier minier. Aucune distribution ni production nouvelle garantie."
-    },
-    {
-      "id": "2026-12-29-globaltech-gltk-nasdaq-uplisting-approval",
-      "published_at": "2026-12-29T12:05:00Z",
-      "title": "GlobalTech : admission au Nasdaq Capital Market confirmée",
-      "summary": "Le 29 décembre à 7 h 05 EST, GlobalTech annonce l'autorisation de transfert de son action GLTK de l'OTCQB au Nasdaq Capital Market, reçue le 23 décembre, et une première cotation prévue le 29 décembre à l'ouverture. Le formulaire SEC 8-K confirme l'événement. Aucun placement public concomitant. L'accès à un marché réglementé peut élargir la base d'investisseurs et les options de financement, mais ne génère pas lui-même de trésorerie ni de nouveaux contrats. Les résultats du T3 annonçaient 10,3 M USD de CA et environ 4,9 M USD de dettes à rembourser dans les douze mois suivants.",
-      "priority": "medium",
-      "ticker": "NASDAQ:GLTK",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/29/3427979/0/en/globaltech-corporation-announces-uplisting-to-the-nasdaq-capital-market.html",
-        "https://www.sec.gov/Archives/edgar/data/1938338/000147793226007781/global_8k.htm",
-        "https://www.globaltechcorporation.com/globaltech-reports-q3-2026-revenue-10-3-million-operating-income-1-4-million"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Vérifier début effectif des échanges, liquidité réelle, refinancement, dilution éventuelle, flux de trésorerie et qualité des comptes; regroupement d'actions antérieur. L'admission ne valide pas les perspectives commerciales ou la valorisation."
-    },
-    {
-      "id": "2026-12-29-broadcom-frore-liquidjet-xpu-cooling",
-      "published_at": "2026-12-29T10:51:00Z",
-      "title": "Broadcom et Frore Systems : refroidissement liquide personnalisé pour accélérateurs IA de plus de 3 kW",
-      "summary": "Communiqué de Frore Systems diffusé le 29 décembre : collaboration avec Broadcom pour adapter des plaques froides LiquidJet à la cartographie thermique de ses accélérateurs IA 3.5D XDSiP de plus de 3 000 W. Le refroidissement directement sur puce devient un facteur de conception, de fiabilité et de rendement énergétique. Signal industriel pour les échangeurs thermiques, pompes, circuits de refroidissement et fabricants de centres de données; concurrence entre architectures.",
-      "priority": "medium",
-      "ticker": "NASDAQ:AVGO",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus-302975480.html",
-        "https://ces.vporoom.com/2026-12-29-Frore-Systems-Collaborates-with-Broadcom-to-Deliver-LiquidJet-to-Cool-Next-Generation-3-5D-AI-XPUs"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Aucun volume, montant, calendrier de déploiement ni exclusivité divulgués. Vérifier qualifications industrielles, performances en exploitation, rendements de fabrication et fiabilité. Le gain générique annoncé par Frore en tokens par watt n’est pas une mesure démontrée pour cet accélérateur."
     }
   ]
 }

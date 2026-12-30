@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-globaltech-gltk-nasdaq-uplisting-approval",
+      "published_at": "2026-12-29T12:05:00Z",
+      "title": "GlobalTech : admission au Nasdaq Capital Market confirmée",
+      "summary": "Le 29 décembre à 7 h 05 EST, GlobalTech annonce l'autorisation de transfert de son action GLTK de l'OTCQB au Nasdaq Capital Market, reçue le 23 décembre, et une première cotation prévue le 29 décembre à l'ouverture. Le formulaire SEC 8-K confirme l'événement. Aucun placement public concomitant. L'accès à un marché réglementé peut élargir la base d'investisseurs et les options de financement, mais ne génère pas lui-même de trésorerie ni de nouveaux contrats. Les résultats du T3 annonçaient 10,3 M USD de CA et environ 4,9 M USD de dettes à rembourser dans les douze mois suivants.",
+      "priority": "medium",
+      "ticker": "NASDAQ:GLTK",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3427979/0/en/globaltech-corporation-announces-uplisting-to-the-nasdaq-capital-market.html",
+        "https://www.sec.gov/Archives/edgar/data/1938338/000147793226007781/global_8k.htm",
+        "https://www.globaltechcorporation.com/globaltech-reports-q3-2026-revenue-10-3-million-operating-income-1-4-million"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Vérifier début effectif des échanges, liquidité réelle, refinancement, dilution éventuelle, flux de trésorerie et qualité des comptes; regroupement d'actions antérieur. L'admission ne valide pas les perspectives commerciales ou la valorisation."
+    },
+    {
+      "id": "2026-12-29-broadcom-frore-liquidjet-xpu-cooling",
+      "published_at": "2026-12-29T10:51:00Z",
+      "title": "Broadcom et Frore Systems : refroidissement liquide personnalisé pour accélérateurs IA de plus de 3 kW",
+      "summary": "Communiqué de Frore Systems diffusé le 29 décembre : collaboration avec Broadcom pour adapter des plaques froides LiquidJet à la cartographie thermique de ses accélérateurs IA 3.5D XDSiP de plus de 3 000 W. Le refroidissement directement sur puce devient un facteur de conception, de fiabilité et de rendement énergétique. Signal industriel pour les échangeurs thermiques, pompes, circuits de refroidissement et fabricants de centres de données; concurrence entre architectures.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AVGO",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus-302975480.html",
+        "https://ces.vporoom.com/2026-12-29-Frore-Systems-Collaborates-with-Broadcom-to-Deliver-LiquidJet-to-Cool-Next-Generation-3-5D-AI-XPUs"
+      ],
+      "horizon": "1–5 ans",
+      "risks": "Aucun volume, montant, calendrier de déploiement ni exclusivité divulgués. Vérifier qualifications industrielles, performances en exploitation, rendements de fabrication et fiabilité. Le gain générique annoncé par Frore en tokens par watt n’est pas une mesure démontrée pour cet accélérateur."
+    },
+    {
       "id": "2026-12-29-ihuman-q3-2026-revenue-users-operating-loss",
       "published_at": "2026-12-29T10:19:00Z",
       "title": "iHuman : recul des utilisateurs et passage en perte au troisième trimestre",
