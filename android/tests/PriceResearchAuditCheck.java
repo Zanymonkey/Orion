@@ -115,6 +115,14 @@ public final class PriceResearchAuditCheck {
     }
 
     public static void main(String[] args) {
+        check(PriceResearchAudit.describeBenchmark(.10, .05).contains("5,00 points de pourcentage"), "Positive gap");
+        check(PriceResearchAudit.describeBenchmark(.05, .10).contains("-5,00 points de pourcentage"), "Negative gap");
+        check(PriceResearchAudit.describeBenchmark(.05, .05).contains("0,00 points de pourcentage"), "Equal returns");
+        check(PriceResearchAudit.describeBenchmark(Double.MAX_VALUE, -Double.MAX_VALUE).contains("indisponible"), "Overflow gap unavailable");
+        check(PriceResearchAudit.describeBenchmark(Double.NaN, 0).contains("indisponible"), "Invalid return unavailable");
+        check(PriceResearchAudit.describeBenchmark(1e-12, 0).contains("1E-10 points de pourcentage"), "Small gap remains visible");
+        check(PriceResearchAudit.describeBenchmark(0, 0).contains("fractions admises"), "Fractional benchmark disclosed");
+        check(PriceResearchAudit.describeBenchmark(0, 0).contains("unités entières"), "Strategy whole units disclosed");
         var valid = PriceResearch.analyze(history(65, 1, true));
         check(valid.reason() == PriceResearch.CandidateReason.CANDIDATE && valid.candidate() != null,
                 "Positive fixture genuinely has a candidate");

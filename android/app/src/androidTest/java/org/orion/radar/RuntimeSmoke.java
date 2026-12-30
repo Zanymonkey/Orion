@@ -717,6 +717,13 @@ public final class RuntimeSmoke extends Instrumentation {
                 && adjustedReport.contains("Base de prix déclarée : ajustée"), "Adjusted CSV backtest");
         check(!unadjustedReport.contains("Backtest historique")
                 && unadjustedReport.contains("Base de prix déclarée : non confirmée"), "Unadjusted CSV excludes backtest");
+        var flatBacktest = PriceResearch.backtest(adjusted.bars(), 10_000, .01, .001);
+        check(flatBacktest.performance() == 0 && flatBacktest.benchmark() < 0
+                && adjustedReport.contains(PriceResearchAudit.describeBenchmark(flatBacktest.performance(), flatBacktest.benchmark()))
+                && adjustedReport.contains("première ouverture simulée")
+                && adjustedReport.contains("fractions admises")
+                && !unadjustedReport.contains("Écart stratégie − achat-conservation"),
+                "Adjusted CSV compares both net returns with disclosed benchmark basis; raw data stays descriptive");
         check(adjustedReport.contains(adjusted.sha256()) && unadjustedReport.contains(adjusted.sha256())
                 && adjustedReport.contains("les métadonnées saisies séparément ne sont pas couvertes")
                 && unadjustedReport.contains("les métadonnées saisies séparément ne sont pas couvertes"),

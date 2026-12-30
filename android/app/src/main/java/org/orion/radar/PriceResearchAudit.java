@@ -134,6 +134,17 @@ final class PriceResearchAudit {
                 + "\n  Non réalisé, exclu des trades clôturés ; aucune cotation actuelle ni instruction d’ordre.";
     }
 
+    // Compare the two already-computed historical returns; never a new signal.
+    static String describeBenchmark(double strategy, double benchmark) {
+        double gap = strategy - benchmark;
+        String difference = Double.isFinite(strategy) && Double.isFinite(benchmark) && Double.isFinite(gap)
+                ? percent(gap).replace(" %", " points de pourcentage") : "indisponible";
+        return "Écart stratégie − achat-conservation : " + difference
+                + "\nRéférence : achat à la première ouverture simulée, valorisation à la dernière clôture, "
+                + "capital entièrement investi (fractions admises), mêmes frais par côté. "
+                + "La stratégie utilise des unités entières et peut conserver du cash. Pas un indice de marché.";
+    }
+
     static String percent(double fraction) {
         if (!Double.isFinite(fraction)) return "—";
         if (fraction == 0) return "0,00 %";
