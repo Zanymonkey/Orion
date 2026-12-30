@@ -49,6 +49,16 @@ final class RadarSourceStatus {
         return current.isEmpty() || Instant.parse(prior).isAfter(Instant.parse(current)) ? prior : current;
     }
 
+    // A cached row must carry its own validated success date, not just an OK flag.
+    static boolean validCachedLast(boolean ok, Object raw, Instant checked) {
+        if (!(raw instanceof String stamp) || checked == null) return false;
+        if (stamp.isEmpty()) return !ok;
+        try {
+            Instant date = parsePublishedInstant(stamp);
+            return ok ? date.equals(checked) : !date.isAfter(checked);
+        } catch (RuntimeException invalid) { return false; }
+    }
+
     static Integer entryCount(boolean ok, Object raw) {
         if (!ok || !(raw instanceof Integer || raw instanceof Long)) return null;
         long value = ((Number) raw).longValue();

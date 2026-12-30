@@ -4328,6 +4328,23 @@ public final class RuntimeSmoke extends Instrumentation {
             check(RadarHealth.headlineSources(partialHealth, first, now).isEmpty()
                     && OrionWidget.body(context, 0, partialHealth, now).contains("couverture non confirmée"),
                     "Ambiguous normalized source identities cannot confirm headline coverage");
+            // Correct counters and control timestamp alone cannot validate a corrupt success date.
+            var badDateHealth = new java.util.HashMap<String, Object>(store.getAll());
+            for (Object bad : new Object[]{JSONObject.NULL, 42, "", "invalid",
+                    first.minusSeconds(1).toString(), first.plusSeconds(1).toString()}) {
+                JSONArray broken = new JSONArray((String) store.getAll().get("radar_sources"));
+                for (int i = 0; i < broken.length(); i++) {
+                    JSONObject row = broken.getJSONObject(i);
+                    if ("Fixture".equals(row.getString("name"))) row.put("last", bad);
+                }
+                badDateHealth.put("radar_sources", broken.toString());
+                String badDateWidget = OrionWidget.body(context, 0, badDateHealth, now);
+                check(RadarHealth.headlineSources(badDateHealth, first, now).isEmpty()
+                        && badDateWidget.contains("couverture non confirmée")
+                        && badDateWidget.contains("Synthetic radar title 0")
+                        && RadarHealth.details(broken.toString(), first.toString(), now).contains("illisible"),
+                        "Corrupt success date cannot confirm a source; dated titles remain visible");
+            }
             check(RadarHealth.headlineSources(store.getAll(), first, first.minusSeconds(301)).isEmpty(),
                     "Future source control cannot establish availability");
             var inconsistentHealth = new java.util.HashMap<String, Object>(store.getAll());
