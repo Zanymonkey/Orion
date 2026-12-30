@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T16:58:52Z",
+  "updated_at": "2026-12-30T17:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-30-abld-vdga-private-placement-completed",
+      "published_at": "2026-12-30T17:00:00Z",
+      "title": "ABL Texcell Diagnostics : augmentation de capital de 2 M€ réalisée",
+      "summary": "Le 30 décembre à 18 h CET, ABL Texcell Diagnostics confirme la réalisation d'un placement réservé de 1 999 998 € brut auprès de VDGA SAS pour soutenir son développement, notamment aux États-Unis. 854 700 actions nouvelles à 2,34 €, représentant environ 5 % du capital après opération selon Dealroom. Au premier semestre 2026, le CA annoncé atteignait 5,415 M€ (+90 %), l'EBITDA 1,315 M€. Ce financement renforce les moyens d'expansion et d'intégration des activités de diagnostic et biosécurité pharmaceutique, sans garantir les ventes futures. Signal convergent avec l'autorisation ANSM du site Genopole annoncée le 21 décembre.",
+      "priority": "medium",
+      "ticker": "EURONEXT:ABLD",
+      "sources": [
+        "https://www.boursorama.com/bourse/actualites/abl-texcell-diagnostics-annonce-la-realisation-d-une-augmentation-de-capital-reservee-d-un-montant-de-2-m-au-profit-de-vdga-029fd2ab8ca5ffd3130ee6c08c23a4ad",
+        "https://dealroom.co/news/185866-abl-texcell-diagnostics-raises-2m-from-vdga-for-us-push/",
+        "https://www.afp.com/fr/infos/abl-diagnostics-confirme-son-changement-dechelle-au-premier-semestre-2026-chiffre-daffaires"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Dilution, liquidité du titre, coûts de déploiement américain, intégration de Texcell et besoin de fonds de roulement. Vérifier trésorerie nette actualisée, rentabilité des activités acquises et contrats américains. Aucun objectif de rendement garanti."
+    },
+    {
+      "id": "2026-12-30-plesio-quatrim-29m-debt-repayment",
+      "published_at": "2026-12-30T17:00:00Z",
+      "title": "Plesio / Casino : remboursement effectif de 29,8 M€ de dette Quatrim",
+      "summary": "Le 30 décembre à 18 h CET, Plesio confirme le remboursement réalisé le jour même de 29,8 M€ de dette sécurisée de Quatrim, dont 28,3 M€ de principal et environ 1,6 M€ d'intérêts courus (arrondis). Le nominal résiduel des obligations est de 56 M€, contre 84 M€ après le remboursement annoncé le 14 décembre; intérêts PIK résiduels de 2,1 M€. L'opération concrétise une étape prévue de désendettement; le remboursement intégral envisagé fin mars 2027 dépend de la restructuration du groupe. Réduction de l'exposition obligataire, mais pas de preuve de redressement opérationnel.",
+      "priority": "medium",
+      "ticker": "EURONEXT:CO (Casino Guichard-Perrachon)",
+      "sources": [
+        "https://www.trivano.com/persbericht/plesio-remboursement-des-obligations-securisees-quatrim-784949.html",
+        "https://www.globenewswire.com/news-release/2026/12/14/3421060/0/fr/plesio-remboursement-des-obligations-s%C3%A9curis%C3%A9es-quatrim.html",
+        "https://www.globenewswire.com/news-release/2026/12/24/3427313/0/fr/plesio-signature-de-l-accord-d%C3%A9finitif-en-vue-du-renforcement-de-la-structure-financi%C3%A8re.html"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Risque de crédit résiduel, conditions judiciaires et financières de la restructuration, liquidité, dilution et projet de retrait de cote. Vérifier clôture de la restructuration, remboursement du solde Quatrim, trésorerie et conséquences pour les autres créanciers et actionnaires."
+    },
     {
       "id": "2026-12-30-mercer-chapter11-emergence",
       "published_at": "2026-12-30T16:01:00Z",
@@ -693,37 +723,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Encaissement à confirmer; autorisation chinoise, prix, remboursement, concurrence, seuils et ventes effectives inconnus. Le communiqué mentionne un doute substantiel sur la continuité d'exploitation; l'apport ponctuel ne garantit pas la solvabilité durable. Vérifier trésorerie, dette et flux de trésorerie."
-    },
-    {
-      "id": "2026-12-29-rgti-cdac-108-qubit-customer-acceptance",
-      "published_at": "2026-12-29T13:00:00Z",
-      "title": "Rigetti : réception du système quantique 108 qubits par le C-DAC indien",
-      "summary": "Rigetti confirme le 29 décembre à 08 h EST l'installation et l'acceptation client du système de Bengaluru. La commande annoncée en janvier valait 8,4 M USD, soit 42 % de l'objectif annuel de chiffre d'affaires 2026 de 20 M USD, maintenu. La société prévoit la reconnaissance du revenu associé au T4. Le jalon réduit le risque d'exécution de cette commande et valide la livraison chez un client institutionnel; le programme israélien QUARC-IL annoncé le même jour constitue un signal distinct de demande institutionnelle pour les infrastructures quantiques.",
-      "priority": "high",
-      "ticker": "NASDAQ:RGTI",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/29/3428004/0/en/rigetti-deploys-india-s-largest-operational-quantum-computer-108-qubit-system-accepted-by-c-dac.html",
-        "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_8k.htm",
-        "https://investors.rigetti.com/news-releases/news-release-details/rigetti-announces-order-108-qubit-quantum-computer-indias-centre",
-        "https://www.globenewswire.com/news-release/2026/12/29/3427996/0/en/qarakal-quantum-selected-for-co-development-of-israel-s-national-quantum-computing-center.html"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Commande déjà annoncée, pas de relèvement des prévisions. Vérifier revenu effectivement reconnu, encaissement, fidélité des portes, taux d'erreur, nouvelles commandes, consommation de trésorerie et valorisation. Nombre de qubits physiques ne prouve pas l'avantage quantique ni la rentabilité."
-    },
-    {
-      "id": "2026-12-29-lifezone-lygend-kabanga-nickel-proposed-sale",
-      "published_at": "2026-12-29T12:07:00Z",
-      "title": "Lifezone Metals : projet de cession de Kabanga à Lygend pour 831 M USD",
-      "summary": "Le 29 décembre, Lygend publie à 20 h 07 HKT un avis de possible acquisition, puis Lifezone confirme à 7 h 11 EST un accord de négociation exclusif portant sur les 84 % de Tembo Nickel détenus par sa filiale. Le prix envisagé est de 831 M USD avant impôts; la Tanzanie conserve 16 %. La cession pourrait renforcer le bilan de Lifezone et réorienter un important projet de nickel sulfuré vers un groupe chinois déjà actif en Indonésie, alors qu'un consortium soutenu par des capitaux américains était auparavant en négociation. Effets possibles sur les chaînes du nickel, batteries et acier inoxydable, sans augmentation immédiate de l'offre.",
-      "priority": "high",
-      "ticker": "NYSE:LZM / HKEX:2245 / SZSE:001246",
-      "sources": [
-        "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-29-lifezone-metals-announces-exclusive-memorandum-of-agreement-with-lygend-for-us831-million-sale-of-its-stake-in-kabanga-nickel-project",
-        "https://gmt8press.com/flash/detail/1681976",
-        "https://ir.lifezonemetals.com/news/press-releases/news-details/2026/Lifezone-Announces-Q3-2026-Interim-Financial-Results-/default.aspx"
-      ],
-      "horizon": "1–5 ans",
-      "risks": "Accord définitif non signé; exclusivité de 60 jours, audits complémentaires, avis d'équité et autorisations en Tanzanie, Chine et Hong Kong. Vérifier fiscalité, dette à rembourser, financement de l'acquéreur, montant net revenant aux actionnaires, décision d'investissement et calendrier minier. Aucune distribution ni production nouvelle garantie."
     }
   ]
 }
