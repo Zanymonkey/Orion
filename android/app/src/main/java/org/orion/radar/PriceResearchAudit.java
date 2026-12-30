@@ -51,8 +51,14 @@ final class PriceResearchAudit {
         double risk = plan.entry() - plan.stop();
         if (!Double.isFinite(risk) || risk <= 0 || !Double.isFinite(plan.entry()) || plan.stop() <= 0)
             return "Distance au stop indisponible.";
-        return "Distance au stop : " + price(risk) + " par unité (" + price(100 * (risk / plan.entry()))
+        String description = "Distance au stop : " + price(risk) + " par unité (" + price(100 * (risk / plan.entry()))
                 + " % de l’entrée). Risque brut théorique, hors frais et écarts d’exécution.";
+        double reward = plan.target() - plan.entry();
+        double ratio = reward / risk;
+        if (!Double.isFinite(reward) || reward <= 0 || !Double.isFinite(ratio) || ratio <= 0)
+            return description + "\nRapport gain/risque brut indisponible.";
+        return description + "\nDistance à l’objectif : " + price(reward) + " par unité. Rapport gain/risque brut : "
+                + price(ratio) + " (objectif − entrée) / (entrée − stop), hors frais et écarts d’exécution.";
     }
 
     /** Bounded local audit view; closed trades are already ordered by execution. */

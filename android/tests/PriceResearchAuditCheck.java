@@ -168,6 +168,20 @@ public final class PriceResearchAuditCheck {
         check(!PriceResearchAudit.describe(true, 8, valid).contains("Distance au stop")
                         && !PriceResearchAudit.describe(false, 0, valid).contains("Distance au stop"),
                 "No current risk distance from stale or raw series");
+        String reward = PriceResearchAudit.describeRisk(new PriceResearch.Plan(100, 95, 110, 120));
+        check(reward.contains("Distance à l’objectif : 10 par unité")
+                && reward.contains("Rapport gain/risque brut : 2 ("), "Exact theoretical reward and reward/risk");
+        for (double target : new double[]{100, 90, Double.NaN, Double.POSITIVE_INFINITY}) {
+            String invalid = PriceResearchAudit.describeRisk(new PriceResearch.Plan(100, 95, target, 120));
+            check(invalid.contains("Distance au stop : 5") && invalid.contains("Rapport gain/risque brut indisponible")
+                    && !invalid.contains("Distance à l’objectif"), "Invalid target preserves independently valid stop");
+        }
+        check(PriceResearchAudit.describeRisk(new PriceResearch.Plan(Double.MIN_VALUE * 2, Double.MIN_VALUE,
+                        Double.MAX_VALUE, Double.MAX_VALUE)).contains("Rapport gain/risque brut indisponible"),
+                "Unrepresentable ratio is not displayed as a number");
+        check(!PriceResearchAudit.describe(true, 8, valid).contains("Rapport gain/risque")
+                        && !PriceResearchAudit.describe(false, 0, valid).contains("Rapport gain/risque"),
+                "No current reward ratio for stale or raw histories");
         LocalDate day = LocalDate.of(2025, 1, 1);
         check(PriceResearchAudit.describeClosedTrades(List.of(), "EUR").contains("aucun trade clôturé"), "Empty ledger");
         var single = List.of(new PriceResearch.Trade(day, day, -1.25, 1, 100, 98.75, PriceResearch.ExitReason.STOP));
