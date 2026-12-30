@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:58:51Z",
+  "updated_at": "2026-12-30T03:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-30-kr-fss-moneylenders-h1-credit-delinquency",
+      "published_at": "2026-12-30T03:00:00Z",
+      "title": "Corée du Sud : hausse du crédit non bancaire aux ménages vulnérables et des impayés",
+      "summary": "Le 30 décembre, les résultats de l'enquête semestrielle du Financial Supervisory Service, diffusés à midi en Corée, indiquent à fin juin 2026 un encours de 13 909,8 milliards KRW chez les prêteurs enregistrés (+5,9 % en six mois), 758 000 clients (+27 000) et un taux d'impayés de 30 jours ou plus de 10,6 % chez les grands prêteurs (+0,4 point). Le financement des dépenses courantes domine les nouveaux crédits personnels des 30 principaux acteurs (73 %). Signal de fragilité du crédit à risque et de possible pression sur la consommation, les provisions et le refinancement. Le superviseur prévoit un suivi accru.",
+      "priority": "medium",
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261230090400002",
+        "https://www.newsis.com/view/NISX20261230_0003928951",
+        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451904",
+        "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793168"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Données arrêtées en juin, et segment des prêteurs enregistrés seulement : ne pas extrapoler aux banques ni conclure à une crise systémique. Vérifier les impayés du second semestre, les coûts de financement, les provisions et la consommation. Rapport original non directement accessible ; publications concordantes à midi, un premier article de presse à 11 h 26."
+    },
     {
       "id": "2026-12-30-cn-samr-platform-merchant-qualification-standard",
       "published_at": "2026-12-30T02:00:00Z",
@@ -721,21 +736,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Options de prolongation conditionnelles, coût fixe potentiellement défavorable si les taux baissent, trésorerie consommée par remboursement, dette restante et dividendes prioritaires. Vérifier clauses, couverture du service de dette, liquidité et charges de restructuration."
-    },
-    {
-      "id": "2026-12-28-afish-200m-eur-bank-facility",
-      "published_at": "2026-12-28T20:32:00Z",
-      "title": "Arctic Fish : accord bancaire de 200 M€ après recapitalisation",
-      "summary": "Le 28 décembre 2026 à 21 h 32 CET, Euronext publie l'annonce de signature d'une facilité bancaire de 200 M€ par Arctic Fish. La dette financière nette hors IFRS 16 atteignait 155 M€ fin septembre et la perte opérationnelle du T3 4,2 M€. Une recapitalisation de 16,67 M€, dont 10 M€ par conversion de dette fournisseur de Mowi, avait été annoncée le 27 novembre pour respecter les clauses financières. Le nouvel accord pourrait réduire le risque de refinancement et soutenir la continuité des activités aquacoles islandaises. Une facilité n'est pas un encaissement de 200 M€.",
-      "priority": "high",
-      "ticker": "EURONEXT:AFISH",
-      "sources": [
-        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
-        "https://www.mfn.se/ob/a/arctic-fish-holding/afish-q3-2026-trading-update-14423a31",
-        "https://www.salmonbusiness.com/mowi-backed-producer-seeks-e16-7-million-equity-injection-to-meet-debt-covenants/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Annonce confirmée par le registre Euronext, mais texte intégral du nouvel accord non consulté. Vérifier échéances, taux, sûretés, clauses financières, montant disponible et tiré, flux de trésorerie, prix du saumon, risques biologiques et exposition de Mowi. Le financement ne garantit pas la rentabilité."
     }
   ]
 }

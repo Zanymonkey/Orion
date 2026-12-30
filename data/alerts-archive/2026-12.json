@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-afish-200m-eur-bank-facility",
+      "published_at": "2026-12-28T20:32:00Z",
+      "title": "Arctic Fish : accord bancaire de 200 M€ après recapitalisation",
+      "summary": "Le 28 décembre 2026 à 21 h 32 CET, Euronext publie l'annonce de signature d'une facilité bancaire de 200 M€ par Arctic Fish. La dette financière nette hors IFRS 16 atteignait 155 M€ fin septembre et la perte opérationnelle du T3 4,2 M€. Une recapitalisation de 16,67 M€, dont 10 M€ par conversion de dette fournisseur de Mowi, avait été annoncée le 27 novembre pour respecter les clauses financières. Le nouvel accord pourrait réduire le risque de refinancement et soutenir la continuité des activités aquacoles islandaises. Une facilité n'est pas un encaissement de 200 M€.",
+      "priority": "high",
+      "ticker": "EURONEXT:AFISH",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
+        "https://www.mfn.se/ob/a/arctic-fish-holding/afish-q3-2026-trading-update-14423a31",
+        "https://www.salmonbusiness.com/mowi-backed-producer-seeks-e16-7-million-equity-injection-to-meet-debt-covenants/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Annonce confirmée par le registre Euronext, mais texte intégral du nouvel accord non consulté. Vérifier échéances, taux, sûretés, clauses financières, montant disponible et tiré, flux de trésorerie, prix du saumon, risques biologiques et exposition de Mowi. Le financement ne garantit pas la rentabilité."
+    },
+    {
       "id": "2026-12-28-mtrk-reserved-equity-eib-facility",
       "published_at": "2026-12-28T20:00:00Z",
       "title": "MotorK : augmentation de capital de 4,625 M€ avec décote de 53,3 %",
