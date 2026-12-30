@@ -73,6 +73,26 @@ final class TwseQuoteCache {
 
     // The local history may be incomplete, old or corrupt; never infer trading
     // sessions or freshness from the count. The analysis remains descriptive.
+    // A newer primary observation can invalidate a stale threshold display.
+    // The local archive alone can never supply a replacement price or confirm its basis.
+    static String reviewSession(Object raw, LocalDate associated, java.math.BigDecimal close,
+                                TwseDailyQuote.ComparisonHint comparison, LocalDate today) {
+        try {
+            var values = history(raw, "2330", today);
+            if (values.isEmpty()) return null;
+            var latest = values.get(values.size() - 1).quote();
+            if (latest.session().isAfter(associated))
+                return "Séance plus récente détectée dans le radar TWSE (" + latest.session()
+                        + "). Actualise la clôture officielle avant de comparer tes seuils.";
+            if (latest.session().equals(associated) && (latest.close().compareTo(close) != 0
+                    || latest.comparison() != comparison))
+                return "Divergence avec la copie TWSE de la même séance. Vérifie la source et la base de prix.";
+            return null;
+        } catch (RuntimeException invalid) {
+            return "Archive TWSE illisible ou datée dans le futur. Vérifie la source et l’horloge.";
+        }
+    }
+
     static final int MIN_HISTORY = 15;
     record HistoryStatus(boolean ready, String text) {}
 

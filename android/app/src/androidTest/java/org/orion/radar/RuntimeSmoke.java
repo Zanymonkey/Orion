@@ -2731,6 +2731,27 @@ public final class RuntimeSmoke extends Instrumentation {
                     && book.get(asset.key()).unrealized(atNoonUtc(next)).compareTo(new BigDecimal("-15")) == 0
                     && book.widgetSummary(atNoonUtc(next)).contains("1 stop"),
                     "Manual re-confirmation enables only the current numeric session");
+            var archive = TwseQuoteActivity.cachePrefs(context);
+            String dailyKey = "history:2330";
+            check(!archive.contains(dailyKey), "Session guard starts with a clean archive");
+            try {
+                var tomorrow = next.plusDays(1);
+                var latest = new TwseDailyQuote("2330", tomorrow, entry, entry,
+                        new BigDecimal("80"), new BigDecimal("95"), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
+                var retained = book.get(asset.key());
+                check(archive.edit().putString(dailyKey,
+                        new TwseQuoteCache.Entry(latest, hexFixture('d')).encode()).commit(), "Archive next session");
+                var restarted = new PositionBook(context);
+                var instant = atNoonUtc(tomorrow);
+                String summary = restarted.widgetSummary(instant);
+                check(restarted.sessionReview(retained, instant).contains(tomorrow.toString())
+                        && summary.contains("0 stop") && summary.contains("Séance à vérifier")
+                        && !summary.contains("2330") && !summary.contains("95")
+                        && restarted.get(asset.key()).equals(retained), "New session suppresses older threshold without a position write");
+                check(book.save(stored) && !book.confirmTwseBasis(stored, instant),
+                        "An old confirmation dialog cannot authorize a superseded session");
+                check(book.save(retained), "Keep confirmed fixture for clock test");
+            } finally { archive.edit().remove(dailyKey).commit(); }
             check(book.get(asset.key()).unrealized(atNoonUtc(next.minusDays(1))) == null,
                     "A confirmed TWSE session cannot produce P/L after clock rollback");
         } finally { book.remove(asset.key()); }
@@ -2900,6 +2921,42 @@ public final class RuntimeSmoke extends Instrumentation {
                 new AlertPolicy.PriorityAlert("synthetic-single", published, title)));
     }
 
+    private static void checkPrivateWatch(Context context, NotificationManager manager, JobScheduler jobs) {
+        var isolated = context.getSharedPreferences("runtime_smoke_private_watch", Context.MODE_PRIVATE);
+        try {
+            isolated.edit().clear().commit();
+            check(RadarWatch.query(context).isEmpty() && !RadarWatch.enable(context, "  "), "Watch defaults off");
+            check(RadarWatch.enable(context, "WatchFixture") && !LocalAlertNotifications.enabled(context),
+                    "Local watch works without subscribing to the editorial channel");
+            check(jobs.getPendingJob(RadarWatch.JOB) != null && jobs.getPendingJob(RadarWatch.JOB).isPersisted(),
+                    "Private watch survives restarts");
+            Instant sample = Instant.now().plusSeconds(120);
+            JSONObject bulletin = healthBulletin(sample, "{}").put("sources", new JSONObject()
+                    .put("Source", new JSONObject().put("ok", true))).put("items", new JSONArray().put(new JSONObject()
+                    .put("id", "watch-story").put("title", "WatchFixture private phrase").put("source", "Source")
+                    .put("published", sample.minusSeconds(30).toString()).put("url", "https://example.org/news")));
+            PublicFeedJob.refreshRadar(isolated, () -> bulletin, () -> sample, () -> true);
+            RadarWatch.afterRefresh(context, isolated, sample, () -> false);
+            check(manager.getActiveNotifications().length == 0, "Cancellation prevents local delivery");
+            RadarWatch.afterRefresh(context, isolated, sample, () -> true);
+            check(awaitNotifications(manager, 1), "Independent local notice delivered");
+            var delivered = manager.getActiveNotifications()[0];
+            check(!delivered.getNotification().extras.getCharSequence(android.app.Notification.EXTRA_TEXT)
+                    .toString().contains("WatchFixture"), "Notification never discloses the filter");
+            manager.cancel(delivered.getId());
+            check(awaitNotifications(manager, 0), "Local notification dismissed");
+            RadarWatch.afterRefresh(context, isolated, sample.plusSeconds(5), () -> true);
+            check(manager.getActiveNotifications().length == 0, "Same article cannot be replayed");
+        } catch (Exception failure) {
+            throw new AssertionError("Private radar watch failed", failure);
+        } finally {
+            RadarWatch.disable(context);
+            isolated.edit().clear().commit();
+        }
+        check(jobs.getPendingJob(RadarWatch.JOB) == null && RadarWatch.query(context).isEmpty(),
+                "Opt-out revokes the private schedule and filter");
+    }
+
     private void checkPublicNotifications(Context context) {
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
         JobScheduler scheduler = context.getSystemService(JobScheduler.class);
@@ -2912,6 +2969,7 @@ public final class RuntimeSmoke extends Instrumentation {
             getUiAutomation().grantRuntimePermission(context.getPackageName(), android.Manifest.permission.POST_NOTIFICATIONS);
         }
         try {
+            checkPrivateWatch(context, notifications, scheduler);
             check(!LocalAlertNotifications.enable(context, () -> false), "Failed first schedule is not reported as enabled");
             check(!LocalAlertNotifications.enabled(context), "Failed first opt-in rolls back new consent");
             check(LocalAlertNotifications.enable(context), "Enable public notifications");

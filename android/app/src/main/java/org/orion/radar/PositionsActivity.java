@@ -34,6 +34,10 @@ public final class PositionsActivity extends Activity {
             java.util.concurrent.Executors.newSingleThreadExecutor();
     private boolean refreshing;
     private boolean positionsVisible;
+    private final android.content.SharedPreferences.OnSharedPreferenceChangeListener archiveChanges =
+            (prefs, key) -> {
+                if (positionsVisible && (key == null || key.equals("history:2330"))) renderPositions();
+            };
     private LocalDate renderedUtcDay, renderedTaipeiDay;
     private final android.os.Handler positionUi = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable positionClockTick = new Runnable() {
@@ -155,6 +159,7 @@ public final class PositionsActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         positionsVisible = true;
+        TwseQuoteActivity.cachePrefs(this).registerOnSharedPreferenceChangeListener(archiveChanges);
         renderPositions();
         positionUi.removeCallbacks(positionClockTick);
         positionUi.postDelayed(positionClockTick, 60_000);
@@ -162,6 +167,7 @@ public final class PositionsActivity extends Activity {
 
     @Override protected void onPause() {
         positionsVisible = false;
+        TwseQuoteActivity.cachePrefs(this).unregisterOnSharedPreferenceChangeListener(archiveChanges);
         positionUi.removeCallbacks(positionClockTick);
         super.onPause();
     }
@@ -306,7 +312,8 @@ public final class PositionsActivity extends Activity {
                 PositionBook.Position position = book.get(key);
                 if (position == null) continue;
                 TextView text = new TextView(this);
-                text.setText(snapshot(position, now));
+                String review = book.sessionReview(position, now);
+                text.setText(snapshot(position, now, review));
                 text.setTextIsSelectable(true);
                 saved.addView(text);
                 if (PositionBook.eligibleTwseRefresh(position)) {
@@ -320,7 +327,7 @@ public final class PositionsActivity extends Activity {
                             .setPositiveButton("Actualiser", (dialog, which) -> refreshTwse(position))
                             .show());
                     saved.addView(refresh);
-                    if (position.canConfirmTwseBasis(now)) {
+                    if (review == null && position.canConfirmTwseBasis(now)) {
                         Button basis = new Button(this);
                         basis.setText("Confirmer la base des seuils TWSE");
                         basis.setOnClickListener(v -> showTwseBasisConfirmation(position));
@@ -414,13 +421,14 @@ public final class PositionsActivity extends Activity {
         super.onDestroy();
     }
 
-    private static String snapshot(PositionBook.Position position, Instant now) {
+    private static String snapshot(PositionBook.Position position, Instant now, String review) {
         String text = position.asset().key() + " · " + position.quantity().toPlainString() + " unités"
                 + "\nEntrée " + position.entry().toPlainString() + " · Stop " + position.stop().toPlainString()
-                + " · Objectif " + position.target().toPlainString() + "\n" + position.status(now);
+                + " · Objectif " + position.target().toPlainString() + "\n"
+                + (review == null ? position.status(now) : review + " Aucun constat de seuil.");
         PositionBook.Quote quote = position.quote();
         if (quote == null) return text;
-        BigDecimal pnl = position.unrealized(now);
+        BigDecimal pnl = review == null ? position.unrealized(now) : null;
         return text + "\nClôture " + quote.close().toPlainString() + " · " + quote.date()
                 + (pnl == null ? "\nP/L non affiché."
                     : "\nP/L à cette clôture : " + pnl.setScale(4, RoundingMode.HALF_UP)
