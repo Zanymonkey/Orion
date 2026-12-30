@@ -141,13 +141,14 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         twseArchive.setChecked(TwseArchiveRefresh.enabled(this));
         twseArchive.setOnClickListener(v -> {
             boolean saved = TwseArchiveRefresh.setEnabled(this, twseArchive.isChecked());
+            if (saved && twseArchive.isChecked()) TwseArchiveRefresh.restoreSchedule(this);
             renderTwseArchive();
             OrionWidget.renderAll(this);
             if (!saved) android.widget.Toast.makeText(this, "Réglage de collecte non confirmé.", android.widget.Toast.LENGTH_LONG).show();
         });
         root.addView(twseArchive);
         twseArchiveState = label(root, TwseArchiveRefresh.status(this));
-        label(root, "Option désactivée par défaut. Une tentative officielle au plus par jour ouvré de Taipei, après 15 h 37, lors de l’actualisation existante. Android peut la différer. Utilise Internet ; aucune position, alerte ou transmission de données privées.");
+        label(root, "Option désactivée par défaut. Une tentative officielle au plus par jour ouvré de Taipei, après 15 h 37. Planification Android indépendante du widget et des alertes publiques ; Android peut la différer. Utilise Internet ; aucune transmission de positions ou de données privées. Une vérification locale peut être activée séparément.");
         Button positions = new Button(this);
         positions.setText("Gérer les positions locales");
         positions.setOnClickListener(v -> startActivity(new Intent(this, PositionsActivity.class)));
@@ -244,7 +245,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     // Called by the existing foreground tick, with no network or new job.
     void renderTwseArchiveAt(Instant now, Map<String, ?> snapshot) {
         twseArchive.setChecked(snapshot != null && Boolean.TRUE.equals(snapshot.get(TwseArchiveStatus.ENABLED)));
-        setChanged(twseArchiveState, TwseArchiveStatus.read(snapshot, TwseDailyQuote.marketDate(now)).detail());
+        setChanged(twseArchiveState, TwseArchiveRefresh.detail(this,
+                TwseArchiveStatus.read(snapshot, TwseDailyQuote.marketDate(now))));
     }
 
     private void renderNotificationState() {
@@ -257,6 +259,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     @Override protected void onResume() {
         super.onResume();
         LocalAlertNotifications.restoreSchedule(this);
+        TwseArchiveRefresh.restoreSchedule(this);
         AppWidgetManager manager = getSystemService(AppWidgetManager.class);
         pinWidget.setVisibility(manager != null && manager.isRequestPinAppWidgetSupported()
                 ? android.view.View.VISIBLE : android.view.View.GONE);

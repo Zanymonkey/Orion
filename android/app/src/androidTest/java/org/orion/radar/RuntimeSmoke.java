@@ -3678,6 +3678,37 @@ public final class RuntimeSmoke extends Instrumentation {
         check(calls[0] == 1 && thirdFailure.quote() == null, "MediaTek has no unverified fallback");
     }
 
+    private void checkIndependentTwseSchedule() throws Exception {
+        Context context = getTargetContext();
+        var scheduler = context.getSystemService(android.app.job.JobScheduler.class);
+        var prefs = TwseArchiveRefresh.prefs(context);
+        check(scheduler != null && TwseArchiveRefresh.setEnabled(context, false)
+                && prefs.edit().clear().commit(), "Reset independent TWSE schedule");
+        try {
+            check(!TwseArchiveRefresh.restoreSchedule(context)
+                    && scheduler.getPendingJob(TwseArchiveRefresh.JOB) == null,
+                    "No scheduled collection without consent");
+            check(TwseArchiveRefresh.setEnabled(context, true)
+                    && TwseArchiveRefresh.restoreSchedule(context)
+                    && TwseArchiveRefresh.scheduled(context), "Consent schedules independent persisted collection");
+            var before = prefs.getAll();
+            scheduler.cancel(TwseArchiveRefresh.JOB);
+            check(!TwseArchiveRefresh.scheduled(context)
+                    && TwseArchiveRefresh.restoreSchedule(context)
+                    && TwseArchiveRefresh.restoreSchedule(context)
+                    && before.equals(prefs.getAll()), "Recover schedule without changing consent or reservation");
+            check(scheduler.getAllPendingJobs().stream()
+                    .filter(job -> job.getService().getClassName().equals(TwseArchiveJob.class.getName()))
+                    .count() == 1, "Exactly one independent collection job");
+            check(TwseArchiveRefresh.setEnabled(context, false)
+                    && scheduler.getPendingJob(TwseArchiveRefresh.JOB) == null
+                    && !TwseArchiveRefresh.restoreSchedule(context), "Opt-out cancels and prevents restoration");
+        } finally {
+            TwseArchiveRefresh.setEnabled(context, false);
+            prefs.edit().clear().commit();
+        }
+    }
+
     private void checkTwseArchiveRefresh() throws Exception {
         Context context = getTargetContext();
         var prefs = TwseArchiveRefresh.prefs(context);
@@ -3695,15 +3726,15 @@ public final class RuntimeSmoke extends Instrumentation {
             return new TwseQuoteActivity.Csv(csv, hexFixture('a'));
         };
         try {
-            TwseArchiveRefresh.refresh(context, reader, fixed, () -> true);
+            TwseArchiveJob.collect(context, reader, fixed, () -> true);
             check(calls[0] == 0, "No automatic traffic without opt-in");
             check(TwseArchiveRefresh.setEnabled(context, true), "Enable archive consent");
             TwseArchiveRefresh.refresh(context, reader, java.time.Clock.offset(fixed, java.time.Duration.ofHours(-1)), () -> true);
             TwseArchiveRefresh.refresh(context, reader, java.time.Clock.offset(fixed, java.time.Duration.ofDays(-1)), () -> true);
             check(calls[0] == 0, "No pre-window or Sunday collection");
+            TwseArchiveJob.collect(context, reader, fixed, () -> true);
             TwseArchiveRefresh.refresh(context, reader, fixed, () -> true);
-            TwseArchiveRefresh.refresh(context, reader, fixed, () -> true);
-            check(calls[0] == 1, "Single shared request per Taipei day");
+            check(calls[0] == 1, "Single shared request per Taipei day across independent and public jobs");
             for (String code : new String[]{"2330", "2317"}) {
                 check(TwseQuoteActivity.historyStatus(context, code, day).text().contains("1 / 250"),
                         "Both descriptive archives populated");
@@ -5103,6 +5134,7 @@ public final class RuntimeSmoke extends Instrumentation {
             check(archiveScheduler != null && archiveScheduler.getPendingJob(OrionWidget.JOB_ID) == null,
                     "No scheduled public refresh before synthetic archive checks");
             checkRadarHeadlines();
+            checkIndependentTwseSchedule();
             checkTwseArchiveRefresh();
             checkPositionSessionNotice();
             checkTwseAutomaticAnalysis();

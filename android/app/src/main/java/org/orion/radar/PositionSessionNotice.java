@@ -67,7 +67,9 @@ final class PositionSessionNotice {
             if (!LocalAlertNotifications.allowed(c) || channel == null
                     || channel.getImportance() == NotificationManager.IMPORTANCE_NONE)
                 return "Notifications bloquées par Android : vérifier ses réglages.";
-            return "Vérification locale active lors de la collecte existante ; aucun signal de seuil automatique.";
+            return TwseArchiveRefresh.scheduled(c)
+                    ? "Vérification locale active lors de la collecte ; aucun signal de seuil automatique."
+                    : "Planification autonome non confirmée : rouvrir ORION. Aucun signal de seuil automatique.";
         } catch (RuntimeException unavailable) { return "État local indisponible."; }
     }
 
