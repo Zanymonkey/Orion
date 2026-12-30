@@ -176,6 +176,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         List<String> status = new ArrayList<>();
         status.add(WidgetStatus.radarCachedSummary(snapshot, now)
                 + WidgetStatus.refreshFailureSuffix(snapshot.get("radar_error")));
+        status.add(WidgetStatus.radarReception(snapshot, now));
         status.add(RadarHealth.details(snapshot.get("radar_sources"), snapshot.get("radar_date"), now));
         status.add(RadarTpexCoverage.text(snapshot, now));
         if (AlertPolicy.hasRefreshError(snapshot.get(RadarHeadlines.ERROR)))

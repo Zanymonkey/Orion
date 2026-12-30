@@ -65,6 +65,7 @@ final class RadarHealth {
         if (current.getAsBoolean()) {
             SharedPreferences.Editor editor = store.edit().putString("radar_date", checkedAt.toString())
                     .putString("radar_success", latestSuccess).putString("radar_sources", sourceSnapshot)
+                    .putString("radar_received_at", now.toString())
                     .putInt("radar_ok", ok).putInt("radar_total", rows.length()).remove("radar_error");
             RadarTpexCoverage.update(editor, cached, data, checkedAt);
             if (current.getAsBoolean()) editor.apply();

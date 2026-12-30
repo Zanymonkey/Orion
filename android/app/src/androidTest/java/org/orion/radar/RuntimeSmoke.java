@@ -4614,6 +4614,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     && "fetch".equals(store.getAll().get(RadarHeadlines.ERROR))
                     && saved.equals(store.getString(RadarHeadlines.KEY, ""))
                     && priorRadar.get("radar_date").equals(store.getAll().get("radar_date"))
+                    && priorRadar.get("radar_received_at").equals(store.getAll().get("radar_received_at"))
                     && priorRadar.get("radar_sources").equals(store.getAll().get("radar_sources")),
                     "Transport failure marks both stages and retains both valid caches");
             check(OrionWidget.body(context, 0, store.getAll(), now).contains("actualisation en échec")
@@ -4645,6 +4646,25 @@ public final class RuntimeSmoke extends Instrumentation {
             check(!store.contains("radar_error") && !store.contains(RadarHeadlines.ERROR)
                     && saved.equals(store.getString(RadarHeadlines.KEY, "")),
                     "Independent content failure recovers on the next valid job");
+            Instant delayed = now.plusSeconds(7200);
+            PublicFeedJob.refreshRadar(store, () -> healthy, () -> delayed, () -> true);
+            var delayedCache = store.getAll();
+            check(first.toString().equals(delayedCache.get("radar_date"))
+                    && delayed.toString().equals(delayedCache.get("radar_received_at"))
+                    && !WidgetStatus.radarControlFresh(first, delayed)
+                    && OrionWidget.body(context, 0, delayedCache, delayed)
+                            .contains("bulletin périmé malgré réception"),
+                    "Repeated old hosted bulletin records local receipt but remains stale in widget");
+            PublicFeedJob.refreshRadar(store, () -> { throw new java.io.IOException("offline fixture"); },
+                    () -> delayed.plusSeconds(60), () -> true);
+            check(delayed.toString().equals(store.getAll().get("radar_received_at"))
+                    && first.toString().equals(store.getAll().get("radar_date")),
+                    "Failed refresh preserves both hosted and local timestamps");
+            PublicFeedJob.refreshRadar(store, () -> healthy, () -> delayed.plusSeconds(120), () -> true);
+            check(delayed.plusSeconds(120).toString().equals(store.getAll().get("radar_received_at"))
+                    && first.toString().equals(store.getAll().get("radar_date"))
+                    && !store.contains("radar_error"),
+                    "Recovery accepts old public snapshot without renewing hosted control");
             // A repeated link identity is only safe if the normalized visible fields agree.
             JSONObject originalFirst = items.getJSONObject(0);
             JSONObject repeated = new JSONObject(items.getJSONObject(499).toString());
