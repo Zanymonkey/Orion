@@ -195,16 +195,37 @@ def fetch(url):
         return res.read(MAX_BYTES + 1)
 
 
-def collect_tpex(previous, now, retrieve):
+def retained_success(previous, now, prior_check=None):
+    """Never republish a success later than its own observation or the new check."""
+    if not isinstance(previous, dict):
+        return None
+    value = previous.get("last_ok_at")
+    if not isinstance(value, str) or len(value) > 64 or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-](?:(?:0[0-9]|1[0-7]):[0-5][0-9]|18:00))", value):
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)
+        if stamp > now or (prior_check is not None and stamp > prior_check):
+            return None
+        # A legacy undated snapshot cannot establish a success at this new check.
+        if stamp == now and prior_check != now:
+            return None
+        return stamp.isoformat()
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def collect_tpex(previous, now, retrieve, *, prior_check=None):
     """Keep aggregate coverage independent of the news-feed health contract."""
     result = {"ok": False, "url": twse_disclosures.TPEX_CATALOG,
               "attribution": ("Securities and Futures Bureau, Financial Supervisory Commission (Taiwan), 2015 — "
                               "Important daily information for OTC companies (dataset 18418)"),
               "license": twse_disclosures.LICENSE}
-    if isinstance(previous, dict):
+    stamp = retained_success(previous, now, prior_check)
+    if stamp is not None:
         try:
             edition = dt.date.fromisoformat(previous["edition_date"])
-            last = dt.datetime.fromisoformat(previous["last_ok_at"])
+            last = dt.datetime.fromisoformat(stamp)
             count = previous["distinct_issuer_codes"]
             if type(count) is int and 0 < count <= twse_disclosures.MAX_ROWS and last.tzinfo:
                 if last <= now and edition <= last.astimezone(twse_disclosures.TAIPEI).date():
@@ -280,6 +301,7 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     use_tpex = sources is None
     sources = SOURCES if sources is None else sources
     checked_at = now.astimezone(UTC).isoformat()
+    prior_check = None
     if "checked_at" in previous:
         prior_check = dt.datetime.fromisoformat(previous["checked_at"])
         if prior_check.tzinfo is None or prior_check > now:
@@ -290,14 +312,17 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     old_health = previous.get("sources", {})
     health = {}
     for source, url in sources.items():
-        last_ok_at = old_health.get(source, {}).get("last_ok_at")
+        old = old_health.get(source, {})
+        if not isinstance(old, dict):
+            old = {}
+        last_ok_at = retained_success(old, now, prior_check)
         failed = {"ok": False, "last_ok_at": last_ok_at}
         is_disclosure = source == twse_disclosures.SOURCE and url == twse_disclosures.URL
-        previous_edition = retained_disclosure_edition(old_health.get(source, {})) if is_disclosure else None
+        previous_edition = (retained_disclosure_edition(dict(old, last_ok_at=last_ok_at))
+                            if is_disclosure and last_ok_at is not None else None)
         if previous_edition is not None:
             failed["edition_date"] = previous_edition
         is_globe = source == "GlobeNewswire" and url == GLOBE_URL
-        old = old_health.get(source, {})
         if is_globe and globe_cooling_down(old, now):
             health[source] = dict(failed, error="HTTPError", error_kind="http",
                                   http_status=old["http_status"], retry_after=old["retry_after"])
@@ -362,7 +387,8 @@ def collect(previous, now, retrieve=fetch, sources=None, *, sec_contact=None):
     ordered = sorted(items.values(), key=lambda x: x["published"] or "", reverse=True)[:MAX_ITEMS]
     snapshot = {"checked_at": checked_at, "sources": health, "items": ordered}
     if use_tpex:
-        snapshot["tpex_coverage"] = collect_tpex(previous.get("tpex_coverage", {}), now, retrieve)
+        snapshot["tpex_coverage"] = collect_tpex(previous.get("tpex_coverage", {}), now, retrieve,
+                                                 prior_check=prior_check)
     return snapshot
 
 
