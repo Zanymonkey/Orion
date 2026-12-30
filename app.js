@@ -319,6 +319,9 @@ function priceImportView(){
      'Position simulée ouverte en fin : '+(b.open_position?'oui (valorisée nette de frais estimés)':'non'),
      'Signal à la clôture précédente, entrée à l’ouverture suivante ; stop prioritaire si deux seuils touchés. Hors spread, liquidité, fiscalité et glissement. Le risque brut exclut frais et gaps. Ajustements et exhaustivité non certifiés.'];
     for(const value of values){const p=document.createElement('p');p.textContent=value;report.append(p)}
+    if(b.final_trade!==null){
+     const p=document.createElement('p');p.textContent=PrivateHistory.describeFinalTrade(b.final_trade,d.currency);report.append(p);
+    }
     const heading=document.createElement('h4');heading.textContent='Dernières transactions simulées closes (les plus récentes d’abord)';report.append(heading);
     const journal=document.createElement('p');
     journal.textContent=b.trades.length?('Affichées : '+Math.min(10,b.trades.length)+' / '+b.trades.length):'Aucune transaction close.';

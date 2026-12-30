@@ -60,7 +60,7 @@ class ResearchParity(unittest.TestCase):
             self.assertEqual(lines, [])
             return
         expected = backtest(bars, fee=fee)
-        stats, risk, equity_line, closed_summary, *trades = lines
+        stats, risk, equity_line, closed_summary, final_mark, *trades = lines
         self.assert_numbers(equity_line.split(","), expected["equity"])
         reference_risk = metrics(expected["equity"], periods_per_year=1)
         risk_values = risk.split(",")
@@ -90,6 +90,15 @@ class ResearchParity(unittest.TestCase):
                 self.assertEqual(actual, "null")
             else:
                 self.assert_numbers([actual], [reference_value])
+        mark = expected["final_trade"]
+        if mark is None:
+            self.assertEqual(final_mark, "-")
+        else:
+            opened, marked, *values = final_mark.split(",")
+            self.assertEqual((opened, marked), (mark["opened"], mark["marked"]))
+            self.assertEqual(float(values[0]), mark["units"])
+            self.assert_numbers(values, [mark[key] for key in
+                                ("units", "entry", "stop", "target", "last_close", "net_value", "net_pnl")])
         self.assertEqual(len(trades), len(expected["trades"]))
         for actual, trade in zip(trades, expected["trades"]):
             opened, closed, pnl, units, entry, exit_price, reason = actual.split(",")
@@ -124,7 +133,8 @@ class ResearchParity(unittest.TestCase):
         self.compare(bars, fee=0)
         self.compare(bars)
         for fee, expected in ((0, -100), (.001, -104.06)):
-            _, _, _, _, _, _, trade = android_results(bars, fee)
+            _, _, _, _, _, _, final_mark, trade = android_results(bars, fee)
+            self.assertEqual(final_mark, "-")
             self.assert_numbers([trade.split(",")[2]], [expected])
 
     def test_long_series_with_sma200(self):
