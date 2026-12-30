@@ -38,7 +38,12 @@ final class RadarSourceStatus {
     static String lastSuccess(boolean ok, String declared, Instant checkedAt,
                               String cached, Instant cachedCheckedAt) {
         String current = lastSuccess(ok, declared, checkedAt);
-        if (ok || cachedCheckedAt == null || cachedCheckedAt.isAfter(checkedAt)) return current;
+        if (ok) return current;
+        // A failed control may carry an older success, but cannot establish a
+        // success at its own timestamp. Only an already cached observation
+        // can retain that timestamp during a replay of the same control.
+        if (current.equals(checkedAt.toString())) current = "";
+        if (cachedCheckedAt == null || cachedCheckedAt.isAfter(checkedAt)) return current;
         String prior = lastSuccess(false, cached, cachedCheckedAt);
         if (prior.isEmpty()) return current;
         return current.isEmpty() || Instant.parse(prior).isAfter(Instant.parse(current)) ? prior : current;
