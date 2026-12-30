@@ -2,6 +2,49 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-ihuman-q3-2026-revenue-users-operating-loss",
+      "published_at": "2026-12-29T10:19:00Z",
+      "title": "iHuman : recul des utilisateurs et passage en perte au troisième trimestre",
+      "summary": "Résultats non audités du trimestre clos le 30 septembre publiés le 29 décembre : CA de 192,3 M CNY contre 218,4 M (-12 % environ), utilisateurs actifs mensuels agrégés de 21,59 M contre 26,38 M (-18 % environ), perte opérationnelle de 21,8 M contre un bénéfice de 14,7 M CNY. La marge brute recule de 67 % à 61,8 %. La direction attribue le recul à la démographie chinoise et à une consommation plus prudente, tandis que les dépenses de développement augmentent. Signal de risque pour les produits éducatifs destinés aux enfants en Chine.",
+      "priority": "medium",
+      "ticker": "NYSE:IH",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/ihuman-inc-announces-third-quarter-2026-unaudited-financial-results-302975771.html",
+        "https://www.manilatimes.net/2026/12/29/tmt-newswire/pr-newswire/ihuman-inc-announces-third-quarter-2026-unaudited-financial-results/2498578"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Vérifier conversion des utilisateurs payants, rentabilité des nouveaux produits, flux de trésorerie et diversification internationale. Trésorerie et placements courts de 971,2 M CNY au 30 septembre; pas de preuve d’insolvabilité immédiate. Comparatifs 2025 retraités pour acquisition sous contrôle commun; indicateur d’utilisateurs non dédupliqué entre applications."
+    },
+    {
+      "id": "2026-12-29-restile-ceramics-bgcl-share-swap-allotment",
+      "published_at": "2026-12-29T10:08:00Z",
+      "title": "Restile Ceramics : attribution de 211,23 millions d’actions pour un échange de titres",
+      "summary": "Restile Ceramics confirme le 29 décembre l’attribution de 211 231 800 actions ordinaires à six bénéficiaires en échange de titres Bell Granito Ceramica (BGCL), conformément aux décisions de septembre et octobre. Les six bénéficiaires détiendront ensemble 68,25 % du capital après opération. Aucun apport de trésorerie correspondant à cette émission. L’exécution transforme la structure du capital et les droits économiques des actionnaires historiques; les actifs reçus pourraient modifier le périmètre industriel.",
+      "priority": "high",
+      "ticker": "BSE:515085",
+      "sources": [
+        "https://eqdoc.com/filing/515085-allotment-we-hereby-inform-you-that-pursuant-to-the-82414f2f6d3e",
+        "https://eqdoc.com/pdf/ann/7650332.pdf"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Vérifier la valorisation et les comptes de BGCL, les droits des minoritaires, le périmètre consolidé, les transactions liées et la liquidité. Dilution de la participation relative, sans présumer une destruction de valeur économique. Opération annoncée antérieurement; la nouveauté est l’attribution effective."
+    },
+    {
+      "id": "2026-12-29-aimtron-edge-ai-energy-industrial-orders-68-crore",
+      "published_at": "2026-12-29T09:12:00Z",
+      "title": "Aimtron Electronics : 680 millions INR de commandes dans l’IA embarquée et l’énergie",
+      "summary": "Le 29 décembre, Aimtron Electronics annonce plusieurs commandes clés en main auprès de clients indiens et internationaux pour l’IA en périphérie de réseau, l’énergie intelligente et les systèmes industriels, à exécuter sous douze mois. Le montant représente environ 9,3 % du carnet non exécuté au 30 septembre (7,333 milliards INR) et 30,3 % du chiffre d’affaires du dernier semestre (2,247 milliards INR). Ce semestre, le chiffre d’affaires avait augmenté de 83,3 % mais la marge EBITDA avait reculé de 24,6 % à 21,6 %. Signal de croissance pour l’électronique industrielle et la fabrication intégrée, sans garantie de maintien des marges.",
+      "priority": "medium",
+      "ticker": "NSE:AIMTRON",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/AIMTRON_29122026144207_Intimation_Bagging_of_Orders_29-12-2026.pdf",
+        "https://www.arfs.co.in/news?imp=1&src=nse",
+        "https://nsearchives.nseindia.com/corporate/AIMTRON_04112026215301_Intimation_Press_Release_04-11-2026.pdf"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Clients et ventilation des commandes non publiés; marges contractuelles, coûts des composants, capacité industrielle, délais et besoin en fonds de roulement à vérifier. Liquidité boursière du segment PME et risque de valorisation. Vérifier les encaissements et la conversion en chiffre d’affaires."
+    },
+    {
       "id": "2026-12-29-solarinds-defence-export-orders-3400-crore",
       "published_at": "2026-12-29T09:03:00Z",
       "title": "Solar Industries India : 34 milliards INR de commandes à l’export dans la défense",

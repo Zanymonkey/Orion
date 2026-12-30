@@ -1,7 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T13:58:52Z",
+  "updated_at": "2026-12-30T14:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-30-clro-vani-cortigent-merger-deadline-extension",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "ClearOne / Vivani : prolongation unique du délai de fusion Cortigent",
+      "summary": "Le 30 décembre à 09 h EST, ClearOne et Vivani divulguent l'exercice le 23 décembre de la prolongation contractuelle unique de 30 jours, du 28 décembre 2026 au 27 janvier 2027. La fusion transformerait ClearOne, dont l'activité résiduelle est limitée, en société de neurotechnologie Cortigent. La prolongation préserve l'opération mais ne résout pas le risque de financement ni de cotation.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CLRO / NASDAQ:VANI",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/840715/000175392626002528/clro-20261230.htm",
+        "https://www.stocktitan.net/news/CLRO/clear-one-and-vivani-medical-extend-merger-agreement-for-bmnh6s0x5nob.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Risque de rupture de l'accord, financement, dilution, validation de l'enregistrement SEC et de la cotation Nasdaq, continuité d'exploitation de ClearOne, développement clinique et autorisations des dispositifs. Vérifier les conditions de clôture avant le 27 janvier 2027."
+    },
+    {
+      "id": "2026-12-30-rdcm-north-america-multiyear-5g-contract",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "RADCOM : contrat pluriannuel significatif avec un opérateur nord-américain",
+      "summary": "Le 6-K divulgué à 09 h EST annonce un contrat pluriannuel d'un montant dans le bas de la fourchette à huit chiffres en USD pour développer les fonctions logicielles de RADCOM ACE, au service des réseaux 4G et 5G d'un client existant. Le CA prévisionnel 2026 publié en novembre était de 57 à 63 M USD ; le contrat renforce la visibilité mais n'est pas un revenu annuel. Signal de demande pour les logiciels de supervision réseau.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RDCM",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026133868/ea0316839-6k_radcom.htm",
+        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026118254/ea031201601ex99-1.htm",
+        "https://www.quantisnow.com/insight/sec-form-6-k-filed-by-radcom-ltd-6843185"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montant exact, durée, identité du client, marges et échéancier non précisés. Concentration commerciale et risque d'exécution. Vérifier reconnaissance du CA, rentabilité et carnet de commandes."
+    },
+    {
+      "id": "2026-12-30-snap-teen-safety-multistate-settlement",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "Snap : accord judiciaire américain sur la protection des adolescents",
+      "summary": "Accord conclu le 29 décembre et divulgué le 30 décembre à 09 h EST : environ 350 M USD pour les juridictions participantes, jusqu'à 500 M USD si d'autres adhèrent, en huit versements annuels. Des modifications des protections des mineurs et un suivi indépendant sont prévus sur dix ans. La réduction de l'incertitude judiciaire s'accompagne de coûts et d'un risque de modification de l'engagement publicitaire. Signal sectoriel pour Meta, Alphabet et les autres plateformes.",
+      "priority": "high",
+      "ticker": "NYSE:SNAP",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+        "https://www.stocktitan.net/sec-filings/SNAP/8-k-snap-inc-reports-material-event-519206b7f78d.html",
+        "https://www.boursorama.com/bourse/actualites/la-societe-mere-de-snapchat-conclut-un-accord-avec-des-etats-concernant-des-allegations-d-atteinte-a-la-sante-mentale-des-adolescents-ea02c6c79d7ba1b933f15c90b72cea66"
+      ],
+      "horizon": "1 à 8 ans",
+      "risks": "Approbations judiciaires, adhésion d'autres États, litiges non couverts, coûts de conformité et effets sur l'engagement. Vérifier la provision T4 2026 et l'entrée en vigueur prévue le 1er février 2027. Pas de reconnaissance de responsabilité."
+    },
     {
       "id": "2026-12-30-obai-preferred-placement-reverse-split",
       "published_at": "2026-12-30T13:30:00Z",
@@ -681,49 +725,6 @@
       ],
       "horizon": "1–5 ans",
       "risks": "Aucun volume, montant, calendrier de déploiement ni exclusivité divulgués. Vérifier qualifications industrielles, performances en exploitation, rendements de fabrication et fiabilité. Le gain générique annoncé par Frore en tokens par watt n’est pas une mesure démontrée pour cet accélérateur."
-    },
-    {
-      "id": "2026-12-29-ihuman-q3-2026-revenue-users-operating-loss",
-      "published_at": "2026-12-29T10:19:00Z",
-      "title": "iHuman : recul des utilisateurs et passage en perte au troisième trimestre",
-      "summary": "Résultats non audités du trimestre clos le 30 septembre publiés le 29 décembre : CA de 192,3 M CNY contre 218,4 M (-12 % environ), utilisateurs actifs mensuels agrégés de 21,59 M contre 26,38 M (-18 % environ), perte opérationnelle de 21,8 M contre un bénéfice de 14,7 M CNY. La marge brute recule de 67 % à 61,8 %. La direction attribue le recul à la démographie chinoise et à une consommation plus prudente, tandis que les dépenses de développement augmentent. Signal de risque pour les produits éducatifs destinés aux enfants en Chine.",
-      "priority": "medium",
-      "ticker": "NYSE:IH",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/ihuman-inc-announces-third-quarter-2026-unaudited-financial-results-302975771.html",
-        "https://www.manilatimes.net/2026/12/29/tmt-newswire/pr-newswire/ihuman-inc-announces-third-quarter-2026-unaudited-financial-results/2498578"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Vérifier conversion des utilisateurs payants, rentabilité des nouveaux produits, flux de trésorerie et diversification internationale. Trésorerie et placements courts de 971,2 M CNY au 30 septembre; pas de preuve d’insolvabilité immédiate. Comparatifs 2025 retraités pour acquisition sous contrôle commun; indicateur d’utilisateurs non dédupliqué entre applications."
-    },
-    {
-      "id": "2026-12-29-restile-ceramics-bgcl-share-swap-allotment",
-      "published_at": "2026-12-29T10:08:00Z",
-      "title": "Restile Ceramics : attribution de 211,23 millions d’actions pour un échange de titres",
-      "summary": "Restile Ceramics confirme le 29 décembre l’attribution de 211 231 800 actions ordinaires à six bénéficiaires en échange de titres Bell Granito Ceramica (BGCL), conformément aux décisions de septembre et octobre. Les six bénéficiaires détiendront ensemble 68,25 % du capital après opération. Aucun apport de trésorerie correspondant à cette émission. L’exécution transforme la structure du capital et les droits économiques des actionnaires historiques; les actifs reçus pourraient modifier le périmètre industriel.",
-      "priority": "high",
-      "ticker": "BSE:515085",
-      "sources": [
-        "https://eqdoc.com/filing/515085-allotment-we-hereby-inform-you-that-pursuant-to-the-82414f2f6d3e",
-        "https://eqdoc.com/pdf/ann/7650332.pdf"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Vérifier la valorisation et les comptes de BGCL, les droits des minoritaires, le périmètre consolidé, les transactions liées et la liquidité. Dilution de la participation relative, sans présumer une destruction de valeur économique. Opération annoncée antérieurement; la nouveauté est l’attribution effective."
-    },
-    {
-      "id": "2026-12-29-aimtron-edge-ai-energy-industrial-orders-68-crore",
-      "published_at": "2026-12-29T09:12:00Z",
-      "title": "Aimtron Electronics : 680 millions INR de commandes dans l’IA embarquée et l’énergie",
-      "summary": "Le 29 décembre, Aimtron Electronics annonce plusieurs commandes clés en main auprès de clients indiens et internationaux pour l’IA en périphérie de réseau, l’énergie intelligente et les systèmes industriels, à exécuter sous douze mois. Le montant représente environ 9,3 % du carnet non exécuté au 30 septembre (7,333 milliards INR) et 30,3 % du chiffre d’affaires du dernier semestre (2,247 milliards INR). Ce semestre, le chiffre d’affaires avait augmenté de 83,3 % mais la marge EBITDA avait reculé de 24,6 % à 21,6 %. Signal de croissance pour l’électronique industrielle et la fabrication intégrée, sans garantie de maintien des marges.",
-      "priority": "medium",
-      "ticker": "NSE:AIMTRON",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/AIMTRON_29122026144207_Intimation_Bagging_of_Orders_29-12-2026.pdf",
-        "https://www.arfs.co.in/news?imp=1&src=nse",
-        "https://nsearchives.nseindia.com/corporate/AIMTRON_04112026215301_Intimation_Press_Release_04-11-2026.pdf"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Clients et ventilation des commandes non publiés; marges contractuelles, coûts des composants, capacité industrielle, délais et besoin en fonds de roulement à vérifier. Liquidité boursière du segment PME et risque de valorisation. Vérifier les encaissements et la conversion en chiffre d’affaires."
     }
   ]
 }
