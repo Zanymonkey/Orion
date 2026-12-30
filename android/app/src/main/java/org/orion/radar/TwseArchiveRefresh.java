@@ -51,6 +51,15 @@ final class TwseArchiveRefresh {
 
     static void refresh(Context context, TwseQuoteActivity.QuoteReader reader, Clock clock,
                         BooleanSupplier active) {
+        refresh(context, reader, clock, active, PositionSessionNotice::afterArchive);
+    }
+
+    @FunctionalInterface interface SessionObserver {
+        void accepted(Context context, TwseDailyQuote quote, java.time.Instant now, BooleanSupplier active);
+    }
+
+    static void refresh(Context context, TwseQuoteActivity.QuoteReader reader, Clock clock,
+                        BooleanSupplier active, SessionObserver observer) {
         try {
             var now = clock.instant().atZone(TAIPEI);
             LocalDate day = now.toLocalDate();
@@ -76,6 +85,7 @@ final class TwseArchiveRefresh {
                 if (lease != revision || !active.getAsBoolean() || !enabled(context)
                         || !day.equals(TwseDailyQuote.marketDate(clock.instant()))) return;
                 int confirmed = 0;
+                TwseDailyQuote acceptedPositionSession = null;
                 if (csv != null && csv.hash() != null && csv.hash().matches("[0-9a-f]{64}")) {
                     for (String code : new String[]{"2330", "2317"}) {
                         if (!active.getAsBoolean()) return;
@@ -90,11 +100,16 @@ final class TwseArchiveRefresh {
                             var pending = cache.edit().putString(key, history);
                             // Parsing and archive construction may outlive the job.
                             if (!active.getAsBoolean()) return;
-                            if (pending.commit()) confirmed++;
+                            if (pending.commit()) {
+                                confirmed++;
+                                if ("2330".equals(code)) acceptedPositionSession = quote;
+                            }
                         } catch (Exception invalid) { /* one pilot does not hide the other */ }
                     }
                 }
-                if (active.getAsBoolean()) prefs(context).edit().putString(RESULT, Integer.toString(confirmed)).commit();
+                if (active.getAsBoolean() && prefs(context).edit().putString(RESULT, Integer.toString(confirmed)).commit()
+                        && acceptedPositionSession != null && PositionSessionNotice.enabled(context))
+                    observer.accepted(context, acceptedPositionSession, clock.instant(), active);
             }
         } catch (RuntimeException invalid) {
             // Fail closed on malformed preferences, clock or unavailable storage.
