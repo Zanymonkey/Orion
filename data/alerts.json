@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:58:52Z",
+  "updated_at": "2026-12-30T22:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-30-oor-flow-through-financing-close-216m",
+      "published_at": "2026-12-30T22:00:00Z",
+      "title": "Opus One Gold : clôture de 2,16 M CAD de financement dédié à l'exploration",
+      "summary": "Le 30 décembre à 17 h ET, Opus One Gold confirme une clôture du placement annoncé le 11 décembre : 43,2 millions d'unités accréditives pour 2,16 M CAD bruts, incluant 21,6 millions de bons de souscription. Les fonds affectés aux actions accréditives financent les dépenses d'exploration canadiennes admissibles avant fin 2027 ; aucune unité de trésorerie ordinaire n'a été émise lors de cette clôture. Les comptes annuels au 31 août 2026 font état d'un déficit de fonds de roulement de 293 892 CAD et d'une incertitude significative sur la continuité d'exploitation. Le financement améliore la capacité à mener les travaux miniers, avec des retombées possibles pour les prestataires de forage et d'analyse, sans régler nécessairement les besoins de fonctionnement.",
+      "priority": "medium",
+      "ticker": "TSXV:OOR",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428680/0/en/opus-one-announces-closing-of-2-16-million-flow-through-unit-private-placement.html",
+        "https://www.globenewswire.com/fr/news-release/2026/12/11/3420007/0/en/opus-one-announces-hard-cash-and-flow-through-unit-private-placement.html",
+        "https://financialfilings.com/filings/opus-one-gold-corporation/annual-report/2026/77774974/"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Dilution, absence de réserves démontrées, besoins de trésorerie libre, risque de continuité d'exploitation et acceptation finale par la TSXV. Vérifier la clôture éventuelle de la tranche de trésorerie ordinaire, le budget d'exploration, les résultats des forages et les comptes actualisés."
+    },
     {
       "id": "2026-12-30-aesi-cost-reimbursement-328mw-bridge-upsize",
       "published_at": "2026-12-30T21:15:00Z",
@@ -712,20 +727,6 @@
       ],
       "horizon": "1 à 3 ans",
       "risks": "Approbation annoncée par la société ; décision FDA intégrale non consultée. Vérifier lancement, adoption, prix, marges, dépenses commerciales et sécurité post-commercialisation ; aucune recette future garantie."
-    },
-    {
-      "id": "2026-12-29-pder-utility-easement-settlement",
-      "published_at": "2026-12-29T14:59:00Z",
-      "title": "Pardee Resources : accord transactionnel de 16 M USD pour deux litiges",
-      "summary": "Pardee Resources annonce le 29 décembre à 9 h 59 EST que sa filiale Big Huff Minerals et son preneur minier ont réglé deux litiges avec un électricien concernant des servitudes de lignes électriques en Virginie-Occidentale. La part revenant à Pardee atteint 16 M USD. Le règlement réduit l'incertitude juridique et pourrait renforcer les liquidités disponibles pour les actifs de ressources naturelles et d'énergie. Il s'agit d'un événement ponctuel, pas d'une hausse récurrente des recettes.",
-      "priority": "medium",
-      "ticker": "OTC:PDER",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/pardee-resources-company-settles-utility-easement-legal-actions-302975873.html",
-        "https://www.pardee.com/pardee-resources-company-2025-annual-report/"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Vérifier encaissement, calendrier, fiscalité, frais, traitement comptable, affectation du capital et liquidité OTC ; aucune distribution annoncée. Identité de l'électricien non divulguée."
     }
   ]
 }

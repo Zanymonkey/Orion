@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-pder-utility-easement-settlement",
+      "published_at": "2026-12-29T14:59:00Z",
+      "title": "Pardee Resources : accord transactionnel de 16 M USD pour deux litiges",
+      "summary": "Pardee Resources annonce le 29 décembre à 9 h 59 EST que sa filiale Big Huff Minerals et son preneur minier ont réglé deux litiges avec un électricien concernant des servitudes de lignes électriques en Virginie-Occidentale. La part revenant à Pardee atteint 16 M USD. Le règlement réduit l'incertitude juridique et pourrait renforcer les liquidités disponibles pour les actifs de ressources naturelles et d'énergie. Il s'agit d'un événement ponctuel, pas d'une hausse récurrente des recettes.",
+      "priority": "medium",
+      "ticker": "OTC:PDER",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/pardee-resources-company-settles-utility-easement-legal-actions-302975873.html",
+        "https://www.pardee.com/pardee-resources-company-2025-annual-report/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Vérifier encaissement, calendrier, fiscalité, frais, traitement comptable, affectation du capital et liquidité OTC ; aucune distribution annoncée. Identité de l'électricien non divulguée."
+    },
+    {
       "id": "2026-12-29-pets-sale-leaseback-8k-accounting",
       "published_at": "2026-12-29T14:02:00Z",
       "title": "PetMed Express : liquidités renforcées mais traitement comptable incertain",
