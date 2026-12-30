@@ -2263,12 +2263,34 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private static android.graphics.Rect settledPickerRoot(android.app.UiAutomation ui, String label) {
+        long deadline = SystemClock.elapsedRealtime() + 10_000;
+        long stableSince = 0;
+        android.graphics.Rect previous = null;
+        do {
+            android.graphics.Rect current = visibleBounds(launcherRoot(ui), pickerMatch(label));
+            long now = SystemClock.elapsedRealtime();
+            if (current != null && !current.isEmpty() && current.equals(previous)) {
+                if (now - stableSince >= 400 && documentPicker(foregroundPackage(ui))) return current;
+            } else {
+                previous = current;
+                stableSince = now;
+            }
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError("DocumentsUI root did not settle: " + label + "; foreground=" + foregroundPackage(ui));
+    }
+
     private static void clickPickerLabel(android.app.UiAutomation ui, String label) {
         clickPickerLabel(ui, label, false);
     }
 
     private static void clickPickerLabel(android.app.UiAutomation ui, String label, boolean touchOnly) {
-        android.graphics.Rect bounds = awaitPickerLabel(ui, label);
+        // A drawer row can be reported visible while DocumentsUI is still sliding.
+        // Match the exact root in the active picker until its on-screen bounds
+        // settle. Never advance on a timeout or tap the document twice.
+        android.graphics.Rect bounds = PickerFixtureProvider.TITLE.equals(label)
+                ? settledPickerRoot(ui, label) : awaitPickerLabel(ui, label);
         if (!touchOnly && clickPickerRow(ui.getRootInActiveWindow(), pickerMatch(label))) return;
         check(documentPicker(foregroundPackage(ui)), "DocumentsUI foreground before tapping " + label);
         // Actual tap on the visible text row, including when its text node is not clickable.
