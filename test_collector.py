@@ -60,6 +60,62 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(resumed["items"], self.seed["items"])
             self.assertTrue(all(s["last_ok_at"] == recovery.isoformat() for s in resumed["sources"].values()))
 
+
+    def test_retained_success_clock_and_types(self):
+        from collector import retained_success
+        for value in (None, True, 123, [], {}, "untrusted metadata", "x" * 65,
+                      "2026-12-14T07:00:00", "2026-12-14T07:00:00+00:60",
+                      "2026-02-30T01:00:00Z", FIRST.isoformat().replace("08:", "08:30:", 1),
+                      (FIRST + dt.timedelta(seconds=1)).isoformat(), LATER.isoformat(),
+                      (LATER + dt.timedelta(seconds=1)).isoformat(),
+                      "0001-01-01T00:00:00+01:00", "2026-12-14T07:00:00+24:00"):
+            with self.subTest(value=value):
+                self.assertIsNone(retained_success({"last_ok_at": value}, LATER, FIRST))
+        for value in (FIRST.isoformat(), "2026-12-14T09:00:00+01:00", "2026-12-14T08:00:00Z"):
+            self.assertEqual(retained_success({"last_ok_at": value}, LATER, FIRST), FIRST.isoformat())
+        self.assertIsNone(retained_success({"last_ok_at": LATER.isoformat()}, LATER))
+        self.assertEqual(retained_success({"last_ok_at": FIRST.isoformat()}, LATER), FIRST.isoformat())
+        self.assertEqual(retained_success({"last_ok_at": LATER.isoformat()}, LATER, LATER), LATER.isoformat())
+        self.assertIsNone(retained_success([], LATER, FIRST))
+
+    def test_failed_source_cannot_republish_impossible_cached_success(self):
+        retrieve = simulate({SOURCES["first"]: TimeoutError(), SOURCES["second"]: rss("new")})
+        for row in ({"ok": False, "last_ok_at": LATER.isoformat()},
+                    {"ok": True, "last_ok_at": (FIRST + dt.timedelta(seconds=1)).isoformat()},
+                    {"ok": False, "last_ok_at": "untrusted metadata"}, []):
+            with self.subTest(row=row):
+                prior = dict(self.seed, sources=dict(self.seed["sources"], first=row))
+                result = collect(prior, LATER, retrieve, SOURCES)
+                self.assertFalse(result["sources"]["first"]["ok"])
+                self.assertIsNone(result["sources"]["first"]["last_ok_at"])
+                self.assertTrue(result["sources"]["second"]["ok"])
+                self.assertEqual({i["title"] for i in result["items"]}, {"first", "second", "new"})
+                self.assertNotIn("untrusted metadata", json.dumps(result))
+                recovered = collect(result, LATER, self.ok, SOURCES)
+                self.assertEqual(recovered["sources"]["first"]["last_ok_at"], LATER.isoformat())
+
+    def test_disclosure_and_tpex_invalid_prior_clocks_do_not_keep_editions(self):
+        import twse_disclosures as feed
+        from collector import collect_tpex
+        def down(_):
+            raise TimeoutError()
+        for stamp in (LATER.isoformat(), (FIRST + dt.timedelta(seconds=1)).isoformat(),
+                      "untrusted metadata"):
+            with self.subTest(stamp=stamp):
+                row = {"ok": False, "last_ok_at": stamp, "edition_date": "2026-12-14"}
+                prior = dict(self.seed, sources={feed.SOURCE: row})
+                result = collect(prior, LATER, down, {feed.SOURCE: feed.URL})
+                self.assertIsNone(result["sources"][feed.SOURCE]["last_ok_at"])
+                self.assertNotIn("edition_date", result["sources"][feed.SOURCE])
+                tpex = collect_tpex(dict(row, distinct_issuer_codes=3), LATER, down, prior_check=FIRST)
+                self.assertEqual(set(tpex), {"ok", "url", "license", "attribution"})
+        tpex = collect_tpex({"ok": True, "last_ok_at": FIRST.isoformat(),
+                             "edition_date": "2026-12-14", "distinct_issuer_codes": 3},
+                            LATER, down, prior_check=FIRST)
+        self.assertFalse(tpex["ok"])
+        self.assertEqual(tpex["last_ok_at"], FIRST.isoformat())
+        self.assertEqual(tpex["distinct_issuer_codes"], 3)
+
     def test_invalid_or_oversize_response_is_not_a_success(self):
         for bad in (b"<html>not a feed</html>", b"<rss broken", b"x" * (MAX_BYTES + 1)):
             with self.subTest(size=len(bad)):
