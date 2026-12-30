@@ -2,6 +2,23 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-mtrk-reserved-equity-eib-facility",
+      "published_at": "2026-12-28T20:00:00Z",
+      "title": "MotorK : augmentation de capital de 4,625 M€ avec décote de 53,3 %",
+      "summary": "Le 28 décembre 2026 à 21 h CET, MotorK annonce une augmentation de capital réservée de 4,625 M€, soit 4 625 000 actions à 1 € par action, avec une décote de 53,3 % par rapport à la clôture du 23 décembre. Le montant dépasse le seuil de 3 M€ exigé pour l'une des conditions de tirage de la première tranche de 10 M€ du financement BEI pouvant atteindre 40 M€. Sur neuf mois, le CA baisse de 13,4 % à 26,4 M€, tandis que l'EBITDA ajusté progresse de 28,6 % à 3,6 M€. L'opération soutient la transition vers les logiciels et agents IA pour la distribution automobile, mais dilue les actionnaires.",
+      "priority": "high",
+      "ticker": "EURONEXT:MTRK",
+      "sources": [
+        "https://live.euronext.com/en/listview/company-press-releases-by-mkt",
+        "https://uk.advfn.com/stock-market/share-news/MotorK-Announces-625-Million-Reserved-Capital-I/99971606",
+        "https://investor.motork.io/regulated-information/motork-signs-eib-40m-financing/",
+        "https://investor.motork.io/regulated-information/motork-q3-2026-results/",
+        "https://www.eib.org/fr/press/all/2026-491-eib-provides-eur40-million-to-motork-to-accelerate-artificial-intelligence-and-digitalisation-in-the-european-automotive-sector"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Décote distincte du taux de dilution; vérifier le nombre d'actions post-opération, la réalisation de l'émission, les autres conditions du tirage BEI, l'endettement, la trésorerie, la monétisation des agents IA et les conflits d'intérêts potentiels (54 % de la levée souscrits par un administrateur et des personnes liées à son employeur). Les 40 M€ ne sont pas intégralement disponibles ni encaissés. Communiqué reproduit par ADVFN; source Business Wire directe inaccessible."
+    },
+    {
       "id": "2026-12-28-altai-bond-tranche-conversion-cash-runway",
       "published_at": "2026-12-28T17:26:00Z",
       "title": "LightOn : encaissement obligataire de 0,9 M€ et risque de dilution",
