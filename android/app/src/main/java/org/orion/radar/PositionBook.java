@@ -121,7 +121,9 @@ final class PositionBook {
 
     private final SharedPreferences preferences;
 
+    private final Context app;
     PositionBook(Context context) {
+        app = context.getApplicationContext();
         preferences = context.getSharedPreferences("private_positions", Context.MODE_PRIVATE);
     }
 
@@ -131,20 +133,36 @@ final class PositionBook {
         return keys;
     }
 
+    String sessionReview(Position position, Instant now) {
+        if (!eligibleTwseRefresh(position)) return null;
+        try {
+            Object history = TwseQuoteActivity.cachePrefs(app).getAll().get("history:2330");
+            var associated = position.quote();
+            return TwseQuoteCache.reviewSession(history, associated.date(), associated.close(),
+                    associated.comparison(), TwseDailyQuote.marketDate(now));
+        } catch (RuntimeException unavailable) {
+            return "Historique TWSE indisponible. Vérifie la séance de référence.";
+        }
+    }
+
     String widgetSummary(Instant now) {
         PortfolioSummary summary = new PortfolioSummary();
+        boolean pendingReview = false;
         for (String key : keys()) {
             try {
                 Position position = get(key);
                 if (position == null) continue;
                 Quote q = position.quote();
-                if (position.comparisonBlock() != null || !q.fresh(now)) summary.unavailable();
+                if (sessionReview(position, now) != null) {
+                    pendingReview = true;
+                    summary.unavailable();
+                } else if (position.comparisonBlock() != null || !q.fresh(now)) summary.unavailable();
                 else summary.add(q.close(), q.date(), position.stop(), position.target(), q.referenceDate(now));
             } catch (JSONException | RuntimeException e) {
                 summary.unavailable();
             }
         }
-        return summary.text();
+        return summary.text() + (pendingReview ? "\nSéance à vérifier dans Positions" : "");
     }
 
     Position get(String key) throws JSONException {
@@ -224,7 +242,7 @@ final class PositionBook {
 
     // A user confirmation is anchored to the quoted session, not the phone's clock.
     boolean confirmTwseBasis(Position expected, Instant now) throws JSONException {
-        if (expected == null || !expected.canConfirmTwseBasis(now)
+        if (expected == null || !expected.canConfirmTwseBasis(now) || sessionReview(expected, now) != null
                 || !expected.equals(get(expected.asset().key()))) return false;
         return save(new Position(expected.asset(), expected.quantity(), expected.entry(), expected.stop(),
                 expected.target(), expected.quote(), expected.quote().date()));

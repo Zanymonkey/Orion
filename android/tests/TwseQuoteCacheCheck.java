@@ -134,6 +134,16 @@ public final class TwseQuoteCacheCheck {
         }
         check(TwseQuoteCache.visible(stored, "2330", LocalDate.of(9999, 12, 31)) != null);
         historyChecks(today);
+        var comparison = current.quote().comparison();
+        var price = current.quote().close();
+        check(TwseQuoteCache.reviewSession(null, today, price, comparison, today) == null);
+        check(TwseQuoteCache.reviewSession(stored, today, price, comparison, today) == null);
+        check(TwseQuoteCache.reviewSession(stored, today, price.add(BigDecimal.ONE), comparison, today).contains("Divergence"));
+        check(TwseQuoteCache.reviewSession(stored, today, price, TwseDailyQuote.ComparisonHint.UNKNOWN, today).contains("Divergence"));
+        check(TwseQuoteCache.reviewSession(stored, today.minusDays(1), price, comparison, today).contains("récente"));
+        check(TwseQuoteCache.reviewSession(stored, today, price, comparison, today.minusDays(1)).contains("illisible"));
+        check(TwseQuoteCache.reviewSession("corrupt", today, price, comparison, today).contains("illisible"));
+        check(TwseQuoteCache.reviewSession(entry("2317", today).encode(), today, price, comparison, today).contains("illisible"));
         System.out.println("TWSE quote cache: " + checks + " checks passed");
     }
 }
