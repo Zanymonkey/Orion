@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-altai-bond-tranche-conversion-cash-runway",
+      "published_at": "2026-12-28T17:26:00Z",
+      "title": "LightOn : encaissement obligataire de 0,9 M€ et risque de dilution",
+      "summary": "Le 28 décembre 2026 à 18 h 26 CET, LightOn annonce le versement de 0,9 M€ au titre du financement obligataire convenu en septembre. Le groupe estime ses activités financées jusqu'en septembre 2027 sur la base de 3,7 M€ de souscriptions totales prévues. Le remboursement de 100 000 obligations simples par des convertibles porte le nominal des OC0928 restant en circulation à 1 664 700 €. L'encaissement réduit le risque de liquidité immédiat, mais la conversion peut peser sur les actionnaires et le groupe recherche encore des financements.",
+      "priority": "medium",
+      "ticker": "EURONEXT:ALTAI",
+      "sources": [
+        "https://www.eqs-news.com/de/news/fr-regulatory/lighton-confirms-the-installment-of-the-first-half-of-its-simple-bonds/5a23c599-101f-4c87-a3ab-e06fad447f35_en",
+        "https://www.abcbourse.com/marches/lighton-confirme-la-liberation-de-0-9-million-d-euros-d-obligations-simples_708165",
+        "https://www.boursorama.com/bourse/actualites/lighton-confirme-le-versement-de-la-premiere-moitie-de-ses-obligations-simples-29a41937d7ecefd07eff2291c2fcf001"
+      ],
+      "horizon": "6–24 mois",
+      "risks": "Horizon de trésorerie conditionnel aux encaissements, revenus et coûts prévus. Les scénarios de l'émetteur impliquent une augmentation de 15,61 à 19,04 % du nombre d'actions existantes du fait des conversions restantes, sans prévision certaine. Vérifier la libération du solde, les conversions, la consommation de trésorerie, les contrats commerciaux et la rentabilité."
+    },
+    {
+      "id": "2026-12-28-dallas-fed-manufacturing-december-cost-pressure",
+      "published_at": "2026-12-28T15:30:00Z",
+      "title": "Fed de Dallas : accélération manufacturière au Texas malgré des coûts d'intrants élevés",
+      "summary": "Le 28 décembre 2026, l'enquête manufacturière de décembre de la Fed de Dallas indique un indice de production de 20,2 contre 4,4 en novembre et de nouvelles commandes à 5,1 contre -1,0. L'indice d'activité générale recule de 6,8 à -1,9, tandis que celui des prix des matières premières monte de 41,7 à 45,8 (moyenne historique 28,2). Cette divergence signale une demande industrielle régionale plus dynamique mais des pressions sur les coûts et les marges. Si confirmée nationalement, elle pourrait limiter la détente monétaire et affecter les obligations à duration longue, les industriels et les petites capitalisations endettées. Les indices sont des soldes d'opinion, pas des taux de croissance.",
+      "priority": "medium",
+      "sources": [
+        "https://www.dallasfed.org/research/surveys/tmos/2026/2612",
+        "https://www.dallasfed.org/research/surveys/tmos",
+        "https://stockanalysis.com/news/dallas-fed-manufacturing-index-december-2026/"
+      ],
+      "horizon": "6–18 mois, si confirmé par d'autres indicateurs",
+      "risks": "Enquête régionale mensuelle non représentative à elle seule des États-Unis. Vérifier ISM manufacturier, prix à la production, marges, emploi et prochaines communications de la Fed. La hausse de production ne garantit pas la croissance des bénéfices."
+    },
+    {
       "id": "2026-12-28-cuba-us-diplomatic-relations-severed",
       "published_at": "2026-12-28T14:11:00Z",
       "title": "Cuba–États-Unis : rupture des relations diplomatiques annoncée",

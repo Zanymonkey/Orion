@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:58:52Z",
+  "updated_at": "2026-12-30T01:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-29-ctp-palm-valley-cost-overrun-pv15",
+      "published_at": "2026-12-29T22:10:00Z",
+      "title": "Central Petroleum : dépassement du budget de Palm Valley et absence de débit productif de PV15",
+      "summary": "Le 30 décembre à 09:10 AEDT, Central Petroleum publie une mise à jour du forage de Palm Valley. Sa quote-part du coût du programme est désormais estimée à 31 M AUD contre 26 M AUD initialement. Des entrées d'eau ont affecté les deux puits ; PV15 a échoué au test de débit après complétion et est temporairement fermé. La coentreprise réunit Central (50 %), Echelon (35 %) et Cue (15 %). Le surcoût et le retard des ventes de gaz peuvent peser sur les flux de trésorerie et la capacité de production régionale.",
+      "priority": "high",
+      "ticker": "ASX:CTP, ASX:ECH, ASX:CUE",
+      "sources": [
+        "https://boldinvestors.com.au/asx/ctp/announcements/61362391/palm-valley-drilling-update?date=2026-12-30",
+        "https://announcements.asx.com.au/asxpdf/20261230/pdf/078bf5wrg45x6x.pdf",
+        "https://kalkinemedia.com/au/news/announcements/central-petroleums-palm-valley-drilling-program-costs-reach-31-million-surpassing-budget-by-5-million"
+      ],
+      "horizon": "6 à 24 mois ; interventions prévues en janvier 2027",
+      "risks": "Débit durable et pression du réservoir incertains, dépenses supplémentaires, besoins de financement et possible dépréciation. Vérifier les résultats des interventions de janvier, la trésorerie et les échéances de dette. La fermeture est temporaire, non un abandon définitif."
+    },
+    {
+      "id": "2026-12-29-pla-dfc-400m-project-finance-disclosure",
+      "published_at": "2026-12-29T22:08:00Z",
+      "title": "Pacific Lime and Cement : la DFC examine un financement industriel de 400 M USD",
+      "summary": "Le 30 décembre à 09:08 AEDT, Pacific Lime and Cement informe le marché de l'examen par la DFC américaine d'un prêt de projet de 400 M USD pour ses installations de chaux, ciment et port en Papouasie-Nouvelle-Guinée. Le document primaire de la DFC confirme le montant envisagé. La consultation environnementale ouverte le 16 décembre se clôt le 14 février 2027. Le développement pourrait accroître l'offre locale de matériaux et créer des débouchés pour les équipements industriels, la logistique et les services de construction.",
+      "priority": "medium",
+      "ticker": "ASX:PLA",
+      "sources": [
+        "https://www.dfc.gov/sites/default/files/esia/2026/plc/PLC%20Initial%20Project%20Summary_508.pdf",
+        "https://boldinvestors.com.au/asx/pla/announcements/21719350/dfc-opens-public-comment-for-funding-plc-projects?date=2026-12-30",
+        "https://kalkinemedia.com/au/news/announcements/pacific-lime-and-cement-reveals-dfcs-consideration-of-us400-million-loan-as-papua-lng-achieves-fid"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Aucun prêt approuvé ni engagement ferme. Projet classé catégorie A par la DFC pour ses risques environnementaux et sociaux. Vérifier les autorisations, les accords fonciers, la décision de financement, les fonds propres, les coûts EPC et les commandes. Aucun contrat avec Papua LNG n'est annoncé."
+    },
     {
       "id": "2026-12-29-21shares-teth-tsol-tdog-liquidation",
       "published_at": "2026-12-29T21:30:00Z",
@@ -710,35 +740,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Décote distincte du taux de dilution; vérifier le nombre d'actions post-opération, la réalisation de l'émission, les autres conditions du tirage BEI, l'endettement, la trésorerie, la monétisation des agents IA et les conflits d'intérêts potentiels (54 % de la levée souscrits par un administrateur et des personnes liées à son employeur). Les 40 M€ ne sont pas intégralement disponibles ni encaissés. Communiqué reproduit par ADVFN; source Business Wire directe inaccessible."
-    },
-    {
-      "id": "2026-12-28-altai-bond-tranche-conversion-cash-runway",
-      "published_at": "2026-12-28T17:26:00Z",
-      "title": "LightOn : encaissement obligataire de 0,9 M€ et risque de dilution",
-      "summary": "Le 28 décembre 2026 à 18 h 26 CET, LightOn annonce le versement de 0,9 M€ au titre du financement obligataire convenu en septembre. Le groupe estime ses activités financées jusqu'en septembre 2027 sur la base de 3,7 M€ de souscriptions totales prévues. Le remboursement de 100 000 obligations simples par des convertibles porte le nominal des OC0928 restant en circulation à 1 664 700 €. L'encaissement réduit le risque de liquidité immédiat, mais la conversion peut peser sur les actionnaires et le groupe recherche encore des financements.",
-      "priority": "medium",
-      "ticker": "EURONEXT:ALTAI",
-      "sources": [
-        "https://www.eqs-news.com/de/news/fr-regulatory/lighton-confirms-the-installment-of-the-first-half-of-its-simple-bonds/5a23c599-101f-4c87-a3ab-e06fad447f35_en",
-        "https://www.abcbourse.com/marches/lighton-confirme-la-liberation-de-0-9-million-d-euros-d-obligations-simples_708165",
-        "https://www.boursorama.com/bourse/actualites/lighton-confirme-le-versement-de-la-premiere-moitie-de-ses-obligations-simples-29a41937d7ecefd07eff2291c2fcf001"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Horizon de trésorerie conditionnel aux encaissements, revenus et coûts prévus. Les scénarios de l'émetteur impliquent une augmentation de 15,61 à 19,04 % du nombre d'actions existantes du fait des conversions restantes, sans prévision certaine. Vérifier la libération du solde, les conversions, la consommation de trésorerie, les contrats commerciaux et la rentabilité."
-    },
-    {
-      "id": "2026-12-28-dallas-fed-manufacturing-december-cost-pressure",
-      "published_at": "2026-12-28T15:30:00Z",
-      "title": "Fed de Dallas : accélération manufacturière au Texas malgré des coûts d'intrants élevés",
-      "summary": "Le 28 décembre 2026, l'enquête manufacturière de décembre de la Fed de Dallas indique un indice de production de 20,2 contre 4,4 en novembre et de nouvelles commandes à 5,1 contre -1,0. L'indice d'activité générale recule de 6,8 à -1,9, tandis que celui des prix des matières premières monte de 41,7 à 45,8 (moyenne historique 28,2). Cette divergence signale une demande industrielle régionale plus dynamique mais des pressions sur les coûts et les marges. Si confirmée nationalement, elle pourrait limiter la détente monétaire et affecter les obligations à duration longue, les industriels et les petites capitalisations endettées. Les indices sont des soldes d'opinion, pas des taux de croissance.",
-      "priority": "medium",
-      "sources": [
-        "https://www.dallasfed.org/research/surveys/tmos/2026/2612",
-        "https://www.dallasfed.org/research/surveys/tmos",
-        "https://stockanalysis.com/news/dallas-fed-manufacturing-index-december-2026/"
-      ],
-      "horizon": "6–18 mois, si confirmé par d'autres indicateurs",
-      "risks": "Enquête régionale mensuelle non représentative à elle seule des États-Unis. Vérifier ISM manufacturier, prix à la production, marges, emploi et prochaines communications de la Fed. La hausse de production ne garantit pas la croissance des bénéfices."
     }
   ]
 }
