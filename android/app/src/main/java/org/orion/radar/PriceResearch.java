@@ -106,9 +106,19 @@ final class PriceResearch {
             }
             double entry = bars.get(size - 1).close();
             double stop = Math.min(support, entry - 2 * atr);
-            if (entry <= support || entry >= resistance) return reject(trace, CandidateReason.PRICE_OUTSIDE_RANGE);
-            if (stop <= 0) return reject(trace, CandidateReason.INVALID_STOP);
-            if ((resistance - entry) / (entry - stop) < 2) return reject(trace, CandidateReason.LOW_REWARD_TO_RISK);
+            if (entry <= support || entry >= resistance) {
+                if (trace != null) trace.rejected = new RejectedRange(entry, support, resistance, stop, Double.NaN);
+                return reject(trace, CandidateReason.PRICE_OUTSIDE_RANGE);
+            }
+            if (stop <= 0) {
+                if (trace != null) trace.rejected = new RejectedRange(entry, support, resistance, stop, Double.NaN);
+                return reject(trace, CandidateReason.INVALID_STOP);
+            }
+            double ratio = (resistance - entry) / (entry - stop);
+            if (ratio < 2) {
+                if (trace != null) trace.rejected = new RejectedRange(entry, support, resistance, stop, ratio);
+                return reject(trace, CandidateReason.LOW_REWARD_TO_RISK);
+            }
             if (trace != null) {
                 trace.reason = CandidateReason.CANDIDATE;
                 trace.support = support;
@@ -123,6 +133,7 @@ final class PriceResearch {
     private static final class CandidateTrace {
         CandidateReason reason;
         double support = Double.NaN;
+        RejectedRange rejected;
     }
 
     private static Plan reject(CandidateTrace trace, CandidateReason reason) {
@@ -130,7 +141,13 @@ final class PriceResearch {
         return null;
     }
 
-    record Analysis(Indicators indicators, Plan candidate, CandidateReason reason, double support) {}
+    // Diagnostic only: a rejected range is never a Plan or a position handoff.
+    record RejectedRange(double entry, double support, double resistance, double stop, double ratio) {}
+    record Analysis(Indicators indicators, Plan candidate, CandidateReason reason, double support, RejectedRange rejected) {
+        Analysis(Indicators indicators, Plan candidate, CandidateReason reason, double support) {
+            this(indicators, candidate, reason, support, null);
+        }
+    }
 
     static Analysis analyze(List<Bar> bars) {
         validate(bars);
@@ -139,7 +156,7 @@ final class PriceResearch {
         for (Bar ignored : bars) history.advance();
         CandidateTrace trace = new CandidateTrace();
         Plan plan = history.candidate(trace);
-        return new Analysis(history.indicators(), plan, trace.reason, trace.support);
+        return new Analysis(history.indicators(), plan, trace.reason, trace.support, trace.rejected);
     }
 
     // A report may keep independently calculated indicators when the simulation
