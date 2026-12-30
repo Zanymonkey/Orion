@@ -28,6 +28,10 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private SharedPreferences cache;
     private LinearLayout entries;
     private EditText search;
+    private Button watch;
+    private TextView watchStatus;
+    private String pendingWatch;
+    private static final int REQUEST_WATCH = 1054;
     private ScrollView scroll;
     private int page;
     private List<String> renderedStatus = List.of();
@@ -73,6 +77,12 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         root.setFocusableInTouchMode(true);
         root.requestFocus();
         root.addView(search);
+        watch = new Button(this);
+        watch.setOnClickListener(v -> toggleWatch());
+        root.addView(watch);
+        watchStatus = label(root, "");
+        if (getIntent().getBooleanExtra("show_private_watch", false))
+            search.setText(RadarWatch.query(this));
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
@@ -88,8 +98,53 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         });
     }
 
+    private void updateWatch() {
+        String active = RadarWatch.query(this);
+        watch.setText(active.isEmpty() ? "Surveiller ce filtre" : "Arrêter la veille et effacer le filtre");
+        watchStatus.setText(active.isEmpty()
+                ? "Sur demande, le filtre reste sur ce téléphone. Notifications de nouveaux titres de moins de 3 h, sans signal de trading."
+                : (RadarWatch.restore(this) ? "Veille locale demandée, rythme horaire selon Android. Filtre : "
+                    : "Veille interrompue. Vérifie les notifications Android. Filtre : ") + active);
+    }
+
+    private void toggleWatch() {
+        if (!RadarWatch.query(this).isEmpty()) {
+            RadarWatch.disable(this);
+            updateWatch();
+            return;
+        }
+        String q = search.getText().toString().trim();
+        if (!new RadarHeadlineSearch(q).active()) {
+            watchStatus.setText("Saisis un mot ou une source à surveiller.");
+            return;
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(
+                android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            pendingWatch = q;
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, REQUEST_WATCH);
+            return;
+        }
+        startWatch(q);
+    }
+
+    private void startWatch(String q) {
+        if (RadarWatch.enable(this, q)) updateWatch();
+        else watchStatus.setText("Veille non activée. Vérifie les notifications Android et réessaie.");
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != REQUEST_WATCH) return;
+        String q = pendingWatch;
+        pendingWatch = null;
+        if (q != null && results.length == 1 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED)
+            startWatch(q);
+        else updateWatch();
+    }
+
     @Override protected void onStart() {
         super.onStart();
+        updateWatch();
         cache.registerOnSharedPreferenceChangeListener(this);
         render();
         foreground.removeCallbacks(freshnessTick);
