@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:58:53Z",
+  "updated_at": "2026-12-30T05:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-30-kr-kolon-global-cheonan-road-contract-20261230800375",
+      "published_at": "2026-12-30T05:01:00Z",
+      "title": "Kolon Global : contrat public routier de 160,6 milliards KRW à Cheonan",
+      "summary": "Le 30 décembre 2026 vers 14 h 01 en Corée, Kolon Global annonce un contrat signé le 29 décembre avec l'administration routière de Daejeon. Sa quote-part de 75 % représente 160,576 milliards KRW TTC, soit 5,98 % du chiffre d'affaires consolidé 2025 de référence. Le chantier de contournement de Cheonan est prévu du 31 décembre 2026 au 28 décembre 2033. Les commandes publiées en 2026 totalisent 2 443,4 milliards KRW selon Datatooza, en hausse de 40,5 % par rapport à la même période de 2025 : signal de visibilité commerciale, sans équivalence avec le carnet net ni le chiffre d'affaires annuel. Paiements selon avancement, avec acompte prévu. Débouchés indirects possibles pour génie civil, équipements de chantier et matériaux.",
+      "priority": "medium",
+      "ticker": "KRX:003070",
+      "sources": [
+        "https://gongsifactory.com/disclosures/23831/",
+        "https://m.fntoday.co.kr/news/articleView.html?idxno=413115",
+        "https://www.datatooza.com/article/20261230140051172152ef394708_80",
+        "https://todaystk.kr/disclosure/%EA%B3%B5%EA%B8%89%EA%B3%84%EC%95%BD"
+      ],
+      "horizon": "1 à 7 ans",
+      "risks": "Durée longue, inflation des coûts, exécution, marge, délais et trésorerie. Montant TTC sur sept ans, pas de revenu annuel immédiat; valeur et calendrier révisables. Vérifier démarrage, coûts, avancement, encaissements et marges. Dépôt DART original inaccessible directement, reproduction et presse concordantes."
+    },
     {
       "id": "2026-12-30-xcell-373110-late-cytometer-contract-disclosure",
       "published_at": "2026-12-30T04:35:00Z",
@@ -720,21 +736,6 @@
       ],
       "horizon": "2–4 ans",
       "risks": "Échec clinique, refus réglementaire, consommation de trésorerie, dilution et risque lié aux droits de valeur conditionnels (CVR) des anciens actionnaires HOWL. Vérifier bilan de clôture, résultats intermédiaires, calendrier et conditions des CVR. Horizon de financement annoncé, non garanti."
-    },
-    {
-      "id": "2026-12-28-eigq-spac-combination-closed",
-      "published_at": "2026-12-28T21:05:00Z",
-      "title": "EigenQ : fusion SPAC clôturée, cotation prévue dans la cybersécurité post-quantique",
-      "summary": "Le 28 décembre 2026 à 16 h 05 EST, EigenQ annonce la clôture de son rapprochement avec Silicon Valley Acquisition Corp. La cotation des actions EIGQ et des warrants EIGQW est prévue le 29 décembre; une déclaration SEC 8-A confirme la procédure d'inscription. L'entreprise développe des solutions matérielles de cybersécurité post-quantique pour les infrastructures numériques. La cotation peut faciliter l'accès au capital et aux partenaires industriels. Les premiers déploiements commerciaux restent à concrétiser et la recherche IA/quantique de long terme ne devrait pas générer de revenus matériels à court terme.",
-      "priority": "medium",
-      "ticker": "NASDAQ:EIGQ",
-      "sources": [
-        "https://www.stocktitan.net/news/EIGQ/eigen-q-completes-business-combination-with-silicon-valley-4i90xb81vxzw.html",
-        "https://www.sec.gov/Archives/edgar/data/2085659/000121390026132893/ea0316614-8a12b_eigenq.htm",
-        "https://www.sec.gov/Archives/edgar/data/2064142/000121390026133100/ea0316710-425_eigenq.htm"
-      ],
-      "horizon": "2–5 ans",
-      "risks": "Risque de commercialisation, financement, dilution par warrants, concurrence et validation technique. Vérifier trésorerie nette après fusion, rachats SPAC, commandes fermes, certifications et début effectif des échanges. Une annonce prématurée du matin avait été rectifiée auprès de la SEC; la confirmation de clôture provient du communiqué ultérieur, le dépôt de clôture n'a pas été consulté."
     }
   ]
 }

@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-28-eigq-spac-combination-closed",
+      "published_at": "2026-12-28T21:05:00Z",
+      "title": "EigenQ : fusion SPAC clôturée, cotation prévue dans la cybersécurité post-quantique",
+      "summary": "Le 28 décembre 2026 à 16 h 05 EST, EigenQ annonce la clôture de son rapprochement avec Silicon Valley Acquisition Corp. La cotation des actions EIGQ et des warrants EIGQW est prévue le 29 décembre; une déclaration SEC 8-A confirme la procédure d'inscription. L'entreprise développe des solutions matérielles de cybersécurité post-quantique pour les infrastructures numériques. La cotation peut faciliter l'accès au capital et aux partenaires industriels. Les premiers déploiements commerciaux restent à concrétiser et la recherche IA/quantique de long terme ne devrait pas générer de revenus matériels à court terme.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EIGQ",
+      "sources": [
+        "https://www.stocktitan.net/news/EIGQ/eigen-q-completes-business-combination-with-silicon-valley-4i90xb81vxzw.html",
+        "https://www.sec.gov/Archives/edgar/data/2085659/000121390026132893/ea0316614-8a12b_eigenq.htm",
+        "https://www.sec.gov/Archives/edgar/data/2064142/000121390026133100/ea0316710-425_eigenq.htm"
+      ],
+      "horizon": "2–5 ans",
+      "risks": "Risque de commercialisation, financement, dilution par warrants, concurrence et validation technique. Vérifier trésorerie nette après fusion, rachats SPAC, commandes fermes, certifications et début effectif des échanges. Une annonce prématurée du matin avait été rectifiée auprès de la SEC; la confirmation de clôture provient du communiqué ultérieur, le dépôt de clôture n'a pas été consulté."
+    },
+    {
       "id": "2026-12-28-bhr-capital-hilton-refinancing-fixed-swap",
       "published_at": "2026-12-28T21:04:00Z",
       "title": "Braemar Hotels : refinancement de 100 M$ et passage partiel à taux fixe",
