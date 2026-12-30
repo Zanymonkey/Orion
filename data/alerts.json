@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T05:58:51Z",
+  "updated_at": "2026-12-30T06:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-30-kr-xcell-second-late-disclosure-20261230900540",
+      "published_at": "2026-12-30T06:11:00Z",
+      "title": "Xcell Therapeutics : deuxième déclaration tardive de contrat significatif",
+      "summary": "Le 30 décembre à 15 h 11 en Corée, Xcell Therapeutics publie un deuxième contrat tardif, de 654 millions KRW hors TVA avec POSTECH, soit 33,56 % du chiffre d'affaires consolidé 2025 de référence. Signé le 30 avril 2026, exécuté le 17 juin et intégralement payé le 26 juin. La société indique à nouveau avoir méconnu l'obligation déclarative. Ce dépôt distinct du contrat de 425,45 millions KRW publié à 13 h 35 renforce le signal de faiblesse des contrôles internes dans un contexte de financement fragile. Aucun nouveau revenu ou encaissement ne découle de la publication.",
+      "priority": "medium",
+      "ticker": "KOSDAQ:373110",
+      "sources": [
+        "https://heyholder.com/disclosure/20261230900540?from=today",
+        "https://www.fntoday.co.kr/news/articleView.html?idxno=413176",
+        "https://footnotes.co.kr/disclosure/daily/2026-12-30/20261230900540"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Fiabilité des contrôles internes, éventuelles sanctions, dilution et liquidité. Vérifier les autres dépôts, les mesures correctives, la réaction de la bourse et les levées de fonds. Aucune sanction établie; dépôt original DART non directement accessible, reproductions concordantes."
+    },
+    {
+      "id": "2026-12-30-russia-services-pmi-december-contraction",
+      "published_at": "2026-12-30T06:01:00Z",
+      "title": "Russie : contraction accélérée des services malgré le rebond manufacturier",
+      "summary": "Les chiffres PMI de décembre 2026 relayés le 30 décembre à 14 h 01 en Chine (06 h 01 UTC) indiquent un indice des services à 47,6 contre 49,2 en novembre, plus forte contraction depuis septembre 2025, et un composite à 48,9 contre 49,1. Les nouvelles commandes des services reculent au rythme le plus marqué depuis décembre 2022; emploi et exportations se dégradent. L'industrie manufacturière avait néanmoins rebondi à 51,9 la veille. Divergence susceptible de peser sur consommation, crédit et recettes fiscales, tandis que le ralentissement des pressions sur les coûts peut influer sur les anticipations monétaires.",
+      "priority": "medium",
+      "sources": [
+        "https://finance.eastmoney.com/a/202612303967879946.html",
+        "https://in.marketscreener.com/news/russia-s-services-sector-contracts-at-fastest-pace-since-september-2025-pmi-shows-ce7959d8dc81fe26",
+        "https://www.rttnews.com/3725988/russia-service-sector-contracts-most-since-2025.aspx?type=alleco",
+        "https://interfax.com/newsroom/top-stories/120504/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "PMI d'enquête et non PIB; rebond industriel et détente des coûts nuancent le signal. Vérifier ventes, crédit, inflation, taux, budget et prochaines enquêtes. Aucun effet quantifié sur pétrole, rouble ou dette; accès aux actifs russes soumis aux restrictions applicables. Communiqué S&P Global intégral non retrouvé."
+    },
     {
       "id": "2026-12-30-kr-kolon-global-cheonan-road-contract-20261230800375",
       "published_at": "2026-12-30T05:01:00Z",
@@ -706,36 +736,6 @@
       ],
       "horizon": "6–36 mois",
       "risks": "Tranches additionnelles non garanties, conversion et paiement en actions, compensation de baisse de cours en cash ou actions, sûretés sur filiales, défaut croisé. Vérifier liquidité, échéances dès le 30 décembre, enregistrement des actions et dette existante."
-    },
-    {
-      "id": "2026-12-28-dau-warrant-incentive-closed",
-      "published_at": "2026-12-28T22:00:00Z",
-      "title": "Desert Gold : 1,706 M CAD levés pour Barani East",
-      "summary": "Le 28 décembre 2026 à 17 h EST, Desert Gold confirme avoir reçu 1 706 250 CAD via l'exercice de 14 218 750 bons, avec autant de nouveaux bons incitatifs à 0,13 CAD. Le produit est destiné notamment à l'achèvement et à la montée en cadence de l'usine gravimétrique de Barani East au Mali (200 t/j). Le montant ne représente qu'environ 32 % du maximum annoncé le 14 décembre (5,386 M CAD), ce qui peut limiter la marge de financement. L'émetteur visait une première récupération d'or au T1 2027 dans son communiqué du 18 décembre.",
-      "priority": "medium",
-      "ticker": "TSXV:DAU",
-      "sources": [
-        "https://www.newsfilecorp.com/release/330442/Desert-Gold-Receives-CAD-1706250-in-Proceeds-from-Warrant-Incentive-Program",
-        "https://newsfilecorp.com/news/mining-metals",
-        "https://www.tmxnewsfile.com/release/328723/Desert-Gold-Announces-Update-to-Early-Warrant-Exercise-Incentive-Program",
-        "https://www.newsfilecorp.com/release/329223"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Dilution, financement complémentaire possible, risque réglementaire et opérationnel au Mali, absence de réserves établies et d'étude de faisabilité de l'usine autonome. Le communiqué de clôture présente une incohérence sur le prix d'exercice des anciens bons; montant reçu confirmé par l'émetteur. Approbation finale TSXV en attente. Vérifier trésorerie et mise en service."
-    },
-    {
-      "id": "2026-12-28-ambx-werewolf-merger-financing-closed",
-      "published_at": "2026-12-28T21:05:00Z",
-      "title": "Ambros Therapeutics : fusion finalisée et placement privé de 150 M$",
-      "summary": "Le 28 décembre 2026 à 16 h 05 EST, Ambros annonce la clôture de sa fusion avec Werewolf Therapeutics et du placement privé de 150 M$ précédemment annoncé. Les ressources financières annoncées d'environ 250 M$ devraient selon la direction couvrir les opérations jusqu'au second semestre 2029, y compris les résultats de phase 3 CRPS-RISE du neridronate et une éventuelle demande d'autorisation. Cotation AMBX prévue le 29 décembre, après regroupement 1 pour 16 de HOWL. La clôture réduit le risque de financement immédiat, mais pas le risque clinique.",
-      "priority": "high",
-      "ticker": "NASDAQ:AMBX",
-      "sources": [
-        "https://rss.globenewswire.com/news-release/2026/12/28/3427864/0/en/ambros-therapeutics-announces-closing-of-merger-with-werewolf-therapeutics-and-previously-announced-oversubscribed-private-placement-of-150-million.html",
-        "https://nasdaqtrader.com/TraderNews.aspx?id=ECA2026-994"
-      ],
-      "horizon": "2–4 ans",
-      "risks": "Échec clinique, refus réglementaire, consommation de trésorerie, dilution et risque lié aux droits de valeur conditionnels (CVR) des anciens actionnaires HOWL. Vérifier bilan de clôture, résultats intermédiaires, calendrier et conditions des CVR. Horizon de financement annoncé, non garanti."
     }
   ]
 }
