@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T09:58:51Z",
+  "updated_at": "2026-12-30T10:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-30-smfg-yes-bank-definitive-control-agreement",
+      "published_at": "2026-12-30T10:01:00Z",
+      "title": "YES BANK : accord définitif de prise de contrôle par le japonais SMBC",
+      "summary": "Le 30 décembre, Reuters publie à 11 h 01 CET les modalités de l'accord définitif confirmé par SMBC : fusion de quatre succursales indiennes dans YES BANK, offre publique visant jusqu'à 26 % du capital élargi et souscription d'actions nouvelles pouvant atteindre 531,8 milliards INR (environ 5,7 milliards USD selon Reuters). Le groupe prévoit une participation finale de 62 à 74 %, contre 24,9 %. L'apport de fonds propres est ajusté selon le résultat de l'offre. Le renforcement du capital pourrait soutenir le crédit et les échanges Inde-Japon, tandis que les concurrents bancaires pourraient subir une pression accrue. La confirmation contractuelle constitue un développement distinct des discussions annoncées le 28 décembre.",
+      "priority": "high",
+      "ticker": "NSE:YESBANK",
+      "sources": [
+        "https://tdnet-pdf.kabutan.jp/20261230/140120261224502811.pdf",
+        "https://ca.marketscreener.com/news/japan-s-smbc-to-invest-5-7-billion-in-india-s-yes-bank-take-controlling-stake-ce7959d8de89f722",
+        "https://economictimes.indiatimes.com/markets/stocks/news/rs-69928-crore-deal-smbc-to-take-control-of-yes-bank-proposes-open-offer-at-rs-22-1/share/articleshow/137166237.cms"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Opération non réalisée, clôture visée en 2027. Autorisations des autorités indiennes, vote des actionnaires le 23 janvier 2027, dilution, résultat de l'offre, intégration et rentabilité des fonds propres. L'apport maximal n'est pas garanti. Première brève à 10 h 57 CET, détails Reuters à 11 h 01 CET. Vérifier capital réglementaire, conditions finales et intégration."
+    },
     {
       "id": "2026-12-30-innomet-aweil-materials-order",
       "published_at": "2026-12-30T09:13:00Z",
@@ -709,21 +724,6 @@
       ],
       "horizon": "6–24 mois",
       "risks": "Enquête mensuelle et non production mesurée ; communiqué S&P Global intégral non retrouvé. Vérifier PMI suivants, production officielle, commandes export, inflation, taux et effets des sanctions. Accès aux actifs russes restreint selon la juridiction ; aucune suggestion de transaction. Rebond possiblement temporaire."
-    },
-    {
-      "id": "2026-12-29-dcmshriram-industrial-salt-acquisition-second-extension",
-      "published_at": "2026-12-29T05:49:00Z",
-      "title": "DCM Shriram : deuxième report de l’acquisition de quatre producteurs de sel industriel",
-      "summary": "Le 29 décembre, une communication boursière relayée à 11 h 19 IST annonce le report de la clôture de l’acquisition au 30 juin 2027, certaines autorisations et conditions restant en suspens. Le projet initial d’octobre 2025 représentait environ 1,75 milliard INR, 210 000 tonnes de capacité annuelle et environ 13 % des besoins en sel du groupe. Le report de six mois retarde l’intégration amont de la chimie chlore-soude, les économies logistiques potentielles et la sécurisation de l’approvisionnement. Aucun abandon n’est annoncé.",
-      "priority": "medium",
-      "ticker": "NSE:DCMSHRIRAM",
-      "sources": [
-        "https://businessupturn.com/business/corporates/dcm-shriram-extends-deadline-to-complete-acquisition-of-four-industrial-salt-companies-to-30-june-2027-as-approvals-remain-pending/",
-        "https://nsearchives.nseindia.com/corporate/DCMSHRIRAM_29102025111117_DCMPRESSRELEASE29OCT2025SIGNED.pdf",
-        "https://www.chinimandi.com/dcm-shriram-to-acquire-four-industrial-salt-companies-for-rs-175-crore/"
-      ],
-      "horizon": "6–36 mois",
-      "risks": "Dépôt du jour non consulté directement ; nature des autorisations, prix actualisé et conditions non précisés. Vérifier clôture, conditions réglementaires, coûts du sel et des transports, marges de la chimie. Risques de nouveau retard ou d’abandon."
     }
   ]
 }

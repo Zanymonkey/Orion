@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-dcmshriram-industrial-salt-acquisition-second-extension",
+      "published_at": "2026-12-29T05:49:00Z",
+      "title": "DCM Shriram : deuxième report de l’acquisition de quatre producteurs de sel industriel",
+      "summary": "Le 29 décembre, une communication boursière relayée à 11 h 19 IST annonce le report de la clôture de l’acquisition au 30 juin 2027, certaines autorisations et conditions restant en suspens. Le projet initial d’octobre 2025 représentait environ 1,75 milliard INR, 210 000 tonnes de capacité annuelle et environ 13 % des besoins en sel du groupe. Le report de six mois retarde l’intégration amont de la chimie chlore-soude, les économies logistiques potentielles et la sécurisation de l’approvisionnement. Aucun abandon n’est annoncé.",
+      "priority": "medium",
+      "ticker": "NSE:DCMSHRIRAM",
+      "sources": [
+        "https://businessupturn.com/business/corporates/dcm-shriram-extends-deadline-to-complete-acquisition-of-four-industrial-salt-companies-to-30-june-2027-as-approvals-remain-pending/",
+        "https://nsearchives.nseindia.com/corporate/DCMSHRIRAM_29102025111117_DCMPRESSRELEASE29OCT2025SIGNED.pdf",
+        "https://www.chinimandi.com/dcm-shriram-to-acquire-four-industrial-salt-companies-for-rs-175-crore/"
+      ],
+      "horizon": "6–36 mois",
+      "risks": "Dépôt du jour non consulté directement ; nature des autorisations, prix actualisé et conditions non précisés. Vérifier clôture, conditions réglementaires, coûts du sel et des transports, marges de la chimie. Risques de nouveau retard ou d’abandon."
+    },
+    {
       "id": "2026-12-29-lordsmark-eu-mdr-surgical-products",
       "published_at": "2026-12-29T05:00:00Z",
       "title": "Lord’s Mark Industries : accès annoncé au marché européen des dispositifs médicaux",
