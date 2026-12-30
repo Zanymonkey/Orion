@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:58:51Z",
+  "updated_at": "2026-12-30T20:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-30-tone-caledonia-brook-3-definitive-agreement",
+      "published_at": "2026-12-30T20:00:00Z",
+      "title": "Triple One Metals : accord d'acquisition doublant la superficie du projet Caledonia Brook",
+      "summary": "Communiqué du 30 décembre à 15 h ET (21 h CET) : accord définitif signé le 29 décembre pour acquérir 100 % de 300 titres miniers (7 500 ha) à Terre-Neuve, portant la superficie totale de 6 850 à 14 350 ha sous réserve de clôture. Contrepartie de 500 000 CAD en numéraire et redevance NSR de 1,5 % ; 50 000 CAD à la signature, 200 000 CAD au 28 février et 250 000 CAD au 30 juin 2027. CIRO a annoncé à 15 h 19 ET la reprise de cotation à 15 h 30 après suspension. Potentiel d'exploration or-cuivre dans un district où Pirate Gold a publié des résultats de forage, mais aucune minéralisation comparable établie sur les nouvelles concessions. Dépense significative au regard de la trésorerie historique de 381 888 CAD et du déficit de fonds de roulement de 928 037 CAD au 31 août 2026 ; financement brut d'environ 1 M CAD clôturé en septembre, trésorerie actuelle inconnue.",
+      "priority": "medium",
+      "ticker": "CSE:TONE",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428638/0/en/triple-one-metals-signs-definitive-agreement-to-acquire-300-mineral-claims-covering-7-500-hectares-more-than-doubling-its-caledonia-brook-project-in-central-newfoundland.html",
+        "https://www.globenewswire.com/news-release/2026/12/30/3428641/0/en/canadian-investment-regulatory-organization-trade-resumption-tone.html",
+        "https://financialfilings.com/filings/triple-one-metals-inc/interim-quarterly-report/2026/74812629/",
+        "https://triple1metals.com/news/triple-one-metals-announces-closing-of-financing-oversubscribed/"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Approbation CSE et paiements à effectuer, financement de l'exploration et dilution, incertitude sur la continuité d'exploitation, faible liquidité, absence de ressources démontrées sur les nouvelles concessions. Vérifier trésorerie actualisée, clôture, travaux et résultats de forage propres à Triple One ; les résultats du voisin ne sont pas transposables."
+    },
     {
       "id": "2026-12-30-fed-fomc-december-minutes-larger-hikes-risk",
       "published_at": "2026-12-30T19:00:00Z",
@@ -709,20 +725,6 @@
       ],
       "horizon": "2–5 ans",
       "risks": "Pas de mise en service ni de décision finale d'investissement confirmée. Vérifier financement, permis, contrats détaillés, qualité et prix des intrants, contrats de vente, rendement industriel et bilan carbone; risques de dilution et dépassement des coûts."
-    },
-    {
-      "id": "2026-12-29-carl-customers-hercules-credit-facilities",
-      "published_at": "2026-12-29T13:00:00Z",
-      "title": "Carlsmed : capacité de financement par dette jusqu'à 125 M USD",
-      "summary": "Le 29 décembre à 08 h EST, Carlsmed annonce une ligne renouvelable de 50 M USD auprès de Customers Bank et des prêts à terme pouvant atteindre 75 M USD auprès de Hercules Capital, dont 15 M USD tirés à la signature. Les tranches supplémentaires sont conditionnelles jusqu'en décembre 2028. Le plafond de financement est significatif par rapport aux prévisions annuelles de chiffre d'affaires 2026 de 78–80 M USD. Il pourrait soutenir la croissance des implants personnalisés et les besoins en fonds de roulement sans émission immédiate d'actions.",
-      "priority": "medium",
-      "ticker": "NASDAQ:CARL / NYSE:HTGC",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/29/3428000/0/en/carlsmed-announces-up-to-125-million-non-dilutive-financing-with-customers-bank-and-hercules-capital.html",
-        "https://www.globenewswire.com/news-release/2026/11/10/3400186/0/en/carlsmed-reports-third-quarter-2026-financial-results-and-raises-full-year-guidance.html"
-      ],
-      "horizon": "1–3 ans",
-      "risks": "Plafond de crédit différent de trésorerie nouvelle; la ligne bancaire restructure un financement existant. Vérifier taux, sûretés, clauses financières, conditions de tirage, dette nette et capacité de remboursement dans le 8-K. Croissance du chiffre d'affaires ne garantit pas rentabilité."
     }
   ]
 }

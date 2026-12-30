@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-carl-customers-hercules-credit-facilities",
+      "published_at": "2026-12-29T13:00:00Z",
+      "title": "Carlsmed : capacité de financement par dette jusqu'à 125 M USD",
+      "summary": "Le 29 décembre à 08 h EST, Carlsmed annonce une ligne renouvelable de 50 M USD auprès de Customers Bank et des prêts à terme pouvant atteindre 75 M USD auprès de Hercules Capital, dont 15 M USD tirés à la signature. Les tranches supplémentaires sont conditionnelles jusqu'en décembre 2028. Le plafond de financement est significatif par rapport aux prévisions annuelles de chiffre d'affaires 2026 de 78–80 M USD. Il pourrait soutenir la croissance des implants personnalisés et les besoins en fonds de roulement sans émission immédiate d'actions.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CARL / NYSE:HTGC",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3428000/0/en/carlsmed-announces-up-to-125-million-non-dilutive-financing-with-customers-bank-and-hercules-capital.html",
+        "https://www.globenewswire.com/news-release/2026/11/10/3400186/0/en/carlsmed-reports-third-quarter-2026-financial-results-and-raises-full-year-guidance.html"
+      ],
+      "horizon": "1–3 ans",
+      "risks": "Plafond de crédit différent de trésorerie nouvelle; la ligne bancaire restructure un financement existant. Vérifier taux, sûretés, clauses financières, conditions de tirage, dette nette et capacité de remboursement dans le 8-K. Croissance du chiffre d'affaires ne garantit pas rentabilité."
+    },
+    {
       "id": "2026-12-29-derm-maruho-china-license",
       "published_at": "2026-12-29T13:00:00Z",
       "title": "Journey Medical : licence chinoise, 7,5 M USD de paiement initial",
