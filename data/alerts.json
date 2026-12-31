@@ -1,7 +1,28 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:58:51Z",
+  "updated_at": "2026-12-31T16:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-31-orisf-h1-2026-results",
+      "published_at": "2026-12-31T15:58:00Z",
+      "title": "Oriental Rise : retour aux pertes malgré une marge brute en hausse",
+      "summary": "Communiqué du 31 décembre à 10 h 58 ET, suivi du dépôt SEC 6-K à 11 h ET : chiffre d’affaires semestriel de 5,02 M USD (+0,4 %), perte nette de 807 000 USD contre un bénéfice de 108 000 USD un an plus tôt. La marge brute progresse de 18,1 % à 32,9 %, mais les charges liées aux rémunérations et prestations réglées en actions (1,236 M USD) pèsent sur le résultat. Flux opérationnel positif de 948 000 USD. La radiation du Nasdaq, déjà annoncée, est effective depuis le 21 décembre. Signal mixte : amélioration des coûts de production, mais risque de dilution et de faible liquidité du titre.",
+      "priority": "medium",
+      "ticker": "OTCQB:ORISF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428890/0/en/oriental-rise-holdings-limited-announces-interim-2026-results.html",
+        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea0317094-6k_oriental.htm",
+        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea031709401ex99-2.htm",
+        "https://www.stocktitan.net/sec-filings/ORISF/6-k-oriental-rise-holdings-ltd-current-report-foreign-issuer-465035fcc934.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Comptes non audités arrêtés au 30 juin ; situation actuelle inconnue. Risques de dilution, faiblesse des ventes de thé traditionnel et liquidité OTC. Vérifier les comptes annuels, la trésorerie disponible, les émissions de titres et les marges.",
+      "asset_type": "Action",
+      "sector": "Agroalimentaire – production de thé",
+      "region": "Asie – Chine (Fujian)",
+      "upside": "Marge brute semestrielle de 32,9 %, contre 18,1 % un an auparavant.",
+      "downside": "Perte nette semestrielle de 807 000 USD après un bénéfice de 108 000 USD."
+    },
     {
       "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
       "published_at": "2026-12-31T15:00:00Z",
@@ -722,19 +743,6 @@
       ],
       "horizon": "6 à 18 mois",
       "risks": "Enquête de sentiment, pas une mesure de la consommation réalisée. Confiance des entreprises en hausse, donc signal mixte. Vérifier ventes, production, commandes, emploi et prochaine publication Istat du 29 janvier 2027."
-    },
-    {
-      "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
-      "published_at": "2026-12-30T08:00:00Z",
-      "title": "Suisse : troisième recul du baromètre KOF, faiblesse des débouchés industriels",
-      "summary": "Le baromètre avancé KOF ressort à 103,9 en décembre contre 105,4 en novembre révisé et 105,6 attendu selon ActionForex. La demande étrangère, les carnets de commandes et les industries électriques et métalliques se dégradent, tandis que certaines branches dont les machines et la pharmacie progressent. Risque de ralentissement des exportations et des investissements industriels, notamment chez les sous-traitants, mais l'indicateur reste supérieur à sa moyenne de moyen terme.",
-      "priority": "medium",
-      "sources": [
-        "https://www.actionforex.com/live-comments/665393-swiss-kof-barometer-falls-for-third-straight-month-as-foreign-demand-weakens/",
-        "https://api.fxblue.com/calendar/item/KOF_Leading_Indicator_CH"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
     }
   ]
 }

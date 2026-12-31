@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
+      "published_at": "2026-12-30T08:00:00Z",
+      "title": "Suisse : troisième recul du baromètre KOF, faiblesse des débouchés industriels",
+      "summary": "Le baromètre avancé KOF ressort à 103,9 en décembre contre 105,4 en novembre révisé et 105,6 attendu selon ActionForex. La demande étrangère, les carnets de commandes et les industries électriques et métalliques se dégradent, tandis que certaines branches dont les machines et la pharmacie progressent. Risque de ralentissement des exportations et des investissements industriels, notamment chez les sous-traitants, mais l'indicateur reste supérieur à sa moyenne de moyen terme.",
+      "priority": "medium",
+      "sources": [
+        "https://www.actionforex.com/live-comments/665393-swiss-kof-barometer-falls-for-third-straight-month-as-foreign-demand-weakens/",
+        "https://api.fxblue.com/calendar/item/KOF_Leading_Indicator_CH"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
+    },
+    {
       "id": "2026-12-30-es-december-flash-cpi-disinflation",
       "published_at": "2026-12-30T08:00:00Z",
       "title": "Espagne : net ralentissement de l'inflation, mais stabilité de l'inflation sous-jacente",
