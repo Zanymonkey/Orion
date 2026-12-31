@@ -4730,6 +4730,15 @@ public final class RuntimeSmoke extends Instrumentation {
                     "Only permitted headline fields retained locally");
             // Use the same injected entry point as the autonomous JobService; no live network.
             var priorRadar = store.getAll();
+            check(priorRadar.get(RadarHeadlines.RECEIVED) instanceof String,
+                    "Accepted headlines record their own device receipt");
+            var legacyReceipt = new java.util.HashMap<String, Object>(priorRadar);
+            legacyReceipt.remove(RadarHeadlines.RECEIVED);
+            check(RadarHeadlines.reception(legacyReceipt, now).contains("inconnue"),
+                    "Legacy headline receipt must not be inferred from health or publication");
+            legacyReceipt.put(RadarHeadlines.RECEIVED, now.plusSeconds(1).toString());
+            check(RadarHeadlines.reception(legacyReceipt, now).contains("inconnue"),
+                    "Future local headline receipt is not evidence");
             PublicFeedJob.refreshRadar(store, () -> { throw new java.io.IOException("offline fixture"); },
                     () -> now, () -> true);
             check("fetch".equals(store.getAll().get("radar_error"))
@@ -4737,6 +4746,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     && saved.equals(store.getString(RadarHeadlines.KEY, ""))
                     && priorRadar.get("radar_date").equals(store.getAll().get("radar_date"))
                     && priorRadar.get("radar_received_at").equals(store.getAll().get("radar_received_at"))
+                    && priorRadar.get(RadarHeadlines.RECEIVED).equals(store.getAll().get(RadarHeadlines.RECEIVED))
                     && priorRadar.get("radar_sources").equals(store.getAll().get("radar_sources")),
                     "Transport failure marks both stages and retains both valid caches");
             check(OrionWidget.body(context, 0, store.getAll(), now).contains("actualisation en échec")
@@ -4753,8 +4763,12 @@ public final class RuntimeSmoke extends Instrumentation {
                     && priorRadar.get("radar_sources").equals(store.getAll().get("radar_sources")),
                     "Invalid upstream health marks both stages and preserves the cache");
             JSONObject invalidContent = new JSONObject(healthy.toString()).put("items", "invalid");
-            PublicFeedJob.refreshRadar(store, () -> invalidContent, () -> now, () -> true);
+            var priorTitleReceipt = store.getAll().get(RadarHeadlines.RECEIVED);
+            Instant healthOnly = now.plusSeconds(30);
+            PublicFeedJob.refreshRadar(store, () -> invalidContent, () -> healthOnly, () -> true);
             check(!store.contains("radar_error") && store.contains(RadarHeadlines.ERROR)
+                    && healthOnly.toString().equals(store.getAll().get("radar_received_at"))
+                    && priorTitleReceipt.equals(store.getAll().get(RadarHeadlines.RECEIVED))
                     && saved.equals(store.getString(RadarHeadlines.KEY, "")),
                     "Valid health with invalid content clears only the health diagnostic");
             var beforeCancellation = store.getAll();
@@ -4773,6 +4787,8 @@ public final class RuntimeSmoke extends Instrumentation {
             var delayedCache = store.getAll();
             check(first.toString().equals(delayedCache.get("radar_date"))
                     && delayed.toString().equals(delayedCache.get("radar_received_at"))
+                    && delayed.toString().equals(delayedCache.get(RadarHeadlines.RECEIVED))
+                    && RadarHeadlines.reception(delayedCache, delayed).contains("copie périmée malgré réception")
                     && !WidgetStatus.radarControlFresh(first, delayed)
                     && OrionWidget.body(context, 0, delayedCache, delayed)
                             .contains("bulletin périmé malgré réception"),
@@ -4780,10 +4796,12 @@ public final class RuntimeSmoke extends Instrumentation {
             PublicFeedJob.refreshRadar(store, () -> { throw new java.io.IOException("offline fixture"); },
                     () -> delayed.plusSeconds(60), () -> true);
             check(delayed.toString().equals(store.getAll().get("radar_received_at"))
+                    && delayed.toString().equals(store.getAll().get(RadarHeadlines.RECEIVED))
                     && first.toString().equals(store.getAll().get("radar_date")),
                     "Failed refresh preserves both hosted and local timestamps");
             PublicFeedJob.refreshRadar(store, () -> healthy, () -> delayed.plusSeconds(120), () -> true);
             check(delayed.plusSeconds(120).toString().equals(store.getAll().get("radar_received_at"))
+                    && delayed.plusSeconds(120).toString().equals(store.getAll().get(RadarHeadlines.RECEIVED))
                     && first.toString().equals(store.getAll().get("radar_date"))
                     && !store.contains("radar_error"),
                     "Recovery accepts old public snapshot without renewing hosted control");

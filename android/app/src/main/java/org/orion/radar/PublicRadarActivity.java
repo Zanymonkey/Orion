@@ -188,6 +188,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             status.add("Aucune copie de titres exploitable sur cet appareil.");
         } else {
             status.add("Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
+            status.add(RadarHeadlines.reception(snapshot, now));
             String notice = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now, !sourceAvailability.isEmpty());
             if (!notice.isEmpty()) status.add(notice);
         }

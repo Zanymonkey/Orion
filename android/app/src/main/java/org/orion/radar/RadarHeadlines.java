@@ -17,6 +17,7 @@ import org.json.JSONObject;
 final class RadarHeadlines {
     static final String KEY = "radar_headlines_v1";
     static final String ERROR = "radar_headlines_error";
+    static final String RECEIVED = "radar_headlines_received_at";
     // Matches collector.py MAX_ITEMS; rendering remains capped separately at 50.
     static final int LIMIT = 500;
     private static final int WIRE_LIMIT = LIMIT;
@@ -107,6 +108,27 @@ final class RadarHeadlines {
         return value == null || value.checked().isAfter(now.plusSeconds(300)) ? null : value;
     }
 
+    // Receipt is committed with the accepted headline cache, independently of
+    // source-health receipt. An older installation has no evidence of receipt.
+    static String reception(Map<String, ?> snapshot, Instant now) {
+        Bulletin bulletin = cached(snapshot, now);
+        Object raw = snapshot.get(RECEIVED);
+        if (bulletin == null || !(raw instanceof String stamp))
+            return "Réception locale des titres : inconnue";
+        try {
+            Instant received = Instant.parse(stamp);
+            if (received.isAfter(now) || bulletin.checked().isAfter(received.plusSeconds(300)))
+                return "Réception locale des titres : inconnue";
+            String result = "Titres reçus sur cet appareil : " + WidgetStatus.freshness(received.toString(), now, 3);
+            if (WidgetStatus.radarControlFresh(received, now)
+                    && !WidgetStatus.radarControlFresh(bulletin.checked(), now))
+                result += " · copie périmée malgré réception";
+            return result;
+        } catch (RuntimeException invalid) {
+            return "Réception locale des titres : inconnue";
+        }
+    }
+
     // The widget must distinguish the cached titles from the independent source-health control.
     // No article body, URL, private search, or position is included.
     static String widgetSummary(Map<String, ?> snapshot, Instant now) {
@@ -144,7 +166,8 @@ final class RadarHeadlines {
         Bulletin previous = decode(snapshot.get(KEY));
         if (previous != null && candidate.checked().isBefore(previous.checked()))
             throw new IllegalArgumentException("Older radar content");
-        SharedPreferences.Editor pending = store.edit().putString(KEY, encode(candidate)).remove(ERROR);
+        SharedPreferences.Editor pending = store.edit().putString(KEY, encode(candidate))
+                .putString(RECEIVED, now.toString()).remove(ERROR);
         if (!current.getAsBoolean()) return false;
         if (!pending.commit()) throw new IllegalStateException("Radar cache not confirmed");
         return true;
