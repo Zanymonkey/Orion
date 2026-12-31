@@ -2,6 +2,49 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-rkt-mead-johnson-nec-settlement",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Reckitt : accord de règlement du contentieux NEC jusqu'à 425 M USD",
+      "summary": "Reckitt annonce le 30 décembre un accord couvrant plus de 15 000 réclamations américaines contre Mead Johnson, dont plus de 80 % des réclamations déjà déposées. Paiement maximal de 425 M USD sur trésorerie en 2027-2028, selon la participation des plaignants. Suspension des 350 M GBP restants du programme de rachats. Réduction possible de l'incertitude juridique et financière, contre un décaissement significatif; environ 2 600 réclamations restent en cours après réalisation.",
+      "priority": "high",
+      "ticker": "LSE:RKT",
+      "sources": [
+        "https://www.reckitt.com/news/reckitt-resolves-more-than-80-percent-of-filed-claims-against-mead-mohnson-in-us-nec-litigation/",
+        "https://www.lse.co.uk/rns/RKT/reckitt-resolves-more-than-80-of-filed-nec-claims-z8q2u69pbopodfz.html"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Participation des plaignants, calendrier des paiements, contentieux résiduel, impact sur trésorerie et allocation du capital; absence d'admission de responsabilité. Vérifier provisions, clôture de l'accord et poursuites concernant d'autres fabricants."
+    },
+    {
+      "id": "2026-12-30-rmr-bisie-north-additional-equity",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Rome Resources : consolidation supplémentaire des projets d'étain Bisie North",
+      "summary": "Nouvel accord contraignant annoncé le 30 décembre, portant les participations visées dans Kalayi à 90 % et Mont Agoma à 91 %, sous réserve de réalisation. Contrepartie de 726 087 GBP en actions et redevance de 0,5 % sur chaque projet. Après l'accord du 22 décembre, consolidation de l'exposition à l'étain et possibilité de faciliter un financement stratégique. Dilution estimée à 5,5 % pour le nouvel accord, 17,8 % en cumul selon les conditions annoncées.",
+      "priority": "medium",
+      "ticker": "AIM:RMR",
+      "sources": [
+        "https://kalkinemedia.com/uk/news/announcements/rome-resources-increases-bisie-north-ownership-to-nearly-90-through-726087-all-share-transaction-for-kalayi-and-mont-agoma-projects",
+        "https://www.investegate.co.uk/announcement/rns/rome-resources--rmr/further-increase-in-equity-ownership-bisie-north/9947439"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Approbations en RDC, permis minier, sécurité régionale, dilution, redevances, financement et absence de production commerciale établie. Vérifier admission des titres au T1 2027 et permis de Kalayi; communiqué intégral de ce jour non accessible directement, détails concordants dans la presse spécialisée."
+    },
+    {
+      "id": "2026-12-30-kr-xcell-second-late-disclosure-20261230900540",
+      "published_at": "2026-12-30T06:11:00Z",
+      "title": "Xcell Therapeutics : deuxième déclaration tardive de contrat significatif",
+      "summary": "Le 30 décembre à 15 h 11 en Corée, Xcell Therapeutics publie un deuxième contrat tardif, de 654 millions KRW hors TVA avec POSTECH, soit 33,56 % du chiffre d'affaires consolidé 2025 de référence. Signé le 30 avril 2026, exécuté le 17 juin et intégralement payé le 26 juin. La société indique à nouveau avoir méconnu l'obligation déclarative. Ce dépôt distinct du contrat de 425,45 millions KRW publié à 13 h 35 renforce le signal de faiblesse des contrôles internes dans un contexte de financement fragile. Aucun nouveau revenu ou encaissement ne découle de la publication.",
+      "priority": "medium",
+      "ticker": "KOSDAQ:373110",
+      "sources": [
+        "https://heyholder.com/disclosure/20261230900540?from=today",
+        "https://www.fntoday.co.kr/news/articleView.html?idxno=413176",
+        "https://footnotes.co.kr/disclosure/daily/2026-12-30/20261230900540"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Fiabilité des contrôles internes, éventuelles sanctions, dilution et liquidité. Vérifier les autres dépôts, les mesures correctives, la réaction de la bourse et les levées de fonds. Aucune sanction établie; dépôt original DART non directement accessible, reproductions concordantes."
+    },
+    {
       "id": "2026-12-30-russia-services-pmi-december-contraction",
       "published_at": "2026-12-30T06:01:00Z",
       "title": "Russie : contraction accélérée des services malgré le rebond manufacturier",

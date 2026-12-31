@@ -1,7 +1,50 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:58:51Z",
+  "updated_at": "2026-12-31T13:58:53Z",
   "alerts": [
+    {
+      "id": "2026-12-31-in-waaree-chikhli-relocation-complete",
+      "published_at": "2026-12-31T13:00:00Z",
+      "title": "Waaree Energies : transfert de 2,11 GW d'équipements industriels achevé",
+      "summary": "Le 31 décembre vers 18 h 30 IST, Waaree confirme la fin du transfert des équipements de ses sites de Tumb (1 GW) et Nandigram (1,11 GW) vers Chikhli, au Gujarat. Remise en service prévue au quatrième trimestre FY2026-27 (janvier à mars 2027), puis montée en cadence. Consolidation susceptible d'améliorer l'efficacité industrielle et l'utilisation des actifs; il s'agit d'un transfert et non de 2,11 GW de capacité nouvelle nette.",
+      "priority": "medium",
+      "ticker": "NSE:WAAREEENER",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/WAAREE_31122026183031_UpdateTumbandNandigram_signed.pdf",
+        "https://bazaarwatch.com/announcement/413244/waaree-energies-limited-general-updates",
+        "https://businessupturn.com/business/waaree-energies-completes-relocation-of-manufacturing-equipment-to-chikhli-facility/"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Retard de remise en service, pertes de production transitoires, rendement et coûts de transfert. Vérifier qualification des lignes, volumes, utilisation et économies effectivement réalisées."
+    },
+    {
+      "id": "2026-12-31-us-mtnb-private-placement-initial-close",
+      "published_at": "2026-12-31T13:00:00Z",
+      "title": "Matinas BioPharma : première tranche de financement de 4 M USD réalisée",
+      "summary": "Le 31 décembre à 8 h ET, Matinas confirme la réalisation de la première tranche du placement privé annoncé le 23 décembre : environ 4 M USD bruts contre 3 322 255 actions ordinaires. La tranche supplémentaire de 1,5 M USD en actions préférentielles convertibles reste conditionnelle pour janvier 2027. Renforcement de la liquidité, mais dilution et ajustements antidilutifs prévus sur certains titres existants. La cession envisagée à Azurity reste soumise à conditions.",
+      "priority": "medium",
+      "ticker": "NYSE American:MTNB",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428825/32419/en/matinas-biopharma-announces-initial-closing-of-5-5-million-private-placement.html",
+        "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/487/matinas-biopharma-announces-execution-of-securities"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Dilution, consommation de trésorerie, maintien de la cotation et réalisation incertaine de la seconde tranche et de la cession. Vérifier trésorerie nette, structure du capital après conversion et approbation des actionnaires. Ne pas compter les 5,5 M USD comme encaissés."
+    },
+    {
+      "id": "2026-12-31-us-slxn-sil204-first-cohort-dosed",
+      "published_at": "2026-12-31T13:00:00Z",
+      "title": "Silexion Therapeutics : première cohorte de SIL204 entièrement traitée",
+      "summary": "Le 31 décembre à 8 h ET, Silexion annonce que les quatre patients de la première cohorte de son essai de phase 2/3 dans le cancer du pancréas localement avancé ont reçu SIL204 en Israël et en Allemagne. Aucune toxicité limitant la dose observée à ce stade selon la société; un seul patient a explicitement achevé la fenêtre de sécurité de 28 jours. Jalon de développement réduisant potentiellement le risque opérationnel et ouvrant la voie à une escalade de dose, sans preuve d'efficacité ni autorisation de mise sur le marché.",
+      "priority": "medium",
+      "ticker": "NASDAQ:SLXN",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/31/3428821/0/en/silexion-therapeutics-announces-successful-completion-of-first-cohort-dosing-in-phase-2-3-clinical-trial-of-sil204-in-locally-advanced-pancreatic-cancer.html",
+        "https://www.advfn.com/stock-market/NASDAQ/SLXNW/stock-news/99993135/form-8-k-current-report"
+      ],
+      "horizon": "6 mois à 3 ans",
+      "risks": "Petit effectif, toxicité tardive, échec clinique, financement et dilution. Vérifier la décision du comité de sécurité fin janvier 2027, les biomarqueurs attendus d'ici fin mars et les résultats comparatifs ultérieurs."
+    },
     {
       "id": "2026-12-31-in-anlon-two-crash-fire-tenders-camc",
       "published_at": "2026-12-31T12:12:00Z",
@@ -688,49 +731,6 @@
       ],
       "horizon": "1 à 5 ans",
       "risks": "Seulement deux forages Limonero, épaisseurs vraies inconnues, financement et dilution, permis environnementaux, acceptabilité locale, traitement du minerai et continuité d'exploitation dépendante du financement. Vérifier l'évaluation économique et les résultats des forages."
-    },
-    {
-      "id": "2026-12-30-rkt-mead-johnson-nec-settlement",
-      "published_at": "2026-12-30T07:00:00Z",
-      "title": "Reckitt : accord de règlement du contentieux NEC jusqu'à 425 M USD",
-      "summary": "Reckitt annonce le 30 décembre un accord couvrant plus de 15 000 réclamations américaines contre Mead Johnson, dont plus de 80 % des réclamations déjà déposées. Paiement maximal de 425 M USD sur trésorerie en 2027-2028, selon la participation des plaignants. Suspension des 350 M GBP restants du programme de rachats. Réduction possible de l'incertitude juridique et financière, contre un décaissement significatif; environ 2 600 réclamations restent en cours après réalisation.",
-      "priority": "high",
-      "ticker": "LSE:RKT",
-      "sources": [
-        "https://www.reckitt.com/news/reckitt-resolves-more-than-80-percent-of-filed-claims-against-mead-mohnson-in-us-nec-litigation/",
-        "https://www.lse.co.uk/rns/RKT/reckitt-resolves-more-than-80-of-filed-nec-claims-z8q2u69pbopodfz.html"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Participation des plaignants, calendrier des paiements, contentieux résiduel, impact sur trésorerie et allocation du capital; absence d'admission de responsabilité. Vérifier provisions, clôture de l'accord et poursuites concernant d'autres fabricants."
-    },
-    {
-      "id": "2026-12-30-rmr-bisie-north-additional-equity",
-      "published_at": "2026-12-30T07:00:00Z",
-      "title": "Rome Resources : consolidation supplémentaire des projets d'étain Bisie North",
-      "summary": "Nouvel accord contraignant annoncé le 30 décembre, portant les participations visées dans Kalayi à 90 % et Mont Agoma à 91 %, sous réserve de réalisation. Contrepartie de 726 087 GBP en actions et redevance de 0,5 % sur chaque projet. Après l'accord du 22 décembre, consolidation de l'exposition à l'étain et possibilité de faciliter un financement stratégique. Dilution estimée à 5,5 % pour le nouvel accord, 17,8 % en cumul selon les conditions annoncées.",
-      "priority": "medium",
-      "ticker": "AIM:RMR",
-      "sources": [
-        "https://kalkinemedia.com/uk/news/announcements/rome-resources-increases-bisie-north-ownership-to-nearly-90-through-726087-all-share-transaction-for-kalayi-and-mont-agoma-projects",
-        "https://www.investegate.co.uk/announcement/rns/rome-resources--rmr/further-increase-in-equity-ownership-bisie-north/9947439"
-      ],
-      "horizon": "1 à 5 ans",
-      "risks": "Approbations en RDC, permis minier, sécurité régionale, dilution, redevances, financement et absence de production commerciale établie. Vérifier admission des titres au T1 2027 et permis de Kalayi; communiqué intégral de ce jour non accessible directement, détails concordants dans la presse spécialisée."
-    },
-    {
-      "id": "2026-12-30-kr-xcell-second-late-disclosure-20261230900540",
-      "published_at": "2026-12-30T06:11:00Z",
-      "title": "Xcell Therapeutics : deuxième déclaration tardive de contrat significatif",
-      "summary": "Le 30 décembre à 15 h 11 en Corée, Xcell Therapeutics publie un deuxième contrat tardif, de 654 millions KRW hors TVA avec POSTECH, soit 33,56 % du chiffre d'affaires consolidé 2025 de référence. Signé le 30 avril 2026, exécuté le 17 juin et intégralement payé le 26 juin. La société indique à nouveau avoir méconnu l'obligation déclarative. Ce dépôt distinct du contrat de 425,45 millions KRW publié à 13 h 35 renforce le signal de faiblesse des contrôles internes dans un contexte de financement fragile. Aucun nouveau revenu ou encaissement ne découle de la publication.",
-      "priority": "medium",
-      "ticker": "KOSDAQ:373110",
-      "sources": [
-        "https://heyholder.com/disclosure/20261230900540?from=today",
-        "https://www.fntoday.co.kr/news/articleView.html?idxno=413176",
-        "https://footnotes.co.kr/disclosure/daily/2026-12-30/20261230900540"
-      ],
-      "horizon": "3 à 18 mois",
-      "risks": "Fiabilité des contrôles internes, éventuelles sanctions, dilution et liquidité. Vérifier les autres dépôts, les mesures correctives, la réaction de la bourse et les levées de fonds. Aucune sanction établie; dépôt original DART non directement accessible, reproductions concordantes."
     }
   ]
 }
