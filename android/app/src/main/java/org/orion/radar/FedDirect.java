@@ -23,7 +23,7 @@ final class FedDirect {
     private static final long HOUR = 3600_000L;
     static final String ENABLED = "radar_fed_enabled", ATTEMPT = "radar_fed_attempt",
             DATA = "radar_fed_items", RECEIVED = "radar_fed_received", ERROR = "radar_fed_error";
-    private static long revision;
+    private static volatile long revision;
     private FedDirect() {}
 
     static SharedPreferences prefs(Context c) {
@@ -99,7 +99,16 @@ final class FedDirect {
                 + "\nRéception : " + receipt + "\nDernière publication : " + rows.get(0).published();
     }
 
+    interface CancellableRead {
+        List<FedRss.Entry> read(BooleanSupplier allowed) throws Exception;
+    }
+
     static void refresh(SharedPreferences p, PublicFeedCycle.CheckedRead<List<FedRss.Entry>> source,
+                        Supplier<Instant> clock, BooleanSupplier current) {
+        refresh(p, allowed -> source.read(), clock, current);
+    }
+
+    static void refresh(SharedPreferences p, CancellableRead source,
                         Supplier<Instant> clock, BooleanSupplier current) {
         final long lease;
         final Instant started;
@@ -109,8 +118,10 @@ final class FedDirect {
                     || !p.edit().putString(ATTEMPT, started.toString()).putString(ERROR, "pending").commit()) return;
             lease = revision;
         }
+        BooleanSupplier allowed = () -> lease == revision && current.getAsBoolean() && enabled(p.getAll());
         try {
-            var rows = source.read();
+            if (!allowed.getAsBoolean()) return;
+            var rows = source.read(allowed);
             synchronized (FedDirect.class) {
                 Instant now = clock.get();
                 if (lease != revision || !current.getAsBoolean() || !enabled(p.getAll()) || now.isBefore(started)) return;

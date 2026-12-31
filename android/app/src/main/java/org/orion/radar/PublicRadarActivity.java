@@ -193,7 +193,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         fedConsent.setText(enabled ? "Arrêter la collecte Fed et effacer ses titres" : "Activer la collecte Fed directe");
         fedEntries.removeAllViews();
         if (!enabled) {
-            label(fedEntries, "Option : consulter les titres de politique monétaire de la Fed directement sur cet appareil, au plus une fois par heure. Aucun filtre privé envoyé.");
+            label(fedEntries, "Option : consulter les titres de politique monétaire de la Fed directement sur cet appareil, au plus une fois par heure. Aucun filtre privé envoyé. La Fed reçoit les métadonnées réseau habituelles (dont l’adresse IP).");
             return;
         }
         label(fedEntries, "Source officielle directe · indépendant du bulletin hébergé · aucun signal financier.");

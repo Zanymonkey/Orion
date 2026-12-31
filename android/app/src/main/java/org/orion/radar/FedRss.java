@@ -68,7 +68,7 @@ final class FedRss {
         reader.setEntityResolver((publicId, systemId) -> { throw new SAXException("External entity prohibited"); });
         reader.setContentHandler(new DefaultHandler() {
             int depth, channels;
-            boolean item;
+            boolean channel, item;
             String field, title, url, date;
             StringBuilder value;
             @Override public void startElement(String uri, String local, String qname, Attributes attrs) throws SAXException {
@@ -77,8 +77,10 @@ final class FedRss {
                 if (depth == 1 && (!uri.isEmpty() || !"rss".equals(local))) throw new SAXException("Not RSS");
                 if (depth == 2 && uri.isEmpty() && "channel".equals(local)) {
                     if (++channels != 1) throw new SAXException("Channels");
+                    channel = true;
                 }
-                if (depth == 3 && channels == 1 && uri.isEmpty() && "item".equals(local)) {
+                if (depth == 3 && uri.isEmpty() && "item".equals(local)) {
+                    if (!channel) throw new SAXException("Item outside channel");
                     if (rows.size() >= 100) throw new SAXException("Items");
                     item = true; title = url = date = null;
                 }
@@ -109,7 +111,12 @@ final class FedRss {
                     } catch (RuntimeException invalid) { throw new SAXException("Invalid item"); }
                     item = false;
                 }
+                if (depth == 2 && uri.isEmpty() && "channel".equals(local)) channel = false;
                 depth--;
+            }
+            @Override public void endDocument() throws SAXException {
+                if (depth != 0 || channels != 1 || channel || item || field != null)
+                    throw new SAXException("Incomplete RSS channel");
             }
         });
         reader.parse(new InputSource(new StringReader(xml)));

@@ -17,7 +17,7 @@ public final class FedDirectJob extends JobService {
         worker.execute(() -> {
             try {
                 java.util.function.BooleanSupplier current = () -> run == generation && !Thread.currentThread().isInterrupted();
-                FedDirect.refresh(FedDirect.prefs(this), () -> FedDirect.fetch(current), Instant::now, current);
+                FedDirect.refresh(FedDirect.prefs(this), FedDirect::fetch, Instant::now, current);
             } finally {
                 PublicFeedCycle.finish(() -> generation == run, () -> OrionWidget.renderAll(this), () -> jobFinished(params, false));
             }

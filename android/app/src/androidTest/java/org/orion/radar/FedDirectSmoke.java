@@ -23,6 +23,9 @@ final class FedDirectSmoke {
         var rows = parse(start + ITEM + ITEM + end);
         check(rows.size() == 1, "Duplicate official URL collapses");
         for (String invalid : new String[]{start + end,
+                "<rss><channel/><other>" + ITEM + "</other></rss>",
+                "<rss><channel/>" + ITEM + "</rss>",
+                "<rss><channel/><channel>" + ITEM + "</channel></rss>",
                 "<!DOCTYPE rss SYSTEM 'https://example.invalid/x'>" + start + ITEM + end,
                 start + ITEM.replace("www.federalreserve.gov", "example.invalid") + end,
                 start + ITEM.replace("19:00:00", "21:00:00") + end,
@@ -58,6 +61,14 @@ final class FedDirectSmoke {
             check(reads.get() == 2 && !p.contains(FedDirect.DATA), "Re-enable cannot evade reservation");
             FedDirect.refresh(p, source, () -> NOW.plusSeconds(14400), () -> false);
             check(reads.get() == 2, "Cancelled job never starts request");
+            FedDirect.refresh(p, allowed -> {
+                check(allowed.getAsBoolean(), "Valid consent permits source");
+                FedDirect.setConsent(p, false);
+                FedDirect.setConsent(p, true);
+                check(!allowed.getAsBoolean(), "Revocation invalidates source even after re-enable");
+                return rows;
+            }, () -> NOW.plusSeconds(14400), () -> true);
+            check(!p.contains(FedDirect.DATA), "Revoked source cannot restore cache");
         } finally { p.edit().clear().commit(); }
     }
 }
