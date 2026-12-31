@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T23:58:51Z",
+  "updated_at": "2026-12-31T00:58:58Z",
   "alerts": [
+    {
+      "id": "2026-12-31-bzai-secured-convertible-bridge-close",
+      "published_at": "2026-12-31T00:00:00Z",
+      "title": "Blaize : financement relais sécurisé de 2,3 M USD, risque de continuité d'exploitation",
+      "summary": "Communiqué du 30 décembre 2026 à 19 h ET (31 décembre à 01 h CET) confirmant la clôture du financement relais : environ 2,3 M USD placés sous séquestre, dont 2 M USD attendus début de semaine du 4 janvier 2027. Le plafond contractuel de 30 M USD ne représente pas un engagement de financement supplémentaire. Les titres convertibles portent un intérêt capitalisé de 12 % par an, maturité de douze mois, avec sûretés de premier rang sur la propriété intellectuelle et d'autres actifs. Le 8-K publié plus tôt le même jour indique qu'une levée additionnelle est nécessaire pour poursuivre les activités. Le communiqué confirme la clôture, sans résoudre les risques de financement, de retraitement des comptes et de conformité Nasdaq. Conséquences indirectes possibles sur les clients et fournisseurs de solutions d'inférence IA en cas de réduction d'activité.",
+      "priority": "high",
+      "ticker": "NASDAQ:BZAI / NASDAQ:BZAIW",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428704/0/en/blaize-closes-2-3-million-senior-secured-convertible-note-financing.html",
+        "https://www.sec.gov/Archives/edgar/data/1871638/000187163826000098/blz-20261222.htm",
+        "https://www.stocktitan.net/sec-filings/BZAI/8-k-blaize-holdings-inc-reports-material-event-d0e26862a42c.html"
+      ],
+      "horizon": "1 à 12 mois ; conséquences industrielles possibles à 1–3 ans",
+      "risks": "Dilution, dette prioritaire sur les actifs, absence de financement supplémentaire engagé, risque de réduction ou cessation d'activité ou de faillite, comptes retraités et conformité Nasdaq. Vérifier le décaissement effectif des 2 M USD, les futurs engagements fermes, la publication des comptes et la continuité d'exploitation. La clôture est annoncée par l'émetteur ; aucun décaissement n'est encore confirmé."
+    },
     {
       "id": "2026-12-30-grey-annual-filings-delay-mcto",
       "published_at": "2026-12-30T23:17:00Z",
@@ -714,20 +729,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Dilution, refinancement, radiation, défaut pouvant rendre exigible 150 % du principal restant plus intérêts. Chaque tranche échoit à 12 mois. Vérifier vote, décision Nasdaq, enregistrement des titres, trésorerie et tranches réellement financées ; aucun redressement durable garanti."
-    },
-    {
-      "id": "2026-12-29-tops-nav-revaluation-dilution-charter-risk",
-      "published_at": "2026-12-29T15:35:00Z",
-      "title": "TOP Ships : revalorisation estimée des actifs mais dilution et affrètements déterminants",
-      "summary": "Le 29 décembre à 15 h 35 UTC, TOP Ships annonce une estimation de valeur nette d'actifs de 479,8 M USD (+33,6 % par rapport à juillet), fondée sur des évaluations de navires au 30 septembre et des hypothèses de cessions. La direction indique 185,23 USD par action ordinaire actuelle contre 14,97 USD après dilution intégrale aux prix planchers, sur base hors affrètements. Les contrats existants à des taux inférieurs au marché réduisent sensiblement cette estimation lorsqu'ils sont pris en compte. Signal de valorisation du tonnage pétrolier, mais pas de preuve de valeur réalisable pour les actionnaires.",
-      "priority": "medium",
-      "ticker": "NYSE American:TOPS",
-      "sources": [
-        "https://stockanalysis.com/news/pr/378615-top-ships-inc-announces-increase-of-net-asset-value-to-479-8-million-a-33-6-increase-from-the-previously-reported-nav/",
-        "https://finance.yahoo.com/markets/stocks/articles/top-ships-inc-announces-increase-153500323.html"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Estimation de direction non auditée ; dilution via titres convertibles et warrants, dette, investissements dans douze nouveaux navires, cessions et transactions liées, taux de fret cycliques, faible liquidité. Vérifier NAV ajustée des contrats, structure du capital et flux de trésorerie."
     }
   ]
 }

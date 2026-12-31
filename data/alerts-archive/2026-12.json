@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-tops-nav-revaluation-dilution-charter-risk",
+      "published_at": "2026-12-29T15:35:00Z",
+      "title": "TOP Ships : revalorisation estimée des actifs mais dilution et affrètements déterminants",
+      "summary": "Le 29 décembre à 15 h 35 UTC, TOP Ships annonce une estimation de valeur nette d'actifs de 479,8 M USD (+33,6 % par rapport à juillet), fondée sur des évaluations de navires au 30 septembre et des hypothèses de cessions. La direction indique 185,23 USD par action ordinaire actuelle contre 14,97 USD après dilution intégrale aux prix planchers, sur base hors affrètements. Les contrats existants à des taux inférieurs au marché réduisent sensiblement cette estimation lorsqu'ils sont pris en compte. Signal de valorisation du tonnage pétrolier, mais pas de preuve de valeur réalisable pour les actionnaires.",
+      "priority": "medium",
+      "ticker": "NYSE American:TOPS",
+      "sources": [
+        "https://stockanalysis.com/news/pr/378615-top-ships-inc-announces-increase-of-net-asset-value-to-479-8-million-a-33-6-increase-from-the-previously-reported-nav/",
+        "https://finance.yahoo.com/markets/stocks/articles/top-ships-inc-announces-increase-153500323.html"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Estimation de direction non auditée ; dilution via titres convertibles et warrants, dette, investissements dans douze nouveaux navires, cessions et transactions liées, taux de fret cycliques, faible liquidité. Vérifier NAV ajustée des contrats, structure du capital et flux de trésorerie."
+    },
+    {
       "id": "2026-12-29-eols-evolysse-sculpt-fda-approval",
       "published_at": "2026-12-29T15:00:00Z",
       "title": "Evolus : approbation FDA d'Evolysse Sculpt, nouvelle gamme de comblement",
