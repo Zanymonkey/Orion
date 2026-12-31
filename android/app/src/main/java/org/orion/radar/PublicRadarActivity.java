@@ -29,6 +29,8 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private LinearLayout entries;
     private EditText search;
     private Button watch;
+    private Button fedConsent;
+    private LinearLayout fedEntries;
     private TextView watchStatus;
     private String pendingWatch;
     private static final int REQUEST_WATCH = 1054;
@@ -83,6 +85,16 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         watchStatus = label(root, "");
         if (getIntent().getBooleanExtra("show_private_watch", false))
             search.setText(RadarWatch.query(this));
+        fedConsent = new Button(this);
+        fedConsent.setOnClickListener(v -> {
+            FedDirect.setEnabled(this, !FedDirect.enabled(cache.getAll()));
+            renderFed(Instant.now());
+            OrionWidget.renderAll(this);
+        });
+        root.addView(fedConsent);
+        fedEntries = new LinearLayout(this);
+        fedEntries.setOrientation(LinearLayout.VERTICAL);
+        root.addView(fedEntries);
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
@@ -145,6 +157,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     @Override protected void onStart() {
         super.onStart();
         updateWatch();
+        FedDirect.restore(this);
         cache.registerOnSharedPreferenceChangeListener(this);
         render();
         foreground.removeCallbacks(freshnessTick);
@@ -162,13 +175,37 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     }
 
     private void render() {
-        renderAt(Instant.now(), false);
+        Instant now = Instant.now();
+        renderFed(now);
+        renderAt(now, false);
     }
 
     // Only re-evaluate the local display: no network request or background job.
     // Avoid replacing article views on ordinary ticks, preserving reading and focus.
     void refreshFreshness(Instant now) {
+        renderFed(now);
         renderAt(now, true);
+    }
+
+    private void renderFed(Instant now) {
+        var snapshot = cache.getAll();
+        boolean enabled = FedDirect.enabled(snapshot);
+        fedConsent.setText(enabled ? "Arrêter la collecte Fed et effacer ses titres" : "Activer la collecte Fed directe");
+        fedEntries.removeAllViews();
+        if (!enabled) {
+            label(fedEntries, "Option : consulter les titres de politique monétaire de la Fed directement sur cet appareil, au plus une fois par heure. Aucun filtre privé envoyé.");
+            return;
+        }
+        label(fedEntries, "Source officielle directe · indépendant du bulletin hébergé · aucun signal financier.");
+        label(fedEntries, FedDirect.restore(this) ? "Collecte horaire demandée à Android (non garantie)." : "Planification non confirmée.");
+        label(fedEntries, FedDirect.summary(snapshot, now));
+        for (var row : FedDirect.cached(snapshot, now)) {
+            label(fedEntries, row.title() + "\nPublié : " + row.published());
+            Button link = new Button(this);
+            link.setText("Lire sur federalreserve.gov");
+            link.setOnClickListener(v -> open(AlertSourceLink.parse(row.url())));
+            fedEntries.addView(link);
+        }
     }
 
     private void renderAt(Instant now, boolean onlyIfStatusChanged) {

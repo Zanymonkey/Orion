@@ -5529,6 +5529,7 @@ public final class RuntimeSmoke extends Instrumentation {
             }
             runtimeStage("research");
             checkPublicFeedJson();
+            FedDirectSmoke.run(getTargetContext());
             checkRadarSourceHealth();
             checkRadarCacheRecovery(getTargetContext());
             checkTpexCoverage(getTargetContext());
