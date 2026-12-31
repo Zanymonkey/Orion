@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-us-treasury-7y-auction-weak-demand",
+      "published_at": "2026-12-29T18:01:00Z",
+      "title": "États-Unis : troisième adjudication obligataire consécutive à la demande faible",
+      "summary": "Le 29 décembre, le Trésor américain a adjugé 44 Md USD de titres à sept ans à 4,985 %, contre 4,708 % le 25 novembre. Le ratio de couverture tombe à 2,30 contre 2,43 et une moyenne de 2,49 sur les dix précédentes adjudications. Les acheteurs indirects représentent 50,5 % des adjudications compétitives contre 58,2 % en novembre ; les spécialistes en valeurs du Trésor en absorbent 15,5 % contre 8,6 %. Après les émissions à deux et cinq ans du 28 décembre également faiblement demandées, ce signal pourrait annoncer une prime de financement durablement élevée, peser sur les obligations longues, les valorisations et le refinancement des entreprises.",
+      "priority": "medium",
+      "sources": [
+        "https://squawknews.com/news/1173591-u-s-7-year-notes-high-yield-4-985",
+        "https://www.rttnews.com/3725924/seven-year-note-auction-attracts-below-average-demand.aspx?type=useco",
+        "https://500metrics.com/treasury/auctions/7-year-note/2026-12-29",
+        "https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-mixed-cautious-tech-rally-bond-yiields-jump/card/treasury-yields-rise-after-the-latest-auction-then-quickly-give-up-those-gains-Xk6GCb9ZfAZADFKeVaql"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Liquidité de fin d'année, réaction des taux rapidement atténuée ; les acheteurs indirects ne sont pas exclusivement étrangers. Publication primaire du Trésor inaccessible directement lors de la vérification, résultats recoupés par plusieurs sources. Vérifier adjudications de janvier, inflation, minutes de la Fed et demande secondaire ; aucune crise de financement établie."
+    },
+    {
       "id": "2026-12-29-qnme-data-center-access-loi-execution-risk",
       "published_at": "2026-12-29T18:00:00Z",
       "title": "Quanome : projet d'accès à deux centres de données et risque d'exécution financière",
