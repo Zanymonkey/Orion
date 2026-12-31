@@ -121,14 +121,18 @@ final class InvestmentCard {
         badge(card, plan != null ? "ACHAT À ÉTUDIER" : !dated ? "DATE À VÉRIFIER"
                 : !eligible ? "OBSERVATION" : "ATTENDRE", plan != null ? MINT : AMBER);
         AssetProfile.identify(card, history.symbol(), history.currency());
-        add(card, text(c, tracking, 13, SKY, true), 7);
-        if (age < 0) {
-            fact(card, "Bloqué", "Clôture datée dans le futur. Aucun signal.", AMBER);
-            return;
-        }
-        add(card, text(c, shortPrice(last.close()) + " " + history.currency(), 25, WHITE, true), 12);
+        // The decision and its freshness must be readable before the plot.
+        String lead = age < 0 ? "Clôture future. Aucun signal."
+                : !dated ? "Clôture ancienne. Aucun signal actuel."
+                : !eligible ? "Série non ajustée ou inconnue. Aucun plan."
+                : plan != null ? "Tendance haussière · marge suffisante avant résistance."
+                : reason(analysis, bars.size());
+        add(card, text(c, lead, 14, plan != null ? MINT : AMBER, true), 5);
         add(card, text(c, "Clôture du " + last.date() + (history.adjusted() ? " · Ajustée déclarée" : " · Non ajustée ou inconnue"),
-                12, SOFT, false), 3);
+                12, SOFT, false), 4);
+        add(card, text(c, tracking, 13, SKY, true), 4);
+        if (age < 0) return;
+        add(card, text(c, shortPrice(last.close()) + " " + history.currency(), 25, WHITE, true), 12);
         PricePlot.history(card, bars);
         var i = analysis.indicators();
         LinearLayout stats = add(card, box(c, true), 13);
@@ -178,7 +182,15 @@ final class InvestmentCard {
         badge(card, !comparable ? "À VÉRIFIER" : stopped ? "SORTIE À EXAMINER"
                 : met ? "OBJECTIF ATTEINT" : "EN SUIVI", color);
         AssetProfile.identify(card, asset.symbol(), asset.currency());
-        add(card, text(c, "Position locale · " + exact(position.quantity()) + " unités · " + asset.currency(), 13, SKY, true), 6);
+        String why = review == null ? position.status(now) : review + " Aucun constat de seuil.";
+        String lead = review != null ? "Séance à confirmer. Aucun constat de seuil."
+                : quote == null ? "Aucune clôture associée."
+                : !quote.historical(now) ? "Date invalide. Aucun constat de seuil."
+                : !quote.fresh(now) ? "Clôture ancienne. Aucun constat de seuil."
+                : why;
+        add(card, text(c, lead, 14, color, true), 5);
+        if (quote != null) add(card, text(c, "Clôture du " + quote.date() + " · Référence locale", 12, SOFT, false), 4);
+        add(card, text(c, "Position locale · " + exact(position.quantity()) + " unités · " + asset.currency(), 13, SKY, true), 4);
         if (comparable) {
             add(card, text(c, exact(quote.close()) + " " + asset.currency(), 25, WHITE, true), 12);
             BigDecimal pnl = position.unrealized(now);
@@ -191,8 +203,7 @@ final class InvestmentCard {
         metric(levels, "Stop", exact(position.stop()), CORAL);
         metric(levels, "Entrée", exact(position.entry()), WHITE);
         metric(levels, "Objectif", exact(position.target()), MINT);
-        String why = review == null ? position.status(now) : review + " Aucun constat de seuil.";
-        fact(card, "Motif", why, color);
+        if (!lead.equals(why)) fact(card, "Motif", why, color);
         if (stopped) fact(card, "Risque", "Ton seuil de perte est atteint. Vérifie le cours avant toute vente.", CORAL);
         else if (met) fact(card, "Sortie", "Ton objectif est atteint. Vérifie le cours avant de prendre un bénéfice.", MINT);
         else if (comparable) fact(card, "Risque", "Écart au stop " + pct(position.stop(), quote.close()) + " depuis la clôture.", CORAL);
