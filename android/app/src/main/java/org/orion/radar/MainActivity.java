@@ -259,6 +259,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     @Override protected void onResume() {
         super.onResume();
         LocalAlertNotifications.restoreSchedule(this);
+        RadarWatch.restore(this);
         TwseArchiveRefresh.restoreSchedule(this);
         AppWidgetManager manager = getSystemService(AppWidgetManager.class);
         pinWidget.setVisibility(manager != null && manager.isRequestPinAppWidgetSupported()

@@ -38,14 +38,23 @@ final class RadarWatch {
     }
     private static boolean schedule(Context c) {
         JobScheduler jobs = c.getSystemService(JobScheduler.class);
-        return jobs != null && (jobs.getPendingJob(JOB) != null ||
-            jobs.schedule(new JobInfo.Builder(JOB, new ComponentName(c, PublicAlertRefresh.class))
+        if (jobs == null) return false;
+        JobInfo existing = jobs.getPendingJob(JOB);
+        if (existing != null && existing.isPeriodic() && existing.isPersisted()
+                && existing.getIntervalMillis() == 3600000L
+                && existing.getNetworkType() == JobInfo.NETWORK_TYPE_ANY
+                && existing.getService().equals(new ComponentName(c, PublicAlertRefresh.class))) return true;
+        return jobs.schedule(new JobInfo.Builder(JOB, new ComponentName(c, PublicAlertRefresh.class))
                     .setPeriodic(3600000L).setPersisted(true)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build()) == JobScheduler.RESULT_SUCCESS);
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build()) == JobScheduler.RESULT_SUCCESS;
     }
     static synchronized boolean restore(Context c) {
         try {
-            return !query(c).isEmpty() && allowed(c) && schedule(c);
+            // Restoring a missing job never resets the filter or the replay guard.
+            String q = query(c);
+            if (!new RadarHeadlineSearch(q).active() || !allowed(c)) return false;
+            Instant since = Instant.parse(prefs(c).getString("since", ""));
+            return !since.isAfter(Instant.now()) && schedule(c);
         } catch (RuntimeException unavailable) { return false; }
     }
     static synchronized boolean enable(Context c, String q) {
