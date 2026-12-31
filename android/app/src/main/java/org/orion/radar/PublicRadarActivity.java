@@ -52,15 +52,15 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         root.setPadding(padding, padding, padding, padding);
         root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
-        label(root, "Radar mondial ORION").setTextSize(23);
-        label(root, "Titres publics non analysés. Source déclarée, sans vérification indépendante ni recommandation.");
+        LinearLayout bar = OrionUi.add(root, OrionUi.box(this, true), 0);
+        OrionUi.fill(bar, OrionUi.text(this, "Radar", 24, OrionUi.WHITE, true));
         Button refresh = OrionUi.button(this, "Actualiser le radar");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        OrionUi.add(root, refresh, 12);
+        bar.addView(refresh, OrionUi.WRAP, OrionUi.WRAP);
         Button home = OrionUi.button(this, "Accueil ORION");
         home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        OrionUi.add(root, home, 8);
+        label(root, "Actualités publiques non vérifiées. Aucun signal de trading.");
         search = new EditText(this);
         search.setHint("Filtrer les titres et sources");
         search.setSingleLine(true);
@@ -83,6 +83,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
+        OrionUi.add(root, home, 8);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
         OrionUi.install(this, scroll);
         search.addTextChangedListener(new TextWatcher() {
@@ -99,7 +100,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         String active = RadarWatch.query(this);
         watch.setText(active.isEmpty() ? "Surveiller ce filtre" : "Arrêter la veille et effacer le filtre");
         watchStatus.setText(active.isEmpty()
-                ? "Sur demande, le filtre reste sur ce téléphone. Notifications de nouveaux titres de moins de 3 h, sans signal de trading."
+                ? "Filtre local · Notifications pour les titres de moins de 3 h."
                 : (RadarWatch.restore(this) ? "Veille locale demandée, rythme horaire selon Android. Filtre : "
                     : "Veille interrompue. Vérifie les notifications Android. Filtre : ") + active);
     }
@@ -226,7 +227,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         }
         for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
-            label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published())
+            label(entries, row.source() + " · " + OrionUi.local(row.published())
                     + "\n" + RadarHealth.headlineSourceNotice(sourceAvailability, row.source()));
             if (row.link() != null) {
                 Button link = OrionUi.button(this, "");

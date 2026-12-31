@@ -50,18 +50,21 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         root.setPadding(padding, padding, padding, padding);
         root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
-        label(root, "Alertes publiques ORION").setTextSize(23);
+        LinearLayout bar = OrionUi.add(root, OrionUi.box(this, true), 0);
+        OrionUi.fill(bar, OrionUi.text(this, "Alertes", 24, OrionUi.WHITE, true));
         Button refresh = OrionUi.button(this, "Actualiser le bulletin");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        OrionUi.add(root, refresh, 12);
-        label(root, "Actualisation ponctuelle du bulletin ; ne modifie pas les notifications automatiques.");
+        bar.addView(refresh, OrionUi.WRAP, OrionUi.WRAP);
+        label(root, "Actualités publiques · La priorité indique l’urgence de lecture.");
         notificationStatus = label(root, "");
         Button home = OrionUi.button(this, "Accueil ORION · réglages des notifications");
         home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("orion_page", HomeDashboard.SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        OrionUi.add(root, home, 8);
+        LinearLayout options = OrionUi.fold(root, "Options du bulletin");
+        label(options, "Actualisation ponctuelle du bulletin. Les notifications ne changent pas.");
+        OrionUi.add(options, home, 8);
         search = new EditText(this);
-        search.setHint("Filtrer titres, résumés et codes");
+        search.setHint("Actif, secteur ou région");
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(RadarHeadlineSearch.MAX_QUERY)});
@@ -157,47 +160,44 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         }
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
         var results = filter.select(bulletin.entries(), PublicAlertInbox.Entry::title,
-                e -> e.summary() + " " + String.join(" ", e.hints()));
+                e -> e.summary() + " " + String.join(" ", e.hints()) + " " + e.brief().tags());
         if (filter.active()) {
             label(entries, results.total() + " résultat(s) sur " + bulletin.entries().size() + " alertes en cache local.");
             if (results.total() == 0) label(entries, "Aucune alerte correspondant à ce filtre dans la copie locale.");
         }
         for (PublicAlertInbox.Entry e : results.visible()) {
-            String priority;
-            switch (e.priority()) {
-                case "high": priority = "Priorité élevée"; break;
-                case "medium": priority = "Priorité moyenne"; break;
-                case "low": priority = "Priorité faible"; break;
-                default: priority = "Priorité non précisée";
+            LinearLayout card = InvestmentCard.event(entries, e);
+            if (!e.summary().isEmpty() || !e.brief().risks().isEmpty()) {
+                LinearLayout context = OrionUi.fold(card, "Contexte et risques");
+                if (!e.summary().isEmpty()) label(context, e.summary());
+                if (!e.brief().risks().isEmpty()) label(context, e.brief().risks());
             }
-            label(entries, "\n" + e.title()).setTextSize(18);
-            label(entries, priority + " · Publiée " + e.date());
-            if (!e.summary().isEmpty()) label(entries, e.summary());
             for (String hint : e.hints()) {
                 Button verify = OrionUi.button(this, VERIFY_PREFIX + hint);
                 verify.setOnClickListener(v -> startActivity(AssetSearchActivity.forAlertHint(this, hint)));
-                entries.addView(verify);
+                card.addView(verify);
             }
-            if (!e.sources().isEmpty()) addSources(e);
+            if (!e.sources().isEmpty()) addSources(card, e);
         }
     }
 
     private static String freshnessText(PublicAlertInbox.Bulletin bulletin, Instant now) {
-        return "Dernier bulletin enregistré : " + WidgetStatus.freshness(bulletin.date().toString(), now, 48);
+        return "Dernier bulletin enregistré : " + (WidgetStatus.freshness(bulletin.date().toString(), now, 48)
+                .startsWith("Périmé") ? "Périmé · " : "Daté du ") + OrionUi.local(bulletin.date());
     }
 
-    private void addSources(PublicAlertInbox.Entry alert) {
+    private void addSources(LinearLayout card, PublicAlertInbox.Entry alert) {
         String title = SOURCES_PREFIX + alert.sources().size();
         Button toggle = OrionUi.button(this, "");
         toggle.setAllCaps(false);
         toggle.setText(title);
         // Distinguish repeated identical buttons for screen-reader navigation.
         toggle.setContentDescription(title + " · " + alert.title());
-        entries.addView(toggle);
+        card.addView(toggle);
         LinearLayout links = new LinearLayout(this);
         links.setOrientation(LinearLayout.VERTICAL);
         links.setVisibility(View.GONE);
-        entries.addView(links);
+        card.addView(links);
         label(links, "Liens du bulletin, non vérifiés ici. Ouverture externe.");
         int number = 0;
         for (AlertSourceLink source : alert.sources()) {
