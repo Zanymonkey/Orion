@@ -165,7 +165,15 @@ fi
 
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/debug/app-debug.apk
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-timeout 120 adb -s "$serial" shell am instrument -w -r org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt
+# Keep the existing 120s per invocation and every assertion. Isolate the growing
+# runtime suite from the system picker/analysis path, on the same installed APK
+# and without clearing persistent state. Each phase must independently succeed.
+timeout 120 adb -s "$serial" shell am instrument -w -r -e orionRuntimePhase core \
+    org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime-core.txt
+grep -Fx 'INSTRUMENTATION_RESULT: ORION_RUNTIME_CORE_OK=1' /tmp/orion-runtime-core.txt
+grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-runtime-core.txt
+timeout 120 adb -s "$serial" shell am instrument -w -r -e orionRuntimePhase research \
+    org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_RESULT: ORION_RUNTIME_OK=1' /tmp/orion-runtime.txt
 grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-runtime.txt
 

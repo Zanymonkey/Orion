@@ -34,11 +34,13 @@ public final class RuntimeSmoke extends Instrumentation {
     private String upgradePhase;
     private String expectedVersion;
     private boolean launcherOnly;
+    private String runtimePhase;
     @Override public void onCreate(Bundle args) {
         super.onCreate(args);
         upgradePhase = args == null ? null : args.getString("orionUpgrade");
         expectedVersion = args == null ? null : args.getString("orionVersion");
         launcherOnly = args != null && "1".equals(args.getString("orionLauncher"));
+        runtimePhase = args == null ? null : args.getString("orionRuntimePhase");
         start();
     }
     private static void check(boolean ok, String message) {
@@ -1016,6 +1018,8 @@ public final class RuntimeSmoke extends Instrumentation {
         Context context = getTargetContext();
         ResearchActivity screen = (ResearchActivity) startActivitySync(
                 ResearchActivity.forSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        byte[] wrong;
+        byte[] csvBytes;
         try {
             boolean verifySelectedUri = android.os.Build.VERSION.SDK_INT >= 35;
             if (verifySelectedUri) {
@@ -1070,10 +1074,13 @@ public final class RuntimeSmoke extends Instrumentation {
                         .append("\",\"open\":100,\"high\":101,\"low\":99,\"close\":100}");
                 csv.append(day).append(",100,101,99,100\n");
             }
-            byte[] wrong = wrongJson.append("]}").toString().getBytes(StandardCharsets.UTF_8);
-            byte[] csvBytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+            wrong = wrongJson.append("]}").toString().getBytes(StandardCharsets.UTF_8);
+            csvBytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+            runtimeStage("twse.wrongJson.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            runtimeStage("twse.wrongJson.awaitStart");
             awaitHistoryImport(screen);
+            runtimeStage("twse.wrongJson.assertStart");
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
                 check(containsText(root, "Historique refusé : la devise")
@@ -1082,18 +1089,26 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Pilot JSON currency mismatch clears actionable results");
             });
+            runtimeStage("twse.wrongJson.assertDone");
+            runtimeStage("twse.wrongCsv.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csvBytes),
                     new ResearchActivity.CsvMetadata("XTAI:2330", "USD", "Synthetic CSV", true, false)));
+            runtimeStage("twse.wrongCsv.awaitStart");
             awaitHistoryImport(screen);
+            runtimeStage("twse.wrongCsv.assertStart");
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
                 check(containsText(root, "Historique refusé : la devise")
                         && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Pilot CSV currency mismatch is refused at import boundary");
             });
+            runtimeStage("twse.wrongCsv.assertDone");
+            runtimeStage("twse.compatibleCsv.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csvBytes),
                     new ResearchActivity.CsvMetadata("XTAI:2330", "TWD", "Synthetic CSV", true, false)));
+            runtimeStage("twse.compatibleCsv.awaitStart");
             awaitHistoryImport(screen);
+            runtimeStage("twse.compatibleCsv.assertStart");
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
                 check(containsText(root, "Backtest historique")
@@ -1101,8 +1116,18 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Compatible adjusted synthetic CSV recovers the local analysis and opt-in widget route");
             });
-            checkFreeHistoryCurrency(wrong, csvBytes);
-        } finally { runOnMainSync(screen::finish); }
+            runtimeStage("twse.compatibleCsv.assertDone");
+        } finally {
+            runtimeStage("twse.finish.start");
+            runOnMainSync(screen::finish);
+            runtimeStage("twse.finish.done");
+        }
+        // Finish the selected-listing screen before launching a separate unselected
+        // ResearchActivity. Do not nest two instances across the real picker lifecycle.
+        waitForIdleSync();
+        runtimeStage("twse.freeCurrency.start");
+        checkFreeHistoryCurrency(wrong, csvBytes);
+        runtimeStage("twse.freeCurrency.done");
     }
 
     private void checkHonHaiHistoryExport() throws Exception {
@@ -1161,13 +1186,17 @@ public final class RuntimeSmoke extends Instrumentation {
     }
 
     private void checkFreeHistoryCurrency(byte[] wrong, byte[] csv) throws Exception {
+        runtimeStage("freeCurrency.parse.start");
         LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
         PriceHistory incompatible = PriceHistory.readCsv(new ByteArrayInputStream(csv),
                 "XTAI:2330", "USD", "Synthetic CSV", false, true, today);
         check(!incompatible.canAssociatePosition(), "Known wrong currency cannot feed a position directly");
+        runtimeStage("freeCurrency.launch.start");
         ResearchActivity screen = (ResearchActivity) startActivitySync(
                 new Intent(getTargetContext(), ResearchActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        runtimeStage("freeCurrency.launch.done");
         try {
+            runtimeStage("freeCurrency.json.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
             awaitHistoryImport(screen);
             runOnMainSync(() -> {
@@ -1178,6 +1207,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Free JSON cannot bypass the known price unit");
             });
+            runtimeStage("freeCurrency.wrongCsv.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
                     new ResearchActivity.CsvMetadata("xtai:2317", "EUR", "Synthetic CSV", false, true)));
             awaitHistoryImport(screen);
@@ -1187,6 +1217,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Free CSV cannot bypass the known unit with lower-case key");
             });
+            runtimeStage("freeCurrency.compatibleCsv.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
                     new ResearchActivity.CsvMetadata("XTAI:2317", "TWD", "Synthetic CSV", true, false)));
             awaitHistoryImport(screen);
@@ -1196,6 +1227,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Free CSV with compatible currency remains usable");
             });
+            runtimeStage("freeCurrency.namedMarket.start");
             PriceHistory namedMarket = PriceHistory.readCsv(new ByteArrayInputStream(csv),
                     "NYSE American:FA", "USD", "Synthetic CSV", false, true, today);
             check(!namedMarket.canAssociatePosition(), "Raw CSV with a named market cannot feed a position");
@@ -1212,6 +1244,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Unsupported position key stays readable without offering association");
             });
+            runtimeStage("freeCurrency.asciiKey.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
                     new ResearchActivity.CsvMetadata("xpar:ef", "EUR", "Synthetic CSV", false, true)));
             awaitHistoryImport(screen);
@@ -5236,6 +5269,12 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void runtimeStage(String stage) {
+        Bundle progress = new Bundle();
+        progress.putString("ORION_RUNTIME_STAGE", stage);
+        sendStatus(0, progress);
+    }
+
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -5252,6 +5291,10 @@ public final class RuntimeSmoke extends Instrumentation {
                 finish(Activity.RESULT_OK, result);
                 return;
             }
+            check(runtimePhase == null || "core".equals(runtimePhase) || "research".equals(runtimePhase),
+                    "Unknown runtime phase");
+            if (!"research".equals(runtimePhase)) {
+            runtimeStage("core");
             // Run cache/layout fixtures before MainActivity schedules its public network refresh.
             checkUi(() -> {
                 checkWidgetRefreshRequest(getTargetContext());
@@ -5478,24 +5521,46 @@ public final class RuntimeSmoke extends Instrumentation {
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);
+            }
+            if ("core".equals(runtimePhase)) {
+                result.putString("ORION_RUNTIME_CORE_OK", "1");
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
+            runtimeStage("research");
             checkPublicFeedJson();
             checkRadarSourceHealth();
             checkRadarCacheRecovery(getTargetContext());
             checkTpexCoverage(getTargetContext());
+            runtimeStage("checkHistoryImport");
             checkHistoryImport();
+            runtimeStage("checkCsvHistoryImport");
             checkCsvHistoryImport();
+            runtimeStage("checkLicensedHistoryFiles");
             checkLicensedHistoryFiles();
+            runtimeStage("checkSyntheticTwseHistoryExport");
             checkSyntheticTwseHistoryExport();
+            runtimeStage("checkHonHaiHistoryExport");
             checkHonHaiHistoryExport();
+            runtimeStage("checkTwseLocalHistory");
             checkTwseLocalHistory();
+            runtimeStage("checkSelectedHistoryFlow");
             checkSelectedHistoryFlow();
+            runtimeStage("checkResearchToOfficialQuote");
             checkResearchToOfficialQuote();
+            runtimeStage("checkAssetSearch");
             checkAssetSearch();
+            runtimeStage("checkLocalRegistry");
             checkLocalRegistry();
+            runtimeStage("checkRegistryImportRecovery");
             checkRegistryImportRecovery();
+            runtimeStage("checkRegistryPickerRecreation");
             checkRegistryPickerRecreation();
+            runtimeStage("checkHistoryPickerRecreation");
             checkHistoryPickerRecreation();
+            runtimeStage("checkCsvMetadataLifecycle");
             checkCsvMetadataLifecycle();
+            runtimeStage("checkExportedTwseRegistry");
             checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());
