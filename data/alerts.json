@@ -1,7 +1,51 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:58:51Z",
+  "updated_at": "2026-12-31T11:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-goldplat-aim-suspension-annual-report",
+      "published_at": "2026-12-31T10:37:00Z",
+      "title": "Goldplat : suspension de cotation annoncée pour le 4 janvier 2027",
+      "summary": "Le 31 décembre, Goldplat, spécialiste de la récupération d'or en Afrique du Sud et au Ghana, annonce ne pas pouvoir publier ses comptes annuels au 30 juin 2026 dans le délai AIM. La cotation sera suspendue le 4 janvier à 07 h 30 GMT jusqu'à publication. Les audits locaux sont presque achevés selon la société, qui vise la mi-janvier pour les comptes consolidés. La perte temporaire de liquidité boursière peut compliquer l'accès au capital.",
+      "priority": "high",
+      "ticker": "AIM:GDP",
+      "sources": [
+        "https://6ix.com/news/annual-report-update-and-suspension-of-trading",
+        "https://www.investegate.co.uk/announcement/rns/goldplat--gdp/annual-report-update-and-suspension-of-trading-/9950776"
+      ],
+      "horizon": "1 à 12 mois",
+      "risks": "Retard supplémentaire, incertitude sur les comptes et immobilisation des titres. Aucun défaut de paiement ni arrêt industriel démontré. Vérifier la publication auditée, l'opinion de l'auditeur et la reprise effective de la cotation."
+    },
+    {
+      "id": "2026-12-31-viviana-gujarat-power-infrastructure-mou",
+      "published_at": "2026-12-31T10:15:00Z",
+      "title": "Viviana Power Tech : protocole d'accord de 10,773 Mds INR pour les réseaux électriques du Gujarat",
+      "summary": "Le 31 décembre, Viviana annonce un protocole d'accord avec le gouvernement du Gujarat couvrant des projets proposés de modernisation des réseaux électriques pour 1 077,3 crores INR (10,773 milliards INR). Les projets concernent notamment l'enfouissement des lignes et le renforcement de la distribution, avec un démarrage envisagé entre 2026 et 2028. Des débouchés conditionnels existent pour les fabricants de câbles, les équipements électriques et l'ingénierie. Il ne s'agit pas de commandes fermes.",
+      "priority": "medium",
+      "ticker": "NSE:VIVIANA",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/VIVIANA_31122026154506_VIVIANA__Intimation_of_MOU_with_Gujarat_Govt_31122026_Final.pdf",
+        "https://bazaarwatch.com/announcement/412628/viviana-power-tech-limited-press-release",
+        "https://bazaarwatch.com/announcement/338835/viviana-power-tech-limited-general-updates"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Autorisations, attribution, financement, marges et délais non confirmés. Des projets peuvent recouper des appels d'offres antérieurs : ne pas ajouter le montant au carnet sans contrôle. Vérifier les contrats définitifs et le calendrier d'exécution."
+    },
+    {
+      "id": "2026-12-31-petronet-lng-renewed-force-majeure-2027",
+      "published_at": "2026-12-31T10:08:00Z",
+      "title": "Petronet LNG : nouvelle déclaration de force majeure et incertitude sur les livraisons de 2027",
+      "summary": "Le 31 décembre, Petronet renouvelle ses notifications de force majeure pour ses méthaniers auprès de QatarEnergy et pour ses acheteurs GAIL, Indian Oil et Bharat Petroleum. Aucun nouveau détail sur les volumes à charger à partir de janvier 2027 n'a été reçu, selon le dépôt réglementaire. Reuters confirme cette annonce et rappelle la réduction d'un tiers des volumes contractuels 2027 annoncée antérieurement. Une pénurie prolongée pourrait renchérir les achats de GNL de remplacement, affecter les industries consommatrices et soutenir la demande d'autres fournisseurs de GNL.",
+      "priority": "high",
+      "ticker": "NSE:PETRONET, NSE:GAIL, NSE:IOC, NSE:BPCL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/PETRONET_31122026153822_CorpDisclforcemajeure31122026sign.pdf",
+        "https://www.marketscreener.com/news/india-s-petronet-renews-force-majeure-on-lng-supplies-as-qatar-disruption-persists-ce7959d9db88f123",
+        "https://bazaarwatch.com/announcement/412606/petronet-lng-limited-general-updates"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Volumes et impacts financiers non quantifiés, durée des perturbations et prix des approvisionnements alternatifs incertains. Vérifier le calendrier de livraison de QatarEnergy, les capacités de regazéification et les mesures de substitution. Aucune nouvelle décision de frappe militaire n'est déduite."
+    },
     {
       "id": "2026-12-31-aimtron-aic-q3-9-1m-orders",
       "published_at": "2026-12-31T09:11:00Z",
@@ -688,48 +732,6 @@
       ],
       "horizon": "1 à 7 ans",
       "risks": "Durée longue, inflation des coûts, exécution, marge, délais et trésorerie. Montant TTC sur sept ans, pas de revenu annuel immédiat; valeur et calendrier révisables. Vérifier démarrage, coûts, avancement, encaissements et marges. Dépôt DART original inaccessible directement, reproduction et presse concordantes."
-    },
-    {
-      "id": "2026-12-30-xcell-373110-late-cytometer-contract-disclosure",
-      "published_at": "2026-12-30T04:35:00Z",
-      "title": "Xcell Therapeutics : publication tardive d'un contrat significatif, risque de gouvernance",
-      "summary": "Le 30 décembre 2026 à 13 h 35 en Corée, Xcell Therapeutics publie tardivement un contrat de fourniture de cytomètre conclu le 4 février 2026, d'un montant de 425 454 545 KRW hors TVA, soit 21,99 % du chiffre d'affaires consolidé 2024. Le matériel revendu a été réceptionné le 9 avril et intégralement payé le 6 mai. La société explique ne pas avoir identifié son obligation de publication. Il ne s'agit donc ni d'une nouvelle commande ni d'un nouvel encaissement. Cette défaillance déclarative est matérielle dans un contexte de fragilité financière : la presse spécialisée rapporte une dépréciation du capital de 85,3 % à fin septembre et le report au 10 mars 2027 du versement prévu d'une augmentation de capital de 4 milliards KRW.",
-      "priority": "medium",
-      "ticker": "KOSDAQ:373110",
-      "sources": [
-        "https://www.bosoop.com/disclosures/20261230900327/",
-        "https://www.hitnews.co.kr/news/articleView.html?idxno=82035"
-      ],
-      "horizon": "3 à 18 mois",
-      "risks": "Fiabilité des publications, liquidité, dilution, dépendance aux levées de fonds. Vérifier les versements effectifs, la réaction de la bourse au retard, les prochains comptes et les ventes récurrentes. Aucun nouveau financement ni sanction n'est établi par ce dépôt. Le document DART original n'a pas été directement accessible ; le texte du dépôt a été consulté via une reproduction."
-    },
-    {
-      "id": "2026-12-30-kr-fss-moneylenders-h1-credit-delinquency",
-      "published_at": "2026-12-30T03:00:00Z",
-      "title": "Corée du Sud : hausse du crédit non bancaire aux ménages vulnérables et des impayés",
-      "summary": "Le 30 décembre, les résultats de l'enquête semestrielle du Financial Supervisory Service, diffusés à midi en Corée, indiquent à fin juin 2026 un encours de 13 909,8 milliards KRW chez les prêteurs enregistrés (+5,9 % en six mois), 758 000 clients (+27 000) et un taux d'impayés de 30 jours ou plus de 10,6 % chez les grands prêteurs (+0,4 point). Le financement des dépenses courantes domine les nouveaux crédits personnels des 30 principaux acteurs (73 %). Signal de fragilité du crédit à risque et de possible pression sur la consommation, les provisions et le refinancement. Le superviseur prévoit un suivi accru.",
-      "priority": "medium",
-      "sources": [
-        "https://www.yna.co.kr/view/AKR20261230090400002",
-        "https://www.newsis.com/view/NISX20261230_0003928951",
-        "https://news.einfomax.co.kr/news/articleView.html?idxno=4451904",
-        "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793168"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Données arrêtées en juin, et segment des prêteurs enregistrés seulement : ne pas extrapoler aux banques ni conclure à une crise systémique. Vérifier les impayés du second semestre, les coûts de financement, les provisions et la consommation. Rapport original non directement accessible ; publications concordantes à midi, un premier article de presse à 11 h 26."
-    },
-    {
-      "id": "2026-12-30-cn-samr-platform-merchant-qualification-standard",
-      "published_at": "2026-12-30T02:00:00Z",
-      "title": "Chine : première norme obligatoire de contrôle des vendeurs sur les plateformes numériques",
-      "summary": "Le 30 décembre 2026 à 10 h à Pékin (03 h en France), le régulateur SAMR annonce la publication de la première norme nationale obligatoire du secteur des plateformes. Elle précise la vérification des vendeurs et de leurs licences, le contrôle continu, l'affichage des qualifications et le traitement des anomalies. Les plateformes de commerce en ligne pourraient supporter des coûts supplémentaires de conformité et de contrôle, avec un avantage relatif possible pour les acteurs déjà équipés et les fournisseurs de solutions de vérification. Il s'agit d'une précision d'obligations existantes, non d'une nouvelle taxe ni d'une interdiction générale.",
-      "priority": "medium",
-      "sources": [
-        "https://www.samr.gov.cn/xw/zj/art/2026/art_8d91529c840b42d387532f5feade1fd5.html",
-        "https://www.thepaper.cn/newsDetail_forward_34812737"
-      ],
-      "horizon": "6–24 mois",
-      "risks": "Date d'entrée en vigueur, texte définitif complet, modalités de sanction, coûts de mise en conformité et impact sur le nombre de vendeurs à vérifier. Exposition potentielle : Alibaba (NYSE:BABA, HKEX:9988), JD.com (NASDAQ:JD, HKEX:9618), PDD Holdings (NASDAQ:PDD) et Meituan (HKEX:3690). Aucun impact chiffré sur les marges n'est établi."
     }
   ]
 }
