@@ -3874,41 +3874,81 @@ public final class RuntimeSmoke extends Instrumentation {
                         TwseDailyQuote.POSITION_SOURCE, hexFixture('a')));
         String header = "日期,證券代號,證券名稱,成交股數,成交金額,開盤價,最高價,最低價,收盤價,漲跌價差,成交筆數\n";
         String row = ",2330,Fictif,10,90,9,10,8,9.5,0,9\n";
-        int[] posts = {0};
-        TwseArchiveRefresh.SessionObserver observer = (c, quote, instant, active) ->
-                PositionSessionNotice.afterArchive(c, quote, instant, active, () -> posts[0]++);
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        // Keep real Android delivery; replace only the external transport and clock.
+        check(manager != null && manager.getActiveNotifications().length == 0,
+                "No notification before local session fixture");
+        if (android.os.Build.VERSION.SDK_INT >= 33)
+            getUiAutomation().grantRuntimePermission(context.getPackageName(),
+                    android.Manifest.permission.POST_NOTIFICATIONS);
+        check(LocalAlertNotifications.allowed(context), "Android notification permission for session fixture");
         try {
             check(book.get(asset.key()) == null, "Position notice fixture initially absent");
             check(TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit()
                     && PositionSessionNotice.disable(context) && book.save(position), "Reset private review fixture");
             check(TwseArchiveRefresh.setEnabled(context, true), "Consent to existing archive");
-            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
-                    header + "1151214" + row, hexFixture('a')), fixed, () -> true, observer);
-            check(posts[0] == 0, "Collection alone never grants review notification consent");
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151214" + row, hexFixture('a')), fixed, () -> true);
+            check(manager.getActiveNotifications().length == 0,
+                    "Collection alone never grants review notification consent");
             check(PositionSessionNotice.enable(context, fixed.instant()), "Independent review consent");
             var next = java.time.Clock.offset(fixed, java.time.Duration.ofDays(1));
-            TwseArchiveRefresh.refresh(context, (url, primary) -> { throw new java.io.IOException("offline"); },
-                    next, () -> true, observer);
-            check(posts[0] == 0, "Failed source does not replay cached session");
+            TwseArchiveJob.collect(context, (url, primary) -> { throw new java.io.IOException("offline"); },
+                    next, () -> true);
+            check(manager.getActiveNotifications().length == 0
+                    && day.toString().equals(PositionSessionNotice.prefs(context).getString("consumed_day", "")),
+                    "Failed source does not replay cached session or consume notice");
+            TwseArchiveJob.collect(context, (url, primary) -> {
+                throw new AssertionError("Cancelled collection must not read transport");
+            }, next, () -> false);
             var later = java.time.Clock.offset(next, java.time.Duration.ofDays(1));
-            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
-                    header + "1151216" + row, hexFixture('b')), later, () -> true, observer);
-            check(posts[0] == 1, "Recovery requests review without price signal");
-            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
-                    header + "1151216" + row, hexFixture('b')), later, () -> true, observer);
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151216" + row, hexFixture('b')), later, () -> true);
+            check(awaitNotifications(manager, 1), "Recovery posts an actual Android local review notice");
+            var delivered = manager.getActiveNotifications()[0];
+            var notice = delivered.getNotification();
+            check("orion_position_review".equals(notice.getChannelId())
+                    && notice.visibility == android.app.Notification.VISIBILITY_SECRET
+                    && notice.publicVersion == null && notice.contentIntent != null
+                    && "ORION".contentEquals(notice.extras.getCharSequence(android.app.Notification.EXTRA_TITLE))
+                    && "Une vérification locale est disponible.".contentEquals(
+                            notice.extras.getCharSequence(android.app.Notification.EXTRA_TEXT)),
+                    "Locked screen and notification payload never expose price, title or position");
+            check(day.plusDays(2).toString().equals(
+                    PositionSessionNotice.prefs(context).getString("consumed_day", "")),
+                    "New session cursor is persisted before delivery");
+            manager.cancel(delivered.getId());
+            check(awaitNotifications(manager, 0), "Dismiss local notice before duplicate checks");
+            TwseArchiveJob.collect(context, (url, primary) -> {
+                throw new AssertionError("Duplicate session must not read transport");
+            }, later, () -> true);
             var retained = TwseQuoteCache.history(TwseQuoteActivity.cachePrefs(context).getAll().get("history:2330"),
                     "2330", day.plusDays(2));
             PositionSessionNotice.afterArchive(context, retained.get(retained.size()-1).quote(), later.instant(),
-                    () -> true, () -> posts[0]++);
-            check(posts[0] == 1 && position.equals(new PositionBook(context).get(asset.key())),
+                    () -> true);
+            check(manager.getActiveNotifications().length == 0
+                    && position.equals(new PositionBook(context).get(asset.key())),
                     "Persisted deduplication and no change to position");
             check(book.sessionReview(position, later.instant()) != null && book.widgetSummary(later.instant()).contains("0 stop"),
                     "New session blocks stale threshold in widget");
-            check(PositionSessionNotice.disable(context), "Revoke local notice");
-            var last = java.time.Clock.offset(later, java.time.Duration.ofDays(1));
-            TwseArchiveRefresh.refresh(context, (url, primary) -> new TwseQuoteActivity.Csv(
-                    header + "1151217" + row, hexFixture('c')), last, () -> true, observer);
-            check(posts[0] == 1 && position.equals(book.get(asset.key())), "Revocation does not change archive or position");
+            var staleDay = java.time.Clock.offset(later, java.time.Duration.ofDays(1));
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151216" + row, hexFixture('b')), staleDay, () -> true);
+            check(manager.getActiveNotifications().length == 0
+                    && day.plusDays(2).toString().equals(
+                            PositionSessionNotice.prefs(context).getString("consumed_day", "")),
+                    "A stale source cannot create a new notice or advance its cursor");
+            var recovered = java.time.Clock.offset(staleDay, java.time.Duration.ofDays(1));
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151218" + row, hexFixture('c')), recovered, () -> true);
+            check(awaitNotifications(manager, 1), "Next valid session after stale response posts once");
+            check(PositionSessionNotice.disable(context) && awaitNotifications(manager, 0),
+                    "Revoking consent removes actual Android notice");
+            var last = java.time.Clock.offset(recovered, java.time.Duration.ofDays(3));
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151221" + row, hexFixture('d')), last, () -> true);
+            check(manager.getActiveNotifications().length == 0 && position.equals(book.get(asset.key())),
+                    "Revocation does not change archive or position");
         } finally {
             check(PositionSessionNotice.disable(context) && book.remove(asset.key())
                     && TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit(), "Clean private review fixture");
