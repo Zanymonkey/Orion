@@ -142,9 +142,10 @@ jobs:
       - name: Prepare unsigned release (not distributed)
         run: |
           python3 -B android/tests/sign-first-check.py
+          python3 -B android/tests/update-mac-check.py
           python3 -B android/tests/prepare-release-check.py
           python3 -B android/tests/verify-apk-update-check.py
-          python3 -B android/prepare-release.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" --source-commit "$GITHUB_SHA" --version-code 7 --output "$RUNNER_TEMP/orion-release-unsigned.apk"
+          python3 -B android/prepare-release.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" --source-commit "$GITHUB_SHA" --version-code 8 --output "$RUNNER_TEMP/orion-release-unsigned.apk"
       - name: Rehearse release signing with a disposable key (not distributed)
         run: |
           mkdir -m 700 "$RUNNER_TEMP/orion-release-install"
@@ -215,18 +216,19 @@ jobs:
           sha256sum --check --strict "$RUNNER_TEMP/orion-debug.sha256"
           export ORION_CI_RELEASE_FIXTURE="$RUNNER_TEMP/orion-release-install/signed.apk"
           bash android/tests/emulator-smoke.sh
-      - name: Stage unsigned Android code 7 package for first local signature
-        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-7' && github.repository == 'Zanymonkey/Orion'
+      - name: Stage unsigned Android code 8 update for an existing local key
+        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-8' && github.repository == 'Zanymonkey/Orion'
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/orion-7-mac"
+          out="$RUNNER_TEMP/orion-8-mac"
           mkdir -m 700 "$out" "$out/tests"
-          install -m 600 "$RUNNER_TEMP/orion-release-unsigned.apk" "$out/ORION-7-unsigned.apk"
-          cp android/sign-first-mac.py android/verify-distribution.py android/verify-release-payload.py "$out/"
+          install -m 600 "$RUNNER_TEMP/orion-release-unsigned.apk" "$out/ORION-8-unsigned.apk"
+          cp android/update-mac.py "$out/__main__.py"
+          cp android/verify-distribution.py android/verify-release-payload.py "$out/"
           cp android/tests/verify-apk-update.py "$out/tests/"
-          cp docs/android-v1-7.md "$out/NOTICE.md"
+          cp docs/android-v1-8.md "$out/NOTICE.md"
           printf '%s\n' "$GITHUB_SHA" > "$out/source.txt"
-          echo "ORION_UNSIGNED_SHA256=$(sha256sum "$out/ORION-7-unsigned.apk" | cut -d ' ' -f1)"
+          echo "ORION_UNSIGNED_SHA256=$(sha256sum "$out/ORION-8-unsigned.apk" | cut -d ' ' -f1)"
       - name: Discard temporary release APKs
         if: always()
         run: |
@@ -240,10 +242,10 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Save unsigned package only after both emulator checks
-        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-7' && github.repository == 'Zanymonkey/Orion'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-8' && github.repository == 'Zanymonkey/Orion'
         uses: actions/upload-artifact@v4
         with:
-          name: orion-7-mac-unsigned
-          path: ${{ runner.temp }}/orion-7-mac/
+          name: orion-8-mac-unsigned
+          path: ${{ runner.temp }}/orion-8-mac/
           if-no-files-found: error
           retention-days: 7
