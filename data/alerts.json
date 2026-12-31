@@ -1,7 +1,53 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:58:53Z",
+  "updated_at": "2026-12-31T15:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
+      "published_at": "2026-12-31T15:00:00Z",
+      "title": "Rezolve Ai : croissance 2026 forte, mais estimation de chiffre d'affaires sous l'ancien objectif",
+      "summary": "Le 31 décembre à 10 h ET, Rezolve Ai estime son chiffre d'affaires 2026 à environ 300 M USD contre 46,8 M USD en 2025, mais 16,7 % sous l'objectif de 360 M USD réaffirmé plus tôt en 2026. L'ARR de sortie est estimé à environ 500 M USD contre 232,8 M USD fin 2025; ce n'est pas le chiffre d'affaires comptabilisé. Le groupe réitère les économies annualisées de 42 M USD et l'objectif d'EBITDA ajusté positif en juin 2027, déjà annoncés le 15 décembre, ainsi que l'absence de besoin anticipé de levée pour financer les opérations 2027. Signal mixte: expansion commerciale et baisse des coûts, mais risque d'exécution et de conversion en trésorerie. Les deux estimations de fin d'année sont provisoires.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RZLV",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428861/0/en/rezolve-ai-expects-exit-arr-of-approximately-500-million-as-2026-revenue-grows-more-than-sixfold-positioning-company-for-profitable-growth-in-2027.html",
+        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526291046/rzlv-ex99_1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526503392/rzlv-ex99_1.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Estimations non auditées, intégration des acquisitions, recouvrement client, endettement et dilution éventuelle. Vérifier les comptes annuels, croissance organique, marges, flux de trésorerie, définition de l'ARR et perspectives 2027 annoncées pour janvier; EBITDA ajusté positif ne signifie pas flux de trésorerie positif."
+    },
+    {
+      "id": "2026-12-31-gety-chapter11-confirmation",
+      "published_at": "2026-12-31T14:19:00Z",
+      "title": "Getty Images : approbation judiciaire du plan de restructuration et annulation prévue des actions existantes",
+      "summary": "Le 31 décembre à 09 h 19 ET, Getty Images annonce l'approbation judiciaire de son plan Chapter 11 (ordonnance du 30 décembre), avec sortie attendue début janvier 2027. Le plan prévoit un apport en fonds propres pouvant atteindre 533 M USD (incluant certains financements et conversions de dette selon les modalités antérieures), une réduction de dette et un règlement des passifs juridiques. L'amélioration potentielle de la solvabilité opérationnelle ne bénéficie pas aux actions existantes : le plan prévoit leur annulation sans distribution et la détention du capital réorganisé par les sponsors. Les obligations non garanties doivent être remboursées partiellement, pour environ 170,2 M USD au total selon les résultats T3.",
+      "priority": "high",
+      "ticker": "OTCPK:GETY",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428852/0/en/getty-images-receives-court-approval-of-restructuring-plan-with-emergence-expected-in-early-january-2027.html",
+        "https://gettyimages.gcs-web.com/news-releases/news-release-details/getty-images-reports-third-quarter-2026-results",
+        "https://elevenflo.com/cases/getty-images-holdings-inc-20702",
+        "https://restructuring.ra.kroll.com/GettyImages/"
+      ],
+      "horizon": "Immédiat à 24 mois",
+      "risks": "Annulation sans récupération des actions existantes lors de la prise d'effet, pertes des créanciers non garantis, conditions de sortie et éventuels recours. Vérifier le Form 8-K, la date d'effet et les modalités finales de distribution. L'approbation n'est pas encore la sortie effective du Chapter 11."
+    },
+    {
+      "id": "2026-12-31-lib-freedom1-first-financing-tranche",
+      "published_at": "2026-12-31T14:02:00Z",
+      "title": "LibertyStream : première tranche de 2,091 M CAD pour le projet de lithium Freedom 1",
+      "summary": "Le 31 décembre à 09 h 02 ET, LibertyStream annonce la clôture le 30 décembre d'une première tranche brute de 2,091 M CAD sur un placement visé de 5 M CAD, soit 261 375 bons spéciaux. Les fonds doivent financer les travaux du futur site commercial Freedom 1 au Texas et les besoins courants. Le financement partiel converge avec l'accord d'enlèvement Mercuria annoncé le 17 décembre, pouvant porter sur 50 500 tonnes d'équivalent carbonate de lithium sur plusieurs années, options incluses et sous réserve de capacité industrielle. Le procédé vise la valorisation des eaux de production pétrolière, avec débouchés possibles pour le traitement des eaux et les équipements d'extraction directe du lithium.",
+      "priority": "medium",
+      "ticker": "TSXV:LIB",
+      "sources": [
+        "https://finance.yahoo.com/markets/stocks/articles/libertystream-announces-closing-first-tranche-140200284.html",
+        "https://libertystream.com/wp-content/uploads/2026/12/LibertyStream-2026-12-21-Financing-and-Warrant-Amendments.pdf",
+        "https://www.otcmarkets.com/filing/html?guid=RAsXk66gqf4r7ch&id=19989083"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Financement incomplet, dilution liée aux bons, passage à l'échelle, coûts et prix du lithium. Aucun chiffre d'affaires opérationnel sur les neuf premiers mois 2026 selon le S-1/A. Vérifier les tranches suivantes, le financement intégral, les performances du procédé et la mise en service; le volume optionnel n'est pas une vente ferme."
+    },
     {
       "id": "2026-12-31-in-waaree-chikhli-relocation-complete",
       "published_at": "2026-12-31T13:00:00Z",
@@ -689,48 +735,6 @@
       ],
       "horizon": "6 à 18 mois",
       "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
-    },
-    {
-      "id": "2026-12-30-es-december-flash-cpi-disinflation",
-      "published_at": "2026-12-30T08:00:00Z",
-      "title": "Espagne : net ralentissement de l'inflation, mais stabilité de l'inflation sous-jacente",
-      "summary": "L'INE publie son estimation avancée de décembre : IPC annuel 3,5 % contre 4,0 % en novembre ; IPCH 3,4 % contre 4,1 % ; inflation sous-jacente nationale inchangée à 2,6 %. Les carburants expliquent une grande partie de la baisse. Signal de détente des pressions énergétiques susceptible d'alléger les coûts de transport et de soutenir la consommation ; effet possible sur les anticipations de taux et les obligations en euros, sans préjuger d'une décision BCE.",
-      "priority": "medium",
-      "sources": [
-        "https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm",
-        "https://www.europapress.es/economia/macroeconomia-00338/noticia-ipc-modera-cinco-decimas-diciembre-cierra-ano-35-bajada-carburantes-20261230090126.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Estimation provisoire à confirmer en janvier 2027 ; inflation sous-jacente persistante ; rebond possible de l'énergie. Vérifier les chiffres harmonisés des autres pays et de la zone euro, les salaires et les décisions BCE."
-    },
-    {
-      "id": "2026-12-30-hoc-monte-do-carmo-fid-delay",
-      "published_at": "2026-12-30T07:00:00Z",
-      "title": "Hochschild Mining : décision d'investissement Monte do Carmo reportée",
-      "summary": "L'annonce RNS du 30 décembre repousse la décision finale d'investissement de fin 2026 au S2 2027. Le projet aurifère brésilien vise 70 000 à 90 000 onces par an pendant plus de 15 ans, pour un investissement initial estimé à 400 M USD (+/-10 %). L'ingénierie détaillée se poursuit; dépenses 2027 limitées. Le report préserve la flexibilité financière mais décale le calendrier potentiel de production et de commandes industrielles.",
-      "priority": "medium",
-      "ticker": "LSE:HOC",
-      "sources": [
-        "https://www.lse.co.uk/rns/HOC/monte-do-carmo-project-update-ot2r6vojowa9o1t.html",
-        "https://kalkinemedia.com/uk/news/announcements/hochschild-mining-postpones-final-investment-decision-for-monte-do-carmo-to-h2-2027"
-      ],
-      "horizon": "1 à 5 ans",
-      "risks": "Coûts définitifs, cours de l'or, renouvellement du permis d'installation et arbitrage avec Royropata. Vérifier les devis fournisseurs et la décision finale au S2 2027. Aucune construction définitive approuvée."
-    },
-    {
-      "id": "2026-12-30-omi-anza-pepas-permitting-limonero",
-      "published_at": "2026-12-30T07:00:00Z",
-      "title": "Orosur Mining : dépôt du plan minier Pepas et nouveaux forages à Limonero",
-      "summary": "Le 30 décembre, Orosur annonce le dépôt du plan de travaux Pepas auprès de l'autorité minière colombienne, sur un scénario de 500 t/jour et 20 000 à 25 000 onces d'or annuelles pendant dix ans. À Limonero, LIM002 recoupe 74,45 m à 1,03 g/t Au, sur longueur forée. L'étude environnementale démarre et une évaluation économique préliminaire est visée avant fin T2 2027. Le passage vers les autorisations et de nouveaux indices minéralisés accroît les perspectives de développement, sans établir de rentabilité.",
-      "priority": "medium",
-      "ticker": "AIM:OMI / TSXV:OMI",
-      "sources": [
-        "https://www.newsfile-prod.tmx.cloud/release/330518/Orosur-Minings-Anza-Limonero-Drilling-Showing-Promise",
-        "https://www.stockwatch.com/News/Item/Z-C%21OMI-3896969/C/OMI",
-        "https://www.investegate.co.uk/announcement/rns/orosur-mining-inc--omi/anz-limonero-drilling-showing-promise-/9947444"
-      ],
-      "horizon": "1 à 5 ans",
-      "risks": "Seulement deux forages Limonero, épaisseurs vraies inconnues, financement et dilution, permis environnementaux, acceptabilité locale, traitement du minerai et continuité d'exploitation dépendante du financement. Vérifier l'évaluation économique et les résultats des forages."
     }
   ]
 }

@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.view.View;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -49,24 +48,23 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         root.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
         root.setPadding(padding, padding, padding, padding);
-        root.setBackgroundColor(0xff101b2c);
+        root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
-        label(root, "Alertes publiques ORION").setTextSize(23);
-        Button refresh = new Button(this);
-        refresh.setText("Actualiser le bulletin");
+        LinearLayout bar = OrionUi.add(root, OrionUi.box(this, true), 0);
+        OrionUi.fill(bar, OrionUi.text(this, "Alertes", 24, OrionUi.WHITE, true));
+        Button refresh = OrionUi.button(this, "Actualiser le bulletin");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        root.addView(refresh);
-        label(root, "Actualisation ponctuelle du bulletin ; ne modifie pas les notifications automatiques.");
+        bar.addView(refresh, OrionUi.WRAP, OrionUi.WRAP);
+        label(root, "Actualités publiques · La priorité indique l’urgence de lecture.");
         notificationStatus = label(root, "");
-        Button home = new Button(this);
-        home.setText("Accueil ORION · réglages des notifications");
-        home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+        Button home = OrionUi.button(this, "Accueil ORION · réglages des notifications");
+        home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("orion_page", HomeDashboard.SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        root.addView(home);
+        LinearLayout options = OrionUi.fold(root, "Options du bulletin");
+        label(options, "Actualisation ponctuelle du bulletin. Les notifications ne changent pas.");
+        OrionUi.add(options, home, 8);
         search = new EditText(this);
-        search.setHint("Filtrer titres, résumés et codes");
-        search.setTextColor(Color.WHITE);
-        search.setHintTextColor(0xffaebdcc);
+        search.setHint("Actif, secteur ou région");
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(RadarHeadlineSearch.MAX_QUERY)});
@@ -76,13 +74,14 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         search.setSaveEnabled(false);
         root.setFocusableInTouchMode(true);
         root.requestFocus();
-        root.addView(search);
+        OrionUi.input(search);
+        OrionUi.add(root, search, 12);
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = PublicAlertInbox.prefs(this);
         notificationPrefs = LocalAlertNotifications.settings(this);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { render(); }
@@ -161,52 +160,48 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         }
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
         var results = filter.select(bulletin.entries(), PublicAlertInbox.Entry::title,
-                e -> e.summary() + " " + String.join(" ", e.hints()));
+                e -> e.summary() + " " + String.join(" ", e.hints()) + " " + e.brief().tags());
         if (filter.active()) {
             label(entries, results.total() + " résultat(s) sur " + bulletin.entries().size() + " alertes en cache local.");
             if (results.total() == 0) label(entries, "Aucune alerte correspondant à ce filtre dans la copie locale.");
         }
         for (PublicAlertInbox.Entry e : results.visible()) {
-            String priority;
-            switch (e.priority()) {
-                case "high": priority = "Priorité élevée"; break;
-                case "medium": priority = "Priorité moyenne"; break;
-                case "low": priority = "Priorité faible"; break;
-                default: priority = "Priorité non précisée";
+            LinearLayout card = InvestmentCard.event(entries, e);
+            if (!e.summary().isEmpty() || !e.brief().risks().isEmpty()) {
+                LinearLayout context = OrionUi.fold(card, "Contexte et risques");
+                if (!e.summary().isEmpty()) label(context, e.summary());
+                if (!e.brief().risks().isEmpty()) label(context, e.brief().risks());
             }
-            label(entries, "\n" + e.title()).setTextSize(18);
-            label(entries, priority + " · Publiée " + e.date());
-            if (!e.summary().isEmpty()) label(entries, e.summary());
             for (String hint : e.hints()) {
-                Button verify = new Button(this);
-                verify.setText(VERIFY_PREFIX + hint);
+                Button verify = OrionUi.button(this, VERIFY_PREFIX + hint);
                 verify.setOnClickListener(v -> startActivity(AssetSearchActivity.forAlertHint(this, hint)));
-                entries.addView(verify);
+                card.addView(verify);
             }
-            if (!e.sources().isEmpty()) addSources(e);
+            if (!e.sources().isEmpty()) addSources(card, e);
         }
     }
 
     private static String freshnessText(PublicAlertInbox.Bulletin bulletin, Instant now) {
-        return "Dernier bulletin enregistré : " + WidgetStatus.freshness(bulletin.date().toString(), now, 48);
+        return "Dernier bulletin enregistré : " + (WidgetStatus.freshness(bulletin.date().toString(), now, 48)
+                .startsWith("Périmé") ? "Périmé · " : "Daté du ") + OrionUi.local(bulletin.date());
     }
 
-    private void addSources(PublicAlertInbox.Entry alert) {
+    private void addSources(LinearLayout card, PublicAlertInbox.Entry alert) {
         String title = SOURCES_PREFIX + alert.sources().size();
-        Button toggle = new Button(this);
+        Button toggle = OrionUi.button(this, "");
         toggle.setAllCaps(false);
         toggle.setText(title);
         // Distinguish repeated identical buttons for screen-reader navigation.
         toggle.setContentDescription(title + " · " + alert.title());
-        entries.addView(toggle);
+        card.addView(toggle);
         LinearLayout links = new LinearLayout(this);
         links.setOrientation(LinearLayout.VERTICAL);
         links.setVisibility(View.GONE);
-        entries.addView(links);
+        card.addView(links);
         label(links, "Liens du bulletin, non vérifiés ici. Ouverture externe.");
         int number = 0;
         for (AlertSourceLink source : alert.sources()) {
-            Button open = new Button(this);
+            Button open = OrionUi.button(this, "");
             open.setAllCaps(false);
             open.setText("Source " + ++number + " · " + source.host());
             open.setOnClickListener(v -> openSource(source));
@@ -234,10 +229,14 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
 
     private TextView label(LinearLayout parent, String text) {
         TextView view = new TextView(this);
-        view.setTextColor(Color.WHITE);
-        view.setTextSize(16);
-        view.setText(text);
-        parent.addView(view);
+        boolean headline = text.startsWith("\n");
+        OrionUi.type(view, 14, headline ? OrionUi.WHITE : OrionUi.SOFT, headline);
+        view.setText(headline ? text.substring(1) : text);
+        if (headline) {
+            view.setBackground(OrionUi.shape(this, OrionUi.SURFACE, 14, 0));
+            OrionUi.pad(view, 14, 14);
+        }
+        OrionUi.add(parent, view, headline ? 18 : 8);
         return view;
     }
 }

@@ -2528,6 +2528,8 @@ public final class RuntimeSmoke extends Instrumentation {
             waitForForeground(ui, context.getPackageName()::equals, "ORION visible before asking to pin");
             checkUi(() -> {
                 View content = pinScreen.getWindow().getDecorView();
+                View settings = DashboardCheck.action(content, HomeDashboard.SETTINGS);
+                check(settings != null && settings.performClick(), "Open the widget controls from the dashboard");
                 android.widget.Button pin = findButton(content, MainActivity.PIN_WIDGET_LABEL);
                 check(pin != null && pin.isShown() && pin.performClick(), "Request pin from the real ORION button");
             });
@@ -3260,6 +3262,9 @@ public final class RuntimeSmoke extends Instrumentation {
             JSONObject latestA = alertFixture("fixture-a", now, "Priorité fictive A")
                     .put("published_at", now.toString().replace("Z", "+00:00"))
                     .put("ticker", "XPAR:ef, XBRU:EF, XPAR:ef")
+                    .put("asset_type", "Action").put("sector", "Secteur fictif").put("region", "Zone fictive")
+                    .put("upside", "Contrat fictif").put("downside", "Risque fictif")
+                    .put("risks", "Détail du risque fictif").put("horizon", "12 mois")
                     .put("sources", new org.json.JSONArray()
                             .put("http://not-https.example/page")
                             .put("https://readable.example@other.example/page")
@@ -3461,6 +3466,10 @@ public final class RuntimeSmoke extends Instrumentation {
                     "https://news.example/evil" + new String(new char[2048]).replace('\0', 'x')}) {
                 check(AlertSourceLink.parse(bad) == null, "Unsupported optional link ignored");
             }
+            check(saved.entries().get(0).brief().tags().contains("Secteur fictif")
+                            && saved.entries().get(0).brief().horizon().equals("12 mois")
+                            && saved.entries().get(1).brief().tags().isEmpty(),
+                    "Optional context round-trips with legacy alerts");
             check(saved.entries().get(0).sources().size() == 3
                             && saved.entries().get(0).sources().get(1).url().equals("https://news.example/fixture-b")
                             && saved.entries().get(0).sources().get(2).host().equals("other.example")
@@ -3471,6 +3480,9 @@ public final class RuntimeSmoke extends Instrumentation {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
+                check(containsShownText(root, "Contrat fictif") && containsShownText(root, "Risque fictif")
+                                && containsShownText(root, "Zone fictive") && !containsShownText(root, "Détail du risque fictif"),
+                        "Investment context is visible without the long commentary");
                 check(containsText(root, "Priorité fictive A") && containsText(root, "Priorité fictive B")
                                 && containsText(root, "Niveau moyen fictif") && containsText(root, "Première alerte fictive"),
                         "The native bulletin retains priority and non-priority entries");
@@ -4200,6 +4212,9 @@ public final class RuntimeSmoke extends Instrumentation {
                                 var analysis = findButton(screen, "Analyser un historique autorisé pour ce code");
                                 check(field != null && field.getText().length() == 0 && !analysis.isEnabled(),
                                         "Widget does not preselect or fetch a quote");
+                                check(findButton(screen, "Choisir un titre de Taïwan").performClick()
+                                                && findButton(screen, "Archives et collecte").performClick(),
+                                        "Open selection and archive controls without changing storage");
                                 String[] labels = {"TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"};
                                 String[] codes = {"2330", "2317", "2454"};
                                 for (int index = 0; index < codes.length; index++) {
@@ -4976,6 +4991,13 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !containsText(content, "NOT_CACHED_FIXTURE_BODY")
                         && findButton(content, "Lien externe · example.org") != null,
                         "Native radar renders dated retained copy and external link without network");
+                check(!containsShownText(content, "État détaillé des sources du radar")
+                                && containsShownText(content, "Titres conservés d’un contrôle antérieur")
+                                && findButton(content, "Détails des sources").performClick()
+                                && containsShownText(content, "État détaillé des sources du radar")
+                                && findButton(content, "Masquer les détails").performClick()
+                                && !containsShownText(content, "État détaillé des sources du radar"),
+                        "Radar keeps warnings visible when toggling technical source details");
                 android.widget.EditText field = radarSearchField(content);
                 check(field != null, "Offline radar search field available");
                 check(!field.isSaveEnabled(), "Local radar search must not save view state");
@@ -5335,7 +5357,33 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> {
                 try {
                     View content = a.getWindow().getDecorView();
-                    check(containsText(content, "ORION"), "Activity title");
+                    check(containsShownText(content, "ORION"), "Activity title");
+                    check(containsShownText(content, "Fil du radar") && containsShownText(content, "Positions")
+                                    && containsShownText(content, "Analyse") && containsShownText(content, "Alertes")
+                                    && !containsShownText(content, "État détaillé des sources du radar")
+                                    && !containsShownText(content, MainActivity.NOTIFICATION_RETRY_LABEL),
+                            "Dashboard opens on news and actions, keeping raw diagnostics and settings out of the way");
+                    MainActivity dashboard = (MainActivity) a;
+                    Instant sampleTime = Instant.parse("2026-02-04T16:21:00Z");
+                    var sample = DashboardCheck.sample(sampleTime);
+                    dashboard.renderAt(sampleTime, sample);
+                    check(containsShownText(content, "4/5 sources") && containsShownText(content, "Contrôle partiel")
+                                    && containsShownText(content, "500") && containsShownText(content, "Semi-conducteurs"),
+                            "Native dashboard renders the validated title count and the partial check");
+                    DashboardCheck.checkInsets(a);
+                    CardCheck.run(a);
+                    dashboard.renderAt(sampleTime.plusSeconds(10801), sample);
+                    check(containsShownText(content, "Copie périmée") && containsShownText(content, "Contrôle périmé")
+                                    && !containsShownText(content, "4/5 sources"),
+                            "Stale counts are never reported as current coverage");
+                    dashboard.renderAt(sampleTime.minusSeconds(301), sample);
+                    check(!containsShownText(content, "Semi-conducteurs") && containsShownText(content, "Titres indisponibles"),
+                            "Future copies disappear from the home feed");
+                    dashboard.renderAt(sampleTime, sample);
+                    View health = DashboardCheck.action(content, HomeDashboard.SOURCES);
+                    check(health != null && health.performClick()
+                                    && containsShownText(content, "État détaillé des sources du radar"),
+                            "One tap reaches the complete diagnostics");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
                     check(containsText(content, "État détaillé des sources du radar"), "Source health visible");
                     android.content.SharedPreferences radarCache =
@@ -5379,6 +5427,12 @@ public final class RuntimeSmoke extends Instrumentation {
                     home.renderAt(observed, fixture);
                     check(containsText(content, "Flux : Daté du"), "Home recovers valid local bulletin");
                     home.renderAt(Instant.now(), radarCache.getAll());
+                    check(findButton(content, "Accueil").performClick() && containsShownText(content, "Fil du radar")
+                            && !containsShownText(content, "État détaillé des sources du radar"), "Return to home");
+                    View options = DashboardCheck.action(content, HomeDashboard.SETTINGS);
+                    check(options != null && options.performClick()
+                            && containsShownText(content, MainActivity.NOTIFICATION_SETTINGS_LABEL),
+                            "One tap reaches the notification and widget preferences");
                     // Pure synthetic display snapshots, no automatic collection opt-in or reservation.
                     var archiveBefore = TwseArchiveRefresh.prefs(a).getAll();
                     Instant taipeiMidnight = Instant.parse("2026-01-05T16:00:00Z");
@@ -5386,7 +5440,12 @@ public final class RuntimeSmoke extends Instrumentation {
                             TwseArchiveStatus.ENABLED, true, TwseArchiveStatus.ATTEMPT, "2026-01-06",
                             TwseArchiveStatus.RESULT, "2");
                     CheckBox archiveOption = findOption(content, TwseArchiveRefresh.LABEL);
-                    check(archiveOption != null, "Automatic descriptive collection option is visible");
+                    check(archiveOption != null && !archiveOption.isShown()
+                                    && findButton(content, "Collecte TWSE").performClick() && archiveOption.isShown(),
+                            "Deliberately open the automatic descriptive collection option");
+                    check(findButton(content, "Dépannage des notifications").performClick()
+                                    && findButton(content, "Contenu du widget").performClick(),
+                            "Open the separate preference sections without changing consent");
                     home.renderTwseArchiveAt(taipeiMidnight, archiveFixture);
                     check(archiveOption.isChecked() && containsText(content, "Deux historiques confirmés"),
                             "Home confirms the attempt only on a compatible Taipei date");
@@ -5582,7 +5641,9 @@ public final class RuntimeSmoke extends Instrumentation {
                 check(containsText(research.getWindow().getDecorView(), "Importer un CSV de cours"),
                         "Native CSV file picker entry point");
                 android.widget.Button share = findButton(research.getWindow().getDecorView(), "Afficher le résumé de cette analyse dans le widget");
-                check(share != null && !share.isEnabled(), "No sharing before successful eligible import");
+                check(share != null && !share.isEnabled() && !share.isShown()
+                                && findButton(research.getWindow().getDecorView(), "Options du widget").performClick()
+                                && share.isShown() && !share.isEnabled(), "Opening widget settings never enables sharing");
                 android.widget.Button clear = findButton(research.getWindow().getDecorView(), "Masquer le résumé Stratégies du widget");
                 check(clear != null && clear.isEnabled(), "Revocation available without import");
                 research.finish();

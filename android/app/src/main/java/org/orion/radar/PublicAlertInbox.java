@@ -23,8 +23,32 @@ final class PublicAlertInbox {
     // The existing transport byte ceiling still applies before JSON parsing.
     private static final int WIRE_LIMIT = 256;
 
+    // Optional editorial context is never consumed by notifications, prices or position logic.
+    record Brief(String kind, String sector, String region, String horizon, String upside,
+                 String downside, String risks) {
+        private static String value(JSONObject item, String name, int size) {
+            Object value = item.opt(name);
+            if (!(value instanceof String text) || text.length() > 4096) return "";
+            return WidgetStatus.clean(text, size);
+        }
+        static Brief read(JSONObject item) {
+            return new Brief(value(item, "asset_type", 34), value(item, "sector", 46),
+                    value(item, "region", 50), value(item, "horizon", 64),
+                    value(item, "upside", 160), value(item, "downside", 160), value(item, "risks", 600));
+        }
+        void write(JSONObject item) throws JSONException {
+            item.put("asset_type", kind).put("sector", sector).put("region", region).put("horizon", horizon)
+                    .put("upside", upside).put("downside", downside).put("risks", risks);
+        }
+        String tags() {
+            List<String> tags = new ArrayList<>();
+            for (String value : new String[]{kind, sector, region}) if (!value.isEmpty()) tags.add(value);
+            return String.join("  /  ", tags);
+        }
+    }
+
     record Entry(String id, Instant date, String priority, String title, String summary,
-                 List<String> hints, List<AlertSourceLink> sources) {}
+                 List<String> hints, List<AlertSourceLink> sources, Brief brief) {}
     record Bulletin(Instant date, List<Entry> entries) {}
     private PublicAlertInbox() {}
 
@@ -52,7 +76,7 @@ final class PublicAlertInbox {
             if (!priority.equals("high") && !priority.equals("medium") && !priority.equals("low")) priority = "";
             ordered.add(new Entry(id, published, priority, title,
                     WidgetStatus.clean(item.optString("summary", ""), 600),
-                    AlertSecurityHints.parse(item.opt("ticker")), sources(item.optJSONArray("sources"))));
+                    AlertSecurityHints.parse(item.opt("ticker")), sources(item.optJSONArray("sources")), Brief.read(item)));
         }
         return new Bulletin(date, AlertPolicy.uniqueNewest(ordered, Entry::id, Entry::date, CACHE_LIMIT));
     }
@@ -75,6 +99,7 @@ final class PublicAlertInbox {
             JSONObject item = new JSONObject().put("id", e.id())
                     .put("published_at", e.date().toString()).put("priority", e.priority())
                     .put("title", e.title()).put("summary", e.summary());
+            e.brief().write(item);
             if (!e.hints().isEmpty()) item.put("ticker", String.join(", ", e.hints()));
             if (!e.sources().isEmpty()) {
                 JSONArray sources = new JSONArray();

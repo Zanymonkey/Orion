@@ -98,6 +98,9 @@ public final class ResearchActivity extends Activity {
     static final String AUDIT_CLOSE = "Replier la vérification";
     private Button assessPosition;
     private PriceHistory importedHistory;
+    private PriceResearch.Analysis displayedAnalysis;
+    private LinearLayout brief, fullReport;
+    private Button reportToggle;
     private Button shareSummary;
     private String widgetSnapshot = "";
     private static final String EXPECTED_SYMBOL = "org.orion.radar.expected_symbol";
@@ -127,12 +130,22 @@ public final class ResearchActivity extends Activity {
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, padding, padding, padding);
         TextView heading = new TextView(this);
-        heading.setText("Analyse technique locale");
-        heading.setTextSize(24);
+        heading.setText("Analyse");
+        OrionUi.type(heading, 24, OrionUi.WHITE, true);
         content.addView(heading);
+        brief = OrionUi.add(content, OrionUi.box(this, false), 0);
+        fullReport = OrionUi.box(this, false);
+        reportToggle = OrionUi.button(this, "Rapport complet");
+        reportToggle.setVisibility(android.view.View.GONE);
+        reportToggle.setOnClickListener(v -> {
+            if (invalidateErasedLocalAnalysis()) return;
+            boolean open = fullReport.getVisibility() == android.view.View.VISIBLE;
+            fullReport.setVisibility(open ? android.view.View.GONE : android.view.View.VISIBLE);
+            reportToggle.setText(open ? "Rapport complet" : "Masquer le rapport");
+        });
         TextView instructions = new TextView(this);
-        instructions.setText("Choisissez un historique OHLC JSON ou CSV dont vous êtes autorisé à utiliser les données. "
-                + "Le fichier est lu localement, sans être copié ni transmis.");
+        instructions.setText("Importe un historique autorisé. Le calcul reste sur ce téléphone.");
+        OrionUi.note(instructions);
         content.addView(instructions);
         expectedSymbol = getIntent().getStringExtra(EXPECTED_SYMBOL);
         // The known unit belongs to the exact selected listing, not to the navigation route.
@@ -144,27 +157,24 @@ public final class ResearchActivity extends Activity {
                     + "\nVérifiez auprès du fournisseur ce titre, sa place et sa devise. Aucun rapprochement automatique entre identifiants différents.");
             content.addView(selected);
         }
-        selectFile = new Button(this);
-        selectFile.setText("Importer un historique OHLC");
+        selectFile = OrionUi.button(this, "Importer un historique OHLC");
         selectFile.setOnClickListener(v -> chooseFile(false));
         content.addView(selectFile);
-        selectCsv = new Button(this);
-        selectCsv.setText("Importer un CSV de cours");
+        OrionUi.primary(selectFile);
+        selectCsv = OrionUi.button(this, "Importer un CSV de cours");
         selectCsv.setOnClickListener(v -> chooseFile(true));
         content.addView(selectCsv);
         localTwseCode = TwseDailyQuote.codeForRegistryKey(expectedSymbol);
         if (!localTwseCode.isEmpty()) {
             // Exact selected listing only; opening the quote screen performs no fetch.
             // That screen owns all freshness, price-basis and position association checks.
-            Button officialQuote = new Button(this);
-            officialQuote.setText(TWSE_QUOTE_LABEL);
+            Button officialQuote = OrionUi.button(this, TWSE_QUOTE_LABEL);
             officialQuote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(
                     this, "XTAI:" + localTwseCode)));
             content.addView(officialQuote);
             localTwseStatus = new TextView(this);
             content.addView(localTwseStatus);
-            localTwse = new Button(this);
-            localTwse.setText(LOCAL_TWSE_LABEL);
+            localTwse = OrionUi.button(this, LOCAL_TWSE_LABEL);
             localTwse.setEnabled(false);
             localTwse.setOnClickListener(v -> {
                 // Recheck because another activity may have erased the cache.
@@ -180,8 +190,7 @@ public final class ResearchActivity extends Activity {
             historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. " + ("2454".equals(localTwseCode) ? "MediaTek : lectures manuelles uniquement. " : "La collecte optionnelle peut ajouter des séances en arrière-plan. ")
                     + "Séances manquantes possibles ; aucun rattrapage des lacunes ni série ajustée.");
             content.addView(historyHelp);
-            exportTwse = new Button(this);
-            exportTwse.setText(EXPORT_TWSE_LABEL);
+            exportTwse = OrionUi.button(this, EXPORT_TWSE_LABEL);
             exportTwse.setEnabled(false);
             exportTwse.setOnClickListener(v -> chooseTwseExport());
             content.addView(exportTwse);
@@ -189,26 +198,23 @@ public final class ResearchActivity extends Activity {
             exportStatus.setText("Export non chiffré des cours publics conservés, sans positions. Choisissez un dossier privé sur cet appareil.");
             content.addView(exportStatus);
         }
-        cancelImport = new Button(this);
-        cancelImport.setText("Annuler l’import");
+        cancelImport = OrionUi.button(this, "Annuler l’import");
         cancelImport.setVisibility(android.view.View.GONE);
         cancelImport.setOnClickListener(v -> cancelImport("Import annulé. Vous pouvez choisir un autre fichier."));
         content.addView(cancelImport);
-        assessPosition = new Button(this);
-        assessPosition.setText("Associer la clôture à une position");
+        assessPosition = OrionUi.button(this, "Associer la clôture à une position");
         assessPosition.setEnabled(false);
         assessPosition.setOnClickListener(v -> {
             if (invalidateErasedLocalAnalysis()) return;
             if (importedHistory != null && importedHistory.canAssociatePosition()) startActivity(PositionsActivity.forHistory(this, importedHistory));
         });
         content.addView(assessPosition);
-        shareSummary = new Button(this);
-        shareSummary.setText("Afficher le résumé de cette analyse dans le widget");
+        LinearLayout widget = OrionUi.fold(content, "Options du widget");
+        shareSummary = OrionUi.button(this, "Afficher le résumé de cette analyse dans le widget");
         shareSummary.setEnabled(false);
         shareSummary.setOnClickListener(v -> showShareConfirmation());
-        content.addView(shareSummary);
-        Button clearSummary = new Button(this);
-        clearSummary.setText("Masquer le résumé Stratégies du widget");
+        widget.addView(shareSummary);
+        Button clearSummary = OrionUi.button(this, "Masquer le résumé Stratégies du widget");
         clearSummary.setOnClickListener(v -> {
             consentVersion++;
             getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
@@ -216,11 +222,12 @@ public final class ResearchActivity extends Activity {
             OrionWidget.renderAll(this);
             android.widget.Toast.makeText(this, "Résumé masqué", android.widget.Toast.LENGTH_SHORT).show();
         });
-        content.addView(clearSummary);
+        widget.addView(clearSummary);
         TextView summaryHelp = new TextView(this);
         summaryHelp.setText("Partage facultatif d’une analyse ajustée déclarée, au moins 60 séances et clôture récente (7 jours). Le résumé précédent reste affiché jusqu’à remplacement, masquage ou péremption.");
-        content.addView(summaryHelp);
-        auditToggle = new Button(this);
+        OrionUi.note(summaryHelp);
+        widget.addView(summaryHelp);
+        auditToggle = OrionUi.button(this, "");
         auditDetails = new TextView(this);
         auditDetails.setTextIsSelectable(true);
         auditToggle.setOnClickListener(v -> {
@@ -230,13 +237,15 @@ public final class ResearchActivity extends Activity {
             auditToggle.setText(open ? AUDIT_LABEL : AUDIT_CLOSE);
         });
         setAudit(null);
-        content.addView(auditToggle);
-        content.addView(auditDetails);
+        content.addView(auditToggle, 2);
+        content.addView(auditDetails, 3);
+        content.addView(reportToggle, 4);
+        content.addView(fullReport, 5);
         result = new TextView(this);
         result.setTextIsSelectable(true);
-        content.addView(result);
+        fullReport.addView(result);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         refreshImportPickers();
     }
 
@@ -282,6 +291,7 @@ public final class ResearchActivity extends Activity {
         if (!utc.equals(researchUtcDay)) {
             researchUtcDay = utc;
             refreshShareAvailability(utc);
+            renderBrief(utc);
         }
     }
 
@@ -401,7 +411,21 @@ public final class ResearchActivity extends Activity {
         refreshLocalTwse();
     }
 
+    private void renderBrief(LocalDate today) {
+        brief.removeAllViews();
+        if (importedHistory != null && displayedAnalysis != null) {
+            InvestmentCard.analysis(brief, importedHistory, displayedAnalysis, today, InvestmentCard.tracking(this, importedHistory));
+        }
+    }
+
     private void setAudit(String details) {
+        if (details == null) {
+            displayedAnalysis = null;
+            brief.removeAllViews();
+        }
+        reportToggle.setText("Rapport complet");
+        reportToggle.setVisibility(details == null ? android.view.View.GONE : android.view.View.VISIBLE);
+        fullReport.setVisibility(details == null ? android.view.View.VISIBLE : android.view.View.GONE);
         auditDetails.setText(details == null ? "" : details);
         auditDetails.setVisibility(android.view.View.GONE);
         auditToggle.setText(AUDIT_LABEL);
@@ -589,6 +613,7 @@ public final class ResearchActivity extends Activity {
         run.task = new FutureTask<>(() -> {
             String report = "Lecture impossible. Vérifiez le format OHLC et l’accès au fichier.";
             PriceHistory imported = null;
+            PriceResearch.Analysis computed = null;
             String snapshot = "";
             String explanation = null;
             try (InputStream input = source.open()) {
@@ -608,6 +633,7 @@ public final class ResearchActivity extends Activity {
                     snapshot = StrategyWidgetSummary.snapshot(history.bars().get(history.bars().size() - 1).date(),
                             today, history.adjusted(), history.bars().size(), analysis.candidate() != null);
                     imported = history;
+                    computed = analysis;
                 }
             } catch (IOException | JSONException | RuntimeException e) {
                 // A provider can also throw unchecked exceptions while opening, reading or closing.
@@ -619,6 +645,7 @@ public final class ResearchActivity extends Activity {
             }
             String message = report;
             PriceHistory history = imported;
+            PriceResearch.Analysis ready = history == null ? null : computed;
             String shared = snapshot;
             String audit = explanation;
             ui.post(() -> {
@@ -628,6 +655,10 @@ public final class ResearchActivity extends Activity {
                 result.setText(message);
                 setAudit(audit);
                 importedHistory = history;
+                displayedAnalysis = ready;
+                renderBrief(LocalDate.now(ZoneOffset.UTC));
+                if (brief.getParent() != null && brief.getParent().getParent() instanceof ScrollView host)
+                    host.post(() -> host.scrollTo(0, 0));
                 assessPosition.setEnabled(history != null && history.canAssociatePosition());
                 widgetSnapshot = shared;
                 refreshShareAvailability(LocalDate.now(ZoneOffset.UTC));

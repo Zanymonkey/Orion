@@ -75,16 +75,15 @@ public final class AssetSearchActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, padding, padding, padding);
-        TextView heading = label(content, "Recherche d’actifs par nom");
-        heading.setTextSize(24);
+        TextView heading = label(content, "Rechercher un actif");
+        OrionUi.type(heading, 24, OrionUi.WHITE, true);
         String hint = getIntent().getStringExtra(ALERT_HINT);
         String prefill = AlertSecurityHints.query(hint);
         if (!prefill.isEmpty()) {
             label(content, "Repère du bulletin : " + hint
                     + ". Confirmez le titre, la place de cotation et la devise avant toute analyse.");
         }
-        label(content, "Seul le bouton Rechercher dans Wikidata envoie le terme recherché à Wikidata. "
-                + "La touche Recherche du clavier utilise le registre local chargé ou, à défaut, les trois cotations TWSE exactes. Les correspondances et identifiants sont indicatifs. Confirmez la place et le titre auprès d’une source officielle.");
+        label(content, "La touche Recherche reste locale. Vérifie le titre et la place avant toute analyse.");
         name = new EditText(this);
         name.setHint("Nom, ticker ou ISIN");
         name.setSingleLine();
@@ -107,34 +106,32 @@ public final class AssetSearchActivity extends Activity {
             else name.setError("Aucune correspondance locale exacte. Importez un registre ou choisissez explicitement Wikidata.");
             return true;
         });
-        content.addView(name);
-        label(content, "Le clavier et les services de saisie du téléphone peuvent accéder au texte. ORION demande de ne pas apprendre ces recherches ni proposer de remplissage automatique ; utilisez un clavier de confiance.");
-        submit = new Button(this);
-        submit.setText("Rechercher dans Wikidata");
+        OrionUi.input(name);
+        OrionUi.add(content, name, 6);
+        label(content, "Seul le bouton Wikidata envoie le terme en ligne. Utilise un clavier de confiance.");
+        submit = OrionUi.button(this, "Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
         content.addView(submit);
-        label(content, "Recherche locale limitée aux trois cotations TWSE vérifiées en TWD : TSMC, Hon Hai et MediaTek. Aucun registre ni réseau requis.");
-        searchTwse = new Button(this);
-        searchTwse.setText("Rechercher dans les trois cotations TWSE");
+        OrionUi.add(content, OrionUi.text(this, "Recherche locale", 18, OrionUi.MINT, true), 20);
+        label(content, "Taïwan · TSMC, Hon Hai et MediaTek · TWD");
+        searchTwse = OrionUi.button(this, "Rechercher dans les trois cotations TWSE");
         searchTwse.setOnClickListener(v -> searchTwsePilot());
         content.addView(searchTwse);
-        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Choisissez un fichier disponible sur l’appareil ; le fournisseur de fichiers peut synchroniser ses dossiers. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre, avec un ticker, un ISIN ou une clé exacte (ex. énergie EF @XPAR). Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
-        importRegistry = new Button(this);
-        importRegistry.setText("Importer un registre local");
+        LinearLayout tools = OrionUi.fold(content, "Mon registre hors ligne");
+        label(tools, "Choisis un fichier local. Son fournisseur peut synchroniser tes dossiers.");
+        importRegistry = OrionUi.button(this, "Importer un registre local");
         importRegistry.setOnClickListener(v -> chooseRegistry());
-        content.addView(importRegistry);
-        cancelRegistry = new Button(this);
-        cancelRegistry.setText("Annuler l’import du registre");
+        tools.addView(importRegistry);
+        cancelRegistry = OrionUi.button(this, "Annuler l’import du registre");
         cancelRegistry.setVisibility(android.view.View.GONE);
         cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
-        content.addView(cancelRegistry);
-        searchRegistry = new Button(this);
-        searchRegistry.setText("Rechercher hors ligne");
+        tools.addView(cancelRegistry);
+        searchRegistry = OrionUi.button(this, "Rechercher hors ligne");
         searchRegistry.setEnabled(false);
         searchRegistry.setOnClickListener(v -> searchLocal());
         content.addView(searchRegistry);
-        clearRegistry = new Button(this);
-        clearRegistry.setText("Oublier le registre local");
+        searchRegistry.setVisibility(android.view.View.GONE);
+        clearRegistry = OrionUi.button(this, "Oublier le registre local");
         clearRegistry.setEnabled(false);
         clearRegistry.setOnClickListener(v -> {
             registry = null;
@@ -143,13 +140,14 @@ public final class AssetSearchActivity extends Activity {
             registryStatus.setText("Aucun registre chargé.");
             setBusy(false);
         });
-        content.addView(clearRegistry);
-        registryStatus = label(content, "Aucun registre chargé.");
+        tools.addView(clearRegistry);
+        registryStatus = label(tools, "Aucun registre chargé.");
+        label(OrionUi.fold(tools, "Formats et confidentialité"), "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Choisissez un fichier disponible sur l’appareil ; le fournisseur de fichiers peut synchroniser ses dossiers. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre, avec un ticker, un ISIN ou une clé exacte (ex. énergie EF @XPAR). Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
         content.addView(results);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         name.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -192,6 +190,7 @@ public final class AssetSearchActivity extends Activity {
         submit.setEnabled(!value);
         searchTwse.setEnabled(!value);
         importRegistry.setEnabled(!value);
+        searchRegistry.setVisibility(registry != null ? android.view.View.VISIBLE : android.view.View.GONE);
         searchRegistry.setEnabled(!value && registry != null);
         clearRegistry.setEnabled(!value && registry != null);
     }
@@ -207,12 +206,11 @@ public final class AssetSearchActivity extends Activity {
         }
         label(results, ("2330".equals(code) ? "TSMC" : "2317".equals(code) ? "Hon Hai" : "MediaTek") + " · " + key
                 + " · TWD. Cotation taïwanaise, pas une autre cotation ni un ADR. Aucun cours chargé.");
-        Button quote = new Button(this);
-        quote.setText("Ouvrir la cotation TWSE " + key);
+        AssetProfile.identify(results, key, "TWD");
+        Button quote = OrionUi.button(this, "Ouvrir la cotation TWSE " + key);
         quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(this, key)));
         results.addView(quote);
-        Button analysis = new Button(this);
-        analysis.setText("Analyser un historique " + key + " / TWD");
+        Button analysis = OrionUi.button(this, "Analyser un historique " + key + " / TWD");
         analysis.setOnClickListener(v -> startActivity(ResearchActivity.forSelection(this, key)));
         results.addView(analysis);
         addPilotPositionButton(key);
@@ -222,8 +220,7 @@ public final class AssetSearchActivity extends Activity {
 
     private void addPilotPositionButton(String key) {
         if (HistorySelection.pilotCurrency(key).isEmpty()) return;
-        Button position = new Button(this);
-        position.setText("Préparer une position " + key + " / TWD");
+        Button position = OrionUi.button(this, "Préparer une position " + key + " / TWD");
         position.setOnClickListener(v -> startActivity(PositionsActivity.forPilotSelection(this, key)));
         results.addView(position);
     }
@@ -368,13 +365,11 @@ public final class AssetSearchActivity extends Activity {
             detail.setTextIsSelectable(true);
             String key = registry == null ? "" : registry.index().analysisKey(entry);
             if (!key.isEmpty()) {
-                Button selected = new Button(this);
-                selected.setText("Analyser " + key);
+                Button selected = OrionUi.button(this, "Analyser " + key);
                 selected.setOnClickListener(v -> startActivity(ResearchActivity.forSelection(this, key)));
                 results.addView(selected);
                 if (!TwseDailyQuote.codeForRegistryKey(key).isEmpty()) {
-                    Button quote = new Button(this);
-                    quote.setText("Consulter la clôture officielle " + key);
+                    Button quote = OrionUi.button(this, "Consulter la clôture officielle " + key);
                     quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forRegistrySelection(this, key)));
                     results.addView(quote);
                     addPilotPositionButton(key);
@@ -385,8 +380,7 @@ public final class AssetSearchActivity extends Activity {
         }
         if (!found.entries().isEmpty()) {
             label(results, "Vérifier l’identité, la devise et la place auprès du fournisseur de cours. Ce registre ne fournit aucun prix. Choisir un résultat précis pour contrôler la correspondance littérale de son historique, ou utiliser l’import libre ci-dessous.");
-            Button analysis = new Button(this);
-            analysis.setText("Analyser un historique autorisé");
+            Button analysis = OrionUi.button(this, "Analyser un historique autorisé");
             analysis.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
             results.addView(analysis);
         }
@@ -398,14 +392,12 @@ public final class AssetSearchActivity extends Activity {
         label(results, "Page " + (found.page() + 1) + " / " + found.pages());
         String suffix = bottom ? " (bas de page)" : "";
         if (found.page() > 0) {
-            Button previous = new Button(this);
-            previous.setText("Page précédente du registre" + suffix);
+            Button previous = OrionUi.button(this, "Page précédente du registre" + suffix);
             previous.setOnClickListener(v -> searchLocal(found.page() - 1));
             results.addView(previous);
         }
         if (found.page() + 1 < found.pages()) {
-            Button next = new Button(this);
-            next.setText("Page suivante du registre" + suffix);
+            Button next = OrionUi.button(this, "Page suivante du registre" + suffix);
             next.setOnClickListener(v -> searchLocal(found.page() + 1));
             results.addView(next);
         }
@@ -438,8 +430,7 @@ public final class AssetSearchActivity extends Activity {
             if (!match.isins().isEmpty()) details.append("\nISIN : ").append(String.join(", ", match.isins()));
             if (!match.exchanges().isEmpty()) details.append("\nMarchés (Wikidata) : ").append(String.join(", ", match.exchanges()));
             label(results, details.toString());
-            Button source = new Button(this);
-            source.setText("Voir la fiche " + identity.id());
+            Button source = OrionUi.button(this, "Voir la fiche " + identity.id());
             source.setOnClickListener(v -> {
                 Intent link = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.wikidata.org/wiki/" + identity.id()));
                 try {
@@ -455,6 +446,7 @@ public final class AssetSearchActivity extends Activity {
     private TextView label(LinearLayout content, String text) {
         TextView view = new TextView(this);
         view.setText(text);
+        OrionUi.note(view);
         content.addView(view);
         return view;
     }

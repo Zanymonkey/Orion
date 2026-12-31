@@ -24,6 +24,8 @@ import java.util.Locale;
 public final class PositionsActivity extends Activity {
     private PositionBook book;
     private LinearLayout saved;
+    private LinearLayout editor;
+    private Button editPosition;
     private EditText symbol, currency, quantity, entry, stop, target;
     private TextView status;
     private PositionBook.Asset importedAsset;
@@ -85,29 +87,57 @@ public final class PositionsActivity extends Activity {
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, padding, padding, padding);
         TextView heading = new TextView(this);
-        heading.setText("Positions longues locales");
-        heading.setTextSize(24);
+        heading.setText("Mes positions");
+        OrionUi.type(heading, 24, OrionUi.WHITE, true);
         content.addView(heading);
-        TextView details = new TextView(this);
-        details.setText("Une position agrégée par titre et devise. Après un import OHLC ou une lecture TWSE, associez la clôture "
-                + "si le titre, la devise et la base de prix correspondent. Calcul hors frais et fiscalité. "
-                + "Les champs demandent au clavier et au remplissage automatique de ne pas mémoriser vos données ; "
-                + "ORION ne peut pas garantir le comportement des services tiers.");
-        content.addView(details);
+        status = new TextView(this);
+        OrionUi.note(status);
+        content.addView(status);
+        editPosition = OrionUi.button(this, "Ajouter une position");
+        content.addView(editPosition);
+        editor = OrionUi.add(content, OrionUi.box(this, false), 0);
+        boolean adding = book.keys().isEmpty() || getIntent().hasExtra("sha256") || getIntent().hasExtra(PILOT_SELECTION);
+        editor.setVisibility(adding ? android.view.View.VISIBLE : android.view.View.GONE);
+        editPosition.setText(adding ? "Masquer la saisie" : "Saisir une position");
+        editPosition.setOnClickListener(v -> {
+            boolean show = editor.getVisibility() != android.view.View.VISIBLE;
+            editor.setVisibility(show ? android.view.View.VISIBLE : android.view.View.GONE);
+            editPosition.setText(show ? "Masquer la saisie" : "Saisir une position");
+        });
+        OrionUi.add(editor, OrionUi.text(this, "Une position par titre et devise. Hors frais et fiscalité. Utilise un clavier de confiance.", 14, OrionUi.SOFT, false), 10);
+        symbol = field(editor, "Place et symbole, ex. XPAR:AI", false, 49);
+        currency = field(editor, "Devise, ex. EUR", false, 3);
+        quantity = field(editor, "Quantité", true, 26);
+        entry = field(editor, "Prix moyen d’entrée", true, 26);
+        stop = field(editor, "Prix stop", true, 26);
+        target = field(editor, "Prix objectif", true, 26);
+        Button save = OrionUi.button(this, "Enregistrer la position");
+        save.setOnClickListener(v -> save());
+        OrionUi.primary(save);
+        editor.addView(save);
+        Button backup = OrionUi.button(this, "Sauvegarde chiffrée des positions");
+        backup.setOnClickListener(v -> startActivity(new Intent(this, PositionsBackupActivity.class)));
+
+        saved = new LinearLayout(this);
+        saved.setOrientation(LinearLayout.VERTICAL);
+        content.addView(saved);
+        content.addView(backup);
+        LinearLayout notices = OrionUi.fold(content, "Suivi des séances TWSE");
         android.widget.CheckBox reviewNotice = new android.widget.CheckBox(this);
         reviewNotice.setText(PositionSessionNotice.LABEL);
         reviewNotice.setChecked(PositionSessionNotice.enabled(this));
-        content.addView(reviewNotice);
+        notices.addView(reviewNotice);
         TextView reviewState = new TextView(this);
         reviewState.setText(PositionSessionNotice.status(this));
-        content.addView(reviewState);
+        notices.addView(reviewState);
         TextView reviewHelp = new TextView(this);
         reviewHelp.setText("Option distincte, désactivée par défaut. Pour TSMC avec clôture officielle associée, "
                 + "la collecte TWSE déjà autorisée peut indiquer une nouvelle séance à contrôler, à partir du lendemain. "
                 + "Active aussi la collecte descriptive dans les réglages ; aucune nouvelle fréquence, aucun prix ou seuil "
                 + "dans la notification, aucune donnée privée transmise. Android peut différer la collecte. "
                 + "Si les notifications sont bloquées, utilise les réglages Android et consulte Positions.");
-        content.addView(reviewHelp);
+        OrionUi.note(reviewHelp);
+        notices.addView(reviewHelp);
         reviewNotice.setOnClickListener(v -> {
             boolean ok = reviewNotice.isChecked() ? PositionSessionNotice.enable(this, Instant.now())
                     : PositionSessionNotice.disable(this);
@@ -115,27 +145,8 @@ public final class PositionsActivity extends Activity {
             reviewState.setText(PositionSessionNotice.status(this));
             if (!ok) android.widget.Toast.makeText(this, "Réglage non confirmé.", android.widget.Toast.LENGTH_LONG).show();
         });
-        symbol = field(content, "Place et symbole, ex. XPAR:AI", false, 49);
-        currency = field(content, "Devise, ex. EUR", false, 3);
-        quantity = field(content, "Quantité", true, 26);
-        entry = field(content, "Prix moyen d’entrée", true, 26);
-        stop = field(content, "Prix stop", true, 26);
-        target = field(content, "Prix objectif", true, 26);
-        Button save = new Button(this);
-        save.setText("Enregistrer la position");
-        save.setOnClickListener(v -> save());
-        content.addView(save);
-        Button backup = new Button(this);
-        backup.setText("Sauvegarde chiffrée des positions");
-        backup.setOnClickListener(v -> startActivity(new Intent(this, PositionsBackupActivity.class)));
-        content.addView(backup);
-        status = new TextView(this);
-        content.addView(status);
-        saved = new LinearLayout(this);
-        saved.setOrientation(LinearLayout.VERTICAL);
-        content.addView(saved);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         importConsumed = state != null && state.getBoolean(IMPORT_CONSUMED);
         if (getIntent().hasExtra("sha256") && !importConsumed) readImport();
         else readPilotSelection();
@@ -209,7 +220,8 @@ public final class PositionsActivity extends Activity {
         field.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
         field.setImeOptions(field.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         field.setFilters(new InputFilter[] { new InputFilter.LengthFilter(limit) });
-        content.addView(field);
+        OrionUi.input(field);
+        OrionUi.add(content, field, 8);
         return field;
     }
 
@@ -302,6 +314,11 @@ public final class PositionsActivity extends Activity {
             discardImport();
             status.setText(currencyBlock == null ? "Position enregistrée."
                     : "Position existante conservée. " + currencyBlock + " Aucun constat de seuil.");
+            if (currencyBlock == null) {
+                editor.setVisibility(android.view.View.GONE);
+                editPosition.setText("Saisir une position");
+                if (editor.getParent().getParent() instanceof ScrollView owner) owner.scrollTo(0, 0);
+            }
             renderPositions();
             OrionWidget.renderAll(this);
         } catch (IllegalArgumentException e) {
@@ -336,10 +353,11 @@ public final class PositionsActivity extends Activity {
                 String review = book.sessionReview(position, now);
                 text.setText(snapshot(position, now, review));
                 text.setTextIsSelectable(true);
-                saved.addView(text);
+                LinearLayout card = InvestmentCard.position(saved, position, now, review);
+                LinearLayout detail = OrionUi.fold(card, "Détail de la position");
+                detail.addView(text);
                 if (PositionBook.eligibleTwseRefresh(position)) {
-                    Button refresh = new Button(this);
-                    refresh.setText(TWSE_REFRESH_LABEL);
+                    Button refresh = OrionUi.button(this, TWSE_REFRESH_LABEL);
                     refresh.setEnabled(!refreshing);
                     refresh.setOnClickListener(v -> new AlertDialog.Builder(this)
                             .setTitle("Confirmer l’actualisation")
@@ -349,23 +367,24 @@ public final class PositionsActivity extends Activity {
                             .show());
                     saved.addView(refresh);
                     if (review == null && position.canConfirmTwseBasis(now)) {
-                        Button basis = new Button(this);
-                        basis.setText("Confirmer la base des seuils TWSE");
+                        Button basis = OrionUi.button(this, "Confirmer la base des seuils TWSE");
                         basis.setOnClickListener(v -> showTwseBasisConfirmation(position));
                         saved.addView(basis);
                     }
                 }
-                Button edit = new Button(this);
-                edit.setText("Modifier " + key);
+                Button edit = OrionUi.button(this, "Modifier " + key);
                 edit.setOnClickListener(v -> {
                     boolean pending = importedQuote != null;
                     discardImport();
                     populate(position);
+                    editor.setVisibility(android.view.View.VISIBLE);
+                    editPosition.setText("Masquer la saisie");
+                    editor.requestFocus();
+                    if (editor.getParent().getParent() instanceof ScrollView owner) owner.smoothScrollTo(0, 0);
                     if (pending) status.setText("Association en attente annulée. Position existante chargée.");
                 });
                 saved.addView(edit);
-                Button remove = new Button(this);
-                remove.setText("Supprimer " + key);
+                Button remove = OrionUi.button(this, "Supprimer " + key);
                 remove.setOnClickListener(v -> new AlertDialog.Builder(this).setMessage("Supprimer la position locale " + key + " ?")
                         .setNegativeButton("Annuler", null).setPositiveButton("Supprimer", (dialog, which) -> {
                             if (book.remove(key)) {
@@ -374,7 +393,7 @@ public final class PositionsActivity extends Activity {
                             }
                             else status.setText("Échec de la suppression locale.");
                         }).show());
-                saved.addView(remove);
+                detail.addView(remove);
             } catch (JSONException | IllegalArgumentException e) {
                 status.setText("Une position locale est illisible.");
             }
