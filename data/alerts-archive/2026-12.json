@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-shaz-albury-financing-gpu-recontracting",
+      "published_at": "2026-12-30T12:00:00Z",
+      "title": "Sharon AI / Stark Focus : financement d'Albury et remplacement de contrats GPU",
+      "summary": "Sharon AI annonce un placement privé de 330 M USD et un contrat GPU de 920 M USD sur 4,75 ans, avec 230 M USD de prépaiement destiné à réduire la dette senior. Stark Focus (OTC:SKFG) annonce 180 M USD de financement initial, dont 100 M apportés par Sharon AI, et 100 M supplémentaires conditionnels pour Albury en Australie. Ces montants se recoupent : ne pas les additionner. Les premiers 80 MW sont attendus au second semestre 2027. Après résiliations liées aux règles d'exportation américaines et nouveaux contrats, la valeur contractuelle totale annoncée recule de 9,6 à 8,9 Mds USD depuis le 16 novembre. Opportunité pour les infrastructures électriques et informatiques, mais risque réglementaire et financier important.",
+      "priority": "high",
+      "ticker": "NASDAQ:SHAZ",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/sharon-ai-announces-oversubscribed-us330-million-strategic-financing-for-the-first-80-mw-at-the-albury-technology-park-302976348.html",
+        "https://sharonai.com/press-releases/sharon-ai-signs-us920-million-gpu-contract-for-10-6-mw-over-4-75-years/",
+        "https://www.prnewswire.com/news-releases/stark-focus-group-inc-announces-execution-of-definitive-agreements-for-up-to-us280-million-in-financing-to-accelerate-development-of-the-albury-technology-park-302976350.html",
+        "https://www.streetinsider.com/Corporate%2BNews/Sharon%2BAI%2Bsigns%2B%24920M%2BGPU%2Bcontract%2Bas%2Bit%2Breplaces%2BBIS-terminated%2Bdeals/27525135.html"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Dilution par actions et warrants, financement non encore clôturé, conditions de la tranche additionnelle, concentration et solvabilité clients, contrôles d'exportation, raccordement électrique et délais. La valeur contractuelle n'est pas le chiffre d'affaires reconnu. Vérifier clôture début janvier, formulaire 8-K, conférence du 5 janvier 2027, prépaiement effectif et commandes."
+    },
+    {
+      "id": "2026-12-30-yiren-digital-q3-credit-losses",
+      "published_at": "2026-12-30T11:00:00Z",
+      "title": "Yiren Digital : lourdes pertes sur créances et arrêt des nouveaux prêts",
+      "summary": "Les résultats non audités du T3 2026 publiés le 30 décembre à 06h00 EST révèlent une perte nette de 4,095 milliards CNY, des dépréciations de créances et autres actifs de 4,005 milliards CNY dont 2,909 milliards liés à des parties apparentées, et un CA net en baisse de 56,2 % sur un an à 681,1 millions CNY. Les nouveaux prêts sont suspendus ; les prêts facilités diminuent de 99,7 % sur un an. Le flux opérationnel positif de 33,3 millions CNY provient surtout des recouvrements. Risque de contraction durable de l'activité et signal de tension pour les plateformes de crédit chinoises, sans preuve de contagion systémique.",
+      "priority": "high",
+      "ticker": "NYSE:YRD",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/yiren-digital-reports-third-quarter-2026-unaudited-financial-results-302975107.html",
+        "https://www.stocktitan.net/news/YRD/yiren-digital-reports-third-quarter-2026-unaudited-financial-s1fphn4zzms2.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Recouvrement incertain des créances, liquidité, gouvernance et investigation concernant des affiliés de l'actionnaire de contrôle. Avertissement de cotation NYSE déjà communiqué le 13 novembre. Vérifier trésorerie actuelle, comptes audités, évolution réglementaire et capacité de transition vers les services à commissions. Les dépréciations ne représentent pas nécessairement des sorties de trésorerie immédiates."
+    },
+    {
       "id": "2026-12-30-lopal-catl-2027-2028-framework",
       "published_at": "2026-12-30T10:15:00Z",
       "title": "Lopal Tech : nouvel accord-cadre CATL pour 2027-2028",

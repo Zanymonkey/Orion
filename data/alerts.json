@@ -1,7 +1,47 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:51Z",
+  "updated_at": "2026-12-31T21:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-ocs-predict1-trial-failure",
+      "published_at": "2026-12-31T21:05:00Z",
+      "title": "Oculis : échec clinique de PREDICT-1",
+      "summary": "Le 31 décembre à 16 h 05 ET, Oculis annonce que l’essai PREDICT-1 du licaminlimab contre la sécheresse oculaire, portant sur 176 patients, n’a atteint ni le critère principal ni le critère secondaire clé. La société réoriente ses ressources vers le privosegtor et son programme PIONEER. Les deux essais de phase 3 DIAMOND d’OCS-01 avaient aussi manqué leur critère principal en 2026. La concentration du développement accroît la dépendance au privosegtor. Oculis estime désormais disposer de ressources financières jusqu’en 2030, contre le second semestre 2029 dans son bilan du 3 novembre ; il s’agit d’une prévision, non d’une garantie.",
+      "priority": "high",
+      "ticker": "NASDAQ:OCS",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428943/0/en/oculis-announces-topline-results-from-predict-1-trial-of-licaminlimab-in-dry-eye-disease.html",
+        "https://investors.oculis.com/news-releases/news-release-details/oculis-announces-topline-results-diamond-phase-3-trials-ocs-01",
+        "https://investors.oculis.com/news-releases/news-release-details/oculis-reports-q3-2026-financial-results-and-builds-momentum"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Échecs cliniques supplémentaires, concentration du portefeuille de développement, consommation de trésorerie et dilution. Vérifier les résultats complets de PREDICT-1, les coûts du recentrage, la trésorerie et les jalons PIONEER de 2027–2028.",
+      "asset_type": "Action",
+      "sector": "Biopharmacie",
+      "region": "Suisse et États-Unis",
+      "upside": "La direction estime que les ressources financières couvrent les besoins jusque dans l’année 2030.",
+      "downside": "PREDICT-1 n’a atteint ni son critère principal ni son critère secondaire clé."
+    },
+    {
+      "id": "2026-12-31-lbird-ipgp-medical-sale-completed",
+      "published_at": "2026-12-31T21:00:00Z",
+      "title": "Lumibird : cession médicale finalisée",
+      "summary": "IPG Photonics annonce le 31 décembre à 16 h ET l’acquisition effective de Lumibird Medical ; Lumibird confirme à 22 h 10, heure française. La valeur d’entreprise est de 300 M EUR, avec jusqu’à 50 M EUR de complément conditionnel. Lumibird prévoit 37 M EUR de remboursement de dette et environ 250 M EUR de distributions (11,34 EUR par action, dont 6,92 EUR avec détachement le 5 janvier et paiement le 7 janvier 2027). Cette clôture satisfait une condition de la cession en cours du bloc de 51,6 % de Lumibird à Thales, sans confirmer la réalisation de celle-ci. Le groupe restant se recentre sur la photonique ; IPG (NASDAQ:IPGP) étend son activité médicale et anticipe un effet favorable sur la marge brute, l’EBITDA et le BPA ajusté dès la première année.",
+      "priority": "high",
+      "ticker": "EURONEXT:LBIRD",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428940/0/en/ipg-photonics-completes-acquisition-of-lumibird-medical-creating-a-scaled-ipg-medical-business.html",
+        "https://www.boursorama.com/bourse/actualites/lumibird-lumibird-finalise-la-cession-de-sa-division-medicale-a-ipg-photonics-corporation-fb1415a794dde7744b9af6d284a34353",
+        "https://www.lumibird.com/finance-laction-lumibird/"
+      ],
+      "horizon": "1 mois à 3 ans",
+      "risks": "Ajustement mécanique du cours au détachement, concentration du groupe restant, complément de prix conditionnel, intégration chez IPG. Vérifier la seconde distribution, les conditions de la transaction Thales et les marges de la photonique. Les distributions ne constituent pas un gain net garanti.",
+      "asset_type": "Action",
+      "sector": "Photonique et lasers médicaux",
+      "region": "France et États-Unis",
+      "upside": "La cession réalisée lève une condition de la vente du bloc majoritaire de Lumibird à Thales.",
+      "downside": "Le complément de prix maximal de 50 M EUR reste conditionné aux performances."
+    },
     {
       "id": "2026-12-31-bgl-debt-equity-settlements-completed",
       "published_at": "2026-12-31T20:00:00Z",
@@ -740,36 +780,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Remboursement effectif de TSX:HOT.DB.V à confirmer le 31 décembre ; vérifier trésorerie résiduelle, dette restante, performance des 14 hôtels et continuité d'exploitation. La baisse du risque immédiat ne garantit pas la solvabilité à long terme."
-    },
-    {
-      "id": "2026-12-30-shaz-albury-financing-gpu-recontracting",
-      "published_at": "2026-12-30T12:00:00Z",
-      "title": "Sharon AI / Stark Focus : financement d'Albury et remplacement de contrats GPU",
-      "summary": "Sharon AI annonce un placement privé de 330 M USD et un contrat GPU de 920 M USD sur 4,75 ans, avec 230 M USD de prépaiement destiné à réduire la dette senior. Stark Focus (OTC:SKFG) annonce 180 M USD de financement initial, dont 100 M apportés par Sharon AI, et 100 M supplémentaires conditionnels pour Albury en Australie. Ces montants se recoupent : ne pas les additionner. Les premiers 80 MW sont attendus au second semestre 2027. Après résiliations liées aux règles d'exportation américaines et nouveaux contrats, la valeur contractuelle totale annoncée recule de 9,6 à 8,9 Mds USD depuis le 16 novembre. Opportunité pour les infrastructures électriques et informatiques, mais risque réglementaire et financier important.",
-      "priority": "high",
-      "ticker": "NASDAQ:SHAZ",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/sharon-ai-announces-oversubscribed-us330-million-strategic-financing-for-the-first-80-mw-at-the-albury-technology-park-302976348.html",
-        "https://sharonai.com/press-releases/sharon-ai-signs-us920-million-gpu-contract-for-10-6-mw-over-4-75-years/",
-        "https://www.prnewswire.com/news-releases/stark-focus-group-inc-announces-execution-of-definitive-agreements-for-up-to-us280-million-in-financing-to-accelerate-development-of-the-albury-technology-park-302976350.html",
-        "https://www.streetinsider.com/Corporate%2BNews/Sharon%2BAI%2Bsigns%2B%24920M%2BGPU%2Bcontract%2Bas%2Bit%2Breplaces%2BBIS-terminated%2Bdeals/27525135.html"
-      ],
-      "horizon": "1 à 4 ans",
-      "risks": "Dilution par actions et warrants, financement non encore clôturé, conditions de la tranche additionnelle, concentration et solvabilité clients, contrôles d'exportation, raccordement électrique et délais. La valeur contractuelle n'est pas le chiffre d'affaires reconnu. Vérifier clôture début janvier, formulaire 8-K, conférence du 5 janvier 2027, prépaiement effectif et commandes."
-    },
-    {
-      "id": "2026-12-30-yiren-digital-q3-credit-losses",
-      "published_at": "2026-12-30T11:00:00Z",
-      "title": "Yiren Digital : lourdes pertes sur créances et arrêt des nouveaux prêts",
-      "summary": "Les résultats non audités du T3 2026 publiés le 30 décembre à 06h00 EST révèlent une perte nette de 4,095 milliards CNY, des dépréciations de créances et autres actifs de 4,005 milliards CNY dont 2,909 milliards liés à des parties apparentées, et un CA net en baisse de 56,2 % sur un an à 681,1 millions CNY. Les nouveaux prêts sont suspendus ; les prêts facilités diminuent de 99,7 % sur un an. Le flux opérationnel positif de 33,3 millions CNY provient surtout des recouvrements. Risque de contraction durable de l'activité et signal de tension pour les plateformes de crédit chinoises, sans preuve de contagion systémique.",
-      "priority": "high",
-      "ticker": "NYSE:YRD",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/yiren-digital-reports-third-quarter-2026-unaudited-financial-results-302975107.html",
-        "https://www.stocktitan.net/news/YRD/yiren-digital-reports-third-quarter-2026-unaudited-financial-s1fphn4zzms2.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Recouvrement incertain des créances, liquidité, gouvernance et investigation concernant des affiliés de l'actionnaire de contrôle. Avertissement de cotation NYSE déjà communiqué le 13 novembre. Vérifier trésorerie actuelle, comptes audités, évolution réglementaire et capacité de transition vers les services à commissions. Les dépréciations ne représentent pas nécessairement des sorties de trésorerie immédiates."
     }
   ]
 }
