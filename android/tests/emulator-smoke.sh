@@ -170,6 +170,12 @@ timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/de
 # and without clearing persistent state. Each phase must independently succeed.
 timeout 120 adb -s "$serial" shell am instrument -w -r -e orionRuntimePhase core \
     org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee /tmp/orion-runtime-core.txt
+if [[ "${ORION_CARD_PREVIEW:-}" == 1 && "$expected_sdk" == 35 ]]; then
+    mkdir -p "$RUNNER_TEMP/orion-cards"
+    for file in ORION-Fiches.png ORION-Analyse.png ORION-Suivi.png ORION-Alerte.png; do
+        timeout 15 adb -s "$serial" exec-out run-as org.orion.radar cat "cache/$file" > "$RUNNER_TEMP/orion-cards/$file"
+    done
+fi
 grep -Fx 'INSTRUMENTATION_RESULT: ORION_RUNTIME_CORE_OK=1' /tmp/orion-runtime-core.txt
 grep -Fx 'INSTRUMENTATION_CODE: -1' /tmp/orion-runtime-core.txt
 timeout 120 adb -s "$serial" shell am instrument -w -r -e orionRuntimePhase research \

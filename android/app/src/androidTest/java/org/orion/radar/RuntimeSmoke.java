@@ -5372,6 +5372,7 @@ public final class RuntimeSmoke extends Instrumentation {
                             "Native dashboard renders the validated title count and the partial check");
                     DashboardCheck.checkInsets(a);
                     CardCheck.run(a);
+                    if (android.os.Build.VERSION.SDK_INT == 35) CardPreview.export(a);
                     dashboard.renderAt(sampleTime.plusSeconds(10801), sample);
                     check(containsShownText(content, "Copie périmée") && containsShownText(content, "Contrôle périmé")
                                     && !containsShownText(content, "4/5 sources"),
