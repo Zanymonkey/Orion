@@ -1,7 +1,52 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:58:51Z",
+  "updated_at": "2026-12-31T08:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-31-e2erail-central-railway-solapur-lowest-bidder",
+      "published_at": "2026-12-31T08:29:00Z",
+      "title": "E to E Transportation : meilleure offre pour un projet de signalisation ferroviaire",
+      "summary": "Le 31 décembre, E2ERAIL a annoncé être le soumissionnaire le moins-disant (L1) pour un projet de signalisation automatique de Central Railway, division Solapur, à exécuter en coentreprise VINEELA ETIL JV. Montant total : 712,60 M INR ; délai prévu de 24 mois à compter de la lettre d'attribution. Ce montant représente environ 18,8 % du chiffre d'affaires consolidé FY26 (3,80 Md INR), mais la part revenant à E2ERAIL n'est pas précisée. Une attribution effective renforcerait le carnet et la demande de composants de signalisation. Il ne s'agit pas encore d'une commande ferme.",
+      "priority": "medium",
+      "ticker": "E2ERAIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ETOETRANS_31122026135743_SE_Intimation_Lowest_Bidder_L1_CR_-_71_Cr.pdf",
+        "https://alfafinder.com/filings/latest/",
+        "https://au.marketscreener.com/news/e-to-e-transportation-infrastructure-limited-reports-earnings-results-for-the-full-year-ended-march-ce7f5adfdd80ff26"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Lettre d'attribution non confirmée, quote-part de la coentreprise, marges, délais, besoin en fonds de roulement et risque de paiement. Vérifier attribution et répartition contractuelle."
+    },
+    {
+      "id": "2026-12-31-anawil-wind-towers-order-3209-crore",
+      "published_at": "2026-12-31T08:20:00Z",
+      "title": "Anawil Wire & Engineering : commande ferme de dix mâts éoliens",
+      "summary": "Le 31 décembre, le fabricant indien a déclaré une commande domestique de dix mâts pour turbines Envision de 3,3 MW, pour 320,9 M INR hors GST (337 M INR taxes incluses), avec exécution attendue d'ici la fin du quatrième trimestre FY27. Le contrat comprend notamment l'approvisionnement en tôles et la fabrication ; il représente environ 22,4 % du chiffre d'affaires FY26 (1,433 Md INR). Les deux publications de 13 h 50 et 13 h 53 IST correspondent aux montants HT et TTC du même contrat, non à deux commandes. La croissance des volumes peut améliorer l'utilisation des capacités mais mobilise du fonds de roulement et expose aux coûts de l'acier.",
+      "priority": "medium",
+      "ticker": "ANAWIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ANAWIL_31122026134856_NSE_INTIMATION.pdf",
+        "https://nsearchives.nseindia.com/corporate/ANAWIL_08112026131143_INVESTOR_PRESENTATION.pdf",
+        "https://alfafinder.com/filings/latest/"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Client non nommé, contrat ponctuel, coûts des matières, financement du cycle de production, livraison, marge et concentration clients. Vérifier exécution et encaissements ; le montant contractuel ne constitue pas un bénéfice."
+    },
+    {
+      "id": "2026-12-31-gpil-sarora-steel-water-approval",
+      "published_at": "2026-12-31T08:05:00Z",
+      "title": "Godawari Power & Ispat : autorisation d'eau pour la future aciérie de Sarora",
+      "summary": "Le 31 décembre, GPIL a annoncé avoir reçu l'autorisation de prélèvement d'eau industrielle délivrée le 30 décembre par le Chhattisgarh pour son projet sidérurgique de Sarora. Le projet approuvé en mars prévoit 1 Mt/an de produits finis supplémentaires, contre 0,5 Mt/an de capacité existante indiquée alors, et un investissement estimé à 70 Md INR, financé pour moitié par dette et pour moitié par ressources internes. Cette autorisation réduit un obstacle de réalisation mais ne vaut pas autorisation environnementale. Le projet pourrait accroître la demande d'équipements, de services d'ingénierie et de contrôle industriel.",
+      "priority": "medium",
+      "ticker": "GPIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/GPIL_31122026133045_GPILNSEBSEWATERAPPROVAL31122026.pdf",
+        "https://nsearchives.nseindia.com/corporate/GPIL_24032026141749_GPILNSEBSEOUTCOMEOFBM24032026.pdf",
+        "https://alfafinder.com/filings/latest/"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Autorisation environnementale restante, conditions de prélèvement, financement, dépassements de coûts, prix et demande d'acier, délais de construction. Vérifier permis, financement et commandes d'équipement ; capacité et budget sont des objectifs."
+    },
     {
       "id": "2026-12-31-ironveld-loan-fy26-accounts-delay",
       "published_at": "2026-12-31T07:00:00Z",
@@ -686,51 +731,6 @@
       ],
       "horizon": "1 à 5 ans",
       "risks": "Aucun prêt approuvé ni engagement ferme. Projet classé catégorie A par la DFC pour ses risques environnementaux et sociaux. Vérifier les autorisations, les accords fonciers, la décision de financement, les fonds propres, les coûts EPC et les commandes. Aucun contrat avec Papua LNG n'est annoncé."
-    },
-    {
-      "id": "2026-12-29-21shares-teth-tsol-tdog-liquidation",
-      "published_at": "2026-12-29T21:30:00Z",
-      "title": "21shares : liquidation de trois ETF crypto américains",
-      "summary": "21shares annonce la fermeture de TETH (Ethereum staking), TSOL (Solana staking) et TDOG (Dogecoin). Dernière séance prévue le 28 janvier 2027, liquidation en espèces à la valeur liquidative du 4 février 2027. La conversion progressive des actifs en liquidités peut interrompre le suivi des sous-jacents ; il s'agit d'un signal de rationalisation de la gamme, non d'une preuve de retrait global des investisseurs crypto.",
-      "priority": "high",
-      "ticker": "TETH, TSOL, TDOG",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/2028834/000121390026133568/ea031672601ex99-1.htm",
-        "https://www.sec.gov/Archives/edgar/data/2028834/000121390026133568/ea0316726-8k_21shares.htm",
-        "https://markets.businessinsider.com/news-release/2026/12/29/3428234/0/en/21shares-announces-closure-and-liquidation-of-three-u-s-etfs-xuk87l"
-      ],
-      "horizon": "Janvier-février 2027 ; conséquences structurelles à 6-12 mois",
-      "risks": "Absence de négociation en bourse entre les deux dates, écarts de suivi, risque de liquidité et fiscalité du remboursement. Vérifier les dates finales, les encours, les modalités de sortie du staking et le montant de la valeur liquidative. Impact sur les cryptoactifs sous-jacents non quantifiable sans encours."
-    },
-    {
-      "id": "2026-12-29-gnss-prepa-term-loan-fourth-amendment",
-      "published_at": "2026-12-29T21:30:00Z",
-      "title": "Genasys : nouveau prêt et report des échéances liés aux encaissements de Porto Rico",
-      "summary": "Genasys annonce un avenant conclu : 5 M USD de prêt supplémentaire, principal total de 20 M USD dont 2,3 M USD de rendement minimum capitalisé, échéance repoussée du 13 juillet 2027 au 31 mai 2028. Les remboursements mensuels de principal et rendement minimum de 1 M USD sont remplacés par des remboursements liés aux paiements PREPA ; les intérêts restent trimestriels en espèces. Amélioration du fonds de roulement et meilleure concordance des flux, mais maintien d'une dépendance au projet public.",
-      "priority": "medium",
-      "ticker": "GNSS",
-      "sources": [
-        "https://stockanalysis.com/news/pr/378744-genasys-inc-amends-term-loan-to-align-principal-payments-with-puerto-rico-project-receipts/",
-        "https://www.stocktitan.net/news/GNSS/genasys-inc-amends-term-loan-to-align-principal-payments-with-puerto-itxyfefiqk5n.html",
-        "https://stockanalysis.com/stocks/gnss/transcripts/732870-q4-2026/"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Retards PREPA, intérêts, solde exigible à maturité, garanties et dilution par nouveaux warrants. Vérifier l'avenant 8-K détaillé, les flux de trésorerie et le calendrier du projet. Les conditions complètes n'ont pas été consultées directement."
-    },
-    {
-      "id": "2026-12-29-ccm-ascendium-related-party-going-concern",
-      "published_at": "2026-12-29T21:15:00Z",
-      "title": "Concord Medical : continuité d'exploitation menacée et cession à une partie liée",
-      "summary": "Concord Medical publie des comptes semestriels non audités : aucun chiffre d'affaires consolidé, 0,2 M USD de trésorerie, déficit de fonds de roulement de 98,8 M USD et dette bancaire et autres emprunts de 69,2 M USD au 30 juin. Les comptes ont été retraités après déconsolidation de CHG à compter de janvier 2024. La société annonce également le transfert d'Ascendium à une entité contrôlée par son dirigeant-actionnaire pour 4,48 M USD, payable en deux tranches et susceptible de compensation de dettes. Le prix ne garantit donc pas un apport de liquidités.",
-      "priority": "high",
-      "ticker": "CCM",
-      "sources": [
-        "https://stockanalysis.com/news/pr/378734-concord-medical-reports-financial-results-for-the-first-half-of-2026/",
-        "https://stockanalysis.com/news/pr/378735-concord-medical-announces-entry-into-share-purchase-agreement-for-the-sale-of-ascendium-group-limited/",
-        "https://www.stocktitan.net/news/CCM/concord-medical-announces-entry-into-share-purchase-agreement-for-6c9b8x5fee13.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Doute substantiel sur la continuité d'exploitation non levé selon la direction, refinancement, dilution, gouvernance et transaction liée. Vérifier les encaissements effectifs, la situation de trésorerie actuelle, les échéances de dette et les nouveaux revenus. Les chiffres de bilan datent du 30 juin et non du 29 décembre."
     }
   ]
 }
