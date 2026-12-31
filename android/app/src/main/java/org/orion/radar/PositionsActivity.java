@@ -135,7 +135,7 @@ public final class PositionsActivity extends Activity {
         saved.setOrientation(LinearLayout.VERTICAL);
         content.addView(saved);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         importConsumed = state != null && state.getBoolean(IMPORT_CONSUMED);
         if (getIntent().hasExtra("sha256") && !importConsumed) readImport();
         else readPilotSelection();

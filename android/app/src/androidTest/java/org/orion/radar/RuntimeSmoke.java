@@ -2528,6 +2528,8 @@ public final class RuntimeSmoke extends Instrumentation {
             waitForForeground(ui, context.getPackageName()::equals, "ORION visible before asking to pin");
             checkUi(() -> {
                 View content = pinScreen.getWindow().getDecorView();
+                View settings = DashboardCheck.action(content, HomeDashboard.SETTINGS);
+                check(settings != null && settings.performClick(), "Open the widget controls from the dashboard");
                 android.widget.Button pin = findButton(content, MainActivity.PIN_WIDGET_LABEL);
                 check(pin != null && pin.isShown() && pin.performClick(), "Request pin from the real ORION button");
             });
@@ -5335,7 +5337,32 @@ public final class RuntimeSmoke extends Instrumentation {
             runOnMainSync(() -> {
                 try {
                     View content = a.getWindow().getDecorView();
-                    check(containsText(content, "ORION"), "Activity title");
+                    check(containsShownText(content, "ORION"), "Activity title");
+                    check(containsShownText(content, "Fil du radar") && containsShownText(content, "Positions")
+                                    && containsShownText(content, "Analyse") && containsShownText(content, "Alertes")
+                                    && !containsShownText(content, "État détaillé des sources du radar")
+                                    && !containsShownText(content, MainActivity.NOTIFICATION_RETRY_LABEL),
+                            "Dashboard opens on news and actions, keeping raw diagnostics and settings out of the way");
+                    MainActivity dashboard = (MainActivity) a;
+                    Instant sampleTime = Instant.parse("2026-02-04T16:21:00Z");
+                    var sample = DashboardCheck.sample(sampleTime);
+                    dashboard.renderAt(sampleTime, sample);
+                    check(containsShownText(content, "4/5 sources") && containsShownText(content, "Contrôle partiel")
+                                    && containsShownText(content, "500") && containsShownText(content, "Semi-conducteurs"),
+                            "Native dashboard renders the validated title count and the partial check");
+                    if (android.os.Build.VERSION.SDK_INT == 35) DashboardCheck.export(a, sampleTime, sample);
+                    dashboard.renderAt(sampleTime.plusSeconds(10801), sample);
+                    check(containsShownText(content, "Copie périmée") && containsShownText(content, "Contrôle périmé")
+                                    && !containsShownText(content, "4/5 sources"),
+                            "Stale counts are never reported as current coverage");
+                    dashboard.renderAt(sampleTime.minusSeconds(301), sample);
+                    check(!containsShownText(content, "Semi-conducteurs") && containsShownText(content, "Titres indisponibles"),
+                            "Future copies disappear from the home feed");
+                    dashboard.renderAt(sampleTime, sample);
+                    View health = DashboardCheck.action(content, HomeDashboard.SOURCES);
+                    check(health != null && health.performClick()
+                                    && containsShownText(content, "État détaillé des sources du radar"),
+                            "One tap reaches the complete diagnostics");
                     check(containsText(content, "Actualiser radar"), "Refresh button");
                     check(containsText(content, "État détaillé des sources du radar"), "Source health visible");
                     android.content.SharedPreferences radarCache =
@@ -5379,6 +5406,12 @@ public final class RuntimeSmoke extends Instrumentation {
                     home.renderAt(observed, fixture);
                     check(containsText(content, "Flux : Daté du"), "Home recovers valid local bulletin");
                     home.renderAt(Instant.now(), radarCache.getAll());
+                    check(findButton(content, "Accueil").performClick() && containsShownText(content, "Fil du radar")
+                            && !containsShownText(content, "État détaillé des sources du radar"), "Return to home");
+                    View options = DashboardCheck.action(content, HomeDashboard.SETTINGS);
+                    check(options != null && options.performClick()
+                            && containsShownText(content, MainActivity.NOTIFICATION_SETTINGS_LABEL),
+                            "One tap reaches the notification and widget preferences");
                     // Pure synthetic display snapshots, no automatic collection opt-in or reservation.
                     var archiveBefore = TwseArchiveRefresh.prefs(a).getAll();
                     Instant taipeiMidnight = Instant.parse("2026-01-05T16:00:00Z");

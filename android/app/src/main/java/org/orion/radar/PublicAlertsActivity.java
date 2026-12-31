@@ -49,20 +49,20 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         root.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
         root.setPadding(padding, padding, padding, padding);
-        root.setBackgroundColor(0xff101b2c);
+        root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
         label(root, "Alertes publiques ORION").setTextSize(23);
-        Button refresh = new Button(this);
+        Button refresh = OrionUi.button(this, "");
         refresh.setText("Actualiser le bulletin");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        root.addView(refresh);
+        OrionUi.add(root, refresh, 12);
         label(root, "Actualisation ponctuelle du bulletin ; ne modifie pas les notifications automatiques.");
         notificationStatus = label(root, "");
-        Button home = new Button(this);
+        Button home = OrionUi.button(this, "");
         home.setText("Accueil ORION · réglages des notifications");
-        home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+        home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("orion_page", HomeDashboard.SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        root.addView(home);
+        OrionUi.add(root, home, 8);
         search = new EditText(this);
         search.setHint("Filtrer titres, résumés et codes");
         search.setTextColor(Color.WHITE);
@@ -76,13 +76,16 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         search.setSaveEnabled(false);
         root.setFocusableInTouchMode(true);
         root.requestFocus();
-        root.addView(search);
+        search.setBackground(OrionUi.shape(this, OrionUi.SURFACE, 14, OrionUi.LINE));
+        search.setTextSize(16);
+        OrionUi.pad(search, 14, 14);
+        OrionUi.add(root, search, 12);
         entries = new LinearLayout(this);
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = PublicAlertInbox.prefs(this);
         notificationPrefs = LocalAlertNotifications.settings(this);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { render(); }
@@ -178,7 +181,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
             label(entries, priority + " · Publiée " + e.date());
             if (!e.summary().isEmpty()) label(entries, e.summary());
             for (String hint : e.hints()) {
-                Button verify = new Button(this);
+                Button verify = OrionUi.button(this, "");
                 verify.setText(VERIFY_PREFIX + hint);
                 verify.setOnClickListener(v -> startActivity(AssetSearchActivity.forAlertHint(this, hint)));
                 entries.addView(verify);
@@ -193,7 +196,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
 
     private void addSources(PublicAlertInbox.Entry alert) {
         String title = SOURCES_PREFIX + alert.sources().size();
-        Button toggle = new Button(this);
+        Button toggle = OrionUi.button(this, "");
         toggle.setAllCaps(false);
         toggle.setText(title);
         // Distinguish repeated identical buttons for screen-reader navigation.
@@ -206,7 +209,7 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
         label(links, "Liens du bulletin, non vérifiés ici. Ouverture externe.");
         int number = 0;
         for (AlertSourceLink source : alert.sources()) {
-            Button open = new Button(this);
+            Button open = OrionUi.button(this, "");
             open.setAllCaps(false);
             open.setText("Source " + ++number + " · " + source.host());
             open.setOnClickListener(v -> openSource(source));
@@ -234,10 +237,14 @@ public final class PublicAlertsActivity extends Activity implements SharedPrefer
 
     private TextView label(LinearLayout parent, String text) {
         TextView view = new TextView(this);
-        view.setTextColor(Color.WHITE);
-        view.setTextSize(16);
-        view.setText(text);
-        parent.addView(view);
+        boolean headline = text.startsWith("\n");
+        OrionUi.type(view, 14, headline ? OrionUi.WHITE : OrionUi.SOFT, headline);
+        view.setText(headline ? text.substring(1) : text);
+        if (headline) {
+            view.setBackground(OrionUi.shape(this, OrionUi.SURFACE, 14, 0));
+            OrionUi.pad(view, 14, 14);
+        }
+        OrionUi.add(parent, view, headline ? 18 : 8);
         return view;
     }
 }

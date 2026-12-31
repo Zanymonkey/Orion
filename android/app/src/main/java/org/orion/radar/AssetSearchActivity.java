@@ -149,7 +149,7 @@ public final class AssetSearchActivity extends Activity {
         results.setOrientation(LinearLayout.VERTICAL);
         content.addView(results);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         name.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {

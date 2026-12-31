@@ -332,7 +332,7 @@ public final class TwseQuoteActivity extends Activity {
                 });
             });
         });
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
     }
 
     private static Fetched failure(String text) { return new Fetched(null, "", text); }

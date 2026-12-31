@@ -236,7 +236,7 @@ public final class ResearchActivity extends Activity {
         result.setTextIsSelectable(true);
         content.addView(result);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         refreshImportPickers();
     }
 

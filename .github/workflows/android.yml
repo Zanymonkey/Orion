@@ -203,7 +203,16 @@ jobs:
         run: |
           sha256sum --check --strict "$RUNNER_TEMP/orion-debug.sha256"
           export ORION_CI_RELEASE_FIXTURE="$RUNNER_TEMP/orion-release-install/signed.apk"
+          if [[ "$GITHUB_REF" == "refs/heads/orion/accueil-android-preview" ]]; then export ORION_DASHBOARD_PREVIEW=1; fi
           bash android/tests/emulator-smoke.sh "$RUNNER_TEMP/orion-upgrade/update.apk"
+      - name: Preview the native dashboard with synthetic headlines
+        if: always() && github.ref == 'refs/heads/orion/accueil-android-preview'
+        uses: actions/upload-artifact@v4
+        with:
+          name: orion-dashboard-preview
+          path: ${{ runner.temp }}/home.png
+          if-no-files-found: error
+          retention-days: 3
       - name: Test declared Android 8 minimum (API 26)
         env:
           ORION_AVD: orion-ci-api26

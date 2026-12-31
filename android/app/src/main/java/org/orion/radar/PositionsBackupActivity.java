@@ -64,7 +64,7 @@ public final class PositionsBackupActivity extends Activity {
         content.addView(status);
         ScrollView scroll = new ScrollView(this);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
     }
 
     private void pick(Intent intent, int request) {

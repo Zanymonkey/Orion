@@ -34,6 +34,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private static final int REQUEST_WATCH = 1054;
     private ScrollView scroll;
     private int page;
+    private boolean expanded;
     private List<String> renderedStatus = List.of();
     private final Handler foreground = new Handler(Looper.getMainLooper());
     private final Runnable freshnessTick = new Runnable() {
@@ -50,19 +51,19 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         root.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
         root.setPadding(padding, padding, padding, padding);
-        root.setBackgroundColor(0xff101b2c);
+        root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
         label(root, "Radar mondial ORION").setTextSize(23);
         label(root, "Titres publics non analysés. Source déclarée, sans vérification indépendante ni recommandation.");
-        Button refresh = new Button(this);
+        Button refresh = OrionUi.button(this, "");
         refresh.setText("Actualiser le radar");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        root.addView(refresh);
-        Button home = new Button(this);
+        OrionUi.add(root, refresh, 12);
+        Button home = OrionUi.button(this, "");
         home.setText("Accueil ORION");
         home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        root.addView(home);
+        OrionUi.add(root, home, 8);
         search = new EditText(this);
         search.setHint("Filtrer les titres et sources");
         search.setTextColor(Color.WHITE);
@@ -76,10 +77,13 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         search.setSaveEnabled(false);
         root.setFocusableInTouchMode(true);
         root.requestFocus();
-        root.addView(search);
-        watch = new Button(this);
+        search.setBackground(OrionUi.shape(this, OrionUi.SURFACE, 14, OrionUi.LINE));
+        search.setTextSize(16);
+        OrionUi.pad(search, 14, 14);
+        OrionUi.add(root, search, 12);
+        watch = OrionUi.button(this, "");
         watch.setOnClickListener(v -> toggleWatch());
-        root.addView(watch);
+        OrionUi.add(root, watch, 8);
         watchStatus = label(root, "");
         if (getIntent().getBooleanExtra("show_private_watch", false))
             search.setText(RadarWatch.query(this));
@@ -87,7 +91,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -196,7 +200,18 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         if (onlyIfStatusChanged && status.equals(renderedStatus)) return;
         renderedStatus = status;
         entries.removeAllViews();
-        for (String line : status) label(entries, line);
+        Button toggle = OrionUi.add(entries, OrionUi.button(this, expanded ? "Masquer les détails" : "Détails des sources"), 10);
+        LinearLayout diagnostics = OrionUi.add(entries, OrionUi.box(this, false), 0);
+        diagnostics.setVisibility(expanded ? android.view.View.VISIBLE : android.view.View.GONE);
+        toggle.setOnClickListener(v -> {
+            expanded = !expanded;
+            diagnostics.setVisibility(expanded ? android.view.View.VISIBLE : android.view.View.GONE);
+            toggle.setText(expanded ? "Masquer les détails" : "Détails des sources");
+        });
+        // Keep failures and freshness visible, with verbose provenance one tap away.
+        for (int i = 0; i < status.size(); i++)
+            label(i >= 1 && i <= 4 || status.get(i).startsWith("Titres reçus sur cet appareil")
+                    ? diagnostics : entries, status.get(i));
         if (bulletin == null) {
             page = 0;
             return;
@@ -221,7 +236,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published())
                     + "\n" + RadarHealth.headlineSourceNotice(sourceAvailability, row.source()));
             if (row.link() != null) {
-                Button link = new Button(this);
+                Button link = OrionUi.button(this, "");
                 link.setAllCaps(false);
                 link.setText("Lien externe · " + row.link().host());
                 link.setContentDescription("Lien externe · " + row.link().host() + " · " + row.title());
@@ -237,12 +252,12 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         String suffix = bottom ? " (bas de page)" : "";
         LinearLayout navigation = new LinearLayout(this);
         navigation.setOrientation(LinearLayout.HORIZONTAL);
-        Button previous = new Button(this);
+        Button previous = OrionUi.button(this, "");
         previous.setText("Page précédente" + suffix);
         previous.setEnabled(page > 0);
         previous.setOnClickListener(v -> movePage(-1));
         navigation.addView(previous, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        Button next = new Button(this);
+        Button next = OrionUi.button(this, "");
         next.setText("Page suivante" + suffix);
         next.setEnabled(end < total);
         next.setOnClickListener(v -> movePage(1));
@@ -269,10 +284,14 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
 
     private TextView label(LinearLayout parent, String text) {
         TextView view = new TextView(this);
-        view.setTextColor(Color.WHITE);
-        view.setTextSize(16);
-        view.setText(text);
-        parent.addView(view);
+        boolean headline = text.startsWith("\n");
+        OrionUi.type(view, 14, headline ? OrionUi.WHITE : OrionUi.SOFT, headline);
+        view.setText(headline ? text.substring(1) : text);
+        if (headline) {
+            view.setBackground(OrionUi.shape(this, OrionUi.SURFACE, 14, 0));
+            OrionUi.pad(view, 14, 14);
+        }
+        OrionUi.add(parent, view, headline ? 18 : 8);
         return view;
     }
 }
