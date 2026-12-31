@@ -2,6 +2,50 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-lopal-catl-2027-2028-framework",
+      "published_at": "2026-12-30T10:15:00Z",
+      "title": "Lopal Tech : nouvel accord-cadre CATL pour 2027-2028",
+      "summary": "Déclaration réglementaire publiée à 18h15 HKT le 30 décembre : Lopal et CATL signent un accord-cadre domestique de fourniture, notamment de matériaux de cathode LFP, du 1er janvier 2027 au 31 décembre 2028. Plafond de transactions de 15 milliards CNY par an contre 9 milliards en 2026 après révision de novembre (+66,7 %). Achats historiques de CATL auprès de Lopal en Chine : 3,051 milliards CNY en 2025 et 7,407 milliards jusqu'au 30 décembre 2026. Potentiel d'utilisation accrue des capacités LFP et débouchés indirects pour lithium, chimie et équipements de production.",
+      "priority": "high",
+      "ticker": "HKEX:2465",
+      "sources": [
+        "https://iis.aastocks.com/20261230/12470643-0.PDF",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600061.pdf",
+        "https://www.aastocks.com/EN/lci/ListConews.aspx/market/market/Forms/listconews.aspx"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Les plafonds ne sont ni commandes fermes ni chiffre d'affaires garanti ; aucun volume minimal n'est établi dans le communiqué. Transactions avec parties liées, dépendance à CATL (HKEX:3750, SZSE:300750), volatilité du carbonate de lithium, pression sur les marges et exécution des extensions de capacité. Vérifier commandes effectives, volumes, marges et trésorerie."
+    },
+    {
+      "id": "2026-12-30-smfg-yes-bank-definitive-control-agreement",
+      "published_at": "2026-12-30T10:01:00Z",
+      "title": "YES BANK : accord définitif de prise de contrôle par le japonais SMBC",
+      "summary": "Le 30 décembre, Reuters publie à 11 h 01 CET les modalités de l'accord définitif confirmé par SMBC : fusion de quatre succursales indiennes dans YES BANK, offre publique visant jusqu'à 26 % du capital élargi et souscription d'actions nouvelles pouvant atteindre 531,8 milliards INR (environ 5,7 milliards USD selon Reuters). Le groupe prévoit une participation finale de 62 à 74 %, contre 24,9 %. L'apport de fonds propres est ajusté selon le résultat de l'offre. Le renforcement du capital pourrait soutenir le crédit et les échanges Inde-Japon, tandis que les concurrents bancaires pourraient subir une pression accrue. La confirmation contractuelle constitue un développement distinct des discussions annoncées le 28 décembre.",
+      "priority": "high",
+      "ticker": "NSE:YESBANK",
+      "sources": [
+        "https://tdnet-pdf.kabutan.jp/20261230/140120261224502811.pdf",
+        "https://ca.marketscreener.com/news/japan-s-smbc-to-invest-5-7-billion-in-india-s-yes-bank-take-controlling-stake-ce7959d8de89f722",
+        "https://economictimes.indiatimes.com/markets/stocks/news/rs-69928-crore-deal-smbc-to-take-control-of-yes-bank-proposes-open-offer-at-rs-22-1/share/articleshow/137166237.cms"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Opération non réalisée, clôture visée en 2027. Autorisations des autorités indiennes, vote des actionnaires le 23 janvier 2027, dilution, résultat de l'offre, intégration et rentabilité des fonds propres. L'apport maximal n'est pas garanti. Première brève à 10 h 57 CET, détails Reuters à 11 h 01 CET. Vérifier capital réglementaire, conditions finales et intégration."
+    },
+    {
+      "id": "2026-12-30-innomet-aweil-materials-order",
+      "published_at": "2026-12-30T09:13:00Z",
+      "title": "Innomet Advanced Materials : importante commande publique indienne de matériaux avancés",
+      "summary": "Innomet (NSE SME:INNOMET) annonce le 30 décembre à 14h43 IST une commande de l'entreprise publique AWEIL de 288,37 millions INR, droits et taxes compris, soit environ 53,5 % du chiffre d'affaires opérationnel de l'exercice clos en mars 2026 (538,6 millions INR). Cette commande renforce le carnet et l'exposition à la demande industrielle de défense indienne. La marge EBITDA FY26 était de 10,41 % contre 15,56 % précédemment, notamment sous la pression des matières premières. Effets indirects possibles sur la filière métallurgique et le tungstène.",
+      "priority": "high",
+      "ticker": "NSE:INNOMET",
+      "sources": [
+        "https://earningscanvas.in/announcements?category=orders",
+        "https://nsearchives.nseindia.com/corporate/INNOMET_29052026191708_Intimation_SE.pdf"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Montant TTC comparé à un CA hors taxes : indicateur de taille, pas prévision de recettes. Original de la nouvelle déclaration NSE non directement accessible ; reproduction réglementaire consultée. Vérifier calendrier, marge contractuelle, coûts du tungstène, besoin en fonds de roulement et liquidité du titre SME."
+    },
+    {
       "id": "2026-12-30-ea-november-m3-slowdown",
       "published_at": "2026-12-30T09:00:00Z",
       "title": "Zone euro : ralentissement monétaire M3 malgré la progression du crédit aux entreprises",
