@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-nvda-googl-tpu-2027-competition-reuters",
+      "published_at": "2026-12-29T17:03:00Z",
+      "title": "Nvidia / Alphabet : nouvelle enquête Reuters sur la concurrence des TPU en 2027",
+      "summary": "Le 29 décembre, Reuters rapporte, d'après deux sources au fait des projets, que Google prévoit des volumes de production de puces chez ses sous-traitants comparables à ceux de Nvidia en 2027. Une autre source évoque la réservation par Meta de la majeure partie de la capacité TPU 2027 de Crux AI. Ces informations ne sont pas confirmées par les entreprises. Lors de ses résultats T3, Alphabet avait confirmé une clientèle TPU proche de 100 et des partenariats avec Crux AI et Oracle. Une concurrence accrue pourrait peser sur le pouvoir de fixation des prix de Nvidia et diversifier les débouchés de la filière semi-conducteurs (Broadcom, TSMC, mémoire HBM), sans impliquer une baisse nécessaire de la demande globale.",
+      "priority": "medium",
+      "ticker": "NASDAQ:NVDA / NASDAQ:GOOGL / NASDAQ:META",
+      "sources": [
+        "https://www.investing.com/news/stock-market-news/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist-5106307",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Enquête de presse fondée sur des sources anonymes, sans confirmation des volumes ni de l'accord Meta ; volumes de puces non équivalents à des ventes ou performances comparables. Vérifier annonces officielles, capacités de fonderie, mémoire et packaging, taux d'utilisation, marges et adoption logicielle."
+    },
+    {
       "id": "2026-12-29-onfo-convertible-note-first-tranche-dilution",
       "published_at": "2026-12-29T16:00:00Z",
       "title": "Onfolio : première tranche de dette convertible et risque de dilution",

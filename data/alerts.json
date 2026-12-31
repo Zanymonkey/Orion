@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T01:58:52Z",
+  "updated_at": "2026-12-31T03:58:50Z",
   "alerts": [
+    {
+      "id": "2026-12-31-china-chip-equipment-servicing-dependency-reuters",
+      "published_at": "2026-12-31T02:13:00Z",
+      "title": "Semi-conducteurs : une enquête documente la dépendance chinoise à la maintenance des équipements étrangers",
+      "summary": "Le 31 décembre, Reuters publie une enquête fondée sur plus de 50 documents chinois, révélant la dépendance des usines aux équipements et services étrangers. Un rapport d'évaluation de SMIC confirme un coût historique de 516,47 M CNY pour un équipement ASML et un coût de remplacement estimé à 821,39 M CNY en août 2025, soit environ 59 % de plus (hors dépréciation). Le texte américain S.6088 prévoit des restrictions de maintenance et des règles dans les 150 jours suivant sa promulgation, sous réserve d'extensions et d'exemptions. Le risque porte sur la disponibilité des machines existantes, les rendements de fabrication et les extensions de capacités, ainsi que sur les revenus de service des équipementiers étrangers. La maintenance locale pourrait bénéficier d'une demande accrue, sous réserve de capacités techniques et de conformité. La nouveauté est l'enquête et ses preuves industrielles, non le vote antérieur de la loi.",
+      "priority": "high",
+      "ticker": "HKEX:0981 / EURONEXT:ASML / TSE:8035",
+      "sources": [
+        "https://uk.marketscreener.com/news/china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show-ce7959d9d98eff22",
+        "https://www.investing.com/news/stock-market-news/exclusivechina-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show-5108425",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11970845&stockid=688981",
+        "https://www.govinfo.gov/content/pkg/BILLS-119s6088cps/xhtml/BILLS-119s6088cps.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Aucun arrêt d'usine ni baisse de rendement constaté dans cette publication. Coût de remplacement estimé sur une machine, non un prix de transaction ni une moyenne du parc. Vérifier promulgation, réglementation BIS, périmètre des licences, exemptions, alignement des Pays-Bas et du Japon, disponibilité des pièces, marges de service et investissements de SMIC."
+    },
     {
       "id": "2026-12-31-cn-nbs-december-pmi-sme-divergence",
       "published_at": "2026-12-31T01:30:00Z",
@@ -714,20 +730,6 @@
       ],
       "horizon": "1 à 5 ans",
       "risks": "Accès aux sites et démarrage non garantis, financement des serveurs, livraison, disponibilité électrique, risque de contrepartie, dilution et continuité d'exploitation. Vérifier contrats d'hébergement définitifs, encaissements, mise en service et marges. Ne pas assimiler les 302,7 M USD potentiels à un carnet ferme."
-    },
-    {
-      "id": "2026-12-29-nvda-googl-tpu-2027-competition-reuters",
-      "published_at": "2026-12-29T17:03:00Z",
-      "title": "Nvidia / Alphabet : nouvelle enquête Reuters sur la concurrence des TPU en 2027",
-      "summary": "Le 29 décembre, Reuters rapporte, d'après deux sources au fait des projets, que Google prévoit des volumes de production de puces chez ses sous-traitants comparables à ceux de Nvidia en 2027. Une autre source évoque la réservation par Meta de la majeure partie de la capacité TPU 2027 de Crux AI. Ces informations ne sont pas confirmées par les entreprises. Lors de ses résultats T3, Alphabet avait confirmé une clientèle TPU proche de 100 et des partenariats avec Crux AI et Oracle. Une concurrence accrue pourrait peser sur le pouvoir de fixation des prix de Nvidia et diversifier les débouchés de la filière semi-conducteurs (Broadcom, TSMC, mémoire HBM), sans impliquer une baisse nécessaire de la demande globale.",
-      "priority": "medium",
-      "ticker": "NASDAQ:NVDA / NASDAQ:GOOGL / NASDAQ:META",
-      "sources": [
-        "https://www.investing.com/news/stock-market-news/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist-5106307",
-        "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Enquête de presse fondée sur des sources anonymes, sans confirmation des volumes ni de l'accord Meta ; volumes de puces non équivalents à des ventes ou performances comparables. Vérifier annonces officielles, capacités de fonderie, mémoire et packaging, taux d'utilisation, marges et adoption logicielle."
     }
   ]
 }
