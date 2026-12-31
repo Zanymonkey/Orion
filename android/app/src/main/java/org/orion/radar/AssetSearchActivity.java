@@ -75,7 +75,7 @@ public final class AssetSearchActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, padding, padding, padding);
-        TextView heading = label(content, "Recherche d’actifs par nom");
+        TextView heading = label(content, "Rechercher un actif");
         OrionUi.type(heading, 24, OrionUi.WHITE, true);
         String hint = getIntent().getStringExtra(ALERT_HINT);
         String prefill = AlertSecurityHints.query(hint);
@@ -83,8 +83,7 @@ public final class AssetSearchActivity extends Activity {
             label(content, "Repère du bulletin : " + hint
                     + ". Confirmez le titre, la place de cotation et la devise avant toute analyse.");
         }
-        label(content, "Seul le bouton Rechercher dans Wikidata envoie le terme recherché à Wikidata. "
-                + "La touche Recherche du clavier utilise le registre local chargé ou, à défaut, les trois cotations TWSE exactes. Les correspondances et identifiants sont indicatifs. Confirmez la place et le titre auprès d’une source officielle.");
+        label(content, "La touche Recherche reste locale. Vérifie le titre et la place avant toute analyse.");
         name = new EditText(this);
         name.setHint("Nom, ticker ou ISIN");
         name.setSingleLine();
@@ -109,28 +108,29 @@ public final class AssetSearchActivity extends Activity {
         });
         OrionUi.input(name);
         OrionUi.add(content, name, 6);
-        label(content, "Le clavier et les services de saisie du téléphone peuvent accéder au texte. ORION demande de ne pas apprendre ces recherches ni proposer de remplissage automatique ; utilisez un clavier de confiance.");
+        label(content, "Seul le bouton Wikidata envoie le terme en ligne. Utilise un clavier de confiance.");
         submit = OrionUi.button(this, "Rechercher dans Wikidata");
         submit.setOnClickListener(v -> search());
         content.addView(submit);
         OrionUi.add(content, OrionUi.text(this, "Recherche locale", 18, OrionUi.MINT, true), 20);
-        label(content, "Recherche locale limitée aux trois cotations TWSE vérifiées en TWD : TSMC, Hon Hai et MediaTek. Aucun registre ni réseau requis.");
+        label(content, "Taïwan · TSMC, Hon Hai et MediaTek · TWD");
         searchTwse = OrionUi.button(this, "Rechercher dans les trois cotations TWSE");
         searchTwse.setOnClickListener(v -> searchTwsePilot());
         content.addView(searchTwse);
-        OrionUi.add(content, OrionUi.text(this, "Registre personnel", 18, OrionUi.MINT, true), 20);
-        label(content, "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Choisissez un fichier disponible sur l’appareil ; le fournisseur de fichiers peut synchroniser ses dossiers. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre, avec un ticker, un ISIN ou une clé exacte (ex. énergie EF @XPAR). Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
+        LinearLayout tools = OrionUi.fold(content, "Mon registre hors ligne");
+        label(tools, "Choisis un fichier local. Son fournisseur peut synchroniser tes dossiers.");
         importRegistry = OrionUi.button(this, "Importer un registre local");
         importRegistry.setOnClickListener(v -> chooseRegistry());
-        content.addView(importRegistry);
+        tools.addView(importRegistry);
         cancelRegistry = OrionUi.button(this, "Annuler l’import du registre");
         cancelRegistry.setVisibility(android.view.View.GONE);
         cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
-        content.addView(cancelRegistry);
+        tools.addView(cancelRegistry);
         searchRegistry = OrionUi.button(this, "Rechercher hors ligne");
         searchRegistry.setEnabled(false);
         searchRegistry.setOnClickListener(v -> searchLocal());
         content.addView(searchRegistry);
+        searchRegistry.setVisibility(android.view.View.GONE);
         clearRegistry = OrionUi.button(this, "Oublier le registre local");
         clearRegistry.setEnabled(false);
         clearRegistry.setOnClickListener(v -> {
@@ -140,8 +140,9 @@ public final class AssetSearchActivity extends Activity {
             registryStatus.setText("Aucun registre chargé.");
             setBusy(false);
         });
-        content.addView(clearRegistry);
-        registryStatus = label(content, "Aucun registre chargé.");
+        tools.addView(clearRegistry);
+        registryStatus = label(tools, "Aucun registre chargé.");
+        label(OrionUi.fold(tools, "Formats et confidentialité"), "Recherche privée hors ligne : importer un registre JSON autorisé. Le fichier et les recherches locales restent en mémoire, sans transfert par ORION. Choisissez un fichier disponible sur l’appareil ; le fournisseur de fichiers peut synchroniser ses dossiers. Le bouton Wikidata reste une recherche en ligne distincte. Dans le registre local, ajoutez @ suivi du marché exact après le nom, ticker ou ISIN (ex. EF @XPAR). Les mots du nom peuvent être saisis dans un autre ordre, avec un ticker, un ISIN ou une clé exacte (ex. énergie EF @XPAR). Une clé déclarée marché:ticker (ex. XPAR:EF) peut aussi être recherchée. Pour un émetteur SEC, saisir CIK= suivi du numéro (ex. CIK=123) et utiliser Rechercher hors ligne ; plusieurs titres peuvent correspondre.");
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
         content.addView(results);
@@ -189,6 +190,7 @@ public final class AssetSearchActivity extends Activity {
         submit.setEnabled(!value);
         searchTwse.setEnabled(!value);
         importRegistry.setEnabled(!value);
+        searchRegistry.setVisibility(registry != null ? android.view.View.VISIBLE : android.view.View.GONE);
         searchRegistry.setEnabled(!value && registry != null);
         clearRegistry.setEnabled(!value && registry != null);
     }
@@ -204,6 +206,7 @@ public final class AssetSearchActivity extends Activity {
         }
         label(results, ("2330".equals(code) ? "TSMC" : "2317".equals(code) ? "Hon Hai" : "MediaTek") + " · " + key
                 + " · TWD. Cotation taïwanaise, pas une autre cotation ni un ADR. Aucun cours chargé.");
+        AssetProfile.identify(results, key, "TWD");
         Button quote = OrionUi.button(this, "Ouvrir la cotation TWSE " + key);
         quote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(this, key)));
         results.addView(quote);

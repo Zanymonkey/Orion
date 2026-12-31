@@ -122,7 +122,8 @@ final class OrionUi {
 
     static void primary(Button action) {
         action.setBackground(tap(action.getContext(), MINT, 14, 0));
-        action.setTextColor(INK);
+        action.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},
+                new int[]{0xff41665e, INK}));
     }
 
     static void input(android.widget.EditText field) {
@@ -140,7 +141,34 @@ final class OrionUi {
         pad(label, 0, 9);
     }
 
-    enum Icon { ORBIT, REFRESH, SETTINGS, SEARCH, NEXT, HOME, CHART, BELL, WALLET, BACK }
+    /** A disclosure never opts in, performs I/O or changes a saved setting. */
+    static LinearLayout fold(LinearLayout parent, String label) {
+        Context c = parent.getContext();
+        Button header = add(parent, button(c, label), 10);
+        header.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        header.setTextColor(SOFT);
+        header.setBackground(tap(c, 0, 12, LINE));
+        LinearLayout body = add(parent, box(c, false), 0);
+        body.setVisibility(View.GONE);
+        Runnable sync = () -> {
+            boolean open = body.getVisibility() == View.VISIBLE;
+            header.setContentDescription((open ? "Replier · " : "Déplier · ") + label);
+            header.setCompoundDrawables(null, null, icon(c, open ? Icon.LESS : Icon.MORE, MINT, 18), null);
+        };
+        sync.run();
+        header.setOnClickListener(v -> {
+            body.setVisibility(body.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            sync.run();
+        });
+        return body;
+    }
+
+    static String local(java.time.Instant instant) {
+        return instant == null ? "Date inconnue" : instant.atZone(java.time.ZoneId.systemDefault())
+                .format(java.time.format.DateTimeFormatter.ofPattern("dd MMM yy · HH:mm", java.util.Locale.FRANCE));
+    }
+
+    enum Icon { ORBIT, REFRESH, SETTINGS, SEARCH, NEXT, HOME, CHART, BELL, WALLET, BACK, MORE, LESS }
 
     static Drawable icon(Context c, Icon icon, int color, int size) {
         int px = dp(c, size);
@@ -182,6 +210,10 @@ final class OrionUi {
                     case SETTINGS -> {
                         g.drawLine(3,7,6,7,p); g.drawCircle(9,7,3,p); g.drawLine(12,7,21,7,p);
                         g.drawLine(3,17,12,17,p); g.drawCircle(15,17,3,p); g.drawLine(18,17,21,17,p);
+                    }
+                    case MORE, LESS -> {
+                        g.drawLine(4,12,20,12,p);
+                        if (icon == Icon.MORE) g.drawLine(12,4,12,20,p);
                     }
                     case SEARCH -> { g.drawCircle(10,10,6.6f,p); g.drawLine(15,15,21,21,p); }
                     case NEXT -> { path.moveTo(9,6); path.lineTo(15,12); path.lineTo(9,18); }

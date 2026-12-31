@@ -155,7 +155,7 @@ public final class TwseQuoteActivity extends Activity {
         root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
         label(root, LABEL).setTextSize(22);
-        label(root, "Clôtures en TWD : TSMC (2330), Hon Hai (2317) et MediaTek (2454). Les deux derniers sont en consultation seule. Le code saisi reste sur le téléphone.");
+        label(root, "Actions · Taïwan · TWD. Hon Hai et MediaTek en consultation seule. Le code reste local.");
         EditText code = new EditText(this);
         code.setSingleLine(true);
         code.setHint("Code TWSE, par exemple 2330");
@@ -169,8 +169,9 @@ public final class TwseQuoteActivity extends Activity {
             label(root, (pilot ? "Cotation choisie dans le pilote TWSE : XTAI:" : "Repère déclaré du registre : XTAI:") + selectedCode
                     + ". Vérifiez le titre et la devise TWD. Aucune lecture avant votre action.");
         }
-        root.addView(code);
-        label(root, "Sélection locale (aucune lecture réseau avant votre action).");
+        OrionUi.input(code);
+        OrionUi.add(root, code, 10);
+        LinearLayout choices = OrionUi.fold(root, "Choisir un titre de Taïwan");
         java.util.List<Button> shortcuts = new java.util.ArrayList<>();
         String[] pilotCodes = {"2330", "2317", "2454"};
         String[] pilotLabels = {"TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"};
@@ -181,17 +182,17 @@ public final class TwseQuoteActivity extends Activity {
                 if (code.isEnabled()) code.setText(symbol);
             });
             shortcuts.add(shortcut);
-            root.addView(shortcut);
+            choices.addView(shortcut);
         }
-        label(root, "Archives privées · actualisées à l’ouverture, lors des modifications locales et au changement de date de Taïwan");
-        archiveSummaryView = label(root, "");
-        Button refreshArchives = OrionUi.button(this, "Relire les archives locales (hors connexion)");
-        refreshArchives.setOnClickListener(v -> renderArchiveSummary());
-        root.addView(refreshArchives);
-        Button settings = OrionUi.button(this, "Réglages de collecte et du widget");
-        settings.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("orion_page", HomeDashboard.SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        root.addView(settings);
+        Button load = OrionUi.button(this, "Lire la dernière séance publiée");
+        OrionUi.primary(load);
+        root.addView(load);
+        Button cached = OrionUi.button(this, "Voir la dernière clôture conservée");
+        root.addView(cached);
+        TextView result = label(root, "");
+        Button associate = OrionUi.button(this, "Associer cette clôture à une position locale");
+        associate.setEnabled(false);
+        root.addView(associate);
         Button analysis = OrionUi.button(this, "Analyser un historique autorisé pour ce code");
         analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
         analysis.setOnClickListener(v -> {
@@ -199,18 +200,19 @@ public final class TwseQuoteActivity extends Activity {
             if (!key.isEmpty()) startActivity(ResearchActivity.forSelection(this, key));
         });
         root.addView(analysis);
-        label(root, "Import OHLC séparé en TWD. Les lectures principales réussies conservent aussi jusqu’à 250 séances par titre sur cet appareil, sans requête supplémentaire. Analyse locale à partir de 15 séances, sans plan ni alerte automatique.");
-        Button load = OrionUi.button(this, "Lire la dernière séance publiée");
-        root.addView(load);
-        Button cached = OrionUi.button(this, "Voir la dernière clôture conservée");
-        root.addView(cached);
+        label(root, "15 séances requises pour l’analyse. Jusqu’à 250 conservées localement. Aucun signal sur les cours bruts.");
+        LinearLayout archives = OrionUi.fold(root, "Archives et collecte");
+        archiveSummaryView = label(archives, "");
+        Button refreshArchives = OrionUi.button(this, "Relire les archives locales (hors connexion)");
+        refreshArchives.setOnClickListener(v -> renderArchiveSummary());
+        archives.addView(refreshArchives);
+        Button settings = OrionUi.button(this, "Réglages de collecte et du widget");
+        settings.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("orion_page", HomeDashboard.SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
+        archives.addView(settings);
         Button forget = OrionUi.button(this, "Effacer les clôtures conservées");
-        root.addView(forget);
-        label(root, "L’effacement désactive aussi la collecte automatique et supprime les historiques TWSE conservés sur cet appareil.");
-        TextView result = label(root, "");
-        Button associate = OrionUi.button(this, "Associer cette clôture à une position locale");
-        associate.setEnabled(false);
-        root.addView(associate);
+        archives.addView(forget);
+        label(archives, "L’effacement désactive aussi la collecte automatique et supprime les historiques TWSE conservés sur cet appareil.");
         displayedQuote = result;
         displayedAssociation = associate;
         code.addTextChangedListener(new TextWatcher() {
@@ -242,7 +244,7 @@ public final class TwseQuoteActivity extends Activity {
             renderArchiveSummary();
             OrionWidget.renderAll(this);
         });
-        TextView attribution = label(root, "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
+        TextView attribution = label(OrionUi.fold(root, "Sources et licence TWSE"), "Taiwan Stock Exchange / Securities and Futures Bureau (FSC) · "
                 + "Daily Trading Information of Listed Stocks, jeu nº 11549 (année de la séance)\n"
                 + TwseDailyQuote.DATASET + "\nSecours clôture seule : " + TwseCloseOnly.DATASET + "\nOpen Government Data License v1.0 : " + TwseDailyQuote.LICENSE
                 + "\nTransformation : extrait OHLC, date convertie, aucune correction des cours.");
@@ -544,8 +546,7 @@ public final class TwseQuoteActivity extends Activity {
     private TextView label(LinearLayout root, String text) {
         TextView label = new TextView(this);
         label.setText(text);
-        label.setTextColor(Color.WHITE);
-        label.setTextSize(16);
+        OrionUi.note(label);
         root.addView(label);
         return label;
     }

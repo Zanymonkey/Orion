@@ -58,10 +58,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         add(root, pinWidget, 10);
         widgetHelp = label(root, WIDGET_FALLBACK);
         LinearLayout data = home.details;
-        radar = label(data, "");
         radarDetails = label(data, "");
-        alerts = label(data, "");
-        fx = label(data, "");
+        radar = label(fold(data, "Diagnostic du radar"), "");
+        alerts = label(fold(data, "État des alertes"), "");
+        fx = label(fold(data, "Cours des devises"), "");
         Button refresh = add(data, button(this, "Actualiser radar, alertes et devises"), 12);
         refresh.setOnClickListener(v -> home.refresh());
         Button radarTitles = add(data, button(this, PublicRadarActivity.LABEL), 10);
@@ -99,8 +99,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                     "Planification non confirmée : vérifier l’état et les réglages Android.",
                     android.widget.Toast.LENGTH_LONG).show();
         });
-        add(root, notificationRetry, 10);
-        label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel. Réessayer conserve le consentement et ne rejoue pas les anciennes alertes.");
+        add(fold(root, "Dépannage des notifications"), notificationRetry, 10);
+        label(root, "Désactivées par défaut. Android peut différer les contrôles.");
         Button inbox = add(data, button(this, PublicAlertsActivity.LABEL), 10);
         inbox.setOnClickListener(v -> startActivity(new Intent(this, PublicAlertsActivity.class)));
         Button research = add(data, button(this, "Analyser un historique de cours"), 10);
@@ -114,7 +114,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             }
         });
         add(data, web, 10);
-        add(root, text(this, "Collecte TWSE", 18, MINT, true), 24);
+        LinearLayout archivePanel = fold(root, "Collecte TWSE");
         twseArchive = new CheckBox(this);
         twseArchive.setText(TwseArchiveRefresh.LABEL);
         twseArchive.setTextColor(Color.WHITE);
@@ -126,11 +126,11 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             OrionWidget.renderAll(this);
             if (!saved) android.widget.Toast.makeText(this, "Réglage de collecte non confirmé.", android.widget.Toast.LENGTH_LONG).show();
         });
-        add(root, twseArchive, 10);
-        twseArchiveState = label(root, TwseArchiveRefresh.status(this));
-        label(root, "Option désactivée par défaut. Une tentative officielle au plus par jour ouvré de Taipei, après 15 h 37. Planification Android indépendante du widget et des alertes publiques ; Android peut la différer. Utilise Internet ; aucune transmission de positions ou de données privées. Une vérification locale peut être activée séparément.");
-        add(root, text(this, "Contenu du widget", 18, MINT, true), 24);
-        label(root, "Volets du widget (réglage commun à tous les widgets)");
+        add(archivePanel, twseArchive, 10);
+        twseArchiveState = label(archivePanel, TwseArchiveRefresh.status(this));
+        label(archivePanel, "Option désactivée par défaut. Une tentative officielle au plus par jour ouvré de Taipei, après 15 h 37. Planification Android indépendante du widget et des alertes publiques ; Android peut la différer. Utilise Internet ; aucune transmission de positions ou de données privées. Une vérification locale peut être activée séparément.");
+        LinearLayout widgetPanel = fold(root, "Contenu du widget");
+        label(widgetPanel, "Volets du widget (réglage commun à tous les widgets)");
         SharedPreferences settings = getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE);
         for (int i = 0; i < OrionWidget.PAGES.length; i++) {
             final int bit = 1 << i;
@@ -152,9 +152,9 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                 editor.apply();
                 OrionWidget.renderAll(this);
             });
-            add(root, option, 10);
+            add(widgetPanel, option, 10);
         }
-        label(root, "Le volet Collecte TWSE est désactivé par défaut. L’activer affiche les nombres et dernières dates de séances conservées sur l’écran d’accueil (TSMC, Hon Hai, MediaTek en lecture manuelle), sans prix ni positions.");
+        label(widgetPanel, "Le volet Collecte TWSE est désactivé par défaut. L’activer affiche les nombres et dernières dates de séances conservées sur l’écran d’accueil (TSMC, Hon Hai, MediaTek en lecture manuelle), sans prix ni positions.");
         CheckBox portfolio = new CheckBox(this);
         portfolio.setText("Afficher le résumé du portefeuille dans le widget");
         portfolio.setTextColor(Color.WHITE);
@@ -163,9 +163,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, checked).apply();
             OrionWidget.renderAll(this);
         });
-        add(root, portfolio, 10);
-        label(root, "Option désactivée par défaut. Les nombres de positions et de seuils seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre ni montant affiché.");
-        label(root, "Assistant local : indisponible.");
+        add(widgetPanel, portfolio, 10);
+        label(widgetPanel, "Option désactivée par défaut. Les nombres de positions et de seuils seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre ni montant affiché.");
         home.install(b == null ? getIntent().getStringExtra("orion_page") : b.getString("orion_page"));
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
         notificationPrefs = LocalAlertNotifications.settings(this);

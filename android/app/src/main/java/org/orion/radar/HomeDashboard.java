@@ -28,7 +28,9 @@ final class HomeDashboard {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMM · HH:mm", Locale.FRANCE);
     private static final DateTimeFormatter YEAR = DateTimeFormatter.ofPattern("dd/MM/yy · HH:mm", Locale.FRANCE);
     private final Activity host;
-    private final LinearLayout frame, feed;
+    private final LinearLayout frame, feed, focus;
+    private PublicAlertInbox.Entry shownAlert;
+    private final Button follow;
     final LinearLayout settings, details;
     private final ScrollView dashboard, options, report;
     private final TextView count, caption, timestamp, warning;
@@ -85,6 +87,10 @@ final class HomeDashboard {
         search.setCompoundDrawables(icon(host, Icon.SEARCH, SOFT, 20), null, null, null);
         search.setOnClickListener(v -> open(AssetSearchActivity.class));
 
+        follow = add(main, button(host, "Mes positions"), 10);
+        follow.setTextColor(InvestmentCard.SKY);
+        follow.setOnClickListener(v -> open(PositionsActivity.class));
+        focus = add(main, box(host, false), 0);
         LinearLayout news = add(main, box(host, true), 14);
         fill(news, text(host, "Fil du radar", 21, WHITE, true));
         Button all = button(host, "Tout voir");
@@ -229,6 +235,28 @@ final class HomeDashboard {
         set(warning, notice);
         warning.setVisibility(notice.isEmpty() ? View.GONE : View.VISIBLE);
 
+        int held;
+        try { held = new PositionBook(host).keys().size(); }
+        catch (RuntimeException unavailable) { held = -1; }
+        follow.setVisibility(held == 0 ? View.GONE : View.VISIBLE);
+        set(follow, held < 0 ? "Suivi local à vérifier" : held + (held == 1 ? " position enregistrée" : " positions enregistrées") + "  ·  Voir le suivi");
+        var bulletinAlerts = PublicAlertInbox.cachedSnapshot(cache, now);
+        PublicAlertInbox.Entry event = null;
+        if (bulletinAlerts != null && !bulletinAlerts.entries().isEmpty()
+                && !AlertPolicy.hasRefreshError(cache.get(PublicAlertInbox.ERROR))) {
+            var latest = bulletinAlerts.entries().get(0);
+            if (java.time.Duration.between(latest.date(), now).compareTo(java.time.Duration.ofHours(48)) <= 0)
+                event = latest;
+        }
+        if (!java.util.Objects.equals(event, shownAlert)) {
+            shownAlert = event;
+            focus.removeAllViews();
+            if (event != null) {
+                LinearLayout card = InvestmentCard.event(focus, event);
+                Button read = add(card, button(host, "Voir les alertes et les sources"), 10);
+                read.setOnClickListener(v -> open(PublicAlertsActivity.class));
+            }
+        }
         List<Story> stories = new java.util.ArrayList<>();
         for (int i = 0; i < Math.min(n, 3); i++) {
             var h = bulletin.headlines().get(i);
