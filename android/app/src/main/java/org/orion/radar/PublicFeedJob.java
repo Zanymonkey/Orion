@@ -28,7 +28,6 @@ public class PublicFeedJob extends JobService {
                 PublicFeedCycle.run(() -> active(run),
                         stage -> android.util.Log.w("ORION", "Public refresh stage failed: " + stage),
                         () -> fetchRadar(run),
-                        () -> RadarWatch.afterRefresh(this, prefs(), Instant.now(), () -> active(run)),
                         () -> fetchAlerts(run),
                         () -> fetchRates(run),
                         () -> TwseArchiveRefresh.refresh(this, TwseQuoteActivity::fetch, java.time.Clock.systemUTC(),
@@ -126,27 +125,39 @@ public class PublicFeedJob extends JobService {
     private SharedPreferences prefs() { return getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE); }
     private void fetchRadar(long run) {
         if (!active(run)) return;
-        refreshRadar(prefs(), () -> read("radar.json", run), Instant::now, () -> active(run));
+        refreshRadarAndWatch(this, prefs(), () -> read("radar.json", run), Instant::now, () -> active(run));
     }
 
     private record RadarObservation(JSONObject data, Instant observedAt) {}
 
+    // Only a successful content acceptance in this cycle may drive a private notice.
+    // In particular a failed read or an unconfirmed cache write cannot replay a retained bulletin.
+    static void refreshRadarAndWatch(android.content.Context context, SharedPreferences store,
+                                     PublicFeedCycle.CheckedRead<JSONObject> source,
+                                     java.util.function.Supplier<Instant> clock,
+                                     java.util.function.BooleanSupplier current) {
+        if (refreshRadar(store, source, clock, current) && current.getAsBoolean())
+            RadarWatch.afterRefresh(context, store, clock.get(), current);
+    }
+
     // Shared by the real job and deterministic offline recovery tests.
-    static void refreshRadar(SharedPreferences store, PublicFeedCycle.CheckedRead<JSONObject> source,
-                             java.util.function.Supplier<Instant> clock,
-                             java.util.function.BooleanSupplier current) {
+    static boolean refreshRadar(SharedPreferences store, PublicFeedCycle.CheckedRead<JSONObject> source,
+                                java.util.function.Supplier<Instant> clock,
+                                java.util.function.BooleanSupplier current) {
+        final boolean[] accepted = {false};
         PublicFeedCycle.radar(current, () -> {
             JSONObject data = source.read();
             Instant now = clock.get();
             RadarHealth.accept(store, data, now, current);
             return new RadarObservation(data, now);
-        }, observation -> RadarHeadlines.accept(store, observation.data(), observation.observedAt(), current),
+        }, observation -> accepted[0] = RadarHeadlines.accept(store, observation.data(), observation.observedAt(), current),
                 stage -> {
                     if (!current.getAsBoolean()) return;
                     SharedPreferences.Editor editor = store.edit().putString(RadarHeadlines.ERROR, "fetch");
                     if (stage == 0) editor.putString("radar_error", "fetch");
                     if (current.getAsBoolean()) editor.apply();
                 });
+        return accepted[0] && current.getAsBoolean();
     }
 
     private void fetchAlerts(long run) {

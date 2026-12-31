@@ -130,22 +130,23 @@ final class RadarHeadlines {
     }
 
     /** Health is accepted first; a bad headline list must not invalidate that independent observation. */
-    static void accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
+    static boolean accept(SharedPreferences store, JSONObject data, Instant now, BooleanSupplier current)
             throws JSONException {
-        if (!current.getAsBoolean()) return;
+        if (!current.getAsBoolean()) return false;
         Map<String, ?> snapshot = store.getAll();
         Instant checked = RadarSourceStatus.parsePublishedInstant(string(data, "checked_at"));
         if (!checked.toString().equals(snapshot.get("radar_date"))
                 || checked.isAfter(now.plusSeconds(300)))
             throw new IllegalArgumentException("Radar health not accepted");
         // Preserve the last successful content on total outage, even if the remote file has retained items.
-        if (!(snapshot.get("radar_ok") instanceof Integer ok) || ok <= 0) return;
+        if (!(snapshot.get("radar_ok") instanceof Integer ok) || ok <= 0) return false;
         Bulletin candidate = parse(data, WIRE_LIMIT);
         Bulletin previous = decode(snapshot.get(KEY));
         if (previous != null && candidate.checked().isBefore(previous.checked()))
             throw new IllegalArgumentException("Older radar content");
         SharedPreferences.Editor pending = store.edit().putString(KEY, encode(candidate)).remove(ERROR);
-        if (!current.getAsBoolean()) return;
+        if (!current.getAsBoolean()) return false;
         if (!pending.commit()) throw new IllegalStateException("Radar cache not confirmed");
+        return true;
     }
 }

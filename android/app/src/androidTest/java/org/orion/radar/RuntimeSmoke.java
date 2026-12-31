@@ -2960,11 +2960,24 @@ public final class RuntimeSmoke extends Instrumentation {
                     .put("Source", new JSONObject().put("ok", true))).put("items", new JSONArray().put(new JSONObject()
                     .put("id", "watch-story").put("title", "WatchFixture private phrase").put("source", "Source")
                     .put("published", sample.minusSeconds(30).toString()).put("url", "https://example.org/news")));
-            PublicFeedJob.refreshRadar(isolated, () -> bulletin, () -> sample, () -> true);
-            RadarWatch.afterRefresh(context, isolated, sample, () -> false);
+            // Retain a valid but unseen cache; failure and cancellation must not deliver it.
+            check(PublicFeedJob.refreshRadar(isolated, () -> bulletin, () -> sample, () -> true),
+                    "Seed accepted but unseen radar cache");
+            var unseen = context.getSharedPreferences("private_radar_watch", Context.MODE_PRIVATE).getAll();
+            PublicFeedJob.refreshRadarAndWatch(context, isolated,
+                    () -> { throw new java.io.IOException("offline fixture"); }, () -> sample, () -> true);
+            check(manager.getActiveNotifications().length == 0
+                    && isolated.contains("radar_error") && isolated.contains(RadarHeadlines.KEY)
+                    && unseen.equals(context.getSharedPreferences("private_radar_watch", Context.MODE_PRIVATE).getAll()),
+                    "Offline cycle retains cache without consuming or notifying unseen articles");
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> bulletin, () -> sample, () -> false);
             check(manager.getActiveNotifications().length == 0, "Cancellation prevents local delivery");
-            RadarWatch.afterRefresh(context, isolated, sample, () -> true);
-            check(awaitNotifications(manager, 1), "Independent local notice delivered");
+            JSONObject invalid = new JSONObject(bulletin.toString()).put("items", "invalid");
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> invalid, () -> sample, () -> true);
+            check(manager.getActiveNotifications().length == 0 && isolated.contains(RadarHeadlines.ERROR),
+                    "Unconfirmed content cannot notify from the retained cache");
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> bulletin, () -> sample, () -> true);
+            check(awaitNotifications(manager, 1), "Independent local notice delivered after valid recovery");
             var delivered = manager.getActiveNotifications()[0];
             check(!delivered.getNotification().extras.getCharSequence(android.app.Notification.EXTRA_TEXT)
                     .toString().contains("WatchFixture"), "Notification never discloses the filter");
@@ -2982,8 +2995,30 @@ public final class RuntimeSmoke extends Instrumentation {
                     && restored.getIntervalMillis() == 3600000L
                     && restored.getNetworkType() == JobInfo.NETWORK_TYPE_ANY
                     && before.equals(watchPrefs.getAll()), "Restore existing cadence and preserve private cursor");
-            RadarWatch.afterRefresh(context, isolated, sample.plusSeconds(5), () -> true);
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> bulletin,
+                    () -> sample.plusSeconds(5), () -> true);
             check(manager.getActiveNotifications().length == 0, "Same article cannot be replayed after recovery");
+            Instant later = sample.plusSeconds(4 * 3600);
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> bulletin, () -> later, () -> true);
+            check(manager.getActiveNotifications().length == 0, "Delayed hosted data cannot notify");
+            JSONObject next = healthBulletin(later, "{}").put("sources", new JSONObject()
+                    .put("Source", new JSONObject().put("ok", true))
+                    .put("Failed", new JSONObject().put("ok", false))).put("items", new JSONArray()
+                    .put(new JSONObject().put("id", "failed-story").put("title", "WatchFixture failed source")
+                            .put("source", "Failed").put("published", later.minusSeconds(30).toString())
+                            .put("url", "https://example.org/failed"))
+                    .put(new JSONObject().put("id", "next-story").put("title", "WatchFixture healthy source")
+                            .put("source", "Source").put("published", later.minusSeconds(20).toString())
+                            .put("url", "https://example.org/next")));
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> next, () -> later, () -> true);
+            check(awaitNotifications(manager, 1), "Healthy source can notify during partial outage");
+            var seen = watchPrefs.getStringSet("seen", java.util.Collections.emptySet());
+            check(seen.contains("next-story") && !seen.contains("failed-story"),
+                    "Failed source is not consumed or notified");
+            RadarWatch.disable(context);
+            check(awaitNotifications(manager, 0), "Opt-out clears the local notification");
+            PublicFeedJob.refreshRadarAndWatch(context, isolated, () -> next, () -> later, () -> true);
+            check(manager.getActiveNotifications().length == 0, "Recovery cannot deliver after opt-out");
         } catch (Exception failure) {
             throw new AssertionError("Private radar watch failed", failure);
         } finally {
