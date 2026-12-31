@@ -1,7 +1,28 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:58:51Z",
+  "updated_at": "2026-12-31T18:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-zstk-memecore-liquidity-clarification",
+      "published_at": "2026-12-31T18:23:00Z",
+      "title": "ZeroStack : risque de liquidité des jetons MemeCore",
+      "summary": "Le 31 décembre à 13 h 23 ET, ZeroStack indique pouvoir convertir ses jetons MemeCore détenus sur BNB Chain en jetons natifs. Selon les données citées par la société, les échanges natifs représentent environ 2,6 M USD par jour sur les 30 derniers jours et sa position équivaudrait à environ 125 jours de ce volume. Le prospectus S-3/A de décembre déclarait 925,9 millions de jetons détenus et alertait sur l’impact possible de ventes importantes. La conversion et les transactions de gré à gré pourraient élargir les possibilités de monétisation, mais aucune cession ni aucun financement réalisé n’est annoncé. La valeur affichée des actifs n’équivaut pas à de la trésorerie disponible.",
+      "priority": "high",
+      "ticker": "NASDAQ:ZSTK",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/form8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/exhibit99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006403/forms3a.htm",
+        "https://www.stocktitan.net/news/ZSTK/zero-stack-corp-clarifies-meme-core-digital-asset-liquidity-and-52vnsbdoq7eb.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Concentration, volatilité, profondeur du marché, sécurité des ponts interchaînes et décote de cession. Le ratio de 125 jours ne prédit pas la durée réelle de liquidation. Vérifier les volumes exécutables, transactions de gré à gré conclues, financements obtenus et trésorerie.",
+      "asset_type": "Action",
+      "sector": "Gestion d’actifs numériques",
+      "region": "États-Unis",
+      "upside": "La société déclare pouvoir convertir ses jetons en MemeCore natifs.",
+      "downside": "La position équivaut à environ 125 jours du volume natif déclaré."
+    },
     {
       "id": "2026-12-31-taur-quantum-change-of-business-completed",
       "published_at": "2026-12-31T17:10:00Z",
@@ -736,19 +757,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Montant TTC comparé à un CA hors taxes : indicateur de taille, pas prévision de recettes. Original de la nouvelle déclaration NSE non directement accessible ; reproduction réglementaire consultée. Vérifier calendrier, marge contractuelle, coûts du tungstène, besoin en fonds de roulement et liquidité du titre SME."
-    },
-    {
-      "id": "2026-12-30-ea-november-m3-slowdown",
-      "published_at": "2026-12-30T09:00:00Z",
-      "title": "Zone euro : ralentissement monétaire M3 malgré la progression du crédit aux entreprises",
-      "summary": "La BCE publie les données de novembre : croissance annuelle M3 de 2,9 % contre 3,6 % en octobre, M1 de 2,1 % contre 2,4 %, crédit aux ménages de 3,0 % contre 3,1 %, et crédit aux sociétés non financières de 4,8 % contre 4,5 %. Le ralentissement monétaire peut peser sur la demande et les anticipations d'inflation, mais le crédit aux entreprises reste dynamique. Expositions : banques, dette souveraine et privée, immobilier et consommation.",
-      "priority": "medium",
-      "sources": [
-        "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.en.html",
-        "https://www.ecb.europa.eu/press/calendars/statscal/mfm/html/stprmp.ga.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Un mois de données ne constitue pas un retournement confirmé. Les prêts au secteur privé restent en croissance ; aucun changement de taux n'est garanti. Vérifier l'inflation, les nouveaux prêts, les conditions bancaires et les publications suivantes."
     }
   ]
 }

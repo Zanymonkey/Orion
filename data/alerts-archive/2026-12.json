@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-ea-november-m3-slowdown",
+      "published_at": "2026-12-30T09:00:00Z",
+      "title": "Zone euro : ralentissement monétaire M3 malgré la progression du crédit aux entreprises",
+      "summary": "La BCE publie les données de novembre : croissance annuelle M3 de 2,9 % contre 3,6 % en octobre, M1 de 2,1 % contre 2,4 %, crédit aux ménages de 3,0 % contre 3,1 %, et crédit aux sociétés non financières de 4,8 % contre 4,5 %. Le ralentissement monétaire peut peser sur la demande et les anticipations d'inflation, mais le crédit aux entreprises reste dynamique. Expositions : banques, dette souveraine et privée, immobilier et consommation.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.en.html",
+        "https://www.ecb.europa.eu/press/calendars/statscal/mfm/html/stprmp.ga.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Un mois de données ne constitue pas un retournement confirmé. Les prêts au secteur privé restent en croissance ; aucun changement de taux n'est garanti. Vérifier l'inflation, les nouveaux prêts, les conditions bancaires et les publications suivantes."
+    },
+    {
       "id": "2026-12-30-it-december-consumer-confidence-low",
       "published_at": "2026-12-30T09:00:00Z",
       "title": "Italie : confiance des ménages au plus bas depuis 2022, divergence avec les entreprises",
