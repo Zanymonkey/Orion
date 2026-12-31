@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T03:58:50Z",
+  "updated_at": "2026-12-31T05:58:54Z",
   "alerts": [
+    {
+      "id": "2026-12-31-lianlian-yintong-payment-license-review-delay",
+      "published_at": "2026-12-31T05:16:00Z",
+      "title": "Lianlian DigiTech : report au S1 2027 de la demande de reprise de l'examen de licence de paiement",
+      "summary": "Le 31 décembre à 13 h 16 à Hong Kong, Lianlian DigiTech annonce que l'enquête réglementaire concernant certains clients de sa filiale Lianlian Yintong se poursuit. La demande de reprise de l'examen de renouvellement de sa licence de paiement, initialement envisagée au T4 2026, est désormais attendue au S1 2027. La filiale poursuit normalement ses opérations selon le groupe ; il ne s'agit pas d'une révocation. Au S1 2026, le segment des paiements domestiques du groupe a réalisé 105,96 M CNY de revenus (-49,8 % sur un an), contre 875,60 M CNY pour le groupe. La prolongation du risque réglementaire pourrait peser sur la confiance des partenaires, les coûts de conformité et les volumes domestiques.",
+      "priority": "medium",
+      "ticker": "HKEX:2598",
+      "sources": [
+        "https://iis.aastocks.com/20261231/12472237-0.PDF",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1013/2026101300931.pdf",
+        "https://financialfilings.com/filings/lianlian-digitech-co-ltd/interim-quarterly-report/2026/60334390/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Calendrier de reprise non garanti, décision finale discrétionnaire de la PBOC, éventuelles restrictions ou coûts de conformité. L'enquête vise des incidents liés à certains clients selon la société ; aucune faute de la filiale ni interruption d'activité n'est établie. Vérifier la reprise effective, l'issue de l'enquête, la décision sur la licence et les volumes/marges du segment domestique."
+    },
     {
       "id": "2026-12-31-china-chip-equipment-servicing-dependency-reuters",
       "published_at": "2026-12-31T02:13:00Z",
@@ -715,21 +730,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Liquidité de fin d'année, réaction des taux rapidement atténuée ; les acheteurs indirects ne sont pas exclusivement étrangers. Publication primaire du Trésor inaccessible directement lors de la vérification, résultats recoupés par plusieurs sources. Vérifier adjudications de janvier, inflation, minutes de la Fed et demande secondaire ; aucune crise de financement établie."
-    },
-    {
-      "id": "2026-12-29-qnme-data-center-access-loi-execution-risk",
-      "published_at": "2026-12-29T18:00:00Z",
-      "title": "Quanome : projet d'accès à deux centres de données et risque d'exécution financière",
-      "summary": "Le 29 décembre, Quanome annonce une lettre d'intention avec un opérateur et des démarches pour accéder à deux centres de données américains, avec déploiement envisagé de 64 serveurs GPU à partir de fin janvier 2027. La commande antérieure représente 100,9 M USD de redevances contractuelles potentielles sur 60 mois à compter de la mise en service ; une seconde lettre d'intention de 201,8 M USD reste non contraignante. Le nouvel élément est la préparation de l'infrastructure, non un nouveau contrat client. Le 10-Q au 30 septembre signale un doute substantiel sur la continuité d'exploitation ; une avance client de 13,5 M USD a été reçue après la clôture du trimestre. La mise en service pourrait ouvrir des recettes récurrentes et des débouchés pour les fournisseurs de centres de données, sous réserve de financement.",
-      "priority": "medium",
-      "ticker": "NASDAQ:QNME",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1996192/000121390026133423/ea031682901ex99-1htm.htm",
-        "https://www.globenewswire.com/news-release/2026/12/29/3428173/0/en/quanome-advances-plans-for-scalable-multi-site-data-center-access-in-florida-and-massachusetts-to-support-over-300-million-in-contracted-and-proposed-ai-computing-demand.html",
-        "https://www.sec.gov/Archives/edgar/data/1996192/000121390026120630/ea0311028-10q_quanome.htm"
-      ],
-      "horizon": "1 à 5 ans",
-      "risks": "Accès aux sites et démarrage non garantis, financement des serveurs, livraison, disponibilité électrique, risque de contrepartie, dilution et continuité d'exploitation. Vérifier contrats d'hébergement définitifs, encaissements, mise en service et marges. Ne pas assimiler les 302,7 M USD potentiels à un carnet ferme."
     }
   ]
 }
