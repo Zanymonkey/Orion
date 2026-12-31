@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-onfo-convertible-note-first-tranche-dilution",
+      "published_at": "2026-12-29T16:00:00Z",
+      "title": "Onfolio : première tranche de dette convertible et risque de dilution",
+      "summary": "Onfolio annonce le 29 décembre à 16 h UTC une première tranche financée le 21 décembre : 555 000 USD bruts, environ 495 000 USD nets annoncés. Le plafond de 50 M USD de principal n'est pas un engagement intégral du prêteur ; la deuxième tranche de 1 M USD est conditionnelle et les suivantes nécessitent un accord mutuel. La conversion à 92 % du plus bas cours des six séances précédentes, sous réserve d'un plancher ajustable, peut accroître la dilution et la pression sur le titre. L'assemblée du 30 décembre doit se prononcer sur l'autorisation d'émissions dépassant le seuil de 20 %. Une procédure de radiation Nasdaq liée au cours minimum reste en appel selon le S-1/A du 23 décembre.",
+      "priority": "high",
+      "ticker": "NASDAQ:ONFO",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/29/3428127/0/en/onfolio-closes-first-tranche-of-convertible-note-for-up-to-50-million-in-principal.html",
+        "https://www.sec.gov/Archives/edgar/data/1825452/000121390026133397/ea0316809-8k_onfolio.htm",
+        "https://www.sec.gov/Archives/edgar/data/1825452/000121390026132479/ea0315517-s1a1_onfolio.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Dilution, refinancement, radiation, défaut pouvant rendre exigible 150 % du principal restant plus intérêts. Chaque tranche échoit à 12 mois. Vérifier vote, décision Nasdaq, enregistrement des titres, trésorerie et tranches réellement financées ; aucun redressement durable garanti."
+    },
+    {
       "id": "2026-12-29-tops-nav-revaluation-dilution-charter-risk",
       "published_at": "2026-12-29T15:35:00Z",
       "title": "TOP Ships : revalorisation estimée des actifs mais dilution et affrètements déterminants",

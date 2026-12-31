@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T00:58:58Z",
+  "updated_at": "2026-12-31T01:58:52Z",
   "alerts": [
+    {
+      "id": "2026-12-31-cn-nbs-december-pmi-sme-divergence",
+      "published_at": "2026-12-31T01:30:00Z",
+      "title": "Chine : troisième mois de contraction manufacturière, dégradation des PME",
+      "summary": "Le NBS publie le 31 décembre à 09 h 30 à Pékin (01 h 30 UTC) un PMI manufacturier de 49,5 contre 49,4 en novembre, conforme au consensus Reuters. Les grandes entreprises remontent à 50,8 (+1,2 point), tandis que les moyennes tombent à 48,1 (-1,7) et les petites à 47,0 (-0,8). Production 51,2, nouvelles commandes 49,3, commandes export 48,5, construction 48,8 et nouvelles commandes de construction 41,9 (-3,6). L'activité non manufacturière atteint 50,0 selon le NBS. La divergence production-demande et la faiblesse des PME et du bâtiment pourraient peser sur les marges, les fournisseurs de biens d'équipement, l'acier et le minerai de fer ; la baisse des prix des intrants peut aider certains importateurs. Une relance éventuelle ou la demande d'autres secteurs pourrait atténuer ces effets.",
+      "priority": "medium",
+      "sources": [
+        "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html",
+        "https://m.thepaper.cn/newsDetail_forward_34821460",
+        "https://www.investing.com/news/economic-indicators/chinas-factory-sector-expected-to-extend-declines-in-december-reuters-poll-5107085"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Enquête de conjoncture, non mesure directe des volumes ou des bénéfices. Aucun choc de surprise sur le PMI global. Risque de faiblesse des commandes et des marges ; relance chinoise, offre minière et demande mondiale susceptibles de modifier les effets. Vérifier PMI privé, crédit, immobilier, importations de métaux et production industrielle."
+    },
     {
       "id": "2026-12-31-bzai-secured-convertible-bridge-close",
       "published_at": "2026-12-31T00:00:00Z",
@@ -714,21 +728,6 @@
       ],
       "horizon": "1 à 3 ans",
       "risks": "Enquête de presse fondée sur des sources anonymes, sans confirmation des volumes ni de l'accord Meta ; volumes de puces non équivalents à des ventes ou performances comparables. Vérifier annonces officielles, capacités de fonderie, mémoire et packaging, taux d'utilisation, marges et adoption logicielle."
-    },
-    {
-      "id": "2026-12-29-onfo-convertible-note-first-tranche-dilution",
-      "published_at": "2026-12-29T16:00:00Z",
-      "title": "Onfolio : première tranche de dette convertible et risque de dilution",
-      "summary": "Onfolio annonce le 29 décembre à 16 h UTC une première tranche financée le 21 décembre : 555 000 USD bruts, environ 495 000 USD nets annoncés. Le plafond de 50 M USD de principal n'est pas un engagement intégral du prêteur ; la deuxième tranche de 1 M USD est conditionnelle et les suivantes nécessitent un accord mutuel. La conversion à 92 % du plus bas cours des six séances précédentes, sous réserve d'un plancher ajustable, peut accroître la dilution et la pression sur le titre. L'assemblée du 30 décembre doit se prononcer sur l'autorisation d'émissions dépassant le seuil de 20 %. Une procédure de radiation Nasdaq liée au cours minimum reste en appel selon le S-1/A du 23 décembre.",
-      "priority": "high",
-      "ticker": "NASDAQ:ONFO",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/29/3428127/0/en/onfolio-closes-first-tranche-of-convertible-note-for-up-to-50-million-in-principal.html",
-        "https://www.sec.gov/Archives/edgar/data/1825452/000121390026133397/ea0316809-8k_onfolio.htm",
-        "https://www.sec.gov/Archives/edgar/data/1825452/000121390026132479/ea0315517-s1a1_onfolio.htm"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Dilution, refinancement, radiation, défaut pouvant rendre exigible 150 % du principal restant plus intérêts. Chaque tranche échoit à 12 mois. Vérifier vote, décision Nasdaq, enregistrement des titres, trésorerie et tranches réellement financées ; aucun redressement durable garanti."
     }
   ]
 }
