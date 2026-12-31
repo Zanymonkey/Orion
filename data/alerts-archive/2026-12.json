@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-hoc-monte-do-carmo-fid-delay",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Hochschild Mining : décision d'investissement Monte do Carmo reportée",
+      "summary": "L'annonce RNS du 30 décembre repousse la décision finale d'investissement de fin 2026 au S2 2027. Le projet aurifère brésilien vise 70 000 à 90 000 onces par an pendant plus de 15 ans, pour un investissement initial estimé à 400 M USD (+/-10 %). L'ingénierie détaillée se poursuit; dépenses 2027 limitées. Le report préserve la flexibilité financière mais décale le calendrier potentiel de production et de commandes industrielles.",
+      "priority": "medium",
+      "ticker": "LSE:HOC",
+      "sources": [
+        "https://www.lse.co.uk/rns/HOC/monte-do-carmo-project-update-ot2r6vojowa9o1t.html",
+        "https://kalkinemedia.com/uk/news/announcements/hochschild-mining-postpones-final-investment-decision-for-monte-do-carmo-to-h2-2027"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Coûts définitifs, cours de l'or, renouvellement du permis d'installation et arbitrage avec Royropata. Vérifier les devis fournisseurs et la décision finale au S2 2027. Aucune construction définitive approuvée."
+    },
+    {
+      "id": "2026-12-30-omi-anza-pepas-permitting-limonero",
+      "published_at": "2026-12-30T07:00:00Z",
+      "title": "Orosur Mining : dépôt du plan minier Pepas et nouveaux forages à Limonero",
+      "summary": "Le 30 décembre, Orosur annonce le dépôt du plan de travaux Pepas auprès de l'autorité minière colombienne, sur un scénario de 500 t/jour et 20 000 à 25 000 onces d'or annuelles pendant dix ans. À Limonero, LIM002 recoupe 74,45 m à 1,03 g/t Au, sur longueur forée. L'étude environnementale démarre et une évaluation économique préliminaire est visée avant fin T2 2027. Le passage vers les autorisations et de nouveaux indices minéralisés accroît les perspectives de développement, sans établir de rentabilité.",
+      "priority": "medium",
+      "ticker": "AIM:OMI / TSXV:OMI",
+      "sources": [
+        "https://www.newsfile-prod.tmx.cloud/release/330518/Orosur-Minings-Anza-Limonero-Drilling-Showing-Promise",
+        "https://www.stockwatch.com/News/Item/Z-C%21OMI-3896969/C/OMI",
+        "https://www.investegate.co.uk/announcement/rns/orosur-mining-inc--omi/anz-limonero-drilling-showing-promise-/9947444"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Seulement deux forages Limonero, épaisseurs vraies inconnues, financement et dilution, permis environnementaux, acceptabilité locale, traitement du minerai et continuité d'exploitation dépendante du financement. Vérifier l'évaluation économique et les résultats des forages."
+    },
+    {
       "id": "2026-12-30-rkt-mead-johnson-nec-settlement",
       "published_at": "2026-12-30T07:00:00Z",
       "title": "Reckitt : accord de règlement du contentieux NEC jusqu'à 425 M USD",
