@@ -27,6 +27,9 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
             bytes.write(buffer, 0, n);
         }
         String json = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
+        if (json.startsWith("\uFEFF")) json = json.substring(1);
+        if (!json.trim().startsWith("{")) return TwseCompanyRegistry.read(json,
+                java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei")));
         JSONObject root = new JSONObject(json);
         JSONArray assets = root.getJSONArray("assets");
         if (assets.length() == 0 || assets.length() > LocalAssetIndex.MAX_ENTRIES)
@@ -77,6 +80,12 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
         if (value == null || value == JSONObject.NULL) return "";
         if (value instanceof String text) return text;
         throw new JSONException("Champ facultatif invalide");
+    }
+
+    String classification(LocalAssetIndex.Entry entry, java.time.LocalDate today) {
+        if (entry.reportDate() == null || !source.equals(TwseCompanyRegistry.SOURCE)
+                || !"XTAI".equals(entry.market()) || index.analysisKey(entry).isEmpty()) return "";
+        return TwseCompanyRegistry.describe(entry, today);
     }
 
     String description() {

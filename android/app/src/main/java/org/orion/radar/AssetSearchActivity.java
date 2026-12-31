@@ -58,7 +58,7 @@ public final class AssetSearchActivity extends Activity {
     private RegistryRun activeRegistry;
     private Button cancelRegistry;
     private boolean registryPickerPending;
-    private Button importRegistry, searchRegistry, clearRegistry, searchTwse;
+    private Button importRegistry, importCompanies, searchRegistry, clearRegistry, searchTwse;
     private TextView registryStatus;
     private boolean busy;
 
@@ -122,6 +122,10 @@ public final class AssetSearchActivity extends Activity {
         importRegistry = OrionUi.button(this, "Importer un registre local");
         importRegistry.setOnClickListener(v -> chooseRegistry());
         tools.addView(importRegistry);
+        importCompanies = OrionUi.button(this, "Importer le CSV TWSE des sociétés");
+        importCompanies.setOnClickListener(v -> chooseRegistry("text/*"));
+        tools.addView(importCompanies);
+        label(tools, "CSV officiel 18419 téléchargé volontairement : secteur et date déclarés, sans cours ni transfert. Type exact du titre et domicile non déduits.");
         cancelRegistry = OrionUi.button(this, "Annuler l’import du registre");
         cancelRegistry.setVisibility(android.view.View.GONE);
         cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
@@ -190,6 +194,7 @@ public final class AssetSearchActivity extends Activity {
         submit.setEnabled(!value);
         searchTwse.setEnabled(!value);
         importRegistry.setEnabled(!value);
+        importCompanies.setEnabled(!value);
         searchRegistry.setVisibility(registry != null ? android.view.View.VISIBLE : android.view.View.GONE);
         searchRegistry.setEnabled(!value && registry != null);
         clearRegistry.setEnabled(!value && registry != null);
@@ -225,10 +230,12 @@ public final class AssetSearchActivity extends Activity {
         results.addView(position);
     }
 
-    private void chooseRegistry() {
+    private void chooseRegistry() { chooseRegistry("application/json"); }
+
+    private void chooseRegistry(String mime) {
         if (busy || registryPickerPending) return;
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("application/json").putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+                .setType(mime).putExtra(Intent.EXTRA_LOCAL_ONLY, true);
         registryPickerPending = true;
         try { startActivityForResult(intent, IMPORT_REGISTRY); }
         catch (ActivityNotFoundException | SecurityException e) {
@@ -363,6 +370,10 @@ public final class AssetSearchActivity extends Activity {
                     + (entry.isin().isEmpty() ? "" : "\nISIN : " + entry.isin())
                     + (entry.cik().isEmpty() ? "" : "\nCIK : " + entry.cik()));
             detail.setTextIsSelectable(true);
+            if (registry != null) {
+                String classification = registry.classification(entry, java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei")));
+                if (!classification.isEmpty()) label(results, classification);
+            }
             String key = registry == null ? "" : registry.index().analysisKey(entry);
             if (!key.isEmpty()) {
                 Button selected = OrionUi.button(this, "Analyser " + key);

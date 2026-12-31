@@ -1591,6 +1591,29 @@ public final class RuntimeSmoke extends Instrumentation {
         return LocalAssetRegistry.read(new ByteArrayInputStream(fixture.getBytes(StandardCharsets.UTF_8)));
     }
     private static void checkLocalRegistry() throws Exception {
+        LocalDate report = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
+        String stamp = report.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+        String header = "出表日期,公司代號,公司名稱,產業別,電子郵件信箱\n";
+        String companies = header + stamp + ",4567,Fixture industrie,24,private@example.invalid\n"
+                + stamp + ",4568,Fixture inconnue,99,private@example.invalid\n";
+        LocalAssetRegistry companyRegistry = LocalAssetRegistry.read(new ByteArrayInputStream(
+                companies.getBytes(StandardCharsets.UTF_8)));
+        var company = companyRegistry.index().search("XTAI:4567").entries().get(0);
+        check(companyRegistry.classification(company, report).contains("Semi-conducteurs")
+                && companyRegistry.classification(company, report.plusDays(46)).contains("non confirmé")
+                && companyRegistry.classification(companyRegistry.index().search("4568").entries().get(0), report)
+                .contains("Secteur inconnu"), "Dated declared classification and unknown fallback");
+        check(!company.toString().contains("example.invalid") && !companyRegistry.description().contains("example.invalid")
+                && companyRegistry.index().analysisKey(company).equals("XTAI:4567")
+                && TwseDailyQuote.codeForRegistryKey("XTAI:4567").isEmpty(),
+                "Company import discards contacts and creates no quote route");
+        for (String invalidCompanies : new String[]{companies + stamp + ",4567,Duplicate,24,\n",
+                header + stamp + ",4567,Fixture,xx,\n", header + "20991231,4567,Fixture,24,\n"}) {
+            boolean refused = false;
+            try { LocalAssetRegistry.read(new ByteArrayInputStream(invalidCompanies.getBytes(StandardCharsets.UTF_8))); }
+            catch (java.io.IOException | IllegalArgumentException expected) { refused = true; }
+            check(refused, "Malformed company snapshot rejected");
+        }
         LocalAssetRegistry registry = localRegistryFixture();
         check(registry.index().search("energie").total() == 2, "Local accent-insensitive search preserves markets");
         check(registry.index().search("ZZ0000000000").total() == 1, "Local exact ISIN");
