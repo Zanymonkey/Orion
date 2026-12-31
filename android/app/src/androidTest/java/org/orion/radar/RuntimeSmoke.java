@@ -4743,6 +4743,7 @@ public final class RuntimeSmoke extends Instrumentation {
                     () -> now, () -> true);
             check("fetch".equals(store.getAll().get("radar_error"))
                     && "fetch".equals(store.getAll().get(RadarHeadlines.ERROR))
+                    && RadarAttempt.summary(store.getAll(), now).contains("transport ou contrôle en échec")
                     && saved.equals(store.getString(RadarHeadlines.KEY, ""))
                     && priorRadar.get("radar_date").equals(store.getAll().get("radar_date"))
                     && priorRadar.get("radar_received_at").equals(store.getAll().get("radar_received_at"))
@@ -4767,6 +4768,7 @@ public final class RuntimeSmoke extends Instrumentation {
             Instant healthOnly = now.plusSeconds(30);
             PublicFeedJob.refreshRadar(store, () -> invalidContent, () -> healthOnly, () -> true);
             check(!store.contains("radar_error") && store.contains(RadarHeadlines.ERROR)
+                    && RadarAttempt.summary(store.getAll(), healthOnly).contains("contenu refusé")
                     && healthOnly.toString().equals(store.getAll().get("radar_received_at"))
                     && priorTitleReceipt.equals(store.getAll().get(RadarHeadlines.RECEIVED))
                     && saved.equals(store.getString(RadarHeadlines.KEY, "")),
@@ -4805,6 +4807,30 @@ public final class RuntimeSmoke extends Instrumentation {
                     && first.toString().equals(store.getAll().get("radar_date"))
                     && !store.contains("radar_error"),
                     "Recovery accepts old public snapshot without renewing hosted control");
+            String attempts = RadarAttempt.summary(store.getAll(), delayed.plusSeconds(120));
+            check(attempts.contains("contenu accepté") && attempts.contains("60 s")
+                    && !RadarAttempt.summary(store.getAll(), delayed).contains("60 s"),
+                    "Local completed attempts measure their own interval, including a failed attempt; future evidence rejected");
+            var invalidAttempt = new java.util.HashMap<String, Object>(store.getAll());
+            invalidAttempt.put(RadarAttempt.PREVIOUS, "invalid");
+            check(!RadarAttempt.summary(invalidAttempt, delayed.plusSeconds(120)).contains("60 s"),
+                    "Malformed previous attempt cannot establish device cadence");
+            // A total hosted outage can arrive successfully without accepting any titles.
+            Instant outageReceipt = delayed.plusSeconds(180);
+            JSONObject noSources = healthBulletin(first, "{\"Fixture\":{\"ok\":false}}")
+                    .put("items", new JSONArray());
+            check(!PublicFeedJob.refreshRadar(store, () -> noSources, () -> outageReceipt, () -> true)
+                    && RadarAttempt.summary(store.getAll(), outageReceipt).contains("aucun contenu accepté")
+                    && delayed.plusSeconds(120).toString().equals(store.getAll().get(RadarHeadlines.RECEIVED))
+                    && saved.equals(store.getString(RadarHeadlines.KEY, "")),
+                    "Total source outage records local attempt without renewing title receipt or accepting content");
+            PublicFeedJob.refreshRadar(store, () -> healthy, () -> delayed.plusSeconds(240), () -> true);
+            check(RadarAttempt.summary(store.getAll(), delayed.plusSeconds(240)).contains("contenu accepté"),
+                    "Local attempt outcome recovers on the next valid cycle");
+            // Restore the original fixture clock and accepted source state before direct parser checks.
+            PublicFeedJob.refreshRadar(store, () -> healthy, () -> now, () -> true);
+            check(!RadarAttempt.summary(store.getAll(), now).contains("60 s"),
+                    "A backwards device clock resets the measured interval");
             // A repeated link identity is only safe if the normalized visible fields agree.
             JSONObject originalFirst = items.getJSONObject(0);
             JSONObject repeated = new JSONObject(items.getJSONObject(499).toString());

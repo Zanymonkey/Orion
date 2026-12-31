@@ -145,18 +145,28 @@ public class PublicFeedJob extends JobService {
                                 java.util.function.Supplier<Instant> clock,
                                 java.util.function.BooleanSupplier current) {
         final boolean[] accepted = {false};
+        final RadarAttempt.Outcome[] outcome = {RadarAttempt.Outcome.NO_CONTENT};
         PublicFeedCycle.radar(current, () -> {
             JSONObject data = source.read();
             Instant now = clock.get();
             RadarHealth.accept(store, data, now, current);
             return new RadarObservation(data, now);
-        }, observation -> accepted[0] = RadarHeadlines.accept(store, observation.data(), observation.observedAt(), current),
-                stage -> {
+        }, observation -> {
+                    accepted[0] = RadarHeadlines.accept(store, observation.data(), observation.observedAt(), current);
+                    if (accepted[0]) outcome[0] = RadarAttempt.Outcome.ACCEPTED;
+                }, stage -> {
                     if (!current.getAsBoolean()) return;
+                    outcome[0] = stage == 0 ? RadarAttempt.Outcome.UPSTREAM_FAILURE : RadarAttempt.Outcome.CONTENT_FAILURE;
                     SharedPreferences.Editor editor = store.edit().putString(RadarHeadlines.ERROR, "fetch");
                     if (stage == 0) editor.putString("radar_error", "fetch");
                     if (current.getAsBoolean()) editor.apply();
                 });
+        // A completed device check is not a new hosted collection or receipt.
+        // Diagnostics never grant notification eligibility or interrupt other stages.
+        if (current.getAsBoolean()) {
+            try { RadarAttempt.record(store, clock.get(), outcome[0], current); }
+            catch (RuntimeException unavailable) { /* Best effort; no private data logged. */ }
+        }
         return accepted[0] && current.getAsBoolean();
     }
 
