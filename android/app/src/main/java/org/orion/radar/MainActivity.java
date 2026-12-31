@@ -19,7 +19,7 @@ import android.content.pm.PackageManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import static org.orion.radar.OrionUi.*;
 import android.widget.TextView;
 
 public class MainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
@@ -28,6 +28,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     static final String NOTIFICATION_SETTINGS_LABEL = "Ouvrir les réglages Android des notifications";
     static final String NOTIFICATION_RETRY_LABEL = "Réessayer la planification des notifications";
     private static final String WIDGET_FALLBACK = "Depuis l’écran d’accueil, ouvre le sélecteur de widgets puis choisis ORION.";
+    private HomeDashboard home;
     private TextView widgetHelp;
     private Button pinWidget;
     private TextView radar, radarDetails, alerts, fx;
@@ -35,6 +36,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     private TextView notificationState;
     private Button notificationRetry;
     private SharedPreferences cache, notificationPrefs;
+    private Map<String, ?> lastRendered;
     private CheckBox twseArchive;
     private TextView twseArchiveState;
     private final Handler foreground = new Handler(Looper.getMainLooper());
@@ -48,35 +50,27 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     };
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        int pad = Math.round(24 * getResources().getDisplayMetrics().density);
-        root.setPadding(pad, pad, pad, pad);
-        root.setBackgroundColor(0xff101b2c);
-        scroll.addView(root);
-        TextView title = label(root, "ORION — Prototype Android");
-        title.setTextSize(24);
-        pinWidget = new Button(this);
-        pinWidget.setText(PIN_WIDGET_LABEL);
+        home = new HomeDashboard(this);
+        LinearLayout root = home.settings;
+        add(root, text(this, "Widget Android", 18, MINT, true), 18);
+        pinWidget = button(this, PIN_WIDGET_LABEL);
         pinWidget.setOnClickListener(v -> requestWidgetPin());
-        root.addView(pinWidget);
+        add(root, pinWidget, 10);
         widgetHelp = label(root, WIDGET_FALLBACK);
-        radar = label(root, "");
-        radarDetails = label(root, "");
-        alerts = label(root, "");
-        fx = label(root, "");
-        Button refresh = new Button(this);
-        refresh.setText("Actualiser radar, alertes et devises");
-        refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        root.addView(refresh);
-        Button radarTitles = new Button(this);
-        radarTitles.setText(PublicRadarActivity.LABEL);
+        LinearLayout data = home.details;
+        radar = label(data, "");
+        radarDetails = label(data, "");
+        alerts = label(data, "");
+        fx = label(data, "");
+        Button refresh = add(data, button(this, "Actualiser radar, alertes et devises"), 12);
+        refresh.setOnClickListener(v -> home.refresh());
+        Button radarTitles = add(data, button(this, PublicRadarActivity.LABEL), 10);
         radarTitles.setOnClickListener(v -> startActivity(new Intent(this, PublicRadarActivity.class)));
-        root.addView(radarTitles);
+        add(root, text(this, "Notifications", 18, MINT, true), 24);
         notifications = new CheckBox(this);
         notifications.setText(LocalAlertNotifications.LABEL);
         notifications.setTextColor(Color.WHITE);
+        notifications.setMinimumHeight(dp(this, 48));
         notifications.setChecked(LocalAlertNotifications.enabled(this));
         notifications.setOnClickListener(v -> {
             if (!notifications.isChecked()) LocalAlertNotifications.disable(this);
@@ -87,18 +81,16 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             } else enableNotifications();
             renderNotificationState();
         });
-        root.addView(notifications);
+        add(root, notifications, 10);
         notificationState = label(root, LocalAlertNotifications.status(this));
-        Button notificationSettings = new Button(this);
-        notificationSettings.setText(NOTIFICATION_SETTINGS_LABEL);
+        Button notificationSettings = button(this, NOTIFICATION_SETTINGS_LABEL);
         notificationSettings.setOnClickListener(v -> {
             if (!openNotificationSettings(this::startActivity))
                 android.widget.Toast.makeText(this, "Réglages indisponibles : ouvrir les paramètres Android manuellement.",
                         android.widget.Toast.LENGTH_LONG).show();
         });
-        root.addView(notificationSettings);
-        notificationRetry = new Button(this);
-        notificationRetry.setText(NOTIFICATION_RETRY_LABEL);
+        add(root, notificationSettings, 10);
+        notificationRetry = button(this, NOTIFICATION_RETRY_LABEL);
         notificationRetry.setEnabled(LocalAlertNotifications.enabled(this));
         notificationRetry.setOnClickListener(v -> {
             boolean restored = LocalAlertNotifications.restoreSchedule(this);
@@ -107,14 +99,13 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                     "Planification non confirmée : vérifier l’état et les réglages Android.",
                     android.widget.Toast.LENGTH_LONG).show();
         });
-        root.addView(notificationRetry);
+        add(root, notificationRetry, 10);
         label(root, "Option désactivée par défaut. Vérifications par Android, pas de temps réel. Réessayer conserve le consentement et ne rejoue pas les anciennes alertes.");
-        Button inbox = new Button(this);
-        inbox.setText(PublicAlertsActivity.LABEL);
+        Button inbox = add(data, button(this, PublicAlertsActivity.LABEL), 10);
         inbox.setOnClickListener(v -> startActivity(new Intent(this, PublicAlertsActivity.class)));
-        root.addView(inbox);
-        Button web = new Button(this);
-        web.setText("Ouvrir les détails dans ORION Web");
+        Button research = add(data, button(this, "Analyser un historique de cours"), 10);
+        research.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
+        Button web = button(this, "Ouvrir les détails dans ORION Web");
         web.setOnClickListener(v -> {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://zanymonkey.github.io/Orion/"));
             try { startActivity(i); }
@@ -122,19 +113,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                 android.widget.Toast.makeText(this, "Aucun navigateur disponible", android.widget.Toast.LENGTH_SHORT).show();
             }
         });
-        root.addView(web);
-        Button research = new Button(this);
-        research.setText("Analyser un historique de cours");
-        research.setOnClickListener(v -> startActivity(new Intent(this, ResearchActivity.class)));
-        root.addView(research);
-        Button search = new Button(this);
-        search.setText("Rechercher un actif par nom");
-        search.setOnClickListener(v -> startActivity(new Intent(this, AssetSearchActivity.class)));
-        root.addView(search);
-        Button twse = new Button(this);
-        twse.setText(TwseQuoteActivity.LABEL);
-        twse.setOnClickListener(v -> startActivity(new Intent(this, TwseQuoteActivity.class)));
-        root.addView(twse);
+        add(data, web, 10);
+        add(root, text(this, "Collecte TWSE", 18, MINT, true), 24);
         twseArchive = new CheckBox(this);
         twseArchive.setText(TwseArchiveRefresh.LABEL);
         twseArchive.setTextColor(Color.WHITE);
@@ -146,13 +126,10 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             OrionWidget.renderAll(this);
             if (!saved) android.widget.Toast.makeText(this, "Réglage de collecte non confirmé.", android.widget.Toast.LENGTH_LONG).show();
         });
-        root.addView(twseArchive);
+        add(root, twseArchive, 10);
         twseArchiveState = label(root, TwseArchiveRefresh.status(this));
         label(root, "Option désactivée par défaut. Une tentative officielle au plus par jour ouvré de Taipei, après 15 h 37. Planification Android indépendante du widget et des alertes publiques ; Android peut la différer. Utilise Internet ; aucune transmission de positions ou de données privées. Une vérification locale peut être activée séparément.");
-        Button positions = new Button(this);
-        positions.setText("Gérer les positions locales");
-        positions.setOnClickListener(v -> startActivity(new Intent(this, PositionsActivity.class)));
-        root.addView(positions);
+        add(root, text(this, "Contenu du widget", 18, MINT, true), 24);
         label(root, "Volets du widget (réglage commun à tous les widgets)");
         SharedPreferences settings = getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE);
         for (int i = 0; i < OrionWidget.PAGES.length; i++) {
@@ -160,6 +137,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             CheckBox option = new CheckBox(this);
             option.setText(OrionWidget.PAGES[i]);
             option.setTextColor(Color.WHITE);
+            option.setMinimumHeight(dp(this, 48));
             option.setChecked((WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK) & bit) != 0);
             option.setOnCheckedChangeListener((button, checked) -> {
                 int oldMask = WidgetSettings.enabled(settings.getAll(), OrionWidget.PAGE_MASK);
@@ -174,7 +152,7 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
                 editor.apply();
                 OrionWidget.renderAll(this);
             });
-            root.addView(option);
+            add(root, option, 10);
         }
         label(root, "Le volet Collecte TWSE est désactivé par défaut. L’activer affiche les nombres et dernières dates de séances conservées sur l’écran d’accueil (TSMC, Hon Hai, MediaTek en lecture manuelle), sans prix ni positions.");
         CheckBox portfolio = new CheckBox(this);
@@ -185,13 +163,27 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
             settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, checked).apply();
             OrionWidget.renderAll(this);
         });
-        root.addView(portfolio);
+        add(root, portfolio, 10);
         label(root, "Option désactivée par défaut. Les nombres de positions et de seuils seront visibles par toute personne ayant accès à l’écran d’accueil. Aucun titre ni montant affiché.");
         label(root, "Assistant local : indisponible.");
-        setContentView(scroll);
+        home.install(b == null ? getIntent().getStringExtra("orion_page") : b.getString("orion_page"));
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
         notificationPrefs = LocalAlertNotifications.settings(this);
     }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        home.show(intent.getStringExtra("orion_page"));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        out.putString("orion_page", home.pageName());
+        super.onSaveInstanceState(out);
+    }
+
+    @Override public void onBackPressed() {
+        if (!home.back()) super.onBackPressed();
+    }
+
     private void requestWidgetPin() {
         AppWidgetManager manager = getSystemService(AppWidgetManager.class);
         try {
@@ -278,12 +270,11 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     }
 
     private TextView label(LinearLayout root, String value) {
-        TextView t = new TextView(this);
-        t.setText(value);
-        t.setTextColor(Color.WHITE);
-        t.setTextSize(16);
-        root.addView(t);
-        return t;
+        TextView t = text(this, value, 15, SOFT, false);
+        t.setLineSpacing(dp(this, 4), 1f);
+        t.setBackground(shape(this, SURFACE, 14, 0));
+        pad(t, 14, 12);
+        return add(root, t, 10);
     }
     private void render() {
         renderAt(Instant.now(), cache.getAll());
@@ -291,6 +282,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
 
     // One local snapshot and clock for all public summaries; no fetch or notifications.
     void renderAt(Instant now, Map<String, ?> snapshot) {
+        lastRendered = snapshot;
+        home.render(now, snapshot);
         setChanged(radar, "Radar public\n" + OrionWidget.body(this, 0, snapshot, now));
         setChanged(radarDetails, RadarHealth.details(snapshot.get("radar_sources"),
                 snapshot.get("radar_date"), now));
@@ -323,6 +316,12 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
     @Override public void onSharedPreferenceChanged(SharedPreferences p, String key) {
         if (p == notificationPrefs) renderNotificationState();
         else if (p == TwseArchiveRefresh.prefs(this)) renderTwseArchive();
-        else render();
+        else {
+            // A single atomic preference commit can notify once per changed key.
+            // Avoid re-parsing the same 500 headlines for each key. The minute
+            // tick and lifecycle entry still re-evaluate the clock unconditionally.
+            Map<String, ?> snapshot = cache.getAll();
+            if (!snapshot.equals(lastRendered)) renderAt(Instant.now(), snapshot);
+        }
     }
 }

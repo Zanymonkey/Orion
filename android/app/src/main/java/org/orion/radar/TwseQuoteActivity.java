@@ -152,7 +152,7 @@ public final class TwseQuoteActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = Math.round(20 * getResources().getDisplayMetrics().density);
         root.setPadding(pad, pad, pad, pad);
-        root.setBackgroundColor(0xff101b2c);
+        root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
         label(root, LABEL).setTextSize(22);
         label(root, "Clôtures en TWD : TSMC (2330), Hon Hai (2317) et MediaTek (2454). Les deux derniers sont en consultation seule. Le code saisi reste sur le téléphone.");
@@ -176,8 +176,7 @@ public final class TwseQuoteActivity extends Activity {
         String[] pilotLabels = {"TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"};
         for (int index = 0; index < pilotCodes.length; index++) {
             String symbol = pilotCodes[index];
-            Button shortcut = new Button(this);
-            shortcut.setText(pilotLabels[index]);
+            Button shortcut = OrionUi.button(this, pilotLabels[index]);
             shortcut.setOnClickListener(v -> {
                 if (code.isEnabled()) code.setText(symbol);
             });
@@ -186,17 +185,14 @@ public final class TwseQuoteActivity extends Activity {
         }
         label(root, "Archives privées · actualisées à l’ouverture, lors des modifications locales et au changement de date de Taïwan");
         archiveSummaryView = label(root, "");
-        Button refreshArchives = new Button(this);
-        refreshArchives.setText("Relire les archives locales (hors connexion)");
+        Button refreshArchives = OrionUi.button(this, "Relire les archives locales (hors connexion)");
         refreshArchives.setOnClickListener(v -> renderArchiveSummary());
         root.addView(refreshArchives);
-        Button settings = new Button(this);
-        settings.setText("Réglages de collecte et du widget");
-        settings.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+        Button settings = OrionUi.button(this, "Réglages de collecte et du widget");
+        settings.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("orion_page", HomeDashboard.SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
         root.addView(settings);
-        Button analysis = new Button(this);
-        analysis.setText("Analyser un historique autorisé pour ce code");
+        Button analysis = OrionUi.button(this, "Analyser un historique autorisé pour ce code");
         analysis.setEnabled(!HistorySelection.historyKeyForCode(code.getText().toString()).isEmpty());
         analysis.setOnClickListener(v -> {
             String key = HistorySelection.historyKeyForCode(code.getText().toString());
@@ -204,19 +200,15 @@ public final class TwseQuoteActivity extends Activity {
         });
         root.addView(analysis);
         label(root, "Import OHLC séparé en TWD. Les lectures principales réussies conservent aussi jusqu’à 250 séances par titre sur cet appareil, sans requête supplémentaire. Analyse locale à partir de 15 séances, sans plan ni alerte automatique.");
-        Button load = new Button(this);
-        load.setText("Lire la dernière séance publiée");
+        Button load = OrionUi.button(this, "Lire la dernière séance publiée");
         root.addView(load);
-        Button cached = new Button(this);
-        cached.setText("Voir la dernière clôture conservée");
+        Button cached = OrionUi.button(this, "Voir la dernière clôture conservée");
         root.addView(cached);
-        Button forget = new Button(this);
-        forget.setText("Effacer les clôtures conservées");
+        Button forget = OrionUi.button(this, "Effacer les clôtures conservées");
         root.addView(forget);
         label(root, "L’effacement désactive aussi la collecte automatique et supprime les historiques TWSE conservés sur cet appareil.");
         TextView result = label(root, "");
-        Button associate = new Button(this);
-        associate.setText("Associer cette clôture à une position locale");
+        Button associate = OrionUi.button(this, "Associer cette clôture à une position locale");
         associate.setEnabled(false);
         root.addView(associate);
         displayedQuote = result;
@@ -332,7 +324,7 @@ public final class TwseQuoteActivity extends Activity {
                 });
             });
         });
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
     }
 
     private static Fetched failure(String text) { return new Fetched(null, "", text); }

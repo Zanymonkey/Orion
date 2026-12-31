@@ -45,18 +45,16 @@ public final class PositionsBackupActivity extends Activity {
         TextView detail = new TextView(this);
         detail.setText("Sauvegarde chiffrée des positions, sans envoi par ORION. Choisis l’emplacement du fichier. "
                 + "Conserve la phrase secrète à part : elle n’est ni enregistrée ni récupérable.");
+        OrionUi.note(detail);
         content.addView(detail);
-        export = new Button(this);
-        export.setText("Exporter les positions chiffrées");
+        export = OrionUi.button(this, "Exporter les positions chiffrées");
         export.setOnClickListener(v -> askPassword(true, this::prepareExport));
         content.addView(export);
-        restore = new Button(this);
-        restore.setText("Restaurer sans écraser les positions");
+        restore = OrionUi.button(this, "Restaurer sans écraser les positions");
         restore.setOnClickListener(v -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), IMPORT));
         content.addView(restore);
-        verify = new Button(this);
-        verify.setText("Vérifier une sauvegarde sans restauration");
+        verify = OrionUi.button(this, "Vérifier une sauvegarde sans restauration");
         verify.setOnClickListener(v -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), VERIFY));
         content.addView(verify);
@@ -64,7 +62,7 @@ public final class PositionsBackupActivity extends Activity {
         content.addView(status);
         ScrollView scroll = new ScrollView(this);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
     }
 
     private void pick(Intent intent, int request) {

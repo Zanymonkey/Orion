@@ -128,11 +128,12 @@ public final class ResearchActivity extends Activity {
         content.setPadding(padding, padding, padding, padding);
         TextView heading = new TextView(this);
         heading.setText("Analyse technique locale");
-        heading.setTextSize(24);
+        OrionUi.type(heading, 24, OrionUi.WHITE, true);
         content.addView(heading);
         TextView instructions = new TextView(this);
         instructions.setText("Choisissez un historique OHLC JSON ou CSV dont vous êtes autorisé à utiliser les données. "
                 + "Le fichier est lu localement, sans être copié ni transmis.");
+        OrionUi.note(instructions);
         content.addView(instructions);
         expectedSymbol = getIntent().getStringExtra(EXPECTED_SYMBOL);
         // The known unit belongs to the exact selected listing, not to the navigation route.
@@ -144,27 +145,23 @@ public final class ResearchActivity extends Activity {
                     + "\nVérifiez auprès du fournisseur ce titre, sa place et sa devise. Aucun rapprochement automatique entre identifiants différents.");
             content.addView(selected);
         }
-        selectFile = new Button(this);
-        selectFile.setText("Importer un historique OHLC");
+        selectFile = OrionUi.button(this, "Importer un historique OHLC");
         selectFile.setOnClickListener(v -> chooseFile(false));
         content.addView(selectFile);
-        selectCsv = new Button(this);
-        selectCsv.setText("Importer un CSV de cours");
+        selectCsv = OrionUi.button(this, "Importer un CSV de cours");
         selectCsv.setOnClickListener(v -> chooseFile(true));
         content.addView(selectCsv);
         localTwseCode = TwseDailyQuote.codeForRegistryKey(expectedSymbol);
         if (!localTwseCode.isEmpty()) {
             // Exact selected listing only; opening the quote screen performs no fetch.
             // That screen owns all freshness, price-basis and position association checks.
-            Button officialQuote = new Button(this);
-            officialQuote.setText(TWSE_QUOTE_LABEL);
+            Button officialQuote = OrionUi.button(this, TWSE_QUOTE_LABEL);
             officialQuote.setOnClickListener(v -> startActivity(TwseQuoteActivity.forPilotSelection(
                     this, "XTAI:" + localTwseCode)));
             content.addView(officialQuote);
             localTwseStatus = new TextView(this);
             content.addView(localTwseStatus);
-            localTwse = new Button(this);
-            localTwse.setText(LOCAL_TWSE_LABEL);
+            localTwse = OrionUi.button(this, LOCAL_TWSE_LABEL);
             localTwse.setEnabled(false);
             localTwse.setOnClickListener(v -> {
                 // Recheck because another activity may have erased the cache.
@@ -180,8 +177,7 @@ public final class ResearchActivity extends Activity {
             historyHelp.setText("Au moins 15 séances TWSE conservées par les lectures principales sur cet appareil sont requises. " + ("2454".equals(localTwseCode) ? "MediaTek : lectures manuelles uniquement. " : "La collecte optionnelle peut ajouter des séances en arrière-plan. ")
                     + "Séances manquantes possibles ; aucun rattrapage des lacunes ni série ajustée.");
             content.addView(historyHelp);
-            exportTwse = new Button(this);
-            exportTwse.setText(EXPORT_TWSE_LABEL);
+            exportTwse = OrionUi.button(this, EXPORT_TWSE_LABEL);
             exportTwse.setEnabled(false);
             exportTwse.setOnClickListener(v -> chooseTwseExport());
             content.addView(exportTwse);
@@ -189,26 +185,23 @@ public final class ResearchActivity extends Activity {
             exportStatus.setText("Export non chiffré des cours publics conservés, sans positions. Choisissez un dossier privé sur cet appareil.");
             content.addView(exportStatus);
         }
-        cancelImport = new Button(this);
-        cancelImport.setText("Annuler l’import");
+        cancelImport = OrionUi.button(this, "Annuler l’import");
         cancelImport.setVisibility(android.view.View.GONE);
         cancelImport.setOnClickListener(v -> cancelImport("Import annulé. Vous pouvez choisir un autre fichier."));
         content.addView(cancelImport);
-        assessPosition = new Button(this);
-        assessPosition.setText("Associer la clôture à une position");
+        assessPosition = OrionUi.button(this, "Associer la clôture à une position");
         assessPosition.setEnabled(false);
         assessPosition.setOnClickListener(v -> {
             if (invalidateErasedLocalAnalysis()) return;
             if (importedHistory != null && importedHistory.canAssociatePosition()) startActivity(PositionsActivity.forHistory(this, importedHistory));
         });
         content.addView(assessPosition);
-        shareSummary = new Button(this);
-        shareSummary.setText("Afficher le résumé de cette analyse dans le widget");
+        OrionUi.add(content, OrionUi.text(this, "Widget", 18, OrionUi.MINT, true), 22);
+        shareSummary = OrionUi.button(this, "Afficher le résumé de cette analyse dans le widget");
         shareSummary.setEnabled(false);
         shareSummary.setOnClickListener(v -> showShareConfirmation());
         content.addView(shareSummary);
-        Button clearSummary = new Button(this);
-        clearSummary.setText("Masquer le résumé Stratégies du widget");
+        Button clearSummary = OrionUi.button(this, "Masquer le résumé Stratégies du widget");
         clearSummary.setOnClickListener(v -> {
             consentVersion++;
             getSharedPreferences(OrionWidget.SETTINGS, MODE_PRIVATE).edit()
@@ -219,8 +212,9 @@ public final class ResearchActivity extends Activity {
         content.addView(clearSummary);
         TextView summaryHelp = new TextView(this);
         summaryHelp.setText("Partage facultatif d’une analyse ajustée déclarée, au moins 60 séances et clôture récente (7 jours). Le résumé précédent reste affiché jusqu’à remplacement, masquage ou péremption.");
+        OrionUi.note(summaryHelp);
         content.addView(summaryHelp);
-        auditToggle = new Button(this);
+        auditToggle = OrionUi.button(this, "");
         auditDetails = new TextView(this);
         auditDetails.setTextIsSelectable(true);
         auditToggle.setOnClickListener(v -> {
@@ -236,7 +230,7 @@ public final class ResearchActivity extends Activity {
         result.setTextIsSelectable(true);
         content.addView(result);
         scroll.addView(content);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         refreshImportPickers();
     }
 
