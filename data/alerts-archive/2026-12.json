@@ -2,6 +2,37 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-russia-services-pmi-december-contraction",
+      "published_at": "2026-12-30T06:01:00Z",
+      "title": "Russie : contraction accélérée des services malgré le rebond manufacturier",
+      "summary": "Les chiffres PMI de décembre 2026 relayés le 30 décembre à 14 h 01 en Chine (06 h 01 UTC) indiquent un indice des services à 47,6 contre 49,2 en novembre, plus forte contraction depuis septembre 2025, et un composite à 48,9 contre 49,1. Les nouvelles commandes des services reculent au rythme le plus marqué depuis décembre 2022; emploi et exportations se dégradent. L'industrie manufacturière avait néanmoins rebondi à 51,9 la veille. Divergence susceptible de peser sur consommation, crédit et recettes fiscales, tandis que le ralentissement des pressions sur les coûts peut influer sur les anticipations monétaires.",
+      "priority": "medium",
+      "sources": [
+        "https://finance.eastmoney.com/a/202612303967879946.html",
+        "https://in.marketscreener.com/news/russia-s-services-sector-contracts-at-fastest-pace-since-september-2025-pmi-shows-ce7959d8dc81fe26",
+        "https://www.rttnews.com/3725988/russia-service-sector-contracts-most-since-2025.aspx?type=alleco",
+        "https://interfax.com/newsroom/top-stories/120504/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "PMI d'enquête et non PIB; rebond industriel et détente des coûts nuancent le signal. Vérifier ventes, crédit, inflation, taux, budget et prochaines enquêtes. Aucun effet quantifié sur pétrole, rouble ou dette; accès aux actifs russes soumis aux restrictions applicables. Communiqué S&P Global intégral non retrouvé."
+    },
+    {
+      "id": "2026-12-30-kr-kolon-global-cheonan-road-contract-20261230800375",
+      "published_at": "2026-12-30T05:01:00Z",
+      "title": "Kolon Global : contrat public routier de 160,6 milliards KRW à Cheonan",
+      "summary": "Le 30 décembre 2026 vers 14 h 01 en Corée, Kolon Global annonce un contrat signé le 29 décembre avec l'administration routière de Daejeon. Sa quote-part de 75 % représente 160,576 milliards KRW TTC, soit 5,98 % du chiffre d'affaires consolidé 2025 de référence. Le chantier de contournement de Cheonan est prévu du 31 décembre 2026 au 28 décembre 2033. Les commandes publiées en 2026 totalisent 2 443,4 milliards KRW selon Datatooza, en hausse de 40,5 % par rapport à la même période de 2025 : signal de visibilité commerciale, sans équivalence avec le carnet net ni le chiffre d'affaires annuel. Paiements selon avancement, avec acompte prévu. Débouchés indirects possibles pour génie civil, équipements de chantier et matériaux.",
+      "priority": "medium",
+      "ticker": "KRX:003070",
+      "sources": [
+        "https://gongsifactory.com/disclosures/23831/",
+        "https://m.fntoday.co.kr/news/articleView.html?idxno=413115",
+        "https://www.datatooza.com/article/20261230140051172152ef394708_80",
+        "https://todaystk.kr/disclosure/%EA%B3%B5%EA%B8%89%EA%B3%84%EC%95%BD"
+      ],
+      "horizon": "1 à 7 ans",
+      "risks": "Durée longue, inflation des coûts, exécution, marge, délais et trésorerie. Montant TTC sur sept ans, pas de revenu annuel immédiat; valeur et calendrier révisables. Vérifier démarrage, coûts, avancement, encaissements et marges. Dépôt DART original inaccessible directement, reproduction et presse concordantes."
+    },
+    {
       "id": "2026-12-30-xcell-373110-late-cytometer-contract-disclosure",
       "published_at": "2026-12-30T04:35:00Z",
       "title": "Xcell Therapeutics : publication tardive d'un contrat significatif, risque de gouvernance",
