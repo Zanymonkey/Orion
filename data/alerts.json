@@ -1,7 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:58:53Z",
+  "updated_at": "2026-12-31T17:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-taur-quantum-change-of-business-completed",
+      "published_at": "2026-12-31T17:10:00Z",
+      "title": "Taurus Gold : conversion aux technologies quantiques finalisée",
+      "summary": "Le 31 décembre à 12 h 10 ET, le bulletin de la CSE confirme la finalisation du changement d’activité de Taurus Gold, de l’exploration minière vers les technologies quantiques. L’action doit coter sous TNQB à partir du 5 janvier 2027. Les filiales israéliennes détenues à 60 % disposent, selon le communiqué du 29 décembre, de licences mondiales exclusives sur des technologies de gyroscopes quantiques et de cybersécurité quantique. La finalisation lève une condition réglementaire du projet, mais ne démontre ni sa viabilité commerciale ni sa rentabilité. Exposition économique profondément différente pour les actionnaires.",
+      "priority": "medium",
+      "ticker": "CSE:TAUR",
+      "sources": [
+        "https://www.tmxnewsfile.com/release/330843/CSE-Bulletin-Change-of-Business-Taurus-Gold-Corp.-TAUR?lang=fr",
+        "https://www.tmxnewsfile.com/release/330558/Taurus-Gold-Corp.-To-Be-Renamed-True-North-Quantum-Solutions-Corp.-Announces-Filing-of-CSE-Listing-Statement",
+        "https://www.tmxnewsfile.com/news/business?lang=fr"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Risque technologique, financement du développement, commercialisation non démontrée et liquidité du titre. Vérifier la reprise effective sous TNQB, les ressources financières, les conditions des licences et les premiers contrats commerciaux.",
+      "asset_type": "Action",
+      "sector": "Technologies quantiques",
+      "region": "Canada et Israël",
+      "upside": "La CSE confirme la finalisation du changement d’activité.",
+      "downside": "Le financement initial du développement repose sur le fonds de roulement existant."
+    },
     {
       "id": "2026-12-31-orisf-h1-2026-results",
       "published_at": "2026-12-31T15:58:00Z",
@@ -729,20 +749,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Un mois de données ne constitue pas un retournement confirmé. Les prêts au secteur privé restent en croissance ; aucun changement de taux n'est garanti. Vérifier l'inflation, les nouveaux prêts, les conditions bancaires et les publications suivantes."
-    },
-    {
-      "id": "2026-12-30-it-december-consumer-confidence-low",
-      "published_at": "2026-12-30T09:00:00Z",
-      "title": "Italie : confiance des ménages au plus bas depuis 2022, divergence avec les entreprises",
-      "summary": "L'Istat publie les indices de décembre : confiance des consommateurs à 89,8 contre 91,3 en novembre, au plus bas depuis 2022 selon ANSA ; confiance globale des entreprises à 95,0 contre 93,9, mais recul de la manufacture à 90,4 contre 90,9. Risque de faiblesse de la consommation et des commandes industrielles, malgré une amélioration des services et de la construction. Conséquences potentielles pour la distribution, les sous-traitants et le crédit aux ménages.",
-      "priority": "medium",
-      "sources": [
-        "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
-        "https://www.ansa.it/sito/notizie/economia/2026/12/30/listat-per-i-consumatori-fiducia-ai-minimi-dal-2022_f8c10188-667a-47e7-8866-b3e088d81306.html",
-        "https://finanza.repubblica.it/News/2026/12/30/istat_a_dicembre_cala_la_fiducia_consumatori_ma_sale_quella_delle_imprese-51/"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Enquête de sentiment, pas une mesure de la consommation réalisée. Confiance des entreprises en hausse, donc signal mixte. Vérifier ventes, production, commandes, emploi et prochaine publication Istat du 29 janvier 2027."
     }
   ]
 }

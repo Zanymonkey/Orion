@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-it-december-consumer-confidence-low",
+      "published_at": "2026-12-30T09:00:00Z",
+      "title": "Italie : confiance des ménages au plus bas depuis 2022, divergence avec les entreprises",
+      "summary": "L'Istat publie les indices de décembre : confiance des consommateurs à 89,8 contre 91,3 en novembre, au plus bas depuis 2022 selon ANSA ; confiance globale des entreprises à 95,0 contre 93,9, mais recul de la manufacture à 90,4 contre 90,9. Risque de faiblesse de la consommation et des commandes industrielles, malgré une amélioration des services et de la construction. Conséquences potentielles pour la distribution, les sous-traitants et le crédit aux ménages.",
+      "priority": "medium",
+      "sources": [
+        "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
+        "https://www.ansa.it/sito/notizie/economia/2026/12/30/listat-per-i-consumatori-fiducia-ai-minimi-dal-2022_f8c10188-667a-47e7-8866-b3e088d81306.html",
+        "https://finanza.repubblica.it/News/2026/12/30/istat_a_dicembre_cala_la_fiducia_consumatori_ma_sale_quella_delle_imprese-51/"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Enquête de sentiment, pas une mesure de la consommation réalisée. Confiance des entreprises en hausse, donc signal mixte. Vérifier ventes, production, commandes, emploi et prochaine publication Istat du 29 janvier 2027."
+    },
+    {
       "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
       "published_at": "2026-12-30T08:00:00Z",
       "title": "Suisse : troisième recul du baromètre KOF, faiblesse des débouchés industriels",
