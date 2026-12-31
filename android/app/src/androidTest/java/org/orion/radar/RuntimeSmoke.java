@@ -1018,6 +1018,8 @@ public final class RuntimeSmoke extends Instrumentation {
         Context context = getTargetContext();
         ResearchActivity screen = (ResearchActivity) startActivitySync(
                 ResearchActivity.forSelection(context, history.symbol()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        byte[] wrong;
+        byte[] csvBytes;
         try {
             boolean verifySelectedUri = android.os.Build.VERSION.SDK_INT >= 35;
             if (verifySelectedUri) {
@@ -1072,8 +1074,8 @@ public final class RuntimeSmoke extends Instrumentation {
                         .append("\",\"open\":100,\"high\":101,\"low\":99,\"close\":100}");
                 csv.append(day).append(",100,101,99,100\n");
             }
-            byte[] wrong = wrongJson.append("]}").toString().getBytes(StandardCharsets.UTF_8);
-            byte[] csvBytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+            wrong = wrongJson.append("]}").toString().getBytes(StandardCharsets.UTF_8);
+            csvBytes = csv.toString().getBytes(StandardCharsets.UTF_8);
             runtimeStage("twse.wrongJson.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
             runtimeStage("twse.wrongJson.awaitStart");
@@ -1115,14 +1117,17 @@ public final class RuntimeSmoke extends Instrumentation {
                         "Compatible adjusted synthetic CSV recovers the local analysis and opt-in widget route");
             });
             runtimeStage("twse.compatibleCsv.assertDone");
-            runtimeStage("twse.freeCurrency.start");
-            checkFreeHistoryCurrency(wrong, csvBytes);
-            runtimeStage("twse.freeCurrency.done");
         } finally {
             runtimeStage("twse.finish.start");
             runOnMainSync(screen::finish);
             runtimeStage("twse.finish.done");
         }
+        // Finish the selected-listing screen before launching a separate unselected
+        // ResearchActivity. Do not nest two instances across the real picker lifecycle.
+        waitForIdleSync();
+        runtimeStage("twse.freeCurrency.start");
+        checkFreeHistoryCurrency(wrong, csvBytes);
+        runtimeStage("twse.freeCurrency.done");
     }
 
     private void checkHonHaiHistoryExport() throws Exception {
@@ -1181,13 +1186,17 @@ public final class RuntimeSmoke extends Instrumentation {
     }
 
     private void checkFreeHistoryCurrency(byte[] wrong, byte[] csv) throws Exception {
+        runtimeStage("freeCurrency.parse.start");
         LocalDate today = LocalDate.now(java.time.ZoneOffset.UTC);
         PriceHistory incompatible = PriceHistory.readCsv(new ByteArrayInputStream(csv),
                 "XTAI:2330", "USD", "Synthetic CSV", false, true, today);
         check(!incompatible.canAssociatePosition(), "Known wrong currency cannot feed a position directly");
+        runtimeStage("freeCurrency.launch.start");
         ResearchActivity screen = (ResearchActivity) startActivitySync(
                 new Intent(getTargetContext(), ResearchActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        runtimeStage("freeCurrency.launch.done");
         try {
+            runtimeStage("freeCurrency.json.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
             awaitHistoryImport(screen);
             runOnMainSync(() -> {
@@ -1198,6 +1207,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Free JSON cannot bypass the known price unit");
             });
+            runtimeStage("freeCurrency.wrongCsv.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
                     new ResearchActivity.CsvMetadata("xtai:2317", "EUR", "Synthetic CSV", false, true)));
             awaitHistoryImport(screen);
@@ -1207,6 +1217,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Free CSV cannot bypass the known unit with lower-case key");
             });
+            runtimeStage("freeCurrency.compatibleCsv.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
                     new ResearchActivity.CsvMetadata("XTAI:2317", "TWD", "Synthetic CSV", true, false)));
             awaitHistoryImport(screen);
@@ -1216,6 +1227,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Free CSV with compatible currency remains usable");
             });
+            runtimeStage("freeCurrency.namedMarket.start");
             PriceHistory namedMarket = PriceHistory.readCsv(new ByteArrayInputStream(csv),
                     "NYSE American:FA", "USD", "Synthetic CSV", false, true, today);
             check(!namedMarket.canAssociatePosition(), "Raw CSV with a named market cannot feed a position");
@@ -1232,6 +1244,7 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Unsupported position key stays readable without offering association");
             });
+            runtimeStage("freeCurrency.asciiKey.start");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csv),
                     new ResearchActivity.CsvMetadata("xpar:ef", "EUR", "Synthetic CSV", false, true)));
             awaitHistoryImport(screen);
