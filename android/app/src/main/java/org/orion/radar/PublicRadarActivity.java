@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -34,7 +33,8 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
     private static final int REQUEST_WATCH = 1054;
     private ScrollView scroll;
     private int page;
-    private List<String> renderedStatus = List.of();
+    private boolean expanded;
+    private List<String> renderedStatus = List.of(), renderedDetails = List.of();
     private final Handler foreground = new Handler(Looper.getMainLooper());
     private final Runnable freshnessTick = new Runnable() {
         @Override public void run() {
@@ -50,23 +50,19 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         root.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(20 * getResources().getDisplayMetrics().density);
         root.setPadding(padding, padding, padding, padding);
-        root.setBackgroundColor(0xff101b2c);
+        root.setBackgroundColor(OrionUi.INK);
         scroll.addView(root);
         label(root, "Radar mondial ORION").setTextSize(23);
         label(root, "Titres publics non analysés. Source déclarée, sans vérification indépendante ni recommandation.");
-        Button refresh = new Button(this);
-        refresh.setText("Actualiser le radar");
+        Button refresh = OrionUi.button(this, "Actualiser le radar");
         refresh.setOnClickListener(v -> OrionWidget.requestRefresh(this));
-        root.addView(refresh);
-        Button home = new Button(this);
-        home.setText("Accueil ORION");
+        OrionUi.add(root, refresh, 12);
+        Button home = OrionUi.button(this, "Accueil ORION");
         home.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
-        root.addView(home);
+        OrionUi.add(root, home, 8);
         search = new EditText(this);
         search.setHint("Filtrer les titres et sources");
-        search.setTextColor(Color.WHITE);
-        search.setHintTextColor(0xffaebdcc);
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(RadarHeadlineSearch.MAX_QUERY)});
@@ -76,10 +72,11 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         search.setSaveEnabled(false);
         root.setFocusableInTouchMode(true);
         root.requestFocus();
-        root.addView(search);
-        watch = new Button(this);
+        OrionUi.input(search);
+        OrionUi.add(root, search, 12);
+        watch = OrionUi.button(this, "");
         watch.setOnClickListener(v -> toggleWatch());
-        root.addView(watch);
+        OrionUi.add(root, watch, 8);
         watchStatus = label(root, "");
         if (getIntent().getBooleanExtra("show_private_watch", false))
             search.setText(RadarWatch.query(this));
@@ -87,7 +84,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         entries.setOrientation(LinearLayout.VERTICAL);
         root.addView(entries);
         cache = getSharedPreferences(OrionWidget.CACHE, MODE_PRIVATE);
-        setContentView(scroll);
+        OrionUi.install(this, scroll);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -173,13 +170,13 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
 
     private void renderAt(Instant now, boolean onlyIfStatusChanged) {
         var snapshot = cache.getAll();
-        List<String> status = new ArrayList<>();
+        List<String> status = new ArrayList<>(), detail = new ArrayList<>();
         status.add(WidgetStatus.radarCachedSummary(snapshot, now)
                 + WidgetStatus.refreshFailureSuffix(snapshot.get("radar_error")));
-        status.add(WidgetStatus.radarReception(snapshot, now));
-        status.add(RadarAttempt.summary(snapshot, now));
-        status.add(RadarHealth.details(snapshot.get("radar_sources"), snapshot.get("radar_date"), now));
-        status.add(RadarTpexCoverage.text(snapshot, now));
+        detail.add(WidgetStatus.radarReception(snapshot, now));
+        detail.add(RadarAttempt.summary(snapshot, now));
+        detail.add(RadarHealth.details(snapshot.get("radar_sources"), snapshot.get("radar_date"), now));
+        detail.add(RadarTpexCoverage.text(snapshot, now));
         if (AlertPolicy.hasRefreshError(snapshot.get(RadarHeadlines.ERROR)))
             status.add("Dernière mise à jour des titres en échec ; copie précédente si disponible.");
         RadarHeadlines.Bulletin bulletin = RadarHeadlines.cached(snapshot, now);
@@ -189,20 +186,31 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             status.add("Aucune copie de titres exploitable sur cet appareil.");
         } else {
             status.add("Copie locale du bulletin : " + WidgetStatus.freshness(bulletin.checked().toString(), now, 3));
-            status.add(RadarHeadlines.reception(snapshot, now));
+            detail.add(RadarHeadlines.reception(snapshot, now));
             String notice = WidgetStatus.radarHeadlineCoverageNotice(bulletin.checked(), snapshot, now, !sourceAvailability.isEmpty());
             if (!notice.isEmpty()) status.add(notice);
         }
-        if (onlyIfStatusChanged && status.equals(renderedStatus)) return;
+        if (onlyIfStatusChanged && status.equals(renderedStatus) && detail.equals(renderedDetails)) return;
+        renderedDetails = detail;
         renderedStatus = status;
         entries.removeAllViews();
+        Button toggle = OrionUi.add(entries, OrionUi.button(this, expanded ? "Masquer les détails" : "Détails des sources"), 10);
+        LinearLayout diagnostics = OrionUi.add(entries, OrionUi.box(this, false), 0);
+        diagnostics.setVisibility(expanded ? android.view.View.VISIBLE : android.view.View.GONE);
+        toggle.setOnClickListener(v -> {
+            expanded = !expanded;
+            diagnostics.setVisibility(expanded ? android.view.View.VISIBLE : android.view.View.GONE);
+            toggle.setText(expanded ? "Masquer les détails" : "Détails des sources");
+        });
+        // Keep failures and freshness visible, with verbose provenance one tap away.
+        for (String line : detail) label(diagnostics, line);
         for (String line : status) label(entries, line);
         if (bulletin == null) {
             page = 0;
             return;
         }
         if (bulletin.headlines().isEmpty()) label(entries, "Aucun titre dans cette copie du bulletin.");
-        else label(entries, bulletin.headlines().size() + " titres disponibles en cache (maximum 500, dans la limite de taille). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
+        else label(diagnostics, bulletin.headlines().size() + " titres disponibles en cache (maximum 500, dans la limite de taille). Les dates de publication sont distinctes du contrôle ; les dates inconnues sont classées après les titres datés.");
         RadarHeadlineSearch filter = new RadarHeadlineSearch(search.getText().toString());
         var results = filter.select(bulletin.headlines(), RadarHeadlines.Headline::title, RadarHeadlines.Headline::source, page);
         page = results.page();
@@ -221,7 +229,7 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
             label(entries, row.source() + " · " + RadarHeadlines.publicationLabel(row.published())
                     + "\n" + RadarHealth.headlineSourceNotice(sourceAvailability, row.source()));
             if (row.link() != null) {
-                Button link = new Button(this);
+                Button link = OrionUi.button(this, "");
                 link.setAllCaps(false);
                 link.setText("Lien externe · " + row.link().host());
                 link.setContentDescription("Lien externe · " + row.link().host() + " · " + row.title());
@@ -237,13 +245,11 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         String suffix = bottom ? " (bas de page)" : "";
         LinearLayout navigation = new LinearLayout(this);
         navigation.setOrientation(LinearLayout.HORIZONTAL);
-        Button previous = new Button(this);
-        previous.setText("Page précédente" + suffix);
+        Button previous = OrionUi.button(this, "Page précédente" + suffix);
         previous.setEnabled(page > 0);
         previous.setOnClickListener(v -> movePage(-1));
         navigation.addView(previous, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        Button next = new Button(this);
-        next.setText("Page suivante" + suffix);
+        Button next = OrionUi.button(this, "Page suivante" + suffix);
         next.setEnabled(end < total);
         next.setOnClickListener(v -> movePage(1));
         navigation.addView(next, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
@@ -269,10 +275,14 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
 
     private TextView label(LinearLayout parent, String text) {
         TextView view = new TextView(this);
-        view.setTextColor(Color.WHITE);
-        view.setTextSize(16);
-        view.setText(text);
-        parent.addView(view);
+        boolean headline = text.startsWith("\n");
+        OrionUi.type(view, 14, headline ? OrionUi.WHITE : OrionUi.SOFT, headline);
+        view.setText(headline ? text.substring(1) : text);
+        if (headline) {
+            view.setBackground(OrionUi.shape(this, OrionUi.SURFACE, 14, 0));
+            OrionUi.pad(view, 14, 14);
+        }
+        OrionUi.add(parent, view, headline ? 18 : 8);
         return view;
     }
 }
