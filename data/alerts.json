@@ -1,7 +1,53 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T06:58:51Z",
+  "updated_at": "2026-12-31T07:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-ironveld-loan-fy26-accounts-delay",
+      "published_at": "2026-12-31T07:00:00Z",
+      "title": "Ironveld : prêt de 155 000 GBP annoncé et retard des comptes FY26",
+      "summary": "L'annonce RNS du 31 décembre à 07 h UTC fait état d'un prêt de 155 000 GBP et d'un retard de publication des comptes FY26. Ce financement peut soutenir la liquidité mais le retard réduit la visibilité financière et expose cette microcapitalisation de métaux stratégiques à un risque de suspension de cotation. Les conditions détaillées et le montant effectivement tiré n'ont pas pu être confirmés dans le texte intégral du nouveau communiqué.",
+      "priority": "high",
+      "ticker": "AIM:IRON",
+      "sources": [
+        "https://www.investegate.co.uk/index.php/announcement/rns/ironveld--iron/-155-000-loan-secured-and-delay-to-fy26-accounts-/9949542",
+        "https://www.investormeetcompany.com/news-items/4985075",
+        "https://www.lse.co.uk/rns/IRON/operational-update-delay-to-accounts-publication-sd2g1sfgy9w1v95.html?mobile_view=desktop"
+      ],
+      "horizon": "1 à 12 mois ; développement industriel à plus long terme",
+      "risks": "Liquidité, refinancement, dilution éventuelle, interruption de cotation et retard industriel. Vérifier le texte RNS complet, les tirages et garanties du prêt, les comptes audités, la trésorerie et le statut AIM. Le retard ne prouve pas une insolvabilité."
+    },
+    {
+      "id": "2026-12-31-nativo-la-patona-first-finance-tranche",
+      "published_at": "2026-12-31T07:00:00Z",
+      "title": "Nativo Resources : annonce sur la première tranche du financement de La Patona",
+      "summary": "Le RNS du 31 décembre à 07 h UTC porte sur la première tranche de financement de l'usine aurifère péruvienne La Patona. Le communiqué de l'émetteur du 14 décembre confirme un montage de 3,5 M USD en sept versements de 500 000 USD, avec dernière condition levée, et prévoyait une annonce à réception du premier versement. Le résumé du RNS du jour indique que ce versement a été reçu, mais le texte intégral récent n'a pas été accessible. L'usine de 70 tonnes de minerai par jour en phase initiale pourrait réduire le recours à des tiers et générer des revenus de traitement pour des mineurs locaux.",
+      "priority": "medium",
+      "ticker": "AIM:NTVO",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/nativo-resources--ntvo/la-patona-gold-plant-1st-tranche-project-finance/9949528",
+        "https://www.investegate.co.uk/company/NTVO",
+        "https://www.nativoresources.com/announcements/mpEakq-nativo-resources-plc-la-patona-project-financing-progressing",
+        "https://www.lse.co.uk/rns/project-finance-equity-subscription-agreement-cv4in4p6wxiyr4i.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Versements futurs, coûts de construction, mise en service, teneur et approvisionnement du minerai, prix de l'or, partage des revenus et garanties sur actifs. Vérifier la réception effective dans le RNS intégral, les tranches suivantes, le calendrier des travaux et les premières recettes ; pas de rentabilité garantie."
+    },
+    {
+      "id": "2026-12-31-orcadian-fy26-accounts-deadline-missed",
+      "published_at": "2026-12-31T07:00:00Z",
+      "title": "Orcadian Energy : retard des comptes FY26 et risque de suspension prolongée",
+      "summary": "L'annonce RNS du 31 décembre à 07 h UTC confirme un retard de publication des comptes FY26. Le communiqué intégral du 23 décembre précisait déjà que la cotation était suspendue dans le cadre d'une levée de fonds envisagée, que les auditeurs attendaient des éléments suffisants sur le financement et la continuité d'exploitation, et qu'une levée de fonds seule ne permettrait pas de reprendre la cotation sans publication des comptes. Le retard désormais annoncé matérialise ce risque pour les actionnaires et les projets pétroliers de la mer du Nord.",
+      "priority": "high",
+      "ticker": "AIM:ORCA",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/orcadian-energy--orca/delay-in-publication-of-fy26-accounts/9949539",
+        "https://www.investegate.co.uk/company/ORCA",
+        "https://www.lse.co.uk/rns/ORCA/capital-access-window-and-fy26-accounts-update-sfp115gha7ht47j.html?mobile_view=desktop"
+      ],
+      "horizon": "1 à 12 mois ; impact possible sur les projets à moyen terme",
+      "risks": "Immobilisation des titres, financement incertain, dilution, reports de travaux et continuité d'exploitation. Vérifier le communiqué intégral du jour, les fonds fermement engagés, les comptes audités et l'avis de reprise de cotation. Pas de preuve d'insolvabilité."
+    },
     {
       "id": "2026-12-31-innovent-ibi354-nda-priority-review",
       "published_at": "2026-12-31T06:10:00Z",
@@ -685,51 +731,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Doute substantiel sur la continuité d'exploitation non levé selon la direction, refinancement, dilution, gouvernance et transaction liée. Vérifier les encaissements effectifs, la situation de trésorerie actuelle, les échéances de dette et les nouveaux revenus. Les chiffres de bilan datent du 30 juin et non du 29 décembre."
-    },
-    {
-      "id": "2026-12-29-avxl-pediatric-trials-paused",
-      "published_at": "2026-12-29T21:00:00Z",
-      "title": "Anavex : deux essais pédiatriques suspendus avant démarrage",
-      "summary": "Le rapport annuel et le communiqué du 29 décembre révèlent la suspension des préparatifs de phase 3 dans le syndrome de Rett et de phase 2a dans le syndrome de l'X fragile pour le blarcamesine. La FDA avait contesté en novembre la dose pédiatrique proposée dans Rett. Le programme Alzheimer attend des résultats pharmacologiques au T1 2027. La trésorerie au 30 septembre atteint 108,6 M USD ; la direction estime financer ses activités actuellement prévues jusqu'à l'exercice 2028. Le report augmente l'incertitude sur le calendrier de développement et les futurs revenus.",
-      "priority": "high",
-      "ticker": "AVXL",
-      "sources": [
-        "https://anavex.com/news/anavex-life-sciences-reports-fiscal-fourth-quarter-and-full-year-2026-financial-results-and-provides-business-update/",
-        "https://www.sec.gov/Archives/edgar/data/1314052/000173112226001575/e8143_10-k.htm",
-        "https://stockanalysis.com/news/pr/378708-anavex-life-sciences-reports-fiscal-fourth-quarter-and-full-year-2026-financial-results-and-provides-business-update/"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Accord FDA sur les doses, nouvelles études éventuelles, délais, efficacité et sécurité, financement et dilution. Aucun calendrier de reprise garanti ; la suspension est une décision de l'entreprise, pas une interdiction générale de la FDA."
-    },
-    {
-      "id": "2026-12-29-senegal-eurobond-creditor-debt-perimeter",
-      "published_at": "2026-12-29T20:38:00Z",
-      "title": "Sénégal : les détenteurs d'euro-obligations demandent un périmètre de restructuration équitable",
-      "summary": "Le 29 décembre à 15 h 38 ET, le comité de créanciers représentant environ 3,2 Md USD de valeur nominale d'euro-obligations sénégalaises a accueilli favorablement le programme FMI de 2 Md USD approuvé le 21 décembre, mais avertit du risque de négociations prolongées. Il demande notamment de clarifier le traitement des total return swaps et des créances des institutions régionales de financement du développement, ainsi qu'un partage simultané de l'information et des négociations coordonnées. Selon Reuters, le FMI évalue à environ 6,55 Md USD les allégements de financement nécessaires sur 2026-2029 et à 5,2 Md USD les euro-obligations en circulation. Les modalités de répartition de l'effort entre créanciers pourraient influer sur les recouvrements obligataires, le coût de financement régional et les investissements publics.",
-      "priority": "high",
-      "sources": [
-        "https://www.prnewswire.com/news-releases/statement-of-senegals-steering-committee-of-bondholders-302976069.html",
-        "https://www.elibrary.imf.org/view/journals/002/2026/331/002.2026.issue-331-en.xml",
-        "https://www.investing.com/news/economy-news/imf-approves-2-billion-senegal-programme-waives-deliberate-misreporting-5099378"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Risque de restructuration prolongée, décote du principal, réduction des coupons ou report des échéances ; répartition des pertes et traitement des swaps encore incertains. Vérifier le périmètre final, les propositions officielles, la coordination des créanciers, l'échéance obligataire de mars 2027 et les répercussions sur les banques de l'UEMOA. La déclaration émane des créanciers, ne constitue ni un accord final ni une nouvelle annonce de défaut."
-    },
-    {
-      "id": "2026-12-29-rime-convertible-debt-refinancing",
-      "published_at": "2026-12-29T19:00:00Z",
-      "title": "Algorhythm Holdings : refinancement de dette convertible, risque financier persistant",
-      "summary": "Algorhythm (NASDAQ:RIME) annonce le refinancement de 1,2 M USD de dette convertible avec suppression du droit de conversion en actions pour cette créance ; moins de 0,5 M USD de dette convertible subsiste au titre du financement d'août 2025. La nouvelle dette arrive à échéance dans douze mois. Le risque de dilution lié à cette créance diminue, mais le prospectus SEC du 28 décembre indique environ 60 000 USD de trésorerie au 23 décembre, un doute substantiel sur la continuité d'exploitation et un programme d'émission d'actions pouvant atteindre 3,1 M USD. Le contrat d'ingénierie annoncé le 28 décembre, estimé à 48 M USD avec extension et réalisé via une coentreprise, pourrait soutenir les flux futurs sans constituer un encaissement garanti. Effets indirects : demande potentielle de prestations d'ingénierie et de contrôle qualité pour les usines de semi-conducteurs.",
-      "priority": "high",
-      "ticker": "NASDAQ:RIME",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/29/3428188/0/en/algorhythm-refinances-1-2-million-in-convertible-debt-further-reducing-dilution-risk.html",
-        "https://www.sec.gov/Archives/edgar/data/923601/000149315226058350/form424b5.htm",
-        "https://www.sec.gov/Archives/edgar/data/923601/000149315226058201/form8-k.htm",
-        "https://www.globenewswire.com/news-release/2026/12/28/3427698/0/en/algorhythm-wins-48-million-contract-to-provide-engineering-and-consulting-services-for-a-50-billion-multi-year-project-in-western-us.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Risque de liquidité, de défaut, de radiation Nasdaq et de dilution via autres titres ou émissions ; regroupement d'actions possible. Vérifier conditions et taux du nouveau prêt, décision Nasdaq, facturation et encaissements de la coentreprise, part économique revenant au groupe et évolution de la trésorerie. Le refinancement ne constitue ni une extinction de dette ni un apport net de liquidités démontré ; termes contractuels détaillés non consultés."
     }
   ]
 }
