@@ -55,6 +55,15 @@ final class PositionSessionNotice {
         }
     }
 
+    // Collection consent is independent from review consent. A withdrawal must
+    // remove the visible notification without resetting the deduplication cursor.
+    static void cancelForCollectionWithdrawal(Context c) {
+        try {
+            NotificationManager manager = c.getSystemService(NotificationManager.class);
+            if (manager != null) manager.cancel(NOTICE);
+        } catch (RuntimeException unavailable) { /* no further delivery without collection consent */ }
+    }
+
     static String status(Context c) {
         try {
             if (!enabled(c)) return "Vérification de séance : désactivée.";

@@ -3987,11 +3987,30 @@ public final class RuntimeSmoke extends Instrumentation {
             TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
                     header + "1151218" + row, hexFixture('c')), recovered, () -> true);
             check(awaitNotifications(manager, 1), "Next valid session after stale response posts once");
-            check(PositionSessionNotice.disable(context) && awaitNotifications(manager, 0),
-                    "Revoking consent removes actual Android notice");
+            check(TwseArchiveRefresh.setEnabled(context, false) && awaitNotifications(manager, 0),
+                    "Revoking collection removes actual review notice");
+            check(PositionSessionNotice.enabled(context) && day.plusDays(4).toString().equals(
+                    PositionSessionNotice.prefs(context).getString("consumed_day", "")),
+                    "Collection opt-out keeps separate review consent and consumed session");
             var last = java.time.Clock.offset(recovered, java.time.Duration.ofDays(3));
+            TwseArchiveJob.collect(context, (url, primary) -> {
+                throw new AssertionError("Withdrawn collection must not read transport");
+            }, last, () -> true);
+            check(manager.getActiveNotifications().length == 0, "No review while collection is disabled");
+            check(TwseArchiveRefresh.setEnabled(context, true), "Voluntary collection re-enable");
+            var currentHistory = TwseQuoteCache.history(TwseQuoteActivity.cachePrefs(context).getAll()
+                    .get("history:2330"), "2330", day.plusDays(4));
+            PositionSessionNotice.afterArchive(context, currentHistory.get(currentHistory.size()-1).quote(),
+                    recovered.instant(), () -> true);
+            check(manager.getActiveNotifications().length == 0, "No replay on collection re-enable");
             TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
                     header + "1151221" + row, hexFixture('d')), last, () -> true);
+            check(awaitNotifications(manager, 1), "Fresh session posts after voluntary re-enable");
+            check(PositionSessionNotice.disable(context) && awaitNotifications(manager, 0),
+                    "Revoking separate review consent removes actual Android notice");
+            var finalDay = java.time.Clock.offset(last, java.time.Duration.ofDays(1));
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151222" + row, hexFixture('e')), finalDay, () -> true);
             check(manager.getActiveNotifications().length == 0 && position.equals(book.get(asset.key())),
                     "Revocation does not change archive or position");
         } finally {
