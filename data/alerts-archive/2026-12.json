@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-riot-rockdale-bridge-extension",
+      "published_at": "2026-12-30T13:00:00Z",
+      "title": "Riot Platforms : prolongation du crédit relais Rockdale de 573 M USD",
+      "summary": "Riot annonce le report du 31 décembre 2026 au 28 février 2027 de l'échéance du financement relais de 573 M USD auprès de Morgan Stanley pour son centre de données Rockdale de 191 MW IT, loué pour 20 ans. Investissement total estimé à 2,1–2,3 Mds USD. Le report réduit le risque d'échéance immédiate mais le financement définitif reste à obtenir au T1 2027. Les besoins en équipements électriques et refroidissement demeurent conditionnés à l'exécution du projet.",
+      "priority": "high",
+      "ticker": "NASDAQ:RIOT",
+      "sources": [
+        "https://www.riotplatforms.com/riot-extends-573-million-rockdale-interim-financing-facility/",
+        "https://www.globenewswire.com/news-release/2026/12/30/3428492/0/en/riot-extends-573-million-rockdale-interim-financing-facility.html"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Refinancement non garanti, coût de dette, dépassements de budget, concentration du locataire et retards. Vérifier financement avant le 28 février, livraison de 96 MW IT en décembre 2027 puis 191 MW en juin 2028."
+    },
+    {
+      "id": "2026-12-30-ahip-trustee-funded-debenture-maturity",
+      "published_at": "2026-12-30T12:00:00Z",
+      "title": "American Hotel Income Properties REIT : fonds transférés pour rembourser les obligations",
+      "summary": "AHIP annonce avoir transféré au fiduciaire les fonds nécessaires au remboursement des 49,7 M USD de principal des obligations convertibles subordonnées à 6 % et des intérêts au 31 décembre 2026. Deux hôtels supplémentaires ont été cédés pour 28,6 M USD bruts ; il reste 14 hôtels. Mise à jour matérielle distincte de l'intention annoncée le 18 décembre : risque immédiat de refinancement réduit, mais base d'actifs et revenus futurs réduits.",
+      "priority": "medium",
+      "ticker": "TSX:HOT.UN",
+      "sources": [
+        "https://www.accessnewswire.com/newsroom/en/real-estate/american-hotel-income-properties-reit-lp-announces-corporate-update-1566903",
+        "https://www.newswire.com/newsroom/en/real-estate/american-hotel-income-properties-reit-lp-announces-corporate-update-1566903"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Remboursement effectif de TSX:HOT.DB.V à confirmer le 31 décembre ; vérifier trésorerie résiduelle, dette restante, performance des 14 hôtels et continuité d'exploitation. La baisse du risque immédiat ne garantit pas la solvabilité à long terme."
+    },
+    {
       "id": "2026-12-30-shaz-albury-financing-gpu-recontracting",
       "published_at": "2026-12-30T12:00:00Z",
       "title": "Sharon AI / Stark Focus : financement d'Albury et remplacement de contrats GPU",
