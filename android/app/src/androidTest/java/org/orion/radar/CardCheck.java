@@ -47,6 +47,59 @@ final class CardCheck {
         if (!condition) throw new AssertionError(reason);
     }
 
+    // Measure the first visible region with the same screen padding as the activities.
+    // 320 dp wide, 480 dp usable height (system bars excluded), enlarged font.
+    private static LinearLayout compact(Context original, String heading, boolean positions) {
+        android.content.res.Configuration config = new android.content.res.Configuration(original.getResources().getConfiguration());
+        config.fontScale = 1.3f;
+        Context c = original.createConfigurationContext(config);
+        LinearLayout shell = OrionUi.box(c, false);
+        OrionUi.pad(shell, 24, 24);
+        shell.addView(OrionUi.text(c, heading, 24, OrionUi.WHITE, true));
+        if (positions) {
+            TextView note = new TextView(c);
+            note.setText("Position locale");
+            OrionUi.note(note);
+            shell.addView(note);
+            shell.addView(OrionUi.button(c, "Saisir une position"));
+        }
+        return shell;
+    }
+
+    private static TextView findText(View view, String text) {
+        if (view.getVisibility() != View.VISIBLE) return null;
+        if (view instanceof TextView value && value.getText().toString().contains(text)) return value;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                TextView found = findText(group.getChildAt(i), text);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static void firstRegion(LinearLayout shell, String... required) {
+        Context c = shell.getContext();
+        int width = OrionUi.dp(c, 320), limit = OrionUi.dp(c, 480);
+        shell.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        shell.layout(0, 0, width, shell.getMeasuredHeight());
+        for (String value : required) {
+            TextView text = findText(shell, value);
+            must(text != null, "Compact card missing " + value);
+            int top = 0;
+            View child = text;
+            while (child != shell) {
+                top += child.getTop();
+                child = (View) child.getParent();
+            }
+            must(top >= 0 && top + text.getHeight() <= limit, "Below first compact viewport: " + value);
+            must(text.getLayout() != null, "Text layout missing: " + value);
+            for (int line = 0; line < text.getLayout().getLineCount(); line++)
+                must(text.getLayout().getEllipsisCount(line) == 0, "Compact label truncated: " + value);
+        }
+    }
+
     static void run(Context c) {
         LocalDate day = LocalDate.of(2026, 12, 21);
         Instant now = day.atStartOfDay(ZoneOffset.UTC).toInstant();
@@ -77,6 +130,25 @@ final class CardCheck {
             InvestmentCard.position(body, position(day.minusDays(age), 94), now, age == 0 ? "Révision" : null);
             must(!contains(body, "SORTIE À EXAMINER") && !contains(body, "hors frais")
                     && contains(body, "À VÉRIFIER"), "A future, stale or pending quote cannot trigger a current exit");
+        }
+        LinearLayout candidate = compact(c, "Analyse", false);
+        var known = new PriceHistory("XTAI:2330", "TWD", adjusted.source(), true,
+                adjusted.bars(), adjusted.sha256(), false);
+        InvestmentCard.analysis(candidate, known, analysis, day, "Aucune position locale");
+        firstRegion(candidate, "ACHAT À ÉTUDIER", "TSMC", "Semi-conducteurs",
+                "Tendance haussière", "Clôture du", "Aucune position locale");
+        LinearLayout unknown = compact(c, "Analyse", false);
+        InvestmentCard.analysis(unknown, adjusted, analysis, day, "Aucune position locale");
+        firstRegion(unknown, "TEST:AUR", "Nom inconnu", "Type, secteur et région inconnus",
+                "Tendance haussière", "Clôture du", "Aucune position locale");
+        for (boolean pending : new boolean[]{false, true}) {
+            LinearLayout stale = compact(c, "Mes positions", true);
+            InvestmentCard.position(stale, position(pending ? day : day.minusDays(8), 94), now,
+                    pending ? "Révision de séance" : null);
+            firstRegion(stale, "À VÉRIFIER", "TEST:NOV",
+                    pending ? "Séance à confirmer" : "Clôture ancienne", "Aucun constat de seuil", "Clôture du");
+            must(!contains(stale, "SORTIE À EXAMINER") && !contains(stale, "OBJECTIF ATTEINT"),
+                    "Compact blocked quote never signals an exit");
         }
         must(AssetProfile.listed("XTAI:2330") != null && AssetProfile.listed("XNYS:2330") == null,
                 "Listing labels must never cross exchanges");
