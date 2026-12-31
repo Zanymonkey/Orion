@@ -2,6 +2,19 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-es-december-flash-cpi-disinflation",
+      "published_at": "2026-12-30T08:00:00Z",
+      "title": "Espagne : net ralentissement de l'inflation, mais stabilité de l'inflation sous-jacente",
+      "summary": "L'INE publie son estimation avancée de décembre : IPC annuel 3,5 % contre 4,0 % en novembre ; IPCH 3,4 % contre 4,1 % ; inflation sous-jacente nationale inchangée à 2,6 %. Les carburants expliquent une grande partie de la baisse. Signal de détente des pressions énergétiques susceptible d'alléger les coûts de transport et de soutenir la consommation ; effet possible sur les anticipations de taux et les obligations en euros, sans préjuger d'une décision BCE.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm",
+        "https://www.europapress.es/economia/macroeconomia-00338/noticia-ipc-modera-cinco-decimas-diciembre-cierra-ano-35-bajada-carburantes-20261230090126.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Estimation provisoire à confirmer en janvier 2027 ; inflation sous-jacente persistante ; rebond possible de l'énergie. Vérifier les chiffres harmonisés des autres pays et de la zone euro, les salaires et les décisions BCE."
+    },
+    {
       "id": "2026-12-30-hoc-monte-do-carmo-fid-delay",
       "published_at": "2026-12-30T07:00:00Z",
       "title": "Hochschild Mining : décision d'investissement Monte do Carmo reportée",

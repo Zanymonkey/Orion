@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:58:51Z",
+  "updated_at": "2026-12-31T15:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
+      "published_at": "2026-12-31T15:00:00Z",
+      "title": "Rezolve Ai : croissance 2026 forte, mais estimation de chiffre d'affaires sous l'ancien objectif",
+      "summary": "Le 31 décembre à 10 h ET, Rezolve Ai estime son chiffre d'affaires 2026 à environ 300 M USD contre 46,8 M USD en 2025, mais 16,7 % sous l'objectif de 360 M USD réaffirmé plus tôt en 2026. L'ARR de sortie est estimé à environ 500 M USD contre 232,8 M USD fin 2025; ce n'est pas le chiffre d'affaires comptabilisé. Le groupe réitère les économies annualisées de 42 M USD et l'objectif d'EBITDA ajusté positif en juin 2027, déjà annoncés le 15 décembre, ainsi que l'absence de besoin anticipé de levée pour financer les opérations 2027. Signal mixte: expansion commerciale et baisse des coûts, mais risque d'exécution et de conversion en trésorerie. Les deux estimations de fin d'année sont provisoires.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RZLV",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428861/0/en/rezolve-ai-expects-exit-arr-of-approximately-500-million-as-2026-revenue-grows-more-than-sixfold-positioning-company-for-profitable-growth-in-2027.html",
+        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526291046/rzlv-ex99_1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526503392/rzlv-ex99_1.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Estimations non auditées, intégration des acquisitions, recouvrement client, endettement et dilution éventuelle. Vérifier les comptes annuels, croissance organique, marges, flux de trésorerie, définition de l'ARR et perspectives 2027 annoncées pour janvier; EBITDA ajusté positif ne signifie pas flux de trésorerie positif."
+    },
     {
       "id": "2026-12-31-gety-chapter11-confirmation",
       "published_at": "2026-12-31T14:19:00Z",
@@ -720,19 +735,6 @@
       ],
       "horizon": "6 à 18 mois",
       "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
-    },
-    {
-      "id": "2026-12-30-es-december-flash-cpi-disinflation",
-      "published_at": "2026-12-30T08:00:00Z",
-      "title": "Espagne : net ralentissement de l'inflation, mais stabilité de l'inflation sous-jacente",
-      "summary": "L'INE publie son estimation avancée de décembre : IPC annuel 3,5 % contre 4,0 % en novembre ; IPCH 3,4 % contre 4,1 % ; inflation sous-jacente nationale inchangée à 2,6 %. Les carburants expliquent une grande partie de la baisse. Signal de détente des pressions énergétiques susceptible d'alléger les coûts de transport et de soutenir la consommation ; effet possible sur les anticipations de taux et les obligations en euros, sans préjuger d'une décision BCE.",
-      "priority": "medium",
-      "sources": [
-        "https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm",
-        "https://www.europapress.es/economia/macroeconomia-00338/noticia-ipc-modera-cinco-decimas-diciembre-cierra-ano-35-bajada-carburantes-20261230090126.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Estimation provisoire à confirmer en janvier 2027 ; inflation sous-jacente persistante ; rebond possible de l'énergie. Vérifier les chiffres harmonisés des autres pays et de la zone euro, les salaires et les décisions BCE."
     }
   ]
 }
