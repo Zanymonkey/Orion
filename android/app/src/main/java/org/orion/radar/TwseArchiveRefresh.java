@@ -42,7 +42,10 @@ final class TwseArchiveRefresh {
             revision++;
             try {
                 if (!prefs(context).edit().putBoolean(ENABLED, enabled).commit()) return false;
-                if (!enabled) cancelSchedule(context);
+                if (!enabled) {
+                    cancelSchedule(context);
+                    PositionSessionNotice.cancelForCollectionWithdrawal(context);
+                }
                 return true;
             } catch (RuntimeException unavailable) { return false; }
         }
