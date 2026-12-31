@@ -34,11 +34,13 @@ public final class RuntimeSmoke extends Instrumentation {
     private String upgradePhase;
     private String expectedVersion;
     private boolean launcherOnly;
+    private String runtimePhase;
     @Override public void onCreate(Bundle args) {
         super.onCreate(args);
         upgradePhase = args == null ? null : args.getString("orionUpgrade");
         expectedVersion = args == null ? null : args.getString("orionVersion");
         launcherOnly = args != null && "1".equals(args.getString("orionLauncher"));
+        runtimePhase = args == null ? null : args.getString("orionRuntimePhase");
         start();
     }
     private static void check(boolean ok, String message) {
@@ -5236,6 +5238,12 @@ public final class RuntimeSmoke extends Instrumentation {
         }
     }
 
+    private void runtimeStage(String stage) {
+        Bundle progress = new Bundle();
+        progress.putString("ORION_RUNTIME_STAGE", stage);
+        sendStatus(0, progress);
+    }
+
     @Override public void onStart() {
         Bundle result = new Bundle();
         Activity activity = null;
@@ -5252,6 +5260,10 @@ public final class RuntimeSmoke extends Instrumentation {
                 finish(Activity.RESULT_OK, result);
                 return;
             }
+            check(runtimePhase == null || "core".equals(runtimePhase) || "research".equals(runtimePhase),
+                    "Unknown runtime phase");
+            if (!"research".equals(runtimePhase)) {
+            runtimeStage("core");
             // Run cache/layout fixtures before MainActivity schedules its public network refresh.
             checkUi(() -> {
                 checkWidgetRefreshRequest(getTargetContext());
@@ -5478,24 +5490,46 @@ public final class RuntimeSmoke extends Instrumentation {
                 } catch (Throwable t) { error[0] = t; }
             });
             if (error[0] != null) throw new AssertionError(error[0]);
+            }
+            if ("core".equals(runtimePhase)) {
+                result.putString("ORION_RUNTIME_CORE_OK", "1");
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
+            runtimeStage("research");
             checkPublicFeedJson();
             checkRadarSourceHealth();
             checkRadarCacheRecovery(getTargetContext());
             checkTpexCoverage(getTargetContext());
+            runtimeStage("checkHistoryImport");
             checkHistoryImport();
+            runtimeStage("checkCsvHistoryImport");
             checkCsvHistoryImport();
+            runtimeStage("checkLicensedHistoryFiles");
             checkLicensedHistoryFiles();
+            runtimeStage("checkSyntheticTwseHistoryExport");
             checkSyntheticTwseHistoryExport();
+            runtimeStage("checkHonHaiHistoryExport");
             checkHonHaiHistoryExport();
+            runtimeStage("checkTwseLocalHistory");
             checkTwseLocalHistory();
+            runtimeStage("checkSelectedHistoryFlow");
             checkSelectedHistoryFlow();
+            runtimeStage("checkResearchToOfficialQuote");
             checkResearchToOfficialQuote();
+            runtimeStage("checkAssetSearch");
             checkAssetSearch();
+            runtimeStage("checkLocalRegistry");
             checkLocalRegistry();
+            runtimeStage("checkRegistryImportRecovery");
             checkRegistryImportRecovery();
+            runtimeStage("checkRegistryPickerRecreation");
             checkRegistryPickerRecreation();
+            runtimeStage("checkHistoryPickerRecreation");
             checkHistoryPickerRecreation();
+            runtimeStage("checkCsvMetadataLifecycle");
             checkCsvMetadataLifecycle();
+            runtimeStage("checkExportedTwseRegistry");
             checkExportedTwseRegistry();
             checkPositions(getTargetContext());
             checkKnownPositionCurrency(getTargetContext());
