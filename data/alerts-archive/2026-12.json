@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-29-eols-evolysse-sculpt-fda-approval",
+      "published_at": "2026-12-29T15:00:00Z",
+      "title": "Evolus : approbation FDA d'Evolysse Sculpt, nouvelle gamme de comblement",
+      "summary": "Evolus annonce le 29 décembre à 10 h EST l'approbation américaine de son gel d'acide hyaluronique pour les joues chez les adultes de 22 ans et plus. Le lancement américain est prévu début 2027, avec premières recettes attendues au T1. La troisième autorisation de cette gamme élargit l'offre et permet de mobiliser le réseau commercial existant de plus de 19 000 comptes. L'étude comparative a atteint son critère de non-infériorité à six mois. Concurrence indirecte pour les autres fournisseurs de produits esthétiques, dont Galderma.",
+      "priority": "medium",
+      "ticker": "NASDAQ:EOLS",
+      "sources": [
+        "https://finance.yahoo.com/healthcare/articles/evolus-announces-fda-approval-evolysse-150000917.html",
+        "https://www.marketscreener.com/news/evolus-receives-fda-approval-for-evolysse-sculpt-for-cheek-augmentation-ce7959d8da8ff22c"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Approbation annoncée par la société ; décision FDA intégrale non consultée. Vérifier lancement, adoption, prix, marges, dépenses commerciales et sécurité post-commercialisation ; aucune recette future garantie."
+    },
+    {
       "id": "2026-12-29-pder-utility-easement-settlement",
       "published_at": "2026-12-29T14:59:00Z",
       "title": "Pardee Resources : accord transactionnel de 16 M USD pour deux litiges",
