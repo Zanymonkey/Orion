@@ -1074,8 +1074,11 @@ public final class RuntimeSmoke extends Instrumentation {
             }
             byte[] wrong = wrongJson.append("]}").toString().getBytes(StandardCharsets.UTF_8);
             byte[] csvBytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+            runtimeStage("twse.wrongJson.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(wrong), null));
+            runtimeStage("twse.wrongJson.awaitStart");
             awaitHistoryImport(screen);
+            runtimeStage("twse.wrongJson.assertStart");
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
                 check(containsText(root, "Historique refusé : la devise")
@@ -1084,18 +1087,26 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Pilot JSON currency mismatch clears actionable results");
             });
+            runtimeStage("twse.wrongJson.assertDone");
+            runtimeStage("twse.wrongCsv.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csvBytes),
                     new ResearchActivity.CsvMetadata("XTAI:2330", "USD", "Synthetic CSV", true, false)));
+            runtimeStage("twse.wrongCsv.awaitStart");
             awaitHistoryImport(screen);
+            runtimeStage("twse.wrongCsv.assertStart");
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
                 check(containsText(root, "Historique refusé : la devise")
                         && !findButton(root, "Afficher le résumé de cette analyse dans le widget").isEnabled(),
                         "Pilot CSV currency mismatch is refused at import boundary");
             });
+            runtimeStage("twse.wrongCsv.assertDone");
+            runtimeStage("twse.compatibleCsv.importStart");
             runOnMainSync(() -> screen.readHistory(() -> new ByteArrayInputStream(csvBytes),
                     new ResearchActivity.CsvMetadata("XTAI:2330", "TWD", "Synthetic CSV", true, false)));
+            runtimeStage("twse.compatibleCsv.awaitStart");
             awaitHistoryImport(screen);
+            runtimeStage("twse.compatibleCsv.assertStart");
             runOnMainSync(() -> {
                 View root = screen.getWindow().getDecorView();
                 check(containsText(root, "Backtest historique")
@@ -1103,8 +1114,15 @@ public final class RuntimeSmoke extends Instrumentation {
                         && !findButton(root, "Associer la clôture à une position").isEnabled(),
                         "Compatible adjusted synthetic CSV recovers the local analysis and opt-in widget route");
             });
+            runtimeStage("twse.compatibleCsv.assertDone");
+            runtimeStage("twse.freeCurrency.start");
             checkFreeHistoryCurrency(wrong, csvBytes);
-        } finally { runOnMainSync(screen::finish); }
+            runtimeStage("twse.freeCurrency.done");
+        } finally {
+            runtimeStage("twse.finish.start");
+            runOnMainSync(screen::finish);
+            runtimeStage("twse.finish.done");
+        }
     }
 
     private void checkHonHaiHistoryExport() throws Exception {
