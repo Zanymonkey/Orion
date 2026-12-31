@@ -215,6 +215,14 @@ jobs:
           sha256sum --check --strict "$RUNNER_TEMP/orion-debug.sha256"
           export ORION_CI_RELEASE_FIXTURE="$RUNNER_TEMP/orion-release-install/signed.apk"
           bash android/tests/emulator-smoke.sh
+      # Qualification of the direct source only, not a dependency of main or the app.
+      - name: Check official Fed RSS once on its integration branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/native-fed-radar' && github.repository == 'Zanymonkey/Orion'
+        run: |
+          scratch="$(mktemp -d "$RUNNER_TEMP/orion-fed-live.XXXXXXXX")"
+          trap 'rm -rf -- "$scratch"' EXIT
+          javac -encoding UTF-8 -d "$scratch" android/app/src/main/java/org/orion/radar/AlertSourceLink.java android/app/src/main/java/org/orion/radar/FedRss.java android/app/src/main/java/org/orion/radar/PublicFeedRead.java android/tests/FedLiveCheck.java
+          timeout 25s java -cp "$scratch" org.orion.radar.FedLiveCheck
       - name: Stage unsigned Android code 7 package for first local signature
         if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-7' && github.repository == 'Zanymonkey/Orion'
         run: |

@@ -44,11 +44,11 @@ record AssetProfile(String name, String kind, String sector, String region) {
         String[] hints = {"Nom", "Type d’actif", "Secteur", "Région"};
         Runnable render = () -> {
             String[] values = read(prefs, key);
-            title.setText(values[0].isEmpty() ? symbol : values[0] + "  ·  " + symbol);
+            title.setText(values[0].isEmpty() ? symbol + " · Nom inconnu" : values[0] + "  ·  " + symbol);
             java.util.List<String> labels = new java.util.ArrayList<>();
             for (int i = 1; i < values.length; i++) labels.add(values[i].isEmpty() ? hints[i] + " ?" : values[i]);
             metadata.setText(values[1].isEmpty() && values[2].isEmpty() && values[3].isEmpty()
-                    ? "Préciser le type, le secteur et la région"
+                    ? "Type, secteur et région inconnus · Préciser"
                     : String.join("  /  ", labels) + "   ·   Modifier");
             metadata.setTextColor(OrionUi.MINT);
         };

@@ -2,6 +2,46 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-ea-november-m3-slowdown",
+      "published_at": "2026-12-30T09:00:00Z",
+      "title": "Zone euro : ralentissement monétaire M3 malgré la progression du crédit aux entreprises",
+      "summary": "La BCE publie les données de novembre : croissance annuelle M3 de 2,9 % contre 3,6 % en octobre, M1 de 2,1 % contre 2,4 %, crédit aux ménages de 3,0 % contre 3,1 %, et crédit aux sociétés non financières de 4,8 % contre 4,5 %. Le ralentissement monétaire peut peser sur la demande et les anticipations d'inflation, mais le crédit aux entreprises reste dynamique. Expositions : banques, dette souveraine et privée, immobilier et consommation.",
+      "priority": "medium",
+      "sources": [
+        "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.en.html",
+        "https://www.ecb.europa.eu/press/calendars/statscal/mfm/html/stprmp.ga.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Un mois de données ne constitue pas un retournement confirmé. Les prêts au secteur privé restent en croissance ; aucun changement de taux n'est garanti. Vérifier l'inflation, les nouveaux prêts, les conditions bancaires et les publications suivantes."
+    },
+    {
+      "id": "2026-12-30-it-december-consumer-confidence-low",
+      "published_at": "2026-12-30T09:00:00Z",
+      "title": "Italie : confiance des ménages au plus bas depuis 2022, divergence avec les entreprises",
+      "summary": "L'Istat publie les indices de décembre : confiance des consommateurs à 89,8 contre 91,3 en novembre, au plus bas depuis 2022 selon ANSA ; confiance globale des entreprises à 95,0 contre 93,9, mais recul de la manufacture à 90,4 contre 90,9. Risque de faiblesse de la consommation et des commandes industrielles, malgré une amélioration des services et de la construction. Conséquences potentielles pour la distribution, les sous-traitants et le crédit aux ménages.",
+      "priority": "medium",
+      "sources": [
+        "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
+        "https://www.ansa.it/sito/notizie/economia/2026/12/30/listat-per-i-consumatori-fiducia-ai-minimi-dal-2022_f8c10188-667a-47e7-8866-b3e088d81306.html",
+        "https://finanza.repubblica.it/News/2026/12/30/istat_a_dicembre_cala_la_fiducia_consumatori_ma_sale_quella_delle_imprese-51/"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Enquête de sentiment, pas une mesure de la consommation réalisée. Confiance des entreprises en hausse, donc signal mixte. Vérifier ventes, production, commandes, emploi et prochaine publication Istat du 29 janvier 2027."
+    },
+    {
+      "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
+      "published_at": "2026-12-30T08:00:00Z",
+      "title": "Suisse : troisième recul du baromètre KOF, faiblesse des débouchés industriels",
+      "summary": "Le baromètre avancé KOF ressort à 103,9 en décembre contre 105,4 en novembre révisé et 105,6 attendu selon ActionForex. La demande étrangère, les carnets de commandes et les industries électriques et métalliques se dégradent, tandis que certaines branches dont les machines et la pharmacie progressent. Risque de ralentissement des exportations et des investissements industriels, notamment chez les sous-traitants, mais l'indicateur reste supérieur à sa moyenne de moyen terme.",
+      "priority": "medium",
+      "sources": [
+        "https://www.actionforex.com/live-comments/665393-swiss-kof-barometer-falls-for-third-straight-month-as-foreign-demand-weakens/",
+        "https://api.fxblue.com/calendar/item/KOF_Leading_Indicator_CH"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
+    },
+    {
       "id": "2026-12-30-es-december-flash-cpi-disinflation",
       "published_at": "2026-12-30T08:00:00Z",
       "title": "Espagne : net ralentissement de l'inflation, mais stabilité de l'inflation sous-jacente",

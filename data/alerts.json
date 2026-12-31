@@ -1,7 +1,69 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:58:51Z",
+  "updated_at": "2026-12-31T18:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-zstk-memecore-liquidity-clarification",
+      "published_at": "2026-12-31T18:23:00Z",
+      "title": "ZeroStack : risque de liquidité des jetons MemeCore",
+      "summary": "Le 31 décembre à 13 h 23 ET, ZeroStack indique pouvoir convertir ses jetons MemeCore détenus sur BNB Chain en jetons natifs. Selon les données citées par la société, les échanges natifs représentent environ 2,6 M USD par jour sur les 30 derniers jours et sa position équivaudrait à environ 125 jours de ce volume. Le prospectus S-3/A de décembre déclarait 925,9 millions de jetons détenus et alertait sur l’impact possible de ventes importantes. La conversion et les transactions de gré à gré pourraient élargir les possibilités de monétisation, mais aucune cession ni aucun financement réalisé n’est annoncé. La valeur affichée des actifs n’équivaut pas à de la trésorerie disponible.",
+      "priority": "high",
+      "ticker": "NASDAQ:ZSTK",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/form8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/exhibit99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006403/forms3a.htm",
+        "https://www.stocktitan.net/news/ZSTK/zero-stack-corp-clarifies-meme-core-digital-asset-liquidity-and-52vnsbdoq7eb.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Concentration, volatilité, profondeur du marché, sécurité des ponts interchaînes et décote de cession. Le ratio de 125 jours ne prédit pas la durée réelle de liquidation. Vérifier les volumes exécutables, transactions de gré à gré conclues, financements obtenus et trésorerie.",
+      "asset_type": "Action",
+      "sector": "Gestion d’actifs numériques",
+      "region": "États-Unis",
+      "upside": "La société déclare pouvoir convertir ses jetons en MemeCore natifs.",
+      "downside": "La position équivaut à environ 125 jours du volume natif déclaré."
+    },
+    {
+      "id": "2026-12-31-taur-quantum-change-of-business-completed",
+      "published_at": "2026-12-31T17:10:00Z",
+      "title": "Taurus Gold : conversion aux technologies quantiques finalisée",
+      "summary": "Le 31 décembre à 12 h 10 ET, le bulletin de la CSE confirme la finalisation du changement d’activité de Taurus Gold, de l’exploration minière vers les technologies quantiques. L’action doit coter sous TNQB à partir du 5 janvier 2027. Les filiales israéliennes détenues à 60 % disposent, selon le communiqué du 29 décembre, de licences mondiales exclusives sur des technologies de gyroscopes quantiques et de cybersécurité quantique. La finalisation lève une condition réglementaire du projet, mais ne démontre ni sa viabilité commerciale ni sa rentabilité. Exposition économique profondément différente pour les actionnaires.",
+      "priority": "medium",
+      "ticker": "CSE:TAUR",
+      "sources": [
+        "https://www.tmxnewsfile.com/release/330843/CSE-Bulletin-Change-of-Business-Taurus-Gold-Corp.-TAUR?lang=fr",
+        "https://www.tmxnewsfile.com/release/330558/Taurus-Gold-Corp.-To-Be-Renamed-True-North-Quantum-Solutions-Corp.-Announces-Filing-of-CSE-Listing-Statement",
+        "https://www.tmxnewsfile.com/news/business?lang=fr"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Risque technologique, financement du développement, commercialisation non démontrée et liquidité du titre. Vérifier la reprise effective sous TNQB, les ressources financières, les conditions des licences et les premiers contrats commerciaux.",
+      "asset_type": "Action",
+      "sector": "Technologies quantiques",
+      "region": "Canada et Israël",
+      "upside": "La CSE confirme la finalisation du changement d’activité.",
+      "downside": "Le financement initial du développement repose sur le fonds de roulement existant."
+    },
+    {
+      "id": "2026-12-31-orisf-h1-2026-results",
+      "published_at": "2026-12-31T15:58:00Z",
+      "title": "Oriental Rise : retour aux pertes malgré une marge brute en hausse",
+      "summary": "Communiqué du 31 décembre à 10 h 58 ET, suivi du dépôt SEC 6-K à 11 h ET : chiffre d’affaires semestriel de 5,02 M USD (+0,4 %), perte nette de 807 000 USD contre un bénéfice de 108 000 USD un an plus tôt. La marge brute progresse de 18,1 % à 32,9 %, mais les charges liées aux rémunérations et prestations réglées en actions (1,236 M USD) pèsent sur le résultat. Flux opérationnel positif de 948 000 USD. La radiation du Nasdaq, déjà annoncée, est effective depuis le 21 décembre. Signal mixte : amélioration des coûts de production, mais risque de dilution et de faible liquidité du titre.",
+      "priority": "medium",
+      "ticker": "OTCQB:ORISF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428890/0/en/oriental-rise-holdings-limited-announces-interim-2026-results.html",
+        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea0317094-6k_oriental.htm",
+        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea031709401ex99-2.htm",
+        "https://www.stocktitan.net/sec-filings/ORISF/6-k-oriental-rise-holdings-ltd-current-report-foreign-issuer-465035fcc934.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Comptes non audités arrêtés au 30 juin ; situation actuelle inconnue. Risques de dilution, faiblesse des ventes de thé traditionnel et liquidité OTC. Vérifier les comptes annuels, la trésorerie disponible, les émissions de titres et les marges.",
+      "asset_type": "Action",
+      "sector": "Agroalimentaire – production de thé",
+      "region": "Asie – Chine (Fujian)",
+      "upside": "Marge brute semestrielle de 32,9 %, contre 18,1 % un an auparavant.",
+      "downside": "Perte nette semestrielle de 807 000 USD après un bénéfice de 108 000 USD."
+    },
     {
       "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
       "published_at": "2026-12-31T15:00:00Z",
@@ -695,46 +757,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Montant TTC comparé à un CA hors taxes : indicateur de taille, pas prévision de recettes. Original de la nouvelle déclaration NSE non directement accessible ; reproduction réglementaire consultée. Vérifier calendrier, marge contractuelle, coûts du tungstène, besoin en fonds de roulement et liquidité du titre SME."
-    },
-    {
-      "id": "2026-12-30-ea-november-m3-slowdown",
-      "published_at": "2026-12-30T09:00:00Z",
-      "title": "Zone euro : ralentissement monétaire M3 malgré la progression du crédit aux entreprises",
-      "summary": "La BCE publie les données de novembre : croissance annuelle M3 de 2,9 % contre 3,6 % en octobre, M1 de 2,1 % contre 2,4 %, crédit aux ménages de 3,0 % contre 3,1 %, et crédit aux sociétés non financières de 4,8 % contre 4,5 %. Le ralentissement monétaire peut peser sur la demande et les anticipations d'inflation, mais le crédit aux entreprises reste dynamique. Expositions : banques, dette souveraine et privée, immobilier et consommation.",
-      "priority": "medium",
-      "sources": [
-        "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.en.html",
-        "https://www.ecb.europa.eu/press/calendars/statscal/mfm/html/stprmp.ga.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Un mois de données ne constitue pas un retournement confirmé. Les prêts au secteur privé restent en croissance ; aucun changement de taux n'est garanti. Vérifier l'inflation, les nouveaux prêts, les conditions bancaires et les publications suivantes."
-    },
-    {
-      "id": "2026-12-30-it-december-consumer-confidence-low",
-      "published_at": "2026-12-30T09:00:00Z",
-      "title": "Italie : confiance des ménages au plus bas depuis 2022, divergence avec les entreprises",
-      "summary": "L'Istat publie les indices de décembre : confiance des consommateurs à 89,8 contre 91,3 en novembre, au plus bas depuis 2022 selon ANSA ; confiance globale des entreprises à 95,0 contre 93,9, mais recul de la manufacture à 90,4 contre 90,9. Risque de faiblesse de la consommation et des commandes industrielles, malgré une amélioration des services et de la construction. Conséquences potentielles pour la distribution, les sous-traitants et le crédit aux ménages.",
-      "priority": "medium",
-      "sources": [
-        "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
-        "https://www.ansa.it/sito/notizie/economia/2026/12/30/listat-per-i-consumatori-fiducia-ai-minimi-dal-2022_f8c10188-667a-47e7-8866-b3e088d81306.html",
-        "https://finanza.repubblica.it/News/2026/12/30/istat_a_dicembre_cala_la_fiducia_consumatori_ma_sale_quella_delle_imprese-51/"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Enquête de sentiment, pas une mesure de la consommation réalisée. Confiance des entreprises en hausse, donc signal mixte. Vérifier ventes, production, commandes, emploi et prochaine publication Istat du 29 janvier 2027."
-    },
-    {
-      "id": "2026-12-30-ch-kof-december-foreign-demand-slowdown",
-      "published_at": "2026-12-30T08:00:00Z",
-      "title": "Suisse : troisième recul du baromètre KOF, faiblesse des débouchés industriels",
-      "summary": "Le baromètre avancé KOF ressort à 103,9 en décembre contre 105,4 en novembre révisé et 105,6 attendu selon ActionForex. La demande étrangère, les carnets de commandes et les industries électriques et métalliques se dégradent, tandis que certaines branches dont les machines et la pharmacie progressent. Risque de ralentissement des exportations et des investissements industriels, notamment chez les sous-traitants, mais l'indicateur reste supérieur à sa moyenne de moyen terme.",
-      "priority": "medium",
-      "sources": [
-        "https://www.actionforex.com/live-comments/665393-swiss-kof-barometer-falls-for-third-straight-month-as-foreign-demand-weakens/",
-        "https://api.fxblue.com/calendar/item/KOF_Leading_Indicator_CH"
-      ],
-      "horizon": "6 à 18 mois",
-      "risks": "Indicateur avancé, pas une mesure du PIB ni une preuve de récession. Communiqué original KOF inaccessible directement lors de la vérification ; données chiffrées concordantes. Vérifier les commandes, les exportations, le CHF et les prochains résultats industriels."
     }
   ]
 }
