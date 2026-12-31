@@ -227,7 +227,8 @@ public final class PublicRadarActivity extends Activity implements SharedPrefere
         }
         for (RadarHeadlines.Headline row : results.visible()) {
             label(entries, "\n" + row.title()).setTextSize(18);
-            label(entries, row.source() + " · " + OrionUi.local(row.published())
+            String date = row.published() == null ? RadarHeadlines.publicationLabel(null) : OrionUi.local(row.published());
+            label(entries, row.source() + " · " + date
                     + "\n" + RadarHealth.headlineSourceNotice(sourceAvailability, row.source()));
             if (row.link() != null) {
                 Button link = OrionUi.button(this, "");
