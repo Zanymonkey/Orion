@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-in-anlon-two-crash-fire-tenders-camc",
+      "published_at": "2026-12-31T12:12:00Z",
+      "title": "Anlon Technology Solutions : commande de 357,7 M INR HT et maintenance sur dix ans",
+      "summary": "Le 31 décembre 2026 à 17 h 42 IST, Anlon annonce une commande ferme de deux véhicules spécialisés de lutte contre les incendies, avec livraison prévue en juin 2027 et contrat de maintenance de dix ans. Valeur de 357,7 M INR hors taxes (385,1 M INR TTC), soit environ 33,8 % du CA FY26 retraité de 1 058,262 M INR, mais répartie sur plusieurs années. Le client indien est déjà client B2B; son identité et la ventilation fourniture/maintenance ne sont pas publiées. Visibilité commerciale et revenus de services potentiels, débouchés indirects pour équipementiers et pièces détachées.",
+      "priority": "medium",
+      "ticker": "NSE:ANLON",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ANLON_31122026174028_Regulation_30_Reliance_DSC.pdf",
+        "https://nsearchives.nseindia.com/corporate/ANLON_12112026235118_fnl-signed.pdf",
+        "https://alfafinder.com/filings/latest/?type=update"
+      ],
+      "horizon": "6 mois à 10 ans",
+      "risks": "Risque d'exécution, marge, coûts de maintenance, besoin en fonds de roulement et concentration commerciale. Vérifier réception des équipements, ventilation du contrat, encaissements et marge. Le montant total n'est pas un revenu annuel."
+    },
+    {
+      "id": "2026-12-31-mwg-h1-2026-revenue-loss-shipping",
+      "published_at": "2026-12-31T12:00:00Z",
+      "title": "Multi Ways Holdings : CA semestriel en recul de 36,88 %, passage en perte",
+      "summary": "Résultats non audités du semestre clos le 30 juin 2026 publiés le 31 décembre à 07 h EST. CA de 16,69 M USD contre 26,44 M USD; perte nette de 1,22 M USD contre bénéfice de 0,90 M USD. Selon la société, les perturbations maritimes liées au conflit au Moyen-Orient et l'incertitude commerciale ont pesé sur les ventes d'engins de chantier. La location et les services progressent; marge brute de 29,48 % contre 25,08 %. Le flux opérationnel reste positif à 5,27 M USD, notamment grâce à des mouvements du fonds de roulement. Signal de transmission des tensions géopolitiques aux PME industrielles et de substitution possible vers la location.",
+      "priority": "medium",
+      "ticker": "NYSEAMERICAN:MWG",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1941500/000149315226058957/form6-k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1941500/000149315226058957/ex99-1.htm",
+        "https://www.stocktitan.net/news/MWG/multi-ways-holdings-announces-first-half-2026-unaudited-financial-vmtg96uc3yjk.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Demande, logistique, liquidité, financement des stocks et charges fixes. Données arrêtées en juin, pas une mesure de la situation de décembre. Vérifier comptes S2, trésorerie actuelle, rotation des stocks, dette et rentabilité des locations; pas d'insolvabilité démontrée."
+    },
+    {
       "id": "2026-12-31-goldplat-aim-suspension-annual-report",
       "published_at": "2026-12-31T10:37:00Z",
       "title": "Goldplat : suspension de cotation annoncée pour le 4 janvier 2027",

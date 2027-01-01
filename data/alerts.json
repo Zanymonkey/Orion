@@ -1,7 +1,46 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:58:50Z",
+  "updated_at": "2027-01-01T15:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-01-honasa-fang-acquisition-completion",
+      "published_at": "2027-01-01T15:50:00Z",
+      "title": "Honasa prend le contrôle de Fang Oral",
+      "summary": "Le 1er janvier, Honasa Consumer confirme l’acquisition de 26 % supplémentaires de Couch Commerce (Fang Oral) pour 850 M INR. Sa participation passe d’environ 25 % à 51 %. La prise de contrôle permet la consolidation de cette marque de soins bucco-dentaires et élargit ses débouchés commerciaux.",
+      "priority": "medium",
+      "ticker": "NSE:HONASA",
+      "sources": [
+        "https://earningscanvas.in/announcements?id=nse-106907232",
+        "https://www.financialexpress.com/business/news/honasa-consumer-to-acquire-majority-stake-in-fang-oral-for-rs-85-crore/4422337/"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Valorisation de la cible, sortie de trésorerie et rentabilité de l’intégration. Vérifier la contribution consolidée, les marges et la génération de trésorerie.",
+      "asset_type": "Action",
+      "sector": "Soins et hygiène bucco-dentaire",
+      "region": "Inde",
+      "upside": "Prise de contrôle effective de Fang Oral à 51 %.",
+      "downside": "Acquisition de 26 % supplémentaires pour 850 M INR en numéraire."
+    },
+    {
+      "id": "2027-01-01-pcjeweller-second-qip-closure",
+      "published_at": "2027-01-01T15:16:00Z",
+      "title": "PC Jeweller clôture sa seconde levée de fonds",
+      "summary": "Le 1er janvier, PC Jeweller annonce la clôture de son second placement institutionnel : environ 367,3 millions d’actions souscrites à 12,74 INR, soit environ 4,68 Md INR. Le financement vise notamment la croissance du réseau commercial. L’attribution définitive reste à confirmer.",
+      "priority": "medium",
+      "ticker": "NSE:PCJEWELLER",
+      "sources": [
+        "https://earningscanvas.in/announcements?id=nse-106907227",
+        "https://indianstockalerts.com/news/pcjeweller-outcome-of-the-meeting-of-qip-committee-regarding-52140",
+        "https://www.ndtvprofit.com/markets/pc-jeweller-opens-qip-issue-to-raise-up-to-rs-480-crore-12523491"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Dilution, rentabilité des nouveaux magasins et utilisation des fonds. Vérifier l’allocation finale et le nombre exact d’actions. Montant calculé à partir de chiffres arrondis reproduits ; PDF original indisponible.",
+      "asset_type": "Action",
+      "sector": "Bijouterie et distribution",
+      "region": "Inde",
+      "upside": "Clôture du placement institutionnel pour environ 4,68 Md INR.",
+      "downside": "Émission d’environ 367,3 millions d’actions nouvelles."
+    },
     {
       "id": "2027-01-01-buildpro-q3-steel-volumes",
       "published_at": "2027-01-01T14:29:00Z",
@@ -903,36 +942,6 @@
       ],
       "horizon": "6 mois à 3 ans",
       "risks": "Petit effectif, toxicité tardive, échec clinique, financement et dilution. Vérifier la décision du comité de sécurité fin janvier 2027, les biomarqueurs attendus d'ici fin mars et les résultats comparatifs ultérieurs."
-    },
-    {
-      "id": "2026-12-31-in-anlon-two-crash-fire-tenders-camc",
-      "published_at": "2026-12-31T12:12:00Z",
-      "title": "Anlon Technology Solutions : commande de 357,7 M INR HT et maintenance sur dix ans",
-      "summary": "Le 31 décembre 2026 à 17 h 42 IST, Anlon annonce une commande ferme de deux véhicules spécialisés de lutte contre les incendies, avec livraison prévue en juin 2027 et contrat de maintenance de dix ans. Valeur de 357,7 M INR hors taxes (385,1 M INR TTC), soit environ 33,8 % du CA FY26 retraité de 1 058,262 M INR, mais répartie sur plusieurs années. Le client indien est déjà client B2B; son identité et la ventilation fourniture/maintenance ne sont pas publiées. Visibilité commerciale et revenus de services potentiels, débouchés indirects pour équipementiers et pièces détachées.",
-      "priority": "medium",
-      "ticker": "NSE:ANLON",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/ANLON_31122026174028_Regulation_30_Reliance_DSC.pdf",
-        "https://nsearchives.nseindia.com/corporate/ANLON_12112026235118_fnl-signed.pdf",
-        "https://alfafinder.com/filings/latest/?type=update"
-      ],
-      "horizon": "6 mois à 10 ans",
-      "risks": "Risque d'exécution, marge, coûts de maintenance, besoin en fonds de roulement et concentration commerciale. Vérifier réception des équipements, ventilation du contrat, encaissements et marge. Le montant total n'est pas un revenu annuel."
-    },
-    {
-      "id": "2026-12-31-mwg-h1-2026-revenue-loss-shipping",
-      "published_at": "2026-12-31T12:00:00Z",
-      "title": "Multi Ways Holdings : CA semestriel en recul de 36,88 %, passage en perte",
-      "summary": "Résultats non audités du semestre clos le 30 juin 2026 publiés le 31 décembre à 07 h EST. CA de 16,69 M USD contre 26,44 M USD; perte nette de 1,22 M USD contre bénéfice de 0,90 M USD. Selon la société, les perturbations maritimes liées au conflit au Moyen-Orient et l'incertitude commerciale ont pesé sur les ventes d'engins de chantier. La location et les services progressent; marge brute de 29,48 % contre 25,08 %. Le flux opérationnel reste positif à 5,27 M USD, notamment grâce à des mouvements du fonds de roulement. Signal de transmission des tensions géopolitiques aux PME industrielles et de substitution possible vers la location.",
-      "priority": "medium",
-      "ticker": "NYSEAMERICAN:MWG",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1941500/000149315226058957/form6-k.htm",
-        "https://www.sec.gov/Archives/edgar/data/1941500/000149315226058957/ex99-1.htm",
-        "https://www.stocktitan.net/news/MWG/multi-ways-holdings-announces-first-half-2026-unaudited-financial-vmtg96uc3yjk.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Demande, logistique, liquidité, financement des stocks et charges fixes. Données arrêtées en juin, pas une mesure de la situation de décembre. Vérifier comptes S2, trésorerie actuelle, rotation des stocks, dette et rentabilité des locations; pas d'insolvabilité démontrée."
     }
   ]
 }
