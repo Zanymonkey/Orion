@@ -4142,6 +4142,55 @@ public final class RuntimeSmoke extends Instrumentation {
                     header + "1151223" + row, hexFixture('f')), finalDay, () -> true);
             check(manager.getActiveNotifications().length == 0 && position.equals(book.get(asset.key())),
                     "Revocation does not change archive or position");
+
+            // A manual session can already be in the archive when the independent
+            // automatic collection obtains a contradictory same-day primary extract.
+            check(TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit()
+                    && TwseArchiveRefresh.setEnabled(context, true), "Reset automatic conflict fixture");
+            var confirmedMark = new PositionBook.Quote(new BigDecimal("9"), day,
+                    TwseDailyQuote.POSITION_SOURCE, hexFixture('a'),
+                    TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
+            var confirmedPosition = new PositionBook.Position(asset, BigDecimal.ONE, BigDecimal.TEN,
+                    new BigDecimal("9"), new BigDecimal("12"), confirmedMark, day);
+            var earlier = new TwseDailyQuote("2330", day, new BigDecimal("9"),
+                    BigDecimal.TEN, new BigDecimal("8"), new BigDecimal("9"),
+                    TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
+            String originalHistory = new TwseQuoteCache.Entry(earlier, hexFixture('a')).encode();
+            check(copies.edit().putString("history:2330", originalHistory)
+                    .putString("2330", originalHistory).commit() && book.save(confirmedPosition),
+                    "Store a previously confirmed synthetic session and its matching copies");
+            check(book.sessionReview(confirmedPosition, fixed.instant()) == null
+                    && book.widgetSummary(fixed.instant()).contains("1 stop"),
+                    "Positive control: manually confirmed local observation before conflict");
+            int[] conflictReads = {0};
+            TwseArchiveJob.collect(context, (url, primary) -> {
+                conflictReads[0]++;
+                return new TwseQuoteActivity.Csv(header + "1151214" + row, hexFixture('b'));
+            }, fixed, () -> true);
+            check(originalHistory.equals(copies.getString("history:2330", ""))
+                    && originalHistory.equals(copies.getString("2330", ""))
+                    && copies.contains(TwseQuoteCache.POSITION_REVIEW_COPY),
+                    "Conflicting automatic response preserves manual cache and archive but records review evidence");
+            check(new PositionBook(context).sessionReview(confirmedPosition, fixed.instant()).contains("Divergence")
+                    && book.widgetSummary(fixed.instant()).contains("0 stop")
+                    && book.widgetSummary(fixed.instant()).contains("Séance à vérifier")
+                    && confirmedPosition.equals(book.get(asset.key()))
+                    && manager.getActiveNotifications().length == 0,
+                    "Persisted automatic conflict suppresses stale widget threshold without mutating position or notifying");
+            TwseArchiveJob.collect(context, (url, primary) -> {
+                throw new AssertionError("Conflicting session must not retry");
+            }, fixed, () -> true);
+            check(conflictReads[0] == 1, "Conflict keeps the original daily reservation");
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151215" + row, hexFixture('c')), next, () -> true);
+            var afterConflict = TwseQuoteCache.history(copies.getAll().get("history:2330"),
+                    "2330", day.plusDays(1));
+            check(afterConflict.size() == 2 && book.refreshTwse(confirmedPosition,
+                    afterConflict.get(1).quote(), hexFixture('c'), next.instant()),
+                    "Following valid session retained and manually associated");
+            check(book.sessionReview(book.get(asset.key()), next.instant()) == null
+                    && book.get(asset.key()).comparisonBlock() != null,
+                    "Prior conflict does not block a newer session forever or confirm its price basis");
         } finally {
             check(PositionSessionNotice.disable(context) && book.remove(asset.key())
                     && TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit(), "Clean private review fixture");

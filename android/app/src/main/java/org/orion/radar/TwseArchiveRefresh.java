@@ -147,7 +147,19 @@ final class TwseArchiveRefresh {
                             var incoming = new TwseQuoteCache.Entry(quote, csv.hash());
                             var cache = TwseQuoteActivity.cachePrefs(context);
                             String key = "history:" + code;
-                            String history = TwseQuoteCache.appendHistory(cache.getAll().get(key), incoming, day);
+                            var copies = cache.getAll();
+                            String history;
+                            try {
+                                history = TwseQuoteCache.appendHistory(copies.get(key), incoming, day);
+                            } catch (IllegalArgumentException conflict) {
+                                // Keep the archive and manual cache unchanged. A contradictory
+                                // current primary observation must still block a stale comparison.
+                                if ("2330".equals(code) && TwseQuoteCache.sameSessionConflict(copies.get(key), incoming, day)
+                                        && TwseQuoteCache.canReplace(copies.get(TwseQuoteCache.POSITION_REVIEW_COPY), incoming, day)
+                                        && active.getAsBoolean())
+                                    cache.edit().putString(TwseQuoteCache.POSITION_REVIEW_COPY, incoming.encode()).commit();
+                                continue; // not a confirmed new session; no notice or threshold
+                            }
                             var pending = cache.edit().putString(key, history);
                             // Parsing and archive construction may outlive the job.
                             if (!active.getAsBoolean()) return;

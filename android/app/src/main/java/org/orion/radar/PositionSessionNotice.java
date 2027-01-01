@@ -87,7 +87,7 @@ final class PositionSessionNotice {
             LocalDate consumed = cursor(c, associated.date());
             if (consumed == null) return;
             var copies = TwseQuoteActivity.cachePrefs(c).getAll();
-            if (TwseQuoteCache.reviewSession(copies.get("history:2330"), copies.get("2330"),
+            if (TwseQuoteCache.reviewPositionSession(copies,
                     associated.date(), associated.close(),
                     associated.comparison(), associated.date()) == null) cancelNotice(c);
         } catch (RuntimeException unavailable) { /* do not dismiss a review on ambiguous data */ }
