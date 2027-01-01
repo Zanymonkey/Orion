@@ -7051,6 +7051,21 @@
       ],
       "horizon": "6–18 mois",
       "risks": "Radiation, liquidité, dilution, refinancement. Vérifier trésorerie et conditions de financement."
+    },
+    {
+      "id": "2026-12-30-rdcm-north-america-multiyear-5g-contract",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "RADCOM : contrat pluriannuel significatif avec un opérateur nord-américain",
+      "summary": "Le 6-K divulgué à 09 h EST annonce un contrat pluriannuel d'un montant dans le bas de la fourchette à huit chiffres en USD pour développer les fonctions logicielles de RADCOM ACE, au service des réseaux 4G et 5G d'un client existant. Le CA prévisionnel 2026 publié en novembre était de 57 à 63 M USD ; le contrat renforce la visibilité mais n'est pas un revenu annuel. Signal de demande pour les logiciels de supervision réseau.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RDCM",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026133868/ea0316839-6k_radcom.htm",
+        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026118254/ea031201601ex99-1.htm",
+        "https://www.quantisnow.com/insight/sec-form-6-k-filed-by-radcom-ltd-6843185"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montant exact, durée, identité du client, marges et échéancier non précisés. Concentration commerciale et risque d'exécution. Vérifier reconnaissance du CA, rentabilité et carnet de commandes."
     }
   ]
 }
