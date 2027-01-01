@@ -2,6 +2,35 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-seer-tender-preliminary-40m",
+      "published_at": "2026-12-30T21:05:00Z",
+      "title": "Seer : résultat préliminaire du rachat de 34,7 % des actions de classe A",
+      "summary": "Le 30 décembre à 16 h 05 ET, Seer annonce prévoir le rachat d'environ 19,51 millions d'actions de classe A pour 40 M USD, soit 34,7 % des actions de cette classe au 29 décembre. L'offre lancée le 30 novembre est expirée et sursouscrite ; la nouveauté est le résultat préliminaire, pas l'annonce de l'enveloppe. La trésorerie et les placements étaient de 198,1 M USD au 30 septembre ; les opérations ont consommé 34,5 M USD sur neuf mois. Le rachat réduit le nombre de titres mais aussi les ressources disponibles pour la commercialisation et la R&D.",
+      "priority": "medium",
+      "ticker": "NASDAQ:SEER",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428656/0/en/seer-inc-announces-preliminary-results-of-modified-dutch-auction-tender-offer.html",
+        "https://www.sec.gov/Archives/edgar/data/1726445/000119312526455529/ck0001726445-ex99_1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/d76776dex99a1a.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Résultat non définitif, diminution de la liquidité boursière potentielle, pertes opérationnelles et trésorerie actuelle inconnue. Vérifier décompte final, règlement, trésorerie post-rachat et trajectoire commerciale."
+    },
+    {
+      "id": "2026-12-30-mcrb-strategic-alternatives-cash-runway",
+      "published_at": "2026-12-30T21:00:00Z",
+      "title": "Seres Therapeutics : revue stratégique incluant une possible dissolution",
+      "summary": "Le 30 décembre à 16 h ET, Seres annonce mandater MTS Health Partners pour examiner cession, fusion, financement, licence, restructuration ou arrêt des activités. Trésorerie de fin 2026 estimée à environ 20 M USD, non auditée ; selon la direction, financement des activités jusqu'à la fin du T1 2027 hors nouveaux apports. Le programme SER-155 est prêt pour une phase 2 et bénéficie de la désignation Breakthrough Therapy de la FDA ; l'étude de phase 1b randomisée (34 patients analysés dans la cohorte 2) a observé 10 % d'infections sanguines contre 43 % sous placebo. Les actifs pourraient intéresser des partenaires mais aucune transaction n'est garantie.",
+      "priority": "high",
+      "ticker": "NASDAQ:MCRB",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428646/0/en/seres-therapeutics-announces-exploration-of-strategic-alternatives-to-maximize-stakeholder-value.html",
+        "https://au.investing.com/news/stock-market-news/seres-therapeutics-reviews-strategic-options-with-funds-through-q1-2027-93CH-4858099"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Financement urgent, dilution, dissolution et perte potentielle pour actionnaires ; absence de calendrier ou offre ferme ; données cliniques sur petit échantillon, phase 2 non financée à ce stade. Vérifier trésorerie auditée, financement et accord éventuel."
+    },
+    {
       "id": "2026-12-30-tone-caledonia-brook-3-definitive-agreement",
       "published_at": "2026-12-30T20:00:00Z",
       "title": "Triple One Metals : accord d'acquisition doublant la superficie du projet Caledonia Brook",
