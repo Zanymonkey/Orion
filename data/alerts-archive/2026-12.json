@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-lib-freedom1-first-financing-tranche",
+      "published_at": "2026-12-31T14:02:00Z",
+      "title": "LibertyStream : première tranche de 2,091 M CAD pour le projet de lithium Freedom 1",
+      "summary": "Le 31 décembre à 09 h 02 ET, LibertyStream annonce la clôture le 30 décembre d'une première tranche brute de 2,091 M CAD sur un placement visé de 5 M CAD, soit 261 375 bons spéciaux. Les fonds doivent financer les travaux du futur site commercial Freedom 1 au Texas et les besoins courants. Le financement partiel converge avec l'accord d'enlèvement Mercuria annoncé le 17 décembre, pouvant porter sur 50 500 tonnes d'équivalent carbonate de lithium sur plusieurs années, options incluses et sous réserve de capacité industrielle. Le procédé vise la valorisation des eaux de production pétrolière, avec débouchés possibles pour le traitement des eaux et les équipements d'extraction directe du lithium.",
+      "priority": "medium",
+      "ticker": "TSXV:LIB",
+      "sources": [
+        "https://finance.yahoo.com/markets/stocks/articles/libertystream-announces-closing-first-tranche-140200284.html",
+        "https://libertystream.com/wp-content/uploads/2026/12/LibertyStream-2026-12-21-Financing-and-Warrant-Amendments.pdf",
+        "https://www.otcmarkets.com/filing/html?guid=RAsXk66gqf4r7ch&id=19989083"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Financement incomplet, dilution liée aux bons, passage à l'échelle, coûts et prix du lithium. Aucun chiffre d'affaires opérationnel sur les neuf premiers mois 2026 selon le S-1/A. Vérifier les tranches suivantes, le financement intégral, les performances du procédé et la mise en service; le volume optionnel n'est pas une vente ferme."
+    },
+    {
       "id": "2026-12-31-in-waaree-chikhli-relocation-complete",
       "published_at": "2026-12-31T13:00:00Z",
       "title": "Waaree Energies : transfert de 2,11 GW d'équipements industriels achevé",
