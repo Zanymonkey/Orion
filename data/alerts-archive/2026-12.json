@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-us-slxn-sil204-first-cohort-dosed",
+      "published_at": "2026-12-31T13:00:00Z",
+      "title": "Silexion Therapeutics : première cohorte de SIL204 entièrement traitée",
+      "summary": "Le 31 décembre à 8 h ET, Silexion annonce que les quatre patients de la première cohorte de son essai de phase 2/3 dans le cancer du pancréas localement avancé ont reçu SIL204 en Israël et en Allemagne. Aucune toxicité limitant la dose observée à ce stade selon la société; un seul patient a explicitement achevé la fenêtre de sécurité de 28 jours. Jalon de développement réduisant potentiellement le risque opérationnel et ouvrant la voie à une escalade de dose, sans preuve d'efficacité ni autorisation de mise sur le marché.",
+      "priority": "medium",
+      "ticker": "NASDAQ:SLXN",
+      "sources": [
+        "https://rss.globenewswire.com/news-release/2026/12/31/3428821/0/en/silexion-therapeutics-announces-successful-completion-of-first-cohort-dosing-in-phase-2-3-clinical-trial-of-sil204-in-locally-advanced-pancreatic-cancer.html",
+        "https://www.advfn.com/stock-market/NASDAQ/SLXNW/stock-news/99993135/form-8-k-current-report"
+      ],
+      "horizon": "6 mois à 3 ans",
+      "risks": "Petit effectif, toxicité tardive, échec clinique, financement et dilution. Vérifier la décision du comité de sécurité fin janvier 2027, les biomarqueurs attendus d'ici fin mars et les résultats comparatifs ultérieurs."
+    },
+    {
       "id": "2026-12-31-in-anlon-two-crash-fire-tenders-camc",
       "published_at": "2026-12-31T12:12:00Z",
       "title": "Anlon Technology Solutions : commande de 357,7 M INR HT et maintenance sur dix ans",
