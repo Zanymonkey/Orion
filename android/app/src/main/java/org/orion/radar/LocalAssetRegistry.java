@@ -24,7 +24,7 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
 
     static synchronized void installCompanySession(Object owner, LocalAssetRegistry registry) {
         if (owner == null || registry == null) throw new IllegalArgumentException("Session de registre invalide");
-        if (TwseCompanyRegistry.SOURCE.equals(registry.source())) {
+        if (!TwseCompanyRegistry.marketFor(registry.source()).isEmpty()) {
             companyOwner = owner;
             companySession = registry;
         } else {
@@ -41,7 +41,9 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
     }
 
     static synchronized LocalAssetIndex.Entry companyFor(String symbol) {
-        if (companySession == null || symbol == null || !symbol.startsWith("XTAI:")) return null;
+        if (companySession == null || symbol == null) return null;
+        String market = TwseCompanyRegistry.marketFor(companySession.source());
+        if (market.isEmpty() || !symbol.startsWith(market + ":")) return null;
         var entry = companySession.index().exactEntry(symbol);
         return entry != null && entry.reportDate() != null ? entry : null;
     }
@@ -113,8 +115,8 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
     }
 
     String classification(LocalAssetIndex.Entry entry, java.time.LocalDate today) {
-        if (entry.reportDate() == null || !source.equals(TwseCompanyRegistry.SOURCE)
-                || !"XTAI".equals(entry.market()) || index.analysisKey(entry).isEmpty()) return "";
+        if (entry.reportDate() == null || !entry.market().equals(TwseCompanyRegistry.marketFor(source))
+                || index.analysisKey(entry).isEmpty()) return "";
         return TwseCompanyRegistry.describe(entry, today);
     }
 
@@ -123,6 +125,6 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
                 + "\nSource déclarée : " + (source.isEmpty() ? "non renseignée" : source)
                 + "\nDate déclarée : " + (updated.isEmpty() ? "inconnue" : updated)
                 + "\nCotation active et correspondance non vérifiées."
-                + (TwseCompanyRegistry.SOURCE.equals(source) ? "\n" + TwseCompanyRegistry.ATTRIBUTION : "");
+                + (TwseCompanyRegistry.attributionFor(source).isEmpty() ? "" : "\n" + TwseCompanyRegistry.attributionFor(source));
     }
 }

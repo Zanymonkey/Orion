@@ -104,11 +104,11 @@ final class CardCheck {
                                           PriceHistory adjusted, PriceResearch.Analysis analysis) {
         LocalDate today = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
         String stamp = today.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
-        String header = "出表日期,公司代號,公司名稱,產業別\n";
+        String header = "出表日期,公司代號,公司名稱,產業別,上市日期\n";
         Object owner = new Object(), other = new Object();
         try {
-            var registry = TwseCompanyRegistry.read(header + stamp + ",9876,Fixture Cloud,36\n"
-                    + stamp + ",9877,Fixture Unknown,99\n", today);
+            var registry = TwseCompanyRegistry.read(header + stamp + ",9876,Fixture Cloud,36,20200101\n"
+                    + stamp + ",9877,Fixture Unknown,99,20200101\n", today);
             int supported = 0;
             for (int i = 0; i < 100; i++)
                 if (!TwseCompanyRegistry.sector(String.format(java.util.Locale.ROOT, "%02d", i)).isEmpty()) supported++;
@@ -144,7 +144,7 @@ final class CardCheck {
             firstRegion(missing, "Fixture Unknown", "Secteur inconnu", "Tendance haussière");
             String old = today.minusDays(46).format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
             LocalAssetRegistry.installCompanySession(other,
-                    TwseCompanyRegistry.read(header + old + ",9876,Fixture Cloud,36\n", today));
+                    TwseCompanyRegistry.read(header + old + ",9876,Fixture Cloud,36,20200101\n", today));
             LocalAssetRegistry.forgetCompanySession(owner);
             LinearLayout stale = compact(c, "Analyse", false);
             InvestmentCard.analysis(stale, imported, analysis, day, "Aucune position locale");
@@ -155,6 +155,24 @@ final class CardCheck {
             InvestmentCard.analysis(cleared, imported, analysis, day, "Aucune position locale");
             must(contains(cleared, "Type, secteur et région inconnus") && !contains(cleared, "Fixture Cloud"),
                     "Forgetting registry removes the annotation on render");
+            var tpex = TwseCompanyRegistry.read(header.replace("上市日期", "上櫃日期")
+                    + stamp + ",9876,Fixture Culture,32,20200101\n", today);
+            LocalAssetRegistry.installCompanySession(owner, tpex);
+            must(LocalAssetRegistry.companyFor("XTAI:9876") == null
+                    && LocalAssetRegistry.companyFor("ROCO:9876") != null
+                    && TwseDailyQuote.codeForRegistryKey("ROCO:9876").isEmpty(),
+                    "Same numeric code cannot inherit a TWSE identity or price route");
+            var otc = new PriceHistory("ROCO:9876", "TWD", adjusted.source(), true,
+                    adjusted.bars(), adjusted.sha256(), false);
+            LinearLayout otcCard = compact(c, "Analyse", false);
+            InvestmentCard.analysis(otcCard, otc, analysis, day, "Aucune position locale");
+            firstRegion(otcCard, "ROCO:9876", "Fixture Culture", "Industries culturelles", "Marché TPEx");
+            must(!contains(otcCard, "Fixture Cloud") && !contains(otcCard, "Numérique et cloud"),
+                    "TPEx classification is not the former TWSE metadata");
+            LinearLayout wrongMarket = compact(c, "Analyse", false);
+            InvestmentCard.analysis(wrongMarket, imported, analysis, day, "Aucune position locale");
+            must(!contains(wrongMarket, "Fixture Culture") && !contains(wrongMarket, "Industries culturelles"),
+                    "TPEx annotation does not apply to a TWSE card");
         } catch (java.io.IOException badFixture) {
             throw new AssertionError("Synthetic company fixture", badFixture);
         } finally {
