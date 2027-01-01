@@ -1,7 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:58:51Z",
+  "updated_at": "2027-01-01T12:58:52Z",
   "alerts": [
+    {
+      "id": "2027-01-01-rvnl-badnera-revised-contract",
+      "published_at": "2027-01-01T12:07:00Z",
+      "title": "RVNL : contrat de maintenance de 6,14 Md INR",
+      "summary": "Le 1er janvier, RVNL publie une déclaration révisée remplaçant son annonce initiale. Le marché Central Railway pour l'exploitation et la maintenance de l'atelier de wagons de Badnera porte sur 6,14 Md INR sur 60 mois, dont 60,77 M INR de frais de gestion de projet TTC. Le montant des travaux atteint 6,08 Md INR. Débouchés potentiels pour les fournisseurs de maintenance ferroviaire; le montant total ne constitue pas nécessairement le chiffre d'affaires net de RVNL.",
+      "priority": "medium",
+      "ticker": "NSE:RVNL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/RVNL_01012027173654_Coveringletter01012027signed.pdf",
+        "https://alfafinder.com/filings/latest/",
+        "https://businessupturn.com/business/rail-vikas-nigam-secures-contract-worth-inr-6-07-72-833-96-from-central-railway/"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Vérifier le traitement comptable des travaux, la marge, les obligations contractuelles, les délais et les encaissements.",
+      "asset_type": "Action",
+      "sector": "Maintenance ferroviaire",
+      "region": "Inde",
+      "upside": "Le montant total du marché révisé atteint 6,14 Md INR.",
+      "downside": "Les frais de gestion de projet ne représentent que 60,77 M INR TTC."
+    },
+    {
+      "id": "2027-01-01-tvsmotor-december-q3-sales",
+      "published_at": "2027-01-01T12:04:00Z",
+      "title": "TVS Motor : ventes électriques +83 % en décembre",
+      "summary": "Le 1er janvier, le dépôt NSE de 17 h 34 IST confirme 610 066 véhicules vendus en décembre 2026, +27 % sur un an, dont 65 064 deux-roues électriques (+83 %). Le communiqué est daté de 17 h 13 IST. Les ventes internationales progressent de 24 % sur un an. Convergence avec les données électriques de Hero et Tata PV; potentiel de demande accrue pour les batteries, moteurs et composants électroniques.",
+      "priority": "medium",
+      "ticker": "NSE:TVSMOTOR",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/TVSMOTOR_01012027173313_NSEBSEDecember2026_sd.pdf",
+        "https://alfafinder.com/market/nse-announcements/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Marges électriques non communiquées, concurrence, coûts des batteries et demande future. Vérifier les résultats trimestriels et les stocks.",
+      "asset_type": "Action",
+      "sector": "Deux-roues motorisés",
+      "region": "Inde et marchés internationaux",
+      "upside": "65 064 deux-roues électriques vendus en décembre, +83 % sur un an."
+    },
     {
       "id": "2027-01-01-craftsman-eata-acquisition-close",
       "published_at": "2027-01-01T11:28:00Z",
@@ -875,36 +913,6 @@
       ],
       "horizon": "12 à 24 mois",
       "risks": "Conversion du carnet en ventes, marges, besoin en fonds de roulement, concentration clients, intégration de l'acquisition et risque de change. Vérifier les livraisons, encaissements et éventuels recouvrements entre annonces."
-    },
-    {
-      "id": "2026-12-31-road-king-offshore-restructuring-longstop-jan29",
-      "published_at": "2026-12-31T09:03:00Z",
-      "title": "Road King Infrastructure : report de la date butoir de restructuration offshore",
-      "summary": "Le 31 décembre, les majorités de créanciers requises ont accepté le report de la date butoir des deux plans de restructuration de Road King et New Select du 31 décembre 2026 au 29 janvier 2027. Les autres modalités restent inchangées. Les plans homologués le 10 décembre ne sont pas encore effectivement mis en oeuvre : certaines conditions restent à remplir ou à lever. Le report évite une échéance immédiate mais prolonge l'incertitude pour les créanciers offshore et les actionnaires.",
-      "priority": "high",
-      "ticker": "1098.HK",
-      "sources": [
-        "https://iis.aastocks.com/20261231/12472914-0.PDF",
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100999.pdf",
-        "https://www.aastocks.com/EN/lci/ListConews.aspx/market/Forms/Forms/market/market/Forms/Forms/listconews.aspx"
-      ],
-      "horizon": "1 à 12 mois",
-      "risks": "Conditions de restructuration non satisfaites, nouveau report ou échec, pertes des créanciers, dilution et risque de liquidité. Vérifier la date effective, les conditions restantes et le traitement des instruments de dette."
-    },
-    {
-      "id": "2026-12-31-e2erail-central-railway-solapur-lowest-bidder",
-      "published_at": "2026-12-31T08:29:00Z",
-      "title": "E to E Transportation : meilleure offre pour un projet de signalisation ferroviaire",
-      "summary": "Le 31 décembre, E2ERAIL a annoncé être le soumissionnaire le moins-disant (L1) pour un projet de signalisation automatique de Central Railway, division Solapur, à exécuter en coentreprise VINEELA ETIL JV. Montant total : 712,60 M INR ; délai prévu de 24 mois à compter de la lettre d'attribution. Ce montant représente environ 18,8 % du chiffre d'affaires consolidé FY26 (3,80 Md INR), mais la part revenant à E2ERAIL n'est pas précisée. Une attribution effective renforcerait le carnet et la demande de composants de signalisation. Il ne s'agit pas encore d'une commande ferme.",
-      "priority": "medium",
-      "ticker": "E2ERAIL",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/ETOETRANS_31122026135743_SE_Intimation_Lowest_Bidder_L1_CR_-_71_Cr.pdf",
-        "https://alfafinder.com/filings/latest/",
-        "https://au.marketscreener.com/news/e-to-e-transportation-infrastructure-limited-reports-earnings-results-for-the-full-year-ended-march-ce7f5adfdd80ff26"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Lettre d'attribution non confirmée, quote-part de la coentreprise, marges, délais, besoin en fonds de roulement et risque de paiement. Vérifier attribution et répartition contractuelle."
     }
   ]
 }

@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-road-king-offshore-restructuring-longstop-jan29",
+      "published_at": "2026-12-31T09:03:00Z",
+      "title": "Road King Infrastructure : report de la date butoir de restructuration offshore",
+      "summary": "Le 31 décembre, les majorités de créanciers requises ont accepté le report de la date butoir des deux plans de restructuration de Road King et New Select du 31 décembre 2026 au 29 janvier 2027. Les autres modalités restent inchangées. Les plans homologués le 10 décembre ne sont pas encore effectivement mis en oeuvre : certaines conditions restent à remplir ou à lever. Le report évite une échéance immédiate mais prolonge l'incertitude pour les créanciers offshore et les actionnaires.",
+      "priority": "high",
+      "ticker": "1098.HK",
+      "sources": [
+        "https://iis.aastocks.com/20261231/12472914-0.PDF",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100999.pdf",
+        "https://www.aastocks.com/EN/lci/ListConews.aspx/market/Forms/Forms/market/market/Forms/Forms/listconews.aspx"
+      ],
+      "horizon": "1 à 12 mois",
+      "risks": "Conditions de restructuration non satisfaites, nouveau report ou échec, pertes des créanciers, dilution et risque de liquidité. Vérifier la date effective, les conditions restantes et le traitement des instruments de dette."
+    },
+    {
+      "id": "2026-12-31-e2erail-central-railway-solapur-lowest-bidder",
+      "published_at": "2026-12-31T08:29:00Z",
+      "title": "E to E Transportation : meilleure offre pour un projet de signalisation ferroviaire",
+      "summary": "Le 31 décembre, E2ERAIL a annoncé être le soumissionnaire le moins-disant (L1) pour un projet de signalisation automatique de Central Railway, division Solapur, à exécuter en coentreprise VINEELA ETIL JV. Montant total : 712,60 M INR ; délai prévu de 24 mois à compter de la lettre d'attribution. Ce montant représente environ 18,8 % du chiffre d'affaires consolidé FY26 (3,80 Md INR), mais la part revenant à E2ERAIL n'est pas précisée. Une attribution effective renforcerait le carnet et la demande de composants de signalisation. Il ne s'agit pas encore d'une commande ferme.",
+      "priority": "medium",
+      "ticker": "E2ERAIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ETOETRANS_31122026135743_SE_Intimation_Lowest_Bidder_L1_CR_-_71_Cr.pdf",
+        "https://alfafinder.com/filings/latest/",
+        "https://au.marketscreener.com/news/e-to-e-transportation-infrastructure-limited-reports-earnings-results-for-the-full-year-ended-march-ce7f5adfdd80ff26"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Lettre d'attribution non confirmée, quote-part de la coentreprise, marges, délais, besoin en fonds de roulement et risque de paiement. Vérifier attribution et répartition contractuelle."
+    },
+    {
       "id": "2026-12-31-anawil-wind-towers-order-3209-crore",
       "published_at": "2026-12-31T08:20:00Z",
       "title": "Anawil Wire & Engineering : commande ferme de dix mâts éoliens",
