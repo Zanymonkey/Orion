@@ -2,6 +2,34 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-obai-preferred-placement-reverse-split",
+      "published_at": "2026-12-30T13:30:00Z",
+      "title": "Our Bond : financement conditionnel et nouveau regroupement d'actions",
+      "summary": "Our Bond annonce un placement privé d'actions préférentielles pouvant atteindre 2,75 M USD et un regroupement de 14 actions pour une prévu le 4 janvier 2027 pour répondre aux exigences Nasdaq. Le dernier 10-Q indiquait 2,218 M USD de trésorerie au 30 septembre et 11,49 M USD de consommation de trésorerie opérationnelle sur neuf mois. Le financement peut prolonger la liquidité mais ne démontre ni équilibre financier ni maintien de la cotation.",
+      "priority": "high",
+      "ticker": "NASDAQ:OBAI",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428520/0/en/bond-announces-up-to-2-75-million-private-placement-with-long-term-fundamental-investors-initiating-a-new-funding-strategy-through-cash-flow-breakeven.html",
+        "https://www.sec.gov/Archives/edgar/data/1756064/000149315226051714/form10-q.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Montant maximal non encaissé confirmé, dilution et droits des actions préférentielles, consommation de trésorerie, radiation Nasdaq et continuité d'exploitation. Vérifier clôture, conditions de conversion, liquidité actualisée et conformité après regroupement."
+    },
+    {
+      "id": "2026-12-30-amtx-first-rng-station-keyes",
+      "published_at": "2026-12-30T13:00:00Z",
+      "title": "Aemetis : première station de gaz renouvelable en exploitation",
+      "summary": "Aemetis annonce la mise en service de sa première station de gaz naturel renouvelable à Keyes en Californie. Elle ouvre un débouché direct auprès des flottes routières, en complément de l'injection réseau. Le réseau compte 14 digesteurs en service alimentés par 17 exploitations laitières et des accords couvrent 50 exploitations. La rentabilité dépend des volumes, des prix et des dispositifs de crédits environnementaux. Le bilan au 30 septembre reste très fragile.",
+      "priority": "medium",
+      "ticker": "NASDAQ:AMTX",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428493/0/en/aemetis-begins-operation-of-first-rng-fueling-station.html",
+        "https://www.sec.gov/Archives/edgar/data/738214/000143774926035092/ex_1037901.htm"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Endettement, trésorerie, dépendance aux crédits 45Z, RIN et LCFS, volumes non communiqués. Vérifier ventes effectives, marge nette, refinancement et montée en charge. La cible de prix annoncée n'est pas un prix effectivement réalisé."
+    },
+    {
       "id": "2026-12-30-riot-rockdale-bridge-extension",
       "published_at": "2026-12-30T13:00:00Z",
       "title": "Riot Platforms : prolongation du crédit relais Rockdale de 573 M USD",

@@ -1,7 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:58:52Z",
+  "updated_at": "2026-12-31T23:58:51Z",
   "alerts": [
+    {
+      "id": "2026-12-31-elry-s1-resale-dilution",
+      "published_at": "2026-12-31T22:27:00Z",
+      "title": "Elroy Air : risque de dilution et de revente massive",
+      "summary": "Le 31 décembre à 17 h 27 ET, Elroy Air a rendu public un S-1 préliminaire couvrant jusqu’à 146 765 306 actions ordinaires proposées à la revente, soit environ 83,3 % du capital entièrement dilué selon les hypothèses du prospectus. L’émission primaire envisagée couvre jusqu’à 60 585 012 actions sous-jacentes à des titres et options, dont 7 888 334 déjà enregistrées. Les reventes ne procureraient aucune trésorerie à la société. L’exercice en numéraire des bons concernés pourrait apporter jusqu’à environ 208,4 M USD, sans garantie. Le dossier ne constitue ni une vente réalisée ni une levée de fonds acquise.",
+      "priority": "high",
+      "ticker": "NASDAQ:ELRY",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/2088805/000121390026134665/ea0316084-01.htm",
+        "https://www.stocktitan.net/sec-filings/ELRY/s-1-elroy-air-inc-files-s-1-registration-statement-8ec00de08156.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Dilution, pression vendeuse, financement incertain et montée en cadence industrielle. Vérifier la prise d’effet du S-1, les restrictions de revente, les conversions, les exercices effectifs et la trésorerie.",
+      "asset_type": "Action",
+      "sector": "Aéronautique et logistique autonome",
+      "region": "États-Unis",
+      "upside": "L’exercice en numéraire des bons concernés pourrait apporter environ 208,4 M USD.",
+      "downside": "Les reventes envisagées représentent 83,3 % du capital dilué selon les hypothèses du prospectus."
+    },
     {
       "id": "2026-12-31-slxn-atm-financing-nasdaq-equity",
       "published_at": "2026-12-31T22:26:00Z",
@@ -39,6 +58,25 @@
       "region": "Asie du Sud-Est",
       "upside": "Kendall Court a signé une suspension des recours liés à l’échéance du 3 janvier.",
       "downside": "Le refinancement reste conditionné à la signature d’accords définitifs."
+    },
+    {
+      "id": "2026-12-31-zspc-all-employees-furlough",
+      "published_at": "2026-12-31T22:01:00Z",
+      "title": "zSpace : suspension non rémunérée de tout le personnel",
+      "summary": "Un 8-K rendu public le 31 décembre à 17 h 01 ET révèle que zSpace a placé l’ensemble de son personnel, dirigeants compris, en congé non rémunéré depuis le 26 décembre pour préserver sa trésorerie. Aucun calendrier de reprise ni remplaçant des dirigeants n’est annoncé. La société ne garantit pas la reprise des opérations normales. L’événement constitue un risque de continuité pour l’entreprise et ses clients de solutions immersives.",
+      "priority": "high",
+      "ticker": "OTC:ZSPC",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1637147/000110465926142007/tm2632987d1_8k.htm",
+        "https://www.stocktitan.net/sec-filings/ZSPC/8-k-z-space-inc-reports-material-event-ba07ecd773a9.html"
+      ],
+      "horizon": "Immédiat à 12 mois",
+      "risks": "Interruption opérationnelle durable, insolvabilité éventuelle, perte de clientèle et liquidité OTC. Vérifier trésorerie, financement, reprise du travail et procédure collective éventuelle. Aucune faillite n’est annoncée dans ce dépôt.",
+      "asset_type": "Action",
+      "sector": "Technologies éducatives immersives",
+      "region": "États-Unis",
+      "upside": "Le salaire de base des dirigeants est suspendu pendant le congé.",
+      "downside": "L’ensemble du personnel est en congé non rémunéré, sans date de reprise."
     },
     {
       "id": "2026-12-31-ocs-predict1-trial-failure",
@@ -762,34 +800,6 @@
       ],
       "horizon": "1 à 8 ans",
       "risks": "Approbations judiciaires, adhésion d'autres États, litiges non couverts, coûts de conformité et effets sur l'engagement. Vérifier la provision T4 2026 et l'entrée en vigueur prévue le 1er février 2027. Pas de reconnaissance de responsabilité."
-    },
-    {
-      "id": "2026-12-30-obai-preferred-placement-reverse-split",
-      "published_at": "2026-12-30T13:30:00Z",
-      "title": "Our Bond : financement conditionnel et nouveau regroupement d'actions",
-      "summary": "Our Bond annonce un placement privé d'actions préférentielles pouvant atteindre 2,75 M USD et un regroupement de 14 actions pour une prévu le 4 janvier 2027 pour répondre aux exigences Nasdaq. Le dernier 10-Q indiquait 2,218 M USD de trésorerie au 30 septembre et 11,49 M USD de consommation de trésorerie opérationnelle sur neuf mois. Le financement peut prolonger la liquidité mais ne démontre ni équilibre financier ni maintien de la cotation.",
-      "priority": "high",
-      "ticker": "NASDAQ:OBAI",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/30/3428520/0/en/bond-announces-up-to-2-75-million-private-placement-with-long-term-fundamental-investors-initiating-a-new-funding-strategy-through-cash-flow-breakeven.html",
-        "https://www.sec.gov/Archives/edgar/data/1756064/000149315226051714/form10-q.htm"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Montant maximal non encaissé confirmé, dilution et droits des actions préférentielles, consommation de trésorerie, radiation Nasdaq et continuité d'exploitation. Vérifier clôture, conditions de conversion, liquidité actualisée et conformité après regroupement."
-    },
-    {
-      "id": "2026-12-30-amtx-first-rng-station-keyes",
-      "published_at": "2026-12-30T13:00:00Z",
-      "title": "Aemetis : première station de gaz renouvelable en exploitation",
-      "summary": "Aemetis annonce la mise en service de sa première station de gaz naturel renouvelable à Keyes en Californie. Elle ouvre un débouché direct auprès des flottes routières, en complément de l'injection réseau. Le réseau compte 14 digesteurs en service alimentés par 17 exploitations laitières et des accords couvrent 50 exploitations. La rentabilité dépend des volumes, des prix et des dispositifs de crédits environnementaux. Le bilan au 30 septembre reste très fragile.",
-      "priority": "medium",
-      "ticker": "NASDAQ:AMTX",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/30/3428493/0/en/aemetis-begins-operation-of-first-rng-fueling-station.html",
-        "https://www.sec.gov/Archives/edgar/data/738214/000143774926035092/ex_1037901.htm"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Endettement, trésorerie, dépendance aux crédits 45Z, RIN et LCFS, volumes non communiqués. Vérifier ventes effectives, marge nette, refinancement et montée en charge. La cible de prix annoncée n'est pas un prix effectivement réalisé."
     }
   ]
 }
