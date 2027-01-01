@@ -7,8 +7,10 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.function.BooleanSupplier;
 
 /** A private request to review a newly observed session, never a price or threshold alert. */
@@ -92,7 +94,7 @@ final class PositionSessionNotice {
     }
 
     static void afterArchive(Context c, TwseDailyQuote quote, Instant now, BooleanSupplier current) {
-        afterArchive(c, quote, now, current, () -> post(c));
+        afterArchive(c, quote, now, current, () -> post(c, now));
     }
 
     // The test replaces only the final platform submission. No private information is sent.
@@ -116,8 +118,17 @@ final class PositionSessionNotice {
         }
     }
 
-    private static void post(Context c) {
-        if (!LocalAlertNotifications.allowed(c)) return;
+    // A session notice is not a permanent reminder. Its replacement or removal
+    // must not alter the persisted deduplication cursor or the private position.
+    static long sessionNoticeLifetime(Instant now) {
+        LocalDate day = TwseDailyQuote.marketDate(now);
+        if (!TwseDailyQuote.civil(day)) return 0;
+        return Duration.between(now, day.plusDays(1).atStartOfDay(ZoneId.of("Asia/Taipei")).toInstant()).toMillis();
+    }
+
+    private static void post(Context c, Instant now) {
+        long lifetime = sessionNoticeLifetime(now);
+        if (lifetime <= 0 || !LocalAlertNotifications.allowed(c)) return;
         NotificationManager m = c.getSystemService(NotificationManager.class);
         NotificationChannel channel = m == null ? null : m.getNotificationChannel(CHANNEL);
         if (channel == null || channel.getImportance() == NotificationManager.IMPORTANCE_NONE) return;
@@ -128,6 +139,7 @@ final class PositionSessionNotice {
                 .setContentTitle("ORION")
                 .setContentText("Une vérification locale est disponible.")
                 .setVisibility(Notification.VISIBILITY_SECRET)
+                .setTimeoutAfter(lifetime)
                 .setAutoCancel(true).setContentIntent(open).build();
         m.notify(NOTICE, notice);
     }
