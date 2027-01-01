@@ -2,6 +2,82 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-anawil-wind-towers-order-3209-crore",
+      "published_at": "2026-12-31T08:20:00Z",
+      "title": "Anawil Wire & Engineering : commande ferme de dix mâts éoliens",
+      "summary": "Le 31 décembre, le fabricant indien a déclaré une commande domestique de dix mâts pour turbines Envision de 3,3 MW, pour 320,9 M INR hors GST (337 M INR taxes incluses), avec exécution attendue d'ici la fin du quatrième trimestre FY27. Le contrat comprend notamment l'approvisionnement en tôles et la fabrication ; il représente environ 22,4 % du chiffre d'affaires FY26 (1,433 Md INR). Les deux publications de 13 h 50 et 13 h 53 IST correspondent aux montants HT et TTC du même contrat, non à deux commandes. La croissance des volumes peut améliorer l'utilisation des capacités mais mobilise du fonds de roulement et expose aux coûts de l'acier.",
+      "priority": "medium",
+      "ticker": "ANAWIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ANAWIL_31122026134856_NSE_INTIMATION.pdf",
+        "https://nsearchives.nseindia.com/corporate/ANAWIL_08112026131143_INVESTOR_PRESENTATION.pdf",
+        "https://alfafinder.com/filings/latest/"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Client non nommé, contrat ponctuel, coûts des matières, financement du cycle de production, livraison, marge et concentration clients. Vérifier exécution et encaissements ; le montant contractuel ne constitue pas un bénéfice."
+    },
+    {
+      "id": "2026-12-31-gpil-sarora-steel-water-approval",
+      "published_at": "2026-12-31T08:05:00Z",
+      "title": "Godawari Power & Ispat : autorisation d'eau pour la future aciérie de Sarora",
+      "summary": "Le 31 décembre, GPIL a annoncé avoir reçu l'autorisation de prélèvement d'eau industrielle délivrée le 30 décembre par le Chhattisgarh pour son projet sidérurgique de Sarora. Le projet approuvé en mars prévoit 1 Mt/an de produits finis supplémentaires, contre 0,5 Mt/an de capacité existante indiquée alors, et un investissement estimé à 70 Md INR, financé pour moitié par dette et pour moitié par ressources internes. Cette autorisation réduit un obstacle de réalisation mais ne vaut pas autorisation environnementale. Le projet pourrait accroître la demande d'équipements, de services d'ingénierie et de contrôle industriel.",
+      "priority": "medium",
+      "ticker": "GPIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/GPIL_31122026133045_GPILNSEBSEWATERAPPROVAL31122026.pdf",
+        "https://nsearchives.nseindia.com/corporate/GPIL_24032026141749_GPILNSEBSEOUTCOMEOFBM24032026.pdf",
+        "https://alfafinder.com/filings/latest/"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Autorisation environnementale restante, conditions de prélèvement, financement, dépassements de coûts, prix et demande d'acier, délais de construction. Vérifier permis, financement et commandes d'équipement ; capacité et budget sont des objectifs."
+    },
+    {
+      "id": "2026-12-31-ironveld-loan-fy26-accounts-delay",
+      "published_at": "2026-12-31T07:00:00Z",
+      "title": "Ironveld : prêt de 155 000 GBP annoncé et retard des comptes FY26",
+      "summary": "L'annonce RNS du 31 décembre à 07 h UTC fait état d'un prêt de 155 000 GBP et d'un retard de publication des comptes FY26. Ce financement peut soutenir la liquidité mais le retard réduit la visibilité financière et expose cette microcapitalisation de métaux stratégiques à un risque de suspension de cotation. Les conditions détaillées et le montant effectivement tiré n'ont pas pu être confirmés dans le texte intégral du nouveau communiqué.",
+      "priority": "high",
+      "ticker": "AIM:IRON",
+      "sources": [
+        "https://www.investegate.co.uk/index.php/announcement/rns/ironveld--iron/-155-000-loan-secured-and-delay-to-fy26-accounts-/9949542",
+        "https://www.investormeetcompany.com/news-items/4985075",
+        "https://www.lse.co.uk/rns/IRON/operational-update-delay-to-accounts-publication-sd2g1sfgy9w1v95.html?mobile_view=desktop"
+      ],
+      "horizon": "1 à 12 mois ; développement industriel à plus long terme",
+      "risks": "Liquidité, refinancement, dilution éventuelle, interruption de cotation et retard industriel. Vérifier le texte RNS complet, les tirages et garanties du prêt, les comptes audités, la trésorerie et le statut AIM. Le retard ne prouve pas une insolvabilité."
+    },
+    {
+      "id": "2026-12-31-nativo-la-patona-first-finance-tranche",
+      "published_at": "2026-12-31T07:00:00Z",
+      "title": "Nativo Resources : annonce sur la première tranche du financement de La Patona",
+      "summary": "Le RNS du 31 décembre à 07 h UTC porte sur la première tranche de financement de l'usine aurifère péruvienne La Patona. Le communiqué de l'émetteur du 14 décembre confirme un montage de 3,5 M USD en sept versements de 500 000 USD, avec dernière condition levée, et prévoyait une annonce à réception du premier versement. Le résumé du RNS du jour indique que ce versement a été reçu, mais le texte intégral récent n'a pas été accessible. L'usine de 70 tonnes de minerai par jour en phase initiale pourrait réduire le recours à des tiers et générer des revenus de traitement pour des mineurs locaux.",
+      "priority": "medium",
+      "ticker": "AIM:NTVO",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/nativo-resources--ntvo/la-patona-gold-plant-1st-tranche-project-finance/9949528",
+        "https://www.investegate.co.uk/company/NTVO",
+        "https://www.nativoresources.com/announcements/mpEakq-nativo-resources-plc-la-patona-project-financing-progressing",
+        "https://www.lse.co.uk/rns/project-finance-equity-subscription-agreement-cv4in4p6wxiyr4i.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Versements futurs, coûts de construction, mise en service, teneur et approvisionnement du minerai, prix de l'or, partage des revenus et garanties sur actifs. Vérifier la réception effective dans le RNS intégral, les tranches suivantes, le calendrier des travaux et les premières recettes ; pas de rentabilité garantie."
+    },
+    {
+      "id": "2026-12-31-orcadian-fy26-accounts-deadline-missed",
+      "published_at": "2026-12-31T07:00:00Z",
+      "title": "Orcadian Energy : retard des comptes FY26 et risque de suspension prolongée",
+      "summary": "L'annonce RNS du 31 décembre à 07 h UTC confirme un retard de publication des comptes FY26. Le communiqué intégral du 23 décembre précisait déjà que la cotation était suspendue dans le cadre d'une levée de fonds envisagée, que les auditeurs attendaient des éléments suffisants sur le financement et la continuité d'exploitation, et qu'une levée de fonds seule ne permettrait pas de reprendre la cotation sans publication des comptes. Le retard désormais annoncé matérialise ce risque pour les actionnaires et les projets pétroliers de la mer du Nord.",
+      "priority": "high",
+      "ticker": "AIM:ORCA",
+      "sources": [
+        "https://www.investegate.co.uk/announcement/rns/orcadian-energy--orca/delay-in-publication-of-fy26-accounts/9949539",
+        "https://www.investegate.co.uk/company/ORCA",
+        "https://www.lse.co.uk/rns/ORCA/capital-access-window-and-fy26-accounts-update-sfp115gha7ht47j.html?mobile_view=desktop"
+      ],
+      "horizon": "1 à 12 mois ; impact possible sur les projets à moyen terme",
+      "risks": "Immobilisation des titres, financement incertain, dilution, reports de travaux et continuité d'exploitation. Vérifier le communiqué intégral du jour, les fonds fermement engagés, les comptes audités et l'avis de reprise de cotation. Pas de preuve d'insolvabilité."
+    },
+    {
       "id": "2026-12-31-innovent-ibi354-nda-priority-review",
       "published_at": "2026-12-31T06:10:00Z",
       "title": "Innovent Biologics : examen prioritaire en Chine du trastuzumab bultecan (IBI354)",

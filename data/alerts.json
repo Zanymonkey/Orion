@@ -1,7 +1,99 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:58:51Z",
+  "updated_at": "2027-01-01T11:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-01-craftsman-eata-acquisition-close",
+      "published_at": "2027-01-01T11:28:00Z",
+      "title": "Craftsman Automation : acquisition d'EATA finalisée",
+      "summary": "Le 1er janvier, Craftsman confirme l'acquisition de 100 % d'EATA pour 723,8 M INR en numéraire, sous réserve d'ajustements. Le plafond de 1,5 Md INR comprend le prix et toute aide financière additionnelle. La signature initiale date du 28 novembre; la réalisation est nouvelle. Consolidation et intégration industrielle potentielles.",
+      "priority": "medium",
+      "ticker": "NSE:CRAFTSMAN",
+      "sources": [
+        "https://bazaarwatch.com/announcement/414113/craftsman-automation-ltd-pursuant-to-regulation-30-of-the-sebi-lodr-regulations-2015-and-in-continua",
+        "https://www.bseindia.com/xml-data/corpfiling/AttachLive/072905aa-bada-4a5b-be47-7df71b7a8851.pdf"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Intégration, rentabilité, ajustements du prix et consommation de trésorerie. Vérifier comptes consolidés et financements additionnels.",
+      "asset_type": "Action",
+      "sector": "Industrie mécanique",
+      "region": "Inde",
+      "upside": "EATA devient une filiale détenue à 100 %.",
+      "downside": "L'enveloppe totale de prix et d'assistance peut atteindre 1,5 Md INR."
+    },
+    {
+      "id": "2027-01-01-mwl-hot-rolling-trial",
+      "published_at": "2027-01-01T11:21:00Z",
+      "title": "Mangalam Worldwide : capacité de laminage +40 % visée",
+      "summary": "Le 1er janvier, Mangalam Worldwide annonce les essais de production de barres rondes à Khakhariya. Le nouveau laminoir à chaud devrait ajouter 36 000 tonnes annuelles aux 90 000 existantes, soit +40 % de capacité nominale et une gamme élargie. La production commerciale reste à venir. L'événement concerne aussi les créanciers de l'émetteur.",
+      "priority": "medium",
+      "ticker": "NSE:MWL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/MWL_01012027164940_Businessupdateroundbarssigned.pdf",
+        "https://bazaarwatch.com/announcement/414106/mangalam-worldwide-limited-general-updates"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montée en cadence, demande, besoin en fonds de roulement et marges. Vérifier démarrage commercial, utilisation et couverture de la dette.",
+      "asset_type": "Actions et obligations",
+      "sector": "Métallurgie et laminage",
+      "region": "Inde",
+      "upside": "Capacité nominale additionnelle estimée à 36 000 tonnes par an.",
+      "downside": "La nouvelle installation est encore en phase d'essais."
+    },
+    {
+      "id": "2027-01-01-ircon-ahmedabad-metro-award",
+      "published_at": "2027-01-01T11:15:00Z",
+      "title": "IRCON : contrat métro de 4,69 Md INR en quote-part",
+      "summary": "Le 1er janvier, IRCON annonce un marché de Gujarat Metro Rail Corporation de 9,196 Md INR hors taxes pour sa coentreprise avec Patel Infra Engineering; sa quote-part de 51 % atteint 4,69 Md INR. Le lot comprend 12,527 km de viaduc et sept stations à Ahmedabad, sur 32 mois. Lot distinct de celui de LCC Projects annoncé plus tôt. Visibilité commerciale et débouchés indirects pour les fournisseurs de matériaux.",
+      "priority": "medium",
+      "ticker": "NSE:IRCON",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/IRCON_01012027164517_STXINTIMATION.pdf",
+        "https://bazaarwatch.com/announcement/414086/ircon-international-limited-bagging-receiving-of-orders-contracts"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Délais, coûts de matériaux, marges et encaissements. Vérifier lancement, avancement et conversion en trésorerie.",
+      "asset_type": "Action",
+      "sector": "Infrastructures ferroviaires",
+      "region": "Inde",
+      "upside": "Quote-part contractuelle de 4,69 Md INR hors taxes."
+    },
+    {
+      "id": "2027-01-01-kairosoft-sebi-offer-discrepancies",
+      "published_at": "2027-01-01T11:14:00Z",
+      "title": "Kairosoft AI : incohérences signalées par la SEBI",
+      "summary": "Le 1er janvier, une déclaration boursière reproduite par plusieurs flux indique que la SEBI a relevé des incohérences importantes entre les bons de commande et la lettre d'offre, dans un courrier du 31 décembre. Le régulateur demande leur divulgation et les clarifications avant toute levée de fonds. L'offre révisée du 29 décembre prévoit jusqu'à 94,64 millions d'actions nouvelles, huit pour une détenue. Risque de confiance et de financement, sans preuve de fraude ni sanction annoncée. Original du nouveau courrier non accessible directement.",
+      "priority": "high",
+      "ticker": "BSE:506122",
+      "sources": [
+        "https://eqdoc.com/filing/506122-disclosure-regarding-sebi-letter-dated-31-12-2026-on-3f6d734c6f24",
+        "https://earningscanvas.in/announcements?id=nse-106840196",
+        "https://www.bazaarwatch.com/announcement/410291/kairosoft-ai-solutions-ltd-submission-of-revised-letter-of-offer"
+      ],
+      "horizon": "1 à 24 mois",
+      "risks": "Dilution, financement et fiabilité des informations. Vérifier lettre SEBI intégrale, réponse, commandes et maintien du calendrier de souscription.",
+      "asset_type": "Action",
+      "region": "Inde",
+      "downside": "La SEBI signale des incohérences importantes dans la documentation de l'offre."
+    },
+    {
+      "id": "2027-01-01-parth-gis-commercial-production",
+      "published_at": "2027-01-01T11:05:00Z",
+      "title": "Parth Electricals : production GIS lancée",
+      "summary": "Le 1er janvier, Parth Electricals annonce le démarrage commercial de son usine de Karachiya Savli, Gujarat, pour des appareillages électriques à isolation gazeuse jusqu'à 33 kV. Cette intégration industrielle peut soutenir les ventes d'équipements de réseau.",
+      "priority": "medium",
+      "ticker": "NSE:PARTH",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/PARTH_01012027163345_Cover_letter_signed.pdf",
+        "https://alfafinder.com/market/nse-announcements/?page=1"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montée en cadence, coûts et demande. Vérifier volumes livrés, commandes et marges; aucune capacité chiffrée dans le communiqué.",
+      "asset_type": "Action",
+      "sector": "Équipements électriques",
+      "region": "Inde",
+      "upside": "Production commerciale de GIS jusqu'à 33 kV lancée."
+    },
     {
       "id": "2027-01-01-huhtamaki-india-transfer-pricing-order",
       "published_at": "2027-01-01T09:44:37Z",
@@ -813,82 +905,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Lettre d'attribution non confirmée, quote-part de la coentreprise, marges, délais, besoin en fonds de roulement et risque de paiement. Vérifier attribution et répartition contractuelle."
-    },
-    {
-      "id": "2026-12-31-anawil-wind-towers-order-3209-crore",
-      "published_at": "2026-12-31T08:20:00Z",
-      "title": "Anawil Wire & Engineering : commande ferme de dix mâts éoliens",
-      "summary": "Le 31 décembre, le fabricant indien a déclaré une commande domestique de dix mâts pour turbines Envision de 3,3 MW, pour 320,9 M INR hors GST (337 M INR taxes incluses), avec exécution attendue d'ici la fin du quatrième trimestre FY27. Le contrat comprend notamment l'approvisionnement en tôles et la fabrication ; il représente environ 22,4 % du chiffre d'affaires FY26 (1,433 Md INR). Les deux publications de 13 h 50 et 13 h 53 IST correspondent aux montants HT et TTC du même contrat, non à deux commandes. La croissance des volumes peut améliorer l'utilisation des capacités mais mobilise du fonds de roulement et expose aux coûts de l'acier.",
-      "priority": "medium",
-      "ticker": "ANAWIL",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/ANAWIL_31122026134856_NSE_INTIMATION.pdf",
-        "https://nsearchives.nseindia.com/corporate/ANAWIL_08112026131143_INVESTOR_PRESENTATION.pdf",
-        "https://alfafinder.com/filings/latest/"
-      ],
-      "horizon": "3 à 18 mois",
-      "risks": "Client non nommé, contrat ponctuel, coûts des matières, financement du cycle de production, livraison, marge et concentration clients. Vérifier exécution et encaissements ; le montant contractuel ne constitue pas un bénéfice."
-    },
-    {
-      "id": "2026-12-31-gpil-sarora-steel-water-approval",
-      "published_at": "2026-12-31T08:05:00Z",
-      "title": "Godawari Power & Ispat : autorisation d'eau pour la future aciérie de Sarora",
-      "summary": "Le 31 décembre, GPIL a annoncé avoir reçu l'autorisation de prélèvement d'eau industrielle délivrée le 30 décembre par le Chhattisgarh pour son projet sidérurgique de Sarora. Le projet approuvé en mars prévoit 1 Mt/an de produits finis supplémentaires, contre 0,5 Mt/an de capacité existante indiquée alors, et un investissement estimé à 70 Md INR, financé pour moitié par dette et pour moitié par ressources internes. Cette autorisation réduit un obstacle de réalisation mais ne vaut pas autorisation environnementale. Le projet pourrait accroître la demande d'équipements, de services d'ingénierie et de contrôle industriel.",
-      "priority": "medium",
-      "ticker": "GPIL",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/GPIL_31122026133045_GPILNSEBSEWATERAPPROVAL31122026.pdf",
-        "https://nsearchives.nseindia.com/corporate/GPIL_24032026141749_GPILNSEBSEOUTCOMEOFBM24032026.pdf",
-        "https://alfafinder.com/filings/latest/"
-      ],
-      "horizon": "1 à 4 ans",
-      "risks": "Autorisation environnementale restante, conditions de prélèvement, financement, dépassements de coûts, prix et demande d'acier, délais de construction. Vérifier permis, financement et commandes d'équipement ; capacité et budget sont des objectifs."
-    },
-    {
-      "id": "2026-12-31-ironveld-loan-fy26-accounts-delay",
-      "published_at": "2026-12-31T07:00:00Z",
-      "title": "Ironveld : prêt de 155 000 GBP annoncé et retard des comptes FY26",
-      "summary": "L'annonce RNS du 31 décembre à 07 h UTC fait état d'un prêt de 155 000 GBP et d'un retard de publication des comptes FY26. Ce financement peut soutenir la liquidité mais le retard réduit la visibilité financière et expose cette microcapitalisation de métaux stratégiques à un risque de suspension de cotation. Les conditions détaillées et le montant effectivement tiré n'ont pas pu être confirmés dans le texte intégral du nouveau communiqué.",
-      "priority": "high",
-      "ticker": "AIM:IRON",
-      "sources": [
-        "https://www.investegate.co.uk/index.php/announcement/rns/ironveld--iron/-155-000-loan-secured-and-delay-to-fy26-accounts-/9949542",
-        "https://www.investormeetcompany.com/news-items/4985075",
-        "https://www.lse.co.uk/rns/IRON/operational-update-delay-to-accounts-publication-sd2g1sfgy9w1v95.html?mobile_view=desktop"
-      ],
-      "horizon": "1 à 12 mois ; développement industriel à plus long terme",
-      "risks": "Liquidité, refinancement, dilution éventuelle, interruption de cotation et retard industriel. Vérifier le texte RNS complet, les tirages et garanties du prêt, les comptes audités, la trésorerie et le statut AIM. Le retard ne prouve pas une insolvabilité."
-    },
-    {
-      "id": "2026-12-31-nativo-la-patona-first-finance-tranche",
-      "published_at": "2026-12-31T07:00:00Z",
-      "title": "Nativo Resources : annonce sur la première tranche du financement de La Patona",
-      "summary": "Le RNS du 31 décembre à 07 h UTC porte sur la première tranche de financement de l'usine aurifère péruvienne La Patona. Le communiqué de l'émetteur du 14 décembre confirme un montage de 3,5 M USD en sept versements de 500 000 USD, avec dernière condition levée, et prévoyait une annonce à réception du premier versement. Le résumé du RNS du jour indique que ce versement a été reçu, mais le texte intégral récent n'a pas été accessible. L'usine de 70 tonnes de minerai par jour en phase initiale pourrait réduire le recours à des tiers et générer des revenus de traitement pour des mineurs locaux.",
-      "priority": "medium",
-      "ticker": "AIM:NTVO",
-      "sources": [
-        "https://www.investegate.co.uk/announcement/rns/nativo-resources--ntvo/la-patona-gold-plant-1st-tranche-project-finance/9949528",
-        "https://www.investegate.co.uk/company/NTVO",
-        "https://www.nativoresources.com/announcements/mpEakq-nativo-resources-plc-la-patona-project-financing-progressing",
-        "https://www.lse.co.uk/rns/project-finance-equity-subscription-agreement-cv4in4p6wxiyr4i.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Versements futurs, coûts de construction, mise en service, teneur et approvisionnement du minerai, prix de l'or, partage des revenus et garanties sur actifs. Vérifier la réception effective dans le RNS intégral, les tranches suivantes, le calendrier des travaux et les premières recettes ; pas de rentabilité garantie."
-    },
-    {
-      "id": "2026-12-31-orcadian-fy26-accounts-deadline-missed",
-      "published_at": "2026-12-31T07:00:00Z",
-      "title": "Orcadian Energy : retard des comptes FY26 et risque de suspension prolongée",
-      "summary": "L'annonce RNS du 31 décembre à 07 h UTC confirme un retard de publication des comptes FY26. Le communiqué intégral du 23 décembre précisait déjà que la cotation était suspendue dans le cadre d'une levée de fonds envisagée, que les auditeurs attendaient des éléments suffisants sur le financement et la continuité d'exploitation, et qu'une levée de fonds seule ne permettrait pas de reprendre la cotation sans publication des comptes. Le retard désormais annoncé matérialise ce risque pour les actionnaires et les projets pétroliers de la mer du Nord.",
-      "priority": "high",
-      "ticker": "AIM:ORCA",
-      "sources": [
-        "https://www.investegate.co.uk/announcement/rns/orcadian-energy--orca/delay-in-publication-of-fy26-accounts/9949539",
-        "https://www.investegate.co.uk/company/ORCA",
-        "https://www.lse.co.uk/rns/ORCA/capital-access-window-and-fy26-accounts-update-sfp115gha7ht47j.html?mobile_view=desktop"
-      ],
-      "horizon": "1 à 12 mois ; impact possible sur les projets à moyen terme",
-      "risks": "Immobilisation des titres, financement incertain, dilution, reports de travaux et continuité d'exploitation. Vérifier le communiqué intégral du jour, les fonds fermement engagés, les comptes audités et l'avis de reprise de cotation. Pas de preuve d'insolvabilité."
     }
   ]
 }
