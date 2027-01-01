@@ -96,6 +96,35 @@ final class FedDirectSmoke {
             check(p.contains(FedDirect.COMPLETED) && !p.contains(FedDirect.PREVIOUS_COMPLETED)
                     && FedDirect.cached(p.getAll(), NOW.plusSeconds(21600)).size() == 1,
                     "Next scheduled check recovers without inventing a previous completion");
+            // Model a delayed old worker and a new worker after the existing
+            // hourly reservation window. No real network or clock changes.
+            var oldClock = new java.util.concurrent.atomic.AtomicReference<>(NOW.plusSeconds(25200));
+            Instant newer = NOW.plusSeconds(28800);
+            FedDirect.refresh(p, allowed -> {
+                check(allowed.getAsBoolean(), "First worker owns its reservation");
+                FedDirect.refresh(p, source, () -> newer, () -> true);
+                check(!allowed.getAsBoolean(), "New reservation invalidates delayed worker");
+                oldClock.set(newer.plusSeconds(1));
+                return rows;
+            }, oldClock::get, () -> true);
+            check(newer.toString().equals(p.getAll().get(FedDirect.RECEIVED))
+                    && newer.toString().equals(p.getAll().get(FedDirect.COMPLETED))
+                    && newer.toString().equals(p.getAll().get(FedDirect.ATTEMPT))
+                    && "accepted".equals(p.getAll().get(FedDirect.OUTCOME))
+                    && !p.contains(FedDirect.ERROR), "Superseded success cannot replace newer result");
+            Instant latest = NOW.plusSeconds(36000);
+            oldClock.set(NOW.plusSeconds(32400));
+            FedDirect.refresh(p, allowed -> {
+                FedDirect.refresh(p, source, () -> latest, () -> true);
+                check(!allowed.getAsBoolean(), "Superseded transport loses permission");
+                oldClock.set(latest.plusSeconds(1));
+                throw new java.io.IOException("delayed failure");
+            }, oldClock::get, () -> true);
+            check(latest.toString().equals(p.getAll().get(FedDirect.RECEIVED))
+                    && latest.toString().equals(p.getAll().get(FedDirect.COMPLETED))
+                    && newer.toString().equals(p.getAll().get(FedDirect.PREVIOUS_COMPLETED))
+                    && "accepted".equals(p.getAll().get(FedDirect.OUTCOME))
+                    && !p.contains(FedDirect.ERROR), "Superseded failure cannot hide newer success");
         } finally { p.edit().clear().commit(); }
     }
 }

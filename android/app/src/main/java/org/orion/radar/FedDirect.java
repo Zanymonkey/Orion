@@ -147,13 +147,19 @@ final class FedDirect {
                     || !p.edit().putString(ATTEMPT, started.toString()).putString(ERROR, "pending").commit()) return;
             lease = revision;
         }
-        BooleanSupplier allowed = () -> lease == revision && current.getAsBoolean() && enabled(p.getAll());
+        // A newer reservation may supersede this request (for example after a clock
+        // change or a service restart). The old result must not replace its outcome.
+        BooleanSupplier allowed = () -> {
+            var snapshot = p.getAll();
+            return lease == revision && current.getAsBoolean() && enabled(snapshot)
+                    && started.toString().equals(snapshot.get(ATTEMPT));
+        };
         try {
             if (!allowed.getAsBoolean()) return;
             var rows = source.read(allowed);
             synchronized (FedDirect.class) {
                 Instant now = clock.get();
-                if (lease != revision || !current.getAsBoolean() || !enabled(p.getAll()) || now.isBefore(started)) return;
+                if (!allowed.getAsBoolean() || now.isBefore(started)) return;
                 List<FedRss.Entry> validated = new ArrayList<>();
                 for (var row : rows) validated.add(FedRss.entry(row.title(), row.url(), row.published(), now));
                 var normalized = FedRss.normalize(validated);
@@ -163,20 +169,20 @@ final class FedDirect {
                 JSONArray a = new JSONArray();
                 for (var row : normalized) a.put(new JSONObject().put("title", row.title())
                         .put("url", row.url()).put("published", row.published().toString()));
-                if (current.getAsBoolean()) {
+                if (allowed.getAsBoolean()) {
                     var edit = p.edit().putString(DATA, a.toString()).putString(RECEIVED, now.toString())
                             .remove(ERROR);
                     completion(edit, p.getAll(), now, true);
-                    if (current.getAsBoolean()) edit.commit();
+                    if (allowed.getAsBoolean()) edit.commit();
                 }
             }
         } catch (Exception unavailable) {
             synchronized (FedDirect.class) {
-                if (lease == revision && current.getAsBoolean() && enabled(p.getAll())) {
+                if (allowed.getAsBoolean()) {
                     Instant now = clock.get();
                     var edit = p.edit().putString(ERROR, "fetch");
                     if (!now.isBefore(started)) completion(edit, p.getAll(), now, false);
-                    if (current.getAsBoolean()) edit.commit();
+                    if (allowed.getAsBoolean()) edit.commit();
                 }
             }
         }
