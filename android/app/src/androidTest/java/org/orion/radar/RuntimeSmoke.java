@@ -4008,6 +4008,22 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.get(asset.key()) == null, "Position notice fixture initially absent");
             check(TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit()
                     && PositionSessionNotice.disable(context) && book.save(position), "Reset private review fixture");
+            // Reproduce a corrected manual primary read that could not append to history.
+            // Neither stored copy may independently authorize a threshold.
+            var associated = position.quote();
+            var original = new TwseDailyQuote("2330", associated.date(), new BigDecimal("100"),
+                    new BigDecimal("110"), new BigDecimal("90"), associated.close(), associated.comparison());
+            var corrected = new TwseDailyQuote("2330", associated.date(), new BigDecimal("100"),
+                    new BigDecimal("110"), new BigDecimal("90"), new BigDecimal("101"), associated.comparison());
+            var copies = TwseQuoteActivity.cachePrefs(context);
+            check(copies.edit().putString("history:2330", new TwseQuoteCache.Entry(original, hexFixture('a')).encode())
+                    .putString("2330", new TwseQuoteCache.Entry(corrected, hexFixture('b')).encode()).commit(),
+                    "Store synthetic conflicting primary copies");
+            check(book.sessionReview(position, fixed.instant()).contains("Divergence")
+                    && book.widgetSummary(fixed.instant()).contains("Séance à vérifier")
+                    && position.equals(book.get(asset.key())),
+                    "Conflicting primary copies block the local comparison without changing the position");
+            check(copies.edit().remove("history:2330").remove("2330").commit(), "Clear synthetic primary conflict");
             check(TwseArchiveRefresh.setEnabled(context, true), "Consent to existing archive");
             TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
                     header + "1151214" + row, hexFixture('a')), fixed, () -> true);

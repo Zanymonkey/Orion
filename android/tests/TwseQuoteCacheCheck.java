@@ -144,6 +144,18 @@ public final class TwseQuoteCacheCheck {
         check(TwseQuoteCache.reviewSession(stored, today, price, comparison, today.minusDays(1)).contains("illisible"));
         check(TwseQuoteCache.reviewSession("corrupt", today, price, comparison, today).contains("illisible"));
         check(TwseQuoteCache.reviewSession(entry("2317", today).encode(), today, price, comparison, today).contains("illisible"));
+        // A primary read can leave a conflicting single copy while retaining history.
+        String corrected = stored.replace("|11.50|", "|11.75|");
+        check(TwseQuoteCache.reviewSession(stored, corrected, today, price, comparison, today).contains("Divergence"));
+        check(TwseQuoteCache.reviewSession(stored, stored, today, price, comparison, today) == null);
+        check(TwseQuoteCache.reviewSession(stored, null, today, price, comparison, today) == null);
+        check(TwseQuoteCache.reviewSession(null, stored, today.minusDays(1), price, comparison, today).contains("récente"));
+        check(TwseQuoteCache.reviewSession(stored, "corrupt", today, price, comparison, today).contains("illisible"));
+        check(TwseQuoteCache.reviewSession(stored, entry("2317", today).encode(), today, price, comparison, today).contains("illisible"));
+        check(TwseQuoteCache.reviewSession(stored, entry("2330", today.plusDays(1)).encode(), today, price, comparison, today).contains("futur"));
+        check(TwseQuoteCache.reviewSession(stored, entry("2330", today.minusDays(1)).encode(), today, price, comparison, today) == null);
+        check(TwseQuoteCache.reviewSession("corrupt", stored, today, price, comparison, today).contains("illisible"));
+        check(TwseQuoteCache.reviewSession(stored, stored.replace("NOT_COMPARED", "UNKNOWN"), today, price, comparison, today).contains("Divergence"));
         System.out.println("TWSE quote cache: " + checks + " checks passed");
     }
 }

@@ -93,6 +93,20 @@ final class TwseQuoteCache {
         }
     }
 
+    // A voluntary primary read can update the single-copy cache even when
+    // appending to history fails (e.g. a same-session correction). Both copies
+    // must be checked before allowing a threshold display. Neither confirms a basis.
+    static String reviewSession(Object rawHistory, Object rawCopy, LocalDate associated,
+                                java.math.BigDecimal close, TwseDailyQuote.ComparisonHint comparison,
+                                LocalDate today) {
+        String historyReview = reviewSession(rawHistory, associated, close, comparison, today);
+        if (historyReview != null || rawCopy == null) return historyReview;
+        Entry copy = visible(rawCopy, "2330", today);
+        if (copy == null)
+            return "Copie TWSE illisible ou datée dans le futur. Vérifie la source et l’horloge.";
+        return reviewSession(copy.encode(), associated, close, comparison, today);
+    }
+
     static final int MIN_HISTORY = 15;
     record HistoryStatus(boolean ready, String text) {}
 
