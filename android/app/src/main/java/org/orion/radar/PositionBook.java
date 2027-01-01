@@ -138,7 +138,7 @@ final class PositionBook {
         try {
             var copies = TwseQuoteActivity.cachePrefs(app).getAll();
             var associated = position.quote();
-            return TwseQuoteCache.reviewSession(copies.get("history:2330"), copies.get("2330"),
+            return TwseQuoteCache.reviewPositionSession(copies,
                     associated.date(), associated.close(),
                     associated.comparison(), TwseDailyQuote.marketDate(now));
         } catch (RuntimeException unavailable) {

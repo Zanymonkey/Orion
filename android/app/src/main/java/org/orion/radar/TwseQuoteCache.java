@@ -9,6 +9,9 @@ import java.util.List;
 final class TwseQuoteCache {
     private TwseQuoteCache() {}
 
+    // Conflicting automatic primary observation: never a manual quote or analysis input.
+    static final String POSITION_REVIEW_COPY = "review:2330";
+
     record Entry(TwseDailyQuote quote, String hash) {
         String encode() {
             return String.join("|", "1", quote.code(), quote.session().toString(),
@@ -105,6 +108,26 @@ final class TwseQuoteCache {
         if (copy == null)
             return "Copie TWSE illisible ou datée dans le futur. Vérifie la source et l’horloge.";
         return reviewSession(copy.encode(), associated, close, comparison, today);
+    }
+
+    static String reviewPositionSession(java.util.Map<String, ?> copies, LocalDate associated,
+                                        java.math.BigDecimal close, TwseDailyQuote.ComparisonHint comparison,
+                                        LocalDate today) {
+        String review = reviewSession(copies.get("history:2330"), copies.get("2330"),
+                associated, close, comparison, today);
+        return review != null ? review : reviewSession(null, copies.get(POSITION_REVIEW_COPY),
+                associated, close, comparison, today);
+    }
+
+    static boolean sameSessionConflict(Object raw, Entry incoming, LocalDate today) {
+        try {
+            var values = history(raw, incoming.quote().code(), today);
+            if (values.isEmpty()) return false;
+            var last = values.get(values.size() - 1).quote();
+            var quote = incoming.quote();
+            return last.session().equals(quote.session())
+                    && (last.close().compareTo(quote.close()) != 0 || last.comparison() != quote.comparison());
+        } catch (RuntimeException invalid) { return false; }
     }
 
     static final int MIN_HISTORY = 15;
