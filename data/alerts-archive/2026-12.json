@@ -2,6 +2,96 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-innovent-ibi354-nda-priority-review",
+      "published_at": "2026-12-31T06:10:00Z",
+      "title": "Innovent Biologics : examen prioritaire en Chine du trastuzumab bultecan (IBI354)",
+      "summary": "Le 31 décembre à 14 h 10 à Hong Kong (06 h 10 UTC), Innovent annonce que le CDE de la NMPA a accepté et accordé un examen prioritaire à la demande de mise sur le marché de l'IBI354 pour les cancers de l'ovaire, des trompes et du péritoine primitif exprimant HER2 et résistants au platine. Selon le groupe, l'essai de phase 3 HeriCare-Ovarian01 (NCT06834672) a atteint son critère principal, avec amélioration significative des résultats de survie par rapport à la chimiothérapie. Les données détaillées restent à publier. Premier candidat de sa plateforme SoloTX à atteindre ce stade, le produit pourrait diversifier les revenus oncologiques et soutenir la demande en production d'ADC et en diagnostic HER2, sous réserve d'autorisation et d'adoption.",
+      "priority": "medium",
+      "ticker": "HKEX:1801",
+      "sources": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123100616.pdf",
+        "https://hk.stockstar.com/IG2026123100022545.shtml",
+        "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=513"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Examen prioritaire distinct d'une autorisation de vente ; pas de calendrier garanti. Amplitude du bénéfice clinique et données détaillées de sécurité non publiées dans le communiqué. Risques de concurrence, prix/remboursement, capacités de production et adoption. Vérifier données complètes de phase 3, décision réglementaire et conditions commerciales."
+    },
+    {
+      "id": "2026-12-31-lianlian-yintong-payment-license-review-delay",
+      "published_at": "2026-12-31T05:16:00Z",
+      "title": "Lianlian DigiTech : report au S1 2027 de la demande de reprise de l'examen de licence de paiement",
+      "summary": "Le 31 décembre à 13 h 16 à Hong Kong, Lianlian DigiTech annonce que l'enquête réglementaire concernant certains clients de sa filiale Lianlian Yintong se poursuit. La demande de reprise de l'examen de renouvellement de sa licence de paiement, initialement envisagée au T4 2026, est désormais attendue au S1 2027. La filiale poursuit normalement ses opérations selon le groupe ; il ne s'agit pas d'une révocation. Au S1 2026, le segment des paiements domestiques du groupe a réalisé 105,96 M CNY de revenus (-49,8 % sur un an), contre 875,60 M CNY pour le groupe. La prolongation du risque réglementaire pourrait peser sur la confiance des partenaires, les coûts de conformité et les volumes domestiques.",
+      "priority": "medium",
+      "ticker": "HKEX:2598",
+      "sources": [
+        "https://iis.aastocks.com/20261231/12472237-0.PDF",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1013/2026101300931.pdf",
+        "https://financialfilings.com/filings/lianlian-digitech-co-ltd/interim-quarterly-report/2026/60334390/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Calendrier de reprise non garanti, décision finale discrétionnaire de la PBOC, éventuelles restrictions ou coûts de conformité. L'enquête vise des incidents liés à certains clients selon la société ; aucune faute de la filiale ni interruption d'activité n'est établie. Vérifier la reprise effective, l'issue de l'enquête, la décision sur la licence et les volumes/marges du segment domestique."
+    },
+    {
+      "id": "2026-12-31-china-chip-equipment-servicing-dependency-reuters",
+      "published_at": "2026-12-31T02:13:00Z",
+      "title": "Semi-conducteurs : une enquête documente la dépendance chinoise à la maintenance des équipements étrangers",
+      "summary": "Le 31 décembre, Reuters publie une enquête fondée sur plus de 50 documents chinois, révélant la dépendance des usines aux équipements et services étrangers. Un rapport d'évaluation de SMIC confirme un coût historique de 516,47 M CNY pour un équipement ASML et un coût de remplacement estimé à 821,39 M CNY en août 2025, soit environ 59 % de plus (hors dépréciation). Le texte américain S.6088 prévoit des restrictions de maintenance et des règles dans les 150 jours suivant sa promulgation, sous réserve d'extensions et d'exemptions. Le risque porte sur la disponibilité des machines existantes, les rendements de fabrication et les extensions de capacités, ainsi que sur les revenus de service des équipementiers étrangers. La maintenance locale pourrait bénéficier d'une demande accrue, sous réserve de capacités techniques et de conformité. La nouveauté est l'enquête et ses preuves industrielles, non le vote antérieur de la loi.",
+      "priority": "high",
+      "ticker": "HKEX:0981 / EURONEXT:ASML / TSE:8035",
+      "sources": [
+        "https://uk.marketscreener.com/news/china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show-ce7959d9d98eff22",
+        "https://www.investing.com/news/stock-market-news/exclusivechina-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show-5108425",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11970845&stockid=688981",
+        "https://www.govinfo.gov/content/pkg/BILLS-119s6088cps/xhtml/BILLS-119s6088cps.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Aucun arrêt d'usine ni baisse de rendement constaté dans cette publication. Coût de remplacement estimé sur une machine, non un prix de transaction ni une moyenne du parc. Vérifier promulgation, réglementation BIS, périmètre des licences, exemptions, alignement des Pays-Bas et du Japon, disponibilité des pièces, marges de service et investissements de SMIC."
+    },
+    {
+      "id": "2026-12-31-cn-nbs-december-pmi-sme-divergence",
+      "published_at": "2026-12-31T01:30:00Z",
+      "title": "Chine : troisième mois de contraction manufacturière, dégradation des PME",
+      "summary": "Le NBS publie le 31 décembre à 09 h 30 à Pékin (01 h 30 UTC) un PMI manufacturier de 49,5 contre 49,4 en novembre, conforme au consensus Reuters. Les grandes entreprises remontent à 50,8 (+1,2 point), tandis que les moyennes tombent à 48,1 (-1,7) et les petites à 47,0 (-0,8). Production 51,2, nouvelles commandes 49,3, commandes export 48,5, construction 48,8 et nouvelles commandes de construction 41,9 (-3,6). L'activité non manufacturière atteint 50,0 selon le NBS. La divergence production-demande et la faiblesse des PME et du bâtiment pourraient peser sur les marges, les fournisseurs de biens d'équipement, l'acier et le minerai de fer ; la baisse des prix des intrants peut aider certains importateurs. Une relance éventuelle ou la demande d'autres secteurs pourrait atténuer ces effets.",
+      "priority": "medium",
+      "sources": [
+        "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html",
+        "https://m.thepaper.cn/newsDetail_forward_34821460",
+        "https://www.investing.com/news/economic-indicators/chinas-factory-sector-expected-to-extend-declines-in-december-reuters-poll-5107085"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Enquête de conjoncture, non mesure directe des volumes ou des bénéfices. Aucun choc de surprise sur le PMI global. Risque de faiblesse des commandes et des marges ; relance chinoise, offre minière et demande mondiale susceptibles de modifier les effets. Vérifier PMI privé, crédit, immobilier, importations de métaux et production industrielle."
+    },
+    {
+      "id": "2026-12-31-bzai-secured-convertible-bridge-close",
+      "published_at": "2026-12-31T00:00:00Z",
+      "title": "Blaize : financement relais sécurisé de 2,3 M USD, risque de continuité d'exploitation",
+      "summary": "Communiqué du 30 décembre 2026 à 19 h ET (31 décembre à 01 h CET) confirmant la clôture du financement relais : environ 2,3 M USD placés sous séquestre, dont 2 M USD attendus début de semaine du 4 janvier 2027. Le plafond contractuel de 30 M USD ne représente pas un engagement de financement supplémentaire. Les titres convertibles portent un intérêt capitalisé de 12 % par an, maturité de douze mois, avec sûretés de premier rang sur la propriété intellectuelle et d'autres actifs. Le 8-K publié plus tôt le même jour indique qu'une levée additionnelle est nécessaire pour poursuivre les activités. Le communiqué confirme la clôture, sans résoudre les risques de financement, de retraitement des comptes et de conformité Nasdaq. Conséquences indirectes possibles sur les clients et fournisseurs de solutions d'inférence IA en cas de réduction d'activité.",
+      "priority": "high",
+      "ticker": "NASDAQ:BZAI / NASDAQ:BZAIW",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428704/0/en/blaize-closes-2-3-million-senior-secured-convertible-note-financing.html",
+        "https://www.sec.gov/Archives/edgar/data/1871638/000187163826000098/blz-20261222.htm",
+        "https://www.stocktitan.net/sec-filings/BZAI/8-k-blaize-holdings-inc-reports-material-event-d0e26862a42c.html"
+      ],
+      "horizon": "1 à 12 mois ; conséquences industrielles possibles à 1–3 ans",
+      "risks": "Dilution, dette prioritaire sur les actifs, absence de financement supplémentaire engagé, risque de réduction ou cessation d'activité ou de faillite, comptes retraités et conformité Nasdaq. Vérifier le décaissement effectif des 2 M USD, les futurs engagements fermes, la publication des comptes et la continuité d'exploitation. La clôture est annoncée par l'émetteur ; aucun décaissement n'est encore confirmé."
+    },
+    {
+      "id": "2026-12-30-grey-annual-filings-delay-mcto",
+      "published_at": "2026-12-30T23:17:00Z",
+      "title": "Grey Matters Health : retard des comptes annuels et restriction de négociation des dirigeants",
+      "summary": "Le 30 décembre à 18 h 17 ET, Grey Matters Health annonce avoir dépassé l'échéance réglementaire du 29 décembre pour ses comptes annuels audités au 31 août 2026, son rapport de gestion et les certifications associées. Après un changement d'auditeur le 17 octobre, le nouvel auditeur demande un délai supplémentaire. La société indique avoir obtenu une ordonnance canadienne de restriction de négociation visant la direction générale et financière, et prévoit un dépôt au plus tard le 8 janvier 2027 ; l'ordonnance fixe une limite au 1er mars. La visibilité financière réduite peut compliquer la levée de capitaux nécessaire au développement de son réseau américain de neuro-imagerie PET, malgré l'accréditation et l'inscription Medicare/Medicaid annoncées le 16 novembre.",
+      "priority": "medium",
+      "ticker": "CSE:GREY / FRA:AGW0 / OTC:AGNPF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428701/0/en/grey-matters-health-announces-delay-in-filing-annual-financial-statements.html",
+        "https://www.stockwatch.com/News/Item/U-z9903560-U%21AGNPF-20261230/U/AGNPF",
+        "https://www.globenewswire.com/news-release/2026/11/16/3403400/0/en/grey-matters-announces-accreditation-for-its-flagship-novascan-neuroimaging-clinics-location-in-florida-and-completes-medicare-and-medicaid-enrollment.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Risque de financement, transparence financière réduite et retard du déploiement des cliniques. La restriction annoncée vise les dirigeants concernés, pas une suspension générale du titre ; elle ne démontre ni fraude ni insolvabilité. Vérifier dépôt effectif le 8 janvier, opinion d'audit, trésorerie, continuité d'exploitation, levée de l'ordonnance et éventuelle mesure plus large si le retard persiste. Ordonnance originale non consultée."
+    },
+    {
       "id": "2026-12-30-oor-flow-through-financing-close-216m",
       "published_at": "2026-12-30T22:00:00Z",
       "title": "Opus One Gold : clôture de 2,16 M CAD de financement dédié à l'exploration",

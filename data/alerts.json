@@ -1,7 +1,123 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:59:01Z",
+  "updated_at": "2027-01-01T10:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-01-huhtamaki-india-transfer-pricing-order",
+      "published_at": "2027-01-01T09:44:37Z",
+      "title": "Huhtamaki India : risque fiscal de 213,9 M INR",
+      "summary": "Le 1er janvier, Huhtamaki India divulgue une décision du 31 décembre proposant une hausse de 849,7 M INR de son revenu imposable au titre de transactions intragroupe. L'impôt supplémentaire éventuel est estimé à 213,9 M INR plus intérêts, à comparer au bénéfice net de 990,6 M INR sur les neuf premiers mois de 2026. Aucune mise en recouvrement définitive à ce stade ; la société conteste et ne prévoit pas d'impact matériel sur ses opérations.",
+      "priority": "medium",
+      "ticker": "NSE:HUHTAMAKI",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/HUHTAMAKI1_01012027151400_HILDisclosure_31122026signed.pdf",
+        "https://www.huhtamaki.com/globalassets/flexible-packaging/india/investors-india/news--announcements/2026/hil_outcome_board_meeting_27oct2026.pdf",
+        "https://taxconcept.net/income-tax/huhtamaki-india-84-97-crore-transfer-pricing-adjustment-21-39-crore-tax-impact-ay-2024-25/"
+      ],
+      "horizon": "6 mois à 3 ans",
+      "risks": "Provision, intérêts et sortie de trésorerie possibles si le redressement est confirmé. Vérifier décision finale, recours et traitement comptable.",
+      "asset_type": "Action",
+      "sector": "Emballages",
+      "region": "Inde",
+      "upside": "Aucun avis de mise en recouvrement définitif à ce stade.",
+      "downside": "Impôt supplémentaire éventuel de 213,9 M INR plus intérêts."
+    },
+    {
+      "id": "2027-01-01-crown-finalisation-grues-1100t",
+      "published_at": "2027-01-01T09:44:00Z",
+      "title": "Crown Lifters : deux grues de 1 100 t",
+      "summary": "Crown Lifters confirme le 1er janvier la finalisation de l'achat de deux grues Zoomlion de 1 100 tonnes chacune, pour 540 à 550 M INR hors grues auxiliaires. Le premier équipement doit entrer en service le 1er mars 2027 ; le second dépend de cette mise en service et du calendrier des clients. Nouvelle étape du projet annoncé en novembre. Cette capacité élargit l'accès aux chantiers lourds de l'énergie et des infrastructures.",
+      "priority": "medium",
+      "ticker": "NSE:CROWN",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/CROWN_01012027151325_Crane_Announcement__CLL.pdf",
+        "https://kalkinemedia.com/in/news/announcements/crown-lifters-nsecrown-secures-two-1100-mt-zoomlion-hydraulic-crawler-cranes-for-rs-54-55-crore"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Financement principalement bancaire, taux d'utilisation, livraison et rentabilité incertains. Vérifier dette, contrats de location et mise en service effective.",
+      "asset_type": "Action",
+      "sector": "Location de matériel de levage",
+      "region": "Inde",
+      "upside": "Deux grues de 1 100 tonnes élargiront les capacités de levage.",
+      "downside": "L'investissement sera principalement financé par des emprunts."
+    },
+    {
+      "id": "2027-01-01-ssegl-bengaluru-factory-order",
+      "published_at": "2027-01-01T09:32:11Z",
+      "title": "Sathlokhar Synergys : contrat d'usine de 675 M INR",
+      "summary": "Le 1er janvier, Sathlokhar Synergys E&C Global annonce une commande de génie civil industriel à Bengaluru pour 675 M INR hors GST, à achever d'ici août 2027. Les commandes confirmées pour l'exercice 2026-27 totalisent 14,8203 Md INR, dont 5,0151 Md INR déjà facturés et comptabilisés au terme du deuxième trimestre. Les offres commerciales en attente ne sont pas des contrats. Le nouveau chantier accroît la visibilité commerciale et les besoins en sous-traitance.",
+      "priority": "medium",
+      "ticker": "NSE:SSEGL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/SATHLOKHAR_01012027150151_IntimationunderRegulation30.pdf",
+        "https://taxconcept.net/markets-news/market-news/sathlokhar-synergys-67-50-crore-bengaluru-factory-civil-works-order/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Client non identifié, marges inconnues, délais, coûts de construction et encaissements. Vérifier exécution et fonds de roulement.",
+      "asset_type": "Action",
+      "sector": "Génie civil industriel",
+      "region": "Inde",
+      "upside": "Nouvelle commande de 675 M INR hors GST.",
+      "downside": "L'identité du client n'est pas communiquée."
+    },
+    {
+      "id": "2027-01-01-wealth-first-advisors-cash-acquisition",
+      "published_at": "2027-01-01T09:32:01Z",
+      "title": "Wealth First acquiert 39,16 % de Wealth First Advisors",
+      "summary": "Le 1er janvier, Wealth First Portfolio Managers confirme l'acquisition en numéraire de 39,16 % de Wealth First Advisors pour environ 400 M INR. La cible, active dans la gestion de patrimoine et la distribution financière, devient une société associée. La seconde tranche de 11,84 % par échange de titres reste soumise à l'accord des bourses. Nouvelle étape effective d'une opération annoncée en 2026, susceptible d'élargir la distribution.",
+      "priority": "medium",
+      "ticker": "NSE:WEALTH",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/WEALTH_01012027150138_IntimationOfAcquisition.pdf",
+        "https://dealroom.co/news/186153-wealth-first-pays-4-27m-for-39-16-of-wealth-first-advisors/"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Transaction entre parties liées approuvée par les actionnaires ; intégration, valorisation, consommation de trésorerie et dilution éventuelle. Vérifier autorisations et contribution aux bénéfices.",
+      "asset_type": "Action",
+      "sector": "Gestion de patrimoine",
+      "region": "Inde",
+      "upside": "Acquisition effective d'une participation de 39,16 %.",
+      "downside": "L'échange de titres portant sur 11,84 % reste en attente."
+    },
+    {
+      "id": "2027-01-01-heromotoco-december-2026-dispatches",
+      "published_at": "2027-01-01T09:29:09Z",
+      "title": "Hero MotoCorp : livraisons de décembre en hausse de 19 %",
+      "summary": "Le 1er janvier, Hero MotoCorp annonce 544 625 deux-roues livrés en décembre 2026, contre 456 479 un an auparavant. Les livraisons de sa gamme électrique VIDA progressent de 13 516 à 31 462 unités, tandis que les exportations diminuent de 37 236 à 32 805. La hausse de volumes peut soutenir les équipementiers et la chaîne de valeur électrique, sans démontrer une hausse de bénéfice.",
+      "priority": "medium",
+      "ticker": "NSE:HEROMOTOCO",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/HEROMOTO_01012027145829_StxintimationPR01012027.pdf",
+        "https://taxconcept.net/markets-news/market-news/hero-motocorp-december-2026-dispatches-544625-units-vida-growth/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Saisonnalité, concurrence, coûts des composants, baisse des exportations et marges inconnues. Vérifier demande hors fêtes et résultats financiers.",
+      "asset_type": "Action",
+      "sector": "Deux-roues motorisés",
+      "region": "Inde",
+      "upside": "Les livraisons électriques VIDA ont plus que doublé sur un an.",
+      "downside": "Les exportations mensuelles sont en recul sur un an."
+    },
+    {
+      "id": "2027-01-01-tmpv-2026-record-ev-sales",
+      "published_at": "2027-01-01T09:18:00Z",
+      "title": "Tata Motors PV : ventes électriques annuelles +93 %",
+      "summary": "Le 1er janvier, Tata Motors Passenger Vehicles annonce 783 960 véhicules vendus en 2026 (+34 %), dont 156 448 électriques (+93 %). Décembre atteint 60 711 unités (+20 %), dont 15 764 électriques (+128 %). Il s'agit de l'entité véhicules particuliers, distincte de Tata Motors véhicules industriels. La progression soutient potentiellement les fournisseurs de batteries et de composants électriques, mais les volumes ne prouvent pas les marges.",
+      "priority": "medium",
+      "ticker": "NSE:TMPV",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_01012027144732_NSEBSESalesRelease.pdf",
+        "https://bazaarwatch.com/announcement/413928/tata-motors-passenger-vehicles-limited-press-release",
+        "https://www.ndtvprofit.com/business/tata-motors-pv-beats-estimates-as-total-sales-jump-20-to-over-60-700-units-in-december-2026-12538190"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Base de comparaison élevée, coûts des matières premières, taux d'intérêt et approvisionnement. Vérifier marges, flux de trésorerie et pérennité de la demande.",
+      "asset_type": "Action",
+      "sector": "Automobile et véhicules électriques",
+      "region": "Inde",
+      "upside": "156 448 véhicules électriques vendus en 2026, soit +93 %.",
+      "downside": "La direction avertit d'une possible modération de la croissance."
+    },
     {
       "id": "2027-01-01-lccproject-gmrc-ahmedabad-metro-loa",
       "published_at": "2027-01-01T08:16:00Z",
@@ -773,96 +889,6 @@
       ],
       "horizon": "1 à 12 mois ; impact possible sur les projets à moyen terme",
       "risks": "Immobilisation des titres, financement incertain, dilution, reports de travaux et continuité d'exploitation. Vérifier le communiqué intégral du jour, les fonds fermement engagés, les comptes audités et l'avis de reprise de cotation. Pas de preuve d'insolvabilité."
-    },
-    {
-      "id": "2026-12-31-innovent-ibi354-nda-priority-review",
-      "published_at": "2026-12-31T06:10:00Z",
-      "title": "Innovent Biologics : examen prioritaire en Chine du trastuzumab bultecan (IBI354)",
-      "summary": "Le 31 décembre à 14 h 10 à Hong Kong (06 h 10 UTC), Innovent annonce que le CDE de la NMPA a accepté et accordé un examen prioritaire à la demande de mise sur le marché de l'IBI354 pour les cancers de l'ovaire, des trompes et du péritoine primitif exprimant HER2 et résistants au platine. Selon le groupe, l'essai de phase 3 HeriCare-Ovarian01 (NCT06834672) a atteint son critère principal, avec amélioration significative des résultats de survie par rapport à la chimiothérapie. Les données détaillées restent à publier. Premier candidat de sa plateforme SoloTX à atteindre ce stade, le produit pourrait diversifier les revenus oncologiques et soutenir la demande en production d'ADC et en diagnostic HER2, sous réserve d'autorisation et d'adoption.",
-      "priority": "medium",
-      "ticker": "HKEX:1801",
-      "sources": [
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123100616.pdf",
-        "https://hk.stockstar.com/IG2026123100022545.shtml",
-        "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=513"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Examen prioritaire distinct d'une autorisation de vente ; pas de calendrier garanti. Amplitude du bénéfice clinique et données détaillées de sécurité non publiées dans le communiqué. Risques de concurrence, prix/remboursement, capacités de production et adoption. Vérifier données complètes de phase 3, décision réglementaire et conditions commerciales."
-    },
-    {
-      "id": "2026-12-31-lianlian-yintong-payment-license-review-delay",
-      "published_at": "2026-12-31T05:16:00Z",
-      "title": "Lianlian DigiTech : report au S1 2027 de la demande de reprise de l'examen de licence de paiement",
-      "summary": "Le 31 décembre à 13 h 16 à Hong Kong, Lianlian DigiTech annonce que l'enquête réglementaire concernant certains clients de sa filiale Lianlian Yintong se poursuit. La demande de reprise de l'examen de renouvellement de sa licence de paiement, initialement envisagée au T4 2026, est désormais attendue au S1 2027. La filiale poursuit normalement ses opérations selon le groupe ; il ne s'agit pas d'une révocation. Au S1 2026, le segment des paiements domestiques du groupe a réalisé 105,96 M CNY de revenus (-49,8 % sur un an), contre 875,60 M CNY pour le groupe. La prolongation du risque réglementaire pourrait peser sur la confiance des partenaires, les coûts de conformité et les volumes domestiques.",
-      "priority": "medium",
-      "ticker": "HKEX:2598",
-      "sources": [
-        "https://iis.aastocks.com/20261231/12472237-0.PDF",
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1013/2026101300931.pdf",
-        "https://financialfilings.com/filings/lianlian-digitech-co-ltd/interim-quarterly-report/2026/60334390/"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Calendrier de reprise non garanti, décision finale discrétionnaire de la PBOC, éventuelles restrictions ou coûts de conformité. L'enquête vise des incidents liés à certains clients selon la société ; aucune faute de la filiale ni interruption d'activité n'est établie. Vérifier la reprise effective, l'issue de l'enquête, la décision sur la licence et les volumes/marges du segment domestique."
-    },
-    {
-      "id": "2026-12-31-china-chip-equipment-servicing-dependency-reuters",
-      "published_at": "2026-12-31T02:13:00Z",
-      "title": "Semi-conducteurs : une enquête documente la dépendance chinoise à la maintenance des équipements étrangers",
-      "summary": "Le 31 décembre, Reuters publie une enquête fondée sur plus de 50 documents chinois, révélant la dépendance des usines aux équipements et services étrangers. Un rapport d'évaluation de SMIC confirme un coût historique de 516,47 M CNY pour un équipement ASML et un coût de remplacement estimé à 821,39 M CNY en août 2025, soit environ 59 % de plus (hors dépréciation). Le texte américain S.6088 prévoit des restrictions de maintenance et des règles dans les 150 jours suivant sa promulgation, sous réserve d'extensions et d'exemptions. Le risque porte sur la disponibilité des machines existantes, les rendements de fabrication et les extensions de capacités, ainsi que sur les revenus de service des équipementiers étrangers. La maintenance locale pourrait bénéficier d'une demande accrue, sous réserve de capacités techniques et de conformité. La nouveauté est l'enquête et ses preuves industrielles, non le vote antérieur de la loi.",
-      "priority": "high",
-      "ticker": "HKEX:0981 / EURONEXT:ASML / TSE:8035",
-      "sources": [
-        "https://uk.marketscreener.com/news/china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show-ce7959d9d98eff22",
-        "https://www.investing.com/news/stock-market-news/exclusivechina-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show-5108425",
-        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11970845&stockid=688981",
-        "https://www.govinfo.gov/content/pkg/BILLS-119s6088cps/xhtml/BILLS-119s6088cps.html"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Aucun arrêt d'usine ni baisse de rendement constaté dans cette publication. Coût de remplacement estimé sur une machine, non un prix de transaction ni une moyenne du parc. Vérifier promulgation, réglementation BIS, périmètre des licences, exemptions, alignement des Pays-Bas et du Japon, disponibilité des pièces, marges de service et investissements de SMIC."
-    },
-    {
-      "id": "2026-12-31-cn-nbs-december-pmi-sme-divergence",
-      "published_at": "2026-12-31T01:30:00Z",
-      "title": "Chine : troisième mois de contraction manufacturière, dégradation des PME",
-      "summary": "Le NBS publie le 31 décembre à 09 h 30 à Pékin (01 h 30 UTC) un PMI manufacturier de 49,5 contre 49,4 en novembre, conforme au consensus Reuters. Les grandes entreprises remontent à 50,8 (+1,2 point), tandis que les moyennes tombent à 48,1 (-1,7) et les petites à 47,0 (-0,8). Production 51,2, nouvelles commandes 49,3, commandes export 48,5, construction 48,8 et nouvelles commandes de construction 41,9 (-3,6). L'activité non manufacturière atteint 50,0 selon le NBS. La divergence production-demande et la faiblesse des PME et du bâtiment pourraient peser sur les marges, les fournisseurs de biens d'équipement, l'acier et le minerai de fer ; la baisse des prix des intrants peut aider certains importateurs. Une relance éventuelle ou la demande d'autres secteurs pourrait atténuer ces effets.",
-      "priority": "medium",
-      "sources": [
-        "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html",
-        "https://m.thepaper.cn/newsDetail_forward_34821460",
-        "https://www.investing.com/news/economic-indicators/chinas-factory-sector-expected-to-extend-declines-in-december-reuters-poll-5107085"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Enquête de conjoncture, non mesure directe des volumes ou des bénéfices. Aucun choc de surprise sur le PMI global. Risque de faiblesse des commandes et des marges ; relance chinoise, offre minière et demande mondiale susceptibles de modifier les effets. Vérifier PMI privé, crédit, immobilier, importations de métaux et production industrielle."
-    },
-    {
-      "id": "2026-12-31-bzai-secured-convertible-bridge-close",
-      "published_at": "2026-12-31T00:00:00Z",
-      "title": "Blaize : financement relais sécurisé de 2,3 M USD, risque de continuité d'exploitation",
-      "summary": "Communiqué du 30 décembre 2026 à 19 h ET (31 décembre à 01 h CET) confirmant la clôture du financement relais : environ 2,3 M USD placés sous séquestre, dont 2 M USD attendus début de semaine du 4 janvier 2027. Le plafond contractuel de 30 M USD ne représente pas un engagement de financement supplémentaire. Les titres convertibles portent un intérêt capitalisé de 12 % par an, maturité de douze mois, avec sûretés de premier rang sur la propriété intellectuelle et d'autres actifs. Le 8-K publié plus tôt le même jour indique qu'une levée additionnelle est nécessaire pour poursuivre les activités. Le communiqué confirme la clôture, sans résoudre les risques de financement, de retraitement des comptes et de conformité Nasdaq. Conséquences indirectes possibles sur les clients et fournisseurs de solutions d'inférence IA en cas de réduction d'activité.",
-      "priority": "high",
-      "ticker": "NASDAQ:BZAI / NASDAQ:BZAIW",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/31/3428704/0/en/blaize-closes-2-3-million-senior-secured-convertible-note-financing.html",
-        "https://www.sec.gov/Archives/edgar/data/1871638/000187163826000098/blz-20261222.htm",
-        "https://www.stocktitan.net/sec-filings/BZAI/8-k-blaize-holdings-inc-reports-material-event-d0e26862a42c.html"
-      ],
-      "horizon": "1 à 12 mois ; conséquences industrielles possibles à 1–3 ans",
-      "risks": "Dilution, dette prioritaire sur les actifs, absence de financement supplémentaire engagé, risque de réduction ou cessation d'activité ou de faillite, comptes retraités et conformité Nasdaq. Vérifier le décaissement effectif des 2 M USD, les futurs engagements fermes, la publication des comptes et la continuité d'exploitation. La clôture est annoncée par l'émetteur ; aucun décaissement n'est encore confirmé."
-    },
-    {
-      "id": "2026-12-30-grey-annual-filings-delay-mcto",
-      "published_at": "2026-12-30T23:17:00Z",
-      "title": "Grey Matters Health : retard des comptes annuels et restriction de négociation des dirigeants",
-      "summary": "Le 30 décembre à 18 h 17 ET, Grey Matters Health annonce avoir dépassé l'échéance réglementaire du 29 décembre pour ses comptes annuels audités au 31 août 2026, son rapport de gestion et les certifications associées. Après un changement d'auditeur le 17 octobre, le nouvel auditeur demande un délai supplémentaire. La société indique avoir obtenu une ordonnance canadienne de restriction de négociation visant la direction générale et financière, et prévoit un dépôt au plus tard le 8 janvier 2027 ; l'ordonnance fixe une limite au 1er mars. La visibilité financière réduite peut compliquer la levée de capitaux nécessaire au développement de son réseau américain de neuro-imagerie PET, malgré l'accréditation et l'inscription Medicare/Medicaid annoncées le 16 novembre.",
-      "priority": "medium",
-      "ticker": "CSE:GREY / FRA:AGW0 / OTC:AGNPF",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/30/3428701/0/en/grey-matters-health-announces-delay-in-filing-annual-financial-statements.html",
-        "https://www.stockwatch.com/News/Item/U-z9903560-U%21AGNPF-20261230/U/AGNPF",
-        "https://www.globenewswire.com/news-release/2026/11/16/3403400/0/en/grey-matters-announces-accreditation-for-its-flagship-novascan-neuroimaging-clinics-location-in-florida-and-completes-medicare-and-medicaid-enrollment.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Risque de financement, transparence financière réduite et retard du déploiement des cliniques. La restriction annoncée vise les dirigeants concernés, pas une suspension générale du titre ; elle ne démontre ni fraude ni insolvabilité. Vérifier dépôt effectif le 8 janvier, opinion d'audit, trésorerie, continuité d'exploitation, levée de l'ordonnance et éventuelle mesure plus large si le retard persiste. Ordonnance originale non consultée."
     }
   ]
 }
