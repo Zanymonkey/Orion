@@ -1,7 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:58:51Z",
+  "updated_at": "2027-01-01T08:59:01Z",
   "alerts": [
+    {
+      "id": "2027-01-01-lccproject-gmrc-ahmedabad-metro-loa",
+      "published_at": "2027-01-01T08:16:00Z",
+      "title": "LCC Projects : contrat de métro de 6,01 Md INR",
+      "summary": "Le 1er janvier à 13 h 46 IST, LCC Projects annonce une lettre d'acceptation de Gujarat Metro Rail Corporation pour sa coentreprise avec Patel Infrastructure. Le marché de 6,0109 Md INR hors GST couvre 8,68 km de viaduc et cinq stations à Ahmedabad, sur 32 mois. LCC détient 51 % de la coentreprise ; la totalité du marché ne constitue donc pas son chiffre d'affaires. La commande accroît la visibilité industrielle et peut soutenir les fournisseurs de matériaux et équipements de construction.",
+      "priority": "medium",
+      "ticker": "NSE:LCCPROJECT",
+      "sources": [
+        "https://bazaarwatch.com/announcement/413883/lcc-projects-ltd-we-are-pleased-to-inform-you-that-lcc-projects-limited-patel-infrastructure-limited",
+        "https://alfafinder.com/filings/lcc-projects/2027-01-01-new-order-oui43rae/"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Retards, coûts des matériaux, financement du chantier et marges inconnues. Vérifier démarrage, modalités de partage du revenu, facturation et encaissements.",
+      "asset_type": "Action",
+      "sector": "Génie civil et infrastructures",
+      "region": "Inde",
+      "upside": "Lettre d'acceptation d'un marché de métro sur 32 mois.",
+      "downside": "LCC ne détient que 51 % de la coentreprise."
+    },
+    {
+      "id": "2027-01-01-maruti-december-2026-sales-decline",
+      "published_at": "2027-01-01T08:03:00Z",
+      "title": "Maruti Suzuki : ventes de décembre en recul de 19,1 %",
+      "summary": "Le 1er janvier à 13 h 33 IST, Maruti Suzuki annonce 176 153 véhicules vendus en décembre contre 217 854 un an plus tôt. Les ventes domestiques avec ventes aux autres constructeurs baissent de 27,7 % à 138 821 unités ; les exportations progressent de 45 % à 37 332 unités. Le constructeur rappelle les perturbations d'approvisionnement liées à un incendie chez un fournisseur déjà annoncé en décembre. Les chiffres effectifs sont nouveaux ; ils peuvent peser sur l'utilisation des capacités et les commandes aux équipementiers, sans prouver une baisse structurelle de la demande. Les ventes de 2026 atteignent un record de 2 743 338 unités.",
+      "priority": "medium",
+      "ticker": "NSE:MARUTI",
+      "sources": [
+        "https://www.ndtvprofit.com/business/maruti-suzuki-december-sales-fall-19-to-1-76-lakh-units-exports-jump-45-12537845",
+        "https://alfafinder.com/filings/maruti-suzuki-india/2027-01-01-business-update-kgxh6ggt/"
+      ],
+      "horizon": "6 à 18 mois",
+      "risks": "Durée des perturbations d'approvisionnement, pertes de parts de marché et pression sur les marges. Vérifier reprise de la production, ventes des prochains mois, coûts et rentabilité.",
+      "asset_type": "Action",
+      "sector": "Automobile",
+      "region": "Inde",
+      "upside": "Les exportations progressent de 45 % sur un an en décembre.",
+      "downside": "Les ventes domestiques incluant les autres constructeurs reculent de 27,7 %."
+    },
     {
       "id": "2027-01-01-tmcv-q3-commercial-vehicle-sales",
       "published_at": "2027-01-01T07:18:34Z",
@@ -825,36 +863,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Risque de financement, transparence financière réduite et retard du déploiement des cliniques. La restriction annoncée vise les dirigeants concernés, pas une suspension générale du titre ; elle ne démontre ni fraude ni insolvabilité. Vérifier dépôt effectif le 8 janvier, opinion d'audit, trésorerie, continuité d'exploitation, levée de l'ordonnance et éventuelle mesure plus large si le retard persiste. Ordonnance originale non consultée."
-    },
-    {
-      "id": "2026-12-30-oor-flow-through-financing-close-216m",
-      "published_at": "2026-12-30T22:00:00Z",
-      "title": "Opus One Gold : clôture de 2,16 M CAD de financement dédié à l'exploration",
-      "summary": "Le 30 décembre à 17 h ET, Opus One Gold confirme une clôture du placement annoncé le 11 décembre : 43,2 millions d'unités accréditives pour 2,16 M CAD bruts, incluant 21,6 millions de bons de souscription. Les fonds affectés aux actions accréditives financent les dépenses d'exploration canadiennes admissibles avant fin 2027 ; aucune unité de trésorerie ordinaire n'a été émise lors de cette clôture. Les comptes annuels au 31 août 2026 font état d'un déficit de fonds de roulement de 293 892 CAD et d'une incertitude significative sur la continuité d'exploitation. Le financement améliore la capacité à mener les travaux miniers, avec des retombées possibles pour les prestataires de forage et d'analyse, sans régler nécessairement les besoins de fonctionnement.",
-      "priority": "medium",
-      "ticker": "TSXV:OOR",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/30/3428680/0/en/opus-one-announces-closing-of-2-16-million-flow-through-unit-private-placement.html",
-        "https://www.globenewswire.com/fr/news-release/2026/12/11/3420007/0/en/opus-one-announces-hard-cash-and-flow-through-unit-private-placement.html",
-        "https://financialfilings.com/filings/opus-one-gold-corporation/annual-report/2026/77774974/"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Dilution, absence de réserves démontrées, besoins de trésorerie libre, risque de continuité d'exploitation et acceptation finale par la TSXV. Vérifier la clôture éventuelle de la tranche de trésorerie ordinaire, le budget d'exploration, les résultats des forages et les comptes actualisés."
-    },
-    {
-      "id": "2026-12-30-aesi-cost-reimbursement-328mw-bridge-upsize",
-      "published_at": "2026-12-30T21:15:00Z",
-      "title": "Atlas Energy Solutions : extension de l'accord de remboursement des coûts de 328 MW et du crédit relais",
-      "summary": "Le 30 décembre à 16 h 15 ET, Atlas annonce que son accord de remboursement des coûts avec un laboratoire IA couvre désormais 328 MW supplémentaires, soit toute son allocation Caterpillar 2027. Goldman Sachs et Barclays portent les engagements du crédit relais sécurisé de 424 à 549 M USD (+125 M USD). Les 328 MW avaient déjà été commandés en septembre ; la nouveauté est leur couverture par l'accord client et le financement correspondant, pas une nouvelle commande indépendante. Cela réduit le risque de financement des achats de générateurs et confirme le besoin de production électrique privée pour les centres de données. Bénéfices indirects possibles pour Caterpillar et les équipementiers électriques.",
-      "priority": "high",
-      "ticker": "NYSE:AESI / NYSE:CAT",
-      "sources": [
-        "https://www.businesswire.com/news/home/20261230011082/en/Atlas-Energy-Solutions-Expands-Cost-Reimbursement-Agreement-and-Upsizes-Bridge-Facility",
-        "https://wbng.marketminute.com/article/bizwire-2026-12-30-atlas-energy-solutions-expands-cost-reimbursement-agreement-and-upsizes-bridge-facility",
-        "https://www.sec.gov/Archives/edgar/data/1984060/000119312526401582/aesi-ex99_1.htm"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Accord de remboursement distinct d'un contrat ferme de fourniture d'électricité à long terme ; refinancement du relais, concentration du client non nommé, coût du capital, délais de livraison et permis. Vérifier contrats énergétiques définitifs, tirages et conditions de refinancement."
     }
   ]
 }

@@ -2,6 +2,36 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-oor-flow-through-financing-close-216m",
+      "published_at": "2026-12-30T22:00:00Z",
+      "title": "Opus One Gold : clôture de 2,16 M CAD de financement dédié à l'exploration",
+      "summary": "Le 30 décembre à 17 h ET, Opus One Gold confirme une clôture du placement annoncé le 11 décembre : 43,2 millions d'unités accréditives pour 2,16 M CAD bruts, incluant 21,6 millions de bons de souscription. Les fonds affectés aux actions accréditives financent les dépenses d'exploration canadiennes admissibles avant fin 2027 ; aucune unité de trésorerie ordinaire n'a été émise lors de cette clôture. Les comptes annuels au 31 août 2026 font état d'un déficit de fonds de roulement de 293 892 CAD et d'une incertitude significative sur la continuité d'exploitation. Le financement améliore la capacité à mener les travaux miniers, avec des retombées possibles pour les prestataires de forage et d'analyse, sans régler nécessairement les besoins de fonctionnement.",
+      "priority": "medium",
+      "ticker": "TSXV:OOR",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/30/3428680/0/en/opus-one-announces-closing-of-2-16-million-flow-through-unit-private-placement.html",
+        "https://www.globenewswire.com/fr/news-release/2026/12/11/3420007/0/en/opus-one-announces-hard-cash-and-flow-through-unit-private-placement.html",
+        "https://financialfilings.com/filings/opus-one-gold-corporation/annual-report/2026/77774974/"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Dilution, absence de réserves démontrées, besoins de trésorerie libre, risque de continuité d'exploitation et acceptation finale par la TSXV. Vérifier la clôture éventuelle de la tranche de trésorerie ordinaire, le budget d'exploration, les résultats des forages et les comptes actualisés."
+    },
+    {
+      "id": "2026-12-30-aesi-cost-reimbursement-328mw-bridge-upsize",
+      "published_at": "2026-12-30T21:15:00Z",
+      "title": "Atlas Energy Solutions : extension de l'accord de remboursement des coûts de 328 MW et du crédit relais",
+      "summary": "Le 30 décembre à 16 h 15 ET, Atlas annonce que son accord de remboursement des coûts avec un laboratoire IA couvre désormais 328 MW supplémentaires, soit toute son allocation Caterpillar 2027. Goldman Sachs et Barclays portent les engagements du crédit relais sécurisé de 424 à 549 M USD (+125 M USD). Les 328 MW avaient déjà été commandés en septembre ; la nouveauté est leur couverture par l'accord client et le financement correspondant, pas une nouvelle commande indépendante. Cela réduit le risque de financement des achats de générateurs et confirme le besoin de production électrique privée pour les centres de données. Bénéfices indirects possibles pour Caterpillar et les équipementiers électriques.",
+      "priority": "high",
+      "ticker": "NYSE:AESI / NYSE:CAT",
+      "sources": [
+        "https://www.businesswire.com/news/home/20261230011082/en/Atlas-Energy-Solutions-Expands-Cost-Reimbursement-Agreement-and-Upsizes-Bridge-Facility",
+        "https://wbng.marketminute.com/article/bizwire-2026-12-30-atlas-energy-solutions-expands-cost-reimbursement-agreement-and-upsizes-bridge-facility",
+        "https://www.sec.gov/Archives/edgar/data/1984060/000119312526401582/aesi-ex99_1.htm"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Accord de remboursement distinct d'un contrat ferme de fourniture d'électricité à long terme ; refinancement du relais, concentration du client non nommé, coût du capital, délais de livraison et permis. Vérifier contrats énergétiques définitifs, tirages et conditions de refinancement."
+    },
+    {
       "id": "2026-12-30-seer-tender-preliminary-40m",
       "published_at": "2026-12-30T21:05:00Z",
       "title": "Seer : résultat préliminaire du rachat de 34,7 % des actions de classe A",
