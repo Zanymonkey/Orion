@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-in-waaree-chikhli-relocation-complete",
+      "published_at": "2026-12-31T13:00:00Z",
+      "title": "Waaree Energies : transfert de 2,11 GW d'équipements industriels achevé",
+      "summary": "Le 31 décembre vers 18 h 30 IST, Waaree confirme la fin du transfert des équipements de ses sites de Tumb (1 GW) et Nandigram (1,11 GW) vers Chikhli, au Gujarat. Remise en service prévue au quatrième trimestre FY2026-27 (janvier à mars 2027), puis montée en cadence. Consolidation susceptible d'améliorer l'efficacité industrielle et l'utilisation des actifs; il s'agit d'un transfert et non de 2,11 GW de capacité nouvelle nette.",
+      "priority": "medium",
+      "ticker": "NSE:WAAREEENER",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/WAAREE_31122026183031_UpdateTumbandNandigram_signed.pdf",
+        "https://bazaarwatch.com/announcement/413244/waaree-energies-limited-general-updates",
+        "https://businessupturn.com/business/waaree-energies-completes-relocation-of-manufacturing-equipment-to-chikhli-facility/"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Retard de remise en service, pertes de production transitoires, rendement et coûts de transfert. Vérifier qualification des lignes, volumes, utilisation et économies effectivement réalisées."
+    },
+    {
       "id": "2026-12-31-us-mtnb-private-placement-initial-close",
       "published_at": "2026-12-31T13:00:00Z",
       "title": "Matinas BioPharma : première tranche de financement de 4 M USD réalisée",
