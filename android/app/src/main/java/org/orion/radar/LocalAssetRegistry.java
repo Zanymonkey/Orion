@@ -57,8 +57,9 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
         }
         String json = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
         if (json.startsWith("\uFEFF")) json = json.substring(1);
-        if (!json.trim().startsWith("{")) return TwseCompanyRegistry.read(json,
-                java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei")));
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
+        if (json.trim().startsWith("[")) return TwseCompanyRegistry.readJson(json, today);
+        if (!json.trim().startsWith("{")) return TwseCompanyRegistry.read(json, today);
         JSONObject root = new JSONObject(json);
         JSONArray assets = root.getJSONArray("assets");
         if (assets.length() == 0 || assets.length() > LocalAssetIndex.MAX_ENTRIES)
@@ -121,6 +122,7 @@ record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) 
         return index.size() + " identités importées en mémoire"
                 + "\nSource déclarée : " + (source.isEmpty() ? "non renseignée" : source)
                 + "\nDate déclarée : " + (updated.isEmpty() ? "inconnue" : updated)
-                + "\nCotation active et correspondance non vérifiées.";
+                + "\nCotation active et correspondance non vérifiées."
+                + (TwseCompanyRegistry.SOURCE.equals(source) ? "\n" + TwseCompanyRegistry.ATTRIBUTION : "");
     }
 }

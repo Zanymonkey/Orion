@@ -6,10 +6,17 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.json.JSONTokener;
 
-/** Explicitly selected local company CSV. No network, prices, contact data or inferred instrument type. */
+/** Explicitly selected local company CSV or official-schema JSON. No network, prices, contact data or inferred instrument type. */
 final class TwseCompanyRegistry {
-    static final String SOURCE = "TWSE 18419 · CSV local, provenance déclarée · https://data.gov.tw/dataset/18419";
+    static final String SOURCE = "TWSE 18419 · fichier local, provenance déclarée · https://data.gov.tw/dataset/18419";
+    static final String ATTRIBUTION = "Taiwan Stock Exchange / Securities and Futures Bureau — Basic information of listed companies (18419). "
+            + "Source publique sous Open Government Data License v1.0 : https://data.gov.tw/license. "
+            + "Fichier importé non authentifié ; libellés sectoriels traduits par ORION.";
     private static final String[] REQUIRED = {"出表日期", "公司代號", "公司名稱", "產業別"};
 
     static LocalAssetRegistry read(String csv, LocalDate today) throws IOException {
@@ -22,17 +29,50 @@ final class TwseCompanyRegistry {
             columns[i] = header.indexOf(REQUIRED[i]);
             if (columns[i] < 0) throw new IOException("Schéma sociétés inconnu");
         }
-        var entries = new ArrayList<LocalAssetIndex.Entry>();
-        var seen = new HashSet<String>();
-        LocalDate report = null;
+        Snapshot snapshot = new Snapshot(today);
         for (List<String> row; (row = cursor.next()) != null;) {
             if (Thread.currentThread().isInterrupted()) throw new IOException("Import interrompu");
             if (row.size() == 1 && row.get(0).isEmpty()) continue;
-            if (row.size() != header.size() || entries.size() >= LocalAssetIndex.MAX_ENTRIES)
-                throw new IOException("Ligne sociétés invalide");
-            LocalDate day = reportDate(row.get(columns[0]));
-            String code = row.get(columns[1]), name = row.get(columns[2]), industry = row.get(columns[3]);
-            if (day.isBefore(LocalDate.of(2015, 7, 31)) || day.isAfter(today)
+            if (row.size() != header.size()) throw new IOException("Ligne sociétés invalide");
+            snapshot.add(row.get(columns[0]), row.get(columns[1]), row.get(columns[2]), row.get(columns[3]));
+        }
+        return snapshot.finish();
+    }
+
+    // Same four fields as the official OpenAPI /opendata/t187ap03_L.
+    // User-selected file only; no request, contact retention or inferred quote permission.
+    static LocalAssetRegistry readJson(String text, LocalDate today) throws IOException, JSONException {
+        JSONTokener tokener = new JSONTokener(text);
+        Object value = tokener.nextValue();
+        if (!(value instanceof JSONArray array) || tokener.nextClean() != 0
+                || array.length() == 0 || array.length() > LocalAssetIndex.MAX_ENTRIES)
+            throw new IOException("Registre sociétés JSON invalide");
+        Snapshot snapshot = new Snapshot(today);
+        for (int i = 0; i < array.length(); i++) {
+            if (Thread.currentThread().isInterrupted()) throw new IOException("Import interrompu");
+            JSONObject row = array.getJSONObject(i);
+            snapshot.add(field(row, REQUIRED[0]), field(row, REQUIRED[1]),
+                    field(row, REQUIRED[2]), field(row, REQUIRED[3]));
+        }
+        return snapshot.finish();
+    }
+
+    private static String field(JSONObject row, String key) throws IOException {
+        if (row.opt(key) instanceof String text) return text;
+        throw new IOException("Champ sociétés JSON invalide");
+    }
+
+    private static final class Snapshot {
+        private final LocalDate today;
+        private final List<LocalAssetIndex.Entry> entries = new ArrayList<>();
+        private final HashSet<String> seen = new HashSet<>();
+        private LocalDate report;
+        Snapshot(LocalDate today) { this.today = today; }
+
+        void add(String rawDate, String code, String name, String industry) throws IOException {
+            LocalDate day = reportDate(rawDate);
+            if (entries.size() >= LocalAssetIndex.MAX_ENTRIES
+                    || day.isBefore(LocalDate.of(2015, 7, 31)) || day.isAfter(today)
                     || (report != null && !report.equals(day))
                     || !code.matches("[0-9A-Z]{4,6}") || !seen.add(code)
                     || (!industry.isEmpty() && !industry.matches("[0-9]{2}")))
@@ -40,8 +80,11 @@ final class TwseCompanyRegistry {
             report = day;
             entries.add(new LocalAssetIndex.Entry(name, code, "XTAI", "", "", industry, day));
         }
-        if (entries.isEmpty()) throw new IOException("Registre sociétés vide");
-        return new LocalAssetRegistry(new LocalAssetIndex(entries), SOURCE, "");
+
+        LocalAssetRegistry finish() throws IOException {
+            if (entries.isEmpty()) throw new IOException("Registre sociétés vide");
+            return new LocalAssetRegistry(new LocalAssetIndex(entries), SOURCE, "");
+        }
     }
 
     private static LocalDate reportDate(String raw) throws IOException {
@@ -109,7 +152,7 @@ final class TwseCompanyRegistry {
                 : label.isEmpty() ? "Secteur inconnu" : "Secteur déclaré : " + label;
         return sector + (row.industryCode().isEmpty() ? "" : " · code " + row.industryCode())
                 + "\nMarché : Taïwan · Type exact et domicile non vérifiés"
-                + "\nCSV 18419 déclaré du " + row.reportDate();
+                + "\nRegistre 18419 déclaré du " + row.reportDate() + "\n" + ATTRIBUTION;
     }
 
     // Strict RFC-style CSV cells. Input size is bounded by the existing local registry reader.

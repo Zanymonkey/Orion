@@ -54,7 +54,7 @@ record AssetProfile(String name, String kind, String sector, String region) {
                         : sector.isEmpty() ? "Secteur inconnu" : sector + " (décl.)";
                 title.setText(fresh ? WidgetStatus.clean(company.name(), 24) + " · " + symbol
                         : symbol + " · Nom inconnu");
-                metadata.setText("Type ? / " + declaredSector + "\nMarché Taïwan · CSV déclaré " + company.reportDate());
+                metadata.setText("Type ? / " + declaredSector + "\nMarché Taïwan · Registre déclaré " + company.reportDate());
                 metadata.setTextColor(OrionUi.MINT);
                 return;
             }

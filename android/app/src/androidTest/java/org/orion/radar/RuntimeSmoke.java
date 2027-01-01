@@ -1614,6 +1614,30 @@ public final class RuntimeSmoke extends Instrumentation {
             catch (java.io.IOException | IllegalArgumentException expected) { refused = true; }
             check(refused, "Malformed company snapshot rejected");
         }
+        // Synthetic fixture matching the four official JSON field names and ROC report date.
+        String roc = String.format(java.util.Locale.ROOT, "%03d%02d%02d",
+                report.getYear() - 1911, report.getMonthValue(), report.getDayOfMonth());
+        String jsonRow = "{\"出表日期\":\"" + roc
+                + "\",\"公司代號\":\"4567\",\"公司名稱\":\"Fixture industrie\",\"產業別\":\"24\","
+                + "\"電子郵件信箱\":\"private@example.invalid\"}";
+        LocalAssetRegistry jsonCompanies = LocalAssetRegistry.read(new ByteArrayInputStream(
+                ("[" + jsonRow + "]").getBytes(StandardCharsets.UTF_8)));
+        var jsonCompany = jsonCompanies.index().exactEntry("XTAI:4567");
+        check(company.equals(jsonCompany) && !jsonCompany.toString().contains("example.invalid")
+                && !jsonCompanies.description().contains("example.invalid")
+                && jsonCompanies.description().contains("Open Government Data License v1.0")
+                && TwseDailyQuote.codeForRegistryKey("XTAI:4567").isEmpty(),
+                "Official-schema JSON and CSV agree without contacts or quote permission");
+        for (String invalidJson : new String[]{"[]", "[" + jsonRow + "," + jsonRow + "]",
+                "[" + jsonRow.replace("\"4567\"", "4567") + "]",
+                "[" + jsonRow.replace(roc, "20991231") + "]",
+                "[" + jsonRow.replace("\"24\"", "null") + "]",
+                "[" + jsonRow + "] trailing"}) {
+            boolean refused = false;
+            try { LocalAssetRegistry.read(new ByteArrayInputStream(invalidJson.getBytes(StandardCharsets.UTF_8))); }
+            catch (java.io.IOException | org.json.JSONException | IllegalArgumentException expected) { refused = true; }
+            check(refused, "Malformed JSON company snapshot rejected");
+        }
         LocalAssetRegistry registry = localRegistryFixture();
         check(registry.index().search("energie").total() == 2, "Local accent-insensitive search preserves markets");
         check(registry.index().search("ZZ0000000000").total() == 1, "Local exact ISIN");

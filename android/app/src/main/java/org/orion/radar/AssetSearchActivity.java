@@ -126,7 +126,7 @@ public final class AssetSearchActivity extends Activity {
         importCompanies = OrionUi.button(this, "Importer le CSV TWSE des sociétés");
         importCompanies.setOnClickListener(v -> chooseRegistry("text/*"));
         tools.addView(importCompanies);
-        label(tools, "CSV officiel 18419 téléchargé volontairement : secteur et date déclarés, sans cours ni transfert. Les fiches peuvent utiliser ces indications en mémoire tant que cet écran reste ouvert. Type exact du titre et domicile non déduits.");
+        label(tools, "Registre 18419 : importer le CSV officiel ou choisir le bouton registre local pour le JSON de l’OpenAPI TWSE (https://openapi.twse.com.tw/v1/opendata/t187ap03_L). Téléchargement volontaire uniquement. Secteur et date déclarés, sans cours ni transfert. Les fiches utilisent ces indications en mémoire tant que cet écran reste ouvert. Type exact du titre et domicile non déduits.");
         cancelRegistry = OrionUi.button(this, "Annuler l’import du registre");
         cancelRegistry.setVisibility(android.view.View.GONE);
         cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
