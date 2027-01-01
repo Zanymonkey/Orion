@@ -4014,8 +4014,15 @@ public final class RuntimeSmoke extends Instrumentation {
             check(day.plusDays(2).toString().equals(
                     PositionSessionNotice.prefs(context).getString("consumed_day", "")),
                     "New session cursor is persisted before delivery");
-            manager.cancel(delivered.getId());
-            check(awaitNotifications(manager, 0), "Dismiss local notice before duplicate checks");
+            // A saved edit retaining the old quote must not hide a pending session.
+            check(book.save(position) && awaitNotifications(manager, 1),
+                    "Unreviewed session remains visible after an ordinary position edit");
+            check(book.remove(asset.key()) && awaitNotifications(manager, 0),
+                    "Deleting the tracked position withdraws the real Android notice");
+            check(PositionSessionNotice.enabled(context) && day.plusDays(2).toString().equals(
+                    PositionSessionNotice.prefs(context).getString("consumed_day", "")),
+                    "Deleting a position does not revoke consent or reset the replay guard");
+            check(book.save(position), "Recreate the synthetic position without replay");
             TwseArchiveJob.collect(context, (url, primary) -> {
                 throw new AssertionError("Duplicate session must not read transport");
             }, later, () -> true);
@@ -4058,11 +4065,28 @@ public final class RuntimeSmoke extends Instrumentation {
             TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
                     header + "1151221" + row, hexFixture('d')), last, () -> true);
             check(awaitNotifications(manager, 1), "Fresh session posts after voluntary re-enable");
-            check(PositionSessionNotice.disable(context) && awaitNotifications(manager, 0),
-                    "Revoking separate review consent removes actual Android notice");
+            var lastHistory = TwseQuoteCache.history(TwseQuoteActivity.cachePrefs(context).getAll()
+                    .get("history:2330"), "2330", day.plusDays(7));
+            var latest = lastHistory.get(lastHistory.size()-1).quote();
+            check(book.refreshTwse(position, latest, hexFixture('d'), last.instant())
+                            && awaitNotifications(manager, 0),
+                    "Explicit association of the same official session dismisses the notice");
+            check(PositionSessionNotice.enabled(context) && day.plusDays(7).toString().equals(
+                    PositionSessionNotice.prefs(context).getString("consumed_day", "")),
+                    "Manual association preserves review consent and deduplication");
+            PositionSessionNotice.afterArchive(context, latest, last.instant(), () -> true);
+            check(manager.getActiveNotifications().length == 0,
+                    "Reviewed session does not replay");
+            check(book.save(position), "Restore older synthetic position for next session");
             var finalDay = java.time.Clock.offset(last, java.time.Duration.ofDays(1));
             TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
                     header + "1151222" + row, hexFixture('e')), finalDay, () -> true);
+            check(awaitNotifications(manager, 1), "Next distinct session remains eligible after manual review");
+            check(PositionSessionNotice.disable(context) && awaitNotifications(manager, 0),
+                    "Revoking separate review consent removes actual Android notice");
+            finalDay = java.time.Clock.offset(finalDay, java.time.Duration.ofDays(1));
+            TwseArchiveJob.collect(context, (url, primary) -> new TwseQuoteActivity.Csv(
+                    header + "1151223" + row, hexFixture('f')), finalDay, () -> true);
             check(manager.getActiveNotifications().length == 0 && position.equals(book.get(asset.key())),
                     "Revocation does not change archive or position");
         } finally {

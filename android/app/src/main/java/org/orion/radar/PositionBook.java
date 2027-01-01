@@ -217,10 +217,15 @@ final class PositionBook {
     }
 
     boolean save(Position position) throws JSONException {
-        if (!preferences.contains(position.asset().key()) && preferences.getAll().size() >= MAX_POSITIONS) {
-            throw new IllegalArgumentException("La limite locale de 100 positions est atteinte.");
+        synchronized (PositionSessionNotice.POSITION_LOCK) {
+            String key = position.asset().key();
+            if (!preferences.contains(key) && preferences.getAll().size() >= MAX_POSITIONS) {
+                throw new IllegalArgumentException("La limite locale de 100 positions est atteinte.");
+            }
+            boolean saved = preferences.edit().putString(key, encode(position).toString()).commit();
+            if (saved) PositionSessionNotice.positionChanged(app, key, position);
+            return saved;
         }
-        return preferences.edit().putString(position.asset().key(), encode(position).toString()).commit();
     }
 
     static boolean eligibleTwseRefresh(Position position) {
@@ -356,7 +361,11 @@ final class PositionBook {
     }
 
     boolean remove(String key) {
-        return preferences.edit().remove(key).commit();
+        synchronized (PositionSessionNotice.POSITION_LOCK) {
+            boolean removed = preferences.edit().remove(key).commit();
+            if (removed) PositionSessionNotice.positionChanged(app, key, null);
+            return removed;
+        }
     }
 
     static BigDecimal decimal(String raw) {
