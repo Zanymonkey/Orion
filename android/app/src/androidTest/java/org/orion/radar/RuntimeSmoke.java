@@ -5379,6 +5379,33 @@ public final class RuntimeSmoke extends Instrumentation {
                 finish(Activity.RESULT_OK, result);
                 return;
             }
+            if ("company-live".equals(runtimePhase)) {
+                // Branch qualification only. The runner supplies a temporary, app-private
+                // copy of the explicitly licensed official endpoint, never a packaged asset.
+                java.io.File file = new java.io.File(getTargetContext().getCacheDir(), "orion-live-company.json");
+                LocalAssetRegistry registry;
+                try (java.io.InputStream input = new java.io.FileInputStream(file)) {
+                    registry = LocalAssetRegistry.read(input);
+                } catch (Exception invalid) {
+                    // Do not leak the response body or any contact fields in CI diagnostics.
+                    throw new AssertionError("Official company JSON rejected by native importer");
+                } finally {
+                    if (file.exists() && !file.delete()) throw new AssertionError("Temporary registry cleanup failed");
+                }
+                check(registry.index().size() > 100 && TwseCompanyRegistry.SOURCE.equals(registry.source()),
+                        "Official company registry coverage and source");
+                var issuer = registry.index().exactEntry("XTAI:1101");
+                check(issuer != null && issuer.reportDate() != null
+                        && TwseCompanyRegistry.fresh(issuer, LocalDate.now(java.time.ZoneId.of("Asia/Taipei")))
+                        && !TwseCompanyRegistry.sector(issuer.industryCode()).isEmpty()
+                        && issuer.isin().isEmpty() && issuer.cik().isEmpty()
+                        && TwseDailyQuote.codeForRegistryKey("XTAI:1101").isEmpty(),
+                        "Official company annotation remains separate from quote eligibility");
+                result.putString("ORION_COMPANY_LIVE_OK", "1");
+                result.putString("ORION_COMPANY_COUNT", Integer.toString(registry.index().size()));
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
             check(runtimePhase == null || "core".equals(runtimePhase) || "research".equals(runtimePhase),
                     "Unknown runtime phase");
             if (!"research".equals(runtimePhase)) {
