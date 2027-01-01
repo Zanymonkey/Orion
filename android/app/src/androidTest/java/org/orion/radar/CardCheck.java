@@ -128,7 +128,7 @@ final class CardCheck {
             LinearLayout candidate = compact(c, "Analyse", false);
             InvestmentCard.analysis(candidate, imported, analysis, day, "Aucune position locale");
             firstRegion(candidate, "ACHAT À ÉTUDIER", "Fixture Cloud", "Numérique et cloud", "Type ?",
-                    "Marché Taïwan", "Tendance haussière", "Clôture du", "Aucune position locale");
+                    "Marché Taïwan", "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale");
             var base = position(day.minusDays(8), 94);
             var held = new PositionBook.Position(new PositionBook.Asset("XTAI:9876", "TWD"),
                     base.quantity(), base.entry(), base.stop(), base.target(), base.quote());
@@ -198,18 +198,18 @@ final class CardCheck {
         var known = new PriceHistory("XTAI:2330", "TWD", adjusted.source(), true,
                 adjusted.bars(), adjusted.sha256(), false);
         InvestmentCard.analysis(candidate, known, analysis, day, "Aucune position locale");
-        firstRegion(candidate, "ACHAT À ÉTUDIER", "TSMC", "Semi-conducteurs",
-                "Tendance haussière", "Clôture du", "Aucune position locale");
+        firstRegion(candidate, "ACHAT À ÉTUDIER", "TSMC", "Action", "Semi-conducteurs", "Asie · Taïwan",
+                "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale");
         LinearLayout unknown = compact(c, "Analyse", false);
         InvestmentCard.analysis(unknown, adjusted, analysis, day, "Aucune position locale");
         firstRegion(unknown, "TEST:AUR", "Nom inconnu", "Type, secteur et région inconnus",
-                "Tendance haussière", "Clôture du", "Aucune position locale");
+                "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale");
         for (boolean pending : new boolean[]{false, true}) {
             LinearLayout stale = compact(c, "Mes positions", true);
             InvestmentCard.position(stale, position(pending ? day : day.minusDays(8), 94), now,
                     pending ? "Révision de séance" : null);
             firstRegion(stale, "À VÉRIFIER", "TEST:NOV",
-                    pending ? "Séance à confirmer" : "Clôture ancienne", "Aucun constat de seuil", "Clôture du");
+                    pending ? "Séance à confirmer" : "Clôture ancienne", "Aucun constat de seuil", "Clôture du", "Suivi local · 10 unités");
             must(!contains(stale, "SORTIE À EXAMINER") && !contains(stale, "OBJECTIF ATTEINT"),
                     "Compact blocked quote never signals an exit");
         }

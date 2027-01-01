@@ -125,9 +125,10 @@ final class InvestmentCard {
         String lead = age < 0 ? "Clôture future. Aucun signal."
                 : !dated ? "Clôture ancienne. Aucun signal actuel."
                 : !eligible ? "Série non ajustée ou inconnue. Aucun plan."
-                : plan != null ? "Tendance haussière · marge suffisante avant résistance."
+                : plan != null ? "Tendance haussière · marge suffisante."
                 : reason(analysis, bars.size());
         add(card, text(c, lead, 14, plan != null ? MINT : AMBER, true), 5);
+        if (plan != null) add(card, text(c, "Risque : stop non garanti.", 13, CORAL, true), 3);
         add(card, text(c, "Clôture du " + last.date() + (history.adjusted() ? " · Ajustée déclarée" : " · Non ajustée ou inconnue"),
                 12, SOFT, false), 4);
         add(card, text(c, tracking, 13, SKY, true), 4);
@@ -190,13 +191,12 @@ final class InvestmentCard {
                 : why;
         add(card, text(c, lead, 14, color, true), 5);
         if (quote != null) add(card, text(c, "Clôture du " + quote.date() + " · Référence locale", 12, SOFT, false), 4);
-        add(card, text(c, "Position locale · " + exact(position.quantity()) + " unités · " + asset.currency(), 13, SKY, true), 4);
+        add(card, text(c, "Suivi local · " + exact(position.quantity()) + " unités · " + asset.currency(), 13, SKY, true), 4);
         if (comparable) {
             add(card, text(c, exact(quote.close()) + " " + asset.currency(), 25, WHITE, true), 12);
             BigDecimal pnl = position.unrealized(now);
             add(card, text(c, pct(quote.close(), position.entry()) + "   ·   " + exact(pnl) + " " + asset.currency() + " hors frais",
                     16, pnl.signum() < 0 ? CORAL : pnl.signum() > 0 ? MINT : WHITE, true), 5);
-            add(card, text(c, "Clôture du " + quote.date() + " · Mise à jour manuelle", 12, SOFT, false), 4);
             PricePlot.thresholds(card, position, color);
         }
         LinearLayout levels = add(card, box(c, true), comparable ? 0 : 14);
