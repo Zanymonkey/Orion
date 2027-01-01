@@ -1,7 +1,29 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:58:51Z",
+  "updated_at": "2027-01-01T00:58:50Z",
   "alerts": [
+    {
+      "id": "2027-01-01-kr-dec-2026-exports-chip-record",
+      "published_at": "2027-01-01T00:00:00Z",
+      "title": "Corée du Sud : record des exportations de puces",
+      "summary": "Les chiffres de décembre 2026 publiés le 1er janvier montrent 141,3 Md USD d’exportations, plus du double sur un an et au-dessus du consensus Reuters de +87,9 %. Les ventes de semi-conducteurs atteignent 74,45 Md USD et l’excédent commercial 61,58 Md USD. La demande liée aux infrastructures IA soutient la filière mémoire et potentiellement les équipementiers. Ce signal agrégé ne garantit pas les bénéfices de chaque société.",
+      "priority": "high",
+      "sources": [
+        "https://en.yna.co.kr/view/AEN20270101001400320?section=economy-finance/economy",
+        "https://www.yna.co.kr/view/AKR20270101023900003",
+        "https://www.chosun.com/english/market-money-en/2027/01/01/BGE3TCJLQBH7JBKVL2VT4I5XDE/",
+        "https://hk.marketscreener.com/news/south-korea-december-exports-103-3-y-y-beats-forecasts-ce7959d9dd8af322",
+        "https://www.investing.com/news/economy-news/south-korea-december-exports-seen-rising-879-as-chip-boom-endures-reuters-poll-5105743",
+        "https://en.yna.co.kr/view/AEN20261227002600320"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Concentration dans les puces mémoire, ralentissement des investissements IA, surcapacités et restrictions commerciales. Vérifier les chiffres définitifs, les prix et volumes mémoire, les commandes d’équipements et les marges. Écart de 0,2 point entre certaines publications sur la croissance totale.",
+      "asset_type": "Actions (exposition sectorielle)",
+      "sector": "Semi-conducteurs",
+      "region": "Asie – Corée du Sud",
+      "upside": "74,45 Md USD de puces exportées en décembre 2026.",
+      "downside": "Les puces représentent 52,7 % des exportations mensuelles."
+    },
     {
       "id": "2026-12-31-elry-s1-resale-dilution",
       "published_at": "2026-12-31T22:27:00Z",
@@ -785,21 +807,6 @@
       ],
       "horizon": "1 à 3 ans",
       "risks": "Montant exact, durée, identité du client, marges et échéancier non précisés. Concentration commerciale et risque d'exécution. Vérifier reconnaissance du CA, rentabilité et carnet de commandes."
-    },
-    {
-      "id": "2026-12-30-snap-teen-safety-multistate-settlement",
-      "published_at": "2026-12-30T14:00:00Z",
-      "title": "Snap : accord judiciaire américain sur la protection des adolescents",
-      "summary": "Accord conclu le 29 décembre et divulgué le 30 décembre à 09 h EST : environ 350 M USD pour les juridictions participantes, jusqu'à 500 M USD si d'autres adhèrent, en huit versements annuels. Des modifications des protections des mineurs et un suivi indépendant sont prévus sur dix ans. La réduction de l'incertitude judiciaire s'accompagne de coûts et d'un risque de modification de l'engagement publicitaire. Signal sectoriel pour Meta, Alphabet et les autres plateformes.",
-      "priority": "high",
-      "ticker": "NYSE:SNAP",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
-        "https://www.stocktitan.net/sec-filings/SNAP/8-k-snap-inc-reports-material-event-519206b7f78d.html",
-        "https://www.boursorama.com/bourse/actualites/la-societe-mere-de-snapchat-conclut-un-accord-avec-des-etats-concernant-des-allegations-d-atteinte-a-la-sante-mentale-des-adolescents-ea02c6c79d7ba1b933f15c90b72cea66"
-      ],
-      "horizon": "1 à 8 ans",
-      "risks": "Approbations judiciaires, adhésion d'autres États, litiges non couverts, coûts de conformité et effets sur l'engagement. Vérifier la provision T4 2026 et l'entrée en vigueur prévue le 1er février 2027. Pas de reconnaissance de responsabilité."
     }
   ]
 }

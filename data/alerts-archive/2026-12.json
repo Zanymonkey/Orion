@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-snap-teen-safety-multistate-settlement",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "Snap : accord judiciaire américain sur la protection des adolescents",
+      "summary": "Accord conclu le 29 décembre et divulgué le 30 décembre à 09 h EST : environ 350 M USD pour les juridictions participantes, jusqu'à 500 M USD si d'autres adhèrent, en huit versements annuels. Des modifications des protections des mineurs et un suivi indépendant sont prévus sur dix ans. La réduction de l'incertitude judiciaire s'accompagne de coûts et d'un risque de modification de l'engagement publicitaire. Signal sectoriel pour Meta, Alphabet et les autres plateformes.",
+      "priority": "high",
+      "ticker": "NYSE:SNAP",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+        "https://www.stocktitan.net/sec-filings/SNAP/8-k-snap-inc-reports-material-event-519206b7f78d.html",
+        "https://www.boursorama.com/bourse/actualites/la-societe-mere-de-snapchat-conclut-un-accord-avec-des-etats-concernant-des-allegations-d-atteinte-a-la-sante-mentale-des-adolescents-ea02c6c79d7ba1b933f15c90b72cea66"
+      ],
+      "horizon": "1 à 8 ans",
+      "risks": "Approbations judiciaires, adhésion d'autres États, litiges non couverts, coûts de conformité et effets sur l'engagement. Vérifier la provision T4 2026 et l'entrée en vigueur prévue le 1er février 2027. Pas de reconnaissance de responsabilité."
+    },
+    {
       "id": "2026-12-30-obai-preferred-placement-reverse-split",
       "published_at": "2026-12-30T13:30:00Z",
       "title": "Our Bond : financement conditionnel et nouveau regroupement d'actions",
