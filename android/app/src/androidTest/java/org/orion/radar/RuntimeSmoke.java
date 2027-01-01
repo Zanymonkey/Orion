@@ -5472,7 +5472,41 @@ public final class RuntimeSmoke extends Instrumentation {
             // legitimately run, so no empty-cache fixture follows this test.
             checkPublicNotifications(getTargetContext());
             Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            activity = startActivitySync(intent);
+            // A missing native Fed job must recover from the actual home lifecycle,
+            // not require opening the radar tab. A synthetic recent reservation
+            // prevents any direct network request even if Android starts the job.
+            var fedPrefs = FedDirect.prefs(getTargetContext());
+            String fedReservation = Instant.now().toString();
+            check(!FedDirect.enabled(fedPrefs.getAll())
+                    && archiveScheduler.getPendingJob(FedDirect.JOB) == null,
+                    "No direct Fed schedule before explicit consent");
+            check(FedDirect.setConsent(fedPrefs, true)
+                    && fedPrefs.edit().putString(FedDirect.ATTEMPT, fedReservation).commit(),
+                    "Seed consent and existing reservation without networking");
+            try {
+                activity = startActivitySync(intent);
+                waitForIdleSync();
+                var fedJob = archiveScheduler.getPendingJob(FedDirect.JOB);
+                check(fedJob != null && fedJob.isPersisted() && fedJob.isPeriodic()
+                        && fedJob.getIntervalMillis() == 3600000L
+                        && fedJob.getNetworkType() == android.app.job.JobInfo.NETWORK_TYPE_ANY
+                        && fedJob.getService().getClassName().equals(FedDirectJob.class.getName()),
+                        "Home restores the independent native Fed schedule");
+                check(FedDirect.restore(getTargetContext())
+                        && archiveScheduler.getAllPendingJobs().stream()
+                        .filter(job -> job.getService().getClassName().equals(FedDirectJob.class.getName())).count() == 1
+                        && fedReservation.equals(fedPrefs.getAll().get(FedDirect.ATTEMPT))
+                        && !fedPrefs.contains(FedDirect.COMPLETED),
+                        "Repeated recovery preserves reservation and never fabricates a completed check");
+                check(FedDirect.setEnabled(getTargetContext(), false)
+                        && !FedDirect.restore(getTargetContext())
+                        && archiveScheduler.getPendingJob(FedDirect.JOB) == null
+                        && fedReservation.equals(fedPrefs.getAll().get(FedDirect.ATTEMPT)),
+                        "Revocation cancels the independent schedule without bypassing the reservation");
+            } finally {
+                FedDirect.setEnabled(getTargetContext(), false);
+                fedPrefs.edit().remove(FedDirect.ATTEMPT).commit();
+            }
             final Activity a = activity;
             check(awaitWidgetProvider(a), "Widget provider not registered after installation");
             final Throwable[] error = {null};
