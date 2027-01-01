@@ -71,6 +71,13 @@ final class LocalAssetIndex {
         return entry.equals(uniqueKeys.get(normalize(key))) ? key : "";
     }
 
+    // Literal qualified key only; normalized matches are not identity evidence.
+    Entry exactEntry(String key) {
+        if (key == null || key.isEmpty()) return null;
+        Entry entry = uniqueKeys.get(normalize(key));
+        return entry != null && key.equals(analysisKey(entry)) ? entry : null;
+    }
+
     int size() { return entries.size(); }
 
     Results search(String query) { return search(query, 0); }

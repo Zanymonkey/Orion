@@ -41,6 +41,7 @@ public final class AssetSearchActivity extends Activity {
     private static final String REGISTRY_PICKER_PENDING = "orion_registry_picker_pending";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private LocalAssetRegistry registry;
+    private final Object companyOwner = new Object();
     private static final long REGISTRY_TIMEOUT_MS = 15_000;
     // Bound blocked file providers across activity recreation; never queue reads.
     private static final ThreadPoolExecutor REGISTRY_READS = new ThreadPoolExecutor(0, 2, 20, TimeUnit.SECONDS,
@@ -125,7 +126,7 @@ public final class AssetSearchActivity extends Activity {
         importCompanies = OrionUi.button(this, "Importer le CSV TWSE des sociétés");
         importCompanies.setOnClickListener(v -> chooseRegistry("text/*"));
         tools.addView(importCompanies);
-        label(tools, "CSV officiel 18419 téléchargé volontairement : secteur et date déclarés, sans cours ni transfert. Type exact du titre et domicile non déduits.");
+        label(tools, "CSV officiel 18419 téléchargé volontairement : secteur et date déclarés, sans cours ni transfert. Les fiches peuvent utiliser ces indications en mémoire tant que cet écran reste ouvert. Type exact du titre et domicile non déduits.");
         cancelRegistry = OrionUi.button(this, "Annuler l’import du registre");
         cancelRegistry.setVisibility(android.view.View.GONE);
         cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
@@ -138,6 +139,7 @@ public final class AssetSearchActivity extends Activity {
         clearRegistry = OrionUi.button(this, "Oublier le registre local");
         clearRegistry.setEnabled(false);
         clearRegistry.setOnClickListener(v -> {
+            LocalAssetRegistry.forgetCompanySession(companyOwner);
             registry = null;
             name.setText("");
             results.removeAllViews();
@@ -320,6 +322,7 @@ public final class AssetSearchActivity extends Activity {
 
     void installRegistry(LocalAssetRegistry loaded) {
         registry = loaded;
+        LocalAssetRegistry.installCompanySession(companyOwner, loaded);
         registryStatus.setText(loaded.description());
         results.removeAllViews();
         setBusy(false);
@@ -422,6 +425,7 @@ public final class AssetSearchActivity extends Activity {
             run.task.cancel(true);
         }
         worker.shutdownNow();
+        LocalAssetRegistry.forgetCompanySession(companyOwner);
         registry = null;
         super.onDestroy();
     }

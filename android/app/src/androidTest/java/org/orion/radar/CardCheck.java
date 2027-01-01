@@ -100,6 +100,69 @@ final class CardCheck {
         }
     }
 
+    private static void checkCompanyCards(Context c, LocalDate day, Instant now,
+                                          PriceHistory adjusted, PriceResearch.Analysis analysis) {
+        LocalDate today = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
+        String stamp = today.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+        String header = "出表日期,公司代號,公司名稱,產業別\n";
+        Object owner = new Object(), other = new Object();
+        try {
+            var registry = TwseCompanyRegistry.read(header + stamp + ",9876,Fixture Cloud,36\n"
+                    + stamp + ",9877,Fixture Unknown,99\n", today);
+            int supported = 0;
+            for (int i = 0; i < 100; i++)
+                if (!TwseCompanyRegistry.sector(String.format(java.util.Locale.ROOT, "%02d", i)).isEmpty()) supported++;
+            must(supported == 33 && TwseCompanyRegistry.sector("35").contains("Énergie")
+                    && TwseCompanyRegistry.sector("36").contains("cloud")
+                    && TwseCompanyRegistry.sector("37").contains("Sport")
+                    && TwseCompanyRegistry.sector("38").contains("Habitat"),
+                    "Official 33-category vocabulary including 2023 additions");
+            LocalAssetRegistry.installCompanySession(owner, registry);
+            must(LocalAssetRegistry.companyFor("XTAI:9876") != null
+                    && LocalAssetRegistry.companyFor("XNYS:9876") == null
+                    && LocalAssetRegistry.companyFor("xtai:9876") == null
+                    && LocalAssetRegistry.companyFor("9876") == null
+                    && TwseDailyQuote.codeForRegistryKey("XTAI:9876").isEmpty(), "Classification exact key, no quote permission");
+            var imported = new PriceHistory("XTAI:9876", "TWD", adjusted.source(), true,
+                    adjusted.bars(), adjusted.sha256(), false);
+            LinearLayout candidate = compact(c, "Analyse", false);
+            InvestmentCard.analysis(candidate, imported, analysis, day, "Aucune position locale");
+            firstRegion(candidate, "ACHAT À ÉTUDIER", "Fixture Cloud", "Numérique et cloud", "Type ?",
+                    "Marché Taïwan", "Tendance haussière", "Clôture du", "Aucune position locale");
+            var base = position(day.minusDays(8), 94);
+            var held = new PositionBook.Position(new PositionBook.Asset("XTAI:9876", "TWD"),
+                    base.quantity(), base.entry(), base.stop(), base.target(), base.quote());
+            LinearLayout blocked = compact(c, "Mes positions", true);
+            InvestmentCard.position(blocked, held, now, "Révision de séance");
+            firstRegion(blocked, "À VÉRIFIER", "Fixture Cloud", "Numérique et cloud", "Séance à confirmer");
+            must(!contains(blocked, "SORTIE À EXAMINER") && !contains(blocked, "OBJECTIF ATTEINT"),
+                    "Imported classification never unlocks a position signal");
+            var unknown = new PriceHistory("XTAI:9877", "TWD", adjusted.source(), true,
+                    adjusted.bars(), adjusted.sha256(), false);
+            LinearLayout missing = compact(c, "Analyse", false);
+            InvestmentCard.analysis(missing, unknown, analysis, day, "Aucune position locale");
+            firstRegion(missing, "Fixture Unknown", "Secteur inconnu", "Tendance haussière");
+            String old = today.minusDays(46).format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+            LocalAssetRegistry.installCompanySession(other,
+                    TwseCompanyRegistry.read(header + old + ",9876,Fixture Cloud,36\n", today));
+            LocalAssetRegistry.forgetCompanySession(owner);
+            LinearLayout stale = compact(c, "Analyse", false);
+            InvestmentCard.analysis(stale, imported, analysis, day, "Aucune position locale");
+            firstRegion(stale, "Nom inconnu", "Secteur non confirmé", "Tendance haussière");
+            must(!contains(stale, "Numérique et cloud"), "Expired classification does not retain sector");
+            LocalAssetRegistry.forgetCompanySession(other);
+            LinearLayout cleared = compact(c, "Analyse", false);
+            InvestmentCard.analysis(cleared, imported, analysis, day, "Aucune position locale");
+            must(contains(cleared, "Type, secteur et région inconnus") && !contains(cleared, "Fixture Cloud"),
+                    "Forgetting registry removes the annotation on render");
+        } catch (java.io.IOException badFixture) {
+            throw new AssertionError("Synthetic company fixture", badFixture);
+        } finally {
+            LocalAssetRegistry.forgetCompanySession(owner);
+            LocalAssetRegistry.forgetCompanySession(other);
+        }
+    }
+
     static void run(Context c) {
         LocalDate day = LocalDate.of(2026, 12, 21);
         Instant now = day.atStartOfDay(ZoneOffset.UTC).toInstant();
@@ -150,6 +213,7 @@ final class CardCheck {
             must(!contains(stale, "SORTIE À EXAMINER") && !contains(stale, "OBJECTIF ATTEINT"),
                     "Compact blocked quote never signals an exit");
         }
+        checkCompanyCards(c, day, now, adjusted, analysis);
         must(AssetProfile.listed("XTAI:2330") != null && AssetProfile.listed("XNYS:2330") == null,
                 "Listing labels must never cross exchanges");
     }

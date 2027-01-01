@@ -56,7 +56,9 @@ final class TwseCompanyRegistry {
         throw new IOException("Date sociétés invalide");
     }
 
-    // Conservative subset of TWSE manual B.12.00, appendix C. Unsupported codes remain unknown.
+    // TWSE manual B.12.00 appendix C; codes 35–38 and the revised category 16 per TWSE notice 2023-05-30.
+    // https://eshop.twse.com.tw/en/news/detail/0000000087e9b84901886ba022c40025
+    // Unknown codes never acquire an inferred classification.
     static String sector(String code) {
         return switch (code) {
             case "01" -> "Ciment";
@@ -71,7 +73,12 @@ final class TwseCompanyRegistry {
             case "11" -> "Caoutchouc";
             case "12" -> "Automobile";
             case "14" -> "Construction";
+            case "15" -> "Transport maritime et transport";
+            case "16" -> "Tourisme et hôtellerie";
             case "17" -> "Finance et assurance";
+            case "18" -> "Commerce et distribution";
+            case "19" -> "Industries diversifiées";
+            case "20" -> "Autres industries";
             case "21" -> "Chimie";
             case "22" -> "Biotechnologie et santé";
             case "23" -> "Pétrole, gaz et électricité";
@@ -83,14 +90,22 @@ final class TwseCompanyRegistry {
             case "29" -> "Distribution électronique";
             case "30" -> "Services informatiques";
             case "31" -> "Autres industries électroniques";
+            case "35" -> "Énergie verte et environnement";
+            case "36" -> "Numérique et cloud";
+            case "37" -> "Sport et loisirs";
+            case "38" -> "Habitat et vie domestique";
             default -> "";
         };
     }
 
-    static String describe(LocalAssetIndex.Entry row, LocalDate today) {
+    static boolean fresh(LocalAssetIndex.Entry row, LocalDate today) {
         long age = ChronoUnit.DAYS.between(row.reportDate(), today);
+        return age >= 0 && age <= 45;
+    }
+
+    static String describe(LocalAssetIndex.Entry row, LocalDate today) {
         String label = sector(row.industryCode());
-        String sector = age < 0 || age > 45 ? "Secteur actuel non confirmé (date hors fenêtre)"
+        String sector = !fresh(row, today) ? "Secteur actuel non confirmé (date hors fenêtre)"
                 : label.isEmpty() ? "Secteur inconnu" : "Secteur déclaré : " + label;
         return sector + (row.industryCode().isEmpty() ? "" : " · code " + row.industryCode())
                 + "\nMarché : Taïwan · Type exact et domicile non vérifiés"

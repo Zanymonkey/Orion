@@ -17,6 +17,35 @@ import org.json.JSONObject;
 record LocalAssetRegistry(LocalAssetIndex index, String source, String updated) {
     private static final int MAX_BYTES = 5_000_000;
 
+    // The most recently selected company registry may annotate cards while its search
+    // screen lives. No Context, Intent extra, preference, file or widget state is kept.
+    private static Object companyOwner;
+    private static LocalAssetRegistry companySession;
+
+    static synchronized void installCompanySession(Object owner, LocalAssetRegistry registry) {
+        if (owner == null || registry == null) throw new IllegalArgumentException("Session de registre invalide");
+        if (TwseCompanyRegistry.SOURCE.equals(registry.source())) {
+            companyOwner = owner;
+            companySession = registry;
+        } else {
+            companyOwner = null;
+            companySession = null;
+        }
+    }
+
+    static synchronized void forgetCompanySession(Object owner) {
+        if (companyOwner == owner) {
+            companyOwner = null;
+            companySession = null;
+        }
+    }
+
+    static synchronized LocalAssetIndex.Entry companyFor(String symbol) {
+        if (companySession == null || symbol == null || !symbol.startsWith("XTAI:")) return null;
+        var entry = companySession.index().exactEntry(symbol);
+        return entry != null && entry.reportDate() != null ? entry : null;
+    }
+
     static LocalAssetRegistry read(InputStream input) throws IOException, JSONException {
         if (input == null) throw new IOException("Registre indisponible");
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
