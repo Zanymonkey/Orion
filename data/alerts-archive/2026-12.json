@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-aimtron-aic-q3-9-1m-orders",
+      "published_at": "2026-12-31T09:11:00Z",
+      "title": "Aimtron Electronics : 9,1 M USD de commandes pour sa filiale américaine",
+      "summary": "Déclaration NSE du 31 décembre : Aimtron International Controls a obtenu environ 9,1 M USD de commandes au T3 FY27, dont deux programmes pluriannuels de fabrication dans la protection électronique des infrastructures et la gestion thermique/HVAC. Le carnet non exécuté dépasse 20 M USD, soit plus d'une année de chiffre d'affaires FY26 de la filiale, avec exécution prévue sur 12 à 18 mois. Cette progression peut soutenir l'utilisation des capacités et les fournisseurs de composants électroniques. Ne pas additionner sans vérification aux autres annonces de commandes du groupe.",
+      "priority": "medium",
+      "ticker": "AIMTRON",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/AIMTRON_31122026144026_Intimation_Business_Update_31-12-2026.pdf",
+        "https://stocgle.com/nse-announcements"
+      ],
+      "horizon": "12 à 24 mois",
+      "risks": "Conversion du carnet en ventes, marges, besoin en fonds de roulement, concentration clients, intégration de l'acquisition et risque de change. Vérifier les livraisons, encaissements et éventuels recouvrements entre annonces."
+    },
+    {
       "id": "2026-12-31-road-king-offshore-restructuring-longstop-jan29",
       "published_at": "2026-12-31T09:03:00Z",
       "title": "Road King Infrastructure : report de la date butoir de restructuration offshore",

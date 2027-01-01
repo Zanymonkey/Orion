@@ -1,7 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:58:52Z",
+  "updated_at": "2027-01-01T13:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-01-vmart-retail-q3-business-update",
+      "published_at": "2027-01-01T13:17:51Z",
+      "title": "V-Mart Retail : chiffre d’affaires trimestriel +27 %",
+      "summary": "Le 1er janvier, V-Mart Retail publie un chiffre d’affaires provisoire de 14,27 Md INR au T3 FY27 (+27 % sur un an), et de 34,69 Md INR sur neuf mois (+23 %). Les ventes à magasins comparables progressent de 9 % sur les T2 et T3 combinés, atténuant l’effet du décalage des fêtes. Le réseau atteint 636 magasins. La croissance organique et l’extension du réseau peuvent soutenir les fournisseurs textiles et la logistique, sous réserve de rentabilité.",
+      "priority": "medium",
+      "ticker": "NSE:VMART",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/VMART_01012027184614_BusinessUpdateQ3FY27.pdf",
+        "https://bazaarwatch.com/announcement/414269/v-mart-retail-limited-updates",
+        "https://downstox.com/announcements"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Chiffre d’affaires provisoire; décalage saisonnier, coûts d’expansion, stocks et marges inconnues. Vérifier les comptes trimestriels et la génération de trésorerie.",
+      "asset_type": "Action",
+      "sector": "Distribution de vêtements",
+      "region": "Inde",
+      "upside": "Ventes à magasins comparables en hausse de 9 % sur les T2 et T3 combinés.",
+      "downside": "Le chiffre d’affaires publié est provisoire et reste soumis à revue des auditeurs."
+    },
     {
       "id": "2027-01-01-rvnl-badnera-revised-contract",
       "published_at": "2027-01-01T12:07:00Z",
@@ -899,20 +919,6 @@
       ],
       "horizon": "3 à 24 mois",
       "risks": "Volumes et impacts financiers non quantifiés, durée des perturbations et prix des approvisionnements alternatifs incertains. Vérifier le calendrier de livraison de QatarEnergy, les capacités de regazéification et les mesures de substitution. Aucune nouvelle décision de frappe militaire n'est déduite."
-    },
-    {
-      "id": "2026-12-31-aimtron-aic-q3-9-1m-orders",
-      "published_at": "2026-12-31T09:11:00Z",
-      "title": "Aimtron Electronics : 9,1 M USD de commandes pour sa filiale américaine",
-      "summary": "Déclaration NSE du 31 décembre : Aimtron International Controls a obtenu environ 9,1 M USD de commandes au T3 FY27, dont deux programmes pluriannuels de fabrication dans la protection électronique des infrastructures et la gestion thermique/HVAC. Le carnet non exécuté dépasse 20 M USD, soit plus d'une année de chiffre d'affaires FY26 de la filiale, avec exécution prévue sur 12 à 18 mois. Cette progression peut soutenir l'utilisation des capacités et les fournisseurs de composants électroniques. Ne pas additionner sans vérification aux autres annonces de commandes du groupe.",
-      "priority": "medium",
-      "ticker": "AIMTRON",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/AIMTRON_31122026144026_Intimation_Business_Update_31-12-2026.pdf",
-        "https://stocgle.com/nse-announcements"
-      ],
-      "horizon": "12 à 24 mois",
-      "risks": "Conversion du carnet en ventes, marges, besoin en fonds de roulement, concentration clients, intégration de l'acquisition et risque de change. Vérifier les livraisons, encaissements et éventuels recouvrements entre annonces."
     }
   ]
 }
