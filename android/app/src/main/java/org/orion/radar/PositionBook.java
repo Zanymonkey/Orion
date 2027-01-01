@@ -256,7 +256,8 @@ final class PositionBook {
 
     static TwseRefreshPolicy.ThresholdDecision unattendedThresholdDecision(Position position, TwseDailyQuote candidate,
             boolean primary, Instant now, TwseRefreshPolicy.VerifiedActions coverage) {
-        if (!eligibleTwseRefresh(position) || candidate == null || !candidate.canAssociate(TwseDailyQuote.marketDate(now)))
+        if (!eligibleTwseRefresh(position) || candidate == null || !"2330".equals(candidate.code())
+                || !candidate.canAssociate(TwseDailyQuote.marketDate(now)))
             return TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE;
         if (!primary || !TwseRefreshPolicy.newer(position.quote().date(), candidate.session(), TwseDailyQuote.marketDate(now)))
             return TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE;

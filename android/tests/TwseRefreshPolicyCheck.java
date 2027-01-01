@@ -28,7 +28,7 @@ final class TwseRefreshPolicyCheck {
         var exDate = LocalDate.of(2026, 12, 10);
         var prior = LocalDate.of(2026, 12, 11);
         var next = LocalDate.of(2026, 12, 14);
-        var coverage = new TwseRefreshPolicy.VerifiedActions(exDate, next, java.util.Collections.singletonList(exDate));
+        var coverage = new TwseRefreshPolicy.VerifiedActions("XTAI:2330", "TWD", exDate, next, java.util.Collections.singletonList(exDate));
         check(decide(prior, next, pre, coverage, true) == TwseRefreshPolicy.ThresholdDecision.REVIEW_CORPORATE_ACTION,
                 "Ex-date after confirmed basis requires review");
         check(decide(prior, next, exDate, coverage, true) == TwseRefreshPolicy.ThresholdDecision.COMPARABLE,
@@ -37,7 +37,7 @@ final class TwseRefreshPolicyCheck {
                 "Basis confirmed after event does not pause twice");
         check(decide(prior, next, pre, null, true) == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN,
                 "Source unavailable is not evidence of no event");
-        var incomplete = new TwseRefreshPolicy.VerifiedActions(prior, next, java.util.Collections.emptyList());
+        var incomplete = new TwseRefreshPolicy.VerifiedActions("XTAI:2330", "TWD", prior, next, java.util.Collections.emptyList());
         check(decide(prior, next, pre, incomplete, true) == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN,
                 "Partial empty feed is not evidence of no event");
         check(decide(prior, next, null, coverage, true) == TwseRefreshPolicy.ThresholdDecision.CONFIRM_BASIS,
@@ -58,11 +58,17 @@ final class TwseRefreshPolicyCheck {
         rejectCoverage(zero, next, java.util.List.of());
         rejectCoverage(pre, far, java.util.List.of());
         rejectCoverage(pre, next, java.util.List.of(zero));
-        System.out.println("TWSE refresh policy: 30 checks passed");
+        var otherSecurity = new TwseRefreshPolicy.VerifiedActions("XTAI:2317", "TWD", exDate, next, java.util.List.of());
+        check(decide(prior, next, pre, otherSecurity, true) == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN,
+                "Empty coverage for another security must not authorize a threshold");
+        var otherCurrency = new TwseRefreshPolicy.VerifiedActions("XTAI:2330", "USD", exDate, next, java.util.List.of());
+        check(decide(prior, next, pre, otherCurrency, true) == TwseRefreshPolicy.ThresholdDecision.COVERAGE_UNKNOWN,
+                "Coverage in another currency must not authorize a threshold");
+        System.out.println("TWSE refresh policy: 32 checks passed");
     }
     private static void rejectCoverage(LocalDate from, LocalDate through, java.util.List<LocalDate> events) {
         try {
-            new TwseRefreshPolicy.VerifiedActions(from, through, events);
+            new TwseRefreshPolicy.VerifiedActions("XTAI:2330", "TWD", from, through, events);
             throw new AssertionError("Invalid coverage accepted");
         } catch (IllegalArgumentException expected) { }
     }

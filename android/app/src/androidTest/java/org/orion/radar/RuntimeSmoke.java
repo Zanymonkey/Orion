@@ -2821,7 +2821,7 @@ public final class RuntimeSmoke extends Instrumentation {
                 new BigDecimal("90"), new BigDecimal("120"), prior);
         TwseDailyQuote incoming = new TwseDailyQuote("2330", next, entry, entry,
                 new BigDecimal("80"), new BigDecimal("85"), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
-        var coverage = new TwseRefreshPolicy.VerifiedActions(ex, next, java.util.Collections.singletonList(ex));
+        var coverage = new TwseRefreshPolicy.VerifiedActions("XTAI:2330", "TWD", ex, next, java.util.Collections.singletonList(ex));
         PositionBook book = new PositionBook(context);
         try {
             check(book.save(old) && book.get(asset.key()).twseBasisSession() == null, "Legacy position is unconfirmed");
@@ -2842,6 +2842,13 @@ public final class RuntimeSmoke extends Instrumentation {
                     new BigDecimal("80"), new BigDecimal("85"));
             check(PositionBook.unattendedThresholdDecision(confirmed, unknown, true, atNoonUtc(next), coverage)
                     == TwseRefreshPolicy.ThresholdDecision.COMPARISON_UNKNOWN, "Unknown marker cannot authorize a threshold");
+            TwseDailyQuote other = new TwseDailyQuote("2317", next, entry, entry,
+                    new BigDecimal("80"), new BigDecimal("85"), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
+            var emptyCoverage = new TwseRefreshPolicy.VerifiedActions("XTAI:2330", "TWD", ex, next, java.util.List.of());
+            check(PositionBook.unattendedThresholdDecision(confirmed, other, true, atNoonUtc(next), emptyCoverage)
+                    == TwseRefreshPolicy.ThresholdDecision.NOT_ELIGIBLE, "Another security cannot supply a position quote");
+            check(PositionBook.unattendedThresholdDecision(confirmed, incoming, true, atNoonUtc(next), emptyCoverage)
+                    == TwseRefreshPolicy.ThresholdDecision.COMPARABLE, "Synthetic complete coverage retains positive control");
             check(book.get(asset.key()).equals(confirmed), "Threshold eligibility does not change the position");
             check(book.refreshTwse(confirmed, flagged, hexFixture('b'), atNoonUtc(next)), "Manual refresh stays available");
             PositionBook.Position stored = book.get(asset.key());
