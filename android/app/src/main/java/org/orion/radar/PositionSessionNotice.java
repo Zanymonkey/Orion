@@ -19,6 +19,9 @@ final class PositionSessionNotice {
     private static final String CHANNEL = "orion_position_review";
     private static final int NOTICE = 1055;
     private static final String CURSOR = "consumed_day";
+    // Serializes the position snapshot and submission against local position writes.
+    // Always acquired after the archive lock, never the other way round.
+    static final Object POSITION_LOCK = new Object();
     private PositionSessionNotice() {}
 
     static SharedPreferences prefs(Context c) {
@@ -60,10 +63,33 @@ final class PositionSessionNotice {
     // Collection consent is independent from review consent. A withdrawal must
     // remove the visible notification without resetting the deduplication cursor.
     static void cancelForCollectionWithdrawal(Context c) {
+        cancelNotice(c);
+    }
+
+    private static void cancelNotice(Context c) {
         try {
             NotificationManager manager = c.getSystemService(NotificationManager.class);
             if (manager != null) manager.cancel(NOTICE);
         } catch (RuntimeException unavailable) { /* no further delivery without collection consent */ }
+    }
+
+    // Called only after a committed local write, while holding POSITION_LOCK.
+    // A deleted/incompatible position or a reconciled session no longer needs
+    // this notice. Keep the consent and cursor, even when the notice is removed.
+    static void positionChanged(Context c, String key, PositionBook.Position position) {
+        if (!"XTAI:2330 TWD".equals(key)) return;
+        try {
+            if (!PositionBook.eligibleTwseRefresh(position)) {
+                cancelNotice(c);
+                return;
+            }
+            var associated = position.quote();
+            LocalDate consumed = cursor(c, associated.date());
+            if (consumed == null) return;
+            Object archive = TwseQuoteActivity.cachePrefs(c).getAll().get("history:2330");
+            if (TwseQuoteCache.reviewSession(archive, associated.date(), associated.close(),
+                    associated.comparison(), associated.date()) == null) cancelNotice(c);
+        } catch (RuntimeException unavailable) { /* do not dismiss a review on ambiguous data */ }
     }
 
     static String status(Context c) {
@@ -109,11 +135,13 @@ final class PositionSessionNotice {
                         || !today.equals(quote.session()) || !today.isAfter(consumed)) return;
                 // This source is descriptive. Read the eligible position only; never
                 // compare prices or change quantity, associated quote, basis or thresholds.
-                PositionBook.Position position = new PositionBook(c).get("XTAI:2330 TWD");
-                if (!PositionBook.eligibleTwseRefresh(position) || !position.quote().date().isBefore(today)) return;
-                if (!current.getAsBoolean() || !prefs(c).edit().putString(CURSOR, today.toString()).commit()) return;
-                if (current.getAsBoolean()) deliver.run();
-                // Commit before delivery: a killed process or denied notification never replays.
+                synchronized (POSITION_LOCK) {
+                    PositionBook.Position position = new PositionBook(c).get("XTAI:2330 TWD");
+                    if (!PositionBook.eligibleTwseRefresh(position) || !position.quote().date().isBefore(today)) return;
+                    if (!current.getAsBoolean() || !prefs(c).edit().putString(CURSOR, today.toString()).commit()) return;
+                    if (current.getAsBoolean()) deliver.run();
+                    // Commit before delivery: a killed process or denied notification never replays.
+                }
             } catch (Exception unavailable) { /* Fail closed; archive and other sources remain independent. */ }
         }
     }
