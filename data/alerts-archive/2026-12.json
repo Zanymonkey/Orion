@@ -2,6 +2,20 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-us-mtnb-private-placement-initial-close",
+      "published_at": "2026-12-31T13:00:00Z",
+      "title": "Matinas BioPharma : première tranche de financement de 4 M USD réalisée",
+      "summary": "Le 31 décembre à 8 h ET, Matinas confirme la réalisation de la première tranche du placement privé annoncé le 23 décembre : environ 4 M USD bruts contre 3 322 255 actions ordinaires. La tranche supplémentaire de 1,5 M USD en actions préférentielles convertibles reste conditionnelle pour janvier 2027. Renforcement de la liquidité, mais dilution et ajustements antidilutifs prévus sur certains titres existants. La cession envisagée à Azurity reste soumise à conditions.",
+      "priority": "medium",
+      "ticker": "NYSE American:MTNB",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428825/32419/en/matinas-biopharma-announces-initial-closing-of-5-5-million-private-placement.html",
+        "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/487/matinas-biopharma-announces-execution-of-securities"
+      ],
+      "horizon": "3 à 18 mois",
+      "risks": "Dilution, consommation de trésorerie, maintien de la cotation et réalisation incertaine de la seconde tranche et de la cession. Vérifier trésorerie nette, structure du capital après conversion et approbation des actionnaires. Ne pas compter les 5,5 M USD comme encaissés."
+    },
+    {
       "id": "2026-12-31-us-slxn-sil204-first-cohort-dosed",
       "published_at": "2026-12-31T13:00:00Z",
       "title": "Silexion Therapeutics : première cohorte de SIL204 entièrement traitée",

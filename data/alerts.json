@@ -1,7 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:58:50Z",
+  "updated_at": "2027-01-01T19:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-01-stylebaaza-high-spirit-spa",
+      "published_at": "2027-01-01T18:15:58Z",
+      "title": "Baazar Style : acquisition de High Spirit pour 4 Md INR",
+      "summary": "Le 1er janvier 2027, Baazar Style Retail annonce un accord ferme pour acquérir 100 % de High Spirit Commercial Ventures, fabricant et distributeur de sacs et accessoires, pour 4 Md INR : 2,748 Md INR en actions nouvelles (4,8 millions de titres) et 1,252 Md INR en numéraire. L’intégration de la fabrication pourrait améliorer la maîtrise des approvisionnements et des marges. La réalisation reste conditionnelle.",
+      "priority": "medium",
+      "ticker": "NSE:STYLEBAAZA",
+      "sources": [
+        "https://bazaarwatch.com/announcement/414374/baazar-style-retail-ltd-pursuant-to-regulation-30-read-with-schedule-iii-of-the-sebi-listing-obligat",
+        "https://alfafinder.com/filings/baazar-style-retail/2027-01-01-acquisition-4lcubskk/",
+        "https://www.bsenexus.in/announcements"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Dilution, décaissement, intégration et autorisations. Vérifier le vote prévu le 3 février 2027, la rentabilité de la cible et la réalisation effective. Dépôt BSE à 19 h 15 min 58 s (Paris) ; PDF original inaccessible, texte réglementaire reproduit et source concordante consultés.",
+      "asset_type": "Action",
+      "sector": "Distribution et fabrication de maroquinerie",
+      "region": "Inde",
+      "upside": "Accord signé pour acquérir la totalité d’un fabricant et distributeur de sacs.",
+      "downside": "Paiement de 1,252 Md INR en espèces et émission de 4,8 millions d’actions."
+    },
     {
       "id": "2027-01-01-tvsscs-gst-three-orders",
       "published_at": "2027-01-01T16:03:00Z",
@@ -935,20 +955,6 @@
       ],
       "horizon": "3 à 24 mois",
       "risks": "Retard de remise en service, pertes de production transitoires, rendement et coûts de transfert. Vérifier qualification des lignes, volumes, utilisation et économies effectivement réalisées."
-    },
-    {
-      "id": "2026-12-31-us-mtnb-private-placement-initial-close",
-      "published_at": "2026-12-31T13:00:00Z",
-      "title": "Matinas BioPharma : première tranche de financement de 4 M USD réalisée",
-      "summary": "Le 31 décembre à 8 h ET, Matinas confirme la réalisation de la première tranche du placement privé annoncé le 23 décembre : environ 4 M USD bruts contre 3 322 255 actions ordinaires. La tranche supplémentaire de 1,5 M USD en actions préférentielles convertibles reste conditionnelle pour janvier 2027. Renforcement de la liquidité, mais dilution et ajustements antidilutifs prévus sur certains titres existants. La cession envisagée à Azurity reste soumise à conditions.",
-      "priority": "medium",
-      "ticker": "NYSE American:MTNB",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/31/3428825/32419/en/matinas-biopharma-announces-initial-closing-of-5-5-million-private-placement.html",
-        "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/487/matinas-biopharma-announces-execution-of-securities"
-      ],
-      "horizon": "3 à 18 mois",
-      "risks": "Dilution, consommation de trésorerie, maintien de la cotation et réalisation incertaine de la seconde tranche et de la cession. Vérifier trésorerie nette, structure du capital après conversion et approbation des actionnaires. Ne pas compter les 5,5 M USD comme encaissés."
     }
   ]
 }
