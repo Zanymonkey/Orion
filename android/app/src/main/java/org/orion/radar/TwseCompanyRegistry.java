@@ -17,6 +17,37 @@ final class TwseCompanyRegistry {
     static final String ATTRIBUTION = "Taiwan Stock Exchange / Securities and Futures Bureau — Basic information of listed companies (18419). "
             + "Source publique sous Open Government Data License v1.0 : https://data.gov.tw/license. "
             + "Fichier importé non authentifié ; libellés sectoriels traduits par ORION.";
+    static final String TPEX_SOURCE = "TPEx 25036 · fichier local, provenance déclarée · https://data.gov.tw/dataset/25036";
+    static final String TPEX_ATTRIBUTION = "Taipei Exchange / Securities and Futures Bureau — Basic information of OTC-listed companies (25036). "
+            + "Source publique sous Open Government Data License v1.0 : https://data.gov.tw/license. "
+            + "Fichier importé non authentifié ; libellés sectoriels traduits par ORION.";
+    private static final String LISTED = "上市日期", OTC = "上櫃日期";
+
+    // The catalogues have the same four common fields. Their distinct listing-date
+    // columns identify the *declared* market; never infer it from a ticker or filename.
+    private enum Feed {
+        TWSE("XTAI", SOURCE), TPEX("ROCO", TPEX_SOURCE);
+        final String market, source;
+        Feed(String market, String source) { this.market = market; this.source = source; }
+    }
+
+    private static Feed feed(boolean listed, boolean otc) throws IOException {
+        if (listed == otc) throw new IOException("Marché du registre ambigu : colonne de cotation unique requise");
+        return listed ? Feed.TWSE : Feed.TPEX;
+    }
+
+    static String marketFor(String source) {
+        return SOURCE.equals(source) ? "XTAI" : TPEX_SOURCE.equals(source) ? "ROCO" : "";
+    }
+
+    static String attributionFor(String source) {
+        return SOURCE.equals(source) ? ATTRIBUTION : TPEX_SOURCE.equals(source) ? TPEX_ATTRIBUTION : "";
+    }
+
+    static String marketLabel(LocalAssetIndex.Entry row) {
+        return "ROCO".equals(row.market()) ? "Marché TPEx · Taïwan" : "Marché Taïwan";
+    }
+
     private static final String[] REQUIRED = {"出表日期", "公司代號", "公司名稱", "產業別"};
 
     static LocalAssetRegistry read(String csv, LocalDate today) throws IOException {
@@ -29,7 +60,7 @@ final class TwseCompanyRegistry {
             columns[i] = header.indexOf(REQUIRED[i]);
             if (columns[i] < 0) throw new IOException("Schéma sociétés inconnu");
         }
-        Snapshot snapshot = new Snapshot(today);
+        Snapshot snapshot = new Snapshot(today, feed(header.contains(LISTED), header.contains(OTC)));
         for (List<String> row; (row = cursor.next()) != null;) {
             if (Thread.currentThread().isInterrupted()) throw new IOException("Import interrompu");
             if (row.size() == 1 && row.get(0).isEmpty()) continue;
@@ -47,10 +78,14 @@ final class TwseCompanyRegistry {
         if (!(value instanceof JSONArray array) || tokener.nextClean() != 0
                 || array.length() == 0 || array.length() > LocalAssetIndex.MAX_ENTRIES)
             throw new IOException("Registre sociétés JSON invalide");
-        Snapshot snapshot = new Snapshot(today);
+        Snapshot snapshot = new Snapshot(today, Feed.TWSE);
         for (int i = 0; i < array.length(); i++) {
             if (Thread.currentThread().isInterrupted()) throw new IOException("Import interrompu");
             JSONObject row = array.getJSONObject(i);
+            // Only the TWSE OpenAPI JSON is qualified. TPEx currently accepts its
+            // separate, verified CSV format; mixed/missing market markers fail closed.
+            if (feed(row.has(LISTED), row.has(OTC)) != Feed.TWSE)
+                throw new IOException("Registre TPEx : choisir le CSV officiel 25036");
             snapshot.add(field(row, REQUIRED[0]), field(row, REQUIRED[1]),
                     field(row, REQUIRED[2]), field(row, REQUIRED[3]));
         }
@@ -64,10 +99,11 @@ final class TwseCompanyRegistry {
 
     private static final class Snapshot {
         private final LocalDate today;
+        private final Feed feed;
         private final List<LocalAssetIndex.Entry> entries = new ArrayList<>();
         private final HashSet<String> seen = new HashSet<>();
         private LocalDate report;
-        Snapshot(LocalDate today) { this.today = today; }
+        Snapshot(LocalDate today, Feed feed) { this.today = today; this.feed = feed; }
 
         void add(String rawDate, String code, String name, String industry) throws IOException {
             LocalDate day = reportDate(rawDate);
@@ -78,12 +114,12 @@ final class TwseCompanyRegistry {
                     || (!industry.isEmpty() && !industry.matches("[0-9]{2}")))
                 throw new IOException("Identité, date ou secteur sociétés invalide");
             report = day;
-            entries.add(new LocalAssetIndex.Entry(name, code, "XTAI", "", "", industry, day));
+            entries.add(new LocalAssetIndex.Entry(name, code, feed.market, "", "", industry, day));
         }
 
         LocalAssetRegistry finish() throws IOException {
             if (entries.isEmpty()) throw new IOException("Registre sociétés vide");
-            return new LocalAssetRegistry(new LocalAssetIndex(entries), SOURCE, "");
+            return new LocalAssetRegistry(new LocalAssetIndex(entries), feed.source, "");
         }
     }
 
@@ -141,18 +177,35 @@ final class TwseCompanyRegistry {
         };
     }
 
+    // TPEx Main Board Stock IP Feed Specification V.12.19, Appendix C.
+    // Codes 32/33 are specific to this venue; 80 is not an issuer sector.
+    static String sector(LocalAssetIndex.Entry row) {
+        if (!"ROCO".equals(row.market())) return "XTAI".equals(row.market()) ? sector(row.industryCode()) : "";
+        return switch (row.industryCode()) {
+            case "32" -> "Industries culturelles";
+            case "33" -> "Technologies agricoles";
+            case "15" -> "Transport maritime";
+            case "17" -> "Finance";
+            case "02", "03", "04", "05", "06", "08", "10", "11", "14", "16", "20",
+                    "21", "22", "23", "24", "25", "26", "27", "28", "29", "30",
+                    "31", "35", "36", "37", "38" -> sector(row.industryCode());
+            default -> "";
+        };
+    }
+
     static boolean fresh(LocalAssetIndex.Entry row, LocalDate today) {
         long age = ChronoUnit.DAYS.between(row.reportDate(), today);
         return age >= 0 && age <= 45;
     }
 
     static String describe(LocalAssetIndex.Entry row, LocalDate today) {
-        String label = sector(row.industryCode());
+        String label = sector(row);
         String sector = !fresh(row, today) ? "Secteur actuel non confirmé (date hors fenêtre)"
                 : label.isEmpty() ? "Secteur inconnu" : "Secteur déclaré : " + label;
         return sector + (row.industryCode().isEmpty() ? "" : " · code " + row.industryCode())
-                + "\nMarché : Taïwan · Type exact et domicile non vérifiés"
-                + "\nRegistre 18419 déclaré du " + row.reportDate() + "\n" + ATTRIBUTION;
+                + "\n" + marketLabel(row) + " · Type exact et domicile non vérifiés"
+                + "\nRegistre " + ("ROCO".equals(row.market()) ? "25036" : "18419") + " déclaré du "
+                + row.reportDate() + "\n" + ("ROCO".equals(row.market()) ? TPEX_ATTRIBUTION : ATTRIBUTION);
     }
 
     // Strict RFC-style CSV cells. Input size is bounded by the existing local registry reader.

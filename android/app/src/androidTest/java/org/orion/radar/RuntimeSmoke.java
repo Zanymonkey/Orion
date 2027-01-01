@@ -1593,9 +1593,9 @@ public final class RuntimeSmoke extends Instrumentation {
     private static void checkLocalRegistry() throws Exception {
         LocalDate report = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
         String stamp = report.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
-        String header = "出表日期,公司代號,公司名稱,產業別,電子郵件信箱\n";
-        String companies = header + stamp + ",4567,Fixture industrie,24,private@example.invalid\n"
-                + stamp + ",4568,Fixture inconnue,99,private@example.invalid\n";
+        String header = "出表日期,公司代號,公司名稱,產業別,上市日期,電子郵件信箱\n";
+        String companies = header + stamp + ",4567,Fixture industrie,24,20200101,private@example.invalid\n"
+                + stamp + ",4568,Fixture inconnue,99,20200101,private@example.invalid\n";
         LocalAssetRegistry companyRegistry = LocalAssetRegistry.read(new ByteArrayInputStream(
                 companies.getBytes(StandardCharsets.UTF_8)));
         var company = companyRegistry.index().search("XTAI:4567").entries().get(0);
@@ -1607,19 +1607,45 @@ public final class RuntimeSmoke extends Instrumentation {
                 && companyRegistry.index().analysisKey(company).equals("XTAI:4567")
                 && TwseDailyQuote.codeForRegistryKey("XTAI:4567").isEmpty(),
                 "Company import discards contacts and creates no quote route");
-        for (String invalidCompanies : new String[]{companies + stamp + ",4567,Duplicate,24,\n",
-                header + stamp + ",4567,Fixture,xx,\n", header + "20991231,4567,Fixture,24,\n"}) {
+        for (String invalidCompanies : new String[]{companies + stamp + ",4567,Duplicate,24,20200101,\n",
+                header + stamp + ",4567,Fixture,xx,20200101,\n", header + "20991231,4567,Fixture,24,20200101,\n"}) {
             boolean refused = false;
             try { LocalAssetRegistry.read(new ByteArrayInputStream(invalidCompanies.getBytes(StandardCharsets.UTF_8))); }
             catch (java.io.IOException | IllegalArgumentException expected) { refused = true; }
             check(refused, "Malformed company snapshot rejected");
         }
-        // Synthetic fixture matching the four official JSON field names and ROC report date.
+        // A shared header alone is not evidence of which exchange declared the row.
+        String otcCompanies = companies.replace("上市日期", "上櫃日期")
+                .replace("Fixture industrie,24", "Fixture culture,32");
+        LocalAssetRegistry tpex = LocalAssetRegistry.read(new ByteArrayInputStream(
+                otcCompanies.getBytes(StandardCharsets.UTF_8)));
+        var otcCompany = tpex.index().exactEntry("ROCO:4567");
+        check(otcCompany != null && tpex.index().exactEntry("XTAI:4567") == null
+                && companyRegistry.index().exactEntry("ROCO:4567") == null
+                && tpex.classification(otcCompany, report).contains("Industries culturelles")
+                && tpex.classification(company, report).isEmpty()
+                && companyRegistry.classification(otcCompany, report).isEmpty()
+                && tpex.description().contains("25036")
+                && TwseDailyQuote.codeForRegistryKey("ROCO:4567").isEmpty(),
+                "TPEx uses its own exact market, attribution and sector vocabulary, not TWSE quotes");
+        var bothMarkets = new LocalAssetIndex(java.util.List.of(company, otcCompany));
+        check(bothMarkets.search("4567").total() == 2
+                && bothMarkets.exactEntry("XTAI:4567").equals(company)
+                && bothMarkets.exactEntry("ROCO:4567").equals(otcCompany),
+                "A numeric collision remains two distinct market-qualified identities");
+        for (String ambiguous : new String[]{companies.replace("上市日期", "date"),
+                companies.replace("上市日期", "上市日期,上櫃日期").replace("20200101,", "20200101,20200101,")}) {
+            boolean refused = false;
+            try { LocalAssetRegistry.read(new ByteArrayInputStream(ambiguous.getBytes(StandardCharsets.UTF_8))); }
+            catch (java.io.IOException expected) { refused = true; }
+            check(refused, "Company CSV needs exactly one market marker");
+        }
+        // Synthetic fixture matching official JSON field names including the listing marker and ROC report date.
         String roc = String.format(java.util.Locale.ROOT, "%03d%02d%02d",
                 report.getYear() - 1911, report.getMonthValue(), report.getDayOfMonth());
         String jsonRow = "{\"出表日期\":\"" + roc
                 + "\",\"公司代號\":\"4567\",\"公司名稱\":\"Fixture industrie\",\"產業別\":\"24\","
-                + "\"電子郵件信箱\":\"private@example.invalid\"}";
+                + "\"上市日期\":\"20200101\",\"電子郵件信箱\":\"private@example.invalid\"}";
         LocalAssetRegistry jsonCompanies = LocalAssetRegistry.read(new ByteArrayInputStream(
                 ("[" + jsonRow + "]").getBytes(StandardCharsets.UTF_8)));
         var jsonCompany = jsonCompanies.index().exactEntry("XTAI:4567");
@@ -1632,6 +1658,10 @@ public final class RuntimeSmoke extends Instrumentation {
                 "[" + jsonRow.replace("\"4567\"", "4567") + "]",
                 "[" + jsonRow.replace(roc, "20991231") + "]",
                 "[" + jsonRow.replace("\"24\"", "null") + "]",
+                "[" + jsonRow.replace("上市日期", "上櫃日期") + "]",
+                "[" + jsonRow.replace("上市日期", "date") + "]",
+                "[" + jsonRow.replace("\"上市日期\"", "\"上櫃日期\":\"20200101\",\"上市日期\"") + "]",
+                "[" + jsonRow + "," + jsonRow.replace("上市日期", "上櫃日期").replace("4567", "4569") + "]",
                 "[" + jsonRow + "] trailing"}) {
             boolean refused = false;
             try { LocalAssetRegistry.read(new ByteArrayInputStream(invalidJson.getBytes(StandardCharsets.UTF_8))); }

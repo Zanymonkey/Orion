@@ -49,12 +49,12 @@ record AssetProfile(String name, String kind, String sector, String region) {
             if (company != null && !hasPersonalLabels) {
                 var today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
                 boolean fresh = TwseCompanyRegistry.fresh(company, today);
-                String sector = TwseCompanyRegistry.sector(company.industryCode());
+                String sector = TwseCompanyRegistry.sector(company);
                 String declaredSector = !fresh ? "Secteur non confirmé"
                         : sector.isEmpty() ? "Secteur inconnu" : sector + " (décl.)";
                 title.setText(fresh ? WidgetStatus.clean(company.name(), 24) + " · " + symbol
                         : symbol + " · Nom inconnu");
-                metadata.setText("Type ? / " + declaredSector + "\nMarché Taïwan · Registre déclaré " + company.reportDate());
+                metadata.setText("Type ? / " + declaredSector + "\n" + TwseCompanyRegistry.marketLabel(company) + " · Registre déclaré " + company.reportDate());
                 metadata.setTextColor(OrionUi.MINT);
                 return;
             }

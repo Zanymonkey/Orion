@@ -123,10 +123,10 @@ public final class AssetSearchActivity extends Activity {
         importRegistry = OrionUi.button(this, "Importer un registre local");
         importRegistry.setOnClickListener(v -> chooseRegistry());
         tools.addView(importRegistry);
-        importCompanies = OrionUi.button(this, "Importer le CSV TWSE des sociétés");
+        importCompanies = OrionUi.button(this, "Importer le CSV TWSE ou TPEx des sociétés");
         importCompanies.setOnClickListener(v -> chooseRegistry("text/*"));
         tools.addView(importCompanies);
-        label(tools, "Registre 18419 : importer le CSV officiel ou choisir le bouton registre local pour le JSON de l’OpenAPI TWSE (https://openapi.twse.com.tw/v1/opendata/t187ap03_L). Téléchargement volontaire uniquement. Secteur et date déclarés, sans cours ni transfert. Les fiches utilisent ces indications en mémoire tant que cet écran reste ouvert. Type exact du titre et domicile non déduits.");
+        label(tools, "Registres officiels : TWSE 18419 (https://data.gov.tw/dataset/18419) ou TPEx 25036 (https://data.gov.tw/dataset/25036) en CSV. Le bouton registre local accepte aussi le JSON de l’OpenAPI TWSE (https://openapi.twse.com.tw/v1/opendata/t187ap03_L). Marché détecté par la colonne officielle de cotation, pas par le nom du fichier. Téléchargement volontaire uniquement. Secteur et date déclarés, sans cours ni transfert. Les fiches utilisent ces indications en mémoire tant que cet écran reste ouvert. Type exact du titre et domicile non déduits.");
         cancelRegistry = OrionUi.button(this, "Annuler l’import du registre");
         cancelRegistry.setVisibility(android.view.View.GONE);
         cancelRegistry.setOnClickListener(v -> cancelRegistry("Import du registre annulé."));
