@@ -3999,6 +3999,11 @@ public final class RuntimeSmoke extends Instrumentation {
             check(awaitNotifications(manager, 1), "Recovery posts an actual Android local review notice");
             var delivered = manager.getActiveNotifications()[0];
             var notice = delivered.getNotification();
+            check(notice.getTimeoutAfter() == java.time.Duration.ofHours(8).toMillis(),
+                    "Real Android review notice expires at the next Taipei midnight");
+            check(PositionSessionNotice.sessionNoticeLifetime(Instant.parse("2026-12-16T15:59:59Z")) == 1_000L
+                    && PositionSessionNotice.sessionNoticeLifetime(Instant.parse("2026-12-16T16:00:00Z")) == 86_400_000L,
+                    "Review notice expiry follows Taipei day rather than device or UTC midnight");
             check("orion_position_review".equals(notice.getChannelId())
                     && notice.visibility == android.app.Notification.VISIBILITY_SECRET
                     && notice.publicVersion == null && notice.contentIntent != null
