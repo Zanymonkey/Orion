@@ -2,6 +2,49 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-30-eia-crude-distillates-inventory-build",
+      "published_at": "2026-12-30T15:30:00Z",
+      "title": "Pétrole : accumulation des stocks américains et faiblesse de la demande de distillats",
+      "summary": "Rapport EIA du 30 décembre à 10 h 30 EST, semaine close le 25 décembre : stocks commerciaux de brut +5,0 millions de barils à 428,3 millions (1 % au-dessus de la moyenne quinquennale); distillats +4,4 millions, huitième hausse hebdomadaire consécutive, à 119,4 millions (1 % sous la moyenne quinquennale). Le volume de distillats fourni sur quatre semaines baisse de 7 % sur un an, essence -1,4 %, produits totaux +0,8 %. Signal de détente potentielle sur les marges des producteurs et les coûts des consommateurs industriels, à confronter à l'offre mondiale et aux tensions logistiques.",
+      "priority": "medium",
+      "sources": [
+        "https://www.eia.gov/petroleum/supply/weekly/",
+        "https://ca.marketscreener.com/news/u-s-crude-oil-stockpiles-post-large-weekly-increase-ce7959d8d089f72c",
+        "https://www.investing.com/news/economy-news/eia-us-crude-stocks-rise-gasoline-inventories-fall-5107576"
+      ],
+      "horizon": "3 à 12 mois",
+      "risks": "Saisonnalité des fêtes, flux d'import-export, stocks stratégiques distincts, risques géopolitiques sur le transport et décisions OPEP+. Une semaine ne prouve pas une surabondance durable; vérifier les prochaines données EIA et les bilans mondiaux."
+    },
+    {
+      "id": "2026-12-30-clro-vani-cortigent-merger-deadline-extension",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "ClearOne / Vivani : prolongation unique du délai de fusion Cortigent",
+      "summary": "Le 30 décembre à 09 h EST, ClearOne et Vivani divulguent l'exercice le 23 décembre de la prolongation contractuelle unique de 30 jours, du 28 décembre 2026 au 27 janvier 2027. La fusion transformerait ClearOne, dont l'activité résiduelle est limitée, en société de neurotechnologie Cortigent. La prolongation préserve l'opération mais ne résout pas le risque de financement ni de cotation.",
+      "priority": "medium",
+      "ticker": "NASDAQ:CLRO / NASDAQ:VANI",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/840715/000175392626002528/clro-20261230.htm",
+        "https://www.stocktitan.net/news/CLRO/clear-one-and-vivani-medical-extend-merger-agreement-for-bmnh6s0x5nob.html"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Risque de rupture de l'accord, financement, dilution, validation de l'enregistrement SEC et de la cotation Nasdaq, continuité d'exploitation de ClearOne, développement clinique et autorisations des dispositifs. Vérifier les conditions de clôture avant le 27 janvier 2027."
+    },
+    {
+      "id": "2026-12-30-rdcm-north-america-multiyear-5g-contract",
+      "published_at": "2026-12-30T14:00:00Z",
+      "title": "RADCOM : contrat pluriannuel significatif avec un opérateur nord-américain",
+      "summary": "Le 6-K divulgué à 09 h EST annonce un contrat pluriannuel d'un montant dans le bas de la fourchette à huit chiffres en USD pour développer les fonctions logicielles de RADCOM ACE, au service des réseaux 4G et 5G d'un client existant. Le CA prévisionnel 2026 publié en novembre était de 57 à 63 M USD ; le contrat renforce la visibilité mais n'est pas un revenu annuel. Signal de demande pour les logiciels de supervision réseau.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RDCM",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026133868/ea0316839-6k_radcom.htm",
+        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026118254/ea031201601ex99-1.htm",
+        "https://www.quantisnow.com/insight/sec-form-6-k-filed-by-radcom-ltd-6843185"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montant exact, durée, identité du client, marges et échéancier non précisés. Concentration commerciale et risque d'exécution. Vérifier reconnaissance du CA, rentabilité et carnet de commandes."
+    },
+    {
       "id": "2026-12-30-snap-teen-safety-multistate-settlement",
       "published_at": "2026-12-30T14:00:00Z",
       "title": "Snap : accord judiciaire américain sur la protection des adolescents",
@@ -7051,21 +7094,6 @@
       ],
       "horizon": "6–18 mois",
       "risks": "Radiation, liquidité, dilution, refinancement. Vérifier trésorerie et conditions de financement."
-    },
-    {
-      "id": "2026-12-30-rdcm-north-america-multiyear-5g-contract",
-      "published_at": "2026-12-30T14:00:00Z",
-      "title": "RADCOM : contrat pluriannuel significatif avec un opérateur nord-américain",
-      "summary": "Le 6-K divulgué à 09 h EST annonce un contrat pluriannuel d'un montant dans le bas de la fourchette à huit chiffres en USD pour développer les fonctions logicielles de RADCOM ACE, au service des réseaux 4G et 5G d'un client existant. Le CA prévisionnel 2026 publié en novembre était de 57 à 63 M USD ; le contrat renforce la visibilité mais n'est pas un revenu annuel. Signal de demande pour les logiciels de supervision réseau.",
-      "priority": "medium",
-      "ticker": "NASDAQ:RDCM",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026133868/ea0316839-6k_radcom.htm",
-        "https://www.sec.gov/Archives/edgar/data/1016838/000121390026118254/ea031201601ex99-1.htm",
-        "https://www.quantisnow.com/insight/sec-form-6-k-filed-by-radcom-ltd-6843185"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Montant exact, durée, identité du client, marges et échéancier non précisés. Concentration commerciale et risque d'exécution. Vérifier reconnaissance du CA, rentabilité et carnet de commandes."
     }
   ]
 }

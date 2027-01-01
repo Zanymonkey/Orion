@@ -1,7 +1,46 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:58:52Z",
+  "updated_at": "2027-01-01T04:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-01-esds-shaz-sydney-ai-cluster-commercial-start",
+      "published_at": "2027-01-01T03:17:21Z",
+      "title": "ESDS / Sharon AI : mise en service de 8 208 GPU",
+      "summary": "Le 1er janvier, ESDS confirme à la NSE la mise en service commerciale du cluster de Sydney déployé par Sharon AI, avec certificat de réception signé. L'installation comprend 8 208 GPU NVIDIA B300, dont 8 064 de production et 144 de réserve. Le contrat annoncé en avril 2026 par Sharon AI porte sur 1,25 Md USD sur cinq ans. Le démarrage réduit le risque de déploiement et ouvre la phase de monétisation, sans confirmer les recettes ni la marge réalisées. Signal convergent pour les infrastructures de calcul et leurs fournisseurs électriques.",
+      "priority": "high",
+      "ticker": "NSE:ESDS / NASDAQ:SHAZ",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ESDS_01012027084657_ESDS_Commencement_Commercial_Operations_BSE_NSE.pdf",
+        "https://www.sec.gov/Archives/edgar/data/2068385/000149315226014475/ex99-1.htm",
+        "https://taxconcept.net/markets-news/market-news/esds-sydney-ai-compute-cluster-commercial-operations-8208-nvidia-hgx-b300-gpus/"
+      ],
+      "horizon": "6 mois à 5 ans",
+      "risks": "Recouvrement et solvabilité des clients, coûts énergétiques, obsolescence des GPU et rentabilité des contrats. Vérifier la facturation effective, les encaissements et les marges. La valeur contractuelle n'est pas un chiffre d'affaires déjà réalisé.",
+      "asset_type": "Action",
+      "sector": "Cloud et infrastructures IA",
+      "region": "Asie-Pacifique – Inde et Australie",
+      "upside": "Certificat de réception signé et début des services commerciaux le 1er janvier.",
+      "downside": "Aucune donnée de marge ni de recettes réalisées dans la publication."
+    },
+    {
+      "id": "2027-01-01-kpil-orders-1837-crore-fy27",
+      "published_at": "2027-01-01T03:17:13Z",
+      "title": "Kalpataru Projects : 18,37 Md INR de commandes",
+      "summary": "Le 1er janvier, KPIL annonce environ 18,37 Md INR de commandes et notifications d'attribution dans les réseaux électriques et les bâtiments industriels. Le cumul des prises de commandes de l'exercice 2026-27 atteint environ 310 Md INR, dont 51 % dans le transport et la distribution d'électricité. La demande peut soutenir les fournisseurs de structures métalliques et d'équipements électriques. Le communiqué annexe un contrat suédois déjà annoncé le 21 décembre; ne pas l'ajouter au total.",
+      "priority": "medium",
+      "ticker": "NSE:KPIL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/KALPATPOWR_01012027084743_SEIntimationPR01012027.pdf",
+        "https://taxconcept.net/markets-news/market-news/kalpataru-projects-1837-crore-new-orders-fy27-order-inflows-31000-crore/"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Retards, coûts des matériaux, besoin en fonds de roulement et marges des contrats non détaillées. Vérifier calendrier, encaissements et conversion en chiffre d'affaires. Les prises de commandes ne sont pas des recettes réalisées.",
+      "asset_type": "Action",
+      "sector": "Ingénierie et réseaux électriques",
+      "region": "Inde et marchés internationaux",
+      "upside": "Prises de commandes cumulées de l'exercice à un niveau record selon la direction.",
+      "downside": "Marges et calendriers individuels des nouvelles commandes non communiqués."
+    },
     {
       "id": "2027-01-01-vividel-ambernath-commissioning-q3-growth",
       "published_at": "2027-01-01T02:04:00Z",
@@ -783,34 +822,6 @@
       ],
       "horizon": "1 à 5 ans",
       "risks": "Cotation Nasdaq des nouveaux titres non confirmée; dilution, intérêts capitalisés, cycle de la pâte à papier, coût du bois et de l'énergie. Vérifier 8-K de clôture, liquidité réelle, marges et conditions des nouveaux titres. Ne pas assimiler l'ancien titre au nouveau."
-    },
-    {
-      "id": "2026-12-30-eia-crude-distillates-inventory-build",
-      "published_at": "2026-12-30T15:30:00Z",
-      "title": "Pétrole : accumulation des stocks américains et faiblesse de la demande de distillats",
-      "summary": "Rapport EIA du 30 décembre à 10 h 30 EST, semaine close le 25 décembre : stocks commerciaux de brut +5,0 millions de barils à 428,3 millions (1 % au-dessus de la moyenne quinquennale); distillats +4,4 millions, huitième hausse hebdomadaire consécutive, à 119,4 millions (1 % sous la moyenne quinquennale). Le volume de distillats fourni sur quatre semaines baisse de 7 % sur un an, essence -1,4 %, produits totaux +0,8 %. Signal de détente potentielle sur les marges des producteurs et les coûts des consommateurs industriels, à confronter à l'offre mondiale et aux tensions logistiques.",
-      "priority": "medium",
-      "sources": [
-        "https://www.eia.gov/petroleum/supply/weekly/",
-        "https://ca.marketscreener.com/news/u-s-crude-oil-stockpiles-post-large-weekly-increase-ce7959d8d089f72c",
-        "https://www.investing.com/news/economy-news/eia-us-crude-stocks-rise-gasoline-inventories-fall-5107576"
-      ],
-      "horizon": "3 à 12 mois",
-      "risks": "Saisonnalité des fêtes, flux d'import-export, stocks stratégiques distincts, risques géopolitiques sur le transport et décisions OPEP+. Une semaine ne prouve pas une surabondance durable; vérifier les prochaines données EIA et les bilans mondiaux."
-    },
-    {
-      "id": "2026-12-30-clro-vani-cortigent-merger-deadline-extension",
-      "published_at": "2026-12-30T14:00:00Z",
-      "title": "ClearOne / Vivani : prolongation unique du délai de fusion Cortigent",
-      "summary": "Le 30 décembre à 09 h EST, ClearOne et Vivani divulguent l'exercice le 23 décembre de la prolongation contractuelle unique de 30 jours, du 28 décembre 2026 au 27 janvier 2027. La fusion transformerait ClearOne, dont l'activité résiduelle est limitée, en société de neurotechnologie Cortigent. La prolongation préserve l'opération mais ne résout pas le risque de financement ni de cotation.",
-      "priority": "medium",
-      "ticker": "NASDAQ:CLRO / NASDAQ:VANI",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/840715/000175392626002528/clro-20261230.htm",
-        "https://www.stocktitan.net/news/CLRO/clear-one-and-vivani-medical-extend-merger-agreement-for-bmnh6s0x5nob.html"
-      ],
-      "horizon": "6 à 36 mois",
-      "risks": "Risque de rupture de l'accord, financement, dilution, validation de l'enregistrement SEC et de la cotation Nasdaq, continuité d'exploitation de ClearOne, développement clinique et autorisations des dispositifs. Vérifier les conditions de clôture avant le 27 janvier 2027."
     }
   ]
 }
