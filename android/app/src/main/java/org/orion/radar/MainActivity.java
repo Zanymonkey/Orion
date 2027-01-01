@@ -252,6 +252,8 @@ public class MainActivity extends Activity implements SharedPreferences.OnShared
         LocalAlertNotifications.restoreSchedule(this);
         RadarWatch.restore(this);
         TwseArchiveRefresh.restoreSchedule(this);
+        // Recover the independent, consented direct radar even if the user never opens its tab.
+        FedDirect.restore(this);
         AppWidgetManager manager = getSystemService(AppWidgetManager.class);
         pinWidget.setVisibility(manager != null && manager.isRequestPinAppWidgetSupported()
                 ? android.view.View.VISIBLE : android.view.View.GONE);
