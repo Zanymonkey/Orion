@@ -1,7 +1,104 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:58:51Z",
+  "updated_at": "2027-01-01T06:58:53Z",
   "alerts": [
+    {
+      "id": "2027-01-01-aplapollo-q3-volume-decline",
+      "published_at": "2027-01-01T06:24:56Z",
+      "title": "APL Apollo : ventes d'acier en volume en baisse de 18 %",
+      "summary": "Le 1er janvier, APL Apollo annonce 749 745 tonnes vendues au T3 FY27, contre 916 976 un an plus tôt et 963 143 au trimestre précédent. Le recul de 18 % sur un an et de 22 % sur un trimestre peut peser sur l'absorption des coûts fixes. Sur neuf mois, les volumes reculent de 4 %. Le segment toiture progresse cependant sur un an. Ce signal concerne le fabricant et ses fournisseurs, sans démontrer une contraction de tout le marché indien.",
+      "priority": "high",
+      "ticker": "NSE:APLAPOLLO",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/APLAPOLLO_01012027115303_Stock_Exchange_Release_Q3.pdf",
+        "https://downstox.com/announcements"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Sous-utilisation des usines, pression sur les marges, évolution des prix de l'acier. Vérifier EBITDA par tonne, trésorerie et causes du recul ; les volumes seuls ne donnent pas la rentabilité.",
+      "asset_type": "Action",
+      "sector": "Tubes d'acier et matériaux de construction",
+      "region": "Inde et Émirats arabes unis",
+      "upside": "Les volumes de produits de toiture augmentent sur un an.",
+      "downside": "Les volumes totaux du trimestre chutent de 18 % sur un an."
+    },
+    {
+      "id": "2027-01-01-nitinspin-begun-capacity-commercial-start",
+      "published_at": "2027-01-01T06:16:53Z",
+      "title": "Nitin Spinners : capacité de tissage presque doublée",
+      "summary": "Le 1er janvier, Nitin Spinners annonce la mise en service commerciale le 31 décembre de ses extensions à Begun. La capacité annuelle de tissus finis passe de 36 à 71 millions de mètres et celle de fil de 110 000 à 132 000 tonnes. La direction vise près de 10 Md INR de recettes supplémentaires à utilisation optimale, sans garantie. L'intégration de la filature et du tissage pourrait améliorer la valeur ajoutée.",
+      "priority": "medium",
+      "ticker": "NSE:NITINSPIN",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/NITINSPIN_01012027114641_PRESS_RELEASE.pdf",
+        "https://downstox.com/announcements"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montée en cadence, demande textile, prix du coton, coûts fixes et besoin en fonds de roulement. Vérifier taux d'utilisation, ventes et marges ; le chiffre annoncé est un objectif conditionnel.",
+      "asset_type": "Action",
+      "sector": "Industrie textile",
+      "region": "Inde",
+      "upside": "La capacité annuelle de tissus finis atteint 71 millions de mètres.",
+      "downside": "Le chiffre d'affaires supplémentaire annoncé dépend d'une utilisation optimale."
+    },
+    {
+      "id": "2027-01-01-adanigreen-totalenergies-binding-renewables-terms",
+      "published_at": "2027-01-01T05:35:04Z",
+      "title": "Adani Green / TotalEnergies : accord pour 7 GW renouvelables",
+      "summary": "Accords-cadres contraignants signés le 31 décembre et divulgués le 1er janvier à la NSE. TotalEnergies prévoit 15,5 Md INR supplémentaires dans la coentreprise existante ; Adani Green prévoit d'y apporter 1 250 MWac, dont 625 déjà opérationnels. Un second accord envisage environ 7 GWac de nouveaux projets jusqu'à fin 2031. Le cofinancement peut soutenir les investissements et les fournisseurs électriques, sous réserve de réalisation.",
+      "priority": "high",
+      "ticker": "NSE:ADANIGREEN / EPA:TTE",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/ADANIGREEN_01012027110431_Letters.pdf",
+        "https://www.bsenexus.in/announcement/1677ac6c-0b97-433a-beed-2b99fa39f804"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Autorisations, audit préalable, financement et exécution des projets, transactions entre parties liées. Vérifier décaissements, apports et mise en service ; les 7 GW ne sont pas acquis.",
+      "asset_type": "Actions",
+      "sector": "Énergies renouvelables",
+      "region": "Inde et France",
+      "upside": "Investissement supplémentaire de 15,5 Md INR prévu dans la coentreprise existante.",
+      "downside": "Les opérations restent soumises aux conditions de clôture et aux autorisations."
+    },
+    {
+      "id": "2027-01-01-rkforge-titagarh-rail-wheel-commercial-start",
+      "published_at": "2027-01-01T05:24:55Z",
+      "title": "Ramkrishna / Titagarh : usine de roues ferroviaires en service",
+      "summary": "La coentreprise Ramkrishna Titagarh Rail Wheels démarre sa production commerciale le 1er janvier dans le Tamil Nadu, avec une capacité installée de 228 000 roues forgées par an. Ce jalon réduit le risque de construction et peut contribuer à substituer des produits indiens aux importations de roues ferroviaires. Débouchés indirects possibles pour les fournisseurs de métallurgie et de contrôle industriel.",
+      "priority": "medium",
+      "ticker": "NSE:RKFORGE / NSE:TITAGARH",
+      "sources": [
+        "https://bazaarwatch.com/announcement/413666/ramkrishna-forgings-ltd-we-wish-to-inform-you-that-ramkrishna-titagarh-rail-wheels-limited-joint-ven",
+        "https://www.autocarpro.in/news/ramkrishna-forgings-jv-begins-commercial-production-of-forged-wheels-in-tamil-nadu-136941",
+        "https://bsenexus.in/announcement/68efd608-00e0-43b7-aaf9-ff3e6b9688df"
+      ],
+      "horizon": "1 à 3 ans",
+      "risks": "Montée en cadence, qualité des pièces, coûts de production et dépendance aux commandes ferroviaires. Vérifier livraisons, taux d'utilisation et rentabilité ; la capacité nominale n'est pas le volume produit.",
+      "asset_type": "Actions",
+      "sector": "Forge et équipements ferroviaires",
+      "region": "Inde",
+      "upside": "Démarrage commercial d'une capacité installée de 228 000 roues forgées par an.",
+      "downside": "Aucun volume effectivement livré ni résultat financier de l'usine n'est annoncé."
+    },
+    {
+      "id": "2027-01-01-basf-india-agricultural-demerger-effective",
+      "published_at": "2027-01-01T05:02:35Z",
+      "title": "BASF India : scission agrochimique effective",
+      "summary": "La séparation de l'activité Agricultural Solutions vers BASF Agricultural Solutions India devient effective le 1er janvier. La date de référence est fixée au 13 janvier 2027, avec attribution prévue d'une action de la nouvelle entité pour chaque action BASF India détenue par un actionnaire éligible. La séparation permettra une lecture distincte des deux activités, sans création automatique de richesse.",
+      "priority": "medium",
+      "ticker": "NSE:BASF",
+      "sources": [
+        "https://taxconcept.net/markets-news/market-news/basf-india-agricultural-solutions-demerger-effective-january-1-2027-record-date-january-13-1-1/",
+        "https://bazaarwatch.com/announcement/413695/basf-india-limited-updates",
+        "https://alfafinder.com/filings/latest/?type=update"
+      ],
+      "horizon": "1 mois à 3 ans",
+      "risks": "Ajustement de valorisation, liquidité initiale, coûts de séparation. Vérifier date de cotation, attribution et répartition du prix de revient fiscal ; le ratio 1:1 ne fixe pas une valeur de marché.",
+      "asset_type": "Action",
+      "sector": "Chimie et agrochimie",
+      "region": "Inde",
+      "upside": "La scission est effective et la date de référence fixée au 13 janvier.",
+      "downside": "La date de référence ne confirme pas la date de cotation de la nouvelle entité."
+    },
     {
       "id": "2027-01-01-esds-shaz-sydney-ai-cluster-commercial-start",
       "published_at": "2027-01-01T03:17:21Z",
@@ -748,80 +845,6 @@
       ],
       "horizon": "3 à 24 mois",
       "risks": "Financement urgent, dilution, dissolution et perte potentielle pour actionnaires ; absence de calendrier ou offre ferme ; données cliniques sur petit échantillon, phase 2 non financée à ce stade. Vérifier trésorerie auditée, financement et accord éventuel."
-    },
-    {
-      "id": "2026-12-30-tone-caledonia-brook-3-definitive-agreement",
-      "published_at": "2026-12-30T20:00:00Z",
-      "title": "Triple One Metals : accord d'acquisition doublant la superficie du projet Caledonia Brook",
-      "summary": "Communiqué du 30 décembre à 15 h ET (21 h CET) : accord définitif signé le 29 décembre pour acquérir 100 % de 300 titres miniers (7 500 ha) à Terre-Neuve, portant la superficie totale de 6 850 à 14 350 ha sous réserve de clôture. Contrepartie de 500 000 CAD en numéraire et redevance NSR de 1,5 % ; 50 000 CAD à la signature, 200 000 CAD au 28 février et 250 000 CAD au 30 juin 2027. CIRO a annoncé à 15 h 19 ET la reprise de cotation à 15 h 30 après suspension. Potentiel d'exploration or-cuivre dans un district où Pirate Gold a publié des résultats de forage, mais aucune minéralisation comparable établie sur les nouvelles concessions. Dépense significative au regard de la trésorerie historique de 381 888 CAD et du déficit de fonds de roulement de 928 037 CAD au 31 août 2026 ; financement brut d'environ 1 M CAD clôturé en septembre, trésorerie actuelle inconnue.",
-      "priority": "medium",
-      "ticker": "CSE:TONE",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/30/3428638/0/en/triple-one-metals-signs-definitive-agreement-to-acquire-300-mineral-claims-covering-7-500-hectares-more-than-doubling-its-caledonia-brook-project-in-central-newfoundland.html",
-        "https://www.globenewswire.com/news-release/2026/12/30/3428641/0/en/canadian-investment-regulatory-organization-trade-resumption-tone.html",
-        "https://financialfilings.com/filings/triple-one-metals-inc/interim-quarterly-report/2026/74812629/",
-        "https://triple1metals.com/news/triple-one-metals-announces-closing-of-financing-oversubscribed/"
-      ],
-      "horizon": "1 à 5 ans",
-      "risks": "Approbation CSE et paiements à effectuer, financement de l'exploration et dilution, incertitude sur la continuité d'exploitation, faible liquidité, absence de ressources démontrées sur les nouvelles concessions. Vérifier trésorerie actualisée, clôture, travaux et résultats de forage propres à Triple One ; les résultats du voisin ne sont pas transposables."
-    },
-    {
-      "id": "2026-12-30-fed-fomc-december-minutes-larger-hikes-risk",
-      "published_at": "2026-12-30T19:00:00Z",
-      "title": "Fed : les minutes de décembre révèlent un risque de hausses de taux plus fortes",
-      "summary": "Compte rendu des 8-9 décembre publié le 30 décembre à 20 h CET. Presque tous les participants envisagent d'autres relèvements dans leur scénario central ; deux ont envisagé 50 points de base en décembre et deux jugent des hausses supérieures à 25 points de base possibles si la désinflation ne reprend pas. Le taux directeur de 4,00-4,25 % résulte de la décision déjà annoncée le 9 décembre. Plusieurs ont relevé leur estimation du taux neutre ; les investissements dans les centres de données contribuent aux tensions sur les intrants. Risque de coût du capital durablement élevé pour obligations longues, entreprises endettées, immobilier et projets IA ; possible soutien relatif au dollar si les différentiels de taux se creusent.",
-      "priority": "high",
-      "sources": [
-        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
-        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
-        "https://www.stocktitan.net/articles/fed-minutes-december-2026-january-rate-decision"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Aucune hausse future actée ; compte rendu de discussions antérieures de trois semaines, scénario dépendant des données. Repli de l'énergie ou des investissements IA, ralentissement de l'emploi et volatilité pourraient modifier la trajectoire. Vérifier PCE, emploi, rendements souverains et FOMC des 26-27 janvier 2027."
-    },
-    {
-      "id": "2026-12-30-abld-vdga-private-placement-completed",
-      "published_at": "2026-12-30T17:00:00Z",
-      "title": "ABL Texcell Diagnostics : augmentation de capital de 2 M€ réalisée",
-      "summary": "Le 30 décembre à 18 h CET, ABL Texcell Diagnostics confirme la réalisation d'un placement réservé de 1 999 998 € brut auprès de VDGA SAS pour soutenir son développement, notamment aux États-Unis. 854 700 actions nouvelles à 2,34 €, représentant environ 5 % du capital après opération selon Dealroom. Au premier semestre 2026, le CA annoncé atteignait 5,415 M€ (+90 %), l'EBITDA 1,315 M€. Ce financement renforce les moyens d'expansion et d'intégration des activités de diagnostic et biosécurité pharmaceutique, sans garantir les ventes futures. Signal convergent avec l'autorisation ANSM du site Genopole annoncée le 21 décembre.",
-      "priority": "medium",
-      "ticker": "EURONEXT:ABLD",
-      "sources": [
-        "https://www.boursorama.com/bourse/actualites/abl-texcell-diagnostics-annonce-la-realisation-d-une-augmentation-de-capital-reservee-d-un-montant-de-2-m-au-profit-de-vdga-029fd2ab8ca5ffd3130ee6c08c23a4ad",
-        "https://dealroom.co/news/185866-abl-texcell-diagnostics-raises-2m-from-vdga-for-us-push/",
-        "https://www.afp.com/fr/infos/abl-diagnostics-confirme-son-changement-dechelle-au-premier-semestre-2026-chiffre-daffaires"
-      ],
-      "horizon": "1 à 3 ans",
-      "risks": "Dilution, liquidité du titre, coûts de déploiement américain, intégration de Texcell et besoin de fonds de roulement. Vérifier trésorerie nette actualisée, rentabilité des activités acquises et contrats américains. Aucun objectif de rendement garanti."
-    },
-    {
-      "id": "2026-12-30-plesio-quatrim-29m-debt-repayment",
-      "published_at": "2026-12-30T17:00:00Z",
-      "title": "Plesio / Casino : remboursement effectif de 29,8 M€ de dette Quatrim",
-      "summary": "Le 30 décembre à 18 h CET, Plesio confirme le remboursement réalisé le jour même de 29,8 M€ de dette sécurisée de Quatrim, dont 28,3 M€ de principal et environ 1,6 M€ d'intérêts courus (arrondis). Le nominal résiduel des obligations est de 56 M€, contre 84 M€ après le remboursement annoncé le 14 décembre; intérêts PIK résiduels de 2,1 M€. L'opération concrétise une étape prévue de désendettement; le remboursement intégral envisagé fin mars 2027 dépend de la restructuration du groupe. Réduction de l'exposition obligataire, mais pas de preuve de redressement opérationnel.",
-      "priority": "medium",
-      "ticker": "EURONEXT:CO (Casino Guichard-Perrachon)",
-      "sources": [
-        "https://www.trivano.com/persbericht/plesio-remboursement-des-obligations-securisees-quatrim-784949.html",
-        "https://www.globenewswire.com/news-release/2026/12/14/3421060/0/fr/plesio-remboursement-des-obligations-s%C3%A9curis%C3%A9es-quatrim.html",
-        "https://www.globenewswire.com/news-release/2026/12/24/3427313/0/fr/plesio-signature-de-l-accord-d%C3%A9finitif-en-vue-du-renforcement-de-la-structure-financi%C3%A8re.html"
-      ],
-      "horizon": "3 à 18 mois",
-      "risks": "Risque de crédit résiduel, conditions judiciaires et financières de la restructuration, liquidité, dilution et projet de retrait de cote. Vérifier clôture de la restructuration, remboursement du solde Quatrim, trésorerie et conséquences pour les autres créanciers et actionnaires."
-    },
-    {
-      "id": "2026-12-30-mercer-chapter11-emergence",
-      "published_at": "2026-12-30T16:01:00Z",
-      "title": "Mercer : sortie effective du Chapter 11 et réduction de dette nette de 1 Md USD",
-      "summary": "Le 30 décembre à 11 h 01 EST, Mercer annonce l'entrée en vigueur de sa restructuration confirmée le 16 décembre. Dette nette ramenée d'environ 1,6 à 0,6 Md USD, 600 M USD de nouveaux financements engagés (400 M de notes garanties et 200 M de facilité de crédit). Intérêts cash attendus d'environ 20 M USD par an en 2027 et 2028, soit une réduction de 100 M par an, grâce notamment au paiement en nature possible. Échéance des notes reportée à décembre 2031. Réduction du risque de liquidité pour les usines de pâte à papier et leurs fournisseurs, sans garantie de rentabilité. Anciennes actions annulées; anciens actionnaires reçoivent au prorata 8,5 % des nouvelles actions ordinaires et 3,5 % des préférentielles convertibles.",
-      "priority": "high",
-      "ticker": "OTC:MERCQ (ancien titre annulé); MERC (nouvelle cotation demandée, non confirmée)",
-      "sources": [
-        "https://markets.businessinsider.com/news-release/2026/12/30/3428580/10647/en/mercer-completes-recapitalization-and-emerges-from-chapter-11-reducing-net-debt-by-approximately-1-billion-hzm6sk",
-        "https://www.sec.gov/Archives/edgar/data/1333274/000119312526501356/d188173d8k.htm"
-      ],
-      "horizon": "1 à 5 ans",
-      "risks": "Cotation Nasdaq des nouveaux titres non confirmée; dilution, intérêts capitalisés, cycle de la pâte à papier, coût du bois et de l'énergie. Vérifier 8-K de clôture, liquidité réelle, marges et conditions des nouveaux titres. Ne pas assimiler l'ancien titre au nouveau."
     }
   ]
 }
