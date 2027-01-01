@@ -22,7 +22,9 @@ final class FedDirect {
     static final int JOB = 1071;
     private static final long HOUR = 3600_000L;
     static final String ENABLED = "radar_fed_enabled", ATTEMPT = "radar_fed_attempt",
-            DATA = "radar_fed_items", RECEIVED = "radar_fed_received", ERROR = "radar_fed_error";
+            DATA = "radar_fed_items", RECEIVED = "radar_fed_received", ERROR = "radar_fed_error",
+            COMPLETED = "radar_fed_completed", PREVIOUS_COMPLETED = "radar_fed_previous_completed",
+            OUTCOME = "radar_fed_outcome";
     private static volatile long revision;
     private FedDirect() {}
 
@@ -33,7 +35,8 @@ final class FedDirect {
     static synchronized boolean setConsent(SharedPreferences p, boolean enabled) {
         revision++;
         var edit = p.edit().putBoolean(ENABLED, enabled);
-        if (!enabled) edit.remove(DATA).remove(RECEIVED).remove(ERROR);
+        if (!enabled) edit.remove(DATA).remove(RECEIVED).remove(ERROR)
+                .remove(COMPLETED).remove(PREVIOUS_COMPLETED).remove(OUTCOME);
         // Keep the reservation even after revocation, to prevent extra requests.
         return edit.commit();
     }
@@ -88,15 +91,41 @@ final class FedDirect {
         } catch (Exception invalid) { return java.util.Collections.emptyList(); }
     }
 
+    // A reserved request is not a completed check. Record the latter in the
+    // same transaction as the outcome, independently of hosted radar clocks.
+    private static void completion(SharedPreferences.Editor edit, Map<String, ?> map,
+                                   Instant now, boolean accepted) {
+        Instant last = stamp(map.get(COMPLETED)), previous = stamp(map.get(PREVIOUS_COMPLETED));
+        edit.putString(COMPLETED, now.toString()).putString(OUTCOME, accepted ? "accepted" : "failed");
+        if (last != null && last.isBefore(now)) edit.putString(PREVIOUS_COMPLETED, last.toString());
+        else if (now.equals(last) && previous != null && previous.isBefore(now))
+            edit.putString(PREVIOUS_COMPLETED, previous.toString());
+        else edit.remove(PREVIOUS_COMPLETED);
+    }
+
+    static String completionSummary(Map<String, ?> map, Instant now) {
+        if (!enabled(map)) return "";
+        Instant last = stamp(map.get(COMPLETED)), previous = stamp(map.get(PREVIOUS_COMPLETED));
+        Object outcome = map.get(OUTCOME);
+        if (last == null || last.isAfter(now) || !("accepted".equals(outcome) || "failed".equals(outcome)))
+            return "Contrôle Fed local terminé : inconnu";
+        String result = "Contrôle Fed local terminé : " + last
+                + ("accepted".equals(outcome) ? " · copie acceptée" : " · échec");
+        if (previous != null && previous.isBefore(last))
+            result += " · intervalle observé : " + java.time.Duration.between(previous, last).getSeconds() + " s";
+        return result;
+    }
+
     static String summary(Map<String, ?> map, Instant now) {
         if (!enabled(map)) return "";
         var rows = cached(map, now);
         String error = map.containsKey(ERROR) ? " · dernier contrôle non confirmé" : "";
-        if (rows.isEmpty()) return "Fed directe : aucune copie validée" + error;
+        if (rows.isEmpty()) return "Fed directe : aucune copie validée" + error + "\n" + completionSummary(map, now);
         Instant receipt = stamp(map.get(RECEIVED));
         String state = receipt.plusSeconds(10800).isBefore(now) ? " · copie ancienne" : "";
         return "Fed directe : " + rows.size() + " titres" + error + state
-                + "\nRéception : " + receipt + "\nDernière publication : " + rows.get(0).published();
+                + "\nRéception : " + receipt + "\nDernière publication : " + rows.get(0).published()
+                + "\n" + completionSummary(map, now);
     }
 
     interface CancellableRead {
@@ -134,13 +163,21 @@ final class FedDirect {
                 JSONArray a = new JSONArray();
                 for (var row : normalized) a.put(new JSONObject().put("title", row.title())
                         .put("url", row.url()).put("published", row.published().toString()));
-                if (current.getAsBoolean()) p.edit().putString(DATA, a.toString()).putString(RECEIVED, now.toString())
-                        .remove(ERROR).commit();
+                if (current.getAsBoolean()) {
+                    var edit = p.edit().putString(DATA, a.toString()).putString(RECEIVED, now.toString())
+                            .remove(ERROR);
+                    completion(edit, p.getAll(), now, true);
+                    if (current.getAsBoolean()) edit.commit();
+                }
             }
         } catch (Exception unavailable) {
             synchronized (FedDirect.class) {
-                if (lease == revision && current.getAsBoolean() && enabled(p.getAll()))
-                    p.edit().putString(ERROR, "fetch").apply();
+                if (lease == revision && current.getAsBoolean() && enabled(p.getAll())) {
+                    Instant now = clock.get();
+                    var edit = p.edit().putString(ERROR, "fetch");
+                    if (!now.isBefore(started)) completion(edit, p.getAll(), now, false);
+                    if (current.getAsBoolean()) edit.commit();
+                }
             }
         }
     }
