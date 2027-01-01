@@ -136,9 +136,10 @@ final class PositionBook {
     String sessionReview(Position position, Instant now) {
         if (!eligibleTwseRefresh(position)) return null;
         try {
-            Object history = TwseQuoteActivity.cachePrefs(app).getAll().get("history:2330");
+            var copies = TwseQuoteActivity.cachePrefs(app).getAll();
             var associated = position.quote();
-            return TwseQuoteCache.reviewSession(history, associated.date(), associated.close(),
+            return TwseQuoteCache.reviewSession(copies.get("history:2330"), copies.get("2330"),
+                    associated.date(), associated.close(),
                     associated.comparison(), TwseDailyQuote.marketDate(now));
         } catch (RuntimeException unavailable) {
             return "Historique TWSE indisponible. Vérifie la séance de référence.";
