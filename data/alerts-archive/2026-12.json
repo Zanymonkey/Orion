@@ -2,6 +2,50 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-goldplat-aim-suspension-annual-report",
+      "published_at": "2026-12-31T10:37:00Z",
+      "title": "Goldplat : suspension de cotation annoncée pour le 4 janvier 2027",
+      "summary": "Le 31 décembre, Goldplat, spécialiste de la récupération d'or en Afrique du Sud et au Ghana, annonce ne pas pouvoir publier ses comptes annuels au 30 juin 2026 dans le délai AIM. La cotation sera suspendue le 4 janvier à 07 h 30 GMT jusqu'à publication. Les audits locaux sont presque achevés selon la société, qui vise la mi-janvier pour les comptes consolidés. La perte temporaire de liquidité boursière peut compliquer l'accès au capital.",
+      "priority": "high",
+      "ticker": "AIM:GDP",
+      "sources": [
+        "https://6ix.com/news/annual-report-update-and-suspension-of-trading",
+        "https://www.investegate.co.uk/announcement/rns/goldplat--gdp/annual-report-update-and-suspension-of-trading-/9950776"
+      ],
+      "horizon": "1 à 12 mois",
+      "risks": "Retard supplémentaire, incertitude sur les comptes et immobilisation des titres. Aucun défaut de paiement ni arrêt industriel démontré. Vérifier la publication auditée, l'opinion de l'auditeur et la reprise effective de la cotation."
+    },
+    {
+      "id": "2026-12-31-viviana-gujarat-power-infrastructure-mou",
+      "published_at": "2026-12-31T10:15:00Z",
+      "title": "Viviana Power Tech : protocole d'accord de 10,773 Mds INR pour les réseaux électriques du Gujarat",
+      "summary": "Le 31 décembre, Viviana annonce un protocole d'accord avec le gouvernement du Gujarat couvrant des projets proposés de modernisation des réseaux électriques pour 1 077,3 crores INR (10,773 milliards INR). Les projets concernent notamment l'enfouissement des lignes et le renforcement de la distribution, avec un démarrage envisagé entre 2026 et 2028. Des débouchés conditionnels existent pour les fabricants de câbles, les équipements électriques et l'ingénierie. Il ne s'agit pas de commandes fermes.",
+      "priority": "medium",
+      "ticker": "NSE:VIVIANA",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/VIVIANA_31122026154506_VIVIANA__Intimation_of_MOU_with_Gujarat_Govt_31122026_Final.pdf",
+        "https://bazaarwatch.com/announcement/412628/viviana-power-tech-limited-press-release",
+        "https://bazaarwatch.com/announcement/338835/viviana-power-tech-limited-general-updates"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Autorisations, attribution, financement, marges et délais non confirmés. Des projets peuvent recouper des appels d'offres antérieurs : ne pas ajouter le montant au carnet sans contrôle. Vérifier les contrats définitifs et le calendrier d'exécution."
+    },
+    {
+      "id": "2026-12-31-petronet-lng-renewed-force-majeure-2027",
+      "published_at": "2026-12-31T10:08:00Z",
+      "title": "Petronet LNG : nouvelle déclaration de force majeure et incertitude sur les livraisons de 2027",
+      "summary": "Le 31 décembre, Petronet renouvelle ses notifications de force majeure pour ses méthaniers auprès de QatarEnergy et pour ses acheteurs GAIL, Indian Oil et Bharat Petroleum. Aucun nouveau détail sur les volumes à charger à partir de janvier 2027 n'a été reçu, selon le dépôt réglementaire. Reuters confirme cette annonce et rappelle la réduction d'un tiers des volumes contractuels 2027 annoncée antérieurement. Une pénurie prolongée pourrait renchérir les achats de GNL de remplacement, affecter les industries consommatrices et soutenir la demande d'autres fournisseurs de GNL.",
+      "priority": "high",
+      "ticker": "NSE:PETRONET, NSE:GAIL, NSE:IOC, NSE:BPCL",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/PETRONET_31122026153822_CorpDisclforcemajeure31122026sign.pdf",
+        "https://www.marketscreener.com/news/india-s-petronet-renews-force-majeure-on-lng-supplies-as-qatar-disruption-persists-ce7959d9db88f123",
+        "https://bazaarwatch.com/announcement/412606/petronet-lng-limited-general-updates"
+      ],
+      "horizon": "3 à 24 mois",
+      "risks": "Volumes et impacts financiers non quantifiés, durée des perturbations et prix des approvisionnements alternatifs incertains. Vérifier le calendrier de livraison de QatarEnergy, les capacités de regazéification et les mesures de substitution. Aucune nouvelle décision de frappe militaire n'est déduite."
+    },
+    {
       "id": "2026-12-31-aimtron-aic-q3-9-1m-orders",
       "published_at": "2026-12-31T09:11:00Z",
       "title": "Aimtron Electronics : 9,1 M USD de commandes pour sa filiale américaine",

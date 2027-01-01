@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:58:51Z",
+  "updated_at": "2027-01-01T14:58:50Z",
   "alerts": [
+    {
+      "id": "2027-01-01-buildpro-q3-steel-volumes",
+      "published_at": "2027-01-01T14:29:00Z",
+      "title": "Shankara Buildpro : record mensuel de volumes d’acier",
+      "summary": "Le 1er janvier, Shankara Buildpro annonce 276 000 tonnes d’acier distribuées au T3 FY27 (+6 % sur un an), 829 000 tonnes sur neuf mois (+14 %) et un record de 120 000 tonnes en décembre 2026 après deux mois plus faibles. La reprise des volumes peut soutenir les fournisseurs de tubes et d’acier destinés à la construction. Elle ne démontre pas une hausse des marges.",
+      "priority": "medium",
+      "ticker": "NSE:BUILDPRO",
+      "sources": [
+        "https://bazaarwatch.com/announcement/414330/shankara-buildpro-ltd-press-release-titled-shankara-buildpro-limited-reports-q3fy27-volumes-of-2-76-",
+        "https://alfafinder.com/filings/adani-ports-special-economic-zone/2027-01-01-business-update-qh7ms54v/"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Saisonnalité, prix de l’acier, stocks et marges inconnues. Vérifier les résultats trimestriels, les volumes suivants et la conversion en trésorerie.",
+      "asset_type": "Action",
+      "sector": "Distribution d’acier et de matériaux",
+      "region": "Inde",
+      "upside": "Record mensuel de 120 000 tonnes en décembre.",
+      "downside": "Octobre et novembre ont été plus faibles en raison de la saison des fêtes."
+    },
+    {
+      "id": "2027-01-01-pnb-q3-provisional-credit-growth",
+      "published_at": "2027-01-01T14:00:51Z",
+      "title": "Punjab National Bank : crédits en hausse de 14,63 %",
+      "summary": "Le 1er janvier, PNB publie ses chiffres provisoires au 31 décembre 2026 : crédits mondiaux +14,63 % sur un an, dépôts +11,16 %, activité globale +12,64 %. Le ratio crédits/dépôts passe de 74,2 % à 76,5 % en un an. Cette expansion peut soutenir les revenus d’intérêts et signale une demande de crédit, sans démontrer une amélioration des bénéfices.",
+      "priority": "medium",
+      "ticker": "NSE:PNB",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/pnb2_01012027192842_Intimation_Prov_Fig_01012027_DS.pdf",
+        "https://downstox.com/announcements"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Les crédits progressent plus vite que les dépôts; risque de coût de financement et de défauts. Vérifier marges nettes d’intérêts, créances douteuses, liquidité et comptes définitifs.",
+      "asset_type": "Action",
+      "sector": "Banque",
+      "region": "Inde et international",
+      "upside": "Les crédits mondiaux progressent de 14,63 % sur un an.",
+      "downside": "Le ratio crédits/dépôts monte de 74,2 % à 76,5 %."
+    },
+    {
+      "id": "2027-01-01-ixigo-gst-adjudication-fy2023",
+      "published_at": "2027-01-01T13:59:22Z",
+      "title": "Ixigo : redressement fiscal de 244,1 M INR",
+      "summary": "Le 1er janvier, Le Travenues Technology divulgue une décision fiscale du 31 décembre 2026 pour FY2022-23 : 244,1 M INR, dont 137,5 M d’impôt, 92,8 M d’intérêts et 13,8 M de pénalité (montants arrondis). L’administration retient un taux de 18 % plutôt que 5 % sur le chiffre d’affaires contesté. La société annonce un recours. Le montant représente environ 40 % du bénéfice net trimestriel attribuable aux actionnaires (612,5 M INR au T2 FY27).",
+      "priority": "medium",
+      "ticker": "NSE:IXIGO",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/IXIGO_01012027192854_Disclosure_Reg30_GST_Order_01012027.pdf",
+        "https://m.ixigo.com/u/f/file/mvc4ls32-7dbafb16-q2-fy27-earnings-release-faq.pdf",
+        "https://downstox.com/announcements"
+      ],
+      "horizon": "6 à 36 mois",
+      "risks": "Risque de provision, décaissement et interprétation fiscale similaire pour d’autres périodes. Vérifier dépôt du recours, éventuel sursis, comptes et portée de la décision. Issue non définitive.",
+      "asset_type": "Action",
+      "sector": "Réservation de voyages en ligne",
+      "region": "Inde, Karnataka",
+      "upside": "Selon Ixigo, une contestation similaire a été abandonnée pour FY2021-22.",
+      "downside": "Redressement confirmé de 244,1 M INR, intérêts et pénalité inclus."
+    },
     {
       "id": "2027-01-01-vmart-retail-q3-business-update",
       "published_at": "2027-01-01T13:17:51Z",
@@ -875,50 +933,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Demande, logistique, liquidité, financement des stocks et charges fixes. Données arrêtées en juin, pas une mesure de la situation de décembre. Vérifier comptes S2, trésorerie actuelle, rotation des stocks, dette et rentabilité des locations; pas d'insolvabilité démontrée."
-    },
-    {
-      "id": "2026-12-31-goldplat-aim-suspension-annual-report",
-      "published_at": "2026-12-31T10:37:00Z",
-      "title": "Goldplat : suspension de cotation annoncée pour le 4 janvier 2027",
-      "summary": "Le 31 décembre, Goldplat, spécialiste de la récupération d'or en Afrique du Sud et au Ghana, annonce ne pas pouvoir publier ses comptes annuels au 30 juin 2026 dans le délai AIM. La cotation sera suspendue le 4 janvier à 07 h 30 GMT jusqu'à publication. Les audits locaux sont presque achevés selon la société, qui vise la mi-janvier pour les comptes consolidés. La perte temporaire de liquidité boursière peut compliquer l'accès au capital.",
-      "priority": "high",
-      "ticker": "AIM:GDP",
-      "sources": [
-        "https://6ix.com/news/annual-report-update-and-suspension-of-trading",
-        "https://www.investegate.co.uk/announcement/rns/goldplat--gdp/annual-report-update-and-suspension-of-trading-/9950776"
-      ],
-      "horizon": "1 à 12 mois",
-      "risks": "Retard supplémentaire, incertitude sur les comptes et immobilisation des titres. Aucun défaut de paiement ni arrêt industriel démontré. Vérifier la publication auditée, l'opinion de l'auditeur et la reprise effective de la cotation."
-    },
-    {
-      "id": "2026-12-31-viviana-gujarat-power-infrastructure-mou",
-      "published_at": "2026-12-31T10:15:00Z",
-      "title": "Viviana Power Tech : protocole d'accord de 10,773 Mds INR pour les réseaux électriques du Gujarat",
-      "summary": "Le 31 décembre, Viviana annonce un protocole d'accord avec le gouvernement du Gujarat couvrant des projets proposés de modernisation des réseaux électriques pour 1 077,3 crores INR (10,773 milliards INR). Les projets concernent notamment l'enfouissement des lignes et le renforcement de la distribution, avec un démarrage envisagé entre 2026 et 2028. Des débouchés conditionnels existent pour les fabricants de câbles, les équipements électriques et l'ingénierie. Il ne s'agit pas de commandes fermes.",
-      "priority": "medium",
-      "ticker": "NSE:VIVIANA",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/VIVIANA_31122026154506_VIVIANA__Intimation_of_MOU_with_Gujarat_Govt_31122026_Final.pdf",
-        "https://bazaarwatch.com/announcement/412628/viviana-power-tech-limited-press-release",
-        "https://bazaarwatch.com/announcement/338835/viviana-power-tech-limited-general-updates"
-      ],
-      "horizon": "1 à 4 ans",
-      "risks": "Autorisations, attribution, financement, marges et délais non confirmés. Des projets peuvent recouper des appels d'offres antérieurs : ne pas ajouter le montant au carnet sans contrôle. Vérifier les contrats définitifs et le calendrier d'exécution."
-    },
-    {
-      "id": "2026-12-31-petronet-lng-renewed-force-majeure-2027",
-      "published_at": "2026-12-31T10:08:00Z",
-      "title": "Petronet LNG : nouvelle déclaration de force majeure et incertitude sur les livraisons de 2027",
-      "summary": "Le 31 décembre, Petronet renouvelle ses notifications de force majeure pour ses méthaniers auprès de QatarEnergy et pour ses acheteurs GAIL, Indian Oil et Bharat Petroleum. Aucun nouveau détail sur les volumes à charger à partir de janvier 2027 n'a été reçu, selon le dépôt réglementaire. Reuters confirme cette annonce et rappelle la réduction d'un tiers des volumes contractuels 2027 annoncée antérieurement. Une pénurie prolongée pourrait renchérir les achats de GNL de remplacement, affecter les industries consommatrices et soutenir la demande d'autres fournisseurs de GNL.",
-      "priority": "high",
-      "ticker": "NSE:PETRONET, NSE:GAIL, NSE:IOC, NSE:BPCL",
-      "sources": [
-        "https://nsearchives.nseindia.in/corporate/PETRONET_31122026153822_CorpDisclforcemajeure31122026sign.pdf",
-        "https://www.marketscreener.com/news/india-s-petronet-renews-force-majeure-on-lng-supplies-as-qatar-disruption-persists-ce7959d9db88f123",
-        "https://bazaarwatch.com/announcement/412606/petronet-lng-limited-general-updates"
-      ],
-      "horizon": "3 à 24 mois",
-      "risks": "Volumes et impacts financiers non quantifiés, durée des perturbations et prix des approvisionnements alternatifs incertains. Vérifier le calendrier de livraison de QatarEnergy, les capacités de regazéification et les mesures de substitution. Aucune nouvelle décision de frappe militaire n'est déduite."
     }
   ]
 }
