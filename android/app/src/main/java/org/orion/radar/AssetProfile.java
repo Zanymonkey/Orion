@@ -44,6 +44,20 @@ record AssetProfile(String name, String kind, String sector, String region) {
         String[] hints = {"Nom", "Type d’actif", "Secteur", "Région"};
         Runnable render = () -> {
             String[] values = read(prefs, key);
+            var company = LocalAssetRegistry.companyFor(symbol);
+            boolean hasPersonalLabels = java.util.Arrays.stream(values).anyMatch(value -> !value.isEmpty());
+            if (company != null && !hasPersonalLabels) {
+                var today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
+                boolean fresh = TwseCompanyRegistry.fresh(company, today);
+                String sector = TwseCompanyRegistry.sector(company.industryCode());
+                String declaredSector = !fresh ? "Secteur non confirmé"
+                        : sector.isEmpty() ? "Secteur inconnu" : sector + " (décl.)";
+                title.setText(fresh ? WidgetStatus.clean(company.name(), 24) + " · " + symbol
+                        : symbol + " · Nom inconnu");
+                metadata.setText("Type ? / " + declaredSector + "\nMarché Taïwan · Registre déclaré " + company.reportDate());
+                metadata.setTextColor(OrionUi.MINT);
+                return;
+            }
             title.setText(values[0].isEmpty() ? symbol + " · Nom inconnu" : values[0] + "  ·  " + symbol);
             java.util.List<String> labels = new java.util.ArrayList<>();
             for (int i = 1; i < values.length; i++) labels.add(values[i].isEmpty() ? hints[i] + " ?" : values[i]);
@@ -74,6 +88,12 @@ record AssetProfile(String name, String kind, String sector, String region) {
                 f.setText(values[i]);
                 OrionUi.input(f);
             }
+            var company = LocalAssetRegistry.companyFor(symbol);
+            if (company != null) OrionUi.add(rows, OrionUi.text(c,
+                    "Nom déclaré : " + company.name() + "\n" + TwseCompanyRegistry.describe(company,
+                    java.time.LocalDate.now(java.time.ZoneId.of("Asia/Taipei")))
+                    + "\nIdentité du titre et devise non attestées. Les étiquettes personnelles restent prioritaires.",
+                    14, OrionUi.SOFT, false), 10);
             OrionUi.add(rows, OrionUi.text(c, "Étiquettes personnelles sur cet appareil, hors sauvegarde des positions. Sans effet sur les calculs.", 14, OrionUi.SOFT, false), 10);
             new AlertDialog.Builder(c).setTitle(key).setView(scroll).setNegativeButton("Annuler", null)
                     .setNeutralButton("Effacer", (dialog, id) -> {

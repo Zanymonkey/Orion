@@ -48,6 +48,16 @@ case "$*" in
     install*|uninstall*) echo Success ;;
     'shell am start -W '*) echo 'Status: ok' ;;
     'shell pidof org.orion.radar') echo 12345 ;;
+    'shell -T run-as org.orion.radar sh -c "mkdir -p cache && cat > cache/orion-live-company.json"')
+        cat > "$MOCK_LIVE_FILE" ;;
+    'shell am instrument -w -r -e orionRuntimePhase company-live '*)
+        [[ -s "$MOCK_LIVE_FILE" ]] || exit 97
+        rm -f "$MOCK_LIVE_FILE"
+        printf 'INSTRUMENTATION_RESULT: ORION_COMPANY_LIVE_OK=1\nINSTRUMENTATION_CODE: -1\n' ;;
+    'shell run-as org.orion.radar test ! -e cache/orion-live-company.json')
+        test ! -e "$MOCK_LIVE_FILE" ;;
+    'shell run-as org.orion.radar rm -f cache/orion-live-company.json')
+        rm -f "$MOCK_LIVE_FILE" ;;
     'shell am instrument -w -r -e orionLauncher 1 '*)
         case "$MOCK_INSTRUMENTATION" in
             launcher_crash) printf 'INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n' ;;
@@ -73,6 +83,24 @@ case "$*" in
     *) exit 98 ;;
 esac
 '''
+# Never let a fake-device routing test reach the real source, even on its
+# actual GitHub push branch. Only the explicit live-route simulation may curl.
+CURL = r'''#!/usr/bin/env bash
+set -eu
+printf '%s\n' "$*" >> "$CURL_TRACE"
+[[ "$MOCK_LIVE_ALLOWED" == 1 ]] || exit 96
+out=""
+url=""
+while (($#)); do
+    case "$1" in
+        -o) out="$2"; shift ;;
+        https://openapi.twse.com.tw/v1/opendata/t187ap03_L) url="$1" ;;
+    esac
+    shift
+done
+[[ -n "$out" && -n "$url" ]] || exit 96
+printf '[{"synthetic":true}]\n' > "$out"
+'''
 EMULATOR = r'''#!/usr/bin/env bash
 set -eu
 printf '%s\n' "$*" >> "$EMU_TRACE"
@@ -92,7 +120,7 @@ exec bash "$1"
 
 
 class RoutingCheck(unittest.TestCase):
-    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok", sdk_start="normal", boot_start="normal", pm_start="normal"):
+    def run_case(self, port, expected, sdk, devices, success, launched, instrumentation="ok", sdk_start="normal", boot_start="normal", pm_start="normal", live_branch=False):
         with tempfile.TemporaryDirectory(prefix="orion-emulator-routing-") as temp:
             root = Path(temp)
             bin_dir = root / "bin"
@@ -103,14 +131,18 @@ class RoutingCheck(unittest.TestCase):
             fixture.parent.mkdir()
             fixture.write_bytes(b"not an APK; simulated routing only")
             for path, content in ((bin_dir / "adb", ADB), (emulator, EMULATOR),
+                                  (bin_dir / "curl", CURL),
                                   (bin_dir / "sudo", "#!/usr/bin/env bash\nexit 0\n")):
                 path.write_text(content, encoding="utf-8")
                 path.chmod(0o700)
             adb_trace, emu_trace = root / "adb.trace", root / "emu.trace"
             adb_trace.touch()
             emu_trace.touch()
+            curl_trace = root / "curl.trace"
+            curl_trace.touch()
             env = dict(os.environ)
-            for key in ("ORION_EMULATOR_PORT", "ORION_EXPECTED_SDK", "ORION_AVD", "BASH_ENV", "ENV"):
+            for key in ("ORION_EMULATOR_PORT", "ORION_EXPECTED_SDK", "ORION_AVD", "BASH_ENV", "ENV",
+                        "GITHUB_EVENT_NAME", "GITHUB_REPOSITORY", "GITHUB_REF"):
                 env.pop(key, None)
             serial = "emulator-" + (port or "5554")
             env.update(PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
@@ -120,6 +152,12 @@ class RoutingCheck(unittest.TestCase):
                        MOCK_INSTRUMENTATION=instrumentation, MOCK_SDK_START=sdk_start,
                        MOCK_BOOT_START=boot_start, MOCK_PM_START=pm_start,
                        ADB_TRACE=str(adb_trace), EMU_TRACE=str(emu_trace))
+            live_expected = live_branch and expected == "35"
+            env.update(CURL_TRACE=str(curl_trace), MOCK_LIVE_FILE=str(root / "live.json"),
+                       MOCK_LIVE_ALLOWED="1" if live_expected else "0")
+            if live_branch:
+                env.update(GITHUB_EVENT_NAME="push", GITHUB_REPOSITORY="Zanymonkey/Orion",
+                           GITHUB_REF="refs/heads/orion/private-twse-company-classification")
             if port:
                 env["ORION_EMULATOR_PORT"] = port
             result = subprocess.run(["bash", "-c", LAUNCH, "orion-routing-check", str(SCRIPT)],
@@ -164,6 +202,17 @@ class RoutingCheck(unittest.TestCase):
             else:
                 self.assertEqual(diagnostics, [])
             phases = [line for line in calls if "shell am instrument" in line]
+            curl_calls = curl_trace.read_text().splitlines()
+            self.assertEqual(len(curl_calls), 1 if live_expected else 0)
+            if live_expected:
+                self.assertIn("https://openapi.twse.com.tw/v1/opendata/t187ap03_L", curl_calls[0])
+                self.assertIn("-e orionRuntimePhase company-live", phases[0])
+                self.assertIn("INSTRUMENTATION_RESULT: ORION_COMPANY_LIVE_OK=1", result.stdout)
+                self.assertTrue(any("run-as org.orion.radar test ! -e" in line for line in calls))
+                self.assertFalse((root / "live.json").exists())
+                phases = phases[1:]
+            else:
+                self.assertFalse(any("company-live" in line for line in phases))
             if success or instrumentation in ("missing_launcher", "launcher_crash"):
                 self.assertEqual(len(phases), 3)
                 self.assertIn("-e orionRuntimePhase core", phases[0])
@@ -219,6 +268,12 @@ class RoutingCheck(unittest.TestCase):
 
     def test_api35_default(self):
         self.run_case(None, "35", "35", "", True, True)
+
+    def test_api35_explicit_live_branch_uses_only_fake_source(self):
+        self.run_case(None, "35", "35", "", True, True, live_branch=True)
+
+    def test_api26_live_branch_does_not_fetch_source(self):
+        self.run_case("5556", "26", "26", "", True, True, live_branch=True)
 
     def test_refuse_occupied_target_even_offline(self):
         self.run_case("5556", "26", "26", "emulator-5556\toffline", False, False)

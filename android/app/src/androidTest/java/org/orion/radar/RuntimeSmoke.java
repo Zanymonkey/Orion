@@ -1591,6 +1591,53 @@ public final class RuntimeSmoke extends Instrumentation {
         return LocalAssetRegistry.read(new ByteArrayInputStream(fixture.getBytes(StandardCharsets.UTF_8)));
     }
     private static void checkLocalRegistry() throws Exception {
+        LocalDate report = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
+        String stamp = report.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+        String header = "出表日期,公司代號,公司名稱,產業別,電子郵件信箱\n";
+        String companies = header + stamp + ",4567,Fixture industrie,24,private@example.invalid\n"
+                + stamp + ",4568,Fixture inconnue,99,private@example.invalid\n";
+        LocalAssetRegistry companyRegistry = LocalAssetRegistry.read(new ByteArrayInputStream(
+                companies.getBytes(StandardCharsets.UTF_8)));
+        var company = companyRegistry.index().search("XTAI:4567").entries().get(0);
+        check(companyRegistry.classification(company, report).contains("Semi-conducteurs")
+                && companyRegistry.classification(company, report.plusDays(46)).contains("non confirmé")
+                && companyRegistry.classification(companyRegistry.index().search("4568").entries().get(0), report)
+                .contains("Secteur inconnu"), "Dated declared classification and unknown fallback");
+        check(!company.toString().contains("example.invalid") && !companyRegistry.description().contains("example.invalid")
+                && companyRegistry.index().analysisKey(company).equals("XTAI:4567")
+                && TwseDailyQuote.codeForRegistryKey("XTAI:4567").isEmpty(),
+                "Company import discards contacts and creates no quote route");
+        for (String invalidCompanies : new String[]{companies + stamp + ",4567,Duplicate,24,\n",
+                header + stamp + ",4567,Fixture,xx,\n", header + "20991231,4567,Fixture,24,\n"}) {
+            boolean refused = false;
+            try { LocalAssetRegistry.read(new ByteArrayInputStream(invalidCompanies.getBytes(StandardCharsets.UTF_8))); }
+            catch (java.io.IOException | IllegalArgumentException expected) { refused = true; }
+            check(refused, "Malformed company snapshot rejected");
+        }
+        // Synthetic fixture matching the four official JSON field names and ROC report date.
+        String roc = String.format(java.util.Locale.ROOT, "%03d%02d%02d",
+                report.getYear() - 1911, report.getMonthValue(), report.getDayOfMonth());
+        String jsonRow = "{\"出表日期\":\"" + roc
+                + "\",\"公司代號\":\"4567\",\"公司名稱\":\"Fixture industrie\",\"產業別\":\"24\","
+                + "\"電子郵件信箱\":\"private@example.invalid\"}";
+        LocalAssetRegistry jsonCompanies = LocalAssetRegistry.read(new ByteArrayInputStream(
+                ("[" + jsonRow + "]").getBytes(StandardCharsets.UTF_8)));
+        var jsonCompany = jsonCompanies.index().exactEntry("XTAI:4567");
+        check(company.equals(jsonCompany) && !jsonCompany.toString().contains("example.invalid")
+                && !jsonCompanies.description().contains("example.invalid")
+                && jsonCompanies.description().contains("Open Government Data License v1.0")
+                && TwseDailyQuote.codeForRegistryKey("XTAI:4567").isEmpty(),
+                "Official-schema JSON and CSV agree without contacts or quote permission");
+        for (String invalidJson : new String[]{"[]", "[" + jsonRow + "," + jsonRow + "]",
+                "[" + jsonRow.replace("\"4567\"", "4567") + "]",
+                "[" + jsonRow.replace(roc, "20991231") + "]",
+                "[" + jsonRow.replace("\"24\"", "null") + "]",
+                "[" + jsonRow + "] trailing"}) {
+            boolean refused = false;
+            try { LocalAssetRegistry.read(new ByteArrayInputStream(invalidJson.getBytes(StandardCharsets.UTF_8))); }
+            catch (java.io.IOException | org.json.JSONException | IllegalArgumentException expected) { refused = true; }
+            check(refused, "Malformed JSON company snapshot rejected");
+        }
         LocalAssetRegistry registry = localRegistryFixture();
         check(registry.index().search("energie").total() == 2, "Local accent-insensitive search preserves markets");
         check(registry.index().search("ZZ0000000000").total() == 1, "Local exact ISIN");
@@ -5329,6 +5376,33 @@ public final class RuntimeSmoke extends Instrumentation {
             if (upgradePhase != null) {
                 upgradeCheck(getTargetContext(), upgradePhase, expectedVersion);
                 result.putString("ORION_UPGRADE_OK", upgradePhase);
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
+            if ("company-live".equals(runtimePhase)) {
+                // Branch qualification only. The runner supplies a temporary, app-private
+                // copy of the explicitly licensed official endpoint, never a packaged asset.
+                java.io.File file = new java.io.File(getTargetContext().getCacheDir(), "orion-live-company.json");
+                LocalAssetRegistry registry;
+                try (java.io.InputStream input = new java.io.FileInputStream(file)) {
+                    registry = LocalAssetRegistry.read(input);
+                } catch (Exception invalid) {
+                    // Do not leak the response body or any contact fields in CI diagnostics.
+                    throw new AssertionError("Official company JSON rejected by native importer");
+                } finally {
+                    if (file.exists() && !file.delete()) throw new AssertionError("Temporary registry cleanup failed");
+                }
+                check(registry.index().size() > 100 && TwseCompanyRegistry.SOURCE.equals(registry.source()),
+                        "Official company registry coverage and source");
+                var issuer = registry.index().exactEntry("XTAI:1101");
+                check(issuer != null && issuer.reportDate() != null
+                        && TwseCompanyRegistry.fresh(issuer, LocalDate.now(java.time.ZoneId.of("Asia/Taipei")))
+                        && !TwseCompanyRegistry.sector(issuer.industryCode()).isEmpty()
+                        && issuer.isin().isEmpty() && issuer.cik().isEmpty()
+                        && TwseDailyQuote.codeForRegistryKey("XTAI:1101").isEmpty(),
+                        "Official company annotation remains separate from quote eligibility");
+                result.putString("ORION_COMPANY_LIVE_OK", "1");
+                result.putString("ORION_COMPANY_COUNT", Integer.toString(registry.index().size()));
                 finish(Activity.RESULT_OK, result);
                 return;
             }

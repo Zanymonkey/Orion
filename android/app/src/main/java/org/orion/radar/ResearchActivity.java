@@ -284,11 +284,12 @@ public final class ResearchActivity extends Activity {
     void refreshResearchClock(Instant now) {
         LocalDate utc = now.atZone(ZoneOffset.UTC).toLocalDate();
         LocalDate taipei = TwseDailyQuote.marketDate(now);
-        if (!taipei.equals(researchTaipeiDay)) {
+        boolean taipeiChanged = !taipei.equals(researchTaipeiDay);
+        if (taipeiChanged) {
             researchTaipeiDay = taipei;
             refreshLocalTwseAt(taipei);
         }
-        if (!utc.equals(researchUtcDay)) {
+        if (!utc.equals(researchUtcDay) || taipeiChanged) {
             researchUtcDay = utc;
             refreshShareAvailability(utc);
             renderBrief(utc);

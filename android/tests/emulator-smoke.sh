@@ -165,6 +165,25 @@ fi
 
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/debug/app-debug.apk
 timeout 90 adb -s "$serial" install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+# One source compatibility check on the existing integration branch only.
+# Download through the documented OpenAPI (dataset 18419); do not embed, log,
+# upload, or keep the response. No network request by the production app.
+if [[ "$expected_sdk" == 35 && "${GITHUB_EVENT_NAME:-}" == push && "${GITHUB_REPOSITORY:-}" == Zanymonkey/Orion && "${GITHUB_REF:-}" == refs/heads/orion/private-twse-company-classification ]]; then
+    (
+        scratch="$(mktemp -d)"
+        trap 'rm -rf -- "$scratch"; timeout 10 adb -s "$serial" shell run-as org.orion.radar rm -f cache/orion-live-company.json >/dev/null 2>&1 || true' EXIT
+        curl --fail --silent --show-error --proto '=https' --connect-timeout 10 --max-time 25 --max-filesize 5000000 \
+            'https://openapi.twse.com.tw/v1/opendata/t187ap03_L' -o "$scratch/registry.json"
+        test -s "$scratch/registry.json"
+        test "$(wc -c < "$scratch/registry.json")" -le 5000000
+        timeout 30 adb -s "$serial" shell -T 'run-as org.orion.radar sh -c "mkdir -p cache && cat > cache/orion-live-company.json"' < "$scratch/registry.json"
+        timeout 120 adb -s "$serial" shell am instrument -w -r -e orionRuntimePhase company-live \
+            org.orion.radar.test/org.orion.radar.RuntimeSmoke | tr -d '\r' | tee "$scratch/result.txt"
+        grep -Fx 'INSTRUMENTATION_RESULT: ORION_COMPANY_LIVE_OK=1' "$scratch/result.txt"
+        grep -Fx 'INSTRUMENTATION_CODE: -1' "$scratch/result.txt"
+        timeout 10 adb -s "$serial" shell run-as org.orion.radar test ! -e cache/orion-live-company.json
+    )
+fi
 # Keep the existing 120s per invocation and every assertion. Isolate the growing
 # runtime suite from the system picker/analysis path, on the same installed APK
 # and without clearing persistent state. Each phase must independently succeed.

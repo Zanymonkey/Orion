@@ -17,7 +17,11 @@ final class LocalAssetIndex {
     static final int MAX_ENTRIES = 20_000;
     static final int MAX_RESULTS = 30;
 
-    record Entry(String name, String ticker, String market, String isin, String cik) {
+    record Entry(String name, String ticker, String market, String isin, String cik,
+                 String industryCode, java.time.LocalDate reportDate) {
+        Entry(String name, String ticker, String market, String isin, String cik) {
+            this(name, ticker, market, isin, cik, "", null);
+        }
         Entry {
             name = clean(name, 300);
             ticker = clean(ticker, 64);
@@ -28,6 +32,9 @@ final class LocalAssetIndex {
             cik = cik == null || cik.isEmpty() ? "" : clean(cik, 10);
             if (!cik.isEmpty() && !cik.matches("[0-9]{1,10}"))
                 throw new IllegalArgumentException("CIK invalide");
+            if (industryCode == null || (!industryCode.isEmpty() && !industryCode.matches("[0-9]{2}"))
+                    || (reportDate == null && !industryCode.isEmpty()))
+                throw new IllegalArgumentException("Classification invalide");
         }
     }
 
@@ -64,6 +71,13 @@ final class LocalAssetIndex {
         return entry.equals(uniqueKeys.get(normalize(key))) ? key : "";
     }
 
+    // Literal qualified key only; normalized matches are not identity evidence.
+    Entry exactEntry(String key) {
+        if (key == null || key.isEmpty()) return null;
+        Entry entry = uniqueKeys.get(normalize(key));
+        return entry != null && key.equals(analysisKey(entry)) ? entry : null;
+    }
+
     int size() { return entries.size(); }
 
     Results search(String query) { return search(query, 0); }
@@ -98,7 +112,9 @@ final class LocalAssetIndex {
                 .thenComparing(r -> r.indexed().entry().market())
                 .thenComparing(r -> r.indexed().entry().ticker())
                 .thenComparing(r -> r.indexed().entry().isin())
-                .thenComparing(r -> r.indexed().entry().cik()));
+                .thenComparing(r -> r.indexed().entry().cik())
+                .thenComparing(r -> r.indexed().entry().industryCode())
+                .thenComparing(r -> r.indexed().entry().reportDate(), Comparator.nullsFirst(Comparator.naturalOrder())));
         List<Entry> result = new ArrayList<>();
         int lastPage = Math.max(0, (found.size() - 1) / MAX_RESULTS);
         int page = Math.max(0, Math.min(requestedPage, lastPage));
