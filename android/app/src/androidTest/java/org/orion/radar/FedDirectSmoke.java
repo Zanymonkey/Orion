@@ -45,17 +45,34 @@ final class FedDirectSmoke {
             FedDirect.refresh(p, source, () -> NOW, () -> true);
             check(reads.get() == 1 && FedDirect.cached(p.getAll(), NOW).size() == 1, "Accepted direct copy");
             check(!p.getAll().toString().contains("Never retain body"), "No article body");
+            check("accepted".equals(p.getAll().get(FedDirect.OUTCOME))
+                    && NOW.toString().equals(p.getAll().get(FedDirect.COMPLETED))
+                    && !p.contains(FedDirect.PREVIOUS_COMPLETED), "First completed check is not an interval");
             FedDirect.refresh(p, source, () -> NOW.plusSeconds(3599), () -> true);
             check(reads.get() == 1, "Cadence survives next invocation");
+            check(NOW.toString().equals(p.getAll().get(FedDirect.COMPLETED)), "Suppressed request is not a check");
             FedDirect.refresh(p, () -> { throw new java.io.IOException("offline"); }, () -> NOW.plusSeconds(3600), () -> true);
             check(FedDirect.cached(p.getAll(), NOW.plusSeconds(3600)).size() == 1
                     && FedDirect.summary(p.getAll(), NOW.plusSeconds(3600)).contains("non confirmé"), "Offline keeps copy");
+            check("failed".equals(p.getAll().get(FedDirect.OUTCOME))
+                    && FedDirect.summary(p.getAll(), NOW.plusSeconds(3600)).contains("3600 s")
+                    && NOW.toString().equals(p.getAll().get(FedDirect.RECEIVED)), "Failure measures cadence but not receipt");
             FedDirect.refresh(p, source, () -> NOW.plusSeconds(7200), () -> true);
             check(reads.get() == 2 && FedDirect.cached(p.getAll(), NOW.plusSeconds(7200)).size() == 1
                     && !p.contains(FedDirect.ERROR), "Recovery without duplicates");
+            check("accepted".equals(p.getAll().get(FedDirect.OUTCOME))
+                    && NOW.plusSeconds(3600).toString().equals(p.getAll().get(FedDirect.PREVIOUS_COMPLETED))
+                    && FedDirect.cached(p.getAll(), NOW.plusSeconds(7200)).get(0).published().equals(rows.get(0).published())
+                    && !p.contains(RadarAttempt.LAST), "Local direct cadence is separate from publication and hosted radar");
+            var invalid = new java.util.HashMap<String, Object>(p.getAll());
+            invalid.put(FedDirect.PREVIOUS_COMPLETED, "invalid");
+            check(!FedDirect.completionSummary(invalid, NOW.plusSeconds(7200)).contains("3600 s")
+                    && FedDirect.completionSummary(p.getAll(), NOW).contains("inconnu"), "Invalid or future cadence is not confirmed");
             FedDirect.refresh(p, () -> { FedDirect.setConsent(p, false); return rows; },
                     () -> NOW.plusSeconds(10800), () -> true);
-            check(!p.contains(FedDirect.DATA) && !FedDirect.enabled(p.getAll()), "Revocation cancels in-flight acceptance");
+            check(!p.contains(FedDirect.DATA) && !FedDirect.enabled(p.getAll())
+                    && !p.contains(FedDirect.COMPLETED) && !p.contains(FedDirect.PREVIOUS_COMPLETED)
+                    && !p.contains(FedDirect.OUTCOME), "Revocation cancels in-flight acceptance and removes diagnostics");
             FedDirect.setConsent(p, true);
             FedDirect.refresh(p, source, () -> NOW.plusSeconds(10801), () -> true);
             check(reads.get() == 2 && !p.contains(FedDirect.DATA), "Re-enable cannot evade reservation");
@@ -68,7 +85,17 @@ final class FedDirectSmoke {
                 check(!allowed.getAsBoolean(), "Revocation invalidates source even after re-enable");
                 return rows;
             }, () -> NOW.plusSeconds(14400), () -> true);
-            check(!p.contains(FedDirect.DATA), "Revoked source cannot restore cache");
+            check(!p.contains(FedDirect.DATA) && !p.contains(FedDirect.COMPLETED),
+                    "Revoked source cannot restore cache or completed check");
+            java.util.concurrent.atomic.AtomicBoolean current = new java.util.concurrent.atomic.AtomicBoolean(true);
+            FedDirect.refresh(p, allowed -> { current.set(false); return rows; },
+                    () -> NOW.plusSeconds(18000), current::get);
+            check(!p.contains(FedDirect.COMPLETED) && !p.contains(FedDirect.DATA),
+                    "Interrupted check leaves reservation only");
+            FedDirect.refresh(p, source, () -> NOW.plusSeconds(21600), () -> true);
+            check(p.contains(FedDirect.COMPLETED) && !p.contains(FedDirect.PREVIOUS_COMPLETED)
+                    && FedDirect.cached(p.getAll(), NOW.plusSeconds(21600)).size() == 1,
+                    "Next scheduled check recovers without inventing a previous completion");
         } finally { p.edit().clear().commit(); }
     }
 }
