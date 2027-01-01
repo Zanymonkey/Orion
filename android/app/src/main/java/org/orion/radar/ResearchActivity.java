@@ -767,6 +767,7 @@ public final class ResearchActivity extends Activity {
                         .append(" ").append(data.currency()).append(" (position ouverte valorisée, frais de sortie simulés inclus)")
                         .append("\nRendement : ").append(percent(test.performance()))
                         .append(" · Achat-conservation : ").append(percent(test.benchmark()))
+                        .append("\n").append(PriceResearchAudit.describeBenchmark(test.performance(), test.benchmark()))
                         .append("\nBaisse maximale : ").append(percent(test.drawdown()))
                         .append(" · Séances testées : ").append(test.observations())
                         .append("\nTrades clôturés : ").append(test.trades().size())
