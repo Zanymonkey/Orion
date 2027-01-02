@@ -261,6 +261,29 @@ final class CardCheck {
                 "Clôture du", "Aucune position locale pour ce code et cette devise");
         must(!contains(oldAnalysis, "ACHAT À ÉTUDIER") && !contains(oldAnalysis, "Objectif ≈"),
                 "Stale analysis never renders current plan levels");
+        // A recent raw exchange quote is not evidence that personal prices share its basis.
+        LinearLayout rawAnalysis = compact(c, "Analyse", false);
+        var raw = new PriceHistory("XTAI:2330", "TWD", adjusted.source(), false,
+                adjusted.bars(), adjusted.sha256(), false);
+        InvestmentCard.analysis(rawAnalysis, raw, analysis, day, "Aucune position locale pour ce code et cette devise");
+        firstRegion(rawAnalysis, "OBSERVATION", "TSMC", "Série non ajustée ou inconnue",
+                "Aucun plan", "Clôture du", "Aucune position locale pour ce code et cette devise");
+        must(!contains(rawAnalysis, "ACHAT À ÉTUDIER") && !contains(rawAnalysis, "Objectif ≈"),
+                "Raw recent analysis never exposes a candidate plan");
+        var rawHeld = new PositionBook.Position(new PositionBook.Asset("XTAI:2330", "TWD"),
+                BigDecimal.TEN, BigDecimal.valueOf(104), BigDecimal.valueOf(95), BigDecimal.valueOf(122),
+                new PositionBook.Quote(BigDecimal.valueOf(94), day.minusDays(3), TwseDailyQuote.POSITION_SOURCE,
+                        adjusted.sha256(), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC));
+        must(rawHeld.quote().fresh(now) && rawHeld.comparisonBlock() != null,
+                "Fixture must be recent but lack a confirmed basis");
+        LinearLayout rawPosition = compact(c, "Mes positions", true);
+        LinearLayout rawCard = InvestmentCard.position(rawPosition, rawHeld, now, null);
+        firstRegion(rawPosition, "À VÉRIFIER", "TSMC", "Base de prix à confirmer",
+                "Aucun constat de seuil", "Clôture du", "Suivi local · 10 unités");
+        must(!contains(rawPosition, "SORTIE À EXAMINER") && !contains(rawPosition, "OBJECTIF ATTEINT")
+                && !contains(rawPosition, "hors frais"), "Raw quote below stop never displays a current threshold event or P/L");
+        for (int i = 0; i < rawCard.getChildCount(); i++)
+            must(!(rawCard.getChildAt(i) instanceof PricePlot), "No comparison plot without confirmed basis");
         LinearLayout currentPosition = compact(c, "Mes positions", true);
         LinearLayout currentCard = InvestmentCard.position(currentPosition, position(day, 106), now, null);
         beforePlot(currentCard, "EN SUIVI", "Clôture du", "Suivi local", "Stop", "95", "Entrée", "104", "Objectif", "122");
