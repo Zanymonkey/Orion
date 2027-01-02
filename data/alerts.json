@@ -1,7 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:58:51Z",
+  "updated_at": "2027-01-02T03:58:52Z",
   "alerts": [
+    {
+      "id": "2027-01-02-iran-fordow-nuclear-site-strike",
+      "published_at": "2027-01-02T03:07:00Z",
+      "title": "Iran : attaque signalée contre le site nucléaire de Fordow",
+      "summary": "Le 2 janvier 2027 à 03 h 07 UTC, FinancialJuice relaie l’annonce de l’Organisation iranienne de l’énergie atomique selon laquelle le site d’enrichissement de Fordow a été attaqué par les États-Unis et Israël. Reuters et le Wall Street Journal rapportent la déclaration iranienne, qui exclut un risque de contamination radioactive. Ce fait nouveau identifie une installation du programme nucléaire touchée selon Téhéran, au-delà de la reprise générale des hostilités déjà signalée. La dégradation des perspectives de négociation pourrait prolonger la prime de risque géopolitique sur l’énergie et le fret, si le conflit perdure.",
+      "priority": "medium",
+      "sources": [
+        "https://www.financialjuice.com/news/037HKj/iran-atomic-energy-organization-fordow-nuclear-facility-attacked-by-us-and",
+        "https://www.afr.com/politics/federal/iran-news-live-updates-us-israel-launch-strikes-20270102-p61pp9?post=p5boc3",
+        "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/iran-says-fordow-nuclear-site-attacked-VnXXdyPqyUzkpOPqmByP",
+        "https://apnews.com/article/989bc103c9a9f0e54d0ee41d0ba50824"
+      ],
+      "horizon": "6 à 24 mois, selon l’évolution diplomatique",
+      "risks": "La déclaration iranienne est vérifiée comme telle, mais les dommages, l’état des matières nucléaires et l’absence de contamination ne sont pas indépendamment établis. Vérifier les communications de l’AIEA, les mesures radiologiques, la reprise des négociations et les flux énergétiques. Aucune rupture d’approvisionnement commercial en uranium, pétrole ou GNL n’est établie par cet événement.",
+      "region": "Iran et Moyen-Orient",
+      "sector": "Nucléaire et énergie",
+      "upside": "L’autorité nucléaire iranienne annonce l’absence de risque de contamination radioactive.",
+      "downside": "L’autorité nucléaire iranienne annonce que le site d’enrichissement de Fordow a été attaqué."
+    },
     {
       "id": "2027-01-02-gulf-saudi-kuwait-iran-escalation",
       "published_at": "2027-01-02T01:47:00Z",
@@ -950,27 +969,6 @@
       "region": "Canada et Israël",
       "upside": "La CSE confirme la finalisation du changement d’activité.",
       "downside": "Le financement initial du développement repose sur le fonds de roulement existant."
-    },
-    {
-      "id": "2026-12-31-orisf-h1-2026-results",
-      "published_at": "2026-12-31T15:58:00Z",
-      "title": "Oriental Rise : retour aux pertes malgré une marge brute en hausse",
-      "summary": "Communiqué du 31 décembre à 10 h 58 ET, suivi du dépôt SEC 6-K à 11 h ET : chiffre d’affaires semestriel de 5,02 M USD (+0,4 %), perte nette de 807 000 USD contre un bénéfice de 108 000 USD un an plus tôt. La marge brute progresse de 18,1 % à 32,9 %, mais les charges liées aux rémunérations et prestations réglées en actions (1,236 M USD) pèsent sur le résultat. Flux opérationnel positif de 948 000 USD. La radiation du Nasdaq, déjà annoncée, est effective depuis le 21 décembre. Signal mixte : amélioration des coûts de production, mais risque de dilution et de faible liquidité du titre.",
-      "priority": "medium",
-      "ticker": "OTCQB:ORISF",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/31/3428890/0/en/oriental-rise-holdings-limited-announces-interim-2026-results.html",
-        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea0317094-6k_oriental.htm",
-        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea031709401ex99-2.htm",
-        "https://www.stocktitan.net/sec-filings/ORISF/6-k-oriental-rise-holdings-ltd-current-report-foreign-issuer-465035fcc934.html"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Comptes non audités arrêtés au 30 juin ; situation actuelle inconnue. Risques de dilution, faiblesse des ventes de thé traditionnel et liquidité OTC. Vérifier les comptes annuels, la trésorerie disponible, les émissions de titres et les marges.",
-      "asset_type": "Action",
-      "sector": "Agroalimentaire – production de thé",
-      "region": "Asie – Chine (Fujian)",
-      "upside": "Marge brute semestrielle de 32,9 %, contre 18,1 % un an auparavant.",
-      "downside": "Perte nette semestrielle de 807 000 USD après un bénéfice de 108 000 USD."
     }
   ]
 }

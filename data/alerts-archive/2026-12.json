@@ -2,6 +2,27 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-orisf-h1-2026-results",
+      "published_at": "2026-12-31T15:58:00Z",
+      "title": "Oriental Rise : retour aux pertes malgré une marge brute en hausse",
+      "summary": "Communiqué du 31 décembre à 10 h 58 ET, suivi du dépôt SEC 6-K à 11 h ET : chiffre d’affaires semestriel de 5,02 M USD (+0,4 %), perte nette de 807 000 USD contre un bénéfice de 108 000 USD un an plus tôt. La marge brute progresse de 18,1 % à 32,9 %, mais les charges liées aux rémunérations et prestations réglées en actions (1,236 M USD) pèsent sur le résultat. Flux opérationnel positif de 948 000 USD. La radiation du Nasdaq, déjà annoncée, est effective depuis le 21 décembre. Signal mixte : amélioration des coûts de production, mais risque de dilution et de faible liquidité du titre.",
+      "priority": "medium",
+      "ticker": "OTCQB:ORISF",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428890/0/en/oriental-rise-holdings-limited-announces-interim-2026-results.html",
+        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea0317094-6k_oriental.htm",
+        "https://www.sec.gov/Archives/edgar/data/1964664/000121390026134323/ea031709401ex99-2.htm",
+        "https://www.stocktitan.net/sec-filings/ORISF/6-k-oriental-rise-holdings-ltd-current-report-foreign-issuer-465035fcc934.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Comptes non audités arrêtés au 30 juin ; situation actuelle inconnue. Risques de dilution, faiblesse des ventes de thé traditionnel et liquidité OTC. Vérifier les comptes annuels, la trésorerie disponible, les émissions de titres et les marges.",
+      "asset_type": "Action",
+      "sector": "Agroalimentaire – production de thé",
+      "region": "Asie – Chine (Fujian)",
+      "upside": "Marge brute semestrielle de 32,9 %, contre 18,1 % un an auparavant.",
+      "downside": "Perte nette semestrielle de 807 000 USD après un bénéfice de 108 000 USD."
+    },
+    {
       "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
       "published_at": "2026-12-31T15:00:00Z",
       "title": "Rezolve Ai : croissance 2026 forte, mais estimation de chiffre d'affaires sous l'ancien objectif",
