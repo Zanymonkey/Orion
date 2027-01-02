@@ -271,6 +271,11 @@ def run():
             conf = json.loads(read(HERE/"config.json", 16384))
             state = json.loads(read(HERE/"state.json", 4096))
             root = folder(conf)
+            if not (HERE/"ready").exists() and state["version"] == 8:
+                # A previously prepared version has no signing request to exercise the pairing.
+                public = command(JAVA/"bin/keytool", "-exportcert", "-keystore", KEY, "-alias", "orion",
+                                 "-storetype", "PKCS12", secret=request_secret()+b"\n")
+                require(digest(public) == conf["certificate"], "Trousseau indisponible")
             code = process(HERE, conf, state)
             message = (f"ORION {code} prêt. Ouvre Installer/ORION-{code}.apk."
                        if state.get("signed") else f"ORION {code} enregistré. En attente d’une mise à jour plus récente.")

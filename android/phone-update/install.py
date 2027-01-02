@@ -207,6 +207,14 @@ def install():
                 f.write(pairing)
             if version == 7:
                 relay["put"](root/"A-signer/ORION-8.zip",zipped)
+            elif (HOME/"Downloads/ORION-8.apk").is_file():
+                existing=HOME/"Downloads/ORION-8.apk"
+                proven=details(sdk,existing)
+                data=relay["read"](existing)
+                require(proven["certificate_sha256"]==cert and proven["version_code"]==8
+                        and not proven["debug"] and proven["apk_sha256"]==relay["digest"](data),
+                        "L’APK signé a changé. Arrêt.")
+                relay["commit_apk"](LOCAL,{},8,data,PREVIOUS[8][0],relay["PIN8"])
             call(BRIDGE,"store",input=secret+b"\n",env=env)
             stored=True
             del secret
@@ -224,6 +232,10 @@ def install():
                     print("Arrêt. Retire le mot de passe du relais avec la commande forget.")
                     raise
             if root in made:
+                notice=root/"etat.txt"
+                if notice.is_file() and not notice.is_symlink() and (LOCAL/"etat.txt").is_file():
+                    if notice.read_bytes()==(LOCAL/"etat.txt").read_bytes():
+                        notice.unlink()
                 for file, value in [(root/"liaison.txt",pairing.encode()),(root/"A-signer/ORION-8.zip",zipped)]:
                     if file.is_file() and not file.is_symlink() and file.read_bytes()==value:
                         file.unlink()
@@ -236,7 +248,7 @@ def install():
             raise
         register()
         print("Relais ORION enregistré. Le Mac doit être réveillé avec ta session ouverte.")
-        if version==7:
+        if verified.get("signed"):
             print("Sur Android, ouvre ORION → Installer → ORION-8.apk, puis Mettre à jour.")
         else:
             print("Tu peux déposer la prochaine archive officielle depuis ton téléphone dans ORION → A-signer.")

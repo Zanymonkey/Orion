@@ -8,7 +8,7 @@ Utiliser le ZIP privé d’activation vérifié, Python 3.11 ou plus récent, An
 
 Dans le sélecteur, choisir le dossier parent privé synchronisé avec le téléphone. Cela peut être Mon Drive sur Drive pour ordinateur, OneDrive, Dropbox ou un dossier synchronisé entre ses propres appareils. Ne pas choisir un dossier partagé. Toute personne pouvant y écrire peut demander la signature d’une archive qualifiée. Garder ce dossier accessible hors connexion sur le Mac. La clé reste dans Application Support. Le mot de passe est demandé dans Terminal et enregistré dans le trousseau du Mac pour le programme compilé localement. Aucune clé, aucun mot de passe ou reçu personnel ne doit figurer dans le dossier synchronisé. Conserver la sauvegarde chiffrée de la clé.
 
-Si la dernière version préparée est la 7, l’activation inclut la 8 d’origine vérifiée. Si la 8 a déjà été préparée sur ce Mac, le relais attend une version supérieure. La préparation ne prouve pas l’installation sur le téléphone.
+Si la dernière version préparée est la 7, l’activation inclut la 8 d’origine vérifiée. Si la 8 a déjà été préparée sur ce Mac, le relais recopie son APK signé vérifié depuis Téléchargements s’il existe, puis attend une version supérieure. La préparation ne prouve pas l’installation sur le téléphone.
 
 ## Sur le téléphone
 

@@ -268,7 +268,7 @@ jobs:
           retention-days: 30
   keychain-test:
     if: github.repository == 'Zanymonkey/Orion' && (github.ref == 'refs/heads/orion/phone-update' || startsWith(github.ref, 'refs/heads/orion/v1-candidate-'))
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
