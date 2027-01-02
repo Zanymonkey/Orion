@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:58:51Z",
+  "updated_at": "2027-01-02T00:58:52Z",
   "alerts": [
+    {
+      "id": "2027-01-02-iraq-regional-escalation-airspace",
+      "published_at": "2027-01-02T00:07:36Z",
+      "title": "Irak : extension du conflit et fermeture aérienne",
+      "summary": "Le 2 janvier 2027 à 00 h 07 UTC, Shafaq News rapporte des explosions en Irak et des frappes présumées contre des sites de milices ; AP rapporte également des attaques signalées en Irak. Le fait nouveau par rapport au bulletin sur l’Iran est l’extension géographique signalée des hostilités. Un avis aéronautique A0002/27 confirme la fermeture de la région d’information de vol de Bagdad pour raisons de sécurité, en vigueur depuis le 1er janvier à 22 h 57 UTC. Les détours aériens peuvent accroître les coûts du transport ; une dégradation durable de la sécurité pourrait aussi peser sur l’activité pétrolière irakienne et ses recettes publiques. L’EIA identifie l’Irak comme un important producteur de l’OPEP.",
+      "priority": "medium",
+      "sources": [
+        "https://www.shafaq.com/en/Security/Explosions-heard-across-Iraq-as-PMF-sites-reportedly-targeted",
+        "https://apnews.com/article/989bc103c9a9f0e54d0ee41d0ba50824",
+        "https://notac.aero/notams/5527cbc6-79de-4f5d-a9df-25b89c7d4a10/",
+        "https://www.eia.gov/international/analysis/country/IRQ"
+      ],
+      "horizon": "6 à 24 mois si l’escalade persiste",
+      "risks": "Attribution des frappes et dommages non établis ; aucune interruption nouvelle des exportations pétrolières n’est confirmée. Vérifier la réouverture de l’espace aérien, les volumes exportés, les avis des opérateurs pétroliers et les mesures de désescalade.",
+      "sector": "Transport aérien et pétrole",
+      "region": "Irak et Moyen-Orient",
+      "downside": "Fermeture de la région de vol de Bagdad pour raisons de sécurité, selon le NOTAM A0002/27."
+    },
     {
       "id": "2027-01-01-us-israel-iran-renewed-strikes-confirmed",
       "published_at": "2027-01-01T23:31:00Z",
@@ -947,22 +965,6 @@
       ],
       "horizon": "6 à 24 mois",
       "risks": "Estimations non auditées, intégration des acquisitions, recouvrement client, endettement et dilution éventuelle. Vérifier les comptes annuels, croissance organique, marges, flux de trésorerie, définition de l'ARR et perspectives 2027 annoncées pour janvier; EBITDA ajusté positif ne signifie pas flux de trésorerie positif."
-    },
-    {
-      "id": "2026-12-31-gety-chapter11-confirmation",
-      "published_at": "2026-12-31T14:19:00Z",
-      "title": "Getty Images : approbation judiciaire du plan de restructuration et annulation prévue des actions existantes",
-      "summary": "Le 31 décembre à 09 h 19 ET, Getty Images annonce l'approbation judiciaire de son plan Chapter 11 (ordonnance du 30 décembre), avec sortie attendue début janvier 2027. Le plan prévoit un apport en fonds propres pouvant atteindre 533 M USD (incluant certains financements et conversions de dette selon les modalités antérieures), une réduction de dette et un règlement des passifs juridiques. L'amélioration potentielle de la solvabilité opérationnelle ne bénéficie pas aux actions existantes : le plan prévoit leur annulation sans distribution et la détention du capital réorganisé par les sponsors. Les obligations non garanties doivent être remboursées partiellement, pour environ 170,2 M USD au total selon les résultats T3.",
-      "priority": "high",
-      "ticker": "OTCPK:GETY",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/31/3428852/0/en/getty-images-receives-court-approval-of-restructuring-plan-with-emergence-expected-in-early-january-2027.html",
-        "https://gettyimages.gcs-web.com/news-releases/news-release-details/getty-images-reports-third-quarter-2026-results",
-        "https://elevenflo.com/cases/getty-images-holdings-inc-20702",
-        "https://restructuring.ra.kroll.com/GettyImages/"
-      ],
-      "horizon": "Immédiat à 24 mois",
-      "risks": "Annulation sans récupération des actions existantes lors de la prise d'effet, pertes des créanciers non garantis, conditions de sortie et éventuels recours. Vérifier le Form 8-K, la date d'effet et les modalités finales de distribution. L'approbation n'est pas encore la sortie effective du Chapter 11."
     }
   ]
 }
