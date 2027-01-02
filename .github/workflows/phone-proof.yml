@@ -5,18 +5,97 @@ on:
     paths: ['.github/workflows/phone-proof.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   macos26:
     runs-on: macos-26
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 13214ccc0fb8a6d343dd08af982bf5c10094827b
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;35.0.0'
       - name: Confirm the Keychain bridge accepts the measured code only
         run: python3 -I -B android/tests/phone-keychain-check.py
-      - name: Exercise receipt and relay logic on macOS
-        run: python3 -I -B android/tests/phone-update-check.py
+      - name: Read exact previously qualified unsigned code 8 artifact
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const a = await github.rest.actions.downloadArtifact({owner: "Zanymonkey",repo:"Orion",artifact_id:18344823582,archive_format:"zip"});
+            const bytes = Buffer.from(a.data);
+            if(require('node:crypto').createHash('sha256').update(bytes).digest('hex') !== '84b43719df41de0368c84ea09b363fe7a6f49376d1226a5865aa929743b5b31b') throw Error("artifact digest");
+            require('node:fs').writeFileSync(process.env.RUNNER_TEMP + "/unsigned8.zip",bytes,{flag:"wx",mode:0o600});
+      - name: Exercise automatic signing and recovery with a disposable identity
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib,os,runpy,secrets,subprocess as sp,shutil,tempfile,json
+          from pathlib import Path
+          assert os.environ["RUNNER_ENVIRONMENT"]=="github-hosted"
+          temp=Path(os.environ["RUNNER_TEMP"]).resolve()
+          sdk=Path(os.environ["ANDROID_HOME"]).resolve()/"build-tools/35.0.0"
+          java=Path(os.environ["JAVA_HOME"]).resolve()
+          src=Path("android").resolve()
+          ins=runpy.run_path(str(src/"phone-update/install.py"))
+          relay=runpy.run_path(str(src/"phone-update/relay.py"))
+          check=runpy.run_path(str(src/"tests/verify-apk-update.py"))
+          os.umask(0o077)
+          with tempfile.TemporaryDirectory(dir=temp) as t:
+              root=Path(t)
+              local=root/"telephone"
+              key=root/"signature"/"orion-release.p12"
+              key.parent.mkdir(mode=0o700)
+              out=root/"Synchro privée/ORION"
+              for d in (out/"A-signer",out/"Installer",local/"tests"):d.mkdir(parents=True)
+              pwd=secrets.token_hex(24).encode()
+              run=ins["call"]
+              run(java/"bin/keytool","-genkeypair","-noprompt","-keystore",key,"-storetype","PKCS12","-alias","orion","-keyalg","RSA","-keysize","3072","-validity","1","-dname","CN=ORION Disposable Local Test",input=pwd+b"\n"+pwd+b"\n")
+              key.chmod(0o600)
+              der=run(java/"bin/keytool","-exportcert","-keystore",key,"-alias","orion","-storetype","PKCS12",input=pwd+b"\n")
+              cert=hashlib.sha256(der).hexdigest()
+              (out/"liaison.txt").write_text("paired")
+              (local/"config.json").write_text(json.dumps(dict(id="paired",folder=str(out),certificate=cert)))
+              (local/"state.json").write_text('{"version":7}')
+              original=(temp/"unsigned8.zip").read_bytes()
+              relay["unpack"](original,8)
+              (out/"A-signer/ORION-8.zip").write_bytes(original)
+              for f in ins["FILES"]:
+                  if f!="relay.py": shutil.copyfile(src/f,local/f)
+              code=(src/"phone-update/relay.py").read_text().splitlines()
+              for var,path in [("SDK",sdk),("JAVA",java)]:
+                  assert len([l for l in code if l.startswith(var+" = ")])==1
+                  code=[var+" = Path("+repr(str(path))+")" if l.startswith(var+" = ") else l for l in code]
+              (local/"relay.py").write_text("\n".join(code)+"\n")
+              ins["compile_bridge"](src/"phone-update/bridge.c",local,"org.orion.disposable."+secrets.token_hex(16))
+              bridge=local/"orion-keychain"
+              try:
+                  run(bridge,"store",input=pwd+b"\n")
+                  try:
+                      run(bridge)
+                  except sp.CalledProcessError:
+                      if (local/"etat.txt").exists():print((local/"etat.txt").read_text())
+                      raise
+                  dest=out/"Installer/ORION-8.apk"
+                  details=check["apk_details"](sdk,dest)
+                  assert details["certificate_sha256"]==cert and details["version_code"]==8 and not details["debug"]
+                  assert list(dest.parent.iterdir())==[dest]
+                  print("Real code 8 signed and verified through macOS Keychain with a disposable identity")
+                  stamp=(local/"ORION-8.apk").stat().st_mtime_ns
+                  (local/"ready").touch()
+                  dest.unlink()
+                  run(bridge)
+                  assert (local/"ORION-8.apk").stat().st_mtime_ns==stamp
+                  assert details==check["apk_details"](sdk,dest)
+                  print("Verified lost-copy restoration, unchanged signature, and no secret in delivery")
+              finally:
+                  run(bridge,"forget")
+          PY
