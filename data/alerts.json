@@ -1,7 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:58:52Z",
+  "updated_at": "2027-01-02T05:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-02-iran-gulf-oil-tanker-docking-ban",
+      "published_at": "2027-01-02T05:05:00Z",
+      "title": "Golfe : l’Iran annonce l’interdiction d’accostage des pétroliers",
+      "summary": "Le 2 janvier 2027, une dépêche diffusée à 05 h 05 UTC par MarketScreener, puis relayée par Reuters, rapporte que les Gardiens de la révolution iraniens annoncent une interdiction d’accostage des pétroliers aux terminaux du golfe Persique et du golfe d’Oman à compter de 13 h 30 UTC. Cette nouvelle mesure annoncée élargit le risque logistique au-delà des restrictions antérieures du détroit d’Ormuz. Si elle est appliquée, les chargements de brut, le fret et les assurances pourraient être perturbés, avec des surcoûts pour les importateurs et les industries énergivores. Les producteurs hors région pourraient bénéficier d’une demande de substitution.",
+      "priority": "high",
+      "sources": [
+        "https://www.marketscreener.com/news/iran-the-irgc-prohibits-the-docking-of-oil-tankers-at-oil-terminals-in-the-gulf-and-the-sea-of-oman-ce7959d9df81f627",
+        "https://www.devdiscourse.com/article/international/4027653-irans-revolutionary-guards-ban-oil-tankers-from-docking-at-gulf-and-gulf-of-oman-terminals",
+        "https://en.apa.az/asia/irgc-bans-tankers-from-docking-at-oil-terminals-in-persian-gulf-and-gulf-of-oman-545768",
+        "https://www.eia.gov/todayinEnergy/detail.php?id=68485"
+      ],
+      "horizon": "6 à 24 mois si les perturbations persistent",
+      "risks": "Annonce vérifiée, application et durée inconnues. Aucun nouvel arrêt de chargement ni dommage supplémentaire confirmé. Vérifier les avis maritimes, les communications des opérateurs portuaires, les volumes exportés, les capacités de contournement et les assurances. Les impacts économiques sont conditionnels.",
+      "asset_type": "Matières premières",
+      "sector": "Pétrole et transport maritime",
+      "region": "Golfe Persique et golfe d’Oman",
+      "downside": "L’Iran annonce une interdiction d’accostage des pétroliers aux terminaux des deux golfes."
+    },
     {
       "id": "2027-01-02-iran-fordow-nuclear-site-strike",
       "published_at": "2027-01-02T03:07:00Z",
@@ -949,26 +968,6 @@
       "region": "États-Unis",
       "upside": "La société déclare pouvoir convertir ses jetons en MemeCore natifs.",
       "downside": "La position équivaut à environ 125 jours du volume natif déclaré."
-    },
-    {
-      "id": "2026-12-31-taur-quantum-change-of-business-completed",
-      "published_at": "2026-12-31T17:10:00Z",
-      "title": "Taurus Gold : conversion aux technologies quantiques finalisée",
-      "summary": "Le 31 décembre à 12 h 10 ET, le bulletin de la CSE confirme la finalisation du changement d’activité de Taurus Gold, de l’exploration minière vers les technologies quantiques. L’action doit coter sous TNQB à partir du 5 janvier 2027. Les filiales israéliennes détenues à 60 % disposent, selon le communiqué du 29 décembre, de licences mondiales exclusives sur des technologies de gyroscopes quantiques et de cybersécurité quantique. La finalisation lève une condition réglementaire du projet, mais ne démontre ni sa viabilité commerciale ni sa rentabilité. Exposition économique profondément différente pour les actionnaires.",
-      "priority": "medium",
-      "ticker": "CSE:TAUR",
-      "sources": [
-        "https://www.tmxnewsfile.com/release/330843/CSE-Bulletin-Change-of-Business-Taurus-Gold-Corp.-TAUR?lang=fr",
-        "https://www.tmxnewsfile.com/release/330558/Taurus-Gold-Corp.-To-Be-Renamed-True-North-Quantum-Solutions-Corp.-Announces-Filing-of-CSE-Listing-Statement",
-        "https://www.tmxnewsfile.com/news/business?lang=fr"
-      ],
-      "horizon": "1 à 4 ans",
-      "risks": "Risque technologique, financement du développement, commercialisation non démontrée et liquidité du titre. Vérifier la reprise effective sous TNQB, les ressources financières, les conditions des licences et les premiers contrats commerciaux.",
-      "asset_type": "Action",
-      "sector": "Technologies quantiques",
-      "region": "Canada et Israël",
-      "upside": "La CSE confirme la finalisation du changement d’activité.",
-      "downside": "Le financement initial du développement repose sur le fonds de roulement existant."
     }
   ]
 }

@@ -2,6 +2,26 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-taur-quantum-change-of-business-completed",
+      "published_at": "2026-12-31T17:10:00Z",
+      "title": "Taurus Gold : conversion aux technologies quantiques finalisée",
+      "summary": "Le 31 décembre à 12 h 10 ET, le bulletin de la CSE confirme la finalisation du changement d’activité de Taurus Gold, de l’exploration minière vers les technologies quantiques. L’action doit coter sous TNQB à partir du 5 janvier 2027. Les filiales israéliennes détenues à 60 % disposent, selon le communiqué du 29 décembre, de licences mondiales exclusives sur des technologies de gyroscopes quantiques et de cybersécurité quantique. La finalisation lève une condition réglementaire du projet, mais ne démontre ni sa viabilité commerciale ni sa rentabilité. Exposition économique profondément différente pour les actionnaires.",
+      "priority": "medium",
+      "ticker": "CSE:TAUR",
+      "sources": [
+        "https://www.tmxnewsfile.com/release/330843/CSE-Bulletin-Change-of-Business-Taurus-Gold-Corp.-TAUR?lang=fr",
+        "https://www.tmxnewsfile.com/release/330558/Taurus-Gold-Corp.-To-Be-Renamed-True-North-Quantum-Solutions-Corp.-Announces-Filing-of-CSE-Listing-Statement",
+        "https://www.tmxnewsfile.com/news/business?lang=fr"
+      ],
+      "horizon": "1 à 4 ans",
+      "risks": "Risque technologique, financement du développement, commercialisation non démontrée et liquidité du titre. Vérifier la reprise effective sous TNQB, les ressources financières, les conditions des licences et les premiers contrats commerciaux.",
+      "asset_type": "Action",
+      "sector": "Technologies quantiques",
+      "region": "Canada et Israël",
+      "upside": "La CSE confirme la finalisation du changement d’activité.",
+      "downside": "Le financement initial du développement repose sur le fonds de roulement existant."
+    },
+    {
       "id": "2026-12-31-orisf-h1-2026-results",
       "published_at": "2026-12-31T15:58:00Z",
       "title": "Oriental Rise : retour aux pertes malgré une marge brute en hausse",
