@@ -229,6 +229,23 @@ final class PositionBook {
         }
     }
 
+    // Erasing public copies must not turn a previously blocked comparison
+    // into a confirmed threshold. Keep the private position and quote; revoke
+    // only its manual basis confirmation when review evidence is being erased.
+    boolean invalidateTwseBasisBeforeCacheErase(Instant now) {
+        synchronized (PositionSessionNotice.POSITION_LOCK) {
+            try {
+                Position position = get("XTAI:2330 TWD");
+                if (!eligibleTwseRefresh(position) || position.twseBasisSession() == null
+                        || sessionReview(position, now) == null) return true;
+                return save(new Position(position.asset(), position.quantity(), position.entry(),
+                        position.stop(), position.target(), position.quote()));
+            } catch (JSONException | RuntimeException unavailable) {
+                return false;
+            }
+        }
+    }
+
     static boolean eligibleTwseRefresh(Position position) {
         return position != null && TwseRefreshPolicy.eligible(position.asset().symbol(),
                 position.asset().currency(), position.quote() != null && position.quote().isTwse());

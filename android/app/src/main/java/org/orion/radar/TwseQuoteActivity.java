@@ -212,7 +212,7 @@ public final class TwseQuoteActivity extends Activity {
         archives.addView(settings);
         Button forget = OrionUi.button(this, "Effacer les clôtures conservées");
         archives.addView(forget);
-        label(archives, "L’effacement désactive aussi la collecte automatique et supprime les historiques TWSE conservés sur cet appareil.");
+        label(archives, "L’effacement désactive aussi la collecte automatique et supprime les historiques TWSE conservés sur cet appareil. Si une séance exige une vérification, la confirmation de sa base de prix est retirée ; la position et ses seuils sont conservés.");
         displayedQuote = result;
         displayedAssociation = associate;
         code.addTextChangedListener(new TextWatcher() {
@@ -342,6 +342,8 @@ public final class TwseQuoteActivity extends Activity {
         try {
             // Revoke collection before erasing so a pending background read cannot restore it.
             if (!TwseArchiveRefresh.setEnabled(context, false)) return false;
+            // Invalidate any blocked confirmation before losing its review evidence.
+            if (!new PositionBook(context).invalidateTwseBasisBeforeCacheErase(Instant.now())) return false;
             // Explicit removals notify listeners even on Android 8 (clear() does not).
             SharedPreferences store = cachePrefs(context);
             SharedPreferences.Editor editor = store.edit();

@@ -4191,6 +4191,26 @@ public final class RuntimeSmoke extends Instrumentation {
             check(book.sessionReview(book.get(asset.key()), next.instant()) == null
                     && book.get(asset.key()).comparisonBlock() != null,
                     "Prior conflict does not block a newer session forever or confirm its price basis");
+
+            // A user clearing the archive must not resurrect a previously blocked
+            // threshold. The private position and its quote must survive intact.
+            check(book.save(confirmedPosition)
+                    && book.sessionReview(confirmedPosition, next.instant()) != null
+                    && book.widgetSummary(next.instant()).contains("0 stop"),
+                    "Positive control: newer observed session blocks the older confirmed stop");
+            check(TwseQuoteActivity.clearCache(context) && copies.getAll().isEmpty(),
+                    "Explicit erase removes all retained public copies");
+            var withoutBasis = new PositionBook.Position(asset, confirmedPosition.quantity(),
+                    confirmedPosition.entry(), confirmedPosition.stop(), confirmedPosition.target(),
+                    confirmedPosition.quote());
+            check(withoutBasis.equals(new PositionBook(context).get(asset.key()))
+                    && book.widgetSummary(next.instant()).contains("0 stop")
+                    && withoutBasis.comparisonBlock() != null
+                    && !TwseArchiveRefresh.enabled(context),
+                    "Erasing review evidence revokes only basis confirmation, never restores a stale stop");
+            check(book.save(confirmedPosition) && TwseQuoteActivity.clearCache(context)
+                    && confirmedPosition.equals(book.get(asset.key())),
+                    "Erasing an empty archive does not revoke an unrelated confirmation");
         } finally {
             check(PositionSessionNotice.disable(context) && book.remove(asset.key())
                     && TwseQuoteActivity.clearCache(context) && archive.edit().clear().commit(), "Clean private review fixture");
