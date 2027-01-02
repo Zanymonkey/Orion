@@ -1,7 +1,28 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:58:52Z",
+  "updated_at": "2027-01-02T02:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-02-gulf-saudi-kuwait-iran-escalation",
+      "published_at": "2027-01-02T01:47:00Z",
+      "title": "Golfe : riposte iranienne confirmée en Arabie saoudite",
+      "summary": "Le 2 janvier 2027 à 01 h 47 UTC, The National rapporte que le ministère saoudien de la Défense confirme des interceptions de tirs iraniens. Reuters et AFP relaient la confirmation ; l’armée koweïtienne annonce aussi répondre à des menaces iraniennes. Les Émirats arabes unis ont émis des alertes de sécurité. Ce fait nouveau, distinct des frappes en Iran et des événements en Irak, étend le risque aux grands pays exportateurs d’énergie du Golfe. Une perturbation effective des approvisionnements pourrait accroître les coûts du pétrole, du fret et des assurances, peser sur les marges industrielles et entretenir l’inflation.",
+      "priority": "high",
+      "sources": [
+        "https://www.thenationalnews.com/news/mena/2027/01/01/live-iran-war-trump-us-strikes-araghchi/?arena_mid=kiSU4ey4K4lInPCPbPmS",
+        "https://www.afr.com/politics/federal/iran-news-live-updates-us-israel-launch-strikes-20270102-p61pp9?post=p5bodi",
+        "https://www.timesofisrael.com/liveblog_entry/saudi-arabia-says-it-shot-down-5-ballistic-missiles-kuwait-says-it-is-responding-to-threats-from-iran/",
+        "https://gulfnews.com/uae/uae-issues-missile-alert-as-us-israel-launch-fresh-strikes-on-iran-1.500802948",
+        "https://www.eia.gov/todayinenergy/detail.php?id=68684"
+      ],
+      "horizon": "6 à 24 mois si l’escalade perdure",
+      "risks": "Aucun nouveau dommage aux installations pétrolières ni arrêt des exportations n’est établi par ces sources. Vérifier les communications des opérateurs, les volumes exportés, les restrictions de transport et les initiatives diplomatiques. Les effets sur les cours et les marges restent conditionnels.",
+      "asset_type": "Matières premières",
+      "sector": "Énergie et transport",
+      "region": "Arabie saoudite, Koweït et Émirats arabes unis",
+      "upside": "Des voies d’exportation alternatives au détroit d’Ormuz existent, selon l’EIA.",
+      "downside": "Les autorités saoudiennes confirment des interceptions de tirs iraniens."
+    },
     {
       "id": "2027-01-02-iraq-regional-escalation-airspace",
       "published_at": "2027-01-02T00:07:36Z",
@@ -950,21 +971,6 @@
       "region": "Asie – Chine (Fujian)",
       "upside": "Marge brute semestrielle de 32,9 %, contre 18,1 % un an auparavant.",
       "downside": "Perte nette semestrielle de 807 000 USD après un bénéfice de 108 000 USD."
-    },
-    {
-      "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
-      "published_at": "2026-12-31T15:00:00Z",
-      "title": "Rezolve Ai : croissance 2026 forte, mais estimation de chiffre d'affaires sous l'ancien objectif",
-      "summary": "Le 31 décembre à 10 h ET, Rezolve Ai estime son chiffre d'affaires 2026 à environ 300 M USD contre 46,8 M USD en 2025, mais 16,7 % sous l'objectif de 360 M USD réaffirmé plus tôt en 2026. L'ARR de sortie est estimé à environ 500 M USD contre 232,8 M USD fin 2025; ce n'est pas le chiffre d'affaires comptabilisé. Le groupe réitère les économies annualisées de 42 M USD et l'objectif d'EBITDA ajusté positif en juin 2027, déjà annoncés le 15 décembre, ainsi que l'absence de besoin anticipé de levée pour financer les opérations 2027. Signal mixte: expansion commerciale et baisse des coûts, mais risque d'exécution et de conversion en trésorerie. Les deux estimations de fin d'année sont provisoires.",
-      "priority": "medium",
-      "ticker": "NASDAQ:RZLV",
-      "sources": [
-        "https://www.globenewswire.com/news-release/2026/12/31/3428861/0/en/rezolve-ai-expects-exit-arr-of-approximately-500-million-as-2026-revenue-grows-more-than-sixfold-positioning-company-for-profitable-growth-in-2027.html",
-        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526291046/rzlv-ex99_1.htm",
-        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526503392/rzlv-ex99_1.htm"
-      ],
-      "horizon": "6 à 24 mois",
-      "risks": "Estimations non auditées, intégration des acquisitions, recouvrement client, endettement et dilution éventuelle. Vérifier les comptes annuels, croissance organique, marges, flux de trésorerie, définition de l'ARR et perspectives 2027 annoncées pour janvier; EBITDA ajusté positif ne signifie pas flux de trésorerie positif."
     }
   ]
 }

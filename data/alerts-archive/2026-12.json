@@ -2,6 +2,21 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-rzlv-preliminary-fy26-revenue-arr",
+      "published_at": "2026-12-31T15:00:00Z",
+      "title": "Rezolve Ai : croissance 2026 forte, mais estimation de chiffre d'affaires sous l'ancien objectif",
+      "summary": "Le 31 décembre à 10 h ET, Rezolve Ai estime son chiffre d'affaires 2026 à environ 300 M USD contre 46,8 M USD en 2025, mais 16,7 % sous l'objectif de 360 M USD réaffirmé plus tôt en 2026. L'ARR de sortie est estimé à environ 500 M USD contre 232,8 M USD fin 2025; ce n'est pas le chiffre d'affaires comptabilisé. Le groupe réitère les économies annualisées de 42 M USD et l'objectif d'EBITDA ajusté positif en juin 2027, déjà annoncés le 15 décembre, ainsi que l'absence de besoin anticipé de levée pour financer les opérations 2027. Signal mixte: expansion commerciale et baisse des coûts, mais risque d'exécution et de conversion en trésorerie. Les deux estimations de fin d'année sont provisoires.",
+      "priority": "medium",
+      "ticker": "NASDAQ:RZLV",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/12/31/3428861/0/en/rezolve-ai-expects-exit-arr-of-approximately-500-million-as-2026-revenue-grows-more-than-sixfold-positioning-company-for-profitable-growth-in-2027.html",
+        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526291046/rzlv-ex99_1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1920294/000119312526503392/rzlv-ex99_1.htm"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Estimations non auditées, intégration des acquisitions, recouvrement client, endettement et dilution éventuelle. Vérifier les comptes annuels, croissance organique, marges, flux de trésorerie, définition de l'ARR et perspectives 2027 annoncées pour janvier; EBITDA ajusté positif ne signifie pas flux de trésorerie positif."
+    },
+    {
       "id": "2026-12-31-gety-chapter11-confirmation",
       "published_at": "2026-12-31T14:19:00Z",
       "title": "Getty Images : approbation judiciaire du plan de restructuration et annulation prévue des actions existantes",
