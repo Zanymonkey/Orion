@@ -2,6 +2,65 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-rdc-frn-humanitarian-pause-one-month",
+      "published_at": "2026-12-31T19:37:00Z",
+      "title": "RDC : trêve humanitaire d’un mois dans l’Est",
+      "summary": "Le gouvernement de la RDC et le Front pour la refondation de la nation annoncent le 31 décembre une pause humanitaire d’un mois, renouvelable, devant prendre effet à 20 h UTC. L’accord prévoit une cessation des hostilités et un accès humanitaire facilité, sous mécanisme de surveillance. Si respecté, il pourrait réduire certaines perturbations logistiques dans une région productrice de coltan et d’étain, avec implications pour les chaînes de composants électroniques et d’alliages. Aucun redémarrage minier ni rétablissement des flux commerciaux n’est confirmé. Un rapport d’experts de l’ONU signalé le même jour fait état d’un renforcement de la présence militaire rwandaise, soulignant la fragilité de l’accord.",
+      "priority": "medium",
+      "sources": [
+        "https://qna.org.qa/en/news/news-details?date=31%2F12%2F2026&id=joint-statement-by-the-representatives-of-the-government-of-the-democratic-republic-of-the-congo-and-of-the-front-for-the-refoundation-of-the-nation-on-a-humanitarian-pause",
+        "https://www.streetinsider.com/Reuters/Congo%2Band%2BRwanda-backed%2Brebels%2Bannounce%2Bone-month%2Bpause%2Bin%2Bfighting%2Bin%2Beast/27530746.html",
+        "https://www.marketscreener.com/news/rwanda-deepens-role-in-congo-conflict-despite-peace-push-un-report-says-ce7959d9db89f524",
+        "https://www.argusmedia.com/en/news-and-insights/market-opinion-and-analysis-blog/rubaya-mine-collapse-tantalum-supply-chain"
+      ],
+      "horizon": "1 à 24 mois",
+      "risks": "Rupture de la trêve, insécurité, traçabilité des minerais, absence de normalisation commerciale. Vérifier le respect de l’accord et les flux miniers effectivement déclarés.",
+      "asset_type": "Matières premières",
+      "sector": "Minerais stratégiques",
+      "region": "Est de la RDC et Rwanda",
+      "upside": "Les parties ont accepté une pause humanitaire renouvelable d’un mois.",
+      "downside": "L’accord ne confirme aucun redémarrage de mine ni reprise des exportations."
+    },
+    {
+      "id": "2026-12-31-faa-asi-equity-warrant-agreement",
+      "published_at": "2026-12-31T19:17:00Z",
+      "title": "FAA : accord de participation potentielle dans ASI",
+      "summary": "Le 31 décembre, la FAA confirme un accord avec Air Space Intelligence (ASI) lui donnant un accès prioritaire à des technologies de modernisation du trafic aérien ainsi qu’un bon de souscription obtenu sans décaissement initial. Reuters rapporte une participation potentielle pouvant atteindre 10 %, chiffre non précisé dans le communiqué de la FAA. L’accord prolonge la relation commerciale existante, dont le contrat FMDS de 12 ans attribué en juin 2026. La mise en service de FMDS est attendue fin 2027. Le signal porte sur le financement et les achats publics de logiciels d’infrastructure critique, sans attribution nouvelle démontrée à des sociétés cotées.",
+      "priority": "medium",
+      "sources": [
+        "https://www.faa.gov/newsroom/trumps-transportation-department-signs-groundbreaking-deal-air-space-intelligence-smart",
+        "https://www.streetinsider.com/Reuters/FAA%2Bfinalizes%2Bdeal%2Bfor%2Bpotential%2B10%25%2Bstake%2Bin%2BAI%2Bstartup%2BAir%2BSpace%2BIntelligence%2C%2BWSJ%2Breports/27530704.html",
+        "https://www.faa.gov/newsroom/modern-skies-trumps-transportation-secretary-sean-p-duffy-selects-air-space-intelligence"
+      ],
+      "horizon": "1 à 5 ans",
+      "risks": "Intégration aux systèmes critiques, retards, coûts, cybersécurité et éventuel conflit d’intérêts. Vérifier les conditions du bon de souscription, les jalons FMDS et les futurs appels d’offres. Aucun exercice du bon n’est annoncé.",
+      "sector": "Logiciels de gestion du trafic aérien",
+      "region": "États-Unis",
+      "upside": "La FAA obtient un accès prioritaire aux technologies d’ASI.",
+      "downside": "La FAA n’a aucune obligation d’exercer le bon de souscription."
+    },
+    {
+      "id": "2026-12-31-zstk-memecore-liquidity-clarification",
+      "published_at": "2026-12-31T18:23:00Z",
+      "title": "ZeroStack : risque de liquidité des jetons MemeCore",
+      "summary": "Le 31 décembre à 13 h 23 ET, ZeroStack indique pouvoir convertir ses jetons MemeCore détenus sur BNB Chain en jetons natifs. Selon les données citées par la société, les échanges natifs représentent environ 2,6 M USD par jour sur les 30 derniers jours et sa position équivaudrait à environ 125 jours de ce volume. Le prospectus S-3/A de décembre déclarait 925,9 millions de jetons détenus et alertait sur l’impact possible de ventes importantes. La conversion et les transactions de gré à gré pourraient élargir les possibilités de monétisation, mais aucune cession ni aucun financement réalisé n’est annoncé. La valeur affichée des actifs n’équivaut pas à de la trésorerie disponible.",
+      "priority": "high",
+      "ticker": "NASDAQ:ZSTK",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/form8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/exhibit99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006403/forms3a.htm",
+        "https://www.stocktitan.net/news/ZSTK/zero-stack-corp-clarifies-meme-core-digital-asset-liquidity-and-52vnsbdoq7eb.html"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Concentration, volatilité, profondeur du marché, sécurité des ponts interchaînes et décote de cession. Le ratio de 125 jours ne prédit pas la durée réelle de liquidation. Vérifier les volumes exécutables, transactions de gré à gré conclues, financements obtenus et trésorerie.",
+      "asset_type": "Action",
+      "sector": "Gestion d’actifs numériques",
+      "region": "États-Unis",
+      "upside": "La société déclare pouvoir convertir ses jetons en MemeCore natifs.",
+      "downside": "La position équivaut à environ 125 jours du volume natif déclaré."
+    },
+    {
       "id": "2026-12-31-taur-quantum-change-of-business-completed",
       "published_at": "2026-12-31T17:10:00Z",
       "title": "Taurus Gold : conversion aux technologies quantiques finalisée",
