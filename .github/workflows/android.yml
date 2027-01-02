@@ -139,12 +139,25 @@ jobs:
           javac -encoding UTF-8 -d /tmp/orion-twse-test android/app/src/main/java/org/orion/radar/TwseArchiveStatus.java android/tests/TwseArchiveStatusCheck.java
           java -cp /tmp/orion-twse-test org.orion.radar.TwseArchiveStatusCheck
       - run: gradle -p android :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+      - name: Select a phone candidate only on a matching release branch
+        id: phone
+        run: |
+          set -euo pipefail
+          code=9
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REPOSITORY" == Zanymonkey/Orion && "$GITHUB_REF" =~ ^refs/heads/orion/v1-candidate-([1-9][0-9]{0,5})$ ]]; then
+            code="${BASH_REMATCH[1]}"
+            [[ $code -ge 9 && "$(< android/phone-release.txt)" == "$code" ]]
+            echo 'publish=yes' >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$code" >> "$GITHUB_OUTPUT"
+          echo "ORION_CODE=$code" >> "$GITHUB_ENV"
       - name: Prepare unsigned release (not distributed)
         run: |
           python3 -B android/tests/sign-first-check.py
+          python3 -I -B android/tests/phone-update-check.py
           python3 -B android/tests/prepare-release-check.py
           python3 -B android/tests/verify-apk-update-check.py
-          python3 -B android/prepare-release.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" --source-commit "$GITHUB_SHA" --version-code 7 --output "$RUNNER_TEMP/orion-release-unsigned.apk"
+          python3 -B android/prepare-release.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" --source-commit "$GITHUB_SHA" --version-code "$ORION_CODE" --output "$RUNNER_TEMP/orion-release-unsigned.apk"
       - name: Rehearse release signing with a disposable key (not distributed)
         run: |
           mkdir -m 700 "$RUNNER_TEMP/orion-release-install"
@@ -223,18 +236,16 @@ jobs:
           trap 'rm -rf -- "$scratch"' EXIT
           javac -encoding UTF-8 -d "$scratch" android/app/src/main/java/org/orion/radar/AlertSourceLink.java android/app/src/main/java/org/orion/radar/FedRss.java android/app/src/main/java/org/orion/radar/PublicFeedRead.java android/tests/FedLiveCheck.java
           timeout 25s java -cp "$scratch" org.orion.radar.FedLiveCheck
-      - name: Stage unsigned Android code 7 package for first local signature
-        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-7' && github.repository == 'Zanymonkey/Orion'
+      - name: Stage qualified phone update
+        if: steps.phone.outputs.publish == 'yes'
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/orion-7-mac"
-          mkdir -m 700 "$out" "$out/tests"
-          install -m 600 "$RUNNER_TEMP/orion-release-unsigned.apk" "$out/ORION-7-unsigned.apk"
-          cp android/sign-first-mac.py android/verify-distribution.py android/verify-release-payload.py "$out/"
-          cp android/tests/verify-apk-update.py "$out/tests/"
-          cp docs/android-v1-7.md "$out/NOTICE.md"
+          out="$RUNNER_TEMP/orion-phone"
+          mkdir -m 700 "$out"
+          install -m 600 "$RUNNER_TEMP/orion-release-unsigned.apk" "$out/ORION-$ORION_CODE-unsigned.apk"
           printf '%s\n' "$GITHUB_SHA" > "$out/source.txt"
-          echo "ORION_UNSIGNED_SHA256=$(sha256sum "$out/ORION-7-unsigned.apk" | cut -d ' ' -f1)"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$out/run.txt"
+          echo "ORION_UNSIGNED_SHA256=$(sha256sum "$out/ORION-$ORION_CODE-unsigned.apk" | cut -d ' ' -f1)"
       - name: Discard temporary release APKs
         if: always()
         run: |
@@ -247,11 +258,24 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
-      - name: Save unsigned package only after both emulator checks
-        if: github.event_name == 'push' && github.ref == 'refs/heads/orion/v1-candidate-7' && github.repository == 'Zanymonkey/Orion'
+      - name: Save qualified phone update
+        if: steps.phone.outputs.publish == 'yes'
         uses: actions/upload-artifact@v4
         with:
-          name: orion-7-mac-unsigned
-          path: ${{ runner.temp }}/orion-7-mac/
+          name: orion-${{ steps.phone.outputs.version }}-mac-unsigned
+          path: ${{ runner.temp }}/orion-phone/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
+  keychain-test:
+    if: github.repository == 'Zanymonkey/Orion' && (github.ref == 'refs/heads/orion/phone-update' || startsWith(github.ref, 'refs/heads/orion/v1-candidate-'))
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test private Keychain bridge with a disposable value
+        run: python3 -I -B android/tests/phone-keychain-check.py

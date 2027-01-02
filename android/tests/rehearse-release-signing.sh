@@ -19,9 +19,12 @@ expected="$(keytool -exportcert -storetype PKCS12 -keystore "$work/fixture.p12" 
     -storepass:env ORION_FIXTURE_PASSWORD -alias orion-fixture | sha256sum | cut -d ' ' -f1)"
 "$sdk/apksigner" sign --ks "$work/fixture.p12" --ks-key-alias orion-fixture \
     --ks-pass env:ORION_FIXTURE_PASSWORD --out "$work/signed.apk" "$unsigned"
+if [[ -n "${ORION_CODE:-}" ]]; then
+    python3 -I -B android/tests/phone-update-check.py "$sdk" "$unsigned" "$work/fixture.p12" "$expected" "$ORION_CODE"
+fi
 unset ORION_FIXTURE_PASSWORD
 python3 -B android/verify-distribution.py --build-tools "$sdk" \
-    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version 7 \
+    --prepared-sha256 "$prepared" --trusted-cert "$expected" --expected-version "${ORION_CODE:-7}" \
     "$unsigned" "$work/signed.apk"
 wrong="$(printf '%064d' 0)"
 if rejected="$(python3 -B android/tests/verify-apk-update.py --build-tools "$sdk" \
