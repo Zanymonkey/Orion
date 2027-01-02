@@ -2,6 +2,25 @@
   "schema_version": 1,
   "alerts": [
     {
+      "id": "2026-12-31-zspc-all-employees-furlough",
+      "published_at": "2026-12-31T22:01:00Z",
+      "title": "zSpace : suspension non rémunérée de tout le personnel",
+      "summary": "Un 8-K rendu public le 31 décembre à 17 h 01 ET révèle que zSpace a placé l’ensemble de son personnel, dirigeants compris, en congé non rémunéré depuis le 26 décembre pour préserver sa trésorerie. Aucun calendrier de reprise ni remplaçant des dirigeants n’est annoncé. La société ne garantit pas la reprise des opérations normales. L’événement constitue un risque de continuité pour l’entreprise et ses clients de solutions immersives.",
+      "priority": "high",
+      "ticker": "OTC:ZSPC",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1637147/000110465926142007/tm2632987d1_8k.htm",
+        "https://www.stocktitan.net/sec-filings/ZSPC/8-k-z-space-inc-reports-material-event-ba07ecd773a9.html"
+      ],
+      "horizon": "Immédiat à 12 mois",
+      "risks": "Interruption opérationnelle durable, insolvabilité éventuelle, perte de clientèle et liquidité OTC. Vérifier trésorerie, financement, reprise du travail et procédure collective éventuelle. Aucune faillite n’est annoncée dans ce dépôt.",
+      "asset_type": "Action",
+      "sector": "Technologies éducatives immersives",
+      "region": "États-Unis",
+      "upside": "Le salaire de base des dirigeants est suspendu pendant le congé.",
+      "downside": "L’ensemble du personnel est en congé non rémunéré, sans date de reprise."
+    },
+    {
       "id": "2026-12-31-ocs-predict1-trial-failure",
       "published_at": "2026-12-31T21:05:00Z",
       "title": "Oculis : échec clinique de PREDICT-1",
