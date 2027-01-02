@@ -2268,6 +2268,42 @@ public final class RuntimeSmoke extends Instrumentation {
             check(confirmedBeforeClock.equals(privatePrefs.getAll()), "Clock-only refresh preserves confirmed position");
             check(book.get(asset.key()).status(atNoonUtc(day.plusDays(5))).contains("hors fenêtre de 4 jours"), "TWSE freshness expires");
             check(book.widgetSummary(atNoonUtc(day.plusDays(5))).contains("1 sans clôture récente"), "Widget suppresses stale TWSE observation");
+            // A background primary correction can arrive while the screen stays open.
+            // Neither a clock tick nor navigating away may be required to withdraw a stop.
+            var copies = TwseQuoteActivity.cachePrefs(context);
+            var corrected = new TwseDailyQuote("2330", day, new BigDecimal("10"),
+                    new BigDecimal("11"), new BigDecimal("9"), new BigDecimal("9.75"),
+                    TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC);
+            String evidence = new TwseQuoteCache.Entry(corrected, hexFixture('c')).encode();
+            for (String copyKey : new String[]{"2330", TwseQuoteCache.POSITION_REVIEW_COPY}) {
+                String previous = copies.getString(copyKey, null);
+                try {
+                    checkUi(() -> {
+                        View root = a.getWindow().getDecorView();
+                        check(containsShownText(root, "SORTIE À EXAMINER"),
+                                "Positive control: visible manually confirmed stop before primary correction");
+                    });
+                    check(copies.edit().putString(copyKey, evidence).commit(),
+                            "Write synthetic conflicting primary copy while activity remains resumed");
+                    waitForIdleSync();
+                    checkUi(() -> {
+                        View root = a.getWindow().getDecorView();
+                        check(containsShownText(root, "À VÉRIFIER")
+                                        && containsShownText(root, "Aucun constat de seuil")
+                                        && !containsShownText(root, "SORTIE À EXAMINER")
+                                        && !containsText(root, "sous le stop"),
+                                "Open position card immediately withdraws stale stop on " + copyKey);
+                    });
+                    check(book.widgetSummary(Instant.now()).contains("0 stop")
+                                    && confirmedBeforeClock.equals(privatePrefs.getAll()),
+                            "Screen and widget agree; conflicting copy never changes the position");
+                } finally {
+                    var restore = copies.edit();
+                    if (previous == null) restore.remove(copyKey); else restore.putString(copyKey, previous);
+                    check(restore.commit(), "Restore synthetic cache fixture");
+                    waitForIdleSync();
+                }
+            }
         } finally {
             if (screen != null) { final Activity a = screen; runOnMainSync(a::finish); }
             settings.edit().putBoolean(OrionWidget.PORTFOLIO_VISIBLE, previousConsent).commit();

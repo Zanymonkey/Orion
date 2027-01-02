@@ -38,7 +38,11 @@ public final class PositionsActivity extends Activity {
     private boolean positionsVisible;
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener archiveChanges =
             (prefs, key) -> {
-                if (positionsVisible && (key == null || key.equals("history:2330"))) renderPositions();
+                // PositionBook checks the history, the manual primary copy and the
+                // automatic conflict copy. Every one can invalidate a displayed threshold.
+                if (positionsVisible && (key == null || key.equals("history:2330")
+                        || key.equals("2330") || key.equals(TwseQuoteCache.POSITION_REVIEW_COPY)))
+                    renderPositions();
             };
     private LocalDate renderedUtcDay, renderedTaipeiDay;
     private final android.os.Handler positionUi = new android.os.Handler(android.os.Looper.getMainLooper());
