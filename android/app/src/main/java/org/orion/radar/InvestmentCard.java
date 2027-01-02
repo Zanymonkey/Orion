@@ -134,6 +134,13 @@ final class InvestmentCard {
         add(card, text(c, tracking, 13, SKY, true), 4);
         if (age < 0) return;
         add(card, text(c, shortPrice(last.close()) + " " + history.currency(), 25, WHITE, true), 12);
+        // Keep the actionable scenario levels before the observed history, even on a short screen.
+        if (plan != null) {
+            LinearLayout levels = add(card, box(c, true), 14);
+            metric(levels, "Entrée ≈", shortPrice(plan.entry()), WHITE);
+            metric(levels, "Stop ≈", shortPrice(plan.stop()), CORAL);
+            metric(levels, "Objectif ≈", shortPrice(plan.target()), MINT);
+        }
         PricePlot.history(card, bars);
         var i = analysis.indicators();
         LinearLayout stats = add(card, box(c, true), 13);
@@ -147,10 +154,6 @@ final class InvestmentCard {
         if (plan != null) {
             fact(card, "Atout", "La moyenne sur 20 séances dépasse celle sur 50. La marge avant résistance couvre au moins deux fois le risque.", MINT);
             fact(card, "Risque", "Écart au stop " + PriceResearchAudit.percent((plan.entry()-plan.stop())/plan.entry()) + ". Exécution non garantie.", CORAL);
-            LinearLayout levels = add(card, box(c, true), 14);
-            metric(levels, "Entrée ≈", shortPrice(plan.entry()), WHITE);
-            metric(levels, "Stop ≈", shortPrice(plan.stop()), CORAL);
-            metric(levels, "Objectif ≈", shortPrice(plan.target()), MINT);
         } else if (eligible) {
             if (i.sma20() > i.sma50()) fact(card, "Atout", "Moyenne sur 20 séances au-dessus de celle sur 50.", MINT);
             fact(card, "Frein", reason(analysis, bars.size()), AMBER);
@@ -197,12 +200,12 @@ final class InvestmentCard {
             BigDecimal pnl = position.unrealized(now);
             add(card, text(c, pct(quote.close(), position.entry()) + "   ·   " + exact(pnl) + " " + asset.currency() + " hors frais",
                     16, pnl.signum() < 0 ? CORAL : pnl.signum() > 0 ? MINT : WHITE, true), 5);
-            PricePlot.thresholds(card, position, color);
         }
-        LinearLayout levels = add(card, box(c, true), comparable ? 0 : 14);
+        LinearLayout levels = add(card, box(c, true), comparable ? 10 : 14);
         metric(levels, "Stop", exact(position.stop()), CORAL);
         metric(levels, "Entrée", exact(position.entry()), WHITE);
         metric(levels, "Objectif", exact(position.target()), MINT);
+        if (comparable) PricePlot.thresholds(card, position, color);
         if (!lead.equals(why)) fact(card, "Motif", why, color);
         if (stopped) fact(card, "Risque", "Ton seuil de perte est atteint. Vérifie le cours avant toute vente.", CORAL);
         else if (met) fact(card, "Sortie", "Ton objectif est atteint. Vérifie le cours avant de prendre un bénéfice.", MINT);

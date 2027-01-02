@@ -100,6 +100,34 @@ final class CardCheck {
         }
     }
 
+    private static void beforePlot(LinearLayout card, String... required) {
+        int plot = -1;
+        for (int i = 0; i < card.getChildCount(); i++)
+            if (card.getChildAt(i) instanceof PricePlot) { plot = i; break; }
+        must(plot >= 0, "Expected observed price plot");
+        for (String value : required) {
+            boolean found = false;
+            for (int i = 0; i < plot; i++)
+                if (contains(card.getChildAt(i), value)) { found = true; break; }
+            must(found, "Decision or threshold below plot: " + value);
+        }
+    }
+
+    // A risk paragraph or a quote containing the same digits must not satisfy a threshold assertion.
+    private static void metricBeforePlot(LinearLayout card, String label, String value) {
+        for (int i = 0; i < card.getChildCount(); i++) {
+            View child = card.getChildAt(i);
+            if (child instanceof PricePlot) break;
+            if (!(child instanceof LinearLayout row)) continue;
+            for (int j = 0; j < row.getChildCount(); j++) {
+                if (!(row.getChildAt(j) instanceof LinearLayout column) || column.getChildCount() != 2) continue;
+                if (column.getChildAt(0) instanceof TextView key && column.getChildAt(1) instanceof TextView amount
+                        && label.contentEquals(key.getText()) && value.contentEquals(amount.getText())) return;
+            }
+        }
+        throw new AssertionError("Missing exact threshold before plot: " + label + " = " + value);
+    }
+
     private static void checkCompanyCards(Context c, LocalDate day, Instant now,
                                           PriceHistory adjusted, PriceResearch.Analysis analysis) {
         LocalDate today = LocalDate.now(java.time.ZoneId.of("Asia/Taipei"));
@@ -215,13 +243,60 @@ final class CardCheck {
         LinearLayout candidate = compact(c, "Analyse", false);
         var known = new PriceHistory("XTAI:2330", "TWD", adjusted.source(), true,
                 adjusted.bars(), adjusted.sha256(), false);
-        InvestmentCard.analysis(candidate, known, analysis, day, "Aucune position locale");
+        InvestmentCard.analysis(candidate, known, analysis, day, "Aucune position locale pour ce code et cette devise");
         firstRegion(candidate, "ACHAT À ÉTUDIER", "TSMC", "Action", "Semi-conducteurs", "Asie · Taïwan",
-                "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale");
+                "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale pour ce code et cette devise");
+        beforePlot((LinearLayout) candidate.getChildAt(candidate.getChildCount()-1),
+                "Tendance haussière", "Clôture du", "Entrée ≈", "Stop ≈", "Objectif ≈");
+        LinearLayout candidateCard = (LinearLayout) candidate.getChildAt(candidate.getChildCount()-1);
+        var plan = analysis.candidate();
+        metricBeforePlot(candidateCard, "Entrée ≈", InvestmentCard.shortPrice(plan.entry()));
+        metricBeforePlot(candidateCard, "Stop ≈", InvestmentCard.shortPrice(plan.stop()));
+        metricBeforePlot(candidateCard, "Objectif ≈", InvestmentCard.shortPrice(plan.target()));
+        must(contains(candidate, "Scénario technique expérimental · Source déclarée · Aucun ordre"),
+                "Compact scenario retains source and no-order disclosure");
+        LinearLayout oldAnalysis = compact(c, "Analyse", false);
+        InvestmentCard.analysis(oldAnalysis, known, analysis, day.plusDays(8), "Aucune position locale pour ce code et cette devise");
+        firstRegion(oldAnalysis, "DATE À VÉRIFIER", "TSMC", "Clôture ancienne", "Aucun signal actuel",
+                "Clôture du", "Aucune position locale pour ce code et cette devise");
+        must(!contains(oldAnalysis, "ACHAT À ÉTUDIER") && !contains(oldAnalysis, "Objectif ≈"),
+                "Stale analysis never renders current plan levels");
+        // A recent raw exchange quote is not evidence that personal prices share its basis.
+        LinearLayout rawAnalysis = compact(c, "Analyse", false);
+        var raw = new PriceHistory("XTAI:2330", "TWD", adjusted.source(), false,
+                adjusted.bars(), adjusted.sha256(), false);
+        InvestmentCard.analysis(rawAnalysis, raw, analysis, day, "Aucune position locale pour ce code et cette devise");
+        firstRegion(rawAnalysis, "OBSERVATION", "TSMC", "Série non ajustée ou inconnue",
+                "Aucun plan", "Clôture du", "Aucune position locale pour ce code et cette devise");
+        must(!contains(rawAnalysis, "ACHAT À ÉTUDIER") && !contains(rawAnalysis, "Objectif ≈"),
+                "Raw recent analysis never exposes a candidate plan");
+        var rawHeld = new PositionBook.Position(new PositionBook.Asset("XTAI:2330", "TWD"),
+                BigDecimal.TEN, BigDecimal.valueOf(104), BigDecimal.valueOf(95), BigDecimal.valueOf(122),
+                new PositionBook.Quote(BigDecimal.valueOf(94), day.minusDays(3), TwseDailyQuote.POSITION_SOURCE,
+                        adjusted.sha256(), TwseDailyQuote.ComparisonHint.UNFLAGGED_NUMERIC));
+        must(rawHeld.quote().fresh(now) && rawHeld.comparisonBlock() != null,
+                "Fixture must be recent but lack a confirmed basis");
+        LinearLayout rawPosition = compact(c, "Mes positions", true);
+        LinearLayout rawCard = InvestmentCard.position(rawPosition, rawHeld, now, null);
+        firstRegion(rawPosition, "À VÉRIFIER", "TSMC", "Base de prix à confirmer",
+                "Aucun constat de seuil", "Clôture du", "Suivi local · 10 unités");
+        must(!contains(rawPosition, "SORTIE À EXAMINER") && !contains(rawPosition, "OBJECTIF ATTEINT")
+                && !contains(rawPosition, "hors frais"), "Raw quote below stop never displays a current threshold event or P/L");
+        for (int i = 0; i < rawCard.getChildCount(); i++)
+            must(!(rawCard.getChildAt(i) instanceof PricePlot), "No comparison plot without confirmed basis");
+        LinearLayout currentPosition = compact(c, "Mes positions", true);
+        LinearLayout currentCard = InvestmentCard.position(currentPosition, position(day, 106), now, null);
+        beforePlot(currentCard, "EN SUIVI", "Clôture du", "Suivi local", "Stop", "95", "Entrée", "104", "Objectif", "122");
+        metricBeforePlot(currentCard, "Stop", "95");
+        metricBeforePlot(currentCard, "Entrée", "104");
+        metricBeforePlot(currentCard, "Objectif", "122");
         LinearLayout unknown = compact(c, "Analyse", false);
-        InvestmentCard.analysis(unknown, adjusted, analysis, day, "Aucune position locale");
+        InvestmentCard.analysis(unknown, adjusted, analysis, day, "Aucune position locale pour ce code et cette devise");
         firstRegion(unknown, "TEST:AUR", "Nom inconnu", "Type, secteur et région inconnus",
-                "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale");
+                "Tendance haussière", "Risque : stop non garanti", "Clôture du", "Aucune position locale pour ce code et cette devise");
+        must(contains(unknown, "Scénario technique expérimental · Source déclarée · Aucun ordre")
+                && contains(oldAnalysis, "Scénario technique expérimental · Source déclarée · Aucun ordre"),
+                "Unknown and stale classifications retain source and no-order disclosure");
         for (boolean pending : new boolean[]{false, true}) {
             LinearLayout stale = compact(c, "Mes positions", true);
             InvestmentCard.position(stale, position(pending ? day : day.minusDays(8), 94), now,
