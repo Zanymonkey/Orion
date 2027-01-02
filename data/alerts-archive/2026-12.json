@@ -21,6 +21,25 @@
       "downside": "L’ensemble du personnel est en congé non rémunéré, sans date de reprise."
     },
     {
+      "id": "2026-12-31-ceq-debt-refinancing-standstill",
+      "published_at": "2026-12-31T22:01:00Z",
+      "title": "Criterium Energy : répit sur la dette",
+      "summary": "Le 31 décembre à 17 h 01 ET, Criterium Energy annonce des accords de principe avec un nouveau prêteur et deux créanciers existants détenant ensemble 26,6 M USD de dette. Kendall Court a signé un accord de suspension de recours en cas de non-paiement à l’échéance du 3 janvier 2027 ; l’échéance Eastspring du 31 mars 2027 reste inchangée. Le refinancement pourrait libérer des ressources pour le fonds de roulement et le développement gazier de Southeast Mengoepeh. La direction indique que ce projet génère désormais des flux de trésorerie stables ; aucun financement définitif n’est confirmé.",
+      "priority": "high",
+      "ticker": "TSXV:CEQ",
+      "sources": [
+        "https://www.newsfile-prod.tmx.cloud/release/330847/Criterium-Energy-Announces-Agreements-in-Principle-with-New-and-Existing-Lenders-to-Support-Debt-Refinancing",
+        "https://6ix.com/news/criterium-energy-announces-agreements-in-principle-with-new-and-existing-lenders-to-support-debt-refinancing"
+      ],
+      "horizon": "3 à 36 mois",
+      "risks": "Échec du refinancement, échéances de dette, coût du crédit, liquidité et risques opérationnels gaziers. Vérifier les accords définitifs, les conditions financières, la durée de suspension des recours et les flux de trésorerie.",
+      "asset_type": "Action",
+      "sector": "Production de pétrole et de gaz",
+      "region": "Asie du Sud-Est",
+      "upside": "Kendall Court a signé une suspension des recours liés à l’échéance du 3 janvier.",
+      "downside": "Le refinancement reste conditionné à la signature d’accords définitifs."
+    },
+    {
       "id": "2026-12-31-ocs-predict1-trial-failure",
       "published_at": "2026-12-31T21:05:00Z",
       "title": "Oculis : échec clinique de PREDICT-1",

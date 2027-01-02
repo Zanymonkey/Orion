@@ -1,7 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:58:51Z",
+  "updated_at": "2027-01-02T10:58:51Z",
   "alerts": [
+    {
+      "id": "2027-01-02-centralbk-december-2026-provisional-credit-growth",
+      "published_at": "2027-01-02T10:25:00Z",
+      "title": "Central Bank of India : crédits en hausse de 22,67 %",
+      "summary": "Le 2 janvier 2027, Central Bank of India (NSE : CENTRALBK) publie ses chiffres provisoires au 31 décembre 2026 : crédits bruts mondiaux en hausse de 22,67 % sur un an, dépôts de 16,37 % et activité totale de 19,00 %. La part des dépôts à vue et d’épargne (CASA) recule de 47,13 % à 43,50 %. La croissance des crédits peut soutenir les revenus d’intérêts, mais le recul de la part des dépôts à faible coût pourrait peser sur les marges.",
+      "priority": "medium",
+      "ticker": "CENTRALBK",
+      "sources": [
+        "https://nsearchives.nseindia.in/corporate/CENTRALBK_02012027155450_Final_SE_Provis_Fig.pdf",
+        "https://fin.ejiapi.com/market/news?source=filings"
+      ],
+      "horizon": "6 à 24 mois",
+      "risks": "Chiffres provisoires soumis à revue des auditeurs. Vérifier la marge nette d’intérêt, le coût des dépôts, les créances douteuses, le coût du risque et les résultats trimestriels définitifs.",
+      "asset_type": "Actions, obligations bancaires",
+      "sector": "Banque",
+      "region": "Inde",
+      "upside": "Crédits bruts mondiaux en hausse de 22,67 % sur un an.",
+      "downside": "Part des dépôts à vue et d’épargne en baisse de 3,63 points sur un an."
+    },
     {
       "id": "2027-01-02-unionbank-december-2026-provisional-credit-growth",
       "published_at": "2027-01-02T09:05:51Z",
@@ -948,25 +967,6 @@
       "region": "Israël et États-Unis",
       "upside": "La société a obtenu 3,2 M USD nets par émission d’actions.",
       "downside": "Une offre publique d’au moins 5 M USD reste exigée avant fin mars 2027."
-    },
-    {
-      "id": "2026-12-31-ceq-debt-refinancing-standstill",
-      "published_at": "2026-12-31T22:01:00Z",
-      "title": "Criterium Energy : répit sur la dette",
-      "summary": "Le 31 décembre à 17 h 01 ET, Criterium Energy annonce des accords de principe avec un nouveau prêteur et deux créanciers existants détenant ensemble 26,6 M USD de dette. Kendall Court a signé un accord de suspension de recours en cas de non-paiement à l’échéance du 3 janvier 2027 ; l’échéance Eastspring du 31 mars 2027 reste inchangée. Le refinancement pourrait libérer des ressources pour le fonds de roulement et le développement gazier de Southeast Mengoepeh. La direction indique que ce projet génère désormais des flux de trésorerie stables ; aucun financement définitif n’est confirmé.",
-      "priority": "high",
-      "ticker": "TSXV:CEQ",
-      "sources": [
-        "https://www.newsfile-prod.tmx.cloud/release/330847/Criterium-Energy-Announces-Agreements-in-Principle-with-New-and-Existing-Lenders-to-Support-Debt-Refinancing",
-        "https://6ix.com/news/criterium-energy-announces-agreements-in-principle-with-new-and-existing-lenders-to-support-debt-refinancing"
-      ],
-      "horizon": "3 à 36 mois",
-      "risks": "Échec du refinancement, échéances de dette, coût du crédit, liquidité et risques opérationnels gaziers. Vérifier les accords définitifs, les conditions financières, la durée de suspension des recours et les flux de trésorerie.",
-      "asset_type": "Action",
-      "sector": "Production de pétrole et de gaz",
-      "region": "Asie du Sud-Est",
-      "upside": "Kendall Court a signé une suspension des recours liés à l’échéance du 3 janvier.",
-      "downside": "Le refinancement reste conditionné à la signature d’accords définitifs."
     }
   ]
 }
